@@ -1,0 +1,97 @@
+---input---
+// Experimental effect handlers: compile with --experimental --enable-eh and
+// stdx.effect on the module path.
+import stdx.effect.*
+
+class Eff <: Command<Int64> {}
+
+main() {
+    try {
+        perform Eff()
+    } handle (_: Eff) {
+        resume with 0
+    }
+}
+
+---tokens---
+'// Experimental effect handlers: compile with --experimental --enable-eh and' Comment.Single
+'\n'          Text.Whitespace
+
+'// stdx.effect on the module path.' Comment.Single
+'\n'          Text.Whitespace
+
+'import'      Keyword.Namespace
+' '           Text.Whitespace
+'stdx.effect.' Name.Namespace
+'*'           Operator
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'class'       Keyword.Declaration
+' '           Text.Whitespace
+'Eff'         Name.Class
+' '           Text.Whitespace
+'<:'          Operator
+' '           Text.Whitespace
+'Command'     Name.Class
+'<'           Punctuation
+'Int64'       Keyword.Type
+'>'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'main'        Keyword
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'try'         Keyword
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'perform'     Keyword
+' '           Text.Whitespace
+'Eff'         Name.Class
+'('           Punctuation
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'}'           Punctuation
+' '           Text.Whitespace
+'handle'      Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'_'           Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'Eff'         Name.Class
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'resume'      Keyword
+' '           Text.Whitespace
+'with'        Keyword
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

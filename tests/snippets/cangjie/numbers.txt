@@ -1,0 +1,239 @@
+---input---
+// Numeric literals: underscores, suffixes, exponents, and hex floats
+main() {
+    let a = 0xFFFF_FFFF
+    let b = 1.23_45
+    let c = 1_000_000_000.0
+    let d = 0xDEAD_BEEF
+    let e = 0b1010_0101
+    let f = 0o7_5_5
+    let g = 1.2_3e-4_5f64
+    let h = 42i64
+    let i = 0x10u8
+    let j = 1.5f32
+    let k = 0x1.1p1
+    let l = 0x.3p3
+    let m = 0x.3_p3_
+    let n = 0x3.3p3
+    let o = 1_000
+    println("${a}${b}${c}${d}${e}${f}${g}${h}${i}${j}${k}${l}${m}${n}${o}")
+}
+
+---tokens---
+'// Numeric literals: underscores, suffixes, exponents, and hex floats' Comment.Single
+'\n'          Text.Whitespace
+
+'main'        Keyword
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'a'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0xFFFF_FFFF' Literal.Number.Hex
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'b'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1.23_45'     Literal.Number.Float
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'c'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1_000_000_000.0' Literal.Number.Float
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'d'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0xDEAD_BEEF' Literal.Number.Hex
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'e'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0b1010_0101' Literal.Number.Bin
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'f'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0o7_5_5'     Literal.Number.Oct
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'g'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1.2_3e-4_5f64' Literal.Number.Float
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'h'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'42'          Literal.Number.Integer
+'i64'         Literal.Number
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'i'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0x10'        Literal.Number.Hex
+'u8'          Literal.Number
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'j'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1.5f32'      Literal.Number.Float
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'k'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0x1.1p1'     Literal.Number.Float
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'l'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0x.3p3'      Literal.Number.Float
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'m'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0x.3_p3_'    Literal.Number.Float
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'n'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0x3.3p3'     Literal.Number.Float
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'o'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1_000'       Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'println'     Name.Builtin
+'('           Punctuation
+'"'           Literal.String
+'${'          Literal.String.Interpol
+'a'           Name.Variable
+'}'           Literal.String.Interpol
+'${'          Literal.String.Interpol
+'b'           Name.Variable
+'}'           Literal.String.Interpol
+'${'          Literal.String.Interpol
+'c'           Name.Variable
+'}'           Literal.String.Interpol
+'${'          Literal.String.Interpol
+'d'           Name.Variable
+'}'           Literal.String.Interpol
+'${'          Literal.String.Interpol
+'e'           Name.Variable
+'}'           Literal.String.Interpol
+'${'          Literal.String.Interpol
+'f'           Name.Variable
+'}'           Literal.String.Interpol
+'${'          Literal.String.Interpol
+'g'           Name.Variable
+'}'           Literal.String.Interpol
+'${'          Literal.String.Interpol
+'h'           Name.Variable
+'}'           Literal.String.Interpol
+'${'          Literal.String.Interpol
+'i'           Name.Variable
+'}'           Literal.String.Interpol
+'${'          Literal.String.Interpol
+'j'           Name.Variable
+'}'           Literal.String.Interpol
+'${'          Literal.String.Interpol
+'k'           Name.Variable
+'}'           Literal.String.Interpol
+'${'          Literal.String.Interpol
+'l'           Name.Variable
+'}'           Literal.String.Interpol
+'${'          Literal.String.Interpol
+'m'           Name.Variable
+'}'           Literal.String.Interpol
+'${'          Literal.String.Interpol
+'n'           Name.Variable
+'}'           Literal.String.Interpol
+'${'          Literal.String.Interpol
+'o'           Name.Variable
+'}'           Literal.String.Interpol
+'"'           Literal.String
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

@@ -1,0 +1,77 @@
+---input---
+// CJMP multi-part compile with --experimental common-part/specific-part flags.
+package cmp
+
+public common func foo(): Unit
+
+// Specific part:
+package cmp
+
+public specific func foo(): Unit {
+    println("specific foo")
+}
+
+---tokens---
+'// CJMP multi-part compile with --experimental common-part/specific-part flags.' Comment.Single
+'\n'          Text.Whitespace
+
+'package'     Keyword.Namespace
+' '           Text.Whitespace
+'cmp'         Name.Namespace
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'public'      Keyword
+' '           Text.Whitespace
+'common'      Keyword
+' '           Text.Whitespace
+'func'        Keyword.Declaration
+' '           Text.Whitespace
+'foo'         Name.Function
+'('           Punctuation
+')'           Punctuation
+':'           Punctuation
+' '           Text.Whitespace
+'Unit'        Keyword.Type
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'// Specific part:' Comment.Single
+'\n'          Text.Whitespace
+
+'package'     Keyword.Namespace
+' '           Text.Whitespace
+'cmp'         Name.Namespace
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'public'      Keyword
+' '           Text.Whitespace
+'specific'    Keyword
+' '           Text.Whitespace
+'func'        Keyword.Declaration
+' '           Text.Whitespace
+'foo'         Name.Function
+'('           Punctuation
+')'           Punctuation
+':'           Punctuation
+' '           Text.Whitespace
+'Unit'        Keyword.Type
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'println'     Name.Builtin
+'('           Punctuation
+'"'           Literal.String
+'specific foo' Literal.String
+'"'           Literal.String
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
