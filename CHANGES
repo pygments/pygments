@@ -86,6 +86,8 @@ Version 2.21.1
     not being recognized after a non-blank line; indentation is now lexed as
     whitespace
   * Java: Fix indented ``default:`` and labels not being recognized
+  * Groff formatter: write Unicode code points above U+FFFF with the four to
+    six hexadecimal digits groff accepts, instead of eight (#3291)
 
 
 Version 2.21.0
