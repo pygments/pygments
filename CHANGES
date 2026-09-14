@@ -98,6 +98,7 @@ Version 2.22.0
     ``escapeinside`` option is set, since lexers (APDL, LDIF) also use that
     token type for their own escape syntax and so could inject LaTeX into the
     output (#3241)
+  * Crystal, Terraform: Don't duplicate the body of an unterminated heredoc
 
 
 Version 2.21.1
