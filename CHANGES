@@ -151,6 +151,7 @@ Version 2.22.0
     with ``aria-hidden`` (#2848)
   * HTML: Size the column of the line numbers by the largest number that
     ``linenostep`` prints (#2341, #3253)
+  * HTML: Add a ``linkurls`` option to turn URLs into links (#3494)
   * RTF: Look up the style of each token type only once
   * RTF: Write Unicode escapes as signed 16 bit numbers, as the RTF
     specification requires (#3254)
