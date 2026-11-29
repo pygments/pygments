@@ -564,6 +564,9 @@ class LiterateHaskellLexer(LiterateLexer):
     """
     For Literate Haskell (Bird-style or LaTeX) source.
 
+    Bird-style specification lines prefixed with ``<`` (as supported by
+    lhs2TeX) are highlighted as Haskell, just like executable ``>`` lines.
+
     Additional options accepted:
 
     `litstyle`
@@ -577,6 +580,8 @@ class LiterateHaskellLexer(LiterateLexer):
     mimetypes = ['text/x-literate-haskell']
     url = 'https://wiki.haskell.org/Literate_programming'
     version_added = '0.9'
+
+    bird_re = re.compile(r'([><][ \t]*)(.*\n)')
 
     def __init__(self, **options):
         hslexer = HaskellLexer(**options)
