@@ -170,7 +170,7 @@ class RebolLexer(RegexLexer):
             (r'\}', String, '#pop'),
         ],
         'stringFile': [
-            (r'[^(^")]+', Name.Decorator),
+            (r'[^"^]+', Name.Decorator),
             (escape_re, Name.Decorator),
             (r'\^.', Name.Decorator),
             (r'"', Name.Decorator, '#pop'),
@@ -362,7 +362,7 @@ class RedLexer(RegexLexer):
             (r'\}', String, '#pop'),
         ],
         'stringFile': [
-            (r'[^(^")]+', Name.Decorator),
+            (r'[^"^]+', Name.Decorator),
             (escape_re, Name.Decorator),
             (r'\^.', Name.Decorator),
             (r'"', Name.Decorator, '#pop'),
