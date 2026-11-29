@@ -64,6 +64,16 @@ def _parse_filters(f_strs):
     return filters
 
 
+def _get_formatter(name, options, allow_custom):
+    if allow_custom and '.py' in name:
+        filename, _, class_name = name.rpartition(':')
+        # A colon in a Windows drive letter is not a class-name separator.
+        if filename and class_name and '.py' not in class_name:
+            return load_formatter_from_file(filename, class_name, **options)
+        return load_formatter_from_file(name, **options)
+    return get_formatter_by_name(name, **options)
+
+
 def _print_help(what, name):
     try:
         if what == 'lexer':
@@ -284,7 +294,7 @@ def main_inner(parser, argns):
 
         try:
             parsed_opts['style'] = S_opt
-            fmter = get_formatter_by_name(f_opt, **parsed_opts)
+            fmter = _get_formatter(f_opt, parsed_opts, bool(argns.x))
         except ClassNotFound as err:
             print(err, file=sys.stderr)
             return 1
@@ -404,32 +414,11 @@ def main_inner(parser, argns):
     outfn = argns.o
     fmter = argns.f
     if fmter:
-        # custom formatter, located relative to user's cwd
-        if allow_custom_lexer_formatter and '.py' in fmter:
-            try:
-                filename = None
-                name = None
-                if ':' in fmter:
-                    # Same logic as above for custom lexer
-                    filename, name = fmter.rsplit(':', 1)
-
-                    if '.py' in name:
-                        name = None
-
-                if filename and name:
-                    fmter = load_formatter_from_file(filename, name,
-                                                     **parsed_opts)
-                else:
-                    fmter = load_formatter_from_file(fmter, **parsed_opts)
-            except ClassNotFound as err:
-                print('Error:', err, file=sys.stderr)
-                return 1
-        else:
-            try:
-                fmter = get_formatter_by_name(fmter, **parsed_opts)
-            except (OptionError, ClassNotFound) as err:
-                print('Error:', err, file=sys.stderr)
-                return 1
+        try:
+            fmter = _get_formatter(fmter, parsed_opts, allow_custom_lexer_formatter)
+        except (OptionError, ClassNotFound) as err:
+            print('Error:', err, file=sys.stderr)
+            return 1
 
     if outfn:
         if not fmter:

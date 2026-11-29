@@ -218,6 +218,69 @@ def test_S_opt():
     check_failure('-S', 'default', '-f', 'foobar')
 
 
+@pytest.mark.parametrize('class_name', ['', ':NamedFormatter'])
+@pytest.mark.parametrize('extra_options', [[], ['-O', 'style=default', '-P', 'custom=a,b=c']])
+def test_S_opt_external_formatter(tmp_path, class_name, extra_options):
+    formatter_file = tmp_path / 'formatter.py'
+    formatter_file.write_text(
+        'from pygments.formatter import Formatter\n'
+        'class CustomFormatter(Formatter):\n'
+        '    def get_style_defs(self, arg):\n'
+        '        return "|".join((self.style.name, arg, self.options.get("custom", "")))\n'
+        'NamedFormatter = CustomFormatter\n'
+    )
+    output = check_success('-S', 'monokai', '-f', str(formatter_file) + class_name,
+                           '-x', '-a', '.custom', *extra_options)
+    # -S takes precedence over a style option, just as for built-in formatters.
+    assert output == 'monokai|.custom|' + ('a,b=c' if extra_options else '') + '\n'
+
+
+def test_S_opt_external_formatter_requires_x(tmp_path):
+    marker = tmp_path / 'executed'
+    formatter_file = tmp_path / 'formatter.py'
+    formatter_file.write_text(f'open({str(marker)!r}, "w").close()\n')
+    error = check_failure('-S', 'default', '-f', str(formatter_file))
+    assert 'no formatter found for name' in error
+    assert not marker.exists()
+
+
+@pytest.mark.parametrize('filename, message', [
+    ('missing.py', 'cannot read'),
+    ('empty.py', 'no valid CustomFormatter class found'),
+    ('html_formatter.py:MissingFormatter', 'no valid MissingFormatter class found'),
+])
+def test_S_opt_external_formatter_errors(filename, message):
+    error = check_failure('-S', 'default', '-f', path.join(TESTDIR, 'support', filename), '-x')
+    assert message in error
+
+
+@pytest.mark.parametrize('style_mode', [False, True])
+@pytest.mark.parametrize('formatter_name, loader_args', [
+    ('formatter.py', ('formatter.py',)),
+    ('formatter.py:NamedFormatter', ('formatter.py', 'NamedFormatter')),
+    (r'C:\formatters\formatter.py', (r'C:\formatters\formatter.py',)),
+    (r'C:\formatters\formatter.py:NamedFormatter',
+     (r'C:\formatters\formatter.py', 'NamedFormatter')),
+])
+def test_external_formatter_dispatch(monkeypatch, style_mode, formatter_name, loader_args):
+    from pygments.formatters import HtmlFormatter
+
+    calls = []
+
+    def load_formatter(*args, **options):
+        calls.append((args, options))
+        return HtmlFormatter(**options)
+
+    monkeypatch.setattr(cmdline, 'load_formatter_from_file', load_formatter)
+    args = ['-S', 'monokai'] if style_mode else ['-l', 'python']
+    output = check_success(*args, '-f', formatter_name, '-x', '-O', 'cssclass=custom', stdin=TESTCODE)
+    assert output
+    options = {'cssclass': 'custom'}
+    if style_mode:
+        options['style'] = 'monokai'
+    assert calls == [(loader_args, options)]
+
+
 def test_N_opt():
     o = check_success('-N', 'test.py')
     assert 'python' == o.strip()
