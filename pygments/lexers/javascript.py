@@ -1026,9 +1026,11 @@ class CoffeeScriptLexer(RegexLexer):
     version_added = '1.3'
 
     _operator_re = (
-        r'\+\+|~|&&|\band\b|\bor\b|\bis\b|\bisnt\b|\bnot\b|\?|:|'
+        r'\+\+|~|&&|\b(?:and|or|is|isnt|not)(?!' + JS_IDENT_PART + r')|\?|:|'
         r'\|\||\\(?=\n)|'
         r'(<<|>>>?|==?(?!>)|!=?|=(?!>)|-(?!>)|[<>+*`%&|\^/])=?')
+
+    _identifier = JS_IDENT_START + '(?:' + JS_IDENT_PART + '|[.:])*'
 
     flags = re.DOTALL
     tokens = {
@@ -1065,23 +1067,24 @@ class CoffeeScriptLexer(RegexLexer):
              r'loop|break|return|continue|'
              r'switch|when|then|if|unless|else|'
              r'throw|try|catch|finally|new|delete|typeof|instanceof|super|'
-             r'extends|this|class|by)\b', Keyword, 'slashstartsregex'),
+             r'extends|this|class|by)(?!' + JS_IDENT_PART + ')', Keyword, 'slashstartsregex'),
             (r'(?<![.$])(true|false|yes|no|on|off|null|'
-             r'NaN|Infinity|undefined)\b',
+             r'NaN|Infinity|undefined)(?!' + JS_IDENT_PART + ')',
              Keyword.Constant),
             (r'(Array|Boolean|Date|Error|Function|Math|'
              r'Number|Object|RegExp|String|decodeURI|'
              r'decodeURIComponent|encodeURI|encodeURIComponent|'
-             r'eval|isFinite|isNaN|parseFloat|parseInt|document|window|globalThis|Symbol)\b',
+             r'eval|isFinite|isNaN|parseFloat|parseInt|document|window|globalThis|Symbol)'
+             r'(?!' + JS_IDENT_PART + ')',
              Name.Builtin),
-            (r'([$a-zA-Z_][\w.:$]*)(\s*)([:=])(\s+)',
+            (r'(' + _identifier + r')(\s*)([:=])(\s+)',
                 bygroups(Name.Variable, Whitespace, Operator, Whitespace),
                 'slashstartsregex'),
-            (r'(@[$a-zA-Z_][\w.:$]*)(\s*)([:=])(\s+)',
+            (r'(@' + _identifier + r')(\s*)([:=])(\s+)',
                 bygroups(Name.Variable.Instance, Whitespace, Operator, Whitespace),
                 'slashstartsregex'),
             (r'@', Name.Other, 'slashstartsregex'),
-            (r'@?[$a-zA-Z_][\w$]*', Name.Other),
+            (r'@?' + JS_IDENT, Name.Other),
             (r'[0-9][0-9]*\.[0-9]+([eE][0-9]+)?[fd]?', Number.Float),
             (r'0x[0-9a-fA-F]+', Number.Hex),
             (r'[0-9]+', Number.Integer),
