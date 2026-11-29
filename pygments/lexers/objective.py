@@ -470,7 +470,7 @@ class SwiftLexer(RegexLexer):
             (r'[^*/]+', Comment.Multiline),
             (r'/\*', Comment.Multiline, '#push'),
             (r'\*/', Comment.Multiline, '#pop'),
-            (r'[*/]+', Comment.Multiline)
+            (r'[*/]', Comment.Multiline)
         ],
         'module': [
             (r'\n', Whitespace, '#pop'),
