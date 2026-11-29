@@ -351,3 +351,93 @@ def test_html_escape_attributes():
     assert fmt_none.lineseparator == ''
     assert fmt_none.lineanchors == ''
     assert fmt_none.linespans == ''
+
+
+@pytest.mark.parametrize('noclasses', [False, True])
+def test_explicit_normal_font_styles(noclasses):
+    class NormalStyle(Style):
+        styles = {Name: 'nobold noitalic', Name.Function: '#123456'}
+
+    formatter = HtmlFormatter(style=NormalStyle, nowrap=True,
+                              noclasses=noclasses)
+    output = StringIO()
+    formatter.format([(Name.Function, 'function')], output)
+    styles = output.getvalue() if noclasses else formatter.get_style_defs()
+    assert 'font-weight: normal' in styles
+    assert 'font-style: normal' in styles
+    inherited_styles = formatter.class2style['nf'][0]
+    assert 'font-weight: normal' in inherited_styles
+    assert 'font-style: normal' in inherited_styles
+
+
+def test_unspecified_font_styles_do_not_reset():
+    class UnspecifiedStyle(Style):
+        styles = {Name: '#123456'}
+
+    styles = HtmlFormatter(style=UnspecifiedStyle).get_style_defs()
+    assert 'font-weight: normal' not in styles
+    assert 'font-style: normal' not in styles
+
+
+def test_positive_font_styles_override_inherited_resets():
+    class PositiveStyle(Style):
+        styles = {Name: 'nobold noitalic', Name.Function: 'bold italic'}
+
+    styles = HtmlFormatter(style=PositiveStyle).class2style['nf'][0]
+    assert 'font-weight: bold' in styles
+    assert 'font-style: italic' in styles
+    assert 'normal' not in styles
+
+
+def test_noinherit_stops_font_resets():
+    class NoInheritStyle(Style):
+        styles = {Name: 'nobold noitalic', Name.Function: 'noinherit #123456'}
+
+    styles = HtmlFormatter(style=NoInheritStyle).class2style['nf'][0]
+    assert 'normal' not in styles
+
+
+def test_noinherit_preserves_root_font_resets():
+    class RootStyle(Style):
+        styles = {Token: 'nobold noitalic', Name.Function: 'noinherit #123456'}
+
+    styles = HtmlFormatter(style=RootStyle).class2style['nf'][0]
+    assert 'font-weight: normal' in styles
+    assert 'font-style: normal' in styles
+
+
+@pytest.mark.parametrize(('definition', 'expected', 'absent'), [
+    ('nobold', 'font-weight: normal', 'font-style: normal'),
+    ('noitalic', 'font-style: normal', 'font-weight: normal'),
+])
+def test_font_resets_are_independent(definition, expected, absent):
+    class ResetStyle(Style):
+        styles = {Name: definition}
+
+    styles = HtmlFormatter(style=ResetStyle).class2style['n'][0]
+    assert expected in styles
+    assert absent not in styles
+
+
+def test_font_reset_order_uses_resolved_style():
+    class OrderedStyle(Style):
+        styles = {Name: 'nobold bold noitalic italic'}
+
+    styles = HtmlFormatter(style=OrderedStyle).class2style['n'][0]
+    assert 'font-weight: bold' in styles
+    assert 'font-style: italic' in styles
+    assert 'normal' not in styles
+
+
+@pytest.mark.parametrize('noclasses', [False, True])
+def test_explicit_font_resets_override_bold_parent(noclasses):
+    class ParentStyle(Style):
+        styles = {Name: 'bold italic', Name.Function: 'nobold noitalic'}
+
+    formatter = HtmlFormatter(style=ParentStyle, noclasses=noclasses,
+                              nowrap=True)
+    output = StringIO()
+    formatter.format([(Name.Function, 'function')], output)
+    styles = output.getvalue() if noclasses else formatter.class2style['nf'][0]
+    assert 'font-weight: normal' in styles
+    assert 'font-style: normal' in styles

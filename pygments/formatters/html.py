@@ -486,8 +486,12 @@ class HtmlFormatter(Formatter):
                 style += 'color: {}; '.format(webify(ndef['color']))
             if ndef['bold']:
                 style += 'font-weight: bold; '
+            elif self._has_style_reset(ttype, 'nobold'):
+                style += 'font-weight: normal; '
             if ndef['italic']:
                 style += 'font-style: italic; '
+            elif self._has_style_reset(ttype, 'noitalic'):
+                style += 'font-style: normal; '
             if ndef['underline']:
                 style += 'text-decoration: underline; '
             if ndef['bgcolor']:
@@ -499,6 +503,18 @@ class HtmlFormatter(Formatter):
                 # save len(ttype) to enable ordering the styles by
                 # hierarchy (necessary for CSS cascading rules!)
                 c2s[name] = (style[:-2], ttype, len(ttype))
+
+    def _has_style_reset(self, ttype, reset):
+        # False in the resolved style can mean either an explicit reset or an
+        # unspecified value. Only the former should override surrounding CSS.
+        while ttype is not None:
+            definitions = self.style.styles.get(ttype, '').split()
+            if reset in definitions:
+                return True
+            if 'noinherit' in definitions:
+                return reset in self.style.styles.get(Token, '').split()
+            ttype = ttype.parent
+        return False
 
     def get_style_defs(self, arg=None):
         """
