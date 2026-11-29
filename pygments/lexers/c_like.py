@@ -11,7 +11,7 @@
 import re
 
 from pygments.lexer import RegexLexer, include, bygroups, inherit, words, \
-    default
+    default, using, this
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Whitespace
 
@@ -20,7 +20,8 @@ from pygments.lexers import _mql_builtins
 
 __all__ = ['PikeLexer', 'NesCLexer', 'ClayLexer', 'ECLexer', 'ValaLexer',
            'CudaLexer', 'SwigLexer', 'MqlLexer', 'ArduinoLexer', 'CharmciLexer',
-           'OmgIdlLexer', 'PromelaLexer']
+           'OmgIdlLexer', 'PromelaLexer',
+           'FlexLexer']
 
 
 class PikeLexer(CppLexer):
@@ -739,5 +740,72 @@ class PromelaLexer(CLexer):
              Keyword.Declaration),
             # MetaTerms (keywords)
             (r'skip\b', Keyword),
+        ],
+    }
+class FlexLexer(RegexLexer):
+    """
+    Lexer for `Flex <https://github.com/westes/flex>`_,
+    a fast scanner generator.
+    """
+
+    name = 'Flex'
+    aliases = ['flex']
+    filenames = ['*.lex', '*.l']
+    mimetypes = ['text/x-lex']
+    url = 'https://github.com/westes/flex'
+    version_added = '2.22'
+
+    tokens = {
+        # Definitions section
+        'root': [
+            (r'(%\{)((?:.|\n)*?)(%\})',
+             bygroups(Comment.Preproc, using(CLexer), Comment.Preproc)),
+            (r'%%.*\n', Comment.Preproc, 'rules'),
+            (r'^(%[sx])(\s+)(.+)$', bygroups(Keyword, Whitespace, Name)),
+            (r'^([ \t]+)(.+)(\n)?', bygroups(Whitespace, using(CLexer), Whitespace)),
+            (r'^(\w[\w-]*)(\s+)', bygroups(Name, Whitespace), 'regex'),
+            include('whitespace'),
+            (r'\n', Whitespace),
+            (r'\s+', Whitespace),
+        ],
+        # Rules section: a pattern starting in column 0, then whitespace,
+        # then the C action. Indented lines belong to the C action.
+        'rules': [
+            (r'%%', Comment.Preproc, ('#pop', 'usercode')),
+            (r'^([ \t]+)(.+)(\n)?', bygroups(Whitespace, using(CLexer), Whitespace)),
+            include('whitespace'),
+            (r'\n', Whitespace),
+            (r'^((?:\[(?:\\.|[^\]\\])*\]|"(?:\\.|[^"\\])*"|\\.|'
+             r'[^\s\["])+)(\s+)(.+)(\n)',
+             bygroups(using(this, state='regex'), Whitespace, using(CLexer),
+                      Whitespace)),
+        ],
+        # User code section: plain C code until the end of the file
+        'usercode': [
+            (r'(.|\n)+', using(CLexer)),
+        ],
+        # Whitespace and comments shared between sections
+        'whitespace': [
+            (r'\s+', Whitespace),
+            (r'/\*.*?\*/', Comment.Multiline),
+        ],
+        # A flex regular expression, ended by whitespace or a newline
+        'regex': [
+            (r'\s+', Whitespace, '#pop'),
+            (r'"', String, 'string'),
+            (r'\{[\w_]+\}', Name.Variable),
+            (r'\[(?:\\.|[^\]\\])*\](?:[+*?]|\{\d+(,\d*)?\})?',
+             String.Regex),
+            (r'\\[abfnrtv]', String.Escape),
+            (r'\\.', String.Escape),
+            (r'\d+', Number),
+            (r'[|/*+?^$.()-]', Operator),
+            (r'\w+', Name),
+            (r'.', Text),
+        ],
+        'string': [
+            (r'"', String, '#pop'),
+            (r'\\.', String.Escape),
+            (r'[^"\\]+', String),
         ],
     }
