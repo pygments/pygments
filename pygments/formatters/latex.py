@@ -133,6 +133,12 @@ STYLE_TEMPLATE = r'''
 
 
 def _get_ttype_name(ttype):
+    # Token and Text both have empty standard names, but LaTeX needs
+    # distinct nonempty names to apply their styles.
+    if ttype is Token:
+        return 'tok'
+    if ttype is Token.Text:
+        return 'txt'
     fname = STANDARD_TYPES.get(ttype)
     if fname:
         return fname
@@ -395,7 +401,15 @@ class LatexFormatter(Formatter):
             elif ttype not in Token.Escape:
                 value = escape_tex(value, cp)
             styles = []
+            if ttype in (Token, Token.Text):
+                styles.append(_get_ttype_name(ttype))
+                ttype = Token
             while ttype is not Token:
+                if ttype is Token.Text:
+                    # Descendants already have resolved styles. Adding Text
+                    # here would override explicit noinherit/font resets.
+                    styles.append('')
+                    break
                 try:
                     styles.append(t2n[ttype])
                 except KeyError:
