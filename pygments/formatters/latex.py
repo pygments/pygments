@@ -97,6 +97,8 @@ DOC_TEMPLATE = r'''
 
 STYLE_TEMPLATE = r'''
 \makeatletter
+\chardef\%(cp)s@savedpercentcode=\catcode`\%%
+\catcode`\%%=14\relax
 \def\%(cp)s@reset{\let\%(cp)s@it=\relax \let\%(cp)s@bf=\relax%%
     \let\%(cp)s@ul=\relax \let\%(cp)s@tc=\relax%%
     \let\%(cp)s@bc=\relax \let\%(cp)s@ff=\relax}
@@ -128,6 +130,7 @@ STYLE_TEMPLATE = r'''
 \def\%(cp)sZat{@}
 \def\%(cp)sZlb{[}
 \def\%(cp)sZrb{]}
+\catcode`\%%=\%(cp)s@savedpercentcode\relax
 \makeatother
 '''
 
