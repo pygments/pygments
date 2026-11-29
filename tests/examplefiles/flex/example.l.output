@@ -1,0 +1,351 @@
+'/* scanner for a toy Pascal-like language */' Comment.Multiline
+'\n\n'        Text.Whitespace
+
+'%{'          Comment.Preproc
+'\n'          Text.Whitespace
+
+'/* need this for the call to atof() below */' Comment.Multiline
+'\n'          Text.Whitespace
+
+'#'           Comment.Preproc
+'include'     Comment.Preproc
+' '           Text.Whitespace
+'<math.h>'    Comment.PreprocFile
+'\n'          Comment.Preproc
+
+'%}'          Comment.Preproc
+'\n\n'        Text.Whitespace
+
+'DIGIT'       Name
+'    '        Text.Whitespace
+'[0-9]'       Literal.String.Regex
+'\n'          Text.Whitespace
+
+'ID'          Name
+'       '     Text.Whitespace
+'[a-z]'       Literal.String.Regex
+'[a-z0-9]*'   Literal.String.Regex
+'\n\n'        Text.Whitespace
+
+'%%\n'        Comment.Preproc
+
+'\n'          Text.Whitespace
+
+'{DIGIT}'     Name.Variable
+'+'           Operator
+'    '        Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'            ' Text.Whitespace
+'printf'      Name
+'('           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String
+'An integer: %s (%d)' Literal.String
+'\\n'         Literal.String.Escape
+'"'           Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'yytext'      Name
+','           Punctuation
+'\n'          Text.Whitespace
+
+'                    ' Text.Whitespace
+'atoi'        Name
+'('           Punctuation
+' '           Text.Whitespace
+'yytext'      Name
+' '           Text.Whitespace
+')'           Punctuation
+' '           Text.Whitespace
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'            ' Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'{DIGIT}'     Name.Variable
+'+'           Operator
+'"'           Literal.String
+'.'           Literal.String
+'"'           Literal.String
+'{DIGIT}'     Name.Variable
+'*'           Operator
+'        '    Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'            ' Text.Whitespace
+'printf'      Name
+'('           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String
+'A float: %s (%g)' Literal.String
+'\\n'         Literal.String.Escape
+'"'           Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'yytext'      Name
+','           Punctuation
+'\n'          Text.Whitespace
+
+'                    ' Text.Whitespace
+'atof'        Name
+'('           Punctuation
+' '           Text.Whitespace
+'yytext'      Name
+' '           Text.Whitespace
+')'           Punctuation
+' '           Text.Whitespace
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'            ' Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'if'          Name
+'|'           Operator
+'then'        Name
+'|'           Operator
+'begin'       Name
+'|'           Operator
+'end'         Name
+'|'           Operator
+'procedure'   Name
+'|'           Operator
+'function'    Name
+'        '    Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'            ' Text.Whitespace
+'printf'      Name
+'('           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String
+'A keyword: %s' Literal.String
+'\\n'         Literal.String.Escape
+'"'           Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'yytext'      Name
+' '           Text.Whitespace
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'            ' Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'{ID}'        Name.Variable
+'    '        Text.Whitespace
+'printf'      Name
+'('           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String
+'An identifier: %s' Literal.String
+'\\n'         Literal.String.Escape
+'"'           Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'yytext'      Name
+' '           Text.Whitespace
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'"'           Literal.String
+'+'           Literal.String
+'"'           Literal.String
+'|'           Operator
+'"'           Literal.String
+'-'           Literal.String
+'"'           Literal.String
+'|'           Operator
+'"'           Literal.String
+'*'           Literal.String
+'"'           Literal.String
+'|'           Operator
+'"'           Literal.String
+'/'           Literal.String
+'"'           Literal.String
+'    '        Text.Whitespace
+'printf'      Name
+'('           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String
+'An operator: %s' Literal.String
+'\\n'         Literal.String.Escape
+'"'           Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'yytext'      Name
+' '           Text.Whitespace
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'"'           Literal.String
+'{'           Literal.String
+'"'           Literal.String
+'[^{}}\\n]*'  Literal.String.Regex
+'"'           Literal.String
+'}'           Literal.String
+'"'           Literal.String
+'    '        Text.Whitespace
+'/* eat up one-line comments */' Comment.Multiline
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'[ \\t\\n]+'  Literal.String.Regex
+'    '        Text.Whitespace
+'/* eat up whitespace */' Comment.Multiline
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'.'           Operator
+'    '        Text.Whitespace
+'printf'      Name
+'('           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String
+'Unrecognized character: %s' Literal.String
+'\\n'         Literal.String.Escape
+'"'           Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'yytext'      Name
+' '           Text.Whitespace
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'%%'          Comment.Preproc
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'main'        Name
+'('           Punctuation
+' '           Text.Whitespace
+'argc'        Name
+','           Punctuation
+' '           Text.Whitespace
+'argv'        Name
+' '           Text.Whitespace
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'int'         Keyword.Type
+' '           Text.Whitespace
+'argc'        Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'char'        Keyword.Type
+' '           Text.Whitespace
+'*'           Operator
+'*'           Operator
+'argv'        Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'+'           Operator
+'+'           Operator
+'argv'        Name
+','           Punctuation
+' '           Text.Whitespace
+'-'           Operator
+'-'           Operator
+'argc'        Name
+';'           Punctuation
+'  '          Text.Whitespace
+'/* skip over program name */' Comment.Multiline
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'if'          Keyword
+' '           Text.Whitespace
+'('           Punctuation
+' '           Text.Whitespace
+'argc'        Name
+' '           Text.Whitespace
+'>'           Operator
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+' '           Text.Whitespace
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'            ' Text.Whitespace
+'yyin'        Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'fopen'       Name
+'('           Punctuation
+' '           Text.Whitespace
+'argv'        Name
+'['           Punctuation
+'0'           Literal.Number.Integer
+']'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String
+'r'           Literal.String
+'"'           Literal.String
+' '           Text.Whitespace
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'else'        Keyword
+'\n'          Text.Whitespace
+
+'            ' Text.Whitespace
+'yyin'        Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'stdin'       Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'yylex'       Name
+'('           Punctuation
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
