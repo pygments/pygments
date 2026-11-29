@@ -184,6 +184,7 @@ class HttpLexer(RegexLexer):
              bygroups(Keyword.Reserved, Operator, Number, Text, Number, Text,
                       Name.Exception, Text),
              'headers'),
+            default('headers'),
         ],
         'headers': [
             (r'([^\s:]+)( *)(:)( *)([^\r\n]*)(\r?\n|\Z)', header_callback),
