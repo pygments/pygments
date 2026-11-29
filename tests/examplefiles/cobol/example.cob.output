@@ -621,9 +621,7 @@
 '      '      Comment
 '        '    Text.Whitespace
 '88 '         Literal.Number.Integer
-'88'          Literal.Number.Integer
-'-'           Operator
-'Compile-OK'  Name.Variable
+'88-Compile-OK' Name.Variable
 '         '   Text.Whitespace
 'VALUE '      Keyword.Pseudo
 "'Y'"         Literal.String.Single
@@ -633,9 +631,7 @@
 'GC0909'      Comment
 '        '    Text.Whitespace
 '88 '         Literal.Number.Integer
-'88'          Literal.Number.Integer
-'-'           Operator
-'Compile-OK-Warn' Name.Variable
+'88-Compile-OK-Warn' Name.Variable
 '    '        Text.Whitespace
 'VALUE '      Keyword.Pseudo
 "'W'"         Literal.String.Single
@@ -645,9 +641,7 @@
 '      '      Comment
 '        '    Text.Whitespace
 '88 '         Literal.Number.Integer
-'88'          Literal.Number.Integer
-'-'           Operator
-'Compile-Failed' Name.Variable
+'88-Compile-Failed' Name.Variable
 '     '       Text.Whitespace
 'VALUE '      Keyword.Pseudo
 "'N'"         Literal.String.Single
@@ -666,9 +660,7 @@
 'GC0609'      Comment
 '        '    Text.Whitespace
 '88 '         Literal.Number.Integer
-'88'          Literal.Number.Integer
-'-'           Operator
-'Complete'    Name.Variable
+'88-Complete' Name.Variable
 '           ' Text.Whitespace
 'VALUE '      Keyword.Pseudo
 "'Y'"         Literal.String.Single
@@ -678,9 +670,7 @@
 'GC0609'      Comment
 '        '    Text.Whitespace
 '88 '         Literal.Number.Integer
-'88'          Literal.Number.Integer
-'-'           Operator
-'Not-Complete' Name.Variable
+'88-Not-Complete' Name.Variable
 '       '     Text.Whitespace
 'VALUE '      Keyword.Pseudo
 "'N'"         Literal.String.Single
@@ -699,10 +689,7 @@
 'GC0809'      Comment
 '        '    Text.Whitespace
 '88 '         Literal.Number.Integer
-'88'          Literal.Number.Integer
-'-'           Operator
-'1'           Literal.Number.Integer
-'st-Prog-Complete' Name.Variable
+'88-1st-Prog-Complete' Name.Variable
 '  '          Text.Whitespace
 'VALUE '      Keyword.Pseudo
 "'Y'"         Literal.String.Single
@@ -712,9 +699,7 @@
 'GC0809'      Comment
 '        '    Text.Whitespace
 '88 '         Literal.Number.Integer
-'88'          Literal.Number.Integer
-'-'           Operator
-'More-To-1st-Prog' Name.Variable
+'88-More-To-1st-Prog' Name.Variable
 '   '         Text.Whitespace
 'VALUE '      Keyword.Pseudo
 "'N'"         Literal.String.Single
@@ -733,9 +718,7 @@
 '      '      Comment
 '        '    Text.Whitespace
 '88 '         Literal.Number.Integer
-'88'          Literal.Number.Integer
-'-'           Operator
-'Compile-As-Subpgm' Name.Variable
+'88-Compile-As-Subpgm' Name.Variable
 '  '          Text.Whitespace
 'VALUE '      Keyword.Pseudo
 "'Y'"         Literal.String.Single
@@ -745,9 +728,7 @@
 '      '      Comment
 '        '    Text.Whitespace
 '88 '         Literal.Number.Integer
-'88'          Literal.Number.Integer
-'-'           Operator
-'Compile-As-Mainpgm' Name.Variable
+'88-Compile-As-Mainpgm' Name.Variable
 ' '           Text.Whitespace
 'VALUE '      Keyword.Pseudo
 "'N'"         Literal.String.Single
@@ -766,9 +747,7 @@
 '      '      Comment
 '        '    Text.Whitespace
 '88 '         Literal.Number.Integer
-'88'          Literal.Number.Integer
-'-'           Operator
-'No-Switch-Changes' Name.Variable
+'88-No-Switch-Changes' Name.Variable
 '  '          Text.Whitespace
 'VALUE '      Keyword.Pseudo
 "'Y'"         Literal.String.Single
@@ -778,9 +757,7 @@
 '      '      Comment
 '        '    Text.Whitespace
 '88 '         Literal.Number.Integer
-'88'          Literal.Number.Integer
-'-'           Operator
-'Switch-Changes' Name.Variable
+'88-Switch-Changes' Name.Variable
 '     '       Text.Whitespace
 'VALUE '      Keyword.Pseudo
 "'N'"         Literal.String.Single
@@ -799,9 +776,7 @@
 'GC0709'      Comment
 '        '    Text.Whitespace
 '88 '         Literal.Number.Integer
-'88'          Literal.Number.Integer
-'-'           Operator
-'Output-File-Busy' Name.Variable
+'88-Output-File-Busy' Name.Variable
 '   '         Text.Whitespace
 'VALUE '      Keyword.Pseudo
 "'Y'"         Literal.String.Single
@@ -811,9 +786,7 @@
 'GC0709'      Comment
 '        '    Text.Whitespace
 '88 '         Literal.Number.Integer
-'88'          Literal.Number.Integer
-'-'           Operator
-'Output-File-Avail' Name.Variable
+'88-Output-File-Avail' Name.Variable
 '  '          Text.Whitespace
 'VALUE '      Keyword.Pseudo
 "'N'"         Literal.String.Single
@@ -832,9 +805,7 @@
 'GC0809'      Comment
 '        '    Text.Whitespace
 '88 '         Literal.Number.Integer
-'88'          Literal.Number.Integer
-'-'           Operator
-'Source-Rec-Linkage' Name.Variable
+'88-Source-Rec-Linkage' Name.Variable
 ' '           Text.Whitespace
 'VALUE '      Keyword.Pseudo
 "'L'"         Literal.String.Single
@@ -844,9 +815,7 @@
 'GC0809'      Comment
 '        '    Text.Whitespace
 '88 '         Literal.Number.Integer
-'88'          Literal.Number.Integer
-'-'           Operator
-'Source-Rec-Ident' Name.Variable
+'88-Source-Rec-Ident' Name.Variable
 '   '         Text.Whitespace
 'VALUE '      Keyword.Pseudo
 "'I'"         Literal.String.Single
@@ -856,9 +825,7 @@
 'GC0809'      Comment
 '        '    Text.Whitespace
 '88 '         Literal.Number.Integer
-'88'          Literal.Number.Integer
-'-'           Operator
-'Source-Rec-IgnoCOB-COLOR-RED' Name.Variable
+'88-Source-Rec-IgnoCOB-COLOR-RED' Name.Variable
 ' '           Text.Whitespace
 'VALUE '      Keyword.Pseudo
 "' '"         Literal.String.Single
@@ -877,9 +844,7 @@
 '      '      Comment
 '        '    Text.Whitespace
 '88 '         Literal.Number.Integer
-'88'          Literal.Number.Integer
-'-'           Operator
-'Switch-Is-Bad' Name.Variable
+'88-Switch-Is-Bad' Name.Variable
 '      '      Text.Whitespace
 'VALUE '      Keyword.Pseudo
 "'Y'"         Literal.String.Single
@@ -889,9 +854,7 @@
 '      '      Comment
 '        '    Text.Whitespace
 '88 '         Literal.Number.Integer
-'88'          Literal.Number.Integer
-'-'           Operator
-'Switch-Is-Good' Name.Variable
+'88-Switch-Is-Good' Name.Variable
 '     '       Text.Whitespace
 'VALUE '      Keyword.Pseudo
 "'N'"         Literal.String.Single
@@ -4030,9 +3993,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'000'         Literal.Number.Integer
-'-'           Operator
-'File-Error'  Name.Variable
+'000-File-Error' Name.Variable
 ' '           Text.Whitespace
 'SECTION'     Keyword.Reserved
 '.'           Punctuation
@@ -4058,9 +4019,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'000'         Literal.Number.Integer
-'-'           Operator
-'Handle-Error' Name.Variable
+'000-Handle-Error' Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -4178,9 +4137,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'000'         Literal.Number.Integer
-'-'           Operator
-'Main'        Name.Variable
+'000-Main'    Name.Variable
 ' '           Text.Whitespace
 'SECTION'     Keyword.Reserved
 '.'           Punctuation
@@ -4192,18 +4149,14 @@
 '     '       Text.Whitespace
 'PERFORM'     Keyword.Reserved
 ' '           Text.Whitespace
-'100'         Literal.Number.Integer
-'-'           Operator
-'Initialization' Name.Variable
+'100-Initialization' Name.Variable
 '\n'          Text.Whitespace
 
 'GC0609'      Comment
 '     '       Text.Whitespace
 'SET'         Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Not-Complete' Name.Variable
+'88-Not-Complete' Name.Variable
 ' '           Text.Whitespace
 'TO'          Keyword.Pseudo
 ' '           Text.Whitespace
@@ -4216,42 +4169,32 @@
 ' '           Text.Whitespace
 'UNTIL'       Keyword.Pseudo
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Complete'    Name.Variable
+'88-Complete' Name.Variable
 '\n'          Text.Whitespace
 
 'GC0609'      Comment
 '         '   Text.Whitespace
 'PERFORM'     Keyword.Reserved
 ' '           Text.Whitespace
-'200'         Literal.Number.Integer
-'-'           Operator
-'Let-User-Set-Switches' Name.Variable
+'200-Let-User-Set-Switches' Name.Variable
 '\n'          Text.Whitespace
 
 'GC0609'      Comment
 '         '   Text.Whitespace
 'PERFORM'     Keyword.Reserved
 ' '           Text.Whitespace
-'210'         Literal.Number.Integer
-'-'           Operator
-'Run-Compiler' Name.Variable
+'210-Run-Compiler' Name.Variable
 '\n'          Text.Whitespace
 
 'GC0410'      Comment
 '         '   Text.Whitespace
 'IF '         Keyword.Reserved
 '('           Punctuation
-'88'          Literal.Number.Integer
-'-'           Operator
-'Compile-OK'  Name.Variable
+'88-Compile-OK' Name.Variable
 ' '           Text.Whitespace
 'OR'          Operator.Word
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Compile-OK-Warn' Name.Variable
+'88-Compile-OK-Warn' Name.Variable
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -4281,9 +4224,7 @@
 '             ' Text.Whitespace
 'PERFORM'     Keyword.Reserved
 ' '           Text.Whitespace
-'220'         Literal.Number.Integer
-'-'           Operator
-'Make-Listing' Name.Variable
+'220-Make-Listing' Name.Variable
 '\n'          Text.Whitespace
 
 'GC0410'      Comment
@@ -4308,9 +4249,7 @@
 '         '   Text.Whitespace
 'AND '        Operator.Word
 '('           Punctuation
-'88'          Literal.Number.Integer
-'-'           Operator
-'Output-File-Avail' Name.Variable
+'88-Output-File-Avail' Name.Variable
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -4318,9 +4257,7 @@
 '             ' Text.Whitespace
 'PERFORM'     Keyword.Reserved
 ' '           Text.Whitespace
-'230'         Literal.Number.Integer
-'-'           Operator
-'Run-Program' Name.Variable
+'230-Run-Program' Name.Variable
 '\n'          Text.Whitespace
 
 'GC0609'      Comment
@@ -4338,9 +4275,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'009'         Literal.Number.Integer
-'-'           Operator
-'Done'        Name.Variable
+'009-Done'    Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -4348,9 +4283,7 @@
 '     '       Text.Whitespace
 'PERFORM'     Keyword.Reserved
 ' '           Text.Whitespace
-'900'         Literal.Number.Integer
-'-'           Operator
-'Terminate'   Name.Variable
+'900-Terminate' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
@@ -4364,9 +4297,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'010'         Literal.Number.Integer
-'-'           Operator
-'Parse-Args'  Name.Variable
+'010-Parse-Args' Name.Variable
 ' '           Text.Whitespace
 'SECTION'     Keyword.Reserved
 '.'           Punctuation
@@ -4544,9 +4475,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'011'         Literal.Number.Integer
-'-'           Operator
-'Init'        Name.Variable
+'011-Init'    Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -4569,9 +4498,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'012'         Literal.Number.Integer
-'-'           Operator
-'Extract-Kwd-And-Value' Name.Variable
+'012-Extract-Kwd-And-Value' Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -4674,9 +4601,7 @@
 ' '           Text.Whitespace
 'PERFORM'     Keyword.Reserved
 ' '           Text.Whitespace
-'030'         Literal.Number.Integer
-'-'           Operator
-'Process-Keyword' Name.Variable
+'030-Process-Keyword' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
@@ -4691,9 +4616,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'019'         Literal.Number.Integer
-'-'           Operator
-'Done'        Name.Variable
+'019-Done'    Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -4721,9 +4644,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'021'         Literal.Number.Integer
-'-'           Operator
-'Build-And-Issue-Command' Name.Variable
+'021-Build-And-Issue-Command' Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -4744,9 +4665,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'029'         Literal.Number.Integer
-'-'           Operator
-'Done'        Name.Variable
+'029-Done'    Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -4760,9 +4679,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'030'         Literal.Number.Integer
-'-'           Operator
-'Process-Keyword' Name.Variable
+'030-Process-Keyword' Name.Variable
 ' '           Text.Whitespace
 'SECTION'     Keyword.Reserved
 '.'           Punctuation
@@ -4778,9 +4695,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'031'         Literal.Number.Integer
-'-'           Operator
-'Init'        Name.Variable
+'031-Init'    Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -4802,9 +4717,7 @@
 '     '       Text.Whitespace
 'SET'         Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Switch-Is-Good' Name.Variable
+'88-Switch-Is-Good' Name.Variable
 ' '           Text.Whitespace
 'TO'          Keyword.Pseudo
 ' '           Text.Whitespace
@@ -4816,9 +4729,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'032'         Literal.Number.Integer
-'-'           Operator
-'Process'     Name.Variable
+'032-Process' Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -5199,18 +5110,14 @@
 '             ' Text.Whitespace
 'PERFORM'     Keyword.Reserved
 ' '           Text.Whitespace
-'040'         Literal.Number.Integer
-'-'           Operator
-'Process-Yes-No-Value' Name.Variable
+'040-Process-Yes-No-Value' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
 '             ' Text.Whitespace
 'IF'          Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Switch-Is-Good' Name.Variable
+'88-Switch-Is-Good' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
@@ -5267,18 +5174,14 @@
 '             ' Text.Whitespace
 'PERFORM'     Keyword.Reserved
 ' '           Text.Whitespace
-'040'         Literal.Number.Integer
-'-'           Operator
-'Process-Yes-No-Value' Name.Variable
+'040-Process-Yes-No-Value' Name.Variable
 '\n'          Text.Whitespace
 
 'GC0410'      Comment
 '             ' Text.Whitespace
 'IF'          Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Switch-Is-Good' Name.Variable
+'88-Switch-Is-Good' Name.Variable
 '\n'          Text.Whitespace
 
 'GC0410'      Comment
@@ -5332,18 +5235,14 @@
 '             ' Text.Whitespace
 'PERFORM'     Keyword.Reserved
 ' '           Text.Whitespace
-'040'         Literal.Number.Integer
-'-'           Operator
-'Process-Yes-No-Value' Name.Variable
+'040-Process-Yes-No-Value' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
 '             ' Text.Whitespace
 'IF'          Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Switch-Is-Good' Name.Variable
+'88-Switch-Is-Good' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
@@ -5397,18 +5296,14 @@
 '             ' Text.Whitespace
 'PERFORM'     Keyword.Reserved
 ' '           Text.Whitespace
-'040'         Literal.Number.Integer
-'-'           Operator
-'Process-Yes-No-Value' Name.Variable
+'040-Process-Yes-No-Value' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
 '             ' Text.Whitespace
 'IF'          Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Switch-Is-Good' Name.Variable
+'88-Switch-Is-Good' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
@@ -5465,18 +5360,14 @@
 '             ' Text.Whitespace
 'PERFORM'     Keyword.Reserved
 ' '           Text.Whitespace
-'050'         Literal.Number.Integer
-'-'           Operator
-'Process-Yes-No-All' Name.Variable
+'050-Process-Yes-No-All' Name.Variable
 '\n'          Text.Whitespace
 
 'GC0410'      Comment
 '             ' Text.Whitespace
 'IF'          Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Switch-Is-Good' Name.Variable
+'88-Switch-Is-Good' Name.Variable
 '\n'          Text.Whitespace
 
 'GC0410'      Comment
@@ -5530,18 +5421,14 @@
 '             ' Text.Whitespace
 'PERFORM'     Keyword.Reserved
 ' '           Text.Whitespace
-'050'         Literal.Number.Integer
-'-'           Operator
-'Process-Yes-No-All' Name.Variable
+'050-Process-Yes-No-All' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
 '             ' Text.Whitespace
 'IF'          Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Switch-Is-Good' Name.Variable
+'88-Switch-Is-Good' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
@@ -5598,18 +5485,14 @@
 '             ' Text.Whitespace
 'PERFORM'     Keyword.Reserved
 ' '           Text.Whitespace
-'050'         Literal.Number.Integer
-'-'           Operator
-'Process-Yes-No-All' Name.Variable
+'050-Process-Yes-No-All' Name.Variable
 '\n'          Text.Whitespace
 
 'GC0410'      Comment
 '             ' Text.Whitespace
 'IF'          Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Switch-Is-Good' Name.Variable
+'88-Switch-Is-Good' Name.Variable
 '\n'          Text.Whitespace
 
 'GC0410'      Comment
@@ -5683,9 +5566,7 @@
 ' '           Text.Whitespace
 'SET'         Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Switch-Is-Bad' Name.Variable
+'88-Switch-Is-Bad' Name.Variable
 ' '           Text.Whitespace
 'TO'          Keyword.Pseudo
 ' '           Text.Whitespace
@@ -5699,9 +5580,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'039'         Literal.Number.Integer
-'-'           Operator
-'Done'        Name.Variable
+'039-Done'    Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -5715,9 +5594,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'040'         Literal.Number.Integer
-'-'           Operator
-'Process-Yes-No-Value' Name.Variable
+'040-Process-Yes-No-Value' Name.Variable
 ' '           Text.Whitespace
 'SECTION'     Keyword.Reserved
 '.'           Punctuation
@@ -5733,9 +5610,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'042'         Literal.Number.Integer
-'-'           Operator
-'Process'     Name.Variable
+'042-Process' Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -5836,9 +5711,7 @@
 ' '           Text.Whitespace
 'SET'         Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Switch-Is-Bad' Name.Variable
+'88-Switch-Is-Bad' Name.Variable
 ' '           Text.Whitespace
 'TO'          Keyword.Pseudo
 ' '           Text.Whitespace
@@ -5852,9 +5725,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'049'         Literal.Number.Integer
-'-'           Operator
-'Done'        Name.Variable
+'049-Done'    Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -5868,9 +5739,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'050'         Literal.Number.Integer
-'-'           Operator
-'Process-Yes-No-All' Name.Variable
+'050-Process-Yes-No-All' Name.Variable
 ' '           Text.Whitespace
 'SECTION'     Keyword.Reserved
 '.'           Punctuation
@@ -5886,9 +5755,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'052'         Literal.Number.Integer
-'-'           Operator
-'Process'     Name.Variable
+'052-Process' Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -5919,9 +5786,7 @@
 ' '           Text.Whitespace
 'PERFORM'     Keyword.Reserved
 ' '           Text.Whitespace
-'040'         Literal.Number.Integer
-'-'           Operator
-'Process-Yes-No-Value' Name.Variable
+'040-Process-Yes-No-Value' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
@@ -5934,9 +5799,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'059'         Literal.Number.Integer
-'-'           Operator
-'Done'        Name.Variable
+'059-Done'    Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -5950,9 +5813,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'060'         Literal.Number.Integer
-'-'           Operator
-'Process-Yes-No-Auto' Name.Variable
+'060-Process-Yes-No-Auto' Name.Variable
 ' '           Text.Whitespace
 'SECTION'     Keyword.Reserved
 '.'           Punctuation
@@ -5968,9 +5829,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'061'         Literal.Number.Integer
-'-'           Operator
-'Init'        Name.Variable
+'061-Init'    Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -5989,18 +5848,14 @@
 '         '   Text.Whitespace
 'PERFORM'     Keyword.Reserved
 ' '           Text.Whitespace
-'070'         Literal.Number.Integer
-'-'           Operator
-'Find-LINKAGE-SECTION' Name.Variable
+'070-Find-LINKAGE-SECTION' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
 '         '   Text.Whitespace
 'IF'          Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Compile-As-Subpgm' Name.Variable
+'88-Compile-As-Subpgm' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
@@ -6033,9 +5888,7 @@
 ' '           Text.Whitespace
 'PERFORM'     Keyword.Reserved
 ' '           Text.Whitespace
-'040'         Literal.Number.Integer
-'-'           Operator
-'Process-Yes-No-Value' Name.Variable
+'040-Process-Yes-No-Value' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
@@ -6048,9 +5901,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'070'         Literal.Number.Integer
-'-'           Operator
-'Find-LINKAGE-SECTION' Name.Variable
+'070-Find-LINKAGE-SECTION' Name.Variable
 ' '           Text.Whitespace
 'SECTION'     Keyword.Reserved
 '.'           Punctuation
@@ -6066,9 +5917,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'071'         Literal.Number.Integer
-'-'           Operator
-'Init'        Name.Variable
+'071-Init'    Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -6085,9 +5934,7 @@
 '     '       Text.Whitespace
 'SET'         Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Compile-As-Mainpgm' Name.Variable
+'88-Compile-As-Mainpgm' Name.Variable
 ' '           Text.Whitespace
 'TO'          Keyword.Pseudo
 ' '           Text.Whitespace
@@ -6095,9 +5942,7 @@
 ' '           Text.Whitespace
 'SET'         Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'More-To-1st-Prog' Name.Variable
+'88-More-To-1st-Prog' Name.Variable
 '   '         Text.Whitespace
 'TO'          Keyword.Pseudo
 ' '           Text.Whitespace
@@ -6107,10 +5952,7 @@
 ' '           Text.Whitespace
 'UNTIL'       Keyword.Pseudo
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'1'           Literal.Number.Integer
-'st-Prog-Complete' Name.Variable
+'88-1st-Prog-Complete' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
@@ -6155,19 +5997,14 @@
 ' '           Text.Whitespace
 'IF'          Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Source-Rec-Ident' Name.Variable
+'88-Source-Rec-Ident' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
 '             ' Text.Whitespace
 'SET'         Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'1'           Literal.Number.Integer
-'st-Prog-Complete' Name.Variable
+'88-1st-Prog-Complete' Name.Variable
 ' '           Text.Whitespace
 'TO'          Keyword.Pseudo
 ' '           Text.Whitespace
@@ -6183,9 +6020,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'072'         Literal.Number.Integer
-'-'           Operator
-'Process-Source' Name.Variable
+'072-Process-Source' Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -6193,9 +6028,7 @@
 '     '       Text.Whitespace
 'SET'         Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Source-Rec-IgnoCOB-COLOR-RED' Name.Variable
+'88-Source-Rec-IgnoCOB-COLOR-RED' Name.Variable
 ' '           Text.Whitespace
 'TO'          Keyword.Pseudo
 ' '           Text.Whitespace
@@ -6205,18 +6038,14 @@
 ' '           Text.Whitespace
 'UNTIL'       Keyword.Pseudo
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Source-Rec-Linkage' Name.Variable
+'88-Source-Rec-Linkage' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
 '                ' Text.Whitespace
 'OR'          Operator.Word
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Source-Rec-Ident' Name.Variable
+'88-Source-Rec-Ident' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
@@ -6270,18 +6099,14 @@
 '     '       Text.Whitespace
 'IF'          Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Source-Rec-Linkage' Name.Variable
+'88-Source-Rec-Linkage' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
 '         '   Text.Whitespace
 'SET'         Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Compile-As-Subpgm' Name.Variable
+'88-Compile-As-Subpgm' Name.Variable
 ' '           Text.Whitespace
 'TO'          Keyword.Pseudo
 ' '           Text.Whitespace
@@ -6295,9 +6120,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'079'         Literal.Number.Integer
-'-'           Operator
-'Done'        Name.Variable
+'079-Done'    Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -6311,9 +6134,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'100'         Literal.Number.Integer
-'-'           Operator
-'Initialization' Name.Variable
+'100-Initialization' Name.Variable
 ' '           Text.Whitespace
 'SECTION'     Keyword.Reserved
 '.'           Punctuation
@@ -6331,9 +6152,7 @@
 
 'GC0909'      Comment
 ' '           Text.Whitespace
-'101'         Literal.Number.Integer
-'-'           Operator
-'Determine-OS-Type' Name.Variable
+'101-Determine-OS-Type' Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -6796,9 +6615,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'102'         Literal.Number.Integer
-'-'           Operator
-'Set-Environment-Vars' Name.Variable
+'102-Set-Environment-Vars' Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -6833,9 +6650,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'103'         Literal.Number.Integer
-'-'           Operator
-'Generate-Cobc-Output-Fn' Name.Variable
+'103-Generate-Cobc-Output-Fn' Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -6910,9 +6725,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'104'         Literal.Number.Integer
-'-'           Operator
-'Generate-Banner-Line-Info' Name.Variable
+'104-Generate-Banner-Line-Info' Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -6964,9 +6777,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'105'         Literal.Number.Integer
-'-'           Operator
-'Establish-Switch-Settings' Name.Variable
+'105-Establish-Switch-Settings' Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -7179,9 +6990,7 @@
 ' '           Text.Whitespace
 'PERFORM'     Keyword.Reserved
 ' '           Text.Whitespace
-'900'         Literal.Number.Integer
-'-'           Operator
-'Terminate'   Name.Variable
+'900-Terminate' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
@@ -7190,9 +6999,7 @@
 ' '           Text.Whitespace
 'PERFORM'     Keyword.Reserved
 ' '           Text.Whitespace
-'010'         Literal.Number.Integer
-'-'           Operator
-'Parse-Args'  Name.Variable
+'010-Parse-Args' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
@@ -7230,18 +7037,14 @@
 '         '   Text.Whitespace
 'PERFORM'     Keyword.Reserved
 ' '           Text.Whitespace
-'070'         Literal.Number.Integer
-'-'           Operator
-'Find-LINKAGE-SECTION' Name.Variable
+'070-Find-LINKAGE-SECTION' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
 '         '   Text.Whitespace
 'IF'          Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Compile-As-Subpgm' Name.Variable
+'88-Compile-As-Subpgm' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
@@ -7310,9 +7113,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'106'         Literal.Number.Integer
-'-'           Operator
-'Determine-Folder-Path' Name.Variable
+'106-Determine-Folder-Path' Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -7606,9 +7407,7 @@
 
 'GC0909'      Comment
 ' '           Text.Whitespace
-'107'         Literal.Number.Integer
-'-'           Operator
-'Other'       Name.Variable
+'107-Other'   Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -7677,9 +7476,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'109'         Literal.Number.Integer
-'-'           Operator
-'Done'        Name.Variable
+'109-Done'    Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -7693,9 +7490,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'200'         Literal.Number.Integer
-'-'           Operator
-'Let-User-Set-Switches' Name.Variable
+'200-Let-User-Set-Switches' Name.Variable
 ' '           Text.Whitespace
 'SECTION'     Keyword.Reserved
 '.'           Punctuation
@@ -7713,9 +7508,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'201'         Literal.Number.Integer
-'-'           Operator
-'Init'        Name.Variable
+'201-Init'    Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -7723,9 +7516,7 @@
 '     '       Text.Whitespace
 'SET'         Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Switch-Changes' Name.Variable
+'88-Switch-Changes' Name.Variable
 ' '           Text.Whitespace
 'TO'          Keyword.Pseudo
 ' '           Text.Whitespace
@@ -7737,9 +7528,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'202'         Literal.Number.Integer
-'-'           Operator
-'Show-And-Change-Switches' Name.Variable
+'202-Show-And-Change-Switches' Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -7749,9 +7538,7 @@
 ' '           Text.Whitespace
 'UNTIL'       Keyword.Pseudo
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'No-Switch-Changes' Name.Variable
+'88-No-Switch-Changes' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
@@ -8204,9 +7991,7 @@
 '                     ' Text.Whitespace
 'PERFORM'     Keyword.Reserved
 ' '           Text.Whitespace
-'900'         Literal.Number.Integer
-'-'           Operator
-'Terminate'   Name.Variable
+'900-Terminate' Name.Variable
 '\n'          Text.Whitespace
 
 'GC0310'      Comment
@@ -8437,9 +8222,7 @@
 ' '           Text.Whitespace
 'SET'         Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'No-Switch-Changes' Name.Variable
+'88-No-Switch-Changes' Name.Variable
 ' '           Text.Whitespace
 'TO'          Keyword.Pseudo
 ' '           Text.Whitespace
@@ -8455,9 +8238,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'209'         Literal.Number.Integer
-'-'           Operator
-'Done'        Name.Variable
+'209-Done'    Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -8471,9 +8252,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'210'         Literal.Number.Integer
-'-'           Operator
-'Run-Compiler' Name.Variable
+'210-Run-Compiler' Name.Variable
 ' '           Text.Whitespace
 'SECTION'     Keyword.Reserved
 '.'           Punctuation
@@ -8489,9 +8268,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'211'         Literal.Number.Integer
-'-'           Operator
-'Init'        Name.Variable
+'211-Init'    Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -8677,9 +8454,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'212'         Literal.Number.Integer
-'-'           Operator
-'Build-Compile-Command' Name.Variable
+'212-Build-Compile-Command' Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -9081,9 +8856,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'213'         Literal.Number.Integer
-'-'           Operator
-'Run-Compiler' Name.Variable
+'213-Run-Compiler' Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -9116,9 +8889,7 @@
 '     '       Text.Whitespace
 'SET'         Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Output-File-Avail' Name.Variable
+'88-Output-File-Avail' Name.Variable
 ' '           Text.Whitespace
 'TO'          Keyword.Pseudo
 ' '           Text.Whitespace
@@ -9210,9 +8981,7 @@
 '         '   Text.Whitespace
 'SET'         Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Compile-OK'  Name.Variable
+'88-Compile-OK' Name.Variable
 ' '           Text.Whitespace
 'TO'          Keyword.Pseudo
 ' '           Text.Whitespace
@@ -9228,9 +8997,7 @@
 '         '   Text.Whitespace
 'SET'         Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Compile-Failed' Name.Variable
+'88-Compile-Failed' Name.Variable
 ' '           Text.Whitespace
 'TO'          Keyword.Pseudo
 ' '           Text.Whitespace
@@ -9246,9 +9013,7 @@
 '     '       Text.Whitespace
 'IF'          Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Compile-OK'  Name.Variable
+'88-Compile-OK' Name.Variable
 '\n'          Text.Whitespace
 
 'GC0909'      Comment
@@ -9292,9 +9057,7 @@
 '                 ' Text.Whitespace
 'SET'         Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Compile-OK-Warn' Name.Variable
+'88-Compile-OK-Warn' Name.Variable
 ' '           Text.Whitespace
 'TO'          Keyword.Pseudo
 ' '           Text.Whitespace
@@ -9333,9 +9096,7 @@
 '     '       Text.Whitespace
 'IF'          Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Compile-OK'  Name.Variable
+'88-Compile-OK' Name.Variable
 '\n'          Text.Whitespace
 
 'GC0909'      Comment
@@ -9395,9 +9156,7 @@
 '         '   Text.Whitespace
 'SET'         Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Complete'    Name.Variable
+'88-Complete' Name.Variable
 ' '           Text.Whitespace
 'TO'          Keyword.Pseudo
 ' '           Text.Whitespace
@@ -9425,9 +9184,7 @@
 '         '   Text.Whitespace
 'IF'          Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Compile-OK-Warn' Name.Variable
+'88-Compile-OK-Warn' Name.Variable
 '\n'          Text.Whitespace
 
 'GC0909'      Comment
@@ -9481,9 +9238,7 @@
 '         '   Text.Whitespace
 'SET'         Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Compile-Failed' Name.Variable
+'88-Compile-Failed' Name.Variable
 ' '           Text.Whitespace
 'TO'          Keyword.Pseudo
 ' '           Text.Whitespace
@@ -9494,9 +9249,7 @@
 '         '   Text.Whitespace
 'SET'         Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Complete'    Name.Variable
+'88-Complete' Name.Variable
 ' '           Text.Whitespace
 'TO'          Keyword.Pseudo
 ' '           Text.Whitespace
@@ -9661,9 +9414,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'219'         Literal.Number.Integer
-'-'           Operator
-'Done'        Name.Variable
+'219-Done'    Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -9671,18 +9422,14 @@
 '     '       Text.Whitespace
 'IF'          Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Compile-Failed' Name.Variable
+'88-Compile-Failed' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
 '         '   Text.Whitespace
 'PERFORM'     Keyword.Reserved
 ' '           Text.Whitespace
-'900'         Literal.Number.Integer
-'-'           Operator
-'Terminate'   Name.Variable
+'900-Terminate' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
@@ -9695,9 +9442,7 @@
 
 'GC0410'      Comment
 ' '           Text.Whitespace
-'220'         Literal.Number.Integer
-'-'           Operator
-'Make-Listing' Name.Variable
+'220-Make-Listing' Name.Variable
 ' '           Text.Whitespace
 'SECTION'     Keyword.Reserved
 '.'           Punctuation
@@ -9714,9 +9459,7 @@
 
 'GC0410'      Comment
 ' '           Text.Whitespace
-'221'         Literal.Number.Integer
-'-'           Operator
-'Init'        Name.Variable
+'221-Init'    Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -9796,9 +9539,7 @@
 
 'GC0410'      Comment
 ' '           Text.Whitespace
-'213'         Literal.Number.Integer
-'-'           Operator
-'Run-OCXref'  Name.Variable
+'213-Run-OCXref' Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -10065,9 +9806,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'230'         Literal.Number.Integer
-'-'           Operator
-'Run-Program' Name.Variable
+'230-Run-Program' Name.Variable
 ' '           Text.Whitespace
 'SECTION'     Keyword.Reserved
 '.'           Punctuation
@@ -10083,9 +9822,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'232'         Literal.Number.Integer
-'-'           Operator
-'Build-Command' Name.Variable
+'232-Build-Command' Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -10704,9 +10441,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'233'         Literal.Number.Integer
-'-'           Operator
-'Run-Program' Name.Variable
+'233-Run-Program' Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -10746,9 +10481,7 @@
 ' '           Text.Whitespace
 'PERFORM'     Keyword.Reserved
 ' '           Text.Whitespace
-'900'         Literal.Number.Integer
-'-'           Operator
-'Terminate'   Name.Variable
+'900-Terminate' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
@@ -10760,9 +10493,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'239'         Literal.Number.Integer
-'-'           Operator
-'Done'        Name.Variable
+'239-Done'    Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -10776,9 +10507,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'900'         Literal.Number.Integer
-'-'           Operator
-'Terminate'   Name.Variable
+'900-Terminate' Name.Variable
 ' '           Text.Whitespace
 'SECTION'     Keyword.Reserved
 '.'           Punctuation
@@ -10794,9 +10523,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'901'         Literal.Number.Integer
-'-'           Operator
-'Display-Message' Name.Variable
+'901-Display-Message' Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -10862,9 +10589,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'909'         Literal.Number.Integer
-'-'           Operator
-'Done'        Name.Variable
+'909-Done'    Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -11011,9 +10736,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'000'         Literal.Number.Integer
-'-'           Operator
-'Main'        Name.Variable
+'000-Main'    Name.Variable
 ' '           Text.Whitespace
 'SECTION'     Keyword.Reserved
 '.'           Punctuation
@@ -11021,9 +10744,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'010'         Literal.Number.Integer
-'-'           Operator
-'Get-TEMP-Var' Name.Variable
+'010-Get-TEMP-Var' Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -11370,9 +11091,7 @@
 '      '      Comment
 '        '    Text.Whitespace
 '88 '         Literal.Number.Integer
-'88'          Literal.Number.Integer
-'-'           Operator
-'Skipping-SPACE' Name.Variable
+'88-Skipping-SPACE' Name.Variable
 '     '       Text.Whitespace
 'VALUE '      Keyword.Pseudo
 "'Y'"         Literal.String.Single
@@ -11382,9 +11101,7 @@
 '      '      Comment
 '        '    Text.Whitespace
 '88 '         Literal.Number.Integer
-'88'          Literal.Number.Integer
-'-'           Operator
-'Not-Skipping-SPACE' Name.Variable
+'88-Not-Skipping-SPACE' Name.Variable
 ' '           Text.Whitespace
 'VALUE '      Keyword.Pseudo
 "'N'"         Literal.String.Single
@@ -11460,9 +11177,7 @@
 '      '      Comment
 '     '       Text.Whitespace
 '88 '         Literal.Number.Integer
-'88'          Literal.Number.Integer
-'-'           Operator
-'A2-LINKAGE-SECTION' Name.Variable
+'88-A2-LINKAGE-SECTION' Name.Variable
 '         '   Text.Whitespace
 'VALUE '      Keyword.Pseudo
 "'L'"         Literal.String.Single
@@ -11472,9 +11187,7 @@
 '      '      Comment
 '     '       Text.Whitespace
 '88 '         Literal.Number.Integer
-'88'          Literal.Number.Integer
-'-'           Operator
-'A2-IDENTIFICATION-DIVISION' Name.Variable
+'88-A2-IDENTIFICATION-DIVISION' Name.Variable
 ' '           Text.Whitespace
 'VALUE '      Keyword.Pseudo
 "'I'"         Literal.String.Single
@@ -11484,9 +11197,7 @@
 '      '      Comment
 '     '       Text.Whitespace
 '88 '         Literal.Number.Integer
-'88'          Literal.Number.Integer
-'-'           Operator
-'A2-Nothing-Special' Name.Variable
+'88-A2-Nothing-Special' Name.Variable
 '         '   Text.Whitespace
 'VALUE '      Keyword.Pseudo
 "' '"         Literal.String.Single
@@ -11510,9 +11221,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'000'         Literal.Number.Integer
-'-'           Operator
-'Main'        Name.Variable
+'000-Main'    Name.Variable
 ' '           Text.Whitespace
 'SECTION'     Keyword.Reserved
 '.'           Punctuation
@@ -11522,9 +11231,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'010'         Literal.Number.Integer
-'-'           Operator
-'Initialize'  Name.Variable
+'010-Initialize' Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -11532,9 +11239,7 @@
 '     '       Text.Whitespace
 'SET'         Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'A2-Nothing-Special' Name.Variable
+'88-A2-Nothing-Special' Name.Variable
 ' '           Text.Whitespace
 'TO'          Keyword.Pseudo
 ' '           Text.Whitespace
@@ -11565,9 +11270,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'020'         Literal.Number.Integer
-'-'           Operator
-'Compress-Multiple-SPACES' Name.Variable
+'020-Compress-Multiple-SPACES' Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -11575,9 +11278,7 @@
 '     '       Text.Whitespace
 'SET'         Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Not-Skipping-SPACE' Name.Variable
+'88-Not-Skipping-SPACE' Name.Variable
 ' '           Text.Whitespace
 'TO'          Keyword.Pseudo
 ' '           Text.Whitespace
@@ -11637,9 +11338,7 @@
 ' '           Text.Whitespace
 'IF'          Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Not-Skipping-SPACE' Name.Variable
+'88-Not-Skipping-SPACE' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
@@ -11678,9 +11377,7 @@
 '                 ' Text.Whitespace
 'SET'         Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Skipping-SPACE' Name.Variable
+'88-Skipping-SPACE' Name.Variable
 ' '           Text.Whitespace
 'TO'          Keyword.Pseudo
 ' '           Text.Whitespace
@@ -11692,9 +11389,7 @@
 ' '           Text.Whitespace
 'SET'         Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'Not-Skipping-SPACE' Name.Variable
+'88-Not-Skipping-SPACE' Name.Variable
 ' '           Text.Whitespace
 'TO'          Keyword.Pseudo
 ' '           Text.Whitespace
@@ -11739,9 +11434,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'030'         Literal.Number.Integer
-'-'           Operator
-'Scan-Compressed-Src' Name.Variable
+'030-Scan-Compressed-Src' Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -11854,9 +11547,7 @@
 '                     ' Text.Whitespace
 'SET'         Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'A2-LINKAGE-SECTION' Name.Variable
+'88-A2-LINKAGE-SECTION' Name.Variable
 ' '           Text.Whitespace
 'TO'          Keyword.Pseudo
 ' '           Text.Whitespace
@@ -11919,9 +11610,7 @@
 '                     ' Text.Whitespace
 'SET'         Keyword.Reserved
 ' '           Text.Whitespace
-'88'          Literal.Number.Integer
-'-'           Operator
-'A2-IDENTIFICATION-DIVISION' Name.Variable
+'88-A2-IDENTIFICATION-DIVISION' Name.Variable
 ' '           Text.Whitespace
 'TO'          Keyword.Pseudo
 ' '           Text.Whitespace
@@ -11941,9 +11630,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'099'         Literal.Number.Integer
-'-'           Operator
-'Never-Found-Either-One' Name.Variable
+'099-Never-Found-Either-One' Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -20768,9 +20455,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'000'         Literal.Number.Integer
-'-'           Operator
-'Main'        Name.Variable
+'000-Main'    Name.Variable
 ' '           Text.Whitespace
 'SECTION'     Keyword.Reserved
 '.'           Punctuation
@@ -20778,9 +20463,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'001'         Literal.Number.Integer
-'-'           Operator
-'Init'        Name.Variable
+'001-Init'    Name.Variable
 '.'           Punctuation
 '\n'          Text.Whitespace
 
@@ -20788,18 +20471,14 @@
 '     '       Text.Whitespace
 'PERFORM'     Keyword.Reserved
 ' '           Text.Whitespace
-'100'         Literal.Number.Integer
-'-'           Operator
-'Initialization' Name.Variable
+'100-Initialization' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
 '     '       Text.Whitespace
 'PERFORM'     Keyword.Reserved
 ' '           Text.Whitespace
-'200'         Literal.Number.Integer
-'-'           Operator
-'Execute-cobc' Name.Variable
+'200-Execute-cobc' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
@@ -20824,9 +20503,7 @@
 ' '           Text.Whitespace
 'PERFORM'     Keyword.Reserved
 ' '           Text.Whitespace
-'500'         Literal.Number.Integer
-'-'           Operator
-'Produce-Source-Listing' Name.Variable
+'500-Produce-Source-Listing' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
@@ -20872,9 +20549,7 @@
 ' '           Text.Whitespace
 'PROCEDURE '  Keyword.Reserved
 ' '           Text.Whitespace
-'300'         Literal.Number.Integer
-'-'           Operator
-'Tokenize-Source' Name.Variable
+'300-Tokenize-Source' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
@@ -20883,9 +20558,7 @@
 ' '           Text.Whitespace
 'PROCEDURE'   Keyword.Reserved
 ' '           Text.Whitespace
-'400'         Literal.Number.Integer
-'-'           Operator
-'Produce-Xref-Listing' Name.Variable
+'400-Produce-Xref-Listing' Name.Variable
 '\n'          Text.Whitespace
 
 '      '      Comment
@@ -20907,9 +20580,7 @@
 
 '      '      Comment
 ' '           Text.Whitespace
-'100'         Literal.Number.Integer
-'-'           Operator
-'Initialization' Name.Variable
+'100-Initialization' Name.Variable
 ' '           Text.Whitespace
 'SECTION'     Keyword.Reserved
 '.'           Punctuation
