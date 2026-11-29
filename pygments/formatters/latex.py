@@ -41,7 +41,7 @@ def escape_tex(text, commandprefix):
 
 
 DOC_TEMPLATE = r'''
-\documentclass{%(docclass)s}
+\documentclass%(docclassoptions)s{%(docclass)s}
 \usepackage{fancyvrb}
 \usepackage{color}
 \usepackage[%(encoding)s]{inputenc}
@@ -194,6 +194,12 @@ class LatexFormatter(Formatter):
         If the `full` option is enabled, this is the document class to use
         (default: ``'article'``).
 
+    `docclassoptions`
+        If the `full` option is enabled, comma-separated options for the
+        document class, e.g. ``'12pt,a4paper'`` (default: ``''``).
+
+        .. versionadded:: 2.22
+
     `preamble`
         If the `full` option is enabled, this can be further preamble commands,
         e.g. ``\usepackage`` (default: ``''``).
@@ -257,6 +263,7 @@ class LatexFormatter(Formatter):
         Formatter.__init__(self, **options)
         self.nowrap = get_bool_opt(options, 'nowrap', False)
         self.docclass = options.get('docclass', 'article')
+        self.docclassoptions = options.get('docclassoptions', '')
         self.preamble = options.get('preamble', '')
         self.linenos = get_bool_opt(options, 'linenos', False)
         self.linenostart = abs(get_int_opt(options, 'linenostart', 1))
@@ -427,6 +434,8 @@ class LatexFormatter(Formatter):
             }.get(encoding.replace('-', '_'), encoding)
             realoutfile.write(DOC_TEMPLATE %
                 dict(docclass  = self.docclass,
+                     docclassoptions = (f'[{self.docclassoptions}]'
+                                        if self.docclassoptions else ''),
                      preamble  = self.preamble,
                      title     = self.title,
                      encoding  = encoding,
