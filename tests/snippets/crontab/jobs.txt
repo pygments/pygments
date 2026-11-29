@@ -1,0 +1,129 @@
+# User and system crontab structures. The username is part of the command.
+
+---input---
+# Daily backup
+SHELL = /bin/sh
+MAILTO="ops@example.invalid" # part of the value
+*/15 8-18/2 * JAN,MAR MON-FRI /usr/local/bin/backup --quiet
+@reboot /usr/local/bin/start
+@daily root /usr/local/bin/system-job
+0 0 1 * * root printf hello%first line%second line
+-~ 0 * * * printf 'quoted%input'
+0 0 * * * printf \%s value
+0 0 * * * echo \\%stdin
+# Still a comment
+
+---tokens---
+'# Daily backup' Comment.Single
+'\n'          Text.Whitespace
+
+'SHELL'       Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'/bin/sh'     Literal.String
+'\n'          Text.Whitespace
+
+'MAILTO'      Name.Variable
+'='           Operator
+'"ops@example.invalid" # part of the value' Literal.String
+'\n'          Text.Whitespace
+
+'*/'          Operator
+'15'          Literal.Number.Integer
+' '           Text.Whitespace
+'8'           Literal.Number.Integer
+'-'           Operator
+'18'          Literal.Number.Integer
+'/'           Operator
+'2'           Literal.Number.Integer
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'JAN'         Name.Constant
+','           Punctuation
+'MAR'         Name.Constant
+' '           Text.Whitespace
+'MON'         Name.Constant
+'-'           Operator
+'FRI'         Name.Constant
+' '           Text.Whitespace
+'/usr/local/bin/backup --quiet' Literal.String
+'\n'          Text.Whitespace
+
+'@reboot'     Keyword
+' '           Text.Whitespace
+'/usr/local/bin/start' Literal.String
+'\n'          Text.Whitespace
+
+'@daily'      Keyword
+' '           Text.Whitespace
+'root /usr/local/bin/system-job' Literal.String
+'\n'          Text.Whitespace
+
+'0'           Literal.Number.Integer
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'root printf hello' Literal.String
+'%'           Punctuation
+'first line'  Literal.String.Other
+'%'           Punctuation
+'second line' Literal.String.Other
+'\n'          Text.Whitespace
+
+'-'           Operator
+'~'           Operator
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+"printf 'quoted" Literal.String
+'%'           Punctuation
+"input'"      Literal.String.Other
+'\n'          Text.Whitespace
+
+'0'           Literal.Number.Integer
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'printf '     Literal.String
+'\\%'         Literal.String.Escape
+'s value'     Literal.String
+'\n'          Text.Whitespace
+
+'0'           Literal.Number.Integer
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'echo '       Literal.String
+'\\\\'        Literal.String.Escape
+'%'           Punctuation
+'stdin'       Literal.String.Other
+'\n'          Text.Whitespace
+
+'# Still a comment' Comment.Single
+'\n'          Text.Whitespace
