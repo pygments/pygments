@@ -7,6 +7,9 @@ Version 2.22.0
 --------------
 (not released yet)
 
+- LaTeX formatter: load style definitions safely when percent is not a comment
+  character, and restore its original category code (#1052).
+
 Version 2.21.0
 ---------------
 (released August 17th, 2026)
