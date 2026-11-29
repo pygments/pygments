@@ -409,6 +409,8 @@ class RubyConsoleLexer(Lexer):
     _example = 'rbcon/console'
 
     _prompt_re = re.compile(r'irb\([a-zA-Z_]\w*\):\d{3}:\d+[>*"\'] '
+                            r'|(?:[a-z][\w-]*-)?[0-9]+(?:\.[0-9]+)+'
+                            r'(?:-[\w.-]+)?(?:@[\w.-]+)? :[0-9]+[ \"\'?]> '
                             r'|>> |\?> ')
 
     def get_tokens_unprocessed(self, text):
