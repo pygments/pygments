@@ -185,6 +185,19 @@ def test_get_lexers():
         raise Exception
 
 
+@pytest.mark.parametrize('mimetype', ['application/yaml', 'text/x-yaml'])
+def test_get_yaml_lexer_for_mimetype(mimetype):
+    assert isinstance(lexers.get_lexer_for_mimetype(mimetype), lexers.YamlLexer)
+
+
+@pytest.mark.parametrize('mimetype', ['application/yaml', 'application/vnd.example+yaml'])
+def test_http_yaml_body(mimetype):
+    body = 'answer: 42\n'
+    response = f'HTTP/1.1 200 OK\nContent-Type: {mimetype}\n\n{body}'
+    expected = list(lexers.YamlLexer().get_tokens(body))
+    assert list(lexers.HttpLexer().get_tokens(response))[-len(expected):] == expected
+
+
 @pytest.mark.parametrize('cls', [getattr(formatters, name)
                                  for name in formatters.FORMATTERS])
 def test_formatter_public_api(cls):

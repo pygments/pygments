@@ -37,7 +37,7 @@ class YamlLexer(ExtendedRegexLexer):
     url = 'http://yaml.org/'
     aliases = ['yaml', 'yml']
     filenames = ['*.yaml', '*.yml']
-    mimetypes = ['text/x-yaml']
+    mimetypes = ['text/x-yaml', 'application/yaml']
     version_added = '0.11'
 
     def something(token_class):
