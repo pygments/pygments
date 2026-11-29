@@ -1,0 +1,261 @@
+---input---
+actor \nodoc\ Main
+class\nodoc\iso _TestAdd is UnitTest
+fun\inline(500), nodoc\ ref refuel() => None
+fun refuel() => None
+fun \one /* \\ /* nested */ */, // \
+  two(0Xf_f), three(0B10), four('\\')\ @entry() => None
+struct \packed\ @Point
+if \likely\ true then None end
+'a'; if \likely\ 'b' then None end
+"\\"; if \likely\ true then None end
+""" \nodoc\ """
+"""ends in a quote""""; if \likely\ true then None end
+classify(functor)
+let if' = true
+if \likely\ if' then None end
+
+class /* prefix */ \Mark_2'\ _T
+(if', and', true')
+
+
+---tokens---
+'actor'       Keyword
+' '           Text
+'\\'          Punctuation
+'nodoc'       Name.Decorator
+'\\'          Punctuation
+' '           Text
+'Main'        Name.Class
+'\n'          Text
+
+'class'       Keyword
+'\\'          Punctuation
+'nodoc'       Name.Decorator
+'\\'          Punctuation
+'iso'         Keyword
+' '           Text
+'_TestAdd'    Name.Class
+' '           Text
+'is'          Operator.Word
+' '           Text
+'UnitTest'    Name.Type
+'\n'          Text
+
+'fun'         Keyword
+'\\'          Punctuation
+'inline'      Name.Decorator
+'('           Punctuation
+'500'         Literal.Number.Integer
+')'           Punctuation
+','           Punctuation
+' '           Text
+'nodoc'       Name.Decorator
+'\\'          Punctuation
+' '           Text
+'ref'         Keyword
+' '           Text
+'refuel'      Name.Function
+'('           Punctuation
+')'           Punctuation
+' '           Text
+'=>'          Punctuation
+' '           Text
+'None'        Name.Builtin.Type
+'\n'          Text
+
+'fun'         Keyword
+' '           Text
+'refuel'      Name.Function
+'('           Punctuation
+')'           Punctuation
+' '           Text
+'=>'          Punctuation
+' '           Text
+'None'        Name.Builtin.Type
+'\n'          Text
+
+'fun'         Keyword
+' '           Text
+'\\'          Punctuation
+'one'         Name.Decorator
+' '           Text
+'/*'          Comment.Multiline
+' \\\\ '      Comment.Multiline
+'/*'          Comment.Multiline
+' nested '    Comment.Multiline
+'*/'          Comment.Multiline
+' '           Comment.Multiline
+'*/'          Comment.Multiline
+','           Punctuation
+' '           Text
+'// \\\n'     Comment.Single
+
+'  '          Text
+'two'         Name.Decorator
+'('           Punctuation
+'0Xf_f'       Literal.Number.Hex
+')'           Punctuation
+','           Punctuation
+' '           Text
+'three'       Name.Decorator
+'('           Punctuation
+'0B10'        Literal.Number.Bin
+')'           Punctuation
+','           Punctuation
+' '           Text
+'four'        Name.Decorator
+'('           Punctuation
+"'\\\\'"      Literal.String.Char
+')'           Punctuation
+'\\'          Punctuation
+' '           Text
+'@'           Punctuation
+'entry'       Name.Function
+'('           Punctuation
+')'           Punctuation
+' '           Text
+'=>'          Punctuation
+' '           Text
+'None'        Name.Builtin.Type
+'\n'          Text
+
+'struct'      Keyword
+' '           Text
+'\\'          Punctuation
+'packed'      Name.Decorator
+'\\'          Punctuation
+' '           Text
+'@'           Punctuation
+'Point'       Name.Class
+'\n'          Text
+
+'if'          Keyword
+' '           Text
+'\\'          Punctuation
+'likely'      Name.Decorator
+'\\'          Punctuation
+' '           Text
+'true'        Name.Builtin
+' '           Text
+'then'        Keyword
+' '           Text
+'None'        Name.Builtin.Type
+' '           Text
+'end'         Keyword
+'\n'          Text
+
+"'a'"         Literal.String.Char
+';'           Punctuation
+' '           Text
+'if'          Keyword
+' '           Text
+'\\'          Punctuation
+'likely'      Name.Decorator
+'\\'          Punctuation
+' '           Text
+"'b'"         Literal.String.Char
+' '           Text
+'then'        Keyword
+' '           Text
+'None'        Name.Builtin.Type
+' '           Text
+'end'         Keyword
+'\n'          Text
+
+'"'           Literal.String
+'\\\\'        Literal.String
+'"'           Literal.String
+';'           Punctuation
+' '           Text
+'if'          Keyword
+' '           Text
+'\\'          Punctuation
+'likely'      Name.Decorator
+'\\'          Punctuation
+' '           Text
+'true'        Name.Builtin
+' '           Text
+'then'        Keyword
+' '           Text
+'None'        Name.Builtin.Type
+' '           Text
+'end'         Keyword
+'\n'          Text
+
+'""" \\nodoc\\ """' Literal.String.Doc
+'\n'          Text
+
+'"""ends in a quote""""' Literal.String.Doc
+';'           Punctuation
+' '           Text
+'if'          Keyword
+' '           Text
+'\\'          Punctuation
+'likely'      Name.Decorator
+'\\'          Punctuation
+' '           Text
+'true'        Name.Builtin
+' '           Text
+'then'        Keyword
+' '           Text
+'None'        Name.Builtin.Type
+' '           Text
+'end'         Keyword
+'\n'          Text
+
+'classify'    Name
+'('           Punctuation
+'functor'     Name
+')'           Punctuation
+'\n'          Text
+
+'let'         Keyword
+' '           Text
+"if'"         Name
+' '           Text
+'='           Operator
+' '           Text
+'true'        Name.Builtin
+'\n'          Text
+
+'if'          Keyword
+' '           Text
+'\\'          Punctuation
+'likely'      Name.Decorator
+'\\'          Punctuation
+' '           Text
+"if'"         Name
+' '           Text
+'then'        Keyword
+' '           Text
+'None'        Name.Builtin.Type
+' '           Text
+'end'         Keyword
+'\n'          Text
+
+'\n'          Text
+
+'class'       Keyword
+' '           Text
+'/*'          Comment.Multiline
+' prefix '    Comment.Multiline
+'*/'          Comment.Multiline
+' '           Text
+'\\'          Punctuation
+"Mark_2'"     Name.Decorator
+'\\'          Punctuation
+' '           Text
+'_T'          Name.Class
+'\n'          Text
+
+'('           Punctuation
+"if'"         Name
+','           Punctuation
+' '           Text
+"and'"        Name
+','           Punctuation
+' '           Text
+"true'"       Name
+')'           Punctuation
+'\n'          Text
