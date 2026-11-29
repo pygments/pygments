@@ -14,7 +14,7 @@ from pygments.lexer import Lexer, RegexLexer, do_insertions, bygroups, \
     include, default, this, using, words, line_re
 from pygments.token import Punctuation, Whitespace, \
     Text, Comment, Operator, Keyword, Name, String, Number, Generic
-from pygments.util import shebang_matches
+from pygments.util import shebang_matches, OptionError
 
 __all__ = ['BashLexer', 'BashSessionLexer', 'TcshLexer', 'BatchLexer',
            'SlurmBashLexer', 'MSDOSSessionLexer', 'PowerShellLexer',
@@ -158,6 +158,11 @@ class ShellSessionBaseLexer(Lexer):
     _bare_continuation = False
     _venv = re.compile(r'^(\([^)]*\))(\s*)')
 
+    def _get_prompt(self, line):
+        match = self._ps1rgx.match(line)
+        if match:
+            return match.group(1), match.group(2)
+
     def get_tokens_unprocessed(self, text):
         innerlexer = self._innerLexerCls(**self.options)
 
@@ -180,8 +185,8 @@ class ShellSessionBaseLexer(Lexer):
                                        [(0, Text, venv_whitespace)]))
                 line = line[venv_match.end():]
 
-            m = self._ps1rgx.match(line)
-            if m:
+            prompt = self._get_prompt(line)
+            if prompt:
                 # To support output lexers (say diff output), the output
                 # needs to be broken by prompts whenever the output lexer
                 # changes.
@@ -189,8 +194,8 @@ class ShellSessionBaseLexer(Lexer):
                     pos = match.start()
 
                 insertions.append((len(curcode),
-                                   [(0, Generic.Prompt, m.group(1))]))
-                curcode += m.group(2)
+                                   [(0, Generic.Prompt, prompt[0])]))
+                curcode += prompt[1]
                 backslash_continuation = curcode.endswith('\\\n')
             elif backslash_continuation:
                 if line.startswith(self._ps2):
@@ -224,6 +229,15 @@ class BashSessionLexer(ShellSessionBaseLexer):
     """
     Lexer for Bash shell sessions, i.e. command lines, including a
     prompt, interspersed with output.
+
+    `prompt_filter`
+        A regular expression matching the complete primary prompt, including
+        trailing spaces, at the start of a line after any virtual environment
+        prefix. For example, ``r'job> '``. Replaces the default prompt pattern;
+        lines with no nonempty match are output. Capturing groups are allowed.
+        The continuation prompt remains ``> ``.
+
+        .. versionadded:: 2.22
     """
 
     name = 'Bash Session'
@@ -239,6 +253,24 @@ class BashSessionLexer(ShellSessionBaseLexer):
         r'^((?:(?:\[.*?\])|(?:\(\S+\))?(?:| |sh\S*?|\w+\S+[@:]\S+(?:\s+\S+)' \
         r'?|\[\S+[@:][^\n]+\].+))\s*[$#%❯]\s*)(.*\n?)')
     _ps2 = '> '
+
+    def __init__(self, **options):
+        self._custom_prompt = None
+        if 'prompt_filter' in options:
+            try:
+                if not isinstance(options['prompt_filter'], str):
+                    raise TypeError
+                self._custom_prompt = re.compile(options['prompt_filter'])
+            except (re.error, TypeError) as error:
+                raise OptionError('Invalid regular expression for prompt_filter') from error
+        super().__init__(**options)
+
+    def _get_prompt(self, line):
+        if self._custom_prompt is None:
+            return super()._get_prompt(line)
+        match = self._custom_prompt.match(line)
+        if match and match.end():
+            return line[:match.end()], line[match.end():]
 
 
 class BatchLexer(RegexLexer):
