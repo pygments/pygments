@@ -246,6 +246,10 @@ def main_inner(parser, argns):
         else:
             parsed_opts[name] = value
 
+    # Preserve the input's newlines unless explicitly overridden.
+    parsed_opts.setdefault('stripnl', False)
+    parsed_opts.setdefault('ensurenl', False)
+
     # encodings
     inencoding = parsed_opts.get('inencoding', parsed_opts.get('encoding'))
     outencoding = parsed_opts.get('outencoding', parsed_opts.get('encoding'))
