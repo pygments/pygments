@@ -106,6 +106,18 @@ def test_stdin():
     assert o.rstrip() == TESTCODE.rstrip()
 
 
+@pytest.mark.parametrize('stdin', ['', '\n', '\n\n', '\n\na', 'a', 'a\n\n'])
+def test_stdin_preserves_newlines(stdin):
+    output = check_success('-g', stdin=stdin)
+    assert output.replace('\r\n', '\n') == stdin
+
+
+def test_stdin_newline_options():
+    output = check_success('-g', '-Ostripnl=True,ensurenl=True',
+                           stdin='\n\na')
+    assert output.replace('\r\n', '\n') == 'a\n'
+
+
 def test_outfile():
     # test that output file works with and without encoding
     fd, name = tempfile.mkstemp()
