@@ -37,6 +37,24 @@ def test_guess_lexer_brainfuck():
     assert lx.__class__.__name__ == 'BrainfuckLexer'
 
 
+def test_guess_lexer_hlsl():
+    assert guess_lexer(get_input('hlsl', 'example.hlsl')).name == 'HLSL'
+    assert guess_lexer(
+        '[NUMTHREADS(GROUP_SIZE, 1, 1)]\nvoid run(uint3 id : sv_groupid) {}'
+    ).name == 'HLSL'
+
+
+@pytest.mark.parametrize('text', [
+    '[numthreads(8, 1, 1)]\nsemantic: SV_DispatchThreadID',
+    "SELECT '[numthreads(8, 1, 1)]' AS attribute, ': SV_GroupIndex' AS semantic;",
+    '-- [numthreads(8, 1, 1)]\n-- semantic: SV_GroupID\nSELECT 42;',
+    '[numthreads(8, 1, 1)]\nvoid run() {}\n// semantic: SV_GroupIndex',
+    'class T {\n [NumThreads(8,1,1)]\n void Run(uint id /* semantic: SV_GroupID */) {}\n}',
+])
+def test_hlsl_does_not_guess_from_unrelated_names(text):
+    assert get_lexer_by_name('hlsl').analyse_text(text) == 0
+
+
 def test_guess_lexer_singularity():
     lx = guess_lexer(get_input('singularity', 'Singularity'))
     assert lx.__class__.__name__ == 'SingularityLexer'
