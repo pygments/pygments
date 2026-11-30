@@ -19,8 +19,8 @@ from pygments.lexers.python import PythonLexer
 from pygments.lexers._scheme_builtins import scheme_keywords, scheme_builtins
 
 __all__ = ['SchemeLexer', 'CommonLispLexer', 'HyLexer', 'RacketLexer',
-           'NewLispLexer', 'EmacsLispLexer', 'ShenLexer', 'CPSALexer',
-           'XtlangLexer', 'FennelLexer', 'JanetLexer']
+           'ScribbleLexer', 'NewLispLexer', 'EmacsLispLexer', 'ShenLexer',
+           'CPSALexer', 'XtlangLexer', 'FennelLexer', 'JanetLexer']
 
 
 class SchemeLexer(RegexLexer):
@@ -1523,6 +1523,127 @@ class RacketLexer(RegexLexer):
              r'U[\da-fA-F]{1,8}|.)', String.Escape),
             (r'[^\\"]+', String.Double)
         ]
+    }
+
+
+class ScribbleLexer(RacketLexer):
+    """
+    Lexer for Scribble documents and literate Racket programs.
+
+    Scribble is Racket's documentation tool: a document is mostly free-form
+    text, with ``@``-expressions such as ``@title{...}`` or
+    ``@racketblock[(+ 1 2)]`` escaping to Racket code.  The ``scribble/lp``
+    and ``scribble/lp2`` languages reuse the same reader for literate
+    programming, where the program is written as prose and its code is
+    collected from ``@chunk[...]`` blocks, so one lexer covers both.
+    """
+
+    name = 'Scribble'
+    url = 'https://docs.racket-lang.org/scribble/'
+    aliases = ['scribble', 'scrbl']
+    filenames = ['*.scrbl']
+    alias_filenames = ['*.rkt', '*.rktd', '*.rktl']
+    mimetypes = ['text/scribble']
+    version_added = '2.22'
+
+    @staticmethod
+    def analyse_text(text):
+        if re.search(r'^\s*#lang\s+scribble(?:/|\s|$)', text, re.MULTILINE):
+            return 1.0
+        if re.search(r'^\s*#lang\b', text, re.MULTILINE):
+            # Some other Racket language; in particular, ``at-exp racket``
+            # starts in Racket mode instead of text mode.
+            return 0.0
+        if re.search(r'@[A-Za-z][\w!?+*/-]*\s*[\[{]', text):
+            return 0.5
+        return 0.0
+
+    tokens = {
+        'root': [
+            (r'\A(#lang)([ \t]+)(\S+)',
+             bygroups(Keyword.Namespace, Whitespace, Name.Namespace)),
+            include('text'),
+        ],
+        'text': [
+            include('at-comments'),
+            (r'@', Punctuation, 'at'),
+            (r'[^@]+', Text),
+        ],
+        # Text body of an @-form: ``@foo{...}``.  Braces are balanced and
+        # only the closing brace at depth zero ends the body.
+        'text-body': [
+            include('at-comments'),
+            (r'@', Punctuation, 'at'),
+            (r'\{', Punctuation, '#push'),
+            (r'\}', Punctuation, '#pop'),
+            (r'[^@{}]+', Text),
+        ],
+        # Alternative body syntax: ``@foo|{...}|``.
+        'alt-body-open': [
+            (r'\{', Punctuation, ('#pop', 'alt-text-body')),
+        ],
+        'alt-text-body': [
+            (r'\}\|', Punctuation, '#pop'),
+            (r'\|@', Punctuation, 'at'),
+            (r'[^|}@]+', Text),
+            (r'[|}@]', Text),
+        ],
+        # Just after an ``@``.
+        'at': [
+            (r'\{', Punctuation, ('#pop', 'text-body')),
+            (r'\(', Punctuation,
+             ('#pop', 'at-after-command', 'unquoted-list')),
+            (r'\[', Punctuation,
+             ('#pop', 'at-after-command', 'unquoted-list')),
+            (r'"', String.Double, ('#pop', 'string')),
+            (r'\|(?=\{)', Punctuation, ('#pop', 'alt-body-open')),
+            (r'\|', Punctuation, ('#pop', 'at-escape')),
+            (r'[^\s()\[\]{}"|;]+', Name.Function,
+             ('#pop', 'at-after-command')),
+            (r'(?s).', Text, '#pop'),
+        ],
+        # After the command part: the datum part, the body, or nothing.
+        'at-after-command': [
+            (r'\[', Punctuation,
+             ('#pop', 'at-after-command', 'unquoted-list')),
+            (r'\{', Punctuation, ('#pop', 'text-body')),
+            (r'\|(?=\{)', Punctuation, ('#pop', 'alt-body-open')),
+            (r'(?s)(?=.)', Text, '#pop'),
+        ],
+        # Racket expression escape: ``@|(+ 1 2)|``.  The escape ends at the
+        # first ``|``, so it cannot simply reuse the Racket states (their
+        # ``|symbol|`` syntax would swallow the closing bar).
+        'at-escape': [
+            (r'\|', Punctuation, '#pop'),
+            (r'"', String.Double, 'string'),
+            (r'[\[({]', Punctuation, 'unquoted-list'),
+            (r'[\])}]', Punctuation),
+            (r'#(?:true|false|[tTfF])', Name.Constant),
+            (r'#:[^\s()\[\]{}"|;]+', Keyword.Declaration),
+            (r'(?s)#\\(?:[0-7]{3}|[a-z]+|.)', String.Char),
+            (r';[^\n]*', Comment.Single),
+            (r'(?u)\s+', Whitespace),
+            (r'(?i)[-+]?\d+(?:/\d+|\.\d*)?', Number),
+            (r'[^\s()\[\]{}"|;]+', Name),
+        ],
+        'at-comments': [
+            (r'@;\{', Comment.Multiline, 'at-block-comment'),
+            (r'@;[^\n]*', Comment.Single),
+        ],
+        'at-block-comment': [
+            (r'\}', Comment.Multiline, '#pop'),
+            (r'\{', Comment.Multiline, '#push'),
+            (r'[^{}]+', Comment.Multiline),
+        ],
+        # Racket code can contain @-forms as well (e.g. ``@foo[@bar]{...}``).
+        'datum': [
+            include('at-comments'),
+            (r'@', Punctuation, ('#pop', 'at')),
+        ] + RacketLexer.tokens['datum'],
+        # Literate programs use ``<chunk-name>`` placeholders in their code.
+        'unquoted-datum': [
+            (r'<[^\s()\[\]{}<>]+>', Name.Variable),
+        ] + RacketLexer.tokens['unquoted-datum'],
     }
 
 

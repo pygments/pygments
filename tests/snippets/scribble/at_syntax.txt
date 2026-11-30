@@ -1,0 +1,208 @@
+---input---
+@foo{blah blah blah}
+@foo[1 2]{3 4}
+@foo[#:width 2]{blah blah}
+@foo{bar @baz{3}
+blah}
+@C{while (*(p++))
+*p = '\n';}
+@{blah @[3]}
+@{blah @foo: blah}
+@foo{(+ 1 2) -> @(+ 1 2)!}
+@foo{A @"string" escape}
+@foo{eli@"@"barzilay.org}
+@foo{bar @|(or 1 2)| baz}
+@foo{Alice@|Bob@|
+|Carol}
+@foo|{bar |@x{X} baz}|
+@foo|{Maze
+|@bar{is}
+Life!}|
+@;
+
+---tokens---
+'@'           Punctuation
+'foo'         Name.Function
+'{'           Punctuation
+'blah blah blah' Text
+'}'           Punctuation
+'\n'          Text
+
+'@'           Punctuation
+'foo'         Name.Function
+'['           Punctuation
+''            Text
+'1'           Literal.Number.Integer
+''            Text
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+']'           Punctuation
+'{'           Punctuation
+'3 4'         Text
+'}'           Punctuation
+'\n'          Text
+
+'@'           Punctuation
+'foo'         Name.Function
+'['           Punctuation
+''            Text
+'#:width'     Keyword.Declaration
+''            Text
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+']'           Punctuation
+'{'           Punctuation
+'blah blah'   Text
+'}'           Punctuation
+'\n'          Text
+
+'@'           Punctuation
+'foo'         Name.Function
+'{'           Punctuation
+'bar '        Text
+'@'           Punctuation
+'baz'         Name.Function
+'{'           Punctuation
+'3'           Text
+'}'           Punctuation
+'\nblah'      Text
+'}'           Punctuation
+'\n'          Text
+
+'@'           Punctuation
+'C'           Name.Function
+'{'           Punctuation
+"while (*(p++))\n*p = '\\n';" Text
+'}'           Punctuation
+'\n'          Text
+
+'@'           Punctuation
+'{'           Punctuation
+'blah '       Text
+'@'           Punctuation
+'['           Punctuation
+''            Text
+'3'           Literal.Number.Integer
+']'           Punctuation
+''            Text
+'}'           Punctuation
+'\n'          Text
+
+'@'           Punctuation
+'{'           Punctuation
+'blah '       Text
+'@'           Punctuation
+'foo:'        Name.Function
+''            Text
+' blah'       Text
+'}'           Punctuation
+'\n'          Text
+
+'@'           Punctuation
+'foo'         Name.Function
+'{'           Punctuation
+'(+ 1 2) -> ' Text
+'@'           Punctuation
+'('           Punctuation
+''            Text
+'+'           Name.Builtin
+''            Text
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+''            Text
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+')'           Punctuation
+''            Text
+'!'           Text
+'}'           Punctuation
+'\n'          Text
+
+'@'           Punctuation
+'foo'         Name.Function
+'{'           Punctuation
+'A '          Text
+'@'           Punctuation
+'"'           Literal.String.Double
+'string'      Literal.String.Double
+'"'           Literal.String.Double
+' escape'     Text
+'}'           Punctuation
+'\n'          Text
+
+'@'           Punctuation
+'foo'         Name.Function
+'{'           Punctuation
+'eli'         Text
+'@'           Punctuation
+'"'           Literal.String.Double
+'@'           Literal.String.Double
+'"'           Literal.String.Double
+'barzilay.org' Text
+'}'           Punctuation
+'\n'          Text
+
+'@'           Punctuation
+'foo'         Name.Function
+'{'           Punctuation
+'bar '        Text
+'@'           Punctuation
+'|'           Punctuation
+'('           Punctuation
+''            Text
+'or'          Keyword
+''            Text
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+''            Text
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+')'           Punctuation
+'|'           Punctuation
+' baz'        Text
+'}'           Punctuation
+'\n'          Text
+
+'@'           Punctuation
+'foo'         Name.Function
+'{'           Punctuation
+'Alice'       Text
+'@'           Punctuation
+'|'           Punctuation
+'Bob@'        Name
+'|'           Punctuation
+'\n|Carol'    Text
+'}'           Punctuation
+'\n'          Text
+
+'@'           Punctuation
+'foo'         Name.Function
+'|'           Punctuation
+'{'           Punctuation
+'bar '        Text
+'|@'          Punctuation
+'x'           Name.Function
+'{'           Punctuation
+'X'           Text
+'}'           Punctuation
+' baz'        Text
+'}|'          Punctuation
+'\n'          Text
+
+'@'           Punctuation
+'foo'         Name.Function
+'|'           Punctuation
+'{'           Punctuation
+'Maze\n'      Text
+
+'|@'          Punctuation
+'bar'         Name.Function
+'{'           Punctuation
+'is'          Text
+'}'           Punctuation
+'\nLife!'     Text
+'}|'          Punctuation
+'\n'          Text
+
+'@;'          Comment.Single
+'\n'          Text

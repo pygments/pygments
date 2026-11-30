@@ -1,0 +1,81 @@
+---input---
+#lang scribble/lp2
+@(require scribble/manual)
+
+Literate programs have chunks of code, like this one:
+
+@chunk[<f>
+(define (f x)
+  <fs-body>)]
+
+and this one:
+
+@chunk[<fs-body>
+(* x x)]
+
+that, when assembled, produce a complete program.
+
+---tokens---
+'#lang'       Keyword.Namespace
+' '           Text.Whitespace
+'scribble/lp2' Name.Namespace
+'\n'          Text
+
+'@'           Punctuation
+'('           Punctuation
+''            Text
+'require'     Keyword
+''            Text
+' '           Text.Whitespace
+'scribble/manual' Name
+')'           Punctuation
+''            Text
+'\n\nLiterate programs have chunks of code, like this one:\n\n' Text
+
+'@'           Punctuation
+'chunk'       Name.Function
+'['           Punctuation
+''            Text
+'<f>'         Name.Variable
+'\n'          Text.Whitespace
+
+'('           Punctuation
+''            Text
+'define'      Keyword
+''            Text
+' '           Text.Whitespace
+'('           Punctuation
+''            Text
+'f'           Name
+''            Text
+' '           Text.Whitespace
+'x'           Name
+')'           Punctuation
+''            Text
+'\n  '        Text.Whitespace
+'<fs-body>'   Name.Variable
+')'           Punctuation
+']'           Punctuation
+''            Text
+'\n\nand this one:\n\n' Text
+
+'@'           Punctuation
+'chunk'       Name.Function
+'['           Punctuation
+''            Text
+'<fs-body>'   Name.Variable
+'\n'          Text.Whitespace
+
+'('           Punctuation
+''            Text
+'*'           Name.Builtin
+''            Text
+' '           Text.Whitespace
+'x'           Name
+''            Text
+' '           Text.Whitespace
+'x'           Name
+')'           Punctuation
+']'           Punctuation
+''            Text
+'\n\nthat, when assembled, produce a complete program.\n' Text

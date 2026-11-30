@@ -1,0 +1,182 @@
+---input---
+#lang scribble/manual
+
+@title{On the Cookie-Eating Habits of Mice}
+
+If you give a mouse a cookie, he's going to ask for a
+glass of milk.
+
+@section[#:tag "milk"]{The @italic{Consequences} of Milk}
+
+That ``squeak'' was the mouse asking for milk.
+@secref["milk"] is a section reference, and
+@(number->string (+ 1 2)) is three.
+
+@itemlist[@item{We have cookies for you.}
+           @item{If you want to eat a cookie, you must bring
+                 your own straw.}]
+
+@centered{@bold{Notice to Mice}}
+
+@; a line comment
+@;{
+  a block comment, with {balanced braces}
+}
+@racketblock[(define (f x) (* x x))]
+@codeblock|{
+  (displayln "@ is not an at-form here")
+}|
+
+---tokens---
+'#lang'       Keyword.Namespace
+' '           Text.Whitespace
+'scribble/manual' Name.Namespace
+'\n\n'        Text
+
+'@'           Punctuation
+'title'       Name.Function
+'{'           Punctuation
+'On the Cookie-Eating Habits of Mice' Text
+'}'           Punctuation
+"\n\nIf you give a mouse a cookie, he's going to ask for a\nglass of milk.\n\n" Text
+
+'@'           Punctuation
+'section'     Name.Function
+'['           Punctuation
+''            Text
+'#:tag'       Keyword.Declaration
+''            Text
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'milk'        Literal.String.Double
+'"'           Literal.String.Double
+']'           Punctuation
+'{'           Punctuation
+'The '        Text
+'@'           Punctuation
+'italic'      Name.Function
+'{'           Punctuation
+'Consequences' Text
+'}'           Punctuation
+' of Milk'    Text
+'}'           Punctuation
+"\n\nThat ``squeak'' was the mouse asking for milk.\n" Text
+
+'@'           Punctuation
+'secref'      Name.Function
+'['           Punctuation
+''            Text
+'"'           Literal.String.Double
+'milk'        Literal.String.Double
+'"'           Literal.String.Double
+']'           Punctuation
+''            Text
+' is a section reference, and\n' Text
+
+'@'           Punctuation
+'('           Punctuation
+''            Text
+'number->string' Name.Builtin
+''            Text
+' '           Text.Whitespace
+'('           Punctuation
+''            Text
+'+'           Name.Builtin
+''            Text
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+''            Text
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+')'           Punctuation
+')'           Punctuation
+''            Text
+' is three.\n\n' Text
+
+'@'           Punctuation
+'itemlist'    Name.Function
+'['           Punctuation
+''            Text
+'@'           Punctuation
+'item'        Name.Function
+'{'           Punctuation
+'We have cookies for you.' Text
+'}'           Punctuation
+''            Text
+'\n           ' Text.Whitespace
+'@'           Punctuation
+'item'        Name.Function
+'{'           Punctuation
+'If you want to eat a cookie, you must bring\n                 your own straw.' Text
+'}'           Punctuation
+']'           Punctuation
+''            Text
+'\n\n'        Text
+
+'@'           Punctuation
+'centered'    Name.Function
+'{'           Punctuation
+'@'           Punctuation
+'bold'        Name.Function
+'{'           Punctuation
+'Notice to Mice' Text
+'}'           Punctuation
+'}'           Punctuation
+'\n\n'        Text
+
+'@; a line comment' Comment.Single
+'\n'          Text
+
+'@;{'         Comment.Multiline
+'\n  a block comment, with ' Comment.Multiline
+'{'           Comment.Multiline
+'balanced braces' Comment.Multiline
+'}'           Comment.Multiline
+'\n'          Comment.Multiline
+
+'}'           Comment.Multiline
+'\n'          Text
+
+'@'           Punctuation
+'racketblock' Name.Function
+'['           Punctuation
+''            Text
+'('           Punctuation
+''            Text
+'define'      Keyword
+''            Text
+' '           Text.Whitespace
+'('           Punctuation
+''            Text
+'f'           Name
+''            Text
+' '           Text.Whitespace
+'x'           Name
+')'           Punctuation
+''            Text
+' '           Text.Whitespace
+'('           Punctuation
+''            Text
+'*'           Name.Builtin
+''            Text
+' '           Text.Whitespace
+'x'           Name
+''            Text
+' '           Text.Whitespace
+'x'           Name
+')'           Punctuation
+')'           Punctuation
+']'           Punctuation
+''            Text
+'\n'          Text
+
+'@'           Punctuation
+'codeblock'   Name.Function
+'|'           Punctuation
+'{'           Punctuation
+'\n  (displayln "' Text
+'@'           Text
+' is not an at-form here")\n' Text
+
+'}|'          Punctuation
+'\n'          Text
