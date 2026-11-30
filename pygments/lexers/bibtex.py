@@ -11,9 +11,10 @@
 import re
 
 from pygments.lexer import RegexLexer, ExtendedRegexLexer, include, default, \
-    words
+    words, LexerContext
 from pygments.token import Name, Comment, String, Error, Number, Keyword, \
     Punctuation, Whitespace
+from pygments.util import get_bool_opt
 
 __all__ = ['BibTeXLexer', 'BSTLexer']
 
@@ -21,6 +22,15 @@ __all__ = ['BibTeXLexer', 'BSTLexer']
 class BibTeXLexer(ExtendedRegexLexer):
     """
     A lexer for BibTeX bibliography data format.
+
+    Additional options accepted:
+
+    `startinline`
+        Start with a field assignment instead of a complete entry. This is
+        useful for documentation snippets such as ``author = {Braun, Jan},``.
+        Defaults to ``False``, so text outside entries remains a comment.
+
+        .. versionadded:: 2.22
     """
 
     name = 'BibTeX'
@@ -33,6 +43,15 @@ class BibTeXLexer(ExtendedRegexLexer):
 
     ALLOWED_CHARS = r'@!$&*+\-./:;<>?\[\\\]^`|~'
     IDENTIFIER = '[{}][{}]*'.format('a-z_' + ALLOWED_CHARS, r'\w' + ALLOWED_CHARS)
+
+    def __init__(self, **options):
+        super().__init__(**options)
+        self.startinline = get_bool_opt(options, 'startinline', False)
+
+    def get_tokens_unprocessed(self, text=None, context=None):
+        if context is None and self.startinline:
+            context = LexerContext(text, 0, ['root', 'fields', 'field'])
+        yield from super().get_tokens_unprocessed(text, context)
 
     def open_brace_callback(self, match, ctx):
         opening_brace = match.group()
