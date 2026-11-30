@@ -15,6 +15,7 @@ from pygments.lexers import (
     find_lexer_class_by_name,
     get_lexer_by_name,
     guess_lexer,
+    guess_lexer_for_filename,
 )
 from pygments.lexers.basic import CbmBasicV2Lexer
 from pygments.lexers.ecl import ECLLexer
@@ -264,3 +265,17 @@ def test_filename_matching(example_file):
             matches.append(pattern)
 
     assert matches, f"No {klass.filenames} patterns matches {example_file.name!r}"
+
+
+def test_guess_lexer_for_filename_scribble_literate():
+    # Literate Racket programs are usually written as .rkt files.
+    lx = guess_lexer_for_filename(
+        'literate.rkt',
+        '#lang scribble/lp2\n\n@chunk[<f> (define (f x) 1)]\n')
+    assert lx.__class__.__name__ == 'ScribbleLexer'
+
+
+def test_guess_lexer_for_filename_racket_file():
+    lx = guess_lexer_for_filename(
+        'plain.rkt', '#lang racket\n(define x 1)\n')
+    assert lx.__class__.__name__ == 'RacketLexer'
