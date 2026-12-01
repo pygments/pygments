@@ -10,7 +10,7 @@ vaddps zmm1{k2}{z}, zmm2, [rax]{1to16}
 vaddps zmm0, zmm1, zmm2, {rn-sae}
 
 ---tokens---
-'mov'         Name.Function
+'mov'         Keyword
 ' '           Text.Whitespace
 'r8d'         Name.Builtin
 ','           Punctuation
@@ -18,7 +18,7 @@ vaddps zmm0, zmm1, zmm2, {rn-sae}
 'r15w'        Name.Builtin
 '\n'          Text.Whitespace
 
-'mov'         Name.Function
+'mov'         Keyword
 ' '           Text.Whitespace
 'sil'         Name.Builtin
 ','           Punctuation
@@ -26,7 +26,7 @@ vaddps zmm0, zmm1, zmm2, {rn-sae}
 'dil'         Name.Builtin
 '\n'          Text.Whitespace
 
-'vmovaps'     Name.Function
+'vmovaps'     Keyword
 ' '           Text.Whitespace
 'zmm31'       Name.Builtin
 '{'           Punctuation
@@ -39,7 +39,7 @@ vaddps zmm0, zmm1, zmm2, {rn-sae}
 ']'           Punctuation
 '\n'          Text.Whitespace
 
-'movaps'      Name.Function
+'movaps'      Keyword
 ' '           Text.Whitespace
 'xmm15'       Name.Builtin
 ','           Punctuation
@@ -47,7 +47,7 @@ vaddps zmm0, zmm1, zmm2, {rn-sae}
 'xmm0'        Name.Builtin
 '\n'          Text.Whitespace
 
-'fadd'        Name.Function
+'fadd'        Keyword
 ' '           Text.Whitespace
 'st'          Name.Builtin
 ','           Punctuation
@@ -58,7 +58,7 @@ vaddps zmm0, zmm1, zmm2, {rn-sae}
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'mov'         Name.Function
+'mov'         Keyword
 ' '           Text.Whitespace
 'eax'         Name.Builtin
 ','           Punctuation
@@ -66,7 +66,7 @@ vaddps zmm0, zmm1, zmm2, {rn-sae}
 'cr0'         Name.Builtin
 '\n'          Text.Whitespace
 
-'bndmk'       Name.Function
+'bndmk'       Keyword
 ' '           Text.Whitespace
 'bnd0'        Name.Builtin
 ','           Punctuation
@@ -76,7 +76,7 @@ vaddps zmm0, zmm1, zmm2, {rn-sae}
 ']'           Punctuation
 '\n'          Text.Whitespace
 
-'vaddps'      Name.Function
+'vaddps'      Keyword
 ' '           Text.Whitespace
 'zmm1'        Name.Builtin
 '{'           Punctuation
@@ -98,7 +98,7 @@ vaddps zmm0, zmm1, zmm2, {rn-sae}
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'vaddps'      Name.Function
+'vaddps'      Keyword
 ' '           Text.Whitespace
 'zmm0'        Name.Builtin
 ','           Punctuation

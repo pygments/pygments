@@ -7,13 +7,13 @@ dd rva start, 4 dup (?)
 db $ - $$, %t, %
 
 ---tokens---
-'push'        Name.Function
+'push'        Keyword
 ' '           Text.Whitespace
 '-'           Operator
 '1'           Literal.Number.Integer
 '\n'          Text.Whitespace
 
-'mov'         Name.Function
+'mov'         Keyword
 ' '           Text.Whitespace
 'eax'         Name.Builtin
 ','           Punctuation

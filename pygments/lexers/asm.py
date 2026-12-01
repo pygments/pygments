@@ -12,6 +12,7 @@ import re
 
 from pygments.lexer import RegexLexer, include, bygroups, using, words, \
     DelegatingLexer, default
+from pygments.lexers._fasm_builtins import MNEMONICS
 from pygments.lexers.c_cpp import CppLexer, CLexer
 from pygments.lexers.d import DLexer
 from pygments.token import Text, Name, Number, String, Comment, Punctuation, \
@@ -966,7 +967,12 @@ class FasmLexer(RegexLexer):
         'use64', 'org', 'label', 'virtual', 'load', 'store', 'display', 'err',
         'assert', 'if', 'else', 'while', 'repeat', 'break', 'times', 'align',
         'entry', 'stack', 'heap', 'section', 'segment', 'data', 'import',
-        'export', 'library', 'extrn', 'public', 'end'), suffix=_end)
+        'export', 'library', 'extrn', 'public', 'end', 'useavx256',
+        'useavx512'), suffix=_end)
+    # instructions FASM itself knows; any other first word is a macro
+    mnemonic = words(MNEMONICS, suffix=_end)
+    prefix = words(('lock', 'rep', 'repe', 'repne', 'repz', 'repnz',
+                    'xacquire', 'xrelease', 'bnd'), suffix=rf'(?=[ \t])')
 
     tokens = {
         'root': [
@@ -992,6 +998,9 @@ class FasmLexer(RegexLexer):
              bygroups(Keyword, Whitespace, Keyword), 'expression'),
             (directive, Keyword, 'expression'),
             (declaration, Keyword.Declaration, 'expression'),
+            # a prefix is followed by the instruction: "rep movsb"
+            (prefix, Keyword),
+            (mnemonic, Keyword, 'expression'),
             (symbol, Name.Function, 'expression'),
             default('expression'),
         ],

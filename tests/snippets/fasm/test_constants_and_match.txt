@@ -30,7 +30,7 @@ match =a b, list { mov eax, b }
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
-'mov'         Name.Function
+'mov'         Keyword
 ' '           Text.Whitespace
 'eax'         Name.Builtin
 ','           Punctuation

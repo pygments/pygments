@@ -16,7 +16,7 @@ END IF
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'MOV'         Name.Function
+'MOV'         Keyword
 ' '           Text.Whitespace
 'EAX'         Name.Builtin
 ','           Punctuation

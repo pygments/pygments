@@ -5,7 +5,7 @@ mov dword [es:edi+POINT.x+2], -1
 lea esi, [eax+APPDATA.flags]
 
 ---tokens---
-'mov'         Name.Function
+'mov'         Keyword
 ' '           Text.Whitespace
 'eax'         Name.Builtin
 ','           Punctuation
@@ -25,7 +25,7 @@ lea esi, [eax+APPDATA.flags]
 ']'           Punctuation
 '\n'          Text.Whitespace
 
-'mov'         Name.Function
+'mov'         Keyword
 ' '           Text.Whitespace
 'eax'         Name.Builtin
 ','           Punctuation
@@ -37,7 +37,7 @@ lea esi, [eax+APPDATA.flags]
 ']'           Punctuation
 '\n'          Text.Whitespace
 
-'mov'         Name.Function
+'mov'         Keyword
 ' '           Text.Whitespace
 'dword'       Keyword.Type
 ' '           Text.Whitespace
@@ -56,7 +56,7 @@ lea esi, [eax+APPDATA.flags]
 '1'           Literal.Number.Integer
 '\n'          Text.Whitespace
 
-'lea'         Name.Function
+'lea'         Keyword
 ' '           Text.Whitespace
 'esi'         Name.Builtin
 ','           Punctuation

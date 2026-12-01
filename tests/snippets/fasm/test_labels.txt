@@ -9,7 +9,7 @@ mov eax, [pt.x]
 '.loop'       Name.Label
 ':'           Punctuation
 ' '           Text.Whitespace
-'dec'         Name.Function
+'dec'         Keyword
 ' '           Text.Whitespace
 'ecx'         Name.Builtin
 '\n'          Text.Whitespace
@@ -20,13 +20,13 @@ mov eax, [pt.x]
 'second'      Name.Label
 ':'           Punctuation
 ' '           Text.Whitespace
-'nop'         Name.Function
+'nop'         Keyword
 '\n'          Text.Whitespace
 
 'метка'       Name.Label
 ':'           Punctuation
 ' '           Text.Whitespace
-'jmp'         Name.Function
+'jmp'         Keyword
 ' '           Text.Whitespace
 'метка'       Name.Variable
 '\n'          Text.Whitespace
@@ -41,7 +41,7 @@ mov eax, [pt.x]
 '2'           Literal.Number.Integer
 '\n'          Text.Whitespace
 
-'mov'         Name.Function
+'mov'         Keyword
 ' '           Text.Whitespace
 'eax'         Name.Builtin
 ','           Punctuation
