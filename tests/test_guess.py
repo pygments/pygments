@@ -137,6 +137,19 @@ def test_rexx_can_guess_from_text():
     assert val > 0.2
 
 
+def test_fasm_can_guess_from_text():
+    lx = get_lexer_by_name('fasm')
+    assert lx.analyse_text('format PE GUI 4.0\nentry start') == pytest.approx(0.9)
+    assert lx.analyse_text('macro stdcall proc, [arg] {\n}') == pytest.approx(0.5)
+    assert lx.analyse_text('if DEBUG\n  nop\nend if') == pytest.approx(0.3)
+    assert lx.analyse_text("include 'macros.inc'") == pytest.approx(0.3)
+    assert lx.analyse_text('include "macros.inc"') == pytest.approx(0.3)
+    # NASM, MASM and TASM equivalents are not FASM
+    assert lx.analyse_text('%include "macros.inc"\n%endif') == 0
+    assert lx.analyse_text('include macros.inc\nENDIF') == 0
+    assert lx.analyse_text('section .text\nmov eax, 1') == 0
+
+
 def test_guess_cmake_lexer_from_header():
     headers = [
         "CMAKE_MINIMUM_REQUIRED(VERSION 2.6 FATAL_ERROR)",

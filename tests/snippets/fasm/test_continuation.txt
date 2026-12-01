@@ -1,0 +1,35 @@
+---input---
+db 1, \ ; comment
+   2, 3
+stdcall fn, \
+   eax
+
+---tokens---
+'db'          Keyword.Declaration
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'\\'          Punctuation
+' '           Text.Whitespace
+'; comment'   Comment.Single
+'\n'          Text.Whitespace
+
+'   '         Text.Whitespace
+'2'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'3'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'stdcall'     Name.Function
+' '           Text.Whitespace
+'fn'          Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'\\'          Punctuation
+'\n'          Text.Whitespace
+
+'   '         Text.Whitespace
+'eax'         Name.Builtin
+'\n'          Text.Whitespace

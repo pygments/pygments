@@ -1,0 +1,68 @@
+---input---
+mov eax, [ebx + esi*4 - 8]
+mov eax, [ebp-4]
+mov dword [es:edi+POINT.x+2], -1
+lea esi, [eax+APPDATA.flags]
+
+---tokens---
+'mov'         Keyword
+' '           Text.Whitespace
+'eax'         Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'ebx'         Name.Builtin
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'esi'         Name.Builtin
+'*'           Operator
+'4'           Literal.Number.Integer
+' '           Text.Whitespace
+'-'           Operator
+' '           Text.Whitespace
+'8'           Literal.Number.Integer
+']'           Punctuation
+'\n'          Text.Whitespace
+
+'mov'         Keyword
+' '           Text.Whitespace
+'eax'         Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'ebp'         Name.Builtin
+'-'           Operator
+'4'           Literal.Number.Integer
+']'           Punctuation
+'\n'          Text.Whitespace
+
+'mov'         Keyword
+' '           Text.Whitespace
+'dword'       Keyword.Type
+' '           Text.Whitespace
+'['           Punctuation
+'es'          Name.Builtin
+':'           Punctuation
+'edi'         Name.Builtin
+'+'           Operator
+'POINT.x'     Name.Variable
+'+'           Operator
+'2'           Literal.Number.Integer
+']'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'-1'          Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'lea'         Keyword
+' '           Text.Whitespace
+'esi'         Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'eax'         Name.Builtin
+'+'           Operator
+'APPDATA.flags' Name.Variable
+']'           Punctuation
+'\n'          Text.Whitespace

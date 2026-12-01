@@ -1,0 +1,47 @@
+---input---
+IF X = 1
+  MOV EAX, EBX
+ELSE IF X > 1
+  DD ?
+END IF
+
+---tokens---
+'IF'          Keyword.Pseudo
+' '           Text.Whitespace
+'X'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'MOV'         Keyword
+' '           Text.Whitespace
+'EAX'         Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'EBX'         Name.Builtin
+'\n'          Text.Whitespace
+
+'ELSE'        Keyword.Pseudo
+' '           Text.Whitespace
+'IF'          Keyword.Pseudo
+' '           Text.Whitespace
+'X'           Name.Variable
+' '           Text.Whitespace
+'>'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'DD'          Keyword.Declaration
+' '           Text.Whitespace
+'?'           Name.Builtin.Pseudo
+'\n'          Text.Whitespace
+
+'END'         Keyword.Pseudo
+' '           Text.Whitespace
+'IF'          Keyword.Pseudo
+'\n'          Text.Whitespace

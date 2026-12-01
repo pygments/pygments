@@ -1,0 +1,76 @@
+---input---
+format PE GUI 4.0
+section '.text' code readable executable
+data import
+end data
+entry start
+format ELF64 executable 3
+section '.idata' import data readable writeable
+format binary as 'img'
+
+---tokens---
+'format'      Keyword.Pseudo
+' '           Text.Whitespace
+'PE'          Name.Attribute
+' '           Text.Whitespace
+'GUI'         Name.Attribute
+' '           Text.Whitespace
+'4.0'         Literal.Number.Float
+'\n'          Text.Whitespace
+
+'section'     Keyword.Pseudo
+' '           Text.Whitespace
+"'.text'"     Literal.String
+' '           Text.Whitespace
+'code'        Name.Attribute
+' '           Text.Whitespace
+'readable'    Name.Attribute
+' '           Text.Whitespace
+'executable'  Name.Attribute
+'\n'          Text.Whitespace
+
+'data'        Keyword.Pseudo
+' '           Text.Whitespace
+'import'      Keyword.Pseudo
+'\n'          Text.Whitespace
+
+'end'         Keyword.Pseudo
+' '           Text.Whitespace
+'data'        Keyword.Pseudo
+'\n'          Text.Whitespace
+
+'entry'       Keyword.Pseudo
+' '           Text.Whitespace
+'start'       Name.Variable
+'\n'          Text.Whitespace
+
+'format'      Keyword.Pseudo
+' '           Text.Whitespace
+'ELF64'       Name.Attribute
+' '           Text.Whitespace
+'executable'  Name.Attribute
+' '           Text.Whitespace
+'3'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'section'     Keyword.Pseudo
+' '           Text.Whitespace
+"'.idata'"    Literal.String
+' '           Text.Whitespace
+'import'      Name.Attribute
+' '           Text.Whitespace
+'data'        Name.Attribute
+' '           Text.Whitespace
+'readable'    Name.Attribute
+' '           Text.Whitespace
+'writeable'   Name.Attribute
+'\n'          Text.Whitespace
+
+'format'      Keyword.Pseudo
+' '           Text.Whitespace
+'binary'      Name.Attribute
+' '           Text.Whitespace
+'as'          Operator.Word
+' '           Text.Whitespace
+"'img'"       Literal.String
+'\n'          Text.Whitespace

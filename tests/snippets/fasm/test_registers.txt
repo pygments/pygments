@@ -1,0 +1,168 @@
+---input---
+mov r8d, r15w
+mov sil, dil
+vmovaps zmm31{k1}, [rsp]
+movaps xmm15, xmm0
+fadd st, st(0)
+mov eax, cr0
+bndmk bnd0, [rax]
+vaddps zmm1{k2}{z}, zmm2, [rax]{1to16}
+vaddps zmm0, zmm1, zmm2, {rn-sae}
+lea rax, [rip + table]
+mov eax, [eip]
+mov cr15, rax
+mov dr12, rax
+mov tr0, eax
+
+---tokens---
+'mov'         Keyword
+' '           Text.Whitespace
+'r8d'         Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'r15w'        Name.Builtin
+'\n'          Text.Whitespace
+
+'mov'         Keyword
+' '           Text.Whitespace
+'sil'         Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'dil'         Name.Builtin
+'\n'          Text.Whitespace
+
+'vmovaps'     Keyword
+' '           Text.Whitespace
+'zmm31'       Name.Builtin
+'{'           Punctuation
+'k1'          Name.Builtin
+'}'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'rsp'         Name.Builtin
+']'           Punctuation
+'\n'          Text.Whitespace
+
+'movaps'      Keyword
+' '           Text.Whitespace
+'xmm15'       Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'xmm0'        Name.Builtin
+'\n'          Text.Whitespace
+
+'fadd'        Keyword
+' '           Text.Whitespace
+'st'          Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'st'          Name.Builtin
+'('           Punctuation
+'0'           Literal.Number.Integer
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'mov'         Keyword
+' '           Text.Whitespace
+'eax'         Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'cr0'         Name.Builtin
+'\n'          Text.Whitespace
+
+'bndmk'       Keyword
+' '           Text.Whitespace
+'bnd0'        Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'rax'         Name.Builtin
+']'           Punctuation
+'\n'          Text.Whitespace
+
+'vaddps'      Keyword
+' '           Text.Whitespace
+'zmm1'        Name.Builtin
+'{'           Punctuation
+'k2'          Name.Builtin
+'}'           Punctuation
+'{'           Punctuation
+'z'           Keyword
+'}'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'zmm2'        Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'rax'         Name.Builtin
+']'           Punctuation
+'{'           Punctuation
+'1to16'       Keyword
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'vaddps'      Keyword
+' '           Text.Whitespace
+'zmm0'        Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'zmm1'        Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'zmm2'        Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'rn-sae'      Keyword
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'lea'         Keyword
+' '           Text.Whitespace
+'rax'         Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'rip'         Name.Builtin
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'table'       Name.Variable
+']'           Punctuation
+'\n'          Text.Whitespace
+
+'mov'         Keyword
+' '           Text.Whitespace
+'eax'         Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'eip'         Name.Builtin
+']'           Punctuation
+'\n'          Text.Whitespace
+
+'mov'         Keyword
+' '           Text.Whitespace
+'cr15'        Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'rax'         Name.Builtin
+'\n'          Text.Whitespace
+
+'mov'         Keyword
+' '           Text.Whitespace
+'dr12'        Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'rax'         Name.Builtin
+'\n'          Text.Whitespace
+
+'mov'         Keyword
+' '           Text.Whitespace
+'tr0'         Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'eax'         Name.Builtin
+'\n'          Text.Whitespace

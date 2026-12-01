@@ -1,0 +1,52 @@
+---input---
+.loop: dec ecx
+first: second: nop
+метка: jmp метка
+pt POINT 1, 2
+mov eax, [pt.x]
+
+---tokens---
+'.loop'       Name.Label
+':'           Punctuation
+' '           Text.Whitespace
+'dec'         Keyword
+' '           Text.Whitespace
+'ecx'         Name.Builtin
+'\n'          Text.Whitespace
+
+'first'       Name.Label
+':'           Punctuation
+' '           Text.Whitespace
+'second'      Name.Label
+':'           Punctuation
+' '           Text.Whitespace
+'nop'         Keyword
+'\n'          Text.Whitespace
+
+'метка'       Name.Label
+':'           Punctuation
+' '           Text.Whitespace
+'jmp'         Keyword
+' '           Text.Whitespace
+'метка'       Name.Variable
+'\n'          Text.Whitespace
+
+'pt'          Name.Function
+' '           Text.Whitespace
+'POINT'       Name.Variable
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'mov'         Keyword
+' '           Text.Whitespace
+'eax'         Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'pt.x'        Name.Variable
+']'           Punctuation
+'\n'          Text.Whitespace

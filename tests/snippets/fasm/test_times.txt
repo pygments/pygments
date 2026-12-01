@@ -1,0 +1,60 @@
+---input---
+times 16 nop
+times (SIZE and 3) inc eax
+times 16 - ($ - $$) mod 16 db 0
+times 4 display '.'
+
+---tokens---
+'times'       Keyword.Pseudo
+' '           Text.Whitespace
+'16'          Literal.Number.Integer
+' '           Text.Whitespace
+'nop'         Keyword
+'\n'          Text.Whitespace
+
+'times'       Keyword.Pseudo
+' '           Text.Whitespace
+'('           Punctuation
+'SIZE'        Name.Variable
+' '           Text.Whitespace
+'and'         Operator.Word
+' '           Text.Whitespace
+'3'           Literal.Number.Integer
+')'           Punctuation
+' '           Text.Whitespace
+'inc'         Keyword
+' '           Text.Whitespace
+'eax'         Name.Builtin
+'\n'          Text.Whitespace
+
+'times'       Keyword.Pseudo
+' '           Text.Whitespace
+'16'          Literal.Number.Integer
+' '           Text.Whitespace
+'-'           Operator
+' '           Text.Whitespace
+'('           Punctuation
+'$'           Name.Builtin.Pseudo
+' '           Text.Whitespace
+'-'           Operator
+' '           Text.Whitespace
+'$$'          Name.Builtin.Pseudo
+')'           Punctuation
+' '           Text.Whitespace
+'mod'         Operator.Word
+' '           Text.Whitespace
+'16'          Literal.Number.Integer
+' '           Text.Whitespace
+'db'          Keyword.Declaration
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'times'       Keyword.Pseudo
+' '           Text.Whitespace
+'4'           Literal.Number.Integer
+' '           Text.Whitespace
+'display'     Keyword.Pseudo
+' '           Text.Whitespace
+"'.'"         Literal.String
+'\n'          Text.Whitespace

@@ -1,0 +1,66 @@
+---input---
+macro outer name {
+  macro name a, [b] \{
+    common local tmp
+    forward dd b
+    reverse db a
+  \}
+}
+
+---tokens---
+'macro'       Comment.Preproc
+' '           Text.Whitespace
+'outer'       Name.Function
+' '           Text.Whitespace
+'name'        Name.Variable
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'macro'       Comment.Preproc
+' '           Text.Whitespace
+'name'        Name.Function
+' '           Text.Whitespace
+'a'           Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'b'           Name.Variable
+']'           Punctuation
+' '           Text.Whitespace
+'\\'          Literal.String.Escape
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'common'      Comment.Preproc
+' '           Text.Whitespace
+'local'       Comment.Preproc
+' '           Text.Whitespace
+'tmp'         Name.Variable
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'forward'     Comment.Preproc
+' '           Text.Whitespace
+'dd'          Keyword.Declaration
+' '           Text.Whitespace
+'b'           Name.Variable
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'reverse'     Comment.Preproc
+' '           Text.Whitespace
+'db'          Keyword.Declaration
+' '           Text.Whitespace
+'a'           Name.Variable
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'\\'          Literal.String.Escape
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

@@ -1,0 +1,60 @@
+---input---
+mov eax, 1
+m2m eax, ebx
+rep movsb
+lock cmpxchg [esi], ecx
+vpdpbusd zmm0, zmm1, zmm2
+stdcall fn, eax
+
+---tokens---
+'mov'         Keyword
+' '           Text.Whitespace
+'eax'         Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'m2m'         Name.Function
+' '           Text.Whitespace
+'eax'         Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'ebx'         Name.Builtin
+'\n'          Text.Whitespace
+
+'rep'         Keyword
+' '           Text.Whitespace
+'movsb'       Keyword
+'\n'          Text.Whitespace
+
+'lock'        Keyword
+' '           Text.Whitespace
+'cmpxchg'     Keyword
+' '           Text.Whitespace
+'['           Punctuation
+'esi'         Name.Builtin
+']'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'ecx'         Name.Builtin
+'\n'          Text.Whitespace
+
+'vpdpbusd'    Keyword
+' '           Text.Whitespace
+'zmm0'        Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'zmm1'        Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'zmm2'        Name.Builtin
+'\n'          Text.Whitespace
+
+'stdcall'     Name.Function
+' '           Text.Whitespace
+'fn'          Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'eax'         Name.Builtin
+'\n'          Text.Whitespace

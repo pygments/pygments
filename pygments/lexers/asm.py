@@ -12,6 +12,7 @@ import re
 
 from pygments.lexer import RegexLexer, include, bygroups, using, words, \
     DelegatingLexer, default
+from pygments.lexers._fasm_builtins import MNEMONICS
 from pygments.lexers.c_cpp import CppLexer, CLexer
 from pygments.lexers.d import DLexer
 from pygments.token import Text, Name, Number, String, Comment, Punctuation, \
@@ -20,7 +21,7 @@ from pygments.token import Text, Name, Number, String, Comment, Punctuation, \
 __all__ = ['GasLexer', 'ObjdumpLexer', 'DObjdumpLexer', 'CppObjdumpLexer',
            'CObjdumpLexer', 'HsailLexer', 'LlvmLexer', 'LlvmMirBodyLexer',
            'LlvmMirLexer', 'NasmLexer', 'NasmObjdumpLexer', 'TasmLexer',
-           'Ca65Lexer', 'Dasm16Lexer']
+           'FasmLexer', 'Ca65Lexer', 'Dasm16Lexer']
 
 
 class GasLexer(RegexLexer):
@@ -913,6 +914,204 @@ class TasmLexer(RegexLexer):
         # See above
         if re.match(r'PROC', text, re.I):
             return True
+
+
+class FasmLexer(RegexLexer):
+    """
+    For flat assembler (FASM) sources, including its preprocessor
+    (``macro``, ``struc``, ``match``, ``irp``...).
+    """
+    name = 'FASM'
+    aliases = ['fasm']
+    filenames = ['*.asm', '*.ASM', '*.inc', '*.INC']
+    mimetypes = ['text/x-fasm']
+    url = 'https://flatassembler.net'
+    version_added = '2.22'
+
+    flags = re.IGNORECASE | re.MULTILINE
+
+    # In FASM a symbol (a name) is any run of characters up to one of
+    # these; only spaces and tabs separate words.
+    _separators = r' \t\r\n;\'"+\-*/=<>()\[\]{}:,|&~#`\\'
+    _end = rf'(?![^{_separators}])'
+    symbol = rf'[^{_separators}0-9][^{_separators}]*'
+
+    hexn = rf'(?:0x[0-9a-f_]+|\$[0-9a-f][0-9a-f_]*|[0-9][0-9a-f_]*h){_end}'
+    binn = rf'[01][01_]*b{_end}'
+    octn = rf'[0-7][0-7_]*[oq]{_end}'
+    # 1.0, 1E0 and 1f
+    floatn = (r'(?=[0-9][0-9_]*(?:\.|e[+-]?[0-9]|f))'
+              rf'[0-9][0-9_]*(?:\.[0-9_]*)?(?:e[+-]?[0-9]+)?f?{_end}')
+    decn = rf'[0-9][0-9_]*d?{_end}'
+    # where an operand starts, a sign belongs to the number: -1, -1.5
+    sign = r'[+-]?'
+    # one at a time, so a sign after one stays with its number: +-4
+    operator = r'<=|>=|<>|[+\-*/=<>|&~#`]'
+    # a quote left open runs to the end of the line
+    string = r"'(?:[^'\n]|'')*'?|" + r'"(?:[^"\n]|"")*"?'
+
+    register = (r'(?:[a-d][lh]|[re]?[a-d]x|[re]?[sb]p|[re]?[sd]i|'
+                r'[sd]il|[sb]pl|[re]ip|r(?:[89]|1[0-5])[bwdl]?|[c-gs]s|'
+                r'[cd]r(?:1[0-5]|[0-9])|tr[0-7]|st[0-7]?|mm[0-7]|'
+                r'[xyz]mm(?:[12]?[0-9]|3[01])|k[0-7]|bnd[0-3])' + _end)
+    # formats, subsystems and section attributes of "format" and "section"
+    attribute = words((
+        'binary', 'coff', 'elf', 'elf64', 'mz', 'pe', 'pe64', 'ms', 'ms64',
+        'console', 'dll', 'efi', 'efiboot', 'efiruntime', 'gui', 'large',
+        'native', 'nx', 'wdm', 'static', 'dynamic', 'interpreter', 'note',
+        'gnuehframe', 'gnurelro', 'gnustack', 'code', 'data', 'readable',
+        'writable', 'writeable', 'executable', 'shareable', 'discardable',
+        'notpageable', 'linkinfo', 'linkremove', 'export', 'fixups',
+        'import', 'resource'), suffix=_end)
+    size = words((
+        'byte', 'word', 'dword', 'fword', 'pword', 'qword', 'tbyte', 'tword',
+        'dqword', 'xword', 'qqword', 'yword', 'dqqword', 'zword', 'ptr',
+        'short', 'near', 'far'), suffix=_end)
+    wordop = words((
+        'mod', 'shl', 'shr', 'and', 'or', 'xor', 'not', 'bsf', 'bsr', 'rva',
+        'plt', 'eq', 'eqtype', 'relativeto', 'used', 'defined', 'in', 'at',
+        'from', 'as', 'dup'), suffix=_end)
+    declaration = words((
+        'db', 'dw', 'du', 'dd', 'dp', 'df', 'dq', 'dt',
+        'rb', 'rw', 'rd', 'rp', 'rf', 'rq', 'rt', 'file'), suffix=_end)
+    # The manual's own grouping: instructions are Keyword, control and
+    # formatter directives Keyword.Pseudo, preprocessor directives
+    # Comment.Preproc (as in the NASM lexer).
+    preprocessor = words((
+        'include', 'equ', 'define', 'restore', 'fix', 'macro', 'struc',
+        'restruc', 'purge', 'rept', 'irp', 'irpv', 'irps', 'match', 'local',
+        'common', 'forward', 'reverse', 'postpone'), suffix=_end)
+    directive = words((
+        'format', 'use16', 'use32', 'use64', 'useavx256', 'useavx512', 'org',
+        'label', 'virtual', 'load', 'store', 'display', 'err', 'assert', 'if',
+        'else', 'while', 'repeat', 'break', 'times', 'align', 'entry', 'stack',
+        'heap', 'section', 'segment', 'data', 'import', 'export', 'library',
+        'extrn', 'public', 'end'), suffix=_end)
+    # instructions FASM itself knows; any other first word is a macro
+    mnemonic = words(MNEMONICS, suffix=_end)
+    prefix = words(('lock', 'rep', 'repe', 'repne', 'repz', 'repnz',
+                    'xacquire', 'xrelease', 'bnd'), suffix=rf'(?=[ \t])')
+
+    # An expression alternates two states: 'operand' expects a value, where
+    # a sign belongs to the number (-1); 'operator' follows a value, where
+    # - is a subtraction ([ebp-4]) and a word may start the next statement
+    # ("times 16 nop").
+    tokens = {
+        'root': [
+            (r'\n', Whitespace),
+            include('whitespace'),
+            (r'[{}]', Punctuation),
+            # these start a statement in a macro: "forward dd arg"
+            (rf'(?:common|forward|reverse){_end}', Comment.Preproc),
+            # a label, also one glued together in a macro: name#_end:
+            (rf'({symbol}(?:#{symbol})*)(::?)',
+             bygroups(Name.Label, Punctuation)),
+            (rf'((?:macro|struc){_end})([ \t]+)({symbol})',
+             bygroups(Comment.Preproc, Whitespace, Name.Function), 'operand'),
+            (rf'({symbol})([ \t]+)((?:equ|fix){_end})',
+             bygroups(Name.Constant, Whitespace, Comment.Preproc), 'operand'),
+            # "match =a, b" is a directive, not a constant
+            (rf'(?!match{_end})({symbol})([ \t]*)(=)',
+             bygroups(Name.Constant, Whitespace, Operator), 'operand'),
+            (rf'({symbol})([ \t]+)({declaration.get()})',
+             bygroups(Name.Label, Whitespace, Keyword.Declaration),
+             'operand'),
+            (rf'(end|else)([ \t]+)((?:if|repeat|while|virtual|data){_end})',
+             bygroups(Keyword.Pseudo, Whitespace, Keyword.Pseudo), 'operand'),
+            (rf'(?:format|section|segment){_end}', Keyword.Pseudo,
+             'attributes'),
+            (preprocessor, Comment.Preproc, 'operand'),
+            (directive, Keyword.Pseudo, 'operand'),
+            (declaration, Keyword.Declaration, 'operand'),
+            # a prefix is followed by the instruction: "rep movsb"
+            (prefix, Keyword),
+            (mnemonic, Keyword, 'operand'),
+            (symbol, Name.Function, 'operand'),
+            default('operand'),
+        ],
+        'common': [
+            # a line ending with a backslash continues on the next one
+            (r'(\\)([ \t]*)(;.*)?(\n)',
+             bygroups(Punctuation, Whitespace, Comment.Single, Whitespace)),
+            (r'\n', Whitespace, '#pop'),
+            include('whitespace'),
+            # AVX-512 operand decorators: {k1}, {z}, {1to16}, {rn-sae}
+            (r'(\{)(k[0-7])(\})',
+             bygroups(Punctuation, Name.Builtin, Punctuation)),
+            (r'(\{)(z|1to(?:2|4|8|16)|r[nduz]-sae|sae)(\})',
+             bygroups(Punctuation, Keyword, Punctuation)),
+            # a single-line macro body starts a new statement
+            (r'\{', Punctuation, '#pop'),
+            (r'\\+', String.Escape),
+        ],
+        'operand': [
+            include('common'),
+            (string, String, ('#pop', 'operator')),
+            (sign + hexn, Number.Hex, ('#pop', 'operator')),
+            (sign + binn, Number.Bin, ('#pop', 'operator')),
+            (sign + octn, Number.Oct, ('#pop', 'operator')),
+            (sign + floatn, Number.Float, ('#pop', 'operator')),
+            (sign + decn, Number.Integer, ('#pop', 'operator')),
+            # anything else starting with a digit is a (malformed) number
+            (rf'{sign}[0-9][^{_separators}]*', Number, ('#pop', 'operator')),
+            (register, Name.Builtin, ('#pop', 'operator')),
+            (size, Keyword.Type),
+            (wordop, Operator.Word),
+            (r'@[bfr]' + _end, Name.Label, ('#pop', 'operator')),
+            (r'(?:\$\$?|%t?)' + _end, Name.Builtin.Pseudo,
+             ('#pop', 'operator')),
+            (r'\?' + _end, Name.Builtin.Pseudo, ('#pop', 'operator')),
+            (preprocessor, Comment.Preproc),
+            (directive, Keyword.Pseudo),
+            (declaration, Keyword.Declaration),
+            (symbol, Name.Variable, ('#pop', 'operator')),
+            (operator, Operator),
+            (r'[)\]]', Punctuation, ('#pop', 'operator')),
+            (r'[(\[},:]', Punctuation),
+        ],
+        'operator': [
+            include('common'),
+            (operator, Operator, ('#pop', 'operand')),
+            (r'[(\[,:]', Punctuation, ('#pop', 'operand')),
+            (r'[)\]}]', Punctuation),
+            (wordop, Operator.Word, ('#pop', 'operand')),
+            (size, Keyword.Type, ('#pop', 'operand')),
+            # a statement after a value: "times 16 nop", "times 4 db 0"
+            (preprocessor, Comment.Preproc, ('#pop', 'operand')),
+            (directive, Keyword.Pseudo, ('#pop', 'operand')),
+            (declaration, Keyword.Declaration, ('#pop', 'operand')),
+            (mnemonic, Keyword, ('#pop', 'operand')),
+            # another value, as in "push eax ebx"
+            include('operand'),
+        ],
+        # the rest of a format or section line: "format PE GUI 4.0",
+        # "section '.text' code readable executable"
+        'attributes': [
+            include('common'),
+            (attribute, Name.Attribute),
+            (string, String),
+            # anything else, like "4.0" or "at 400000h", is an expression
+            default(('#pop', 'operand')),
+        ],
+        'whitespace': [
+            (r'[ \t\r]+', Whitespace),
+            (r';.*', Comment.Single),
+        ],
+    }
+
+    def analyse_text(text):
+        # these only appear in FASM sources
+        if re.search(r'^[ \t]*format[ \t]+(?:binary|MZ|PE|PE64|COFF|MS|MS64|'
+                     r'ELF|ELF64)\b', text, re.I | re.M):
+            return 0.9
+        if re.search(r'^[ \t]*(?:macro|struc)[ \t]+\S.*\{', text, re.I | re.M):
+            return 0.5
+        # NASM writes %endif and %include, MASM and TASM ENDIF and
+        # include without quotes
+        if re.search(r'^[ \t]*(?:end[ \t]+(?:if|repeat|while|virtual)\b|'
+                     r'include[ \t]+[\'"])', text, re.I | re.M):
+            return 0.3
+        return 0
 
 
 class Ca65Lexer(RegexLexer):

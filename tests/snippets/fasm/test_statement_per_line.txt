@@ -1,0 +1,22 @@
+---input---
+        popad
+        db 90h
+value   dd ?
+
+---tokens---
+'        '    Text.Whitespace
+'popad'       Keyword
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'db'          Keyword.Declaration
+' '           Text.Whitespace
+'90h'         Literal.Number.Hex
+'\n'          Text.Whitespace
+
+'value'       Name.Label
+'   '         Text.Whitespace
+'dd'          Keyword.Declaration
+' '           Text.Whitespace
+'?'           Name.Builtin.Pseudo
+'\n'          Text.Whitespace
