@@ -1,0 +1,16 @@
+---input---
+use fmt;
+use_cache();
+useful();
+
+---tokens---
+'use fmt;'    Comment.Preproc
+'\n'          Text.Whitespace
+
+'use_cache'   Name
+'();'         Punctuation
+'\n'          Text.Whitespace
+
+'useful'      Name
+'();'         Punctuation
+'\n'          Text.Whitespace
