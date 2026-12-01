@@ -4,13 +4,16 @@ section '.text' code readable executable
 data import
 end data
 entry start
+format ELF64 executable 3
+section '.idata' import data readable writeable
+format binary as 'img'
 
 ---tokens---
 'format'      Keyword
 ' '           Text.Whitespace
-'PE'          Name.Variable
+'PE'          Name.Attribute
 ' '           Text.Whitespace
-'GUI'         Name.Variable
+'GUI'         Name.Attribute
 ' '           Text.Whitespace
 '4.0'         Literal.Number.Float
 '\n'          Text.Whitespace
@@ -19,11 +22,11 @@ entry start
 ' '           Text.Whitespace
 "'.text'"     Literal.String
 ' '           Text.Whitespace
-'code'        Name.Variable
+'code'        Name.Attribute
 ' '           Text.Whitespace
-'readable'    Name.Variable
+'readable'    Name.Attribute
 ' '           Text.Whitespace
-'executable'  Name.Variable
+'executable'  Name.Attribute
 '\n'          Text.Whitespace
 
 'data'        Keyword
@@ -39,4 +42,35 @@ entry start
 'entry'       Keyword
 ' '           Text.Whitespace
 'start'       Name.Variable
+'\n'          Text.Whitespace
+
+'format'      Keyword
+' '           Text.Whitespace
+'ELF64'       Name.Attribute
+' '           Text.Whitespace
+'executable'  Name.Attribute
+' '           Text.Whitespace
+'3'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'section'     Keyword
+' '           Text.Whitespace
+"'.idata'"    Literal.String
+' '           Text.Whitespace
+'import'      Name.Attribute
+' '           Text.Whitespace
+'data'        Name.Attribute
+' '           Text.Whitespace
+'readable'    Name.Attribute
+' '           Text.Whitespace
+'writeable'   Name.Attribute
+'\n'          Text.Whitespace
+
+'format'      Keyword
+' '           Text.Whitespace
+'binary'      Name.Attribute
+' '           Text.Whitespace
+'as'          Operator.Word
+' '           Text.Whitespace
+"'img'"       Literal.String
 '\n'          Text.Whitespace

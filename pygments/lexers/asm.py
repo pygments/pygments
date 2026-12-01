@@ -946,9 +946,18 @@ class FasmLexer(RegexLexer):
     string = r"'(?:[^'\n]|'')*'?|" + r'"(?:[^"\n]|"")*"?'
 
     register = (r'(?:[a-d][lh]|[re]?[a-d]x|[re]?[sb]p|[re]?[sd]i|'
-                r'[sd]il|[sb]pl|r(?:[89]|1[0-5])[bwdl]?|[c-gs]s|'
-                r'cr[0-9]|dr[0-9]|tr[3-7]|st[0-7]?|mm[0-7]|'
+                r'[sd]il|[sb]pl|[re]ip|r(?:[89]|1[0-5])[bwdl]?|[c-gs]s|'
+                r'[cd]r(?:1[0-5]|[0-9])|tr[0-7]|st[0-7]?|mm[0-7]|'
                 r'[xyz]mm(?:[12]?[0-9]|3[01])|k[0-7]|bnd[0-3])' + _end)
+    # formats, subsystems and section attributes of "format" and "section"
+    attribute = words((
+        'binary', 'coff', 'elf', 'elf64', 'mz', 'pe', 'pe64', 'ms', 'ms64',
+        'console', 'dll', 'efi', 'efiboot', 'efiruntime', 'gui', 'large',
+        'native', 'nx', 'wdm', 'static', 'dynamic', 'interpreter', 'note',
+        'gnuehframe', 'gnurelro', 'gnustack', 'code', 'data', 'readable',
+        'writable', 'writeable', 'executable', 'shareable', 'discardable',
+        'notpageable', 'linkinfo', 'linkremove', 'export', 'fixups',
+        'import', 'resource'), suffix=_end)
     size = words((
         'byte', 'word', 'dword', 'fword', 'pword', 'qword', 'tbyte', 'tword',
         'dqword', 'xword', 'qqword', 'yword', 'dqqword', 'zword', 'ptr',
@@ -996,6 +1005,8 @@ class FasmLexer(RegexLexer):
              'expression'),
             (rf'(end|else)([ \t]+)((?:if|repeat|while|virtual|data){_end})',
              bygroups(Keyword, Whitespace, Keyword), 'expression'),
+            (rf'(?:format|section|segment){_end}', Keyword, 'attributes'),
+            (rf'times{_end}', Keyword, 'times'),
             (directive, Keyword, 'expression'),
             (declaration, Keyword.Declaration, 'expression'),
             # a prefix is followed by the instruction: "rep movsb"
@@ -1013,7 +1024,7 @@ class FasmLexer(RegexLexer):
             # AVX-512 operand decorators: {k1}, {z}, {1to16}, {rn-sae}
             (r'(\{)(k[0-7])(\})',
              bygroups(Punctuation, Name.Builtin, Punctuation)),
-            (r'(\{)(z|1to(?:2|4|8|16|32)|r[nduz]-sae|sae)(\})',
+            (r'(\{)(z|1to(?:2|4|8|16)|r[nduz]-sae|sae)(\})',
              bygroups(Punctuation, Keyword, Punctuation)),
             # a single-line macro body starts a new statement
             (r'\{', Punctuation, '#pop'),
@@ -1037,6 +1048,21 @@ class FasmLexer(RegexLexer):
             (r'\\+', String.Escape),
             (r'[+\-*/=<>|&~#`]+', Operator),
             (r'[()\[\]},:]', Punctuation),
+        ],
+        # "times count statement": the count, then an instruction,
+        # data or directive as at the start of a line
+        'times': [
+            (wordop, Operator.Word),
+            (declaration, Keyword.Declaration, ('#pop', 'expression')),
+            (directive, Keyword, ('#pop', 'expression')),
+            (mnemonic, Keyword, ('#pop', 'expression')),
+            include('expression'),
+        ],
+        # the rest of a format or section line: "format PE GUI 4.0",
+        # "section '.text' code readable executable"
+        'attributes': [
+            (attribute, Name.Attribute),
+            include('expression'),
         ],
         'whitespace': [
             (r'[ \t\r]+', Whitespace),
