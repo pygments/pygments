@@ -3,7 +3,7 @@
 
 '\n'          Text.Whitespace
 
-'format'      Keyword
+'format'      Keyword.Pseudo
 ' '           Text.Whitespace
 'binary'      Name.Attribute
 ' '           Text.Whitespace
@@ -12,10 +12,10 @@
 "'bin'"       Literal.String
 '\n'          Text.Whitespace
 
-'use32'       Keyword
+'use32'       Keyword.Pseudo
 '\n'          Text.Whitespace
 
-'org'         Keyword
+'org'         Keyword.Pseudo
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
 '\n'          Text.Whitespace
@@ -31,21 +31,21 @@
 
 'VERSION'     Name.Constant
 '   '         Text.Whitespace
-'equ'         Keyword
+'equ'         Comment.Preproc
 ' '           Text.Whitespace
 "'1.2'"       Literal.String
 '\n'          Text.Whitespace
 
 'MSG_LEN'     Name.Constant
 '   '         Text.Whitespace
-'fix'         Keyword
+'fix'         Comment.Preproc
 ' '           Text.Whitespace
 '12'          Literal.Number.Integer
 '\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
-'macro'       Keyword
+'macro'       Comment.Preproc
 ' '           Text.Whitespace
 'stdcall'     Name.Function
 ' '           Text.Whitespace
@@ -60,11 +60,11 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'common'      Keyword
+'common'      Comment.Preproc
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'if'          Keyword
+'if'          Keyword.Pseudo
 ' '           Text.Whitespace
 '~'           Operator
 ' '           Text.Whitespace
@@ -74,7 +74,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'reverse'     Keyword
+'reverse'     Comment.Preproc
 '\n'          Text.Whitespace
 
 '      '      Text.Whitespace
@@ -84,13 +84,13 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'common'      Keyword
+'common'      Comment.Preproc
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'end'         Keyword
+'end'         Keyword.Pseudo
 ' '           Text.Whitespace
-'if'          Keyword
+'if'          Keyword.Pseudo
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
@@ -104,7 +104,7 @@
 
 '\n'          Text.Whitespace
 
-'macro'       Keyword
+'macro'       Comment.Preproc
 ' '           Text.Whitespace
 'emit_name'   Name.Function
 ' '           Text.Whitespace
@@ -124,7 +124,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'label'       Keyword
+'label'       Keyword.Pseudo
 ' '           Text.Whitespace
 'name'        Name.Variable
 '#'           Operator
@@ -138,7 +138,7 @@
 
 '\n'          Text.Whitespace
 
-'struc'       Keyword
+'struc'       Comment.Preproc
 ' '           Text.Whitespace
 'POINT'       Name.Function
 ' '           Text.Whitespace
@@ -171,7 +171,7 @@
 
 '\n'          Text.Whitespace
 
-'macro'       Keyword
+'macro'       Comment.Preproc
 ' '           Text.Whitespace
 'load_reg'    Name.Function
 ' '           Text.Whitespace
@@ -184,7 +184,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'match'       Keyword
+'match'       Comment.Preproc
 ' '           Text.Whitespace
 '='           Operator
 '0'           Literal.Number.Integer
@@ -207,7 +207,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'match'       Keyword
+'match'       Comment.Preproc
 ' '           Text.Whitespace
 '='           Operator
 '1'           Literal.Number.Integer
@@ -463,7 +463,7 @@
 
 '\n'          Text.Whitespace
 
-'if'          Keyword
+'if'          Keyword.Pseudo
 ' '           Text.Whitespace
 'defined'     Operator.Word
 ' '           Text.Whitespace
@@ -479,7 +479,7 @@
 '\n'          Text.Whitespace
 
 '        '    Text.Whitespace
-'display'     Keyword
+'display'     Keyword.Pseudo
 ' '           Text.Whitespace
 "'debug build'" Literal.String
 ','           Punctuation
@@ -490,9 +490,9 @@
 '10'          Literal.Number.Integer
 '\n'          Text.Whitespace
 
-'else'        Keyword
+'else'        Keyword.Pseudo
 ' '           Text.Whitespace
-'if'          Keyword
+'if'          Keyword.Pseudo
 ' '           Text.Whitespace
 'INFO_SIZE'   Name.Variable
 ' '           Text.Whitespace
@@ -506,26 +506,26 @@
 '\n'          Text.Whitespace
 
 '        '    Text.Whitespace
-'align'       Keyword
+'align'       Keyword.Pseudo
 ' '           Text.Whitespace
 '4'           Literal.Number.Integer
 '\n'          Text.Whitespace
 
-'else'        Keyword
+'else'        Keyword.Pseudo
 '\n'          Text.Whitespace
 
 '        '    Text.Whitespace
-'err'         Keyword
+'err'         Keyword.Pseudo
 '\n'          Text.Whitespace
 
-'end'         Keyword
+'end'         Keyword.Pseudo
 ' '           Text.Whitespace
-'if'          Keyword
+'if'          Keyword.Pseudo
 '\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
-'virtual'     Keyword
+'virtual'     Keyword.Pseudo
 ' '           Text.Whitespace
 'at'          Operator.Word
 ' '           Text.Whitespace
@@ -544,7 +544,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'load'        Keyword
+'load'        Keyword.Pseudo
 ' '           Text.Whitespace
 'first'       Name.Variable
 ' '           Text.Whitespace
@@ -555,14 +555,14 @@
 'header.x'    Name.Variable
 '\n'          Text.Whitespace
 
-'end'         Keyword
+'end'         Keyword.Pseudo
 ' '           Text.Whitespace
-'virtual'     Keyword
+'virtual'     Keyword.Pseudo
 '\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
-'repeat'      Keyword
+'repeat'      Keyword.Pseudo
 ' '           Text.Whitespace
 '4'           Literal.Number.Integer
 '\n'          Text.Whitespace
@@ -577,9 +577,9 @@
 '10h'         Literal.Number.Hex
 '\n'          Text.Whitespace
 
-'end'         Keyword
+'end'         Keyword.Pseudo
 ' '           Text.Whitespace
-'repeat'      Keyword
+'repeat'      Keyword.Pseudo
 '\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
@@ -588,7 +588,7 @@
 '    '        Text.Whitespace
 'dd'          Keyword.Declaration
 ' '           Text.Whitespace
-'?'           Keyword.Pseudo
+'?'           Name.Builtin.Pseudo
 '\n'          Text.Whitespace
 
 'message'     Name.Label
@@ -637,7 +637,7 @@
 '\n'          Text.Whitespace
 
 '           ' Text.Whitespace
-'times'       Keyword
+'times'       Keyword.Pseudo
 ' '           Text.Whitespace
 '16'          Literal.Number.Integer
 ' '           Text.Whitespace
@@ -668,7 +668,7 @@
 
 '\n'          Text.Whitespace
 
-'irp'         Keyword
+'irp'         Comment.Preproc
 ' '           Text.Whitespace
 'name'        Name.Variable
 ','           Punctuation

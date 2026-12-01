@@ -45,7 +45,7 @@ db $ - $$, %t, %
 '2'           Literal.Number.Integer
 '\n'          Text.Whitespace
 
-'if'          Keyword
+'if'          Keyword.Pseudo
 ' '           Text.Whitespace
 'FOO'         Name.Variable
 ' '           Text.Whitespace
@@ -82,7 +82,7 @@ db $ - $$, %t, %
 'dup'         Operator.Word
 ' '           Text.Whitespace
 '('           Punctuation
-'?'           Keyword.Pseudo
+'?'           Name.Builtin.Pseudo
 ')'           Punctuation
 '\n'          Text.Whitespace
 

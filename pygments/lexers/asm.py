@@ -972,15 +972,19 @@ class FasmLexer(RegexLexer):
     declaration = words((
         'db', 'dw', 'du', 'dd', 'dp', 'df', 'dq', 'dt',
         'rb', 'rw', 'rd', 'rp', 'rf', 'rq', 'rt', 'file'), suffix=_end)
-    directive = words((
+    # The manual's own grouping: instructions are Keyword, control and
+    # formatter directives Keyword.Pseudo, preprocessor directives
+    # Comment.Preproc (as in the NASM lexer).
+    preprocessor = words((
         'include', 'equ', 'define', 'restore', 'fix', 'macro', 'struc',
         'restruc', 'purge', 'rept', 'irp', 'irpv', 'irps', 'match', 'local',
-        'common', 'forward', 'reverse', 'postpone', 'format', 'use16', 'use32',
-        'use64', 'org', 'label', 'virtual', 'load', 'store', 'display', 'err',
-        'assert', 'if', 'else', 'while', 'repeat', 'break', 'times', 'align',
-        'entry', 'stack', 'heap', 'section', 'segment', 'data', 'import',
-        'export', 'library', 'extrn', 'public', 'end', 'useavx256',
-        'useavx512'), suffix=_end)
+        'common', 'forward', 'reverse', 'postpone'), suffix=_end)
+    directive = words((
+        'format', 'use16', 'use32', 'use64', 'useavx256', 'useavx512', 'org',
+        'label', 'virtual', 'load', 'store', 'display', 'err', 'assert', 'if',
+        'else', 'while', 'repeat', 'break', 'times', 'align', 'entry', 'stack',
+        'heap', 'section', 'segment', 'data', 'import', 'export', 'library',
+        'extrn', 'public', 'end'), suffix=_end)
     # instructions FASM itself knows; any other first word is a macro
     mnemonic = words(MNEMONICS, suffix=_end)
     prefix = words(('lock', 'rep', 'repe', 'repne', 'repz', 'repnz',
@@ -996,14 +1000,14 @@ class FasmLexer(RegexLexer):
             include('whitespace'),
             (r'[{}]', Punctuation),
             # these start a statement in a macro: "forward dd arg"
-            (rf'(?:common|forward|reverse){_end}', Keyword),
+            (rf'(?:common|forward|reverse){_end}', Comment.Preproc),
             # a label, also one glued together in a macro: name#_end:
             (rf'({symbol}(?:#{symbol})*)(::?)',
              bygroups(Name.Label, Punctuation)),
             (rf'((?:macro|struc){_end})([ \t]+)({symbol})',
-             bygroups(Keyword, Whitespace, Name.Function), 'operand'),
+             bygroups(Comment.Preproc, Whitespace, Name.Function), 'operand'),
             (rf'({symbol})([ \t]+)((?:equ|fix){_end})',
-             bygroups(Name.Constant, Whitespace, Keyword), 'operand'),
+             bygroups(Name.Constant, Whitespace, Comment.Preproc), 'operand'),
             # "match =a, b" is a directive, not a constant
             (rf'(?!match{_end})({symbol})([ \t]*)(=)',
              bygroups(Name.Constant, Whitespace, Operator), 'operand'),
@@ -1011,9 +1015,11 @@ class FasmLexer(RegexLexer):
              bygroups(Name.Label, Whitespace, Keyword.Declaration),
              'operand'),
             (rf'(end|else)([ \t]+)((?:if|repeat|while|virtual|data){_end})',
-             bygroups(Keyword, Whitespace, Keyword), 'operand'),
-            (rf'(?:format|section|segment){_end}', Keyword, 'attributes'),
-            (directive, Keyword, 'operand'),
+             bygroups(Keyword.Pseudo, Whitespace, Keyword.Pseudo), 'operand'),
+            (rf'(?:format|section|segment){_end}', Keyword.Pseudo,
+             'attributes'),
+            (preprocessor, Comment.Preproc, 'operand'),
+            (directive, Keyword.Pseudo, 'operand'),
             (declaration, Keyword.Declaration, 'operand'),
             # a prefix is followed by the instruction: "rep movsb"
             (prefix, Keyword),
@@ -1052,8 +1058,9 @@ class FasmLexer(RegexLexer):
             (r'@[bfr]' + _end, Name.Label, ('#pop', 'operator')),
             (r'(?:\$\$?|%t?)' + _end, Name.Builtin.Pseudo,
              ('#pop', 'operator')),
-            (r'\?' + _end, Keyword.Pseudo, ('#pop', 'operator')),
-            (directive, Keyword),
+            (r'\?' + _end, Name.Builtin.Pseudo, ('#pop', 'operator')),
+            (preprocessor, Comment.Preproc),
+            (directive, Keyword.Pseudo),
             (declaration, Keyword.Declaration),
             (symbol, Name.Variable, ('#pop', 'operator')),
             (r'<=|>=|<>|[+\-*/=<>|&~#`]', Operator),
@@ -1069,7 +1076,8 @@ class FasmLexer(RegexLexer):
             (wordop, Operator.Word, ('#pop', 'operand')),
             (size, Keyword.Type, ('#pop', 'operand')),
             # a statement after a value: "times 16 nop", "times 4 db 0"
-            (directive, Keyword, ('#pop', 'operand')),
+            (preprocessor, Comment.Preproc, ('#pop', 'operand')),
+            (directive, Keyword.Pseudo, ('#pop', 'operand')),
             (declaration, Keyword.Declaration, ('#pop', 'operand')),
             (mnemonic, Keyword, ('#pop', 'operand')),
             # another value, as in "push eax ebx"

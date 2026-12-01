@@ -4,7 +4,7 @@ macro pair a, b { dw a, \
 name#_end: db `name
 
 ---tokens---
-'macro'       Keyword
+'macro'       Comment.Preproc
 ' '           Text.Whitespace
 'pair'        Name.Function
 ' '           Text.Whitespace

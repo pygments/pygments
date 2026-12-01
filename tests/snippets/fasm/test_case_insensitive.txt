@@ -6,7 +6,7 @@ ELSE IF X > 1
 END IF
 
 ---tokens---
-'IF'          Keyword
+'IF'          Keyword.Pseudo
 ' '           Text.Whitespace
 'X'           Name.Variable
 ' '           Text.Whitespace
@@ -24,9 +24,9 @@ END IF
 'EBX'         Name.Builtin
 '\n'          Text.Whitespace
 
-'ELSE'        Keyword
+'ELSE'        Keyword.Pseudo
 ' '           Text.Whitespace
-'IF'          Keyword
+'IF'          Keyword.Pseudo
 ' '           Text.Whitespace
 'X'           Name.Variable
 ' '           Text.Whitespace
@@ -38,10 +38,10 @@ END IF
 '  '          Text.Whitespace
 'DD'          Keyword.Declaration
 ' '           Text.Whitespace
-'?'           Keyword.Pseudo
+'?'           Name.Builtin.Pseudo
 '\n'          Text.Whitespace
 
-'END'         Keyword
+'END'         Keyword.Pseudo
 ' '           Text.Whitespace
-'IF'          Keyword
+'IF'          Keyword.Pseudo
 '\n'          Text.Whitespace

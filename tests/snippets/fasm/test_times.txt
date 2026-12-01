@@ -5,14 +5,14 @@ times 16 - ($ - $$) mod 16 db 0
 times 4 display '.'
 
 ---tokens---
-'times'       Keyword
+'times'       Keyword.Pseudo
 ' '           Text.Whitespace
 '16'          Literal.Number.Integer
 ' '           Text.Whitespace
 'nop'         Keyword
 '\n'          Text.Whitespace
 
-'times'       Keyword
+'times'       Keyword.Pseudo
 ' '           Text.Whitespace
 '('           Punctuation
 'SIZE'        Name.Variable
@@ -27,7 +27,7 @@ times 4 display '.'
 'eax'         Name.Builtin
 '\n'          Text.Whitespace
 
-'times'       Keyword
+'times'       Keyword.Pseudo
 ' '           Text.Whitespace
 '16'          Literal.Number.Integer
 ' '           Text.Whitespace
@@ -50,11 +50,11 @@ times 4 display '.'
 '0'           Literal.Number.Integer
 '\n'          Text.Whitespace
 
-'times'       Keyword
+'times'       Keyword.Pseudo
 ' '           Text.Whitespace
 '4'           Literal.Number.Integer
 ' '           Text.Whitespace
-'display'     Keyword
+'display'     Keyword.Pseudo
 ' '           Text.Whitespace
 "'.'"         Literal.String
 '\n'          Text.Whitespace

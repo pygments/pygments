@@ -15,7 +15,7 @@ file 'data.bin':10, 20
 purge mov
 
 ---tokens---
-'virtual'     Keyword
+'virtual'     Keyword.Pseudo
 ' '           Text.Whitespace
 'at'          Operator.Word
 ' '           Text.Whitespace
@@ -23,7 +23,7 @@ purge mov
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'load'        Keyword
+'load'        Keyword.Pseudo
 ' '           Text.Whitespace
 'a'           Name.Variable
 ' '           Text.Whitespace
@@ -35,7 +35,7 @@ purge mov
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'store'       Keyword
+'store'       Keyword.Pseudo
 ' '           Text.Whitespace
 'word'        Keyword.Type
 ' '           Text.Whitespace
@@ -46,12 +46,12 @@ purge mov
 '2'           Literal.Number.Integer
 '\n'          Text.Whitespace
 
-'end'         Keyword
+'end'         Keyword.Pseudo
 ' '           Text.Whitespace
-'virtual'     Keyword
+'virtual'     Keyword.Pseudo
 '\n'          Text.Whitespace
 
-'while'       Keyword
+'while'       Keyword.Pseudo
 ' '           Text.Whitespace
 'i'           Name.Variable
 ' '           Text.Whitespace
@@ -61,27 +61,27 @@ purge mov
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'break'       Keyword
+'break'       Keyword.Pseudo
 '\n'          Text.Whitespace
 
-'end'         Keyword
+'end'         Keyword.Pseudo
 ' '           Text.Whitespace
-'while'       Keyword
+'while'       Keyword.Pseudo
 '\n'          Text.Whitespace
 
-'define'      Keyword
+'define'      Comment.Preproc
 ' '           Text.Whitespace
 'NAME'        Name.Variable
 ' '           Text.Whitespace
 'value'       Name.Variable
 '\n'          Text.Whitespace
 
-'restore'     Keyword
+'restore'     Comment.Preproc
 ' '           Text.Whitespace
 'NAME'        Name.Variable
 '\n'          Text.Whitespace
 
-'irpv'        Keyword
+'irpv'        Comment.Preproc
 ' '           Text.Whitespace
 'v'           Name.Variable
 ','           Punctuation
@@ -97,7 +97,7 @@ purge mov
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'postpone'    Keyword
+'postpone'    Comment.Preproc
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -108,7 +108,7 @@ purge mov
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'label'       Keyword
+'label'       Keyword.Pseudo
 ' '           Text.Whitespace
 'buffer'      Name.Variable
 ' '           Text.Whitespace
@@ -129,7 +129,7 @@ purge mov
 '20'          Literal.Number.Integer
 '\n'          Text.Whitespace
 
-'purge'       Keyword
+'purge'       Comment.Preproc
 ' '           Text.Whitespace
 'mov'         Name.Variable
 '\n'          Text.Whitespace

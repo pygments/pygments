@@ -8,7 +8,7 @@ macro outer name {
 }
 
 ---tokens---
-'macro'       Keyword
+'macro'       Comment.Preproc
 ' '           Text.Whitespace
 'outer'       Name.Function
 ' '           Text.Whitespace
@@ -18,7 +18,7 @@ macro outer name {
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'macro'       Keyword
+'macro'       Comment.Preproc
 ' '           Text.Whitespace
 'name'        Name.Function
 ' '           Text.Whitespace
@@ -34,15 +34,15 @@ macro outer name {
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'common'      Keyword
+'common'      Comment.Preproc
 ' '           Text.Whitespace
-'local'       Keyword
+'local'       Comment.Preproc
 ' '           Text.Whitespace
 'tmp'         Name.Variable
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'forward'     Keyword
+'forward'     Comment.Preproc
 ' '           Text.Whitespace
 'dd'          Keyword.Declaration
 ' '           Text.Whitespace
@@ -50,7 +50,7 @@ macro outer name {
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'reverse'     Keyword
+'reverse'     Comment.Preproc
 ' '           Text.Whitespace
 'db'          Keyword.Declaration
 ' '           Text.Whitespace

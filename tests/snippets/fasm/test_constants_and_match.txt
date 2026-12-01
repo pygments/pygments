@@ -13,12 +13,12 @@ match =a b, list { mov eax, b }
 
 'NAME'        Name.Constant
 ' '           Text.Whitespace
-'equ'         Keyword
+'equ'         Comment.Preproc
 ' '           Text.Whitespace
 "'x'"         Literal.String
 '\n'          Text.Whitespace
 
-'match'       Keyword
+'match'       Comment.Preproc
 ' '           Text.Whitespace
 '='           Operator
 'a'           Name.Variable
