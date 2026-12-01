@@ -1,0 +1,104 @@
+---input---
+push -1
+mov eax, -0x10 + 5
+x = (1 shl 4) or 3 mod 2
+if FOO eqtype 0 & ~ used BAR & a relativeto $$
+dd rva start, 4 dup (?)
+db $ - $$, %t, %
+
+---tokens---
+'push'        Name.Function
+' '           Text.Whitespace
+'-'           Operator
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'mov'         Name.Function
+' '           Text.Whitespace
+'eax'         Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'-'           Operator
+'0x10'        Literal.Number.Hex
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'5'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'x'           Name.Constant
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'('           Punctuation
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'shl'         Operator.Word
+' '           Text.Whitespace
+'4'           Literal.Number.Integer
+')'           Punctuation
+' '           Text.Whitespace
+'or'          Operator.Word
+' '           Text.Whitespace
+'3'           Literal.Number.Integer
+' '           Text.Whitespace
+'mod'         Operator.Word
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'if'          Keyword
+' '           Text.Whitespace
+'FOO'         Name.Variable
+' '           Text.Whitespace
+'eqtype'      Operator.Word
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+' '           Text.Whitespace
+'&'           Operator
+' '           Text.Whitespace
+'~'           Operator
+' '           Text.Whitespace
+'used'        Operator.Word
+' '           Text.Whitespace
+'BAR'         Name.Variable
+' '           Text.Whitespace
+'&'           Operator
+' '           Text.Whitespace
+'a'           Name.Variable
+' '           Text.Whitespace
+'relativeto'  Operator.Word
+' '           Text.Whitespace
+'$$'          Name.Builtin.Pseudo
+'\n'          Text.Whitespace
+
+'dd'          Keyword.Declaration
+' '           Text.Whitespace
+'rva'         Operator.Word
+' '           Text.Whitespace
+'start'       Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'4'           Literal.Number.Integer
+' '           Text.Whitespace
+'dup'         Operator.Word
+' '           Text.Whitespace
+'('           Punctuation
+'?'           Keyword.Pseudo
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'db'          Keyword.Declaration
+' '           Text.Whitespace
+'$'           Name.Builtin.Pseudo
+' '           Text.Whitespace
+'-'           Operator
+' '           Text.Whitespace
+'$$'          Name.Builtin.Pseudo
+','           Punctuation
+' '           Text.Whitespace
+'%t'          Name.Builtin.Pseudo
+','           Punctuation
+' '           Text.Whitespace
+'%'           Name.Builtin.Pseudo
+'\n'          Text.Whitespace

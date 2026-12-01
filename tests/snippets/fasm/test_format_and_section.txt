@@ -1,0 +1,42 @@
+---input---
+format PE GUI 4.0
+section '.text' code readable executable
+data import
+end data
+entry start
+
+---tokens---
+'format'      Keyword
+' '           Text.Whitespace
+'PE'          Name.Variable
+' '           Text.Whitespace
+'GUI'         Name.Variable
+' '           Text.Whitespace
+'4.0'         Literal.Number.Float
+'\n'          Text.Whitespace
+
+'section'     Keyword
+' '           Text.Whitespace
+"'.text'"     Literal.String
+' '           Text.Whitespace
+'code'        Name.Variable
+' '           Text.Whitespace
+'readable'    Name.Variable
+' '           Text.Whitespace
+'executable'  Name.Variable
+'\n'          Text.Whitespace
+
+'data'        Keyword
+' '           Text.Whitespace
+'import'      Keyword
+'\n'          Text.Whitespace
+
+'end'         Keyword
+' '           Text.Whitespace
+'data'        Keyword
+'\n'          Text.Whitespace
+
+'entry'       Keyword
+' '           Text.Whitespace
+'start'       Name.Variable
+'\n'          Text.Whitespace

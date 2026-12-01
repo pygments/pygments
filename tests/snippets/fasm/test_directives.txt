@@ -1,0 +1,135 @@
+---input---
+virtual at 0
+  load a byte from 0
+  store word 1 at 2
+end virtual
+while i < 4
+  break
+end while
+define NAME value
+restore NAME
+irpv v, list { dd v }
+postpone { db 0 }
+label buffer qword at 0x1000
+file 'data.bin':10, 20
+purge mov
+
+---tokens---
+'virtual'     Keyword
+' '           Text.Whitespace
+'at'          Operator.Word
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'load'        Keyword
+' '           Text.Whitespace
+'a'           Name.Variable
+' '           Text.Whitespace
+'byte'        Keyword.Type
+' '           Text.Whitespace
+'from'        Operator.Word
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'store'       Keyword
+' '           Text.Whitespace
+'word'        Keyword.Type
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'at'          Operator.Word
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'end'         Keyword
+' '           Text.Whitespace
+'virtual'     Keyword
+'\n'          Text.Whitespace
+
+'while'       Keyword
+' '           Text.Whitespace
+'i'           Name.Variable
+' '           Text.Whitespace
+'<'           Operator
+' '           Text.Whitespace
+'4'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'break'       Keyword
+'\n'          Text.Whitespace
+
+'end'         Keyword
+' '           Text.Whitespace
+'while'       Keyword
+'\n'          Text.Whitespace
+
+'define'      Keyword
+' '           Text.Whitespace
+'NAME'        Name.Variable
+' '           Text.Whitespace
+'value'       Name.Variable
+'\n'          Text.Whitespace
+
+'restore'     Keyword
+' '           Text.Whitespace
+'NAME'        Name.Variable
+'\n'          Text.Whitespace
+
+'irpv'        Keyword
+' '           Text.Whitespace
+'v'           Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'list'        Name.Variable
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'dd'          Keyword.Declaration
+' '           Text.Whitespace
+'v'           Name.Variable
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'postpone'    Keyword
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'db'          Keyword.Declaration
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'label'       Keyword
+' '           Text.Whitespace
+'buffer'      Name.Variable
+' '           Text.Whitespace
+'qword'       Keyword.Type
+' '           Text.Whitespace
+'at'          Operator.Word
+' '           Text.Whitespace
+'0x1000'      Literal.Number.Hex
+'\n'          Text.Whitespace
+
+'file'        Keyword.Declaration
+' '           Text.Whitespace
+"'data.bin'"  Literal.String
+':'           Punctuation
+'10'          Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'20'          Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'purge'       Keyword
+' '           Text.Whitespace
+'mov'         Name.Variable
+'\n'          Text.Whitespace

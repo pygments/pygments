@@ -973,6 +973,8 @@ class FasmLexer(RegexLexer):
             (r'\n', Whitespace),
             include('whitespace'),
             (r'[{}]', Punctuation),
+            # these start a statement in a macro: "forward dd arg"
+            (rf'(?:common|forward|reverse){_end}', Keyword),
             # a label, also one glued together in a macro: name#_end:
             (rf'({symbol}(?:#{symbol})*)(::?)',
              bygroups(Name.Label, Punctuation)),
@@ -999,6 +1001,11 @@ class FasmLexer(RegexLexer):
              bygroups(Punctuation, Whitespace, Comment.Single, Whitespace)),
             (r'\n', Whitespace, '#pop'),
             include('whitespace'),
+            # AVX-512 operand decorators: {k1}, {z}, {1to16}, {rn-sae}
+            (r'(\{)(k[0-7])(\})',
+             bygroups(Punctuation, Name.Builtin, Punctuation)),
+            (r'(\{)(z|1to(?:2|4|8|16|32)|r[nduz]-sae|sae)(\})',
+             bygroups(Punctuation, Keyword, Punctuation)),
             # a single-line macro body starts a new statement
             (r'\{', Punctuation, '#pop'),
             (string, String),
