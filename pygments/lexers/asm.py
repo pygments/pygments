@@ -945,6 +945,8 @@ class FasmLexer(RegexLexer):
     decn = rf'[0-9][0-9_]*d?{_end}'
     # where an operand starts, a sign belongs to the number: -1, -1.5
     sign = r'[+-]?'
+    # one at a time, so a sign after one stays with its number: +-4
+    operator = r'<=|>=|<>|[+\-*/=<>|&~#`]'
     # a quote left open runs to the end of the line
     string = r"'(?:[^'\n]|'')*'?|" + r'"(?:[^"\n]|"")*"?'
 
@@ -1063,14 +1065,13 @@ class FasmLexer(RegexLexer):
             (directive, Keyword.Pseudo),
             (declaration, Keyword.Declaration),
             (symbol, Name.Variable, ('#pop', 'operator')),
-            (r'<=|>=|<>|[+\-*/=<>|&~#`]', Operator),
+            (operator, Operator),
             (r'[)\]]', Punctuation, ('#pop', 'operator')),
             (r'[(\[},:]', Punctuation),
         ],
         'operator': [
             include('common'),
-            # one at a time, so a sign after it stays with its number: +-4
-            (r'<=|>=|<>|[+\-*/=<>|&~#`]', Operator, ('#pop', 'operand')),
+            (operator, Operator, ('#pop', 'operand')),
             (r'[(\[,:]', Punctuation, ('#pop', 'operand')),
             (r'[)\]}]', Punctuation),
             (wordop, Operator.Word, ('#pop', 'operand')),
@@ -1089,14 +1090,8 @@ class FasmLexer(RegexLexer):
             include('common'),
             (attribute, Name.Attribute),
             (string, String),
-            (hexn, Number.Hex),
-            (floatn, Number.Float),
-            (decn, Number.Integer),
-            (rf'[0-9][^{_separators}]*', Number),
-            (wordop, Operator.Word),
-            (symbol, Name.Variable),
-            (r'<=|>=|<>|[+\-*/=<>|&~#`]', Operator),
-            (r'[()\[\],:}]', Punctuation),
+            # anything else, like "4.0" or "at 400000h", is an expression
+            default(('#pop', 'operand')),
         ],
         'whitespace': [
             (r'[ \t\r]+', Whitespace),
