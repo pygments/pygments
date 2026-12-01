@@ -52,8 +52,7 @@ lea esi, [eax+APPDATA.flags]
 ']'           Punctuation
 ','           Punctuation
 ' '           Text.Whitespace
-'-'           Operator
-'1'           Literal.Number.Integer
+'-1'          Literal.Number.Integer
 '\n'          Text.Whitespace
 
 'lea'         Keyword

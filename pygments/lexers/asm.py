@@ -939,9 +939,12 @@ class FasmLexer(RegexLexer):
     hexn = rf'(?:0x[0-9a-f_]+|\$[0-9a-f][0-9a-f_]*|[0-9][0-9a-f_]*h){_end}'
     binn = rf'[01][01_]*b{_end}'
     octn = rf'[0-7][0-7_]*[oq]{_end}'
-    floatn = (rf'[0-9][0-9_]*(?:\.[0-9_]*(?:e[+-]?[0-9]+)?|e[+-]?[0-9]+)f?'
-              rf'{_end}')
+    # 1.0, 1E0 and 1f
+    floatn = (r'(?=[0-9][0-9_]*(?:\.|e[+-]?[0-9]|f))'
+              rf'[0-9][0-9_]*(?:\.[0-9_]*)?(?:e[+-]?[0-9]+)?f?{_end}')
     decn = rf'[0-9][0-9_]*d?{_end}'
+    # where an operand starts, a sign belongs to the number: -1, -1.5
+    sign = r'[+-]?'
     # a quote left open runs to the end of the line
     string = r"'(?:[^'\n]|'')*'?|" + r'"(?:[^"\n]|"")*"?'
 
@@ -983,6 +986,10 @@ class FasmLexer(RegexLexer):
     prefix = words(('lock', 'rep', 'repe', 'repne', 'repz', 'repnz',
                     'xacquire', 'xrelease', 'bnd'), suffix=rf'(?=[ \t])')
 
+    # An expression alternates two states: 'operand' expects a value, where
+    # a sign belongs to the number (-1); 'operator' follows a value, where
+    # - is a subtraction ([ebp-4]) and a word may start the next statement
+    # ("times 16 nop").
     tokens = {
         'root': [
             (r'\n', Whitespace),
@@ -994,28 +1001,27 @@ class FasmLexer(RegexLexer):
             (rf'({symbol}(?:#{symbol})*)(::?)',
              bygroups(Name.Label, Punctuation)),
             (rf'((?:macro|struc){_end})([ \t]+)({symbol})',
-             bygroups(Keyword, Whitespace, Name.Function), 'expression'),
+             bygroups(Keyword, Whitespace, Name.Function), 'operand'),
             (rf'({symbol})([ \t]+)((?:equ|fix){_end})',
-             bygroups(Name.Constant, Whitespace, Keyword), 'expression'),
+             bygroups(Name.Constant, Whitespace, Keyword), 'operand'),
             # "match =a, b" is a directive, not a constant
             (rf'(?!match{_end})({symbol})([ \t]*)(=)',
-             bygroups(Name.Constant, Whitespace, Operator), 'expression'),
+             bygroups(Name.Constant, Whitespace, Operator), 'operand'),
             (rf'({symbol})([ \t]+)({declaration.get()})',
              bygroups(Name.Label, Whitespace, Keyword.Declaration),
-             'expression'),
+             'operand'),
             (rf'(end|else)([ \t]+)((?:if|repeat|while|virtual|data){_end})',
-             bygroups(Keyword, Whitespace, Keyword), 'expression'),
+             bygroups(Keyword, Whitespace, Keyword), 'operand'),
             (rf'(?:format|section|segment){_end}', Keyword, 'attributes'),
-            (rf'times{_end}', Keyword, 'times'),
-            (directive, Keyword, 'expression'),
-            (declaration, Keyword.Declaration, 'expression'),
+            (directive, Keyword, 'operand'),
+            (declaration, Keyword.Declaration, 'operand'),
             # a prefix is followed by the instruction: "rep movsb"
             (prefix, Keyword),
-            (mnemonic, Keyword, 'expression'),
-            (symbol, Name.Function, 'expression'),
-            default('expression'),
+            (mnemonic, Keyword, 'operand'),
+            (symbol, Name.Function, 'operand'),
+            default('operand'),
         ],
-        'expression': [
+        'common': [
             # a line ending with a backslash continues on the next one
             (r'(\\)([ \t]*)(;.*)?(\n)',
              bygroups(Punctuation, Whitespace, Comment.Single, Whitespace)),
@@ -1028,41 +1034,61 @@ class FasmLexer(RegexLexer):
              bygroups(Punctuation, Keyword, Punctuation)),
             # a single-line macro body starts a new statement
             (r'\{', Punctuation, '#pop'),
-            (string, String),
-            (hexn, Number.Hex),
-            (binn, Number.Bin),
-            (octn, Number.Oct),
-            (floatn, Number.Float),
-            (decn, Number.Integer),
+            (r'\\+', String.Escape),
+        ],
+        'operand': [
+            include('common'),
+            (string, String, ('#pop', 'operator')),
+            (sign + hexn, Number.Hex, ('#pop', 'operator')),
+            (sign + binn, Number.Bin, ('#pop', 'operator')),
+            (sign + octn, Number.Oct, ('#pop', 'operator')),
+            (sign + floatn, Number.Float, ('#pop', 'operator')),
+            (sign + decn, Number.Integer, ('#pop', 'operator')),
             # anything else starting with a digit is a (malformed) number
-            (rf'[0-9][^{_separators}]*', Number),
-            (register, Name.Builtin),
+            (rf'{sign}[0-9][^{_separators}]*', Number, ('#pop', 'operator')),
+            (register, Name.Builtin, ('#pop', 'operator')),
             (size, Keyword.Type),
             (wordop, Operator.Word),
-            (r'@[bfr]' + _end, Name.Label),
-            (r'(?:\$\$?|%t?)' + _end, Name.Builtin.Pseudo),
-            (r'\?' + _end, Keyword.Pseudo),
+            (r'@[bfr]' + _end, Name.Label, ('#pop', 'operator')),
+            (r'(?:\$\$?|%t?)' + _end, Name.Builtin.Pseudo,
+             ('#pop', 'operator')),
+            (r'\?' + _end, Keyword.Pseudo, ('#pop', 'operator')),
             (directive, Keyword),
             (declaration, Keyword.Declaration),
-            (symbol, Name.Variable),
-            (r'\\+', String.Escape),
-            (r'[+\-*/=<>|&~#`]+', Operator),
-            (r'[()\[\]},:]', Punctuation),
+            (symbol, Name.Variable, ('#pop', 'operator')),
+            (r'<=|>=|<>|[+\-*/=<>|&~#`]', Operator),
+            (r'[)\]]', Punctuation, ('#pop', 'operator')),
+            (r'[(\[},:]', Punctuation),
         ],
-        # "times count statement": the count, then an instruction,
-        # data or directive as at the start of a line
-        'times': [
-            (wordop, Operator.Word),
-            (declaration, Keyword.Declaration, ('#pop', 'expression')),
-            (directive, Keyword, ('#pop', 'expression')),
-            (mnemonic, Keyword, ('#pop', 'expression')),
-            include('expression'),
+        'operator': [
+            include('common'),
+            # one at a time, so a sign after it stays with its number: +-4
+            (r'<=|>=|<>|[+\-*/=<>|&~#`]', Operator, ('#pop', 'operand')),
+            (r'[(\[,:]', Punctuation, ('#pop', 'operand')),
+            (r'[)\]}]', Punctuation),
+            (wordop, Operator.Word, ('#pop', 'operand')),
+            (size, Keyword.Type, ('#pop', 'operand')),
+            # a statement after a value: "times 16 nop", "times 4 db 0"
+            (directive, Keyword, ('#pop', 'operand')),
+            (declaration, Keyword.Declaration, ('#pop', 'operand')),
+            (mnemonic, Keyword, ('#pop', 'operand')),
+            # another value, as in "push eax ebx"
+            include('operand'),
         ],
         # the rest of a format or section line: "format PE GUI 4.0",
         # "section '.text' code readable executable"
         'attributes': [
+            include('common'),
             (attribute, Name.Attribute),
-            include('expression'),
+            (string, String),
+            (hexn, Number.Hex),
+            (floatn, Number.Float),
+            (decn, Number.Integer),
+            (rf'[0-9][^{_separators}]*', Number),
+            (wordop, Operator.Word),
+            (symbol, Name.Variable),
+            (r'<=|>=|<>|[+\-*/=<>|&~#`]', Operator),
+            (r'[()\[\],:}]', Punctuation),
         ],
         'whitespace': [
             (r'[ \t\r]+', Whitespace),

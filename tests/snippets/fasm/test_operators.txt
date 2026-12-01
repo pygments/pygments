@@ -9,8 +9,7 @@ db $ - $$, %t, %
 ---tokens---
 'push'        Keyword
 ' '           Text.Whitespace
-'-'           Operator
-'1'           Literal.Number.Integer
+'-1'          Literal.Number.Integer
 '\n'          Text.Whitespace
 
 'mov'         Keyword
@@ -18,8 +17,7 @@ db $ - $$, %t, %
 'eax'         Name.Builtin
 ','           Punctuation
 ' '           Text.Whitespace
-'-'           Operator
-'0x10'        Literal.Number.Hex
+'-0x10'       Literal.Number.Hex
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace

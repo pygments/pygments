@@ -1,0 +1,92 @@
+---input---
+mcall -1
+mov eax, [ebp-4]
+mov eax, [ebp+-4]
+mov eax, 2*-1
+sub eax, - 1
+dd -1.5, +2, 1 -1, -0x10
+X = -1
+if a <= -1
+
+---tokens---
+'mcall'       Name.Function
+' '           Text.Whitespace
+'-1'          Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'mov'         Keyword
+' '           Text.Whitespace
+'eax'         Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'ebp'         Name.Builtin
+'-'           Operator
+'4'           Literal.Number.Integer
+']'           Punctuation
+'\n'          Text.Whitespace
+
+'mov'         Keyword
+' '           Text.Whitespace
+'eax'         Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'ebp'         Name.Builtin
+'+'           Operator
+'-4'          Literal.Number.Integer
+']'           Punctuation
+'\n'          Text.Whitespace
+
+'mov'         Keyword
+' '           Text.Whitespace
+'eax'         Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+'*'           Operator
+'-1'          Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'sub'         Keyword
+' '           Text.Whitespace
+'eax'         Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'-'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'dd'          Keyword.Declaration
+' '           Text.Whitespace
+'-1.5'        Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'+2'          Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'-'           Operator
+'1'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'-0x10'       Literal.Number.Hex
+'\n'          Text.Whitespace
+
+'X'           Name.Constant
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'-1'          Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'if'          Keyword
+' '           Text.Whitespace
+'a'           Name.Variable
+' '           Text.Whitespace
+'<='          Operator
+' '           Text.Whitespace
+'-1'          Literal.Number.Integer
+'\n'          Text.Whitespace
