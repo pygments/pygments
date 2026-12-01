@@ -1,0 +1,38 @@
+---input---
+dd 0x1F, $1F, 1Fh, 0FFh, 1010_0101b, 17o, 17q, 1_000, 3.14, 1e3, ?
+
+---tokens---
+'dd'          Keyword.Declaration
+' '           Text.Whitespace
+'0x1F'        Literal.Number.Hex
+','           Punctuation
+' '           Text.Whitespace
+'$1F'         Literal.Number.Hex
+','           Punctuation
+' '           Text.Whitespace
+'1Fh'         Literal.Number.Hex
+','           Punctuation
+' '           Text.Whitespace
+'0FFh'        Literal.Number.Hex
+','           Punctuation
+' '           Text.Whitespace
+'1010_0101b'  Literal.Number.Bin
+','           Punctuation
+' '           Text.Whitespace
+'17o'         Literal.Number.Oct
+','           Punctuation
+' '           Text.Whitespace
+'17q'         Literal.Number.Oct
+','           Punctuation
+' '           Text.Whitespace
+'1_000'       Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'3.14'        Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1e3'         Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'?'           Keyword.Pseudo
+'\n'          Text.Whitespace

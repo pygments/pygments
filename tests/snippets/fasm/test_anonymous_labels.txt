@@ -1,0 +1,30 @@
+---input---
+@@:     dec ecx
+        jnz @b
+        jmp @f
+@@:
+
+---tokens---
+'@@'          Name.Label
+':'           Punctuation
+'     '       Text.Whitespace
+'dec'         Name.Function
+' '           Text.Whitespace
+'ecx'         Name.Builtin
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'jnz'         Name.Function
+' '           Text.Whitespace
+'@b'          Name.Label
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'jmp'         Name.Function
+' '           Text.Whitespace
+'@f'          Name.Label
+'\n'          Text.Whitespace
+
+'@@'          Name.Label
+':'           Punctuation
+'\n'          Text.Whitespace

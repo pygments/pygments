@@ -1,0 +1,41 @@
+---input---
+SIZE = 4
+NAME equ 'x'
+match =a b, list { mov eax, b }
+
+---tokens---
+'SIZE'        Name.Constant
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'4'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'NAME'        Name.Constant
+' '           Text.Whitespace
+'equ'         Keyword
+' '           Text.Whitespace
+"'x'"         Literal.String
+'\n'          Text.Whitespace
+
+'match'       Keyword
+' '           Text.Whitespace
+'='           Operator
+'a'           Name.Variable
+' '           Text.Whitespace
+'b'           Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'list'        Name.Variable
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'mov'         Name.Function
+' '           Text.Whitespace
+'eax'         Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'b'           Name.Variable
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace

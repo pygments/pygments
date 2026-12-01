@@ -1,0 +1,20 @@
+---input---
+db 'It''s', "say ""hi""", 0
+db 'open
+
+---tokens---
+'db'          Keyword.Declaration
+' '           Text.Whitespace
+"'It''s'"     Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'"say ""hi"""' Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'db'          Keyword.Declaration
+' '           Text.Whitespace
+"'open"       Literal.String
+'\n'          Text.Whitespace

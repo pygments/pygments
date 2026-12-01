@@ -1,0 +1,717 @@
+'; flat assembler example: a tiny 32-bit program with macros and data' Comment.Single
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'format'      Keyword
+' '           Text.Whitespace
+'binary'      Name.Variable
+' '           Text.Whitespace
+'as'          Operator.Word
+' '           Text.Whitespace
+"'bin'"       Literal.String
+'\n'          Text.Whitespace
+
+'use32'       Keyword
+'\n'          Text.Whitespace
+
+'org'         Keyword
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'INFO_SIZE'   Name.Constant
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'16'          Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'VERSION'     Name.Constant
+'   '         Text.Whitespace
+'equ'         Keyword
+' '           Text.Whitespace
+"'1.2'"       Literal.String
+'\n'          Text.Whitespace
+
+'MSG_LEN'     Name.Constant
+'   '         Text.Whitespace
+'fix'         Keyword
+' '           Text.Whitespace
+'12'          Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'macro'       Keyword
+' '           Text.Whitespace
+'stdcall'     Name.Function
+' '           Text.Whitespace
+'proc'        Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'arg'         Name.Variable
+']'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'common'      Keyword
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'if'          Keyword
+' '           Text.Whitespace
+'~'           Operator
+' '           Text.Whitespace
+'arg'         Name.Variable
+' '           Text.Whitespace
+'eq'          Operator.Word
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'reverse'     Keyword
+'\n'          Text.Whitespace
+
+'      '      Text.Whitespace
+'pushd'       Name.Function
+' '           Text.Whitespace
+'arg'         Name.Variable
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'common'      Keyword
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'end'         Keyword
+' '           Text.Whitespace
+'if'          Keyword
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'call'        Name.Function
+' '           Text.Whitespace
+'proc'        Name.Variable
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'macro'       Keyword
+' '           Text.Whitespace
+'emit_name'   Name.Function
+' '           Text.Whitespace
+'name'        Name.Variable
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'db'          Keyword.Declaration
+' '           Text.Whitespace
+'`'           Operator
+'name'        Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'label'       Keyword
+' '           Text.Whitespace
+'name'        Name.Variable
+'#'           Operator
+'_end'        Name.Variable
+' '           Text.Whitespace
+'byte'        Keyword.Type
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'struc'       Keyword
+' '           Text.Whitespace
+'POINT'       Name.Function
+' '           Text.Whitespace
+'x'           Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'y'           Name.Variable
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'.x'          Name.Label
+' '           Text.Whitespace
+'dd'          Keyword.Declaration
+' '           Text.Whitespace
+'x'           Name.Variable
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'.y'          Name.Label
+' '           Text.Whitespace
+'dd'          Keyword.Declaration
+' '           Text.Whitespace
+'y'           Name.Variable
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'macro'       Keyword
+' '           Text.Whitespace
+'load_reg'    Name.Function
+' '           Text.Whitespace
+'reg'         Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'value'       Name.Variable
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'match'       Keyword
+' '           Text.Whitespace
+'='           Operator
+'0'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'value'       Name.Variable
+' '           Text.Whitespace
+'\\'          Literal.String.Escape
+'{'           Punctuation
+' '           Text.Whitespace
+'xor'         Name.Function
+' '           Text.Whitespace
+'reg'         Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'reg'         Name.Variable
+' '           Text.Whitespace
+'\\'          Literal.String.Escape
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'match'       Keyword
+' '           Text.Whitespace
+'='           Operator
+'1'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'value'       Name.Variable
+' '           Text.Whitespace
+'\\'          Literal.String.Escape
+'{'           Punctuation
+' '           Text.Whitespace
+'xor'         Name.Function
+' '           Text.Whitespace
+'reg'         Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'reg'         Name.Variable
+'\n'          Text.Whitespace
+
+'                    ' Text.Whitespace
+'inc'         Name.Function
+' '           Text.Whitespace
+'reg'         Name.Variable
+' '           Text.Whitespace
+'\\'          Literal.String.Escape
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'start'       Name.Label
+':'           Punctuation
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'mov'         Name.Function
+'     '       Text.Whitespace
+'eax'         Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'esp'         Name.Builtin
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'4'           Literal.Number.Integer
+']'           Punctuation
+'          '  Text.Whitespace
+'; first argument' Comment.Single
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'lea'         Name.Function
+'     '       Text.Whitespace
+'esi'         Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'eax'         Name.Builtin
+'*'           Operator
+'4'           Literal.Number.Integer
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'table'       Name.Variable
+']'           Punctuation
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'movzx'       Name.Function
+'   '         Text.Whitespace
+'ecx'         Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'byte'        Keyword.Type
+' '           Text.Whitespace
+'['           Punctuation
+'esi'         Name.Builtin
+']'           Punctuation
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'test'        Name.Function
+'    '        Text.Whitespace
+'ecx'         Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'ecx'         Name.Builtin
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'jz'          Name.Function
+'      '      Text.Whitespace
+'@f'          Name.Label
+'\n'          Text.Whitespace
+
+'@@'          Name.Label
+':'           Punctuation
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'add'         Name.Function
+'     '       Text.Whitespace
+'dword'       Keyword.Type
+' '           Text.Whitespace
+'['           Punctuation
+'counter'     Name.Variable
+']'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'ecx'         Name.Builtin
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'loop'        Name.Function
+'    '        Text.Whitespace
+'@b'          Name.Label
+'\n'          Text.Whitespace
+
+'@@'          Name.Label
+':'           Punctuation
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'stdcall'     Name.Function
+' '           Text.Whitespace
+'print'       Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'message'     Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'MSG_LEN'     Name.Variable
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'load_reg'    Name.Function
+' '           Text.Whitespace
+'edx'         Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'cmp'         Name.Function
+'     '       Text.Whitespace
+'eax'         Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'0x1F'        Literal.Number.Hex
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'ja'          Name.Function
+'      '      Text.Whitespace
+'.big'        Name.Variable
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'shl'         Name.Function
+'     '       Text.Whitespace
+'eax'         Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'jmp'         Name.Function
+'     '       Text.Whitespace
+'.done'       Name.Variable
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'.big'        Name.Label
+':'           Punctuation
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'and'         Name.Function
+'     '       Text.Whitespace
+'eax'         Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'not'         Operator.Word
+' '           Text.Whitespace
+'7'           Literal.Number.Integer
+' '           Text.Whitespace
+'shl'         Operator.Word
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'.done'       Name.Label
+':'           Punctuation
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'ret'         Name.Function
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'print'       Name.Label
+':'           Punctuation
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'push'        Name.Function
+'    '        Text.Whitespace
+'ebp'         Name.Builtin
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'mov'         Name.Function
+'     '       Text.Whitespace
+'ebp'         Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'esp'         Name.Builtin
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'mov'         Name.Function
+'     '       Text.Whitespace
+'eax'         Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'ebp'         Name.Builtin
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'8'           Literal.Number.Integer
+']'           Punctuation
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'pop'         Name.Function
+'     '       Text.Whitespace
+'ebp'         Name.Builtin
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'ret'         Name.Function
+'     '       Text.Whitespace
+'8'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'if'          Keyword
+' '           Text.Whitespace
+'defined'     Operator.Word
+' '           Text.Whitespace
+'DEBUG'       Name.Variable
+' '           Text.Whitespace
+'&'           Operator
+' '           Text.Whitespace
+'DEBUG'       Name.Variable
+' '           Text.Whitespace
+'>'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'display'     Keyword
+' '           Text.Whitespace
+"'debug build'" Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'13'          Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'10'          Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'else'        Keyword
+' '           Text.Whitespace
+'if'          Keyword
+' '           Text.Whitespace
+'INFO_SIZE'   Name.Variable
+' '           Text.Whitespace
+'mod'         Operator.Word
+' '           Text.Whitespace
+'4'           Literal.Number.Integer
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'align'       Keyword
+' '           Text.Whitespace
+'4'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'else'        Keyword
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'err'         Keyword
+'\n'          Text.Whitespace
+
+'end'         Keyword
+' '           Text.Whitespace
+'if'          Keyword
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'virtual'     Keyword
+' '           Text.Whitespace
+'at'          Operator.Word
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'header'      Name.Function
+' '           Text.Whitespace
+'POINT'       Name.Variable
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'load'        Keyword
+' '           Text.Whitespace
+'first'       Name.Variable
+' '           Text.Whitespace
+'dword'       Keyword.Type
+' '           Text.Whitespace
+'from'        Operator.Word
+' '           Text.Whitespace
+'header.x'    Name.Variable
+'\n'          Text.Whitespace
+
+'end'         Keyword
+' '           Text.Whitespace
+'virtual'     Keyword
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'repeat'      Keyword
+' '           Text.Whitespace
+'4'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'db'          Keyword.Declaration
+' '           Text.Whitespace
+'%'           Name.Builtin.Pseudo
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'10h'         Literal.Number.Hex
+'\n'          Text.Whitespace
+
+'end'         Keyword
+' '           Text.Whitespace
+'repeat'      Keyword
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'counter'     Name.Label
+'    '        Text.Whitespace
+'dd'          Keyword.Declaration
+' '           Text.Whitespace
+'?'           Keyword.Pseudo
+'\n'          Text.Whitespace
+
+'message'     Name.Label
+'    '        Text.Whitespace
+'db'          Keyword.Declaration
+' '           Text.Whitespace
+'\'It\'\'s a "test"\'' Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'13'          Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'10'          Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'numbers'     Name.Label
+'    '        Text.Whitespace
+'dw'          Keyword.Declaration
+' '           Text.Whitespace
+'0FFFFh'      Literal.Number.Hex
+','           Punctuation
+' '           Text.Whitespace
+'$7F'         Literal.Number.Hex
+','           Punctuation
+' '           Text.Whitespace
+'1010_0101b'  Literal.Number.Bin
+','           Punctuation
+' '           Text.Whitespace
+'17o'         Literal.Number.Oct
+','           Punctuation
+' '           Text.Whitespace
+'1_000_000'   Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'3.14'        Literal.Number.Float
+'\n'          Text.Whitespace
+
+'table'       Name.Label
+'      '      Text.Whitespace
+'rb'          Keyword.Declaration
+' '           Text.Whitespace
+'INFO_SIZE'   Name.Variable
+'\n'          Text.Whitespace
+
+'           ' Text.Whitespace
+'times'       Keyword
+' '           Text.Whitespace
+'16'          Literal.Number.Integer
+' '           Text.Whitespace
+'-'           Operator
+' '           Text.Whitespace
+'('           Punctuation
+'$'           Name.Builtin.Pseudo
+' '           Text.Whitespace
+'-'           Operator
+' '           Text.Whitespace
+'$$'          Name.Builtin.Pseudo
+')'           Punctuation
+' '           Text.Whitespace
+'mod'         Operator.Word
+' '           Text.Whitespace
+'16'          Literal.Number.Integer
+' '           Text.Whitespace
+'db'          Keyword.Declaration
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'           ' Text.Whitespace
+'emit_name'   Name.Function
+' '           Text.Whitespace
+'hello'       Name.Variable
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'irp'         Keyword
+' '           Text.Whitespace
+'name'        Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'alpha'       Name.Variable
+','           Punctuation
+'beta'        Name.Variable
+','           Punctuation
+'gamma'       Name.Variable
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'name'        Name.Function
+'#'           Operator
+'_offset'     Name.Variable
+' '           Text.Whitespace
+'dd'          Keyword.Declaration
+' '           Text.Whitespace
+'name'        Name.Variable
+'#'           Operator
+'_size'       Name.Variable
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'line_end'    Name.Label
+'   '         Text.Whitespace
+'db'          Keyword.Declaration
+' '           Text.Whitespace
+"'continues'" Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'\\'          Punctuation
+'\n'          Text.Whitespace
+
+'              ' Text.Whitespace
+"' here'"     Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+'\n'          Text.Whitespace

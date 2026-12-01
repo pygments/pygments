@@ -20,7 +20,7 @@ from pygments.token import Text, Name, Number, String, Comment, Punctuation, \
 __all__ = ['GasLexer', 'ObjdumpLexer', 'DObjdumpLexer', 'CppObjdumpLexer',
            'CObjdumpLexer', 'HsailLexer', 'LlvmLexer', 'LlvmMirBodyLexer',
            'LlvmMirLexer', 'NasmLexer', 'NasmObjdumpLexer', 'TasmLexer',
-           'Ca65Lexer', 'Dasm16Lexer']
+           'FasmLexer', 'Ca65Lexer', 'Dasm16Lexer']
 
 
 class GasLexer(RegexLexer):
@@ -913,6 +913,134 @@ class TasmLexer(RegexLexer):
         # See above
         if re.match(r'PROC', text, re.I):
             return True
+
+
+class FasmLexer(RegexLexer):
+    """
+    For flat assembler (FASM) sources, including its preprocessor
+    (``macro``, ``struc``, ``match``, ``irp``...).
+    """
+    name = 'FASM'
+    aliases = ['fasm']
+    filenames = ['*.asm', '*.ASM', '*.inc', '*.INC']
+    mimetypes = ['text/x-fasm']
+    url = 'https://flatassembler.net'
+    version_added = '2.22'
+
+    flags = re.IGNORECASE | re.MULTILINE
+
+    # In FASM a symbol (a name) is any run of characters up to one of
+    # these; only spaces and tabs separate words.
+    _separators = r' \t\r\n;\'"+\-*/=<>()\[\]{}:,|&~#`\\'
+    _end = rf'(?![^{_separators}])'
+    symbol = rf'[^{_separators}0-9][^{_separators}]*'
+
+    hexn = rf'(?:0x[0-9a-f_]+|\$[0-9a-f][0-9a-f_]*|[0-9][0-9a-f_]*h){_end}'
+    binn = rf'[01][01_]*b{_end}'
+    octn = rf'[0-7][0-7_]*[oq]{_end}'
+    floatn = (rf'[0-9][0-9_]*(?:\.[0-9_]*(?:e[+-]?[0-9]+)?|e[+-]?[0-9]+)f?'
+              rf'{_end}')
+    decn = rf'[0-9][0-9_]*d?{_end}'
+    # a quote left open runs to the end of the line
+    string = r"'(?:[^'\n]|'')*'?|" + r'"(?:[^"\n]|"")*"?'
+
+    register = (r'(?:[a-d][lh]|[re]?[a-d]x|[re]?[sb]p|[re]?[sd]i|'
+                r'[sd]il|[sb]pl|r(?:[89]|1[0-5])[bwdl]?|[c-gs]s|'
+                r'cr[0-9]|dr[0-9]|tr[3-7]|st[0-7]?|mm[0-7]|'
+                r'[xyz]mm(?:[12]?[0-9]|3[01])|k[0-7]|bnd[0-3])' + _end)
+    size = words((
+        'byte', 'word', 'dword', 'fword', 'pword', 'qword', 'tbyte', 'tword',
+        'dqword', 'xword', 'qqword', 'yword', 'dqqword', 'zword', 'ptr',
+        'short', 'near', 'far'), suffix=_end)
+    wordop = words((
+        'mod', 'shl', 'shr', 'and', 'or', 'xor', 'not', 'bsf', 'bsr', 'rva',
+        'plt', 'eq', 'eqtype', 'relativeto', 'used', 'defined', 'in', 'at',
+        'from', 'as', 'dup'), suffix=_end)
+    declaration = words((
+        'db', 'dw', 'du', 'dd', 'dp', 'df', 'dq', 'dt',
+        'rb', 'rw', 'rd', 'rp', 'rf', 'rq', 'rt', 'file'), suffix=_end)
+    directive = words((
+        'include', 'equ', 'define', 'restore', 'fix', 'macro', 'struc',
+        'restruc', 'purge', 'rept', 'irp', 'irpv', 'irps', 'match', 'local',
+        'common', 'forward', 'reverse', 'postpone', 'format', 'use16', 'use32',
+        'use64', 'org', 'label', 'virtual', 'load', 'store', 'display', 'err',
+        'assert', 'if', 'else', 'while', 'repeat', 'break', 'times', 'align',
+        'entry', 'stack', 'heap', 'section', 'segment', 'data', 'import',
+        'export', 'library', 'extrn', 'public', 'end'), suffix=_end)
+
+    tokens = {
+        'root': [
+            (r'\n', Whitespace),
+            include('whitespace'),
+            (r'[{}]', Punctuation),
+            # a label, also one glued together in a macro: name#_end:
+            (rf'({symbol}(?:#{symbol})*)(::?)',
+             bygroups(Name.Label, Punctuation)),
+            (rf'((?:macro|struc){_end})([ \t]+)({symbol})',
+             bygroups(Keyword, Whitespace, Name.Function), 'expression'),
+            (rf'({symbol})([ \t]+)((?:equ|fix){_end})',
+             bygroups(Name.Constant, Whitespace, Keyword), 'expression'),
+            # "match =a, b" is a directive, not a constant
+            (rf'(?!match{_end})({symbol})([ \t]*)(=)',
+             bygroups(Name.Constant, Whitespace, Operator), 'expression'),
+            (rf'({symbol})([ \t]+)({declaration.get()})',
+             bygroups(Name.Label, Whitespace, Keyword.Declaration),
+             'expression'),
+            (rf'(end|else)([ \t]+)((?:if|repeat|while|virtual|data){_end})',
+             bygroups(Keyword, Whitespace, Keyword), 'expression'),
+            (directive, Keyword, 'expression'),
+            (declaration, Keyword.Declaration, 'expression'),
+            (symbol, Name.Function, 'expression'),
+            default('expression'),
+        ],
+        'expression': [
+            # a line ending with a backslash continues on the next one
+            (r'(\\)([ \t]*)(;.*)?(\n)',
+             bygroups(Punctuation, Whitespace, Comment.Single, Whitespace)),
+            (r'\n', Whitespace, '#pop'),
+            include('whitespace'),
+            # a single-line macro body starts a new statement
+            (r'\{', Punctuation, '#pop'),
+            (string, String),
+            (hexn, Number.Hex),
+            (binn, Number.Bin),
+            (octn, Number.Oct),
+            (floatn, Number.Float),
+            (decn, Number.Integer),
+            # anything else starting with a digit is a (malformed) number
+            (rf'[0-9][^{_separators}]*', Number),
+            (register, Name.Builtin),
+            (size, Keyword.Type),
+            (wordop, Operator.Word),
+            (r'@[bfr]' + _end, Name.Label),
+            (r'(?:\$\$?|%t?)' + _end, Name.Builtin.Pseudo),
+            (r'\?' + _end, Keyword.Pseudo),
+            (directive, Keyword),
+            (declaration, Keyword.Declaration),
+            (symbol, Name.Variable),
+            (r'\\+', String.Escape),
+            (r'[+\-*/=<>|&~#`]+', Operator),
+            (r'[()\[\]},:]', Punctuation),
+        ],
+        'whitespace': [
+            (r'[ \t\r]+', Whitespace),
+            (r';.*', Comment.Single),
+        ],
+    }
+
+    def analyse_text(text):
+        # these only appear in FASM sources
+        if re.search(r'^[ \t]*format[ \t]+(?:binary|MZ|PE|PE64|COFF|MS|MS64|'
+                     r'ELF|ELF64)\b', text, re.I | re.M):
+            return 0.9
+        if re.search(r'^[ \t]*(?:macro|struc)[ \t]+\S.*\{', text, re.I | re.M):
+            return 0.5
+        # NASM writes %endif and %include, MASM and TASM ENDIF and
+        # include without quotes
+        if re.search(r'^[ \t]*(?:end[ \t]+(?:if|repeat|while|virtual)\b|'
+                     r'include[ \t]+[\'"])', text, re.I | re.M):
+            return 0.3
+        return 0
 
 
 class Ca65Lexer(RegexLexer):

@@ -1,0 +1,39 @@
+---input---
+macro pair a, b { dw a, \
+                  b }
+name#_end: db `name
+
+---tokens---
+'macro'       Keyword
+' '           Text.Whitespace
+'pair'        Name.Function
+' '           Text.Whitespace
+'a'           Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'b'           Name.Variable
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'dw'          Keyword.Declaration
+' '           Text.Whitespace
+'a'           Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'\\'          Punctuation
+'\n'          Text.Whitespace
+
+'                  ' Text.Whitespace
+'b'           Name.Variable
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'name#_end'   Name.Label
+':'           Punctuation
+' '           Text.Whitespace
+'db'          Keyword.Declaration
+' '           Text.Whitespace
+'`'           Operator
+'name'        Name.Variable
+'\n'          Text.Whitespace
