@@ -1,0 +1,26 @@
+---input---
+block? x
+char? x
+floating? x
+symbol? x
+
+---tokens---
+'block?'      Name.Builtin
+' '           Text.Whitespace
+'x'           Name
+'\n'          Text.Whitespace
+
+'char?'       Name.Builtin
+' '           Text.Whitespace
+'x'           Name
+'\n'          Text.Whitespace
+
+'floating?'   Name.Builtin
+' '           Text.Whitespace
+'x'           Name
+'\n'          Text.Whitespace
+
+'symbol?'     Name.Builtin
+' '           Text.Whitespace
+'x'           Name
+'\n'          Text.Whitespace

@@ -1,0 +1,19 @@
+---input---
+LET x = LINEST_B(y, z);
+
+---tokens---
+'LET'         Keyword.Declaration
+' '           Text.Whitespace
+'x'           Text
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'LINEST_B'    Name.Builtin
+'('           Punctuation
+'y'           Text
+','           Punctuation
+' '           Text.Whitespace
+'z'           Text
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
