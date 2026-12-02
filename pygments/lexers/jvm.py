@@ -50,7 +50,7 @@ class JavaLexer(RegexLexer):
              r'if|goto|instanceof|new|return|switch|this|throw|try|while)\b',
              Keyword),
             # method names
-            (r'((?:(?:[^\W\d]|\$)[\w.\[\]$<>?]*\s+)+?)'  # return arguments
+            (r'((?:(?:[^\W\d]|\$)[\w.\[\]$<>?]*\s+){1,16}?)'  # return args
              r'((?:[^\W\d]|\$)[\w$]*)'                  # method name
              r'(\s*)(\()',                              # signature start
              bygroups(using(this), Name.Function, Whitespace, Punctuation)),
@@ -462,7 +462,7 @@ class GosuLexer(RegexLexer):
     tokens = {
         'root': [
             # method names
-            (r'^(\s*(?:[a-zA-Z_][\w.\[\]]*\s+)+?)'  # modifiers etc.
+            (r'^(\s*(?:[a-zA-Z_][\w.\[\]]*\s+){1,16}?)'  # modifiers etc.
              r'([a-zA-Z_]\w*)'                       # method name
              r'(\s*)(\()',                           # signature start
              bygroups(using(this), Name.Function, Whitespace, Operator)),
@@ -572,7 +572,7 @@ class GroovyLexer(RegexLexer):
              r'if|goto|instanceof|new|return|switch|this|throw|try|while|in|as)\b',
              Keyword),
             # method names
-            (r'^(\s*(?:[a-zA-Z_][\w.\[\]]*\s+)+?)'  # return arguments
+            (r'^(\s*(?:[a-zA-Z_][\w.\[\]]*\s+){1,16}?)'  # return args
              r'('
              r'[a-zA-Z_]\w*'                        # method name
              r'|"(?:\\\\|\\[^\\]|[^"\\])*"'         # or double-quoted method name
@@ -976,7 +976,7 @@ class TeaLangLexer(RegexLexer):
     tokens = {
         'root': [
             # method names
-            (r'^(\s*(?:[a-zA-Z_][\w\.\[\]]*\s+)+?)'  # return arguments
+            (r'^(\s*(?:[a-zA-Z_][\w\.\[\]]*\s+){1,16}?)'  # return args
              r'([a-zA-Z_]\w*)'                       # method name
              r'(\s*)(\()',                           # signature start
              bygroups(using(this), Name.Function, Whitespace, Operator)),
@@ -1030,7 +1030,7 @@ class CeylonLexer(RegexLexer):
     tokens = {
         'root': [
             # method names
-            (r'^(\s*(?:[a-zA-Z_][\w.\[\]]*\s+)+?)'  # return arguments
+            (r'^(\s*(?:[a-zA-Z_][\w.\[\]]*\s+){1,16}?)'  # return args
              r'([a-zA-Z_]\w*)'                      # method name
              r'(\s*)(\()',                          # signature start
              bygroups(using(this), Name.Function, Whitespace, Operator)),
@@ -1265,7 +1265,7 @@ class XtendLexer(RegexLexer):
     tokens = {
         'root': [
             # method names
-            (r'^(\s*(?:[a-zA-Z_][\w.\[\]]*\s+)+?)'  # return arguments
+            (r'^(\s*(?:[a-zA-Z_][\w.\[\]]*\s+){1,16}?)'  # return args
              r'([a-zA-Z_$][\w$]*)'                  # method name
              r'(\s*)(\()',                          # signature start
              bygroups(using(this), Name.Function, Whitespace, Operator)),
@@ -1770,7 +1770,7 @@ class SarlLexer(RegexLexer):
     tokens = {
         'root': [
             # method names
-            (r'^(\s*(?:[a-zA-Z_][\w.\[\]]*\s+)+?)'  # return arguments
+            (r'^(\s*(?:[a-zA-Z_][\w.\[\]]*\s+){1,16}?)'  # return args
              r'([a-zA-Z_$][\w$]*)'                      # method name
              r'(\s*)(\()',                             # signature start
              bygroups(using(this), Name.Function, Whitespace, Operator)),
