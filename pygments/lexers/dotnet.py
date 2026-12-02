@@ -76,7 +76,7 @@ class CSharpLexer(RegexLexer):
             'root': [
                 include('numbers'),
                 # method names
-                (r'^([ \t]*)((?:' + cs_ident + r'(?:\[\])?\s+)+?)'  # return type
+                (r'^([ \t]*)((?:' + cs_ident + r'(?:\[\])?\s+){1,16}?)'  # return type
                  r'(' + cs_ident + ')'                            # method name
                  r'(\s*)(\()',                               # signature start
                  bygroups(Whitespace, using(this), Name.Function, Whitespace,
@@ -226,7 +226,7 @@ class NemerleLexer(RegexLexer):
         tokens[levelname] = {
             'root': [
                 # method names
-                (r'^([ \t]*)((?:' + cs_ident + r'(?:\[\])?\s+)+?)'  # return type
+                (r'^([ \t]*)((?:' + cs_ident + r'(?:\[\])?\s+){1,16}?)'  # return type
                  r'(' + cs_ident + ')'                            # method name
                  r'(\s*)(\()',                               # signature start
                  bygroups(Whitespace, using(this), Name.Function, Whitespace, \
@@ -840,7 +840,7 @@ class XppLexer(RegexLexer):
         'root': [
             # method names
             (r'(\s*)\b(else|if)\b([^\n])', bygroups(Whitespace, Keyword, using(this))), # ensure that if is not treated like a function
-            (r'^([ \t]*)((?:' + XPP_CHARS + r'(?:\[\])?\s+)+?)'  # return type
+            (r'^([ \t]*)((?:' + XPP_CHARS + r'(?:\[\])?\s+){1,16}?)'  # return type
                 r'(' + XPP_CHARS + ')'                            # method name
                 r'(\s*)(\()',                               # signature start
                 bygroups(Whitespace, using(this), Name.Function, Whitespace,
