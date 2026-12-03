@@ -1,0 +1,12 @@
+delete first.txt second.txt
+cd ./folder % comment
+who -file data.mat
+load 'file with spaces.mat'
+x = 1
+    load first.mat; delete second.txt
+load file.mat ... continuation
+sin
+x = sin + 1
+delete('first.txt')
+cd ./ folder
+5 -3
