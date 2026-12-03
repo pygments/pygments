@@ -590,8 +590,6 @@ class LessCssLexer(CssLexer):
     mimetypes = ['text/x-less-css']
     version_added = '2.1'
 
-    _variable = r'(?<!@)@[\w-]+'
-
     tokens = {
         # FIXME: It's not currently possible to simply do the following,
         #        as `include('basics')` doesn't take overrides into account:
@@ -625,15 +623,19 @@ class LessCssLexer(CssLexer):
         'value-start': [
             (r'//.*\n', Comment.Single),
             (r'/\*[\s\S]*?\*/', Comment.Multiline),
-            # Split leading operators from a following Less variable.
-            (r'([~^*!%&<>|+=:./?-]*)(' + _variable + ')',
-             bygroups(Operator, Name.Variable)),
+            # Stop CSS operator runs before comments and Less variables.
+            (r'(?:[~^*!%&<>|+=:.?-]|/(?![/*]))+(?=/[/*]|@[\w-])', Operator),
+            include('less-variables'),
             inherit,
         ],
         'function-start': [
             (r'//.*\n', Comment.Single),
             (r'/\*[\s\S]*?\*/', Comment.Multiline),
-            (_variable, Name.Variable),
+            include('less-variables'),
             inherit,
+        ],
+        'less-variables': [
+            (r'(\\[\\@])(@[\w-]+)?', bygroups(String.Escape, Name.Variable)),
+            (r'(?<!@)@[\w-]+', Name.Variable),
         ],
     }

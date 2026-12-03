@@ -4,8 +4,12 @@
     border-color: darken(@primary-color, 10%);
     margin: 0 @_gap2;
     font: 16px/@line-height Arial;
+    padding: 1px+/*@block*/@offset;
+    width: 1px+//@line
+        @offset;
     content: "@literal"; // @remark
     --accent: @primary-color;
+    --escaped: foo\@ghost, foo\\@offset, foo\@@offset;
 }
 
 ---tokens---
@@ -52,6 +56,28 @@
 'Arial'       Name
 ';'           Punctuation
 '\n    '      Text.Whitespace
+'padding'     Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'px'          Keyword.Type
+'+'           Operator
+'/*@block*/'  Comment.Multiline
+'@offset'     Name.Variable
+';'           Punctuation
+'\n    '      Text.Whitespace
+'width'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'px'          Keyword.Type
+'+'           Operator
+'//@line\n'   Comment.Single
+
+'        '    Text.Whitespace
+'@offset'     Name.Variable
+';'           Punctuation
+'\n    '      Text.Whitespace
 'content'     Keyword
 ':'           Punctuation
 ' '           Text.Whitespace
@@ -65,6 +91,24 @@
 ':'           Punctuation
 ' '           Text.Whitespace
 '@primary-color' Name.Variable
+';'           Punctuation
+'\n    '      Text.Whitespace
+'--escaped'   Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'foo'         Name
+'\\@'         Literal.String.Escape
+'ghost'       Name
+','           Punctuation
+' '           Text.Whitespace
+'foo'         Name
+'\\\\'        Literal.String.Escape
+'@offset'     Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'foo'         Name
+'\\@'         Literal.String.Escape
+'@offset'     Name.Variable
 ';'           Punctuation
 '\n'          Text.Whitespace
 
