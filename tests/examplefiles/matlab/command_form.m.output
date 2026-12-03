@@ -1,0 +1,83 @@
+'delete'      Name.Builtin
+' '           Text.Whitespace
+'first.txt'   Literal.String
+' '           Text.Whitespace
+'second.txt'  Literal.String
+'\n'          Text.Whitespace
+
+'cd'          Name.Builtin
+' '           Text.Whitespace
+'./folder'    Literal.String
+' '           Text.Whitespace
+'% comment'   Comment
+'\n'          Text.Whitespace
+
+'who'         Name.Builtin
+' '           Text.Whitespace
+'-file'       Literal.String
+' '           Text.Whitespace
+'data.mat'    Literal.String
+'\n'          Text.Whitespace
+
+'load'        Name.Builtin
+' '           Text.Whitespace
+"'file with spaces.mat'" Literal.String
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n    '      Text.Whitespace
+'load'        Name.Builtin
+' '           Text.Whitespace
+'first.mat'   Literal.String
+';'           Punctuation
+' '           Text.Whitespace
+'delete'      Name.Builtin
+' '           Text.Whitespace
+'second.txt'  Literal.String
+'\n'          Text.Whitespace
+
+'load'        Name.Builtin
+' '           Text.Whitespace
+'file.mat'    Literal.String
+' '           Text.Whitespace
+'...'         Keyword
+' continuation' Comment
+'\n'          Text.Whitespace
+
+'sin'         Name.Builtin
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'sin'         Name.Builtin
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'delete'      Name.Builtin
+'('           Punctuation
+"'"           Literal.String
+"first.txt'"  Literal.String
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'cd'          Name.Builtin
+' '           Text.Whitespace
+'./'          Operator
+' '           Text.Whitespace
+'folder'      Name
+'\n'          Text.Whitespace
+
+'5'           Literal.Number.Integer
+' '           Text.Whitespace
+'-'           Operator
+'3'           Literal.Number.Integer
+'\n'          Text.Whitespace

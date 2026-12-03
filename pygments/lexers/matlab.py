@@ -11,7 +11,7 @@
 import re
 
 from pygments.lexer import Lexer, RegexLexer, bygroups, default, words, \
-    do_insertions, include
+    do_insertions, include, using, this
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Generic, Whitespace
 
@@ -110,6 +110,20 @@ class MatlabLexer(RegexLexer):
                     'try', 'while'),
                    prefix=r'(?<!\.)(\s*)(', suffix=r')\b'),
              bygroups(Whitespace, Keyword)),
+
+            # command form (before builtins so their arguments are strings):
+            # "How MATLAB Recognizes Command Syntax" specifies that an operator
+            # is recognized if it is either surrounded by spaces or by no
+            # spaces on both sides (this allows distinguishing `cd ./foo` from
+            # `cd ./ foo`.).  Here, the regex checks that the first word in the
+            # line is not followed by <spaces> and then
+            # (equal | open-parenthesis | <operator><space> | <space>).
+            # Start at a preceding newline too, before expression whitespace
+            # consumes the indentation. Tokenize the name separately to keep
+            # builtin highlighting without processing its arguments as code.
+            (r'(?:^|(?<=;)|(?=\n))(\s*)([a-zA-Z_]\w*)([ \t]+)'
+             rf'(?!=|\(|%|,|;|\.\.\.|(?:{_operators})\s|\s)',
+             bygroups(Whitespace, using(this), Whitespace), 'commandargs'),
 
             (
                 words(
@@ -2684,16 +2698,6 @@ class MatlabLexer(RegexLexer):
             # line continuation with following comment:
             (r'(\.\.\.)(.*)$', bygroups(Keyword, Comment)),
 
-            # command form:
-            # "How MATLAB Recognizes Command Syntax" specifies that an operator
-            # is recognized if it is either surrounded by spaces or by no
-            # spaces on both sides (this allows distinguishing `cd ./foo` from
-            # `cd ./ foo`.).  Here, the regex checks that the first word in the
-            # line is not followed by <spaces> and then
-            # (equal | open-parenthesis | <operator><space> | <space>).
-            (rf'(?:^|(?<=;))(\s*)(\w+)(\s+)(?!=|\(|{_operators}\s|\s)',
-             bygroups(Whitespace, Name, Whitespace), 'commandargs'),
-
             include('expressions')
         ],
         'blockcomment': [
@@ -2728,13 +2732,14 @@ class MatlabLexer(RegexLexer):
             # If an equal sign or other operator is encountered, this
             # isn't a command. It might be a variable assignment or
             # comparison operation with multiple spaces before the
-            # equal sign or operator
+            # equal sign or operator. Operators attached to an argument, such
+            # as -file or ./folder, remain part of its string.
             (r"=", Punctuation, '#pop'),
-            (_operators, Operator, '#pop'),
+            (rf'(?:{_operators})(?=\s)', Operator, '#pop'),
             (r"[ \t]+", Whitespace),
             ("'[^']*'", String),
-            (r"[^';\s]+", String),
-            (";", Punctuation, '#pop'),
+            (r"(?:[^',;%.\s]|\.(?!\.\.))+", String),
+            (r"[,;]", Punctuation, '#pop'),
             default('#pop'),
         ]
     }
