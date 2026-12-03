@@ -623,11 +623,19 @@ class LessCssLexer(CssLexer):
         'value-start': [
             (r'//.*\n', Comment.Single),
             (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            # Stop CSS operator runs before comments and Less variables.
+            (r'(?:[~^*!%&<>|+=:.?-]|/(?![/*]))+(?=/[/*]|@[\w-])', Operator),
+            include('less-variables'),
             inherit,
         ],
         'function-start': [
             (r'//.*\n', Comment.Single),
             (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            include('less-variables'),
             inherit,
+        ],
+        'less-variables': [
+            (r'(\\[\\@])(@[\w-]+)?', bygroups(String.Escape, Name.Variable)),
+            (r'(?<!@)@[\w-]+', Name.Variable),
         ],
     }
