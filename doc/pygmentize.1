@@ -110,3 +110,13 @@ pygmentize was written by Georg Brandl <g.brandl@gmx.net>.
 .PP
 This manual page was written by Piotr Ozarowski <ozarow@gmail.com>,
 for the Debian project (but may be used by others).
+.TP
+.B \-N \fI<filename>\fP
+Guess and print out a lexer name based solely on the given filename. Does not
+take input or highlight anything. If no specific lexer can be found, "text"
+is printed.
+.TP
+.B \-g
+Attempt to guess the lexer from the file contents, or pass through as plain text
+if this fails (this option works for highlighting standard input).
+
