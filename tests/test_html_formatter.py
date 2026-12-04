@@ -17,11 +17,48 @@ import pytest
 from pygments.formatters import HtmlFormatter, NullFormatter
 from pygments.lexers import PythonLexer
 from pygments.style import Style
-from pygments.token import Name, Token
+from pygments.token import Generic, Name, Token
 from pygments.util import html_escape
 
 TESTDIR = path.dirname(path.abspath(__file__))
 TESTFILE = path.join(TESTDIR, 'test_html_formatter.py')
+
+
+@pytest.mark.parametrize('value', ['\n', '\n\n', 'first\n\nlast'])
+@pytest.mark.parametrize('noclasses', [False, True])
+def test_styled_blank_lines(value, noclasses):
+    class BlankLineStyle(Style):
+        styles = {Generic.Output: 'bg:#abcdef'}
+
+    formatter = HtmlFormatter(nowrap=True, noclasses=noclasses,
+                              style=BlankLineStyle)
+    output = StringIO()
+    formatter.format([(Generic.Output, value)], output)
+    opener = ('<span style="background-color: #ABCDEF">' if noclasses
+              else '<span class="go">')
+    parts = value.split('\n')
+    if not parts[-1]:
+        parts.pop()
+    expected = ''.join(opener + part + '</span>\n'
+                       for part in parts)
+    assert output.getvalue() == expected
+
+
+def test_blank_line_retains_its_own_token_type():
+    formatter = HtmlFormatter(nowrap=True)
+    output = StringIO()
+    formatter.format([(Name, 'A'), (Generic.FST, '\n'),
+                      (Generic.SND, '\n'), (Name, 'B')], output)
+    assert '<span class="g g-SND"></span>\n' in output.getvalue()
+    assert output.getvalue().count('\n') == 3
+
+
+def test_unstyled_blank_lines_unchanged():
+    formatter = HtmlFormatter(nowrap=True)
+    output = StringIO()
+    formatter.format([(Token.Text, '\n\n')], output)
+    assert output.getvalue() == '\n\n'
+
 
 with open(TESTFILE, encoding='utf-8') as fp:
     tokensource = list(PythonLexer().get_tokens(fp.read()))
