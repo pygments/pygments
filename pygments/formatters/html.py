@@ -889,7 +889,9 @@ class HtmlFormatter(Formatter):
                             line.extend((part, (lspan and '</span>'), lsep))
                         yield 1, ''.join(line)
                         line = []
-                    elif part:
+                    elif part or cspan:
+                        # A blank line can have its own token style. Preserve
+                        # its span even when there is no text before the newline.
                         yield 1, ''.join((cspan, part, (cspan and '</span>'), lsep))
                     else:
                         yield 1, lsep
