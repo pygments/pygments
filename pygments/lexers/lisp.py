@@ -308,8 +308,16 @@ class CommonLispLexer(RegexLexer):
     # couple of useful regexes
 
     # characters that are not macro-characters and can be used to begin a symbol
-    nonmacro = r'\\.|[\w!$%&*+-/<=>?@\[\]^{}~]'
-    constituent = nonmacro + '|[#.:]'
+    nonmacro_chars = r'\w!$%&*+-/<=>?@\[\]^{}~'
+    nonmacro = r'\\.|[' + nonmacro_chars + r']'
+    # The characters that may continue a symbol are the same ones, plus '#', '.'
+    # and ':'. They are written as a single character class instead of
+    # `nonmacro|[#.:]` because '.' is already part of the `+-/` range inside the
+    # class above: with the two-way alternation every '.' of a run could be
+    # matched either way, so a run of n dots had 2**n ways to split before the
+    # trailing character of the rule failed, and lexing became exponential
+    # (issue #3226). One class gives each character exactly one way to match.
+    constituent = r'\\.|[#:' + nonmacro_chars + r']'
     terminated = r'(?=[ "()\'\n,;`])'  # whitespace or terminating macro characters
 
     # symbol token, reverse-engineered from hyperspec
@@ -1674,8 +1682,16 @@ class EmacsLispLexer(RegexLexer):
     # couple of useful regexes
 
     # characters that are not macro-characters and can be used to begin a symbol
-    nonmacro = r'\\.|[\w!$%&*+-/<=>?@^{}~|]'
-    constituent = nonmacro + '|[#.:]'
+    nonmacro_chars = r'\w!$%&*+-/<=>?@^{}~|'
+    nonmacro = r'\\.|[' + nonmacro_chars + r']'
+    # The characters that may continue a symbol are the same ones, plus '#', '.'
+    # and ':'. They are written as a single character class instead of
+    # `nonmacro|[#.:]` because '.' is already part of the `+-/` range inside the
+    # class above: with the two-way alternation every '.' of a run could be
+    # matched either way, so a run of n dots had 2**n ways to split before the
+    # trailing character of the rule failed, and lexing became exponential
+    # (issue #3226). One class gives each character exactly one way to match.
+    constituent = r'\\.|[#:' + nonmacro_chars + r']'
     terminated = r'(?=[ "()\]\'\n,;`])'  # whitespace or terminating macro characters
 
     # symbol token, reverse-engineered from hyperspec
