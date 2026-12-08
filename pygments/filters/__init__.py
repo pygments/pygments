@@ -73,15 +73,26 @@ class CodeTagFilter(Filter):
 
     .. versionchanged:: 2.13
        Now recognizes ``FIXME`` by default.
+
+    Tags are matched literally, including punctuation such as ``TODO:`` or
+    ``@todo``. Word characters at a tag's edges retain word-boundary matching.
     """
 
     def __init__(self, **options):
         Filter.__init__(self, **options)
         tags = get_list_opt(options, 'codetags',
                             ['XXX', 'TODO', 'FIXME', 'BUG', 'NOTE'])
-        self.tag_re = re.compile(r'\b({})\b'.format('|'.join([
-            re.escape(tag) for tag in tags if tag
-        ])))
+        patterns = []
+        for tag in tags:
+            if not tag:
+                continue
+            pattern = re.escape(tag)
+            if re.match(r'\w', tag[0]):
+                pattern = r'\b' + pattern
+            if re.match(r'\w', tag[-1]):
+                pattern += r'\b'
+            patterns.append(pattern)
+        self.tag_re = re.compile('(' + '|'.join(patterns) + ')' if patterns else r'(?!)')
 
     def filter(self, lexer, stream):
         regex = self.tag_re
