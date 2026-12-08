@@ -15,6 +15,7 @@ from os import path
 import pytest
 
 from pygments.formatters import HtmlFormatter, NullFormatter
+from pygments.formatters.html import _escape_css_identifier
 from pygments.lexers import PythonLexer
 from pygments.style import Style
 from pygments.token import Name, Token
@@ -257,6 +258,58 @@ def test_get_background_style_defs_uses_multiple_css_prefixes():
     assert lines[1].startswith(".foo , .bar {")
 
 
+@pytest.mark.parametrize('value, expected', [
+    ('', ''),
+    ('foo-bar_42', 'foo-bar_42'),
+    ('bär', 'bär'),
+    ('0foo', r'\30 foo'),
+    ('-1foo', r'-\31 foo'),
+    ('--foo', '--foo'),
+    ('-', r'\-'),
+    ('a&b', r'a\&b'),
+    ('a.b', r'a\.b'),
+    ('a"b', r'a\"b'),
+    ('a\\b', r'a\\b'),
+    ('a b', r'a\ b'),
+    ('\x00', '\ufffd'),
+    ('\x01\x1f\x7f', r'\1 \1f \7f '),
+    ('a\nb', r'a\a b'),
+])
+def test_escape_css_identifier(value, expected):
+    assert _escape_css_identifier(value) == expected
+
+
+@pytest.mark.parametrize('prefix, css_prefix, html_prefix', [
+    ('a&b-', r'a\&b-', 'a&amp;b-'),
+    ('a"b-', r'a\"b-', 'a&quot;b-'),
+    ('a.b-', r'a\.b-', 'a.b-'),
+    ('0-', r'\30 -', '0-'),
+    ('-1-', r'-\31 -', '-1-'),
+    ('bär-', 'bär-', 'bär-'),
+])
+def test_classprefix_uses_separate_html_and_css_escaping(prefix, css_prefix, html_prefix):
+    formatter = HtmlFormatter(classprefix=prefix, nowrap=True)
+    output = StringIO()
+    formatter.format([(Token.Keyword, 'if')], output)
+    assert output.getvalue() == f'<span class="{html_prefix}k">if</span>\n'
+    assert any(line.startswith(f'.{css_prefix}k {{')
+               for line in formatter.get_token_style_defs())
+    assert formatter._get_css_class(Token.Keyword) == prefix + 'k'
+
+
+def test_cssclass_uses_separate_html_and_css_escaping():
+    formatter = HtmlFormatter(cssclass='a&b', linenos='table')
+    output = StringIO()
+    formatter.format([(Token.Keyword, 'if')], output)
+    assert '<div class="a&amp;b">' in output.getvalue()
+    assert '<table class="a&amp;btable">' in output.getvalue()
+    assert any(line.startswith(r'.a\&b .k {')
+               for line in formatter.get_token_style_defs())
+    assert formatter.get_background_style_defs()[0].startswith(r'.a\&b .hll {')
+    assert all(line.startswith('#preview > pre .')
+               for line in formatter.get_token_style_defs('#preview > pre'))
+
+
 def test_unicode_options():
     fmt = HtmlFormatter(title='Föö',
                         cssclass='bär',
@@ -328,7 +381,7 @@ def test_html_escape_attributes():
         lineanchors='anchor"name',
         linespans='span&name',
     )
-    assert fmt.cssclass == 'bad&lt;script&gt;'
+    assert fmt.cssclass == 'bad<script>'
     assert fmt.cssstyles == 'color: &quot;&amp;&quot;'
     assert fmt.filename == '&lt;file&#x27;&gt;.py'
     assert fmt.lineseparator == '&lt;br&gt;'

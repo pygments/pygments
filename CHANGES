@@ -7,6 +7,9 @@ Version 2.22.0
 --------------
 (not released yet)
 
+- HTML formatter: escape generated CSS class selectors separately from HTML
+  attributes, including special characters and leading digits (#3549).
+
 Version 2.21.0
 ---------------
 (released August 17th, 2026)
