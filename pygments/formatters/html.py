@@ -872,7 +872,7 @@ class HtmlFormatter(Formatter):
                     url = self.tagurlformat % {'path': base, 'fname': filename,
                                                'fext': extension}
                     parts[0] = "<a href=\"%s#%s-%d\">%s" % \
-                        (url, self.lineanchors, linenumber, parts[0])
+                        (html_escape(url), self.lineanchors, linenumber, parts[0])
                     parts[-1] = parts[-1] + "</a>"
 
             # for all but the last line (skipped entirely for single-line
