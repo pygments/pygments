@@ -182,7 +182,8 @@ class PostgresLexer(PostgresBase, RegexLexer):
             (r"((?:E|U&)?)(')", bygroups(String.Affix, String.Single), 'string'),
             # quoted identifier
             (r'((?:U&)?)(")', bygroups(String.Affix, String.Name), 'quoted-ident'),
-            (r'(?s)(\$)([^$]*)(\$)(.*?)(\$)(\2)(\$)', language_callback),
+            # Dollar-quote tags are case-sensitive, unlike SQL keywords.
+            (r'(?s)(\$)([^$]*)(\$)(.*?)(\$)((?-i:\2))(\$)', language_callback),
             (r'[a-z_]\w*', Name),
 
             # psql variable in SQL
