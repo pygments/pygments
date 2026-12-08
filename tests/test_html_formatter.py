@@ -286,6 +286,18 @@ def test_ctags():
             in outfile.getvalue()
 
 
+def test_ctags_link_escapes_href(monkeypatch):
+    fmt = HtmlFormatter(lineanchors='section&line',
+                        tagurlformat='%(path)s%(fname)s%(fext)s?view=source&tab=1')
+    fmt.tagsfile = 'tags'
+    monkeypatch.setattr(fmt, '_lookup_ctag', lambda token: ('src/research&notes.py', 42))
+    outfile = StringIO()
+    fmt.format([(Name, 'hello'), (Token.Text.Whitespace, '\n')], outfile)
+
+    assert ('href="src/research&amp;notes.py?view=source&amp;tab=1#section&amp;line-42"'
+            '>hello</a>') in outfile.getvalue()
+
+
 def test_filename():
     optdict = dict(filename="test.py")
     outfile = StringIO()
