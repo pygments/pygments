@@ -167,6 +167,32 @@ def test_valid_output():
     os.unlink(pathname)
 
 
+@pytest.mark.parametrize('linenos', ['inline', 'table'])
+def test_noclasses_escapes_style_attributes(linenos):
+    color = 'var(--accent,/*"A&B"*/red)'
+    escaped_color = 'var(--accent,/*&quot;A&amp;B&quot;*/red)'
+
+    class CustomStyle(Style):
+        background_color = color
+        highlight_color = color
+        line_number_color = color
+        line_number_special_background_color = color
+        styles = {Name: color}
+
+    fmt = HtmlFormatter(style=CustomStyle, noclasses=True, linenos=linenos, linenospecial=2,
+                        hl_lines=[1], cssstyles=f'outline-color: {color}')
+    outfile = StringIO()
+    fmt.format(PythonLexer().get_tokens('hello\nworld\n'), outfile)
+    output = outfile.getvalue()
+
+    assert f'style="background: {escaped_color}; outline-color: {escaped_color}"' in output
+    assert f'style="background-color: {escaped_color}"' in output
+    assert f'style="color: {escaped_color}">hello</span>' in output
+    assert f'style="color: {escaped_color}; background-color: transparent;' in output
+    assert f'style="color: #000000; background-color: {escaped_color};' in output
+    assert f'.n {{ color: {color} }}' in fmt.get_style_defs()
+
+
 def test_get_style_defs_contains_pre_style():
     style_defs = HtmlFormatter().get_style_defs().splitlines()
     assert style_defs[0] == 'pre { line-height: 125%; }'
