@@ -170,23 +170,26 @@ class ShellSessionBaseLexer(Lexer):
             line = match.group()
 
             venv_match = self._venv.match(line)
-            if venv_match:
-                venv = venv_match.group(1)
-                venv_whitespace = venv_match.group(2)
-                insertions.append((len(curcode),
-                                   [(0, Generic.Prompt.VirtualEnv, venv)]))
-                if venv_whitespace:
-                    insertions.append((len(curcode),
-                                       [(0, Text, venv_whitespace)]))
-                line = line[venv_match.end():]
-
-            m = self._ps1rgx.match(line)
+            prompt_line = line[venv_match.end():] if venv_match else line
+            m = self._ps1rgx.match(prompt_line)
+            if venv_match and not m:
+                venv_match = None
+                m = self._ps1rgx.match(line)
             if m:
                 # To support output lexers (say diff output), the output
                 # needs to be broken by prompts whenever the output lexer
                 # changes.
                 if not insertions:
                     pos = match.start()
+
+                if venv_match:
+                    venv = venv_match.group(1)
+                    venv_whitespace = venv_match.group(2)
+                    insertions.append((len(curcode),
+                                       [(0, Generic.Prompt.VirtualEnv, venv)]))
+                    if venv_whitespace:
+                        insertions.append((len(curcode),
+                                           [(0, Text, venv_whitespace)]))
 
                 insertions.append((len(curcode),
                                    [(0, Generic.Prompt, m.group(1))]))
