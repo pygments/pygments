@@ -23,7 +23,7 @@ class ThingsDBLexer(RegexLexer):
     aliases = ['ti', 'thingsdb']
     filenames = ['*.ti']
     url = 'https://thingsdb.io'
-    version_added = '2.10'
+    version_added = '2.9'
 
     tokens = {
         'root': [
