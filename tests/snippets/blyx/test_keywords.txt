@@ -1,0 +1,107 @@
+---input---
+#![no_std]
+mod math;
+use std::io;
+pub struct Point { x: f64, y: f64 }
+const LIMIT: i64 = 100;
+async fn compute(self) -> bool {
+    let mut ok = true;
+    assert_eq!(LIMIT, 100);
+    ok
+}
+
+---tokens---
+'#!['         Comment.Preproc
+'no_std'      Comment.Preproc
+']'           Comment.Preproc
+'\n'          Text.Whitespace
+
+'mod'         Keyword.Declaration
+' '           Text.Whitespace
+'math'        Name.Namespace
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'use'         Keyword
+' '           Text.Whitespace
+'std'         Name
+'::'          Punctuation
+'io'          Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'pub'         Keyword
+' '           Text.Whitespace
+'struct'      Keyword.Declaration
+' '           Text.Whitespace
+'Point'       Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'x'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'f64'         Keyword.Type
+','           Punctuation
+' '           Text.Whitespace
+'y'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'f64'         Keyword.Type
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'const'       Keyword.Declaration
+' '           Text.Whitespace
+'LIMIT'       Name
+':'           Punctuation
+' '           Text.Whitespace
+'i64'         Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'100'         Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'async'       Keyword
+' '           Text.Whitespace
+'fn'          Keyword.Declaration
+' '           Text.Whitespace
+'compute'     Name.Function
+'('           Punctuation
+'self'        Name.Builtin.Pseudo
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'bool'        Keyword.Type
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'mut'         Keyword
+' '           Text.Whitespace
+'ok'          Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'true'        Keyword.Constant
+';'           Punctuation
+'\n    '      Text.Whitespace
+'assert_eq!'  Name.Builtin
+'('           Punctuation
+'LIMIT'       Name
+','           Punctuation
+' '           Text.Whitespace
+'100'         Literal.Number.Integer
+')'           Punctuation
+';'           Punctuation
+'\n    '      Text.Whitespace
+'ok'          Name
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

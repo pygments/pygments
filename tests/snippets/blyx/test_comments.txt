@@ -1,0 +1,39 @@
+---input---
+#!/usr/bin/env blyx
+//! Module doc
+/// Item doc
+// Line comment
+/* outer /* nested */ comment */
+fn main() {}
+
+---tokens---
+'#!/usr/bin/env blyx' Comment.Hashbang
+'\n'          Text.Whitespace
+
+'//! Module doc' Literal.String.Doc
+'\n'          Text.Whitespace
+
+'/// Item doc' Literal.String.Doc
+'\n'          Text.Whitespace
+
+'// Line comment' Comment.Single
+'\n'          Text.Whitespace
+
+'/*'          Comment.Multiline
+' outer '     Comment.Multiline
+'/*'          Comment.Multiline
+' nested '    Comment.Multiline
+'*/'          Comment.Multiline
+' comment '   Comment.Multiline
+'*/'          Comment.Multiline
+'\n'          Text.Whitespace
+
+'fn'          Keyword.Declaration
+' '           Text.Whitespace
+'main'        Name.Function
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace

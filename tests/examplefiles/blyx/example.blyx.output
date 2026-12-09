@@ -1,0 +1,409 @@
+'#!/usr/bin/env blyx' Comment.Hashbang
+'\n'          Text.Whitespace
+
+'//! Blyx sample program for Pygments lexer tests.' Literal.String.Doc
+'\n\n'        Text.Whitespace
+
+'const'       Keyword.Declaration
+' '           Text.Whitespace
+'SCALE'       Name
+':'           Punctuation
+' '           Text.Whitespace
+'i64'         Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'const'       Keyword.Declaration
+' '           Text.Whitespace
+'THRESHOLD'   Name
+':'           Punctuation
+' '           Text.Whitespace
+'f64'         Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1.5e1'       Literal.Number.Float
+';'           Punctuation
+'\n\n'        Text.Whitespace
+
+'/// Computes the weighted sum of squares from 1 to `limit`.' Literal.String.Doc
+'\n'          Text.Whitespace
+
+'/*'          Comment.Multiline
+' Outer block comment\n   ' Comment.Multiline
+'/*'          Comment.Multiline
+' Nested block comment ' Comment.Multiline
+'*/'          Comment.Multiline
+'\n   Still inside outer block comment\n' Comment.Multiline
+
+'*/'          Comment.Multiline
+'\n'          Text.Whitespace
+
+'fn'          Keyword.Declaration
+' '           Text.Whitespace
+'weighted_sum' Name.Function
+'('           Punctuation
+'limit'       Name
+':'           Punctuation
+' '           Text.Whitespace
+'i64'         Keyword.Type
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'i64'         Keyword.Type
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'mut'         Keyword
+' '           Text.Whitespace
+'total'       Name
+':'           Punctuation
+' '           Text.Whitespace
+'i64'         Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+';'           Punctuation
+'\n    '      Text.Whitespace
+'for'         Keyword
+' '           Text.Whitespace
+'i'           Name
+' '           Text.Whitespace
+'in'          Keyword
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'..='         Operator
+'limit'       Name
+' '           Text.Whitespace
+'{'           Punctuation
+'\n        '  Text.Whitespace
+'if'          Keyword
+' '           Text.Whitespace
+'i'           Name
+' '           Text.Whitespace
+'%'           Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+' '           Text.Whitespace
+'=='          Operator
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+' '           Text.Whitespace
+'{'           Punctuation
+'\n            ' Text.Whitespace
+'total'       Name
+' '           Text.Whitespace
+'+='          Operator
+' '           Text.Whitespace
+'i'           Name
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'SCALE'       Name
+';'           Punctuation
+'\n        '  Text.Whitespace
+'}'           Punctuation
+' '           Text.Whitespace
+'else'        Keyword
+' '           Text.Whitespace
+'{'           Punctuation
+'\n            ' Text.Whitespace
+'total'       Name
+' '           Text.Whitespace
+'+='          Operator
+' '           Text.Whitespace
+'i'           Name
+';'           Punctuation
+'\n        '  Text.Whitespace
+'}'           Punctuation
+'\n    '      Text.Whitespace
+'}'           Punctuation
+'\n    '      Text.Whitespace
+'total'       Name
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'fn'          Keyword.Declaration
+' '           Text.Whitespace
+'classify'    Name.Function
+'('           Punctuation
+'value'       Name
+':'           Punctuation
+' '           Text.Whitespace
+'i64'         Keyword.Type
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'str'         Keyword.Type
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'match'       Keyword
+' '           Text.Whitespace
+'value'       Name
+' '           Text.Whitespace
+'{'           Punctuation
+'\n        '  Text.Whitespace
+'0'           Literal.Number.Integer
+' '           Text.Whitespace
+'=>'          Operator
+' '           Text.Whitespace
+'"'           Literal.String
+'zero'        Literal.String
+'"'           Literal.String
+','           Punctuation
+'\n        '  Text.Whitespace
+'n'           Name
+' '           Text.Whitespace
+'if'          Keyword
+' '           Text.Whitespace
+'n'           Name
+' '           Text.Whitespace
+'>'           Operator
+' '           Text.Whitespace
+'20'          Literal.Number.Integer
+' '           Text.Whitespace
+'=>'          Operator
+' '           Text.Whitespace
+'"'           Literal.String
+'high'        Literal.String
+'"'           Literal.String
+','           Punctuation
+'\n        '  Text.Whitespace
+'_'           Name
+' '           Text.Whitespace
+'=>'          Operator
+' '           Text.Whitespace
+'"'           Literal.String
+'normal'      Literal.String
+'"'           Literal.String
+','           Punctuation
+'\n    '      Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'fn'          Keyword.Declaration
+' '           Text.Whitespace
+'main'        Name.Function
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'hex_val'     Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0x1F'        Literal.Number.Hex
+';'           Punctuation
+'\n    '      Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'bin_val'     Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0b1010_0101' Literal.Number.Bin
+';'           Punctuation
+'\n    '      Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'oct_val'     Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0o755'       Literal.Number.Oct
+';'           Punctuation
+'\n    '      Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'score'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'weighted_sum' Name
+'('           Punctuation
+'5'           Literal.Number.Integer
+')'           Punctuation
+';'           Punctuation
+'\n    '      Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'label'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'classify'    Name
+'('           Punctuation
+'score'       Name
+')'           Punctuation
+';'           Punctuation
+'\n    '      Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'flag'        Name
+':'           Punctuation
+' '           Text.Whitespace
+'bool'        Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'score'       Name
+' '           Text.Whitespace
+'>'           Operator
+' '           Text.Whitespace
+'15'          Literal.Number.Integer
+' '           Text.Whitespace
+'&&'          Operator
+' '           Text.Whitespace
+'true'        Keyword.Constant
+' '           Text.Whitespace
+'||'          Operator
+' '           Text.Whitespace
+'false'       Keyword.Constant
+';'           Punctuation
+'\n    '      Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'above'       Name
+':'           Punctuation
+' '           Text.Whitespace
+'bool'        Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'20.5'        Literal.Number.Float
+' '           Text.Whitespace
+'>'           Operator
+' '           Text.Whitespace
+'THRESHOLD'   Name
+';'           Punctuation
+'\n    '      Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'ch'          Name
+':'           Punctuation
+' '           Text.Whitespace
+'char'        Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'\\n'"       Literal.String.Char
+';'           Punctuation
+'\n    '      Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'msg'         Name
+':'           Punctuation
+' '           Text.Whitespace
+'str'         Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"'           Literal.String
+'Blyx'        Literal.String
+'\\t'         Literal.String.Escape
+'OK'          Literal.String
+'\\u{21}'     Literal.String.Escape
+'"'           Literal.String
+';'           Punctuation
+'\n    '      Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'readings'    Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'['           Punctuation
+'1.0'         Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'2.5'         Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'3.5'         Literal.Number.Float
+']'           Punctuation
+';'           Punctuation
+'\n\n    '    Text.Whitespace
+'assert!'     Name.Builtin
+'('           Punctuation
+'flag'        Name
+' '           Text.Whitespace
+'&&'          Operator
+' '           Text.Whitespace
+'above'       Name
+')'           Punctuation
+';'           Punctuation
+'\n    '      Text.Whitespace
+'assert_eq!'  Name.Builtin
+'('           Punctuation
+'score'       Name
+','           Punctuation
+' '           Text.Whitespace
+'21'          Literal.Number.Integer
+')'           Punctuation
+';'           Punctuation
+'\n    '      Text.Whitespace
+'assert_eq!'  Name.Builtin
+'('           Punctuation
+'hex_val'     Name
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'oct_val'     Name
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'bin_val'     Name
+','           Punctuation
+' '           Text.Whitespace
+'689'         Literal.Number.Integer
+')'           Punctuation
+';'           Punctuation
+'\n    '      Text.Whitespace
+'println!'    Name.Builtin
+'('           Punctuation
+'msg'         Name
+')'           Punctuation
+';'           Punctuation
+'\n    '      Text.Whitespace
+'println!'    Name.Builtin
+'('           Punctuation
+'label'       Name
+')'           Punctuation
+';'           Punctuation
+'\n    '      Text.Whitespace
+'println!'    Name.Builtin
+'('           Punctuation
+'len'         Name
+'('           Punctuation
+'readings'    Name
+')'           Punctuation
+')'           Punctuation
+';'           Punctuation
+'\n    '      Text.Whitespace
+'println!'    Name.Builtin
+'('           Punctuation
+'ch'          Name
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
