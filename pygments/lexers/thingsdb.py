@@ -111,7 +111,7 @@ class ThingsDBLexer(RegexLexer):
              r'whitelist_del|round|abs|ceil|cos|exp|floor|log10|log2|'
              r'loge|pow|sin|sqrt|tan|is_module|commit|history|set_history|'
              r'del_history|ano|is_uuid|uuid|dict|is_dict|has_var|template|'
-             t'is_template|history_enabled|pack)'
+             r'is_template|history_enabled|pack)'
              r'(\()',
              bygroups(Name.Function, Punctuation),
              'arguments'),
