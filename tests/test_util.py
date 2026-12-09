@@ -211,3 +211,91 @@ def test_xml_redos_resistance():
     elapsed = time.time() - t0
     assert result is False
     assert elapsed < 2.0, f'Catastrophic backtracking: took {elapsed:.1f}s (should be < 2s)'
+
+
+def test_docstring_headline_no_blank_line():
+    # Without a blank line, the whole docstring is joined.
+    def f():
+        """line one
+        line two
+        """
+    assert util.docstring_headline(f) == 'line one line two'
+
+
+def test_shebang_matches_no_shebang():
+    # Text without a shebang line never matches.
+    assert not util.shebang_matches('/usr/bin/python', r'python')
+    assert not util.shebang_matches('', r'python')
+
+
+def test_looks_like_xml_doctype():
+    # A doctype without an XML declaration also looks like XML.
+    assert util.looks_like_xml('<!DOCTYPE html> <html>')
+
+
+def test_surrogatepair():
+    # Example D28 of the Unicode book, chapter 3.
+    assert util.surrogatepair(0x10348) == (0xd800, 0xdf48)
+    # The result matches the UTF-16 encoding of the character.
+    high, low = util.surrogatepair(0x10437)
+    assert '\U00010437'.encode('utf-16-be') == \
+        high.to_bytes(2, 'big') + low.to_bytes(2, 'big')
+
+
+def test_format_lines_raw():
+    # With raw=True the items are already formatted and used verbatim.
+    output = util.format_lines('var', ['(1, 2)', "'x'"], raw=True)
+    d = {}
+    exec(output, d)
+    assert d['var'] == ((1, 2), 'x')
+
+
+def test_format_lines_indent():
+    output = util.format_lines('var', ['a'], indent_level=1)
+    lines = output.splitlines()
+    assert lines[0] == '    var = ('
+    assert lines[1] == "        'a',"
+    assert lines[2] == '    )'
+
+
+def test_future_get_raises():
+    assert raises(NotImplementedError, util.Future().get)
+
+
+def test_guess_decode_preferred_encoding(monkeypatch):
+    # Bytes that are invalid UTF-8 but valid in the preferred encoding
+    # are decoded with the preferred encoding.
+    import locale
+    monkeypatch.setattr(locale, 'getpreferredencoding', lambda: 'cp1252')
+    assert util.guess_decode(b'\xe9') == ('\xe9', 'cp1252')
+
+
+def test_guess_decode_from_terminal_no_encoding():
+    # A terminal without an encoding falls back to guessing.
+    class Term:
+        encoding = None
+
+    assert util.guess_decode_from_terminal('\xe9'.encode(), Term) == \
+        ('\xe9', 'utf-8')
+
+
+def test_terminal_encoding():
+    class Term:
+        encoding = 'utf-16'
+    assert util.terminal_encoding(Term) == 'utf-16'
+
+    class NoEncodingTerm:
+        pass
+    import locale
+    assert util.terminal_encoding(NoEncodingTerm) == \
+        locale.getpreferredencoding()
+
+
+def test_unclosing_text_io_wrapper():
+    import io
+    buffer = io.BytesIO()
+    wrapper = util.UnclosingTextIOWrapper(buffer, encoding='utf-8')
+    wrapper.write('text')
+    wrapper.close()
+    assert not buffer.closed
+    assert buffer.getvalue() == b'text'
