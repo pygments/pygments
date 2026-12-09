@@ -156,6 +156,19 @@ def test_lexer_options(cls):
         ensure(inst.get_tokens('a\nb\n\n'), 'a\nb')
 
 
+def test_yaml_application_mimetype():
+    # IANA registered media type for YAML (RFC 9512)
+    assert lexers.get_lexer_for_mimetype('application/yaml').__class__ is lexers.YamlLexer
+
+
+def test_http_lexer_uses_yaml_for_application_yaml():
+    response = 'HTTP/1.1 200 OK\nContent-Type: application/yaml\n\nanswer: 42\n'
+    tokens = list(lexers.HttpLexer().get_tokens(response))
+    yaml_tokens = list(lexers.get_lexer_by_name('yaml').get_tokens('answer: 42\n'))
+    start = next(i for i, (_, value) in enumerate(tokens) if value == 'answer')
+    assert tokens[start:] == yaml_tokens
+
+
 def test_get_lexers():
     # test that the lexers functions work
     for func, args in [(lexers.get_lexer_by_name, ("python",)),

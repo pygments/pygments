@@ -7,6 +7,11 @@ Version 2.22.0
 --------------
 (not released yet)
 
+- Updated lexers:
+
+  * YAML: Recognize ``application/yaml`` as a MIME type, the media type
+    registered in RFC 9512 (#3558)
+
 Version 2.21.0
 ---------------
 (released August 17th, 2026)
