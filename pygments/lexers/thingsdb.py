@@ -22,8 +22,8 @@ class ThingsDBLexer(RegexLexer):
     name = 'ThingsDB'
     aliases = ['ti', 'thingsdb']
     filenames = ['*.ti']
-    url = 'https://www.thingsdb.net'
-    version_added = '2.9'
+    url = 'https://thingsdb.io'
+    version_added = '2.10'
 
     tokens = {
         'root': [
@@ -76,7 +76,8 @@ class ThingsDBLexer(RegexLexer):
              r'one|clear|contains|ends_with|name|lower|replace|reverse|'
              r'starts_with|split|test|trim|trim_left|trim_right|upper|del|ren|'
              r'to_type|to_thing|get|id|keys|reduce|set|some|value|values|wrap|'
-             r'unshift|unwrap|search|set_name|bit_count|max|min)'
+             r'unshift|unwrap|search|set_name|bit_count|max|min|of_type|'
+             r'encrypt|decrypt|render)'
              r'(\()',
              bygroups(Name.Function, Name.Function, Punctuation), 'arguments'),
             (r'(alt_raise|assert|base64_encode|base64_decode|bool|bytes|'
@@ -109,7 +110,8 @@ class ThingsDBLexer(RegexLexer):
              r'collection_info|type_err|value_err|zero_div_err|whitelist_add|'
              r'whitelist_del|round|abs|ceil|cos|exp|floor|log10|log2|'
              r'loge|pow|sin|sqrt|tan|is_module|commit|history|set_history|'
-             r'del_history|ano)'
+             r'del_history|ano|is_uuid|uuid|dict|is_dict|has_var|template|'
+             t'is_template|history_enabled|pack)'
              r'(\()',
              bygroups(Name.Function, Punctuation),
              'arguments'),
