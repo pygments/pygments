@@ -177,7 +177,8 @@ class PostgresLexer(PostgresBase, RegexLexer):
             (r'[+*/<>=~!@#%^&|`?-]+', Operator),
             (r'::', Operator),  # cast
             (r'\$\d+', Name.Variable),
-            (r'([0-9]*\.[0-9]*|[0-9]+)(e[+-]?[0-9]+)?', Number.Float),
+            (r'((?:[0-9](?:_?[0-9])*)?\.(?:[0-9](?:_?[0-9])*)?'
+             r'|[0-9](?:_?[0-9])*)(e[+-]?[0-9](?:_?[0-9])*)?', Number.Float),
             (r'[0-9]+', Number.Integer),
             (r"((?:E|U&)?)(')", bygroups(String.Affix, String.Single), 'string'),
             # quoted identifier
