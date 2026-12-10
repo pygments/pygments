@@ -192,7 +192,7 @@ class LilyPondLexer(SchemeLexer):
             # (myAlist.my-key.my-nested-key = \markup \spam \eggs).
             (r"""(?x)
                (?: [^\W\d] | - )+
-               (?= (?: [^\W\d] | [\-.] )* \s* = )
+               (?= (?: \. (?: [^\W\d] | - )+ )* \s* = )
               """, Token.Name.Lvalue),
 
             # Virtually everything can appear in markup mode, so we highlight
