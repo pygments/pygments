@@ -1,4 +1,8 @@
-'(any)'       Generic.Prompt.VirtualEnv
-'> ls -lh\n'  Generic.Output
+'(any)>'      Generic.Prompt
+' '           Text
+'ls'          Text
+' '           Text
+'-lh'         Text
+'\n'          Text
 
 '? ls -lh\n'  Generic.Output
