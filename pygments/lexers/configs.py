@@ -805,6 +805,12 @@ class TerraformLexer(ExtendedRegexLexer):
             include('identifier'),
             include('punctuation'),
             (r'[0-9]+', Number),
+
+            # Bare words, e.g. the provider reference in ``provider = aws``.
+            # Matching the whole run keeps an unknown word in one token
+            # instead of one Error token per character, and stops the rules
+            # above from re-scanning the rest of the line at every position.
+            (r'[0-9a-zA-Z-_]+', Name),
         ],
         'basic': [
             (r'\s*/\*', Comment.Multiline, 'comment'),
