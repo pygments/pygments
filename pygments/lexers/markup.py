@@ -528,7 +528,7 @@ class MarkdownLexer(RegexLexer):
     url = 'https://daringfireball.net/projects/markdown/'
     aliases = ['markdown', 'md']
     filenames = ['*.md', '*.markdown']
-    mimetypes = ["text/x-markdown"]
+    mimetypes = ["text/x-markdown", "text/markdown"]
     version_added = '2.2'
     flags = re.MULTILINE
 
@@ -1686,4 +1686,4 @@ class WikitextLexer(RegexLexer):
         'text-bold': text_rules(Generic.Strong),
         'text-bold-italic': text_rules(Generic.EmphStrong),
         'text': text_rules(Text),
-    }
+             }
