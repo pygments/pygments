@@ -7,6 +7,9 @@ Version 2.22.0
 --------------
 (not released yet)
 
+- PostgreSQL: Match dollar-quoted string tags case-sensitively, including
+  in PL/pgSQL and psql sessions.
+
 Version 2.21.0
 ---------------
 (released August 17th, 2026)
