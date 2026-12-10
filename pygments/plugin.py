@@ -39,6 +39,8 @@ FORMATTER_ENTRY_POINT = 'pygments.formatters'
 STYLE_ENTRY_POINT = 'pygments.styles'
 FILTER_ENTRY_POINT = 'pygments.filters'
 
+_lexer_cache = (None, {})
+
 
 @functools.cache
 def iter_entry_points(group_name):
@@ -56,8 +58,18 @@ def iter_entry_points(group_name):
 
 
 def find_plugin_lexers():
-    for entrypoint in iter_entry_points(LEXER_ENTRY_POINT):
-        yield entrypoint.load()
+    global _lexer_cache
+    entrypoints = iter_entry_points(LEXER_ENTRY_POINT)
+    cache = _lexer_cache
+    if entrypoints is not cache[0]:
+        # Keep loaded classes only for the current discovery snapshot.
+        cache = (entrypoints, {})
+        _lexer_cache = cache
+    classes = cache[1]
+    for entrypoint in entrypoints:
+        if entrypoint not in classes:
+            classes[entrypoint] = entrypoint.load()
+        yield classes[entrypoint]
 
 
 def find_plugin_formatters():
