@@ -177,6 +177,11 @@ def test_get_lexers():
         for mimetype in mimetypes:
             assert cls == lexers.get_lexer_for_mimetype(mimetype).__class__.__name__
 
+    # guess_lexer_for_filename accepts the documented argument names
+    # as keywords (issue #1005)
+    x = lexers.guess_lexer_for_filename(filename="a.py", text="<%= @foo %>")
+    assert isinstance(x, lexers.PythonLexer)
+
     try:
         lexers.get_lexer_by_name(None)
     except ClassNotFound:
