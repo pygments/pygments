@@ -1,0 +1,20 @@
+---input---
+[::1]:6379> PING
+redis /tmp/redis.sock> PING
+not connected> PING
+
+---tokens---
+'[::1]:6379>' Generic.Prompt
+' '           Text.Whitespace
+'PING'        Keyword
+'\n'          Text.Whitespace
+
+'redis /tmp/redis.sock>' Generic.Prompt
+' '           Text.Whitespace
+'PING'        Keyword
+'\n'          Text.Whitespace
+
+'not connected>' Generic.Prompt
+' '           Text.Whitespace
+'PING'        Keyword
+'\n'          Text.Whitespace

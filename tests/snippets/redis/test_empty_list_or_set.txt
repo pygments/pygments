@@ -1,0 +1,16 @@
+---input---
+127.0.0.1:6379> KEYS x
+(empty list or set)
+
+---tokens---
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'KEYS'        Keyword
+' '           Text.Whitespace
+'x'           Text
+'\n'          Text.Whitespace
+
+'('           Punctuation
+'empty list or set' Keyword.Constant
+')'           Punctuation
+'\n'          Text.Whitespace

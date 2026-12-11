@@ -1,0 +1,18 @@
+---input---
+SET count 1
+HGET type get
+
+---tokens---
+'SET'         Keyword
+' '           Text.Whitespace
+'count'       Name.Variable
+' '           Text.Whitespace
+'1'           Literal.Number
+'\n'          Text.Whitespace
+
+'HGET'        Keyword
+' '           Text.Whitespace
+'type'        Name.Variable
+' '           Text.Whitespace
+'get'         Keyword.Pseudo
+'\n'          Text.Whitespace
