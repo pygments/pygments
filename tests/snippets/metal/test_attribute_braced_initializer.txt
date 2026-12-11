@@ -1,0 +1,54 @@
+---input---
+fragment float4 f(device int *p [[buffer(int{0}), raster_order_group(0)]]) {
+    return float4(0);
+}
+
+
+---tokens---
+'fragment'    Keyword.Reserved
+' '           Text.Whitespace
+'float4'      Keyword.Type
+' '           Text.Whitespace
+'f'           Name.Function
+'('           Punctuation
+'device'      Keyword.Type
+' '           Text.Whitespace
+'int'         Keyword.Type
+' '           Text.Whitespace
+'*'           Operator
+'p'           Name
+' '           Text.Whitespace
+'['           Punctuation
+'['           Punctuation
+'buffer'      Name.Attribute
+'('           Punctuation
+'int'         Keyword.Type
+'{'           Punctuation
+'0'           Literal.Number.Integer
+'}'           Punctuation
+')'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'raster_order_group' Name.Attribute
+'('           Punctuation
+'0'           Literal.Number.Integer
+')'           Punctuation
+']'           Punctuation
+']'           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'return'      Keyword
+' '           Text.Whitespace
+'float4'      Keyword.Type
+'('           Punctuation
+'0'           Literal.Number.Integer
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

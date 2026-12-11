@@ -348,7 +348,8 @@ class MetalLexer(CppLexer):
                     'long', 'ulong', 'half', 'float', 'bfloat', 'size_t',
                     'ptrdiff_t'}
     # Vectors of every scalar type and packed vectors of all but bool (the
-    # packed_boolN names are reserved); matrices exist for half and float.
+    # packed_boolN names are reserved); the short matrix aliases (halfCxR,
+    # floatCxR) exist only for half and float.
     vector_types = {
         prefix + t + n
         for t in ('bool', 'char', 'uchar', 'short', 'ushort', 'int', 'uint',
@@ -386,7 +387,7 @@ class MetalLexer(CppLexer):
         'root': [
             # Consume the qualifier so the inherited function rule still
             # recognizes "type name(" and yields Name.Function.
-            (r'(kernel|vertex|fragment)(\s+)',
+            (r'(kernel|vertex|fragment)(\s+|(?=/[*/]))',
              bygroups(Keyword.Reserved, Whitespace)),
             inherit,
         ],
@@ -412,11 +413,18 @@ class MetalLexer(CppLexer):
         # opening brackets, a top-level ',' or '::') the same Name.Attribute
         # token CppLexer uses.
         #
-        # Stack entries: 'a' attribute, 'i' subscript, '(' parenthesis
-        # opened inside one of them.  Only the top is ever inspected.
+        # Stack entries: 'a' attribute, 'i' subscript, '(' parenthesis or
+        # '{' braced initializer opened inside one of them.  Only the top is
+        # ever inspected.
         brackets = []
-        prev = prev2 = None    # previous two significant token values
+        prev = prev2 = prev3 = None  # previous significant token values
         half_closed = False    # first ']' of a separate ']' ']' pair seen
+        # For each open '(' the two significant values before it, and the
+        # same pair for the last ')' seen, to tell a trailing return type
+        # ('auto f() -> half', '[]() -> half') from member access
+        # ('get(p)->mesh').
+        parens = []
+        closed_paren = None
 
         def close_bracket():
             nonlocal half_closed
@@ -436,9 +444,21 @@ class MetalLexer(CppLexer):
             if token in Text or token in Comment:
                 yield index, token, value
                 continue
+            if (brackets and brackets[-1] == 'a' and prev == ')'
+                    and (token is Name or token in Keyword)):
+                # A name cannot follow a complete attribute argument list:
+                # the attribute was left unclosed.
+                brackets.pop()
+                half_closed = False
             attribute_name = (brackets and brackets[-1] == 'a'
                               and prev in ('[[', '[', ',', ':'))
-            member = prev == '.' or (prev == '>' and prev2 == '-')
+            arrow = prev == '>' and prev2 == '-'
+            member = prev == '.' or (
+                arrow and not self._is_trailing_return(prev3, closed_paren))
+            if token is Punctuation and value == '(':
+                parens.append((prev2, prev))
+            elif token is Punctuation and value == ')':
+                closed_paren = parens.pop() if parens else None
             if token is Punctuation:
                 if value == '[[':
                     brackets.append('a')
@@ -467,15 +487,24 @@ class MetalLexer(CppLexer):
                     else:
                         brackets.clear()   # unbalanced: recover
                     half_closed = False
+                elif value == '{' and brackets and brackets[-1] in '(i{':
+                    # Braced initializer inside an argument or subscript,
+                    # e.g. [[buffer(int{0})]].
+                    brackets.append('{')
+                    half_closed = False
+                elif value == '}' and brackets and brackets[-1] == '{':
+                    brackets.pop()
+                    half_closed = False
                 elif value in (';', '{', '}'):
-                    # Never inside an attribute: recover from unclosed ones.
+                    # Statement or block boundary: recover from unclosed
+                    # attributes.
                     brackets.clear()
                     half_closed = False
                 else:
                     half_closed = False
             else:
                 half_closed = False
-            prev2, prev = prev, value
+            prev3, prev2, prev = prev2, prev, value
             if token is Name:
                 if attribute_name:
                     token = Name.Attribute
@@ -493,6 +522,19 @@ class MetalLexer(CppLexer):
                 # MSL it is an address space like the others.
                 token = Keyword.Type
             yield index, token, value
+
+    @staticmethod
+    def _is_trailing_return(before_arrow, closed_paren):
+        """Whether a '->' preceded by `before_arrow` starts a return type."""
+        if before_arrow in ('const', 'volatile', 'mutable', 'noexcept', '&'):
+            return True    # auto f() const -> T, []() mutable -> T
+        if before_arrow != ')' or closed_paren is None:
+            return False
+        # The ')' closes the parameters of 'auto name(...)', of a lambda
+        # '[...](...)' or a 'noexcept(...)' specifier.
+        before_name, before_paren = closed_paren
+        return (before_name == 'auto' or before_paren == ']'
+                or before_paren == 'noexcept')
 
 
 class SwigLexer(CppLexer):
