@@ -1,0 +1,49 @@
+# Sessions, counters and a leaderboard
+127.0.0.1:6379> PING
+PONG
+127.0.0.1:6379> SET user:1000:name "Ada Lovelace" EX 3600 NX
+OK
+127.0.0.1:6379> get user:1000:name
+"Ada Lovelace"
+127.0.0.1:6379> SET greeting "say \"hi\"\tto \x41da"
+OK
+127.0.0.1:6379> INCRBY page:views 10
+(integer) 10
+127.0.0.1:6379> INCRBYFLOAT price:eur 1.5e-2
+"0.015"
+127.0.0.1:6379> GET missing
+(nil)
+127.0.0.1:6379> HSET user:1000 name 'Ada' born 1815 field:with:colons ok
+(integer) 3
+127.0.0.1:6379> HGETALL user:1000
+1) "name"
+2) "Ada"
+3) "born"
+4) "1815"
+127.0.0.1:6379> LPUSH queue:jobs job1 job2 job3
+(integer) 3
+127.0.0.1:6379> LRANGE queue:jobs 0 -1
+1) "job3"
+2) "job2"
+3) "job1"
+127.0.0.1:6379> ZADD scores GT CH 100 alice 250.5 bob
+(integer) 2
+127.0.0.1:6379> ZRANGEBYSCORE scores (100 +inf WITHSCORES LIMIT 0 10
+1) "bob"
+2) "250.5"
+127.0.0.1:6379> ZRANGEBYLEX names [a (z
+(empty array)
+127.0.0.1:6379> XADD events * type login user 1000
+"1526985054069-0"
+127.0.0.1:6379> XREAD COUNT 2 STREAMS events 0-0
+127.0.0.1:6379> CONFIG GET maxmemory
+127.0.0.1:6379> OBJECT ENCODING queue:jobs
+127.0.0.1:6379> MULTI
+OK
+127.0.0.1:6379(TX)> EXPIRE user:1000:name 60
+QUEUED
+127.0.0.1:6379[2]> EXEC
+1) (integer) 1
+127.0.0.1:6379> NOSUCHCOMMAND
+(error) ERR unknown command 'NOSUCHCOMMAND'
+127.0.0.1:6379> EVAL "return redis.call('GET', KEYS[1])" 1 user:1000:name

@@ -1,0 +1,10 @@
+---input---
+SET kv
+
+---tokens---
+'SET'         Keyword
+'\xa0'        Text.Whitespace
+'k'           Name.Variable
+'\x0c'        Text.Whitespace
+'v'           Text
+'\n'          Text.Whitespace

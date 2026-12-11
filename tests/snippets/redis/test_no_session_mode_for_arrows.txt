@@ -1,0 +1,20 @@
+---input---
+x> y
+set a 1
+reset
+
+---tokens---
+'x>'          Text
+' '           Text.Whitespace
+'y'           Text
+'\n'          Text.Whitespace
+
+'set'         Keyword
+' '           Text.Whitespace
+'a'           Name.Variable
+' '           Text.Whitespace
+'1'           Literal.Number
+'\n'          Text.Whitespace
+
+'reset'       Keyword
+'\n'          Text.Whitespace
