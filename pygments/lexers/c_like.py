@@ -347,17 +347,18 @@ class MetalLexer(CppLexer):
     scalar_types = {'bool', 'char', 'uchar', 'short', 'ushort', 'int', 'uint',
                     'long', 'ulong', 'half', 'float', 'bfloat', 'size_t',
                     'ptrdiff_t'}
-    vector_types = set()
-    for _t in ('bool', 'char', 'uchar', 'short', 'ushort', 'int', 'uint',
-               'long', 'ulong', 'half', 'float', 'bfloat'):
-        for _n in '234':
-            vector_types.add(_t + _n)
-            vector_types.add('packed_' + _t + _n)
-    for _t in ('half', 'float', 'bfloat'):
-        for _c in '234':
-            for _r in '234':
-                vector_types.add(f'{_t}{_c}x{_r}')
-    del _t, _n, _c, _r
+    # Vectors of every scalar type and packed vectors of all but bool (the
+    # packed_boolN names are reserved); matrices exist for half and float.
+    vector_types = {
+        prefix + t + n
+        for t in ('bool', 'char', 'uchar', 'short', 'ushort', 'int', 'uint',
+                  'long', 'ulong', 'half', 'float', 'bfloat')
+        for n in '234'
+        for prefix in ('', 'packed_')
+        if not (prefix and t == 'bool')
+    } | {
+        f'{t}{c}x{r}' for t in ('half', 'float') for c in '234' for r in '234'
+    }
     resource_types = {
         'texture1d', 'texture1d_array', 'texture2d', 'texture2d_array',
         'texture3d', 'texturecube', 'texturecube_array', 'texture2d_ms',
@@ -366,45 +367,20 @@ class MetalLexer(CppLexer):
         'sampler', 'imageblock', 'acceleration_structure',
         'instance_acceleration_structure', 'primitive_acceleration_structure',
         'intersection_function_table', 'visible_function_table', 'intersector',
-        'intersection_query', 'ray', 'mesh', 'mesh_grid_properties',
+        'intersection_query', 'intersection_result', 'intersection_result_ref',
+        'ray', 'mesh', 'mesh_grid_properties',
         'patch_control_point', 'render_pipeline_state',
         'compute_pipeline_state', 'command_buffer', 'atomic', 'atomic_int',
         'atomic_uint', 'atomic_bool', 'atomic_float', 'atomic_ulong',
+        'simdgroup_matrix', 'simdgroup_half8x8', 'simdgroup_float8x8',
+        'simdgroup_bfloat8x8',
         'tensor', 'tensor_inline', 'tensor_handle', 'tensor_offset',
-        'extents', 'dextents',
+        'tensor_blockwise', 'tensor_plane_data', 'tensor_plane_scales',
+        'cooperative_tensor', 'extents', 'dextents',
     }
-    attributes = {
-        'accept_intersection', 'alias_implicit_imageblock',
-        'alias_implicit_imageblock_color', 'amplification_count',
-        'amplification_id', 'attribute', 'barycentric_coord', 'base_instance',
-        'base_vertex', 'buffer', 'center', 'center_no_perspective',
-        'center_perspective', 'centroid_no_perspective',
-        'centroid_perspective', 'clip_distance', 'color', 'continue_search',
-        'depth', 'direction', 'dispatch_quadgroups_per_threadgroup',
-        'dispatch_simdgroups_per_threadgroup',
-        'dispatch_threads_per_threadgroup', 'distance', 'early_fragment_tests',
-        'flat', 'fragment', 'front_facing', 'function_constant',
-        'function_groups', 'host', 'host_name', 'id', 'imageblock_data',
-        'instance_id', 'intersection', 'invariant', 'kernel', 'max_distance',
-        'max_total_threadgroups_per_mesh_grid',
-        'max_total_threads_per_threadgroup', 'mesh', 'min_distance', 'object',
-        'origin', 'patch', 'payload', 'pixel_position_in_tile',
-        'pixels_per_tile', 'point_coord', 'point_size', 'position',
-        'primitive_culled', 'primitive_id', 'quadgroup_index_in_threadgroup',
-        'quadgroups_per_threadgroup', 'raster_order_group',
-        'render_target_array_index', 'required_threads_per_threadgroup',
-        'sample_id', 'sample_mask', 'sample_no_perspective',
-        'sample_perspective', 'sampler', 'shared',
-        'simdgroup_index_in_threadgroup', 'simdgroups_per_threadgroup',
-        'stage_in', 'stencil', 'stitchable', 'texture',
-        'thread_execution_width', 'thread_index_in_quadgroup',
-        'thread_index_in_simdgroup', 'thread_index_in_threadgroup',
-        'thread_position_in_grid', 'thread_position_in_threadgroup',
-        'threadgroup', 'threadgroup_position_in_grid', 'threadgroups_per_grid',
-        'threads_per_grid', 'threads_per_simdgroup', 'threads_per_threadgroup',
-        'tile_index', 'user', 'user_annotation', 'vertex', 'vertex_id',
-        'viewport_array_index', 'visible',
-    }
+
+    _dec = r"[0-9](?:'?[0-9])*"
+    _hex = r"[0-9a-fA-F](?:'?[0-9a-fA-F])*"
 
     tokens = {
         'root': [
@@ -415,54 +391,96 @@ class MetalLexer(CppLexer):
             inherit,
         ],
         'statements': [
-            # half-precision literal suffix (needs a '.' or an exponent):
-            # 1.0h, 2.H, .5h, 1e-3h
-            (r'((\d+\.\d*|\.\d+)([eE][+-]?\d+)?|\d+[eE][+-]?\d+)[hH]\b',
-             Number.Float),
+            # Half-precision literals need a '.', an exponent or both
+            # ("2h" is not valid MSL): 0x1.8p1h, 1.0h, 2.H, .5h, 1e-3h.
+            # The optional sign mirrors CppLexer's float rules.
+            (r'-?0[xX](?:' + _hex + r'(?:\.(?:' + _hex + r')?)?|\.' + _hex +
+             r')[pP][+-]?' + _dec + r'[hH]\b', Number.Float),
+            (r'-?(?:(?:' + _dec + r'\.(?:' + _dec + r')?|\.' + _dec +
+             r')(?:[eE][+-]?' + _dec + r')?|' + _dec + r'[eE][+-]?' + _dec +
+             r')[hH]\b', Number.Float),
             inherit,
         ],
     }
 
     def get_tokens_unprocessed(self, text, stack=('root',)):
-        # Bracket stack: 'i' for a subscript '[', 'a' for an attribute '[['.
         # CppLexer emits '[[' / ']]' as single tokens when it recognizes an
-        # attribute, but falls back to separate brackets in some contexts
-        # (e.g. '[[buffer(0)]]' inside a parameter list); in C++, two
-        # consecutive '[' can only start an attribute.
+        # attribute, but falls back to separate brackets in some contexts,
+        # notably '[[buffer(0)]]' inside a parameter list.  In C++ two
+        # consecutive '[' can only start an attribute, so track brackets
+        # here and give names in attribute-name position (right after the
+        # opening brackets, a top-level ',' or '::') the same Name.Attribute
+        # token CppLexer uses.
+        #
+        # Stack entries: 'a' attribute, 'i' subscript, '(' parenthesis
+        # opened inside one of them.  Only the top is ever inspected.
         brackets = []
-        prev = None        # previous significant token value
-        half_closed = False
+        prev = prev2 = None    # previous two significant token values
+        half_closed = False    # first ']' of a separate ']' ']' pair seen
+
+        def close_bracket():
+            nonlocal half_closed
+            if brackets and brackets[-1] == 'i':
+                brackets.pop()
+            elif brackets and brackets[-1] == 'a':
+                if half_closed:
+                    brackets.pop()
+                    half_closed = False
+                    return
+                half_closed = True
+                return
+            half_closed = False
+
         for index, token, value in CppLexer.get_tokens_unprocessed(
                 self, text, stack):
-            if token is Punctuation and value == '[[':
-                brackets.append('a')
-                half_closed = False
-            elif token is Punctuation and value == ']]':
-                if brackets and brackets[-1] == 'a':
-                    brackets.pop()
-                half_closed = False
-            elif token is Punctuation and value == '[':
-                if prev == '[' and brackets and brackets[-1] == 'i':
-                    brackets[-1] = 'a'
-                else:
-                    brackets.append('i')
-                half_closed = False
-            elif token is Punctuation and value == ']':
-                if brackets and brackets[-1] == 'i':
-                    brackets.pop()
-                elif brackets and brackets[-1] == 'a':
-                    if half_closed:
+            if token in Text or token in Comment:
+                yield index, token, value
+                continue
+            attribute_name = (brackets and brackets[-1] == 'a'
+                              and prev in ('[[', '[', ',', ':'))
+            member = prev == '.' or (prev == '>' and prev2 == '-')
+            if token is Punctuation:
+                if value == '[[':
+                    brackets.append('a')
+                    half_closed = False
+                elif value == '[':
+                    if prev == '[' and brackets and brackets[-1] == 'i':
+                        brackets[-1] = 'a'
+                    else:
+                        brackets.append('i')
+                    half_closed = False
+                elif value == ']]':
+                    if brackets and brackets[-1] == 'a':
                         brackets.pop()
                         half_closed = False
                     else:
-                        half_closed = True
-            elif token not in (Whitespace, Text):
+                        close_bracket()
+                        close_bracket()
+                elif value == ']':
+                    close_bracket()
+                elif value == '(' and brackets:
+                    brackets.append('(')
+                    half_closed = False
+                elif value == ')' and brackets:
+                    if brackets[-1] == '(':
+                        brackets.pop()
+                    else:
+                        brackets.clear()   # unbalanced: recover
+                    half_closed = False
+                elif value in (';', '{', '}'):
+                    # Never inside an attribute: recover from unclosed ones.
+                    brackets.clear()
+                    half_closed = False
+                else:
+                    half_closed = False
+            else:
                 half_closed = False
-            if token not in (Whitespace, Text):
-                prev = value
+            prev2, prev = prev, value
             if token is Name:
-                if 'a' in brackets and value in self.attributes:
+                if attribute_name:
                     token = Name.Attribute
+                elif member:
+                    pass
                 elif value in self.address_spaces:
                     token = Keyword.Type
                 elif value in self.function_qualifiers:
@@ -470,6 +488,10 @@ class MetalLexer(CppLexer):
                 elif (value in self.scalar_types or value in self.vector_types
                       or value in self.resource_types):
                     token = Keyword.Type
+            elif token is Keyword.Reserved and value == 'thread':
+                # CppLexer reserves 'thread' (MSVC __declspec(thread)); in
+                # MSL it is an address space like the others.
+                token = Keyword.Type
             yield index, token, value
 
 

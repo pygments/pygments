@@ -1,0 +1,67 @@
+---input---
+struct S { float ray; float mesh; };
+void f(thread S &s, thread S *p) {
+    s.ray = p->mesh;
+}
+
+
+---tokens---
+'struct'      Keyword
+' '           Text.Whitespace
+'S'           Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'float'       Keyword.Type
+' '           Text.Whitespace
+'ray'         Keyword.Type
+';'           Punctuation
+' '           Text.Whitespace
+'float'       Keyword.Type
+' '           Text.Whitespace
+'mesh'        Keyword.Type
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'void'        Keyword.Type
+' '           Text.Whitespace
+'f'           Name.Function
+'('           Punctuation
+'thread'      Keyword.Type
+' '           Text.Whitespace
+'S'           Name
+' '           Text.Whitespace
+'&'           Operator
+'s'           Name
+','           Punctuation
+' '           Text.Whitespace
+'thread'      Keyword.Type
+' '           Text.Whitespace
+'S'           Name
+' '           Text.Whitespace
+'*'           Operator
+'p'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'s'           Name
+'.'           Punctuation
+'ray'         Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'p'           Name
+'-'           Operator
+'>'           Operator
+'mesh'        Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
