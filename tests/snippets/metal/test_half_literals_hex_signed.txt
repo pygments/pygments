@@ -1,0 +1,69 @@
+---input---
+constant half a = -1.0h;
+constant half b = 0x1.8p1h;
+constant half c = 0x1p-2H;
+constant half d = 1'000.5h;
+constant half e = 0x1h;
+
+
+---tokens---
+'constant'    Keyword.Type
+' '           Text.Whitespace
+'half'        Keyword.Type
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'-1.0h'       Literal.Number.Float
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'constant'    Keyword.Type
+' '           Text.Whitespace
+'half'        Keyword.Type
+' '           Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0x1.8p1h'    Literal.Number.Float
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'constant'    Keyword.Type
+' '           Text.Whitespace
+'half'        Keyword.Type
+' '           Text.Whitespace
+'c'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0x1p-2H'     Literal.Number.Float
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'constant'    Keyword.Type
+' '           Text.Whitespace
+'half'        Keyword.Type
+' '           Text.Whitespace
+'d'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"1'000.5h"    Literal.Number.Float
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'constant'    Keyword.Type
+' '           Text.Whitespace
+'half'        Keyword.Type
+' '           Text.Whitespace
+'e'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0x1'         Literal.Number.Hex
+'h'           Name
+';'           Punctuation
+'\n'          Text.Whitespace
