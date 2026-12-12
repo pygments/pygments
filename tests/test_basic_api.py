@@ -216,6 +216,19 @@ def test_formatter_public_api(cls):
         inst.format(ts, bytes_out)
 
 
+@pytest.mark.parametrize('line_numbers', [True, False])
+def test_image_formatter_reuse(line_numbers):
+    try:
+        reused = formatters.ImageFormatter(line_numbers=line_numbers)
+    except (ImportError, FontNotFound) as e:
+        pytest.skip(str(e))
+    fresh = formatters.ImageFormatter(line_numbers=line_numbers)
+
+    format([(Text, 'Example\n')], reused)
+    tokens = [(Text, '       \n')]
+    assert format(tokens, reused) == format(tokens, fresh)
+
+
 def test_formatter_encodings():
     from pygments.formatters import HtmlFormatter
 
