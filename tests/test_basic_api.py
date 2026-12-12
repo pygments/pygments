@@ -397,3 +397,15 @@ class TestFilters:
         assert 'lemma' == tokens[0][1]
         assert 'A ' == tokens[3][1]
         assert '\U000027f9' == tokens[4][1]
+
+
+@pytest.mark.parametrize('mimetype', ['application/sql', 'text/x-sql'])
+def test_sql_lexer_mime_lookup(mimetype):
+    assert isinstance(lexers.get_lexer_for_mimetype(mimetype), lexers.SqlLexer)
+
+
+def test_http_lexer_application_sql():
+    body = 'SELECT 1;\n'
+    response = 'HTTP/1.1 200 OK\nContent-Type: application/sql\n\n' + body
+    sql_tokens = list(lex(body, lexers.SqlLexer()))
+    assert list(lex(response, lexers.HttpLexer()))[-len(sql_tokens):] == sql_tokens
