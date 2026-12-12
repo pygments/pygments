@@ -11,6 +11,7 @@ import itertools
 import re
 import pytest
 
+from pygments import highlight
 from pygments.formatters import RtfFormatter
 from pygments.lexers import CppLexer, PythonLexer
 from pygments.lexers.special import TextLexer
@@ -267,6 +268,18 @@ def test_linenos_off_hl_lines():
                 r'}' + '\n')
     msg = _build_message(t=t, result=result, expected=expected)
     assert result.endswith(expected), msg
+
+
+@pytest.mark.parametrize(('text', 'lines', 'ending'), [
+    ('first\nlast', [2], r'{\highlight1 last}}' + '\n'),
+    ('first\nlast\n', [2], r'{\highlight1 last\par}' + '\n}\n'),
+    ('first\nlast', [1], 'last}\n'),
+    ('first\n', [2], r'first\par' + '\n}\n'),
+])
+def test_rtf_closes_final_line_highlight(text, lines, ending):
+    lexer = TextLexer(stripnl=False, ensurenl=False)
+    result = highlight(text, lexer, RtfFormatter(hl_lines=lines))
+    assert result.endswith(ending)
 
 
 def test_hl_linenostart_no_lines_highlighted():

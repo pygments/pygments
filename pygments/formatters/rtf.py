@@ -346,4 +346,7 @@ class RtfFormatter(Formatter):
                 start_new_line = True
                 lineno += 1
 
+        if not start_new_line and lineno in self.hl_lines:
+            outfile.write('}')
+
         outfile.write('}\n')
