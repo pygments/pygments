@@ -12,6 +12,7 @@ import os
 import sys
 import shutil
 import argparse
+import codecs
 from textwrap import dedent
 
 from pygments import __version__, highlight
@@ -438,6 +439,15 @@ def main_inner(parser, argns):
             except (OptionError, ClassNotFound) as err:
                 print('Error:', err, file=sys.stderr)
                 return 1
+        # Resolve and check the output encoding before truncating the file.
+        if not outencoding:
+            fmter.encoding = inencoding
+        if fmter.encoding:
+            try:
+                codecs.lookup(fmter.encoding)
+            except (LookupError, TypeError) as err:
+                print('Error: invalid output encoding:', err, file=sys.stderr)
+                return 1
         try:
             outfile = open(outfn, 'wb')
         except Exception as err:
@@ -453,13 +463,7 @@ def main_inner(parser, argns):
                 fmter = TerminalFormatter(**parsed_opts)
         outfile = sys.stdout.buffer
 
-    # determine output encoding if not explicitly selected
-    if not outencoding:
-        if outfn:
-            # output file? use lexer encoding for now (can still be None)
-            fmter.encoding = inencoding
-        else:
-            # else use terminal encoding
+        if not outencoding:
             fmter.encoding = terminal_encoding(sys.stdout)
 
     # provide coloring under Windows, if possible
