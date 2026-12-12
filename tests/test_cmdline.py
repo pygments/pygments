@@ -191,6 +191,17 @@ def test_F_opt():
     assert '<span class="n n-Blubb' in o
 
 
+@pytest.mark.parametrize('flags', [(), ('-v',)])
+@pytest.mark.parametrize(('filter_option', 'message'), [
+    ('raiseonerror:excclass=bad', 'excclass option is not an exception class'),
+    ('keywordcase:case=bad', 'Value for option case'),
+])
+def test_F_opt_invalid_options(flags, filter_option, message):
+    error = check_failure(*flags, '-F', filter_option, TESTFILE)
+    assert error.startswith('Error:')
+    assert message in error
+
+
 def test_H_opt():
     o = check_success('-H', 'formatter', 'html')
     assert 'HTML' in o
