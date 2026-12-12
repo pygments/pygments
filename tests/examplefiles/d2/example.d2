@@ -1,0 +1,135 @@
+# A D2 sample covering most of the syntax.
+"""
+Block comments can span
+several lines.
+"""
+
+vars: {
+  primary: "#4a90d9"
+  replicas: 3
+  d2-config: {
+    theme-id: 4
+    sketch: false
+  }
+}
+
+direction: right
+
+# Shapes and labels
+server: Web Server
+db: Database {
+  shape: cylinder
+  style.fill: ${primary}
+}
+cache: 'Redis cache' {shape: hexagon}
+queue.shape: queue
+
+# Connections
+server -> db: reads and writes
+db <- backup: restores
+server <-> cache: "${replicas} replicas"
+client -- server
+a -> b -> c
+(server -> db)[0].style.stroke-dash: 3
+(a -> b)[*].style.animated: true
+
+# Containers and nested keys
+cloud: AWS {
+  vpc: {
+    subnet.app: App
+    subnet.app -> subnet.rds: SQL
+  }
+  icon: https://icons.terrastruct.com/aws.svg
+}
+cloud.vpc.subnet.rds.style.border-radius: 8
+
+# Tables
+users: {
+  shape: sql_table
+  id: int {constraint: primary_key}
+  email: varchar(255) {constraint: unique}
+  org_id: int {constraint: foreign_key}
+}
+orgs: {
+  shape: sql_table
+  id: int {constraint: primary_key}
+}
+users.org_id -> orgs.id
+
+# Class diagrams
+Parser: {
+  shape: class
+  +reader: io.RuneReader
+  -lookahead: "[]rune"
+  peek(): (rune, bool)
+}
+
+# Classes
+classes: {
+  important: {
+    style: {
+      stroke: red
+      stroke-width: 3
+      bold: true
+      opacity: 0.85
+      font-size: 0x10
+    }
+  }
+  muted: {style.opacity: .5}
+}
+server.class: important
+cache.class: [important; muted]
+
+# Text and code blocks
+explanation: |md
+  # Title
+  Some **bold** text and a [link](https://d2lang.com).
+|
+snippet: |||go
+  func main() { fmt.Println("a | b") }
+|||
+quote: |`md It's a | inside`|
+plain: |text
+  nothing special here
+|
+
+# Imports and spreads
+team: @people.d2
+models: {
+  ...@models
+}
+base: {
+  ...${base-style}
+}
+
+# Globs and filters
+*.style.shadow: true
+**.style.font-color: "#333"
+*: {
+  &shape: circle
+  !&label: skip
+  style.multiple: true
+}
+x -> y: {
+  source-arrowhead: 1
+  target-arrowhead: {
+    shape: diamond
+    style.filled: false
+  }
+}
+gone: null; tooltip: "escaped \"quote\""; width: 1e3
+
+layers: {
+  detail: {
+    server -> db
+  }
+}
+scenarios: {
+  outage: {
+    db.style.fill: red
+  }
+}
+steps: {
+  1: {a}
+  2: {a -> b}
+}
