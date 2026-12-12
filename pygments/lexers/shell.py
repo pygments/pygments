@@ -713,7 +713,7 @@ class PowerShellLexer(RegexLexer):
             (r'`[\'"$@-]', Punctuation),
             (r'"', String.Double, 'string'),
             (r"'([^']|'')*'", String.Single),
-            (r'(\$|@@|@)((global|script|private|env):)?\w+',
+            (r'(\$|@@|@)((global|local|script|private|using|env):)?\w+',
              Name.Variable),
             (r'({})\b'.format('|'.join(keywords)), Keyword),
             (r'-({})\b'.format('|'.join(operators)), Operator),

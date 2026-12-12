@@ -1,0 +1,10 @@
+---input---
+$local:result = $Using:value
+
+---tokens---
+'$local:result' Name.Variable
+' '           Text
+'='           Punctuation
+' '           Text
+'$Using:value' Name.Variable
+'\n'          Text
