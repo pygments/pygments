@@ -1,0 +1,59 @@
+---input---
+constant letters : string := 'A' & '2' & ' ' & ',' & ''';
+c <= character'('z');
+n <= letters'length;
+
+---tokens---
+'constant'    Keyword
+' '           Text.Whitespace
+'letters'     Name
+' '           Text.Whitespace
+':'           Operator
+' '           Text.Whitespace
+'string'      Keyword.Type
+' '           Text.Whitespace
+':'           Operator
+'='           Operator
+' '           Text.Whitespace
+"'A'"         Literal.String.Char
+' '           Text.Whitespace
+'&'           Operator
+' '           Text.Whitespace
+"'2'"         Literal.String.Char
+' '           Text.Whitespace
+'&'           Operator
+' '           Text.Whitespace
+"' '"         Literal.String.Char
+' '           Text.Whitespace
+'&'           Operator
+' '           Text.Whitespace
+"','"         Literal.String.Char
+' '           Text.Whitespace
+'&'           Operator
+' '           Text.Whitespace
+"'''"         Literal.String.Char
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'c'           Name
+' '           Text.Whitespace
+'<'           Operator
+'='           Operator
+' '           Text.Whitespace
+'character'   Keyword.Type
+"'"           Punctuation
+'('           Punctuation
+"'z'"         Literal.String.Char
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'n'           Name
+' '           Text.Whitespace
+'<'           Operator
+'='           Operator
+' '           Text.Whitespace
+'letters'     Name
+"'length"     Name.Attribute
+';'           Punctuation
+'\n'          Text.Whitespace

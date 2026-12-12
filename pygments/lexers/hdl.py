@@ -388,7 +388,9 @@ class VhdlLexer(RegexLexer):
             (r'(\\)(\n)', bygroups(String.Escape, Whitespace)),  # line continuation
             (r'--.*?$', Comment.Single),
             (r'/(\\\n)?[*][\s\S]*?[*](\\\n)?/', Comment.Multiline),
-            (r"'(U|X|0|1|Z|W|L|H|-)'", String.Char),
+            # Keep the qualification mark in character'('A') separate from '('.
+            (r"(?<=\w)'(?=\()", Punctuation),
+            (r"'[\x20-\x7e\xa0-\xff]'", String.Char),
             (r'[~!%^&*+=|?:<>/-]', Operator),
             (r"'[a-z_]\w*", Name.Attribute),
             (r'[()\[\],.;\']', Punctuation),
