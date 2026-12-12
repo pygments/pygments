@@ -40,6 +40,7 @@ class HareLexer(RegexLexer):
             (r'"', String, 'string'),
             (r'`[^`]*`', String),
             (r"'(\\.|\\[0-7]{1,3}|\\x[a-fA-F0-9]{1,2}|[^\\\'\n])'", String.Char),
+            (r'[0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?f(?:32|64)\b', Number.Float),
             (r'(\d+\.\d*|\.\d+|\d+)[eE][+-]?\d+[LlUu]*', Number.Float),
             (r'(\d+\.\d*|\.\d+|\d+[fF])[fF]?', Number.Float),
             (r'0x[0-9a-fA-F]+[LlUu]*', Number.Hex),
