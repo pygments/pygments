@@ -44,8 +44,10 @@ class IniLexer(RegexLexer):
         'root': [
             (r'\s+', Whitespace),
             (r'[;#].*', Comment.Single),
+            (r'''(["'][^"'\n]*["'])(,?)([ \t]*)([#;].*)?$''',
+             bygroups(String, String, Whitespace, Comment.Single)),
             (r'(\[.*?\])([ \t]*)$', bygroups(Keyword, Whitespace)),
-            (r'''(.*?)([ \t]*)([=:])([ \t]*)(["'])''',
+            (r'''("[^"\n]*"|'[^'\n]*'|[^"'\s].*?)([ \t]*)([=:])([ \t]*)(["'])''',
              bygroups(Name.Attribute, Whitespace, Operator, Whitespace, String),
              "quoted_value"),
             (r'(.*?)([ \t]*)([=:])([ \t]*)([^;#\n]*)(\\)(\s+)',

@@ -1,0 +1,35 @@
+---input---
+[section]
+"a=b" = "c"
+key = "value" # comment
+"a:b", # c
+
+---tokens---
+'[section]'   Keyword
+'\n'          Text.Whitespace
+
+'"a=b"'       Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"'           Literal.String
+'c'           Literal.String
+'"'           Literal.String
+'\n'          Text.Whitespace
+
+'key'         Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"'           Literal.String
+'value'       Literal.String
+'"'           Literal.String
+' '           Text.Whitespace
+'# comment'   Comment.Single
+'\n'          Text.Whitespace
+
+'"a:b"'       Literal.String
+','           Literal.String
+' '           Text.Whitespace
+'# c'         Comment.Single
+'\n'          Text.Whitespace
