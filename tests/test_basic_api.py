@@ -35,6 +35,20 @@ def test_lexer_instantiate_all(name):
     # instantiate every lexer, to see if the token type defs are correct
     getattr(lexers, name)
 
+
+@pytest.mark.parametrize('option', ['encoding', 'inencoding'])
+def test_guess_lexer_with_explicit_guess_encoding(option):
+    code = '#!/usr/bin/perl\n# música\n'.encode('utf-8')
+    lexer = lexers.guess_lexer(code, **{option: 'guess'})
+    assert isinstance(lexer, lexers.PerlLexer)
+
+
+def test_guess_lexer_with_named_input_codec():
+    code = '#!/usr/bin/perl\n# música\n'.encode('utf-16')
+    assert isinstance(lexers.guess_lexer(code, inencoding='utf-16'),
+                      lexers.PerlLexer)
+
+
 major, minor, micro = (int(x) for x in __version__.split("."))
 
 @pytest.mark.parametrize('cls', lexers._iter_lexerclasses(plugins=False))

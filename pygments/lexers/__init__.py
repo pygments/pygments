@@ -314,8 +314,8 @@ def guess_lexer(_text, **options):
 
     if not isinstance(_text, str):
         inencoding = options.get('inencoding', options.get('encoding'))
-        if inencoding:
-            _text = _text.decode(inencoding or 'utf8')
+        if inencoding and inencoding != 'guess':
+            _text = _text.decode(inencoding)
         else:
             _text, _ = guess_decode(_text)
 

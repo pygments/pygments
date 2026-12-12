@@ -232,6 +232,11 @@ def test_C_opt():
     assert 'text' == o.strip()
 
 
+def test_C_opt_with_explicit_guess_encoding():
+    out = check_success('-C', '-O', 'inencoding=guess', stdin='#!python3\n')
+    assert out.strip() == 'python'
+
+
 @pytest.mark.parametrize('opts', [
     ('-X',),
     ('-L', '-lpy'),
