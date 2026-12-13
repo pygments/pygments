@@ -54,3 +54,9 @@ def test_parenthesized_tcsh_primary_prompt():
             if token is Generic.Prompt] == ['(any)>']
     assert not any(token in Generic.Prompt.VirtualEnv for _, token, _ in tokens)
     assert ''.join(value for _, _, value in tokens) == text
+
+
+def test_unrecognized_bash_prompt_keeps_virtualenv_prefix_as_output():
+    text = '(venv) ➜ dir git:(main) ls\n'
+    tokens = list(BashSessionLexer().get_tokens_unprocessed(text))
+    assert tokens == [(0, Generic.Output, text)]
