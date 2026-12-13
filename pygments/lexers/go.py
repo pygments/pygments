@@ -26,6 +26,11 @@ class GoLexer(RegexLexer):
     mimetypes = ['text/x-gosrc']
     version_added = '1.2'
 
+    # A hexadecimal float requires a binary exponent, even with a radix point.
+    _hex_digits = r'[0-9a-fA-F](?:_?[0-9a-fA-F])*'
+    _hex_float = (rf'0[xX](?:_?{_hex_digits}(?:\.(?:{_hex_digits})?)?|\.{_hex_digits})'
+                  r'[pP][+-]?[0-9](?:_?[0-9])*')
+
     tokens = {
         'root': [
             (r'\n', Whitespace),
@@ -55,11 +60,13 @@ class GoLexer(RegexLexer):
                 'string', 'bool', 'error', 'uintptr', 'any', 'comparable'), suffix=r'\b'),
              Keyword.Type),
             # imaginary_lit
+            (_hex_float + 'i', Number),
             (r'\d+i', Number),
             (r'\d+\.\d*([Ee][-+]\d+)?i', Number),
             (r'\.\d+([Ee][-+]\d+)?i', Number),
             (r'\d+[Ee][-+]\d+i', Number),
             # float_lit
+            (_hex_float, Number.Float),
             (r'\d+(\.\d+[eE][+\-]?\d+|'
              r'\.\d*|[eE][+\-]?\d+)', Number.Float),
             (r'\.\d+([eE][+\-]?\d+)?', Number.Float),

@@ -1,0 +1,24 @@
+---input---
+0x1p-2 0X1.FP+3 0x.8p0 0x1.p2 0x_1_0p1_2 0x1p2i
+0xFF 0x1.foo
+
+---tokens---
+'0x1p-2'      Literal.Number.Float
+' '           Text.Whitespace
+'0X1.FP+3'    Literal.Number.Float
+' '           Text.Whitespace
+'0x.8p0'      Literal.Number.Float
+' '           Text.Whitespace
+'0x1.p2'      Literal.Number.Float
+' '           Text.Whitespace
+'0x_1_0p1_2'  Literal.Number.Float
+' '           Text.Whitespace
+'0x1p2i'      Literal.Number
+'\n'          Text.Whitespace
+
+'0xFF'        Literal.Number.Hex
+' '           Text.Whitespace
+'0x1'         Literal.Number.Hex
+'.'           Punctuation
+'foo'         Name.Other
+'\n'          Text.Whitespace
