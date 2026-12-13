@@ -133,6 +133,17 @@ class CFamilyLexer(RegexLexer):
         ],
         'root': [
             include('whitespace'),
+            # Functions with an 'auto' return type. These must come before
+            # 'keywords', which would otherwise match 'auto' first.
+            (r'(auto)(\s+)(' + _namespaced_ident + r')(\([^;"\')]*?\))'
+             r'([^;{/"\']*)(\{)',
+             bygroups(Keyword, Whitespace, Name.Function, using(this),
+                      using(this), Punctuation),
+             'function'),
+            (r'(auto)(\s+)(' + _namespaced_ident + r')(\([^;"\')]*?\))'
+             r'([^;/"\']*)(;)',
+             bygroups(Keyword, Whitespace, Name.Function, using(this),
+                      using(this), Punctuation)),
             include('keywords'),
             # functions
             (r'(' + _namespaced_ident + r'(?:[&*\s])+)'  # return arguments
