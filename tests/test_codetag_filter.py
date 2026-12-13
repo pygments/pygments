@@ -69,3 +69,24 @@ def test_public_python_lexer_filter(tag):
 def test_custom_tag_keeps_its_word_edge_boundary():
     source = [(Comment.Single, '# @todos check')]
     assert list(CodeTagFilter(codetags=['@todo']).filter(None, source)) == source
+
+
+@pytest.mark.parametrize('tags', [['TODO', 'TODO:'], ['TODO:', 'TODO']])
+def test_longest_matching_tag_wins(tags):
+    text = '# TODO: x TODO:fix TODO'
+    tokens = list(CodeTagFilter(codetags=tags).filter(None, [(Comment.Single, text)]))
+    assert [value for kind, value in tokens if kind is Comment.Special] == [
+        'TODO:', 'TODO:', 'TODO',
+    ]
+    assert ''.join(value for _, value in tokens) == text
+
+
+@pytest.mark.parametrize('token', [Comment.Single, String.Doc])
+def test_punctuation_tag_after_word_character(token):
+    text = 'mail me@todo.org _@todo é@todo (@todo)'
+    tokens = list(CodeTagFilter(codetags=['@todo']).filter(None, [(token, text)]))
+    assert tokens == [
+        (token, 'mail me@todo.org _@todo é@todo ('),
+        (Comment.Special, '@todo'),
+        (token, ')'),
+    ]
