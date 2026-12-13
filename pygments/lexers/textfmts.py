@@ -135,7 +135,7 @@ class HttpLexer(RegexLexer):
             content_type = match.group(5).strip()
             if ';' in content_type:
                 content_type = content_type[:content_type.find(';')].strip()
-            self.content_type = content_type
+            self.content_type = content_type.lower()
         yield match.start(1), Name.Attribute, match.group(1)
         yield match.start(2), Text, match.group(2)
         yield match.start(3), Operator, match.group(3)
