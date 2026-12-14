@@ -1,6 +1,7 @@
 ---input---
 `row: ${format({meta: {id: 1}}).trim()}!`
 `value: ${items.map(x => { return `${x}`; }).join(",")}`
+`string: ${"}"} comment: ${x /* } */}!`
 
 ---tokens---
 '`'           Literal.String.Backtick
@@ -59,5 +60,20 @@
 '","'         Literal.String.Double
 ')'           Punctuation
 '}'           Literal.String.Interpol
+'`'           Literal.String.Backtick
+'\n'          Text.Whitespace
+
+'`'           Literal.String.Backtick
+'string: '    Literal.String.Backtick
+'${'          Literal.String.Interpol
+'"}"'         Literal.String.Double
+'}'           Literal.String.Interpol
+' comment: '  Literal.String.Backtick
+'${'          Literal.String.Interpol
+'x'           Name.Other
+' '           Text.Whitespace
+'/* } */'     Comment.Multiline
+'}'           Literal.String.Interpol
+'!'           Literal.String.Backtick
 '`'           Literal.String.Backtick
 '\n'          Text.Whitespace
