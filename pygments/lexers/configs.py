@@ -711,7 +711,7 @@ class TerraformLexer(ExtendedRegexLexer):
     types = ('string', 'number', 'bool', 'list', 'tuple', 'map', 'set', 'object', 'null')
 
     numeric_functions = ('abs', 'ceil', 'floor', 'log', 'max',
-                         'mix', 'parseint', 'pow', 'signum')
+                         'min', 'parseint', 'pow', 'signum')
 
     string_functions = ('chomp', 'format', 'formatlist', 'indent',
                         'join', 'lower', 'regex', 'regexall', 'replace',
