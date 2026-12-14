@@ -130,8 +130,12 @@ class JavascriptLexer(RegexLexer):
             (r'[^`\\$]+', String.Backtick),
         ],
         'interp-inside': [
-            # TODO: should this include single-line comments and allow nesting strings?
             (r'\}', String.Interpol, '#pop'),
+            include('interp-brace'),
+        ],
+        'interp-brace': [
+            (r'\{', Punctuation, ('interp-brace', 'slashstartsregex')),
+            (r'\}', Punctuation, '#pop'),
             include('root'),
         ],
     }
