@@ -260,7 +260,7 @@ class ABAPLexer(RegexLexer):
             (r'##\w+', Comment.Special),
         ],
         'variable-names': [
-            (r'<\S+>', Name.Variable),
+            (r'<[^\s<>]+>', Name.Variable),
             (r'\w[\w~]*(?:(\[\])|->\*)?', Name.Variable),
         ],
         'root': [
@@ -437,7 +437,7 @@ class ABAPLexer(RegexLexer):
 
             # standard operators after variable names,
             # because < and > are part of field symbols.
-            (r'[?*<>=\-+&]', Operator),
+            (r'->|[?*<>=\-+&]', Operator),
             (r"'(''|[^'])*'", String.Single),
             (r"`([^`])*`", String.Single),
             (r"([|}])([^{}|]*?)([|{])",

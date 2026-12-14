@@ -1,0 +1,32 @@
+---input---
+<node>->get_name( ).
+lv_data = <ref>->*.
+WRITE <row>-field.
+
+---tokens---
+'<node>'      Name.Variable
+'->'          Operator
+'get_name'    Name.Function
+'('           Punctuation
+' '           Text.Whitespace
+')'           Punctuation
+'.'           Punctuation
+'\n'          Text.Whitespace
+
+'lv_data'     Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'<ref>'       Name.Variable
+'->'          Operator
+'*'           Operator
+'.'           Punctuation
+'\n'          Text.Whitespace
+
+'WRITE'       Keyword
+' '           Text.Whitespace
+'<row>'       Name.Variable
+'-'           Operator
+'field'       Name.Variable
+'.'           Punctuation
+'\n'          Text.Whitespace
