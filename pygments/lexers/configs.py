@@ -797,7 +797,7 @@ class TerraformLexer(ExtendedRegexLexer):
             # block and assignment rules in ``basic`` scan a whole word
             # before they fail on it, so matching a run of dashes keeps a
             # long run from being re-scanned at every position.
-            (r'-+', Punctuation),
+            (r'-+', Operator),
 
             # Strings
             (r'(".*")', bygroups(String.Double)),
