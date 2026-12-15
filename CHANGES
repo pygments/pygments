@@ -7,7 +7,9 @@ Version 2.22.0
 --------------
 (not released yet)
 
-- Fix guessing ca65 assembly from ``*.s`` files (#3595).
+- Fix analysers in the ca65, BDD, Gherkin and SQL lexers that were declared
+  with ``self`` and always scored 0, so ca65 assembly in ``*.s`` files is now
+  guessed correctly (#3595).
 
 Version 2.21.0
 ---------------
