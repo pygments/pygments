@@ -11,7 +11,7 @@
 import re
 
 from pygments.lexer import Lexer, RegexLexer, do_insertions, bygroups, \
-    include, default, this, using, words, line_re
+    include, default, this, using, words
 from pygments.token import Punctuation, Whitespace, \
     Text, Comment, Operator, Keyword, Name, String, Number, Generic
 from pygments.util import shebang_matches
@@ -166,7 +166,7 @@ class ShellSessionBaseLexer(Lexer):
         insertions = []
         backslash_continuation = False
 
-        for match in line_re.finditer(text):
+        for match in re.finditer(r'.*\n|.+\Z', text):
             line = match.group()
 
             venv_match = self._venv.match(line)
