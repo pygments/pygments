@@ -9,7 +9,7 @@
 import time
 
 from pygments.lexers.configs import TerraformLexer
-from pygments.token import Name, Punctuation
+from pygments.token import Name, Operator
 
 
 def test_bare_word_is_a_single_token():
@@ -43,7 +43,7 @@ def test_minus_sign_is_not_part_of_a_name():
     """A minus is an operator, and a dash stays inside a name."""
     lexer = TerraformLexer()
     tokens = list(lexer.get_tokens_unprocessed('count = length - 1\n'))
-    assert (15, Punctuation, '-') in tokens
+    assert (15, Operator, '-') in tokens
     assert not any(token is Name for pos, token, value in tokens
                    if value == '-')
 
