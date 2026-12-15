@@ -2808,7 +2808,7 @@ class MatlabSessionLexer(Lexer):
                 else:
                     curcode += line
             else:
-                if curcode:
+                if curcode or insertions:
                     yield from do_insertions(
                         insertions, mlexer.get_tokens_unprocessed(curcode))
                     curcode = ''
@@ -2823,7 +2823,7 @@ class MatlabSessionLexer(Lexer):
             else:
                 continuation = False
 
-        if curcode:  # or item:
+        if curcode or insertions:
             yield from do_insertions(
                 insertions, mlexer.get_tokens_unprocessed(curcode))
 
