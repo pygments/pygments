@@ -1,0 +1,35 @@
+---input---
+cat <<EOF
+not EOFX the end
+real
+EOF
+cat <<'END'
+body $END more
+END
+cat <<-STRIP
+	indented
+	STRIP
+cat <<"QUOTED"
+body QUOTEDx
+QUOTED
+
+---tokens---
+'cat'         Text
+' '           Text.Whitespace
+'<<EOF\nnot EOFX the end\nreal\nEOF' Literal.String
+'\n'          Text.Whitespace
+
+'cat'         Text
+' '           Text.Whitespace
+"<<'END'\nbody $END more\nEND" Literal.String
+'\n'          Text.Whitespace
+
+'cat'         Text
+' '           Text.Whitespace
+'<<-STRIP\n\tindented\n\tSTRIP' Literal.String
+'\n'          Text.Whitespace
+
+'cat'         Text
+' '           Text.Whitespace
+'<<"QUOTED"\nbody QUOTEDx\nQUOTED' Literal.String
+'\n'          Text.Whitespace

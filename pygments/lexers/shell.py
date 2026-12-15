@@ -70,7 +70,8 @@ class BashLexer(RegexLexer):
             (r'(\b\w+)(\s*)(\+?=)', bygroups(Name.Variable, Whitespace, Operator)),
             (r'[\[\]{}()=]', Operator),
             (r'<<<', Operator),  # here-string
-            (r'<<-?\s*(\'?)\\?(\w+)[\w\W]+?\2', String),
+            (r'<<-\s*([\'"]?)\\?(\w+)\1[^\n]*\n[\w\W]*?^[ \t]*\2$', String),
+            (r'<<\s*([\'"]?)\\?(\w+)\1[^\n]*\n[\w\W]*?^\2$', String),
             (r'&&|\|\|', Operator),
         ],
         'data': [
@@ -588,7 +589,8 @@ class TcshLexer(RegexLexer):
             (r'\\[\w\W]', String.Escape),
             (r'(\b\w+)(\s*)(=)', bygroups(Name.Variable, Text, Operator)),
             (r'[\[\]{}()=]+', Operator),
-            (r'<<\s*(\'?)\\?(\w+)[\w\W]+?\2', String),
+            (r'<<-\s*([\'"]?)\\?(\w+)\1[^\n]*\n[\w\W]*?^[ \t]*\2$', String),
+            (r'<<\s*([\'"]?)\\?(\w+)\1[^\n]*\n[\w\W]*?^\2$', String),
             (r';', Punctuation),
         ],
         'data': [
@@ -811,7 +813,8 @@ class FishShellLexer(RegexLexer):
             (r'\\[\w\W]', String.Escape),
             (r'(\b\w+)(\s*)(=)', bygroups(Name.Variable, Whitespace, Operator)),
             (r'[\[\]()=]', Operator),
-            (r'<<-?\s*(\'?)\\?(\w+)[\w\W]+?\2', String),
+            (r'<<-\s*([\'"]?)\\?(\w+)\1[^\n]*\n[\w\W]*?^[ \t]*\2$', String),
+            (r'<<\s*([\'"]?)\\?(\w+)\1[^\n]*\n[\w\W]*?^\2$', String),
         ],
         'data': [
             (r'(?s)\$?"(\\\\|\\[0-7]+|\\.|[^"\\$])*"', String.Double),
