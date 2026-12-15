@@ -1,0 +1,24 @@
+---input---
+"a\n\r\v\t\b\f\\n\"b"
+'\x41\u0042\'c'
+
+---tokens---
+'"a'          Literal.String.Double
+'\\n'         Literal.String.Escape
+'\\r'         Literal.String.Escape
+'\\v'         Literal.String.Escape
+'\\t'         Literal.String.Escape
+'\\b'         Literal.String.Escape
+'\\f'         Literal.String.Escape
+'\\\\'        Literal.String.Escape
+'n'           Literal.String.Double
+'\\"'         Literal.String.Escape
+'b"'          Literal.String.Double
+'\n'          Text.Whitespace
+
+"'"           Literal.String.Single
+'\\x41'       Literal.String.Escape
+'\\u0042'     Literal.String.Escape
+"\\'"         Literal.String.Escape
+"c'"          Literal.String.Single
+'\n'          Text.Whitespace

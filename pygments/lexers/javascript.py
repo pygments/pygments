@@ -30,6 +30,21 @@ JS_IDENT_PART = ('(?:[$' + uni.combine('Lu', 'Ll', 'Lt', 'Lm', 'Lo', 'Nl',
 JS_IDENT = JS_IDENT_START + '(?:' + JS_IDENT_PART + ')*'
 
 
+_JS_ESCAPE = r'\\(?:x[0-9a-fA-F]{2}|u(?:[0-9a-fA-F]{4}|\{[0-9a-fA-F]+\})|\r\n|.)'
+
+
+def _js_string(lexer, match):
+    text = match.group()
+    token = String.Double if text[0] == '"' else String.Single
+    start = 0
+    for escape in re.finditer(_JS_ESCAPE, text, re.DOTALL):
+        if start < escape.start():
+            yield match.start() + start, token, text[start:escape.start()]
+        yield match.start() + escape.start(), String.Escape, escape.group()
+        start = escape.end()
+    yield match.start() + start, token, text[start:]
+
+
 class JavascriptLexer(RegexLexer):
     """
     For JavaScript source code.
@@ -116,15 +131,15 @@ class JavascriptLexer(RegexLexer):
             (r'([a-zA-Z_?.$][\w?.$]*)(?=\(\) \{)', Name.Other, 'slashstartsregex'),
 
             (JS_IDENT, Name.Other),
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
-            (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
+            (r'"(\\\\|\\[^\\]|[^"\\])*"', _js_string),
+            (r"'(\\\\|\\[^\\]|[^'\\])*'", _js_string),
             (r'`', String.Backtick, 'interp'),
             # private identifier
             (r'#[a-zA-Z_]\w*', Name),
         ],
         'interp': [
             (r'`', String.Backtick, '#pop'),
-            (r'\\.', String.Backtick),
+            (_JS_ESCAPE, String.Escape),
             (r'\$\{', String.Interpol, 'interp-inside'),
             (r'\$', String.Backtick),
             (r'[^`\\$]+', String.Backtick),
