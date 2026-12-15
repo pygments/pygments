@@ -713,9 +713,9 @@ class TerraformLexer(ExtendedRegexLexer):
     numeric_functions = ('abs', 'ceil', 'floor', 'log', 'max',
                          'min', 'parseint', 'pow', 'signum')
 
-    string_functions = ('chomp', 'format', 'formatlist', 'indent',
+    string_functions = ('chomp', 'endswith', 'format', 'formatlist', 'indent',
                         'join', 'lower', 'regex', 'regexall', 'replace',
-                        'split', 'strrev', 'substr', 'title', 'trim',
+                        'split', 'startswith', 'strcontains', 'strrev', 'substr', 'title', 'trim',
                         'trimprefix', 'trimsuffix', 'trimspace', 'upper'
                         )
 
@@ -723,7 +723,7 @@ class TerraformLexer(ExtendedRegexLexer):
                             'coalescelist', 'compact', 'concat', 'contains',
                             'distinct', 'element', 'flatten', 'index', 'keys',
                             'length', 'list', 'lookup', 'map', 'matchkeys',
-                            'merge', 'range', 'reverse', 'setintersection',
+                            'merge', 'one', 'range', 'reverse', 'setintersection',
                             'setproduct', 'setsubtract', 'setunion', 'slice',
                             'sort', 'sum', 'transpose', 'values', 'zipmap'
                             )
@@ -735,7 +735,7 @@ class TerraformLexer(ExtendedRegexLexer):
     filesystem_functions = ('abspath', 'dirname', 'pathexpand', 'basename',
                             'file', 'fileexists', 'fileset', 'filebase64', 'templatefile')
 
-    date_time_functions = ('formatdate', 'timeadd', 'timestamp')
+    date_time_functions = ('formatdate', 'plantimestamp', 'timeadd', 'timestamp')
 
     hash_crypto_functions = ('base64sha256', 'base64sha512', 'bcrypt', 'filebase64sha256',
                              'filebase64sha512', 'filemd5', 'filesha1', 'filesha256', 'filesha512',
@@ -743,7 +743,7 @@ class TerraformLexer(ExtendedRegexLexer):
 
     ip_network_functions = ('cidrhost', 'cidrnetmask', 'cidrsubnet', 'cidrsubnets')
 
-    type_conversion_functions = ('can', 'defaults', 'tobool', 'tolist', 'tomap',
+    type_conversion_functions = ('can', 'defaults', 'nonsensitive', 'tobool', 'tolist', 'tomap',
                                  'tonumber', 'toset', 'tostring', 'try')
 
     builtins = numeric_functions + string_functions + collection_functions + encoding_functions +\

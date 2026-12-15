@@ -9,6 +9,13 @@ provider "aws" {
 
 limit = min(10, 20)
 
+prefix = startswith(var.name, "dev")
+suffix = endswith(var.name, "prod")
+contains_name = strcontains(var.name, "test")
+item = one(var.items)
+label = nonsensitive(var.label)
+planned = plantimestamp()
+
 ---tokens---
 'provider'    Keyword.Reserved
 ' '           Text.Whitespace
@@ -69,5 +76,75 @@ limit = min(10, 20)
 ','           Punctuation
 ' '           Text.Whitespace
 '20'          Literal.Number
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'prefix'      Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'startswith'  Name.Function
+'('           Punctuation
+'var.name'    Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'"dev"'       Literal.String.Double
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'suffix'      Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'endswith'    Name.Function
+'('           Punctuation
+'var.name'    Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'"prod"'      Literal.String.Double
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'contains_name' Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'strcontains' Name.Function
+'('           Punctuation
+'var.name'    Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'"test"'      Literal.String.Double
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'item'        Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'one'         Name.Function
+'('           Punctuation
+'var.items'   Name.Variable
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'label'       Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'nonsensitive' Name.Function
+'('           Punctuation
+'var.label'   Name.Variable
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'planned'     Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'plantimestamp' Name.Function
+'('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
