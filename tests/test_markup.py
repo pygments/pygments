@@ -10,7 +10,7 @@ import pytest
 
 from pygments.lexers.markup import (
     MarkdownLexer, RstLexer, TexLexer, TiddlyWiki5Lexer)
-from pygments.token import Name, Operator
+from pygments.token import Name, Operator, String
 
 
 def assert_token_offsets(lexer, text):
@@ -43,6 +43,18 @@ TIDDLYWIKI_CODE = 'Some text\n\n```python\nx = 1\ny = 2\n```\n\nmore\n'
 
 def test_markdown_fenced_code_block_offsets():
     assert_token_offsets(MarkdownLexer(), MARKDOWN_FENCED)
+
+
+@pytest.mark.parametrize('text', (
+    '```\nx\n',
+    '```\nx',
+    '```python\nx\n',
+    '```python\nx',
+))
+def test_markdown_unclosed_fenced_code_block(text):
+    tokens = list(MarkdownLexer().get_tokens_unprocessed(text))
+    assert tokens[0][1] is String.Backtick
+    assert_token_offsets(MarkdownLexer(), text)
 
 
 def test_rst_code_block_offsets():
