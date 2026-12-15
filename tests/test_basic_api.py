@@ -6,6 +6,7 @@
     :license: BSD, see LICENSE for details.
 """
 
+import ast
 import pathlib
 import random
 from io import StringIO, BytesIO
@@ -397,3 +398,27 @@ class TestFilters:
         assert 'lemma' == tokens[0][1]
         assert 'A ' == tokens[3][1]
         assert '\U000027f9' == tokens[4][1]
+
+
+@pytest.mark.parametrize('text, expected', [
+    ('.segment "CODE"\n    ; ca65 comment\nstart: lda #$01\n', 'Ca65Lexer'),
+    ('    # GNU assembler comment\nstart: mov %eax, %ebx\n', 'GasLexer'),
+])
+def test_guess_assembly_lexer_for_s_file(text, expected):
+    lexer = lexers.guess_lexer_for_filename('example.s', text)
+    assert isinstance(lexer, getattr(lexers, expected))
+
+
+def test_analysers_take_only_the_text():
+    # make_analysator calls analyse_text(text). An analyser that also takes
+    # `self` raises TypeError there, which is turned into a score of 0 (#3595).
+    lexers_dir = pathlib.Path(lexers.__file__).parent
+    offenders = []
+    for source in sorted(lexers_dir.glob('*.py')):
+        tree = ast.parse(source.read_text(encoding='utf-8'))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.FunctionDef) and node.name == 'analyse_text':
+                args = node.args
+                if len(args.posonlyargs) + len(args.args) != 1:
+                    offenders.append(f'{source.name}:{node.lineno}')
+    assert offenders == []
