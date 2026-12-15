@@ -30,6 +30,11 @@ random.shuffle(test_content)
 test_content = ''.join(test_content) + '\n'
 
 
+@pytest.mark.parametrize('mime', ['application/sql', 'text/x-sql'])
+def test_sql_media_types(mime):
+    assert type(lexers.get_lexer_for_mimetype(mime)) is lexers.SqlLexer
+
+
 @pytest.mark.parametrize('name', lexers.LEXERS)
 def test_lexer_instantiate_all(name):
     # instantiate every lexer, to see if the token type defs are correct
