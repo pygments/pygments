@@ -14,12 +14,58 @@ from pygments.lexers import (
     _fn_matches,
     find_lexer_class_by_name,
     get_lexer_by_name,
+    get_lexer_for_filename,
     guess_lexer,
+    guess_lexer_for_filename,
 )
 from pygments.lexers.basic import CbmBasicV2Lexer
 from pygments.lexers.ecl import ECLLexer
 
 TESTDIR = Path(__file__).resolve().parent
+
+ANTLR_TARGETS = [
+    ('antlr-cpp', 'C'),
+    ('antlr-objc', 'ObjC'),
+    ('antlr-csharp', 'CSharp2'),
+    ('antlr-python', 'Python'),
+    ('antlr-java', 'Java'),
+    ('antlr-ruby', 'Ruby'),
+    ('antlr-perl', 'Perl5'),
+    ('antlr-actionscript', 'ActionScript'),
+]
+
+
+def antlr_grammar(target=None):
+    text = 'grammar T;\n'
+    if target is not None:
+        text += f'options {{\n    language = {target};\n}}\n'
+    return text
+
+
+@pytest.mark.parametrize('alias,target', [('antlr', None), *ANTLR_TARGETS])
+def test_antlr_analyse_text(alias, target):
+    expected = 0.9 if alias == 'antlr-java' else 1.0
+    assert get_lexer_by_name(alias).analyse_text(antlr_grammar(target)) == expected
+
+
+@pytest.mark.parametrize('alias,target', [('antlr', None), *ANTLR_TARGETS])
+@pytest.mark.parametrize('text', ['plain text', 'options {\n language = Python;\n}\n'])
+def test_antlr_analyse_text_requires_grammar(alias, target, text):
+    assert get_lexer_by_name(alias).analyse_text(text) == 0.0
+
+
+@pytest.mark.parametrize('alias,target', [
+    case for case in ANTLR_TARGETS if case[0] != 'antlr-java'
+])
+def test_antlr_analyse_text_requires_matching_target(alias, target):
+    assert get_lexer_by_name(alias).analyse_text(antlr_grammar()) == 0.0
+
+
+@pytest.mark.parametrize('alias,target', ANTLR_TARGETS)
+@pytest.mark.parametrize('select', [get_lexer_for_filename, guess_lexer_for_filename])
+def test_antlr_target_filename_selection(alias, target, select):
+    lexer = select('sample.g', antlr_grammar(target))
+    assert type(lexer) is type(get_lexer_by_name(alias))
 
 
 def get_input(lexer, filename):
