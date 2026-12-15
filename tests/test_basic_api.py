@@ -397,3 +397,12 @@ class TestFilters:
         assert 'lemma' == tokens[0][1]
         assert 'A ' == tokens[3][1]
         assert '\U000027f9' == tokens[4][1]
+
+
+@pytest.mark.parametrize('text, expected', [
+    ('.segment "CODE"\n    ; ca65 comment\nstart: lda #$01\n', 'Ca65Lexer'),
+    ('    # GNU assembler comment\nstart: mov %eax, %ebx\n', 'GasLexer'),
+])
+def test_guess_assembly_lexer_for_s_file(text, expected):
+    lexer = lexers.guess_lexer_for_filename('example.s', text)
+    assert isinstance(lexer, getattr(lexers, expected))
