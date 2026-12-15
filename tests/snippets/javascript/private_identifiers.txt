@@ -1,0 +1,38 @@
+---input---
+class Counter {
+    #$count = 0;
+    #π = 3.14;
+    #total$ = 1;
+}
+
+---tokens---
+'class'       Keyword.Declaration
+' '           Text.Whitespace
+'Counter'     Name.Other
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'#$count'     Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0'           Literal.Number.Float
+';'           Punctuation
+'\n    '      Text.Whitespace
+'#π'          Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'3.14'        Literal.Number.Float
+';'           Punctuation
+'\n    '      Text.Whitespace
+'#total$'     Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Float
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
