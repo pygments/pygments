@@ -793,6 +793,12 @@ class TerraformLexer(ExtendedRegexLexer):
             include('basic'),
             include('whitespace'),
 
+            # A minus sign is an operator here, not part of a name.  The
+            # block and assignment rules in ``basic`` scan a whole word
+            # before they fail on it, so matching a run of dashes keeps a
+            # long run from being re-scanned at every position.
+            (r'-+', Operator),
+
             # Strings
             (r'(".*")', bygroups(String.Double)),
 
@@ -805,6 +811,12 @@ class TerraformLexer(ExtendedRegexLexer):
             include('identifier'),
             include('punctuation'),
             (r'[0-9]+', Number),
+
+            # Bare words, e.g. the provider reference in ``provider = aws``.
+            # Matching the whole run keeps an unknown word in one token
+            # instead of one Error token per character, and stops the rules
+            # above from re-scanning the rest of the line at every position.
+            (r'[a-zA-Z_][\w-]*', Name),
         ],
         'basic': [
             (r'\s*/\*', Comment.Multiline, 'comment'),
