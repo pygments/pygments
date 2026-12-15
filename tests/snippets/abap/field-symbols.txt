@@ -1,9 +1,19 @@
 ---input---
+cl_demo=>run( ).
 <node>->get_name( ).
 lv_data = <ref>->*.
 WRITE <row>-field.
 
 ---tokens---
+'cl_demo'     Name.Variable
+'=>'          Operator
+'run'         Name.Function
+'('           Punctuation
+' '           Text.Whitespace
+')'           Punctuation
+'.'           Punctuation
+'\n'          Text.Whitespace
+
 '<node>'      Name.Variable
 '->'          Operator
 'get_name'    Name.Function

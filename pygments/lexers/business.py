@@ -437,7 +437,7 @@ class ABAPLexer(RegexLexer):
 
             # standard operators after variable names,
             # because < and > are part of field symbols.
-            (r'->|[?*<>=\-+&]', Operator),
+            (r'[=\-]>|[?*<>=\-+&]', Operator),
             (r"'(''|[^'])*'", String.Single),
             (r"`([^`])*`", String.Single),
             (r"([|}])([^{}|]*?)([|{])",
