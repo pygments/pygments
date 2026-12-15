@@ -168,6 +168,10 @@ _all_units = _angle_units + _frequency_units + _length_units + \
     _resolution_units + _time_units
 
 
+# Match eight-digit hex colors before the shorter, permissive fallback.
+_hex_color = r'\#(?:[a-fA-F0-9]{8}\b|[a-zA-Z0-9]{1,6})'
+
+
 class CssLexer(RegexLexer):
     """
     For CSS (Cascading Style Sheets).
@@ -281,7 +285,7 @@ class CssLexer(RegexLexer):
                                              String.Other, Punctuation)),
         ],
         'numeric-values': [
-            (r'\#[a-zA-Z0-9]{1,6}', Number.Hex),
+            (_hex_color, Number.Hex),
             (r'[+\-]?[0-9]*[.][0-9]+', Number.Float, 'numeric-end'),
             (r'[+\-]?[0-9]+', Number.Integer, 'numeric-end'),
         ],
@@ -340,7 +344,7 @@ common_sass_tokens = {
         (r'(and|or|not)', Operator.Word),
         (r'/\*', Comment.Multiline, 'inline-comment'),
         (r'//[^\n]*', Comment.Single),
-        (r'\#[a-z0-9]{1,6}', Number.Hex),
+        (_hex_color, Number.Hex),
         (r'(-?\d+)(\%|[a-z]+)?', bygroups(Number.Integer, Keyword.Type)),
         (r'(-?\d*\.\d+)(\%|[a-z]+)?', bygroups(Number.Float, Keyword.Type)),
         (r'#\{', String.Interpol, 'interpolation'),
