@@ -7,6 +7,10 @@ Version 2.22.0
 --------------
 (not released yet)
 
+- Updated lexers:
+
+  * PHP: Avoid quadratic lexing on unterminated heredocs (#3594)
+
 Version 2.21.0
 ---------------
 (released August 17th, 2026)
