@@ -15,6 +15,7 @@ from pygments.lexers import (
     find_lexer_class_by_name,
     get_lexer_by_name,
     guess_lexer,
+    guess_lexer_for_filename,
 )
 from pygments.lexers.basic import CbmBasicV2Lexer
 from pygments.lexers.ecl import ECLLexer
@@ -264,3 +265,22 @@ def test_filename_matching(example_file):
             matches.append(pattern)
 
     assert matches, f"No {klass.filenames} patterns matches {example_file.name!r}"
+
+
+
+@pytest.mark.parametrize('text', [
+    '__kernel void f(__global float *a)\n{\n}\n',
+    '// comment\nkernel void f(global float *a)\n{\n}\n',
+    '#pragma OPENCL EXTENSION cl_khr_fp64 : enable\ndouble f(double x);\n',
+])
+def test_guess_lexer_for_filename_opencl(text):
+    assert guess_lexer_for_filename('x.cl', text).__class__.__name__ == 'OpenCLLexer'
+
+
+@pytest.mark.parametrize('text', [
+    '(defun f (x)\n  (* x x))\n',
+    '(print 1)\n',
+    'implement main\nclauses\n    run().\nend implement main\n',
+])
+def test_guess_lexer_for_filename_cl_not_opencl(text):
+    assert guess_lexer_for_filename('x.cl', text).__class__.__name__ != 'OpenCLLexer'
