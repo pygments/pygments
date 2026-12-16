@@ -974,7 +974,7 @@ class WikitextLexer(RegexLexer):
         while True:
             index = attr_content.find('>', start)
             # Exclude comment end (-->)
-            if attr_content[index-2:index] != '--':
+            if index == -1 or attr_content[index-2:index] != '--':
                 break
             start = index + 1
 
@@ -1010,7 +1010,7 @@ class WikitextLexer(RegexLexer):
         while True:
             index = attr_content.find('>', start)
             # Exclude comment end (-->)
-            if attr_content[index-2:index] != '--':
+            if index == -1 or attr_content[index-2:index] != '--':
                 break
             start = index + 1
 

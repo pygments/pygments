@@ -1,0 +1,24 @@
+---input---
+<syntaxhighlight a--></syntaxhighlight>
+<score a--></score>
+
+---tokens---
+'<'           Punctuation
+'syntaxhighlight' Name.Tag
+' '           Text.Whitespace
+'a--'         Name.Attribute
+'>'           Error
+'</'          Punctuation
+'syntaxhighlight' Name.Tag
+'>'           Punctuation
+'\n'          Text
+
+'<'           Punctuation
+'score'       Name.Tag
+' '           Text.Whitespace
+'a--'         Name.Attribute
+'>'           Error
+'</'          Punctuation
+'score'       Name.Tag
+'>'           Punctuation
+'\n'          Text
