@@ -1677,7 +1677,9 @@ class JasminLexer(RegexLexer):
         ],
         'descriptors/convert-dots': [
             (r'\)', Punctuation, '#pop'),
-            default('descriptor/convert-dots')
+            # not at the end of the text, where 'descriptor/convert-dots'
+            # would pop back here without consuming anything, forever
+            (r'(?=[\s\S])', Text, 'descriptor/convert-dots')
         ],
         'enclosing-method': [
             (_ws, Whitespace),
