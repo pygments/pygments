@@ -1129,7 +1129,7 @@ class KotlinLexer(RegexLexer):
             # Comments
             (r'(//.*?)(\n)', bygroups(Comment.Single, Whitespace)),
             (r'^(#!/.+?)(\n)', bygroups(Comment.Single, Whitespace)),  # shebang for kotlin scripts
-            (r'/[*].*?[*]/', Comment.Multiline),
+            (r'/\*', Comment.Multiline, 'comment'),
             # Keywords
             (r'as\?', Keyword),
             (r'(as|break|by|catch|constructor|continue|do|dynamic|else|finally|'
@@ -1182,6 +1182,12 @@ class KotlinLexer(RegexLexer):
             # negative lookahead so we don't consume the following character and
             # so ``?.`` (safe call) and ``?:`` (elvis) stay separate operators.
             (r'' + kt_id + r'(\?(?![.:]))?', Name)
+        ],
+        'comment': [
+            (r'[^*/]+', Comment.Multiline),
+            (r'/\*', Comment.Multiline, '#push'),
+            (r'\*/', Comment.Multiline, '#pop'),
+            (r'[*/]', Comment.Multiline),
         ],
         'class': [
             (r'\{', Punctuation, '#pop'),
