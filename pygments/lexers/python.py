@@ -759,9 +759,11 @@ class PythonTracebackLexer(RegexLexer):
             (r'^.*\n', Other),
         ],
         'intb': [
-            (r'^(  File )("[^"]+")(, line )(\d+)(, in )(.+)(\n)',
+            # also at the end of the text, where 'root' would push this
+            # state again for the same line, forever
+            (r'^(  File )("[^"]+")(, line )(\d+)(, in )(.+)(\n|\Z)',
              bygroups(Text, Name.Builtin, Text, Number, Text, Name, Whitespace)),
-            (r'^(  File )("[^"]+")(, line )(\d+)(\n)',
+            (r'^(  File )("[^"]+")(, line )(\d+)(\n|\Z)',
              bygroups(Text, Name.Builtin, Text, Number, Whitespace)),
             (r'^(    )(.+)(\n)',
              bygroups(Whitespace, using(PythonLexer), Whitespace), 'markers'),
