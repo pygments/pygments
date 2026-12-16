@@ -325,6 +325,24 @@ class UnclosingTextIOWrapper(TextIOWrapper):
         self.flush()
 
 
+#: Caret notation for the C0 control characters and ``DEL``, as used by
+#: ``cat -v`` and pagers. Tab and newline are left alone.
+_control_escape_table = {i: '^' + chr(i + 0x40) for i in range(0x20)}
+del _control_escape_table[0x09], _control_escape_table[0x0a]
+_control_escape_table[0x7f] = '^?'
+
+
+def escape_control_chars(string) -> str:
+    """Return a version of `string` in which the C0 control characters and
+    ``DEL`` are replaced by their caret notation, so ``ESC`` becomes ``^[``.
+
+    Tab and newline are kept as they are. Formatters whose output is read as
+    control sequences need this for the same reason the markup formatters need
+    `html_escape`.
+    """
+    return string.translate(_control_escape_table)
+
+
 def html_escape(string, quote=True) -> str:
     """Return a safe version of the passed `string`,
     and an empty string if `None`.

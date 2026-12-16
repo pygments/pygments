@@ -28,3 +28,11 @@ def test_linecount_output():
 
     expected_out = '0001: \x0302from\x03\x0315 \\\x03\n0002: \x0315\\\x03\n0003: \x0315    \x03\x1d\x0310os\x03\x1d\x0315 \x03\x0302import\x03  path\n0004: '
     assert expected_out == houtfile.getvalue()
+
+def test_control_chars_escaped():
+    hfmt = IRCFormatter()
+    houtfile = StringIO()
+    hfmt.format(PythonLexer().get_tokens('"\x1b]0;pwned\x07"'), houtfile)
+
+    assert '\x1b' not in houtfile.getvalue()
+    assert '^[]0;pwned^G' in houtfile.getvalue()

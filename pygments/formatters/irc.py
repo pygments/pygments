@@ -11,7 +11,7 @@
 from pygments.formatter import Formatter
 from pygments.token import Keyword, Name, Comment, String, Error, \
     Number, Operator, Generic, Token, Whitespace
-from pygments.util import get_choice_opt
+from pygments.util import escape_control_chars, get_choice_opt
 
 
 __all__ = ['IRCFormatter']
@@ -135,6 +135,7 @@ class IRCFormatter(Formatter):
         self._write_lineno(outfile)
 
         for ttype, value in tokensource:
+            value = escape_control_chars(value)
             color = self.colorscheme.get(ttype)
             while color is None:
                 ttype = ttype[:-1]
