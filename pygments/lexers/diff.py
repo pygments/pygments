@@ -9,6 +9,8 @@
 """
 
 import re
+from bisect import bisect_right
+from io import StringIO
 
 from pygments.lexer import RegexLexer, include, bygroups
 from pygments.token import Text, Comment, Operator, Keyword, Name, Generic, \
@@ -20,6 +22,13 @@ __all__ = ['DiffLexer', 'DarcsPatchLexer', 'WDiffLexer']
 class DiffLexer(RegexLexer):
     """
     Lexer for unified or context-style diffs or patches.
+
+    Set the `language` option to a lexer alias to highlight code inside
+    unified diff hunks. For example, ``-l diff -O language=python`` keeps
+    the diff markers and highlights the removed and added Python code.
+
+    .. versionchanged:: 2.22
+       Added the `language` option.
     """
 
     name = 'Diff'
@@ -28,6 +37,9 @@ class DiffLexer(RegexLexer):
     mimetypes = ['text/x-diff', 'text/x-patch']
     url = 'https://en.wikipedia.org/wiki/Diff'
     version_added = ''
+
+    _hunk = re.compile(r'^@@ -\d+(?:,(\d+))? \+\d+(?:,(\d+))? @@')
+    _line_marker = {' ': Whitespace, '-': Generic.Deleted, '+': Generic.Inserted}
 
     tokens = {
         'root': [
@@ -44,6 +56,88 @@ class DiffLexer(RegexLexer):
             (r'(.*)(\n)', bygroups(Text, Whitespace)),
         ]
     }
+
+    def __init__(self, **options):
+        super().__init__(**options)
+        self._code_lexer = None
+        if options.get('language'):
+            from pygments.lexers import get_lexer_by_name
+            self._code_lexer = get_lexer_by_name(options['language'])
+
+    def get_tokens_unprocessed(self, text, stack=('root',)):
+        if self._code_lexer is None:
+            yield from super().get_tokens_unprocessed(text, stack)
+            return
+
+        hunk = []
+        old_left = new_left = offset = 0
+        for line in StringIO(text):
+            prefix = line[0]
+            if hunk or old_left or new_left:
+                if prefix in self._line_marker and (
+                    (prefix == '+' or old_left) and (prefix == '-' or new_left)
+                ):
+                    hunk.append((offset, line))
+                    old_left -= prefix != '+'
+                    new_left -= prefix != '-'
+                    offset += len(line)
+                    continue
+                if prefix == '\\' and hunk:
+                    hunk.append((offset, line))
+                    offset += len(line)
+                    continue
+                yield from self._highlight_hunk(hunk, stack)
+                hunk = []
+                old_left = new_left = 0
+
+            for pos, token, value in super().get_tokens_unprocessed(line, stack):
+                yield offset + pos, token, value
+            offset += len(line)
+            header = self._hunk.match(line)
+            if header:
+                old_left, new_left = (int(count or '1') for count in header.groups())
+
+        yield from self._highlight_hunk(hunk, stack)
+
+    def _highlight_hunk(self, hunk, stack):
+        if not hunk:
+            return
+        old_tokens = self._highlight_side(hunk, ' -')
+        new_tokens = self._highlight_side(hunk, ' +')
+        for offset, line in hunk:
+            prefix = line[0]
+            if prefix == '\\':
+                for pos, token, value in super().get_tokens_unprocessed(line, stack):
+                    yield offset + pos, token, value
+                continue
+            yield offset, self._line_marker[prefix], prefix
+            yield from (old_tokens if prefix == '-' else new_tokens)[offset]
+
+    def _highlight_side(self, hunk, prefixes):
+        rows = [(offset + 1, line[1:]) for offset, line in hunk if line[0] in prefixes]
+        tokens = {offset - 1: [] for offset, _ in rows}
+        if not rows:
+            return tokens
+
+        # Lex each side as a continuous fragment, then restore each token's
+        # position in the diff and split tokens that cross line boundaries.
+        starts = [0]
+        for _, line in rows:
+            starts.append(starts[-1] + len(line))
+        source = ''.join(line for _, line in rows)
+        for position, token, value in self._code_lexer.get_tokens_unprocessed(source):
+            index = bisect_right(starts, position) - 1
+            start = position
+            end = start + len(value)
+            while position < end:
+                offset, _ = rows[index]
+                stop = min(end, starts[index + 1])
+                tokens[offset - 1].append(
+                    (offset + position - starts[index], token, value[position - start:stop - start])
+                )
+                position = stop
+                index += 1
+        return tokens
 
     def analyse_text(text):
         if text[:7] == 'Index: ':
