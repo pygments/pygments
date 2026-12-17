@@ -1,0 +1,110 @@
+From 85e6a32871665a4d61fbe87c313ef59ad788824c Mon Sep 17 00:00:00 2001
+From: Lachine1 <86872452+Lachine1@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 12:54:32 +0100
+Subject: [PATCH] INI: fix quoted continuation lines being treated as
+ assignments
+
+The unanchored quoted-value rule matched continuation lines like
+'value4:', (key = 'value4, quote = the closing quote), and the
+quoted_value state then had no rule for ',', emitting an Error token.
+
+Match the assignment key as either a complete quoted string or unquoted
+text that does not start with a quote, so a line starting with a quote
+can't be read as a quoted assignment. Genuine quoted values, and quoted
+keys such as "a=b" = "c", tokenize exactly as before.
+
+Fixes #2844
+---
+ pygments/lexers/configs.py                 |  4 +++-
+ tests/snippets/ini/test_quoted_entries.txt | 18 ++++++++++++++
+ tests/snippets/ini/test_quoted_keys.txt    | 28 ++++++++++++++++++++++
+ 3 files changed, 49 insertions(+), 1 deletion(-)
+ create mode 100644 tests/snippets/ini/test_quoted_keys.txt
+
+diff --git a/pygments/lexers/configs.py b/pygments/lexers/configs.py
+index 9f0bb44..a55ef36 100644
+--- a/pygments/lexers/configs.py
++++ b/pygments/lexers/configs.py
+@@ -44,8 +44,10 @@ class IniLexer(RegexLexer):
+         'root': [
+             (r'\s+', Whitespace),
+             (r'[;#].*', Comment.Single),
++            (r'''(["'][^"'\n]*["'])(,?)([ \t]*)$''',
++             bygroups(String, String, Whitespace)),
+             (r'(\[.*?\])([ \t]*)$', bygroups(Keyword, Whitespace)),
+-            (r'''(.*?)([ \t]*)([=:])([ \t]*)(["'])''',
++            (r'''("[^"\n]*"|'[^'\n]*'|[^"'\s].*?)([ \t]*)([=:])([ \t]*)(["'])''',
+              bygroups(Name.Attribute, Whitespace, Operator, Whitespace, String),
+              "quoted_value"),
+             (r'(.*?)([ \t]*)([=:])([ \t]*)([^;#\n]*)(\\)(\s+)',
+diff --git a/tests/snippets/ini/test_quoted_entries.txt b/tests/snippets/ini/test_quoted_entries.txt
+index 52020d2..d441ab7 100644
+--- a/tests/snippets/ini/test_quoted_entries.txt
++++ b/tests/snippets/ini/test_quoted_entries.txt
+@@ -3,6 +3,10 @@
+     key 1 = "value1"
+     key 2 = "value2" # comment
+     key 3 = "value3 ; value 3bis" ; comment
++    key 4 = [
++        'value4:',
++        'value5:foobar',
++    ]
+ 
+ ---tokens---
+ '[section]'   Keyword
+@@ -34,4 +38,18 @@
+ '"'           Literal.String
+ ' '           Text.Whitespace
+ '; comment'   Comment.Single
++'\n    '      Text.Whitespace
++'key 4'       Name.Attribute
++' '           Text.Whitespace
++'='           Operator
++' '           Text.Whitespace
++'['           Literal.String
++'\n        '  Text.Whitespace
++"'value4:'"   Literal.String
++','           Literal.String
++'\n        '  Text.Whitespace
++"'value5:foobar'" Literal.String
++','           Literal.String
++'\n    '      Text.Whitespace
++']'           Name.Attribute
+ '\n'          Text.Whitespace
+diff --git a/tests/snippets/ini/test_quoted_keys.txt b/tests/snippets/ini/test_quoted_keys.txt
+new file mode 100644
+index 0000000..15a7e13
+--- /dev/null
++++ b/tests/snippets/ini/test_quoted_keys.txt
+@@ -0,0 +1,28 @@
++---input---
++[section]
++"a=b" = "c"
++key = "value" # comment
++
++---tokens---
++'[section]'   Keyword
++'\n'          Text.Whitespace
++
++'"a=b"'       Name.Attribute
++' '           Text.Whitespace
++'='           Operator
++' '           Text.Whitespace
++'"'           Literal.String
++'c'           Literal.String
++'"'           Literal.String
++'\n'          Text.Whitespace
++
++'key'         Name.Attribute
++' '           Text.Whitespace
++'='           Operator
++' '           Text.Whitespace
++'"'           Literal.String
++'value'       Literal.String
++'"'           Literal.String
++' '           Text.Whitespace
++'# comment'   Comment.Single
++'\n'          Text.Whitespace
+-- 
+2.47.3
+
