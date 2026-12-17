@@ -98,6 +98,17 @@ def test_control_chars_escaped():
         assert '^[]0;pwned^G^H' in out
 
 
+def test_c1_control_chars_escaped():
+    """The 8-bit CSI and its neighbors must not reach the terminal either."""
+    code = '"\x9b2J\x9d0;pwned\x9c"'
+    for fmt in (TerminalFormatter(), Terminal256Formatter()):
+        out = highlight(code, Python3Lexer(), fmt)
+        assert '\x9b' not in out
+        assert '\x9d' not in out
+        assert '\x9c' not in out
+        assert 'M-^[2JM-^]0;pwnedM-^\\' in out
+
+
 def test_tabs_and_newlines_kept():
     out = highlight('x = "a\tb"\n', Python3Lexer(), TerminalFormatter())
     assert strip_ansi(out) == 'x = "a\tb"\n'
