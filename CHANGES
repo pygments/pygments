@@ -7,6 +7,13 @@ Version 2.22.0
 --------------
 (not released yet)
 
+- Terminal, Terminal256, TerminalTrueColor and IRC formatters: escape the C0
+  and C1 control characters and ``DEL`` in token text using caret notation, so
+  control sequences in the highlighted input no longer reach the terminal.
+  Input that carries its own escape sequences, such as ANSI-colored text
+  highlighted with ``-l text``, now shows them as ``^[`` instead of rendering
+  them. Tab and newline are unchanged (#3624)
+
 Version 2.21.0
 ---------------
 (released August 17th, 2026)
