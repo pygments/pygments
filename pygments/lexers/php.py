@@ -187,9 +187,10 @@ class PhpLexer(RegexLexer):
         ],
         'php': [
             (r'\?>', Comment.Preproc, '#pop'),
-            (r'(<<<)([\'"]?)(' + _ident_nons + r')(\2\n.*?\n\s*)(\3)(;?)(\n)',
+            (r'(<<<)([\'"]?)(' + _ident_nons + r')'
+             r'(?:(\2\n.*?\n\s*)(\3)(?!\w|[^\x00-\x7f])(;?)(\n?)|(\2\n.*\Z))',
              bygroups(String, String, String.Delimiter, String, String.Delimiter,
-                      Punctuation, Text)),
+                      Punctuation, Text, String)),
             (r'\s+', Text),
             (r'#\[', Punctuation, 'attribute'),
             (r'#.*?\n', Comment.Single),
