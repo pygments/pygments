@@ -26,6 +26,13 @@ def test_heredoc_tokenization_preserves_text(lexer, text):
     assert "".join(value for _, _, value in tokens) == text
 
 
+def test_heredoc_before_comma(lexer):
+    text = "<?php f(<<<EOT\nEOTmore\nEOT, 1);\n"
+    tokens = list(lexer.get_tokens_unprocessed(text))
+    assert "".join(value for _, _, value in tokens) == text
+    assert (text.index("EOT,"), String.Delimiter, "EOT") in tokens
+
+
 def test_unterminated_heredoc_runs_to_end_of_input(lexer):
     text = "<?php <<<A\nAB"
     tokens = list(lexer.get_tokens_unprocessed(text))
