@@ -1,0 +1,8 @@
+---input---
+"                                         abc
+
+---tokens---
+'"'           Error
+'                                         ' Text.Whitespace
+'abc'         Name
+'\n'          Text.Whitespace
