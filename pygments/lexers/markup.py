@@ -584,7 +584,7 @@ class MarkdownLexer(RegexLexer):
             # quote
             (r'^(\s*>\s)(.+\n)', bygroups(Keyword, Generic.Emph)),
             # code block fenced by 3 backticks
-            (r'^(\s*```\n[\w\W]*?(?:^\s*```$\n|\Z))', String.Backtick),
+            (r'^(\s*```\n[\w\W]*?(?:^[ \t]*```+[ \t]*(?:\n|\Z)|\Z))', String.Backtick),
             # code block with language
             # Some tools include extra stuff after the language name, just
             # highlight that as text. For example: https://docs.enola.dev/use/execmd
@@ -596,7 +596,7 @@ class MarkdownLexer(RegexLexer):
                  (?P<extra>.*))?
               (?P<newline>\n)
               (?P<code>([\s\S])*?)
-              (?P<terminator>^\s*```$\n|\Z)
+              (?P<terminator>^[ \t]*```+[ \t]*(?:\n|\Z)|\Z)
               ''',
              _handle_codeblock),
 

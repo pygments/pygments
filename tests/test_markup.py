@@ -41,6 +41,15 @@ RST_CODE_BLOCK = (
 TIDDLYWIKI_CODE = 'Some text\n\n```python\nx = 1\ny = 2\n```\n\nmore\n'
 
 
+@pytest.mark.parametrize("lang", ["", "python"])
+@pytest.mark.parametrize("close", ["````", "```  "])
+def test_markdown_fence_followed_by_prose(lang, close):
+    text = f"```{lang}\nx\n{close}\nafter\n"
+    tokens = list(MarkdownLexer().get_tokens_unprocessed(text))
+    assert any("after" in value and token is not String.Backtick for _, token, value in tokens)
+    assert_token_offsets(MarkdownLexer(), text)
+
+
 def test_markdown_fenced_code_block_offsets():
     assert_token_offsets(MarkdownLexer(), MARKDOWN_FENCED)
 
