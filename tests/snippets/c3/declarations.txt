@@ -1,0 +1,157 @@
+---input---
+module workshop::measure;
+import std::io;
+
+/* outer /* nested */ still a comment */
+struct Reading
+{
+    int ticks;
+}
+
+const int MAX_TICKS = 0x1F;
+
+<*
+ Describe a positive reading.
+ @require ticks > 0
+*>
+fn Reading make_reading(int ticks) @inline
+{
+    return { .ticks = ticks };
+}
+
+macro @advance(#target, $step)
+{
+    $if $step > 0:
+        #target += $step;
+    $endif
+}
+
+---tokens---
+'module'      Keyword.Namespace
+' '           Text.Whitespace
+'workshop'    Name.Namespace
+'::'          Operator
+'measure'     Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'import'      Keyword.Namespace
+' '           Text.Whitespace
+'std'         Name.Namespace
+'::'          Operator
+'io'          Name
+';'           Punctuation
+'\n\n'        Text.Whitespace
+
+'/*'          Comment.Multiline
+' outer '     Comment.Multiline
+'/*'          Comment.Multiline
+' nested '    Comment.Multiline
+'*/'          Comment.Multiline
+' still a comment ' Comment.Multiline
+'*/'          Comment.Multiline
+'\n'          Text.Whitespace
+
+'struct'      Keyword.Declaration
+' '           Text.Whitespace
+'Reading'     Name.Class
+'\n'          Text.Whitespace
+
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'int'         Keyword.Type
+' '           Text.Whitespace
+'ticks'       Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'const'       Keyword.Declaration
+' '           Text.Whitespace
+'int'         Keyword.Type
+' '           Text.Whitespace
+'MAX_TICKS'   Name.Constant
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0x1F'        Literal.Number.Hex
+';'           Punctuation
+'\n\n'        Text.Whitespace
+
+'<*'          Comment.Special
+'\n Describe a positive reading.\n @require ticks > 0\n' Comment.Special
+
+'*>'          Comment.Special
+'\n'          Text.Whitespace
+
+'fn'          Keyword.Declaration
+' '           Text.Whitespace
+'Reading'     Name.Class
+' '           Text.Whitespace
+'make_reading' Name.Function
+'('           Punctuation
+'int'         Keyword.Type
+' '           Text.Whitespace
+'ticks'       Name
+')'           Punctuation
+' '           Text.Whitespace
+'@inline'     Name.Decorator
+'\n'          Text.Whitespace
+
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'return'      Keyword
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'.'           Punctuation
+'ticks'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'ticks'       Name
+' '           Text.Whitespace
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'macro'       Keyword.Declaration
+' '           Text.Whitespace
+'@advance'    Name.Decorator
+'('           Punctuation
+'#target'     Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'$step'       Name.Variable
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'$if'         Comment.Preproc
+' '           Text.Whitespace
+'$step'       Name.Variable
+' '           Text.Whitespace
+'>'           Operator
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+':'           Punctuation
+'\n        '  Text.Whitespace
+'#target'     Name.Variable
+' '           Text.Whitespace
+'+'           Operator
+'='           Operator
+' '           Text.Whitespace
+'$step'       Name.Variable
+';'           Punctuation
+'\n    '      Text.Whitespace
+'$endif'      Comment.Preproc
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

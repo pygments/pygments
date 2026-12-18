@@ -1,0 +1,221 @@
+---input---
+fn void record_values()
+{
+    ulong count = 1_024ul;
+    uint bits = 0b1010_0001u;
+    int mask = 0o71;
+    double scale = 0x1.8p+2;
+    float ratio = 1_000.5e-2f;
+    double whole = 2.;
+    int[4] values = { 7, 9, 11, 13 };
+    int[] range = values[1..2];
+    char initial = '\n';
+    ushort tag = 'OK';
+    String escaped = "tab\tquote\"";
+    String raw = `first line
+second with `` and \n`;
+    char[*] packet = x"01
+                       5a";
+    char[*] marker = b64'T0s=';
+    // Keep the other tokens visible after the literals.
+    bool enough = count > 10;
+}
+
+---tokens---
+'fn'          Keyword.Declaration
+' '           Text.Whitespace
+'void'        Keyword.Type
+' '           Text.Whitespace
+'record_values' Name.Function
+'('           Punctuation
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'ulong'       Keyword.Type
+' '           Text.Whitespace
+'count'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1_024ul'     Literal.Number.Integer
+';'           Punctuation
+'\n    '      Text.Whitespace
+'uint'        Keyword.Type
+' '           Text.Whitespace
+'bits'        Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0b1010_0001u' Literal.Number.Bin
+';'           Punctuation
+'\n    '      Text.Whitespace
+'int'         Keyword.Type
+' '           Text.Whitespace
+'mask'        Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0o71'        Literal.Number.Oct
+';'           Punctuation
+'\n    '      Text.Whitespace
+'double'      Keyword.Type
+' '           Text.Whitespace
+'scale'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0x1.8p+2'    Literal.Number.Float
+';'           Punctuation
+'\n    '      Text.Whitespace
+'float'       Keyword.Type
+' '           Text.Whitespace
+'ratio'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1_000.5e-2f' Literal.Number.Float
+';'           Punctuation
+'\n    '      Text.Whitespace
+'double'      Keyword.Type
+' '           Text.Whitespace
+'whole'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'2.'          Literal.Number.Float
+';'           Punctuation
+'\n    '      Text.Whitespace
+'int'         Keyword.Type
+'['           Punctuation
+'4'           Literal.Number.Integer
+']'           Punctuation
+' '           Text.Whitespace
+'values'      Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'7'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'9'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'11'          Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'13'          Literal.Number.Integer
+' '           Text.Whitespace
+'}'           Punctuation
+';'           Punctuation
+'\n    '      Text.Whitespace
+'int'         Keyword.Type
+'['           Punctuation
+']'           Punctuation
+' '           Text.Whitespace
+'range'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'values'      Name
+'['           Punctuation
+'1'           Literal.Number.Integer
+'..'          Operator
+'2'           Literal.Number.Integer
+']'           Punctuation
+';'           Punctuation
+'\n    '      Text.Whitespace
+'char'        Keyword.Type
+' '           Text.Whitespace
+'initial'     Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'"           Literal.String.Char
+'\\n'         Literal.String.Escape
+"'"           Literal.String.Char
+';'           Punctuation
+'\n    '      Text.Whitespace
+'ushort'      Keyword.Type
+' '           Text.Whitespace
+'tag'         Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'"           Literal.String.Char
+'OK'          Literal.String.Char
+"'"           Literal.String.Char
+';'           Punctuation
+'\n    '      Text.Whitespace
+'String'      Name.Class
+' '           Text.Whitespace
+'escaped'     Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'tab'         Literal.String.Double
+'\\t'         Literal.String.Escape
+'quote'       Literal.String.Double
+'\\"'         Literal.String.Escape
+'"'           Literal.String.Double
+';'           Punctuation
+'\n    '      Text.Whitespace
+'String'      Name.Class
+' '           Text.Whitespace
+'raw'         Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'`'           Literal.String.Backtick
+'first line\nsecond with ' Literal.String.Backtick
+'``'          Literal.String.Escape
+' and \\n'    Literal.String.Backtick
+'`'           Literal.String.Backtick
+';'           Punctuation
+'\n    '      Text.Whitespace
+'char'        Keyword.Type
+'['           Punctuation
+'*'           Operator
+']'           Punctuation
+' '           Text.Whitespace
+'packet'      Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'x"01\n                       5a"' Literal.String.Other
+';'           Punctuation
+'\n    '      Text.Whitespace
+'char'        Keyword.Type
+'['           Punctuation
+'*'           Operator
+']'           Punctuation
+' '           Text.Whitespace
+'marker'      Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"b64'T0s='"   Literal.String.Other
+';'           Punctuation
+'\n    '      Text.Whitespace
+'// Keep the other tokens visible after the literals.' Comment.Single
+'\n    '      Text.Whitespace
+'bool'        Keyword.Type
+' '           Text.Whitespace
+'enough'      Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'count'       Name
+' '           Text.Whitespace
+'>'           Operator
+' '           Text.Whitespace
+'10'          Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

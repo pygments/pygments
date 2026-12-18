@@ -14,6 +14,7 @@ from pygments.lexers import (
     _fn_matches,
     find_lexer_class_by_name,
     get_lexer_by_name,
+    get_lexer_for_filename,
     guess_lexer,
 )
 from pygments.lexers.basic import CbmBasicV2Lexer
@@ -190,6 +191,12 @@ def test_guess_carbon_lexer():
     '''
     lexer = guess_lexer(code)
     assert lexer.__class__.__name__ == 'CarbonLexer'
+
+
+@pytest.mark.parametrize('filename', ['sample.c3', 'sample.c3i'])
+def test_c3_lexer_for_filename(filename):
+    assert get_lexer_for_filename(filename).__class__ is get_lexer_by_name('c3').__class__
+
 
 def test_cbmbasicv2_analyse_text():
     text = "10 PRINT \"PART 1\""
