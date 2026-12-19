@@ -668,6 +668,8 @@ class DockerLexer(RegexLexer):
     mimetypes = ['text/x-dockerfile-config']
     version_added = '2.0'
 
+    # Ignore closing brackets inside JSON strings, including escaped quotes.
+    _json_array = r'\[(?:"(?:\\.|[^"\\\n])*"|[^\]"\n])*\]'
     _keywords = (r'(?:MAINTAINER|EXPOSE|WORKDIR|USER|STOPSIGNAL)')
     _bash_keywords = (r'(?:RUN|CMD|ENTRYPOINT|ENV|ARG|LABEL|ADD|COPY)')
     _lb = r'(?:\s*\\?\s*)'  # dockerfile line break regex
@@ -681,7 +683,7 @@ class DockerLexer(RegexLexer):
             (rf'(ONBUILD)(\s+)({_lb})', bygroups(Keyword, Whitespace, using(BashLexer))),
             (rf'(HEALTHCHECK)(\s+)(({_lb}--\w+=\w+{_lb})*)',
                 bygroups(Keyword, Whitespace, using(BashLexer))),
-            (rf'(VOLUME|ENTRYPOINT|CMD|SHELL)(\s+)({_lb})(\[.*?\])',
+            (rf'(VOLUME|ENTRYPOINT|CMD|SHELL)(\s+)({_lb})({_json_array})',
                 bygroups(Keyword, Whitespace, using(BashLexer), using(JsonLexer))),
             (rf'(LABEL|ENV|ARG)(\s+)(({_lb}\w+=\w+{_lb})*)',
                 bygroups(Keyword, Whitespace, using(BashLexer))),
