@@ -101,6 +101,10 @@ class LilyPondLexer(SchemeLexer):
             # "list splicing operators".
             (r"[#$]@?", Token.Punctuation, "value"),
 
+            # A bass figure starts with a number or placeholder, unlike
+            # a pitched chord. Keep << and >> as parallel music delimiters.
+            (r"(?<!<)<(?=\s*(?:\[\s*)?[\d_])", Token.Punctuation, "bass-figure"),
+
             # Any kind of punctuation:
             # - sequential music: { },
             # - parallel music: << >>,
@@ -200,6 +204,14 @@ class LilyPondLexer(SchemeLexer):
             # a suffix that happens to be a builtin as a builtin (e.g., "myStaff").
             (r"([^\W\d]|-)+?" + NAME_END_RE, Token.Text),
             (r".", Token.Text),
+        ],
+        "bass-figure": [
+            (r"\s+", Token.Text.Whitespace),
+            (r"\d+|_", Token.Number),
+            (r"[\[\]]", Token.Punctuation),
+            (r"\\\\|\\\+|/|\+{1,2}|-{1,2}|!", Token.Name.Builtin.Articulation),
+            # Resume normal lexing at > or at any unfamiliar syntax.
+            default("#pop"),
         ],
         "string": [
             (r'"', Token.String, "#pop"),
