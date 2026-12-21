@@ -81,3 +81,38 @@
 '-'           Operator
 '3'           Literal.Number.Integer
 '\n'          Text.Whitespace
+
+'load'        Name.Builtin
+' '           Text.Whitespace
+'first.mat'   Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'delete'      Name.Builtin
+' '           Text.Whitespace
+'second.txt'  Literal.String
+'\n'          Text.Whitespace
+
+'f'           Name
+'('           Punctuation
+'a'           Name
+','           Punctuation
+' '           Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'-'           Operator
+'1'           Literal.Number.Integer
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'load'        Name.Builtin
+' '           Text.Whitespace
+'first.mat'   Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'if'          Keyword
+' '           Text.Whitespace
+'ready'       Name
+'\n'          Text.Whitespace
+
+'end'         Keyword
+'\n'          Text.Whitespace

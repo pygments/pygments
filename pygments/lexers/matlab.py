@@ -59,6 +59,14 @@ class MatlabLexer(RegexLexer):
 
     _operators = r'-|==|~=|<=|>=|<|>|&&|&|~|\|\|?|\.\*|\*|\+|\.\^|\^|\.\\|\./|/|\\'
 
+    _keywords = ('break', 'case', 'catch', 'classdef', 'continue',
+                 'dynamicprops', 'else', 'elseif', 'end', 'for', 'function',
+                 'global', 'if', 'methods', 'otherwise', 'parfor',
+                 'persistent', 'return', 'spmd', 'switch',
+                 'try', 'while')
+    _command = (r'([a-zA-Z_]\w*)([ \t]+)'
+                rf'(?!=|\(|%|,|;|\.\.\.|(?:{_operators})\s|\s)')
+
     tokens = {
         'expressions': [
             # operators:
@@ -103,11 +111,7 @@ class MatlabLexer(RegexLexer):
             # from 'iskeyword' on version 9.4 (R2018a):
             # Check that there is no preceding dot, as keywords are valid field
             # names.
-            (words(('break', 'case', 'catch', 'classdef', 'continue',
-                    'dynamicprops', 'else', 'elseif', 'end', 'for', 'function',
-                    'global', 'if', 'methods', 'otherwise', 'parfor',
-                    'persistent', 'return', 'spmd', 'switch',
-                    'try', 'while'),
+            (words(_keywords,
                    prefix=r'(?<!\.)(\s*)(', suffix=r')\b'),
              bygroups(Whitespace, Keyword)),
 
@@ -121,8 +125,7 @@ class MatlabLexer(RegexLexer):
             # Start at a preceding newline too, before expression whitespace
             # consumes the indentation. Tokenize the name separately to keep
             # builtin highlighting without processing its arguments as code.
-            (r'(?:^|(?<=;)|(?=\n))(\s*)([a-zA-Z_]\w*)([ \t]+)'
-             rf'(?!=|\(|%|,|;|\.\.\.|(?:{_operators})\s|\s)',
+            (r'(?:^|(?<=;)|(?=\n))(\s*)' + _command,
              bygroups(Whitespace, using(this), Whitespace), 'commandargs'),
 
             (
@@ -2739,6 +2742,10 @@ class MatlabLexer(RegexLexer):
             (r"[ \t]+", Whitespace),
             ("'[^']*'", String),
             (r"(?:[^',;%.\s]|\.(?!\.\.))+", String),
+            # A comma can start another command here, but not in arbitrary
+            # expressions such as f(a, b -1). Leave keywords to the root state.
+            (r'(,)([ \t]*)(?!(?:' + '|'.join(_keywords) + r')\b)' + _command,
+             bygroups(Punctuation, Whitespace, using(this), Whitespace)),
             (r"[,;]", Punctuation, '#pop'),
             default('#pop'),
         ]

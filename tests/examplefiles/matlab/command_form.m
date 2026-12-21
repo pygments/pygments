@@ -10,3 +10,7 @@ x = sin + 1
 delete('first.txt')
 cd ./ folder
 5 -3
+load first.mat, delete second.txt
+f(a, b -1)
+load first.mat, if ready
+end
