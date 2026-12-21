@@ -157,6 +157,7 @@ class ShellSessionBaseLexer(Lexer):
 
     _bare_continuation = False
     _venv = re.compile(r'^(\([^)]*\))(\s*)')
+    _line_re = re.compile(r'.*\n|.+\Z')
 
     def get_tokens_unprocessed(self, text):
         innerlexer = self._innerLexerCls(**self.options)
@@ -166,7 +167,7 @@ class ShellSessionBaseLexer(Lexer):
         insertions = []
         backslash_continuation = False
 
-        for match in line_re.finditer(text):
+        for match in self._line_re.finditer(text):
             line = match.group()
 
             venv_match = self._venv.match(line)
