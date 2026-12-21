@@ -1059,30 +1059,35 @@ class SqliteConsoleLexer(Lexer):
     def get_tokens_unprocessed(self, data):
         sql = SqlLexer(**self.options)
 
+        def command_tokens():
+            tokens = sql.get_tokens_unprocessed(curcode)
+            for index, token, value in do_insertions(insertions, tokens):
+                yield start + index, token, value
+
         curcode = ''
         insertions = []
-        for match in line_re.finditer(data):
+        for match in re.finditer(r'.*\n|.+', data):
             line = match.group()
             prompt_match = sqlite_prompt_re.match(line)
             if prompt_match is not None:
+                if not insertions:
+                    start = match.start()
                 insertions.append((len(curcode),
                                    [(0, Generic.Prompt, line[:7])]))
                 insertions.append((len(curcode),
                                    [(7, Whitespace, ' ')]))
                 curcode += line[8:]
             else:
-                if curcode:
-                    yield from do_insertions(insertions,
-                                             sql.get_tokens_unprocessed(curcode))
+                if insertions:
+                    yield from command_tokens()
                     curcode = ''
                     insertions = []
                 if line.startswith('SQL error: '):
                     yield (match.start(), Generic.Traceback, line)
                 else:
                     yield (match.start(), Generic.Output, line)
-        if curcode:
-            yield from do_insertions(insertions,
-                                     sql.get_tokens_unprocessed(curcode))
+        if insertions:
+            yield from command_tokens()
 
 
 class RqlLexer(RegexLexer):
