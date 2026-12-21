@@ -1,0 +1,29 @@
+---input---
+module /* c */ foo {}
+
+module // c
+foo {}
+
+---tokens---
+'module'      Keyword.Declaration
+' '           Text
+'/* c */'     Comment.Multiline
+' '           Text
+'foo'         Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'module'      Keyword.Declaration
+' '           Text
+'// c'        Comment.Single
+'\n'          Text.Whitespace
+
+'foo'         Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace

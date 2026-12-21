@@ -63,7 +63,8 @@ class JavaLexer(RegexLexer):
             (r'(package)(\s+)', bygroups(Keyword.Namespace, Whitespace), 'import'),
             (r'(true|false|null)\b', Keyword.Constant),
             (r'(class|interface)\b', Keyword.Declaration, 'class'),
-            (r'(module)\b(?=\s+[\w$.]+'
+            (r'(module)\b(?=(?:\s|//[^\n]*\n|/\*[^*]*\*+(?:[^/*][^*]*\*+)*/)+'
+             r'[\w$.]+'
              r'(?:\s|//[^\n]*\n|/\*[^*]*\*+(?:[^/*][^*]*\*+)*/)*\{)',
              Keyword.Declaration, 'module'),
             (r'(var)(\s+)', bygroups(Keyword.Declaration, Whitespace), 'var'),
@@ -100,6 +101,8 @@ class JavaLexer(RegexLexer):
         ],
         'module': [
             (r'\s+', Text),
+            (r'(//.*?)(\n)', bygroups(Comment.Single, Whitespace)),
+            (r'/\*.*?\*/', Comment.Multiline),
             (r'([^\W\d]|\$)[\w$]*', Name.Class, '#pop')
         ],
         'var': [
