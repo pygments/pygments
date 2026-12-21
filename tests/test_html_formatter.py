@@ -351,3 +351,39 @@ def test_html_escape_attributes():
     assert fmt_none.lineseparator == ''
     assert fmt_none.lineanchors == ''
     assert fmt_none.linespans == ''
+
+
+def test_linkurls():
+    fmt = HtmlFormatter(nowrap=True, linkurls=True)
+    outfile = StringIO()
+    fmt.format([(Token.Text, 'See https://example.org/a?b=1&c=2.\n'),
+                (Token.String, '"https://example.org/"onmouseover=x <b>\n')],
+               outfile)
+    assert outfile.getvalue() == (
+        'See <a href="https://example.org/a?b=1&amp;c=2">'
+        'https://example.org/a?b=1&amp;c=2</a>.\n'
+        '<span class="s">"<a href="https://example.org/">https://example.org/</a>'
+        '"onmouseover=x &lt;b&gt;</span>\n'
+    )
+
+
+@pytest.mark.parametrize('text, url', [
+    ('See https://example.org/a(b)', 'https://example.org/a(b)'),
+    ('See http://[::1]', 'http://[::1]'),
+    ('See http://[::1]:8000/a(b)).', 'http://[::1]:8000/a(b)'),
+    ('(see https://example.org/a)', 'https://example.org/a'),
+    ('[see https://example.org/a]', 'https://example.org/a'),
+    ('https://example.org/a, b', 'https://example.org/a'),
+    ('https://example.org/a: b', 'https://example.org/a'),
+    ('https://example.org/a;', 'https://example.org/a'),
+    ('https://example.org/a?!', 'https://example.org/a'),
+    ('See https://).', None),
+])
+def test_linkurls_trailing_punctuation(text, url):
+    fmt = HtmlFormatter(nowrap=True, linkurls=True)
+    outfile = StringIO()
+    fmt.format([(Token.Text, text)], outfile)
+    expected = text
+    if url:
+        expected = text.replace(url, f'<a href="{url}">{url}</a>', 1)
+    assert outfile.getvalue() == expected + '\n'
