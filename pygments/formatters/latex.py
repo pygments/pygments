@@ -282,11 +282,17 @@ class LatexFormatter(Formatter):
         cp = self.commandprefix
 
         def rgbcolor(col):
-            if col:
+            if not col:
+                return '1,1,1'
+            if col.startswith('#'):
+                col = col[1:]
+            if len(col) != 6:
+                return None
+            try:
                 return ','.join(['%.2f' % (int(col[i] + col[i + 1], 16) / 255.0)
                                  for i in (0, 2, 4)])
-            else:
-                return '1,1,1'
+            except ValueError:
+                return None
 
         for ttype, ndef in self.style:
             name = _get_ttype_name(ttype)
@@ -303,15 +309,18 @@ class LatexFormatter(Formatter):
                 cmndef += r'\let\$$@ff=\textsf'
             if ndef['mono']:
                 cmndef += r'\let\$$@ff=\textsf'
-            if ndef['color']:
-                cmndef += (r'\def\$$@tc##1{{\textcolor[rgb]{{{}}}{{##1}}}}'.format(rgbcolor(ndef['color'])))
-            if ndef['border']:
+            color = rgbcolor(ndef['color']) if ndef['color'] else None
+            border = rgbcolor(ndef['border']) if ndef['border'] else None
+            bgcolor = rgbcolor(ndef['bgcolor']) if ndef['bgcolor'] else None
+            if color:
+                cmndef += (r'\def\$$@tc##1{{\textcolor[rgb]{{{}}}{{##1}}}}'.format(color))
+            if border:
                 cmndef += (r'\def\$$@bc##1{{{{\setlength{{\fboxsep}}{{\string -\fboxrule}}'
-                           r'\fcolorbox[rgb]{{{}}}{{{}}}{{\strut ##1}}}}}}'.format(rgbcolor(ndef['border']),
-                            rgbcolor(ndef['bgcolor'])))
-            elif ndef['bgcolor']:
+                           r'\fcolorbox[rgb]{{{}}}{{{}}}{{\strut ##1}}}}}}'.format(border,
+                            bgcolor or '1,1,1'))
+            elif bgcolor:
                 cmndef += (r'\def\$$@bc##1{{{{\setlength{{\fboxsep}}{{0pt}}'
-                           r'\colorbox[rgb]{{{}}}{{\strut ##1}}}}}}'.format(rgbcolor(ndef['bgcolor'])))
+                           r'\colorbox[rgb]{{{}}}{{\strut ##1}}}}}}'.format(bgcolor))
             if cmndef == '':
                 continue
             cmndef = cmndef.replace('$$', cp)

@@ -550,3 +550,15 @@ def test_all_options():
                    f"{input_text}\n")
 
             assert num_of_pars == num_input_lines, msg
+
+
+def test_transparent_style_colors_are_ignored():
+    from pygments import highlight
+    from pygments.style import Style
+    from pygments.token import Token as RootToken
+
+    class TransparentStyle(Style):
+        styles = {RootToken: 'transparent bg:transparent border:transparent'}
+
+    out = highlight('x = 1\n', PythonLexer(), RtfFormatter(style=TransparentStyle))
+    assert 'x = 1' in out

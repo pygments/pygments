@@ -182,6 +182,12 @@ class RtfFormatter(Formatter):
         return ''.join(buf).replace('\n', '\\par')
 
     @staticmethod
+    def _is_hex_color(hex_color):
+        if hex_color.startswith("#"):
+            hex_color = hex_color[1:]
+        return len(hex_color) == 6 and all(c in '0123456789abcdefABCDEF' for c in hex_color)
+
+    @staticmethod
     def hex_to_rtf_color(hex_color):
         if hex_color[0] == "#":
             hex_color = hex_color[1:]
@@ -218,17 +224,17 @@ class RtfFormatter(Formatter):
         color_mapping = OrderedDict()
         offset = 1
 
-        if self.linenos:
+        if self.linenos and self._is_hex_color(self.lineno_color):
             color_mapping[self.lineno_color] = offset
             offset += 1
 
-        if self.hl_lines:
+        if self.hl_lines and self._is_hex_color(self.hl_color):
             color_mapping[self.hl_color] = offset
             offset += 1
 
         for _, style in self.style:
             for color in style['color'], style['bgcolor'], style['border']:
-                if color and color not in color_mapping:
+                if color and self._is_hex_color(color) and color not in color_mapping:
                     color_mapping[color] = offset
                     offset += 1
 
@@ -236,17 +242,21 @@ class RtfFormatter(Formatter):
 
     @property
     def _lineno_template(self):
+        color = self.color_mapping.get(self.lineno_color)
+        color_code = f'\\cf{color} ' if color is not None else ''
         if self.lineno_fontsize != self.fontsize:
-            return '{{\\fs{} \\cf{} %s{}}}'.format(self.lineno_fontsize,
-                          self.color_mapping[self.lineno_color],
-                          " " * self.lineno_padding)
+            return '{\\fs%d %s%%s%s}' % (self.lineno_fontsize,
+                          color_code, " " * self.lineno_padding)
 
-        return '{{\\cf{} %s{}}}'.format(self.color_mapping[self.lineno_color],
+        return '{%s%%s%s}' % (color_code,
                       " " * self.lineno_padding)
 
     @property
     def _hl_open_str(self):
-        return rf'{{\highlight{self.color_mapping[self.hl_color]} '
+        color = self.color_mapping.get(self.hl_color)
+        if color is None:
+            return '{'
+        return rf'{{\highlight{color} '
 
     @property
     def _rtf_header(self):
@@ -314,9 +324,9 @@ class RtfFormatter(Formatter):
                 ttype = ttype.parent
             style = self.style.style_for_token(ttype)
             buf = []
-            if style['bgcolor']:
+            if style['bgcolor'] in self.color_mapping:
                 buf.append('\\cb%d' % self.color_mapping[style['bgcolor']])
-            if style['color']:
+            if style['color'] in self.color_mapping:
                 buf.append('\\cf%d' % self.color_mapping[style['color']])
             if style['bold']:
                 buf.append('\\b')
@@ -324,7 +334,7 @@ class RtfFormatter(Formatter):
                 buf.append('\\i')
             if style['underline']:
                 buf.append('\\ul')
-            if style['border']:
+            if style['border'] in self.color_mapping:
                 buf.append('\\chbrdr\\chcfpat%d' %
                            self.color_mapping[style['border']])
             start = ''.join(buf)

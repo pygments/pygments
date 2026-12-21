@@ -126,3 +126,15 @@ def test_embedded_lexer_inherits_options():
 
     # An option passed explicitly to the wrapper still takes precedence.
     assert LatexEmbeddedLexer('|', '|', inner, stripnl=True).stripnl is True
+
+
+def test_transparent_style_colors_are_ignored():
+    from pygments import highlight
+    from pygments.style import Style
+    from pygments.token import Token
+
+    class TransparentStyle(Style):
+        styles = {Token: 'transparent bg:transparent border:transparent'}
+
+    out = highlight('x = 1\n', PythonLexer(), LatexFormatter(style=TransparentStyle))
+    assert '\\PY{n}{x}' in out
