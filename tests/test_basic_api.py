@@ -402,11 +402,25 @@ class TestFilters:
 
 @pytest.mark.parametrize('text, expected', [
     ('.segment "CODE"\n    ; ca65 comment\nstart: lda #$01\n', 'Ca65Lexer'),
+    ('; no ca65-only directive\n.byte $00\nstart: LDA #$01\n', 'Ca65Lexer'),
+    ('.globl main\nmain:\n    ; mov %eax, %ebx\n', 'GasLexer'),
     ('    # GNU assembler comment\nstart: mov %eax, %ebx\n', 'GasLexer'),
 ])
 def test_guess_assembly_lexer_for_s_file(text, expected):
     lexer = lexers.guess_lexer_for_filename('example.s', text)
     assert isinstance(lexer, getattr(lexers, expected))
+
+
+@pytest.mark.parametrize('text', [
+    '; settings\n[server]\nport = 8080\n',
+    ';; utils\n(defun add (a b)\n  (+ a b))\n',
+    '; hello\nsection .text\nglobal _start\n_start:\n    mov eax, 1\n',
+    'Notes\n; not code at all\n',
+    '.segment { color: red }\n.zeropage { color: blue }\n',
+])
+def test_semicolon_comments_are_not_ca65(text):
+    assert lexers.Ca65Lexer.analyse_text(text) == 0
+    assert not isinstance(lexers.guess_lexer(text), lexers.Ca65Lexer)
 
 
 def test_analysers_take_only_the_text():

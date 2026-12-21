@@ -949,9 +949,19 @@ class Ca65Lexer(RegexLexer):
     }
 
     def analyse_text(text):
-        # comments in GAS start with "#"
-        if re.search(r'^\s*;', text, re.MULTILINE):
+        # Lines starting with ";" are comments in many other languages, so they
+        # say nothing here. Look for directives that GAS does not have. The
+        # operands keep CSS selectors such as ".segment {" from matching.
+        if re.search(r'^[ \t]*\.(?:(?:segment|setcpu)[ \t]+"'
+                     r'|(?:(?:import|export|global)zp|macpack)[ \t]+\w'
+                     r'|(?:endproc|endscope|zeropage)[ \t]*(?:;|$))',
+                     text, re.MULTILINE | re.IGNORECASE):
             return 0.9
+        # 6502 immediate loads, e.g. "lda #$01". This has to beat the 0.1 that
+        # GasLexer returns for any directive, but not much else.
+        if re.search(r'^[ \t]*(?:[\w@]*:)?[ \t]*ld[axy][ \t]+#',
+                     text, re.MULTILINE | re.IGNORECASE):
+            return 0.2
 
 
 class Dasm16Lexer(RegexLexer):
