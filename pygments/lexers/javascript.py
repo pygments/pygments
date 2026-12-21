@@ -125,7 +125,7 @@ class JavascriptLexer(RegexLexer):
         'interp': [
             (r'`', String.Backtick, '#pop'),
             (r'\\.', String.Backtick),
-            (r'\$\{', String.Interpol, 'interp-inside'),
+            (r'\$\{', String.Interpol, ('interp-inside', 'slashstartsregex')),
             (r'\$', String.Backtick),
             (r'[^`\\$]+', String.Backtick),
         ],

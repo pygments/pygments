@@ -2,6 +2,8 @@
 `row: ${format({meta: {id: 1}}).trim()}!`
 `value: ${items.map(x => { return `${x}`; }).join(",")}`
 `string: ${"}"} comment: ${x /* } */}!`
+`value: ${/}/.test("}")}`
+`ratio: ${a / b}`
 
 ---tokens---
 '`'           Literal.String.Backtick
@@ -75,5 +77,30 @@
 '/* } */'     Comment.Multiline
 '}'           Literal.String.Interpol
 '!'           Literal.String.Backtick
+'`'           Literal.String.Backtick
+'\n'          Text.Whitespace
+
+'`'           Literal.String.Backtick
+'value: '     Literal.String.Backtick
+'${'          Literal.String.Interpol
+'/}/'         Literal.String.Regex
+'.'           Punctuation
+'test'        Name.Other
+'('           Punctuation
+'"}"'         Literal.String.Double
+')'           Punctuation
+'}'           Literal.String.Interpol
+'`'           Literal.String.Backtick
+'\n'          Text.Whitespace
+
+'`'           Literal.String.Backtick
+'ratio: '     Literal.String.Backtick
+'${'          Literal.String.Interpol
+'a'           Name.Other
+' '           Text.Whitespace
+'/'           Operator
+' '           Text.Whitespace
+'b'           Name.Other
+'}'           Literal.String.Interpol
 '`'           Literal.String.Backtick
 '\n'          Text.Whitespace
