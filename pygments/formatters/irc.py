@@ -136,7 +136,7 @@ class IRCFormatter(Formatter):
 
         for ttype, value in tokensource:
             color = self.colorscheme.get(ttype)
-            while color is None:
+            while color is None and ttype:
                 ttype = ttype[:-1]
                 color = self.colorscheme.get(ttype)
             if color:

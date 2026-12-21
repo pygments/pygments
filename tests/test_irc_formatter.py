@@ -28,3 +28,12 @@ def test_linecount_output():
 
     expected_out = '0001: \x0302from\x03\x0315 \\\x03\n0002: \x0315\\\x03\n0003: \x0315    \x03\x1d\x0310os\x03\x1d\x0315 \x03\x0302import\x03  path\n0004: '
     assert expected_out == houtfile.getvalue()
+
+
+def test_custom_colorscheme_without_root_entry():
+    from pygments.token import Keyword
+
+    fmt = IRCFormatter(colorscheme={Keyword: ('blue', 'brightblue')})
+    out = StringIO()
+    fmt.format(PythonLexer().get_tokens('if x:\n    pass\n'), out)
+    assert out.getvalue() == '\x0302if\x03 x:\n    \x0302pass\x03\n'
