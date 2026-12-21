@@ -17,6 +17,16 @@ from pygments.util import get_bool_opt, get_int_opt, get_list_opt, surrogatepair
 __all__ = ['RtfFormatter']
 
 
+_HEX_DIGITS = frozenset('0123456789abcdefABCDEF')
+
+
+def _is_hex_color(color):
+    if not isinstance(color, str):
+        return False
+    color = color.removeprefix('#')
+    return len(color) == 6 and all(c in _HEX_DIGITS for c in color)
+
+
 class RtfFormatter(Formatter):
     """
     Format tokens as RTF markup. This formatter automatically outputs full RTF
@@ -128,6 +138,8 @@ class RtfFormatter(Formatter):
         self.hl_color = options.get('hl_color', '')
         if not self.hl_color:
             self.hl_color = self.style.highlight_color
+        if not _is_hex_color(self.hl_color):
+            self.hl_color = '#ffffcc'
 
         self.hl_lines = []
         for lineno in get_list_opt(options, 'hl_lines', []):
@@ -149,6 +161,8 @@ class RtfFormatter(Formatter):
                 # style color is assumed to be a hex triplet as other
                 # colors in pygments/style.py
                 self.lineno_color = self.style.line_number_color
+        if not _is_hex_color(self.lineno_color):
+            self.lineno_color = _ansimap['ansibrightblack']
 
         self.color_mapping = self._create_color_mapping()
 
@@ -228,7 +242,7 @@ class RtfFormatter(Formatter):
 
         for _, style in self.style:
             for color in style['color'], style['bgcolor'], style['border']:
-                if color and color not in color_mapping:
+                if _is_hex_color(color) and color not in color_mapping:
                     color_mapping[color] = offset
                     offset += 1
 
@@ -314,9 +328,9 @@ class RtfFormatter(Formatter):
                 ttype = ttype.parent
             style = self.style.style_for_token(ttype)
             buf = []
-            if style['bgcolor']:
+            if _is_hex_color(style['bgcolor']):
                 buf.append('\\cb%d' % self.color_mapping[style['bgcolor']])
-            if style['color']:
+            if _is_hex_color(style['color']):
                 buf.append('\\cf%d' % self.color_mapping[style['color']])
             if style['bold']:
                 buf.append('\\b')
@@ -324,7 +338,7 @@ class RtfFormatter(Formatter):
                 buf.append('\\i')
             if style['underline']:
                 buf.append('\\ul')
-            if style['border']:
+            if _is_hex_color(style['border']):
                 buf.append('\\chbrdr\\chcfpat%d' %
                            self.color_mapping[style['border']])
             start = ''.join(buf)

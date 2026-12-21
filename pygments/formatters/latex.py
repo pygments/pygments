@@ -132,6 +132,16 @@ STYLE_TEMPLATE = r'''
 '''
 
 
+_HEX_DIGITS = frozenset('0123456789abcdefABCDEF')
+
+
+def _is_hex_color(color):
+    if not isinstance(color, str):
+        return False
+    color = color.removeprefix('#')
+    return len(color) == 6 and all(c in _HEX_DIGITS for c in color)
+
+
 def _get_ttype_name(ttype):
     fname = STANDARD_TYPES.get(ttype)
     if fname:
@@ -303,15 +313,18 @@ class LatexFormatter(Formatter):
                 cmndef += r'\let\$$@ff=\textsf'
             if ndef['mono']:
                 cmndef += r'\let\$$@ff=\textsf'
-            if ndef['color']:
-                cmndef += (r'\def\$$@tc##1{{\textcolor[rgb]{{{}}}{{##1}}}}'.format(rgbcolor(ndef['color'])))
-            if ndef['border']:
+            color = ndef['color'] if _is_hex_color(ndef['color']) else None
+            border = ndef['border'] if _is_hex_color(ndef['border']) else None
+            bgcolor = ndef['bgcolor'] if _is_hex_color(ndef['bgcolor']) else None
+            if color:
+                cmndef += (r'\def\$$@tc##1{{\textcolor[rgb]{{{}}}{{##1}}}}'.format(rgbcolor(color)))
+            if border:
                 cmndef += (r'\def\$$@bc##1{{{{\setlength{{\fboxsep}}{{\string -\fboxrule}}'
-                           r'\fcolorbox[rgb]{{{}}}{{{}}}{{\strut ##1}}}}}}'.format(rgbcolor(ndef['border']),
-                            rgbcolor(ndef['bgcolor'])))
-            elif ndef['bgcolor']:
+                           r'\fcolorbox[rgb]{{{}}}{{{}}}{{\strut ##1}}}}}}'.format(rgbcolor(border),
+                            rgbcolor(bgcolor)))
+            elif bgcolor:
                 cmndef += (r'\def\$$@bc##1{{{{\setlength{{\fboxsep}}{{0pt}}'
-                           r'\colorbox[rgb]{{{}}}{{\strut ##1}}}}}}'.format(rgbcolor(ndef['bgcolor'])))
+                           r'\colorbox[rgb]{{{}}}{{\strut ##1}}}}}}'.format(rgbcolor(bgcolor)))
             if cmndef == '':
                 continue
             cmndef = cmndef.replace('$$', cp)

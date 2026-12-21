@@ -550,3 +550,13 @@ def test_all_options():
                    f"{input_text}\n")
 
             assert num_of_pars == num_input_lines, msg
+
+
+@pytest.mark.parametrize('color', ['transparent', 'var(--fg)', 'calc(1)'])
+def test_non_hex_style_colors(color):
+    class TestStyle(Style):
+        styles = {Token: color + ' bg:' + color + ' border:' + color}
+
+    result = format_rtf('line1\n', {'style': TestStyle, 'linenos': True})
+    assert 'line1' in result
+    assert color not in result
