@@ -1,0 +1,62 @@
+---input---
+module a /* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x *//* x */;
+module b ////////////////////////////////////////////////////////////////////////////////
+;
+
+---tokens---
+'module'      Name
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+'/* x */'     Comment.Multiline
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'module'      Name
+' '           Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'////////////////////////////////////////////////////////////////////////////////' Comment.Single
+'\n'          Text.Whitespace
+
+';'           Punctuation
+'\n'          Text.Whitespace
