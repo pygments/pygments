@@ -15,7 +15,7 @@ import re
 import pytest
 
 from pygments import lexers, formatters, lex, format, __version__
-from pygments.token import _TokenType, Text
+from pygments.token import _TokenType, Text, Token
 from pygments.lexer import RegexLexer
 from pygments.formatter import Formatter
 from pygments.formatters.img import FontNotFound
@@ -183,6 +183,23 @@ def test_get_lexers():
         pass
     else:
         raise Exception
+
+
+def test_yaml_mimetype():
+    assert isinstance(lexers.get_lexer_for_mimetype('application/yaml'),
+                      lexers.YamlLexer)
+    assert isinstance(lexers.get_lexer_for_mimetype('text/x-yaml'),
+                      lexers.YamlLexer)
+
+
+def test_http_yaml_body():
+    response = ('HTTP/1.1 200 OK\n'
+                'Content-Type: application/yaml\n'
+                '\n'
+                'answer: 42\n')
+    tokens = list(lexers.HttpLexer().get_tokens(response))
+    assert (Token.Name.Tag, 'answer') in tokens
+    assert (Token.Literal.Scalar.Plain, '42') in tokens
 
 
 @pytest.mark.parametrize('cls', [getattr(formatters, name)
