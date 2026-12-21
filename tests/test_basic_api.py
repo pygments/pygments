@@ -397,3 +397,9 @@ class TestFilters:
         assert 'lemma' == tokens[0][1]
         assert 'A ' == tokens[3][1]
         assert '\U000027f9' == tokens[4][1]
+
+
+def test_ansiyellow_ansi_map_is_dark_yellow():
+    from pygments.style import _ansimap
+
+    assert _ansimap['ansiyellow'] == '7f7f00'
