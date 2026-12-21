@@ -185,6 +185,17 @@ def test_get_lexers():
         raise Exception
 
 
+@pytest.mark.parametrize(('name', 'version'), [
+    ('CleanLexer', '2.2'),
+    ('EarlGreyLexer', '2.1'),
+    ('NodeConsoleLexer', '2.10'),
+    ('PromQLLexer', '2.7'),
+    ('SaviLexer', '2.10'),
+])
+def test_legacy_version_added(name, version):
+    assert getattr(lexers, name).version_added == version
+
+
 @pytest.mark.parametrize('cls', [getattr(formatters, name)
                                  for name in formatters.FORMATTERS])
 def test_formatter_public_api(cls):
