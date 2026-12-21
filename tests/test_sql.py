@@ -10,7 +10,7 @@ import pytest
 
 from pygments.lexers.sql import name_between_bracket_re, \
     name_between_backtick_re, tsql_go_re, tsql_declare_re, \
-    tsql_variable_re, MySqlLexer, TransactSqlLexer
+    tsql_variable_re, MySqlLexer, SqliteConsoleLexer, TransactSqlLexer
 
 from pygments.token import Comment, Name, Number, Punctuation, Whitespace
 
@@ -40,6 +40,24 @@ def _assert_tokens_match(lexer, text, expected_tokens_without_trailing_newline):
         actual_tokens = tuple(actual_tokens[:-1])
     assert expected_tokens_without_trailing_newline == actual_tokens, \
         f'text must yield expected tokens: {text}'
+
+
+@pytest.mark.parametrize('ending', ['2', 'SQL error: incomplete input',
+                                    'sqlite> SELECT 2;', 'sqlite> '])
+def test_sqlite_console_unterminated_line(ending):
+    text = 'sqlite> SELECT 1;\n1\n' + ending
+    lexer = SqliteConsoleLexer(ensurenl=False)
+    assert ''.join(value for _, value in lexer.get_tokens(text)) == text
+
+
+def test_sqlite_console_offsets():
+    text = 'SQLite version 3\nsqlite> SELECT\n   ...> 1;\n1\nsqlite> SELECT 2;\n'
+    offset = 0
+    for index, _, value in SqliteConsoleLexer().get_tokens_unprocessed(text):
+        assert index == offset
+        assert text[index:index + len(value)] == value
+        offset += len(value)
+    assert offset == len(text)
 
 
 def test_can_lex_float(lexer):
