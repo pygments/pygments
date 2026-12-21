@@ -397,3 +397,9 @@ class TestFilters:
         assert 'lemma' == tokens[0][1]
         assert 'A ' == tokens[3][1]
         assert '\U000027f9' == tokens[4][1]
+
+
+def test_inform6_analyse_text_recognizes_origsource():
+    from pygments.lexers.int_fiction import Inform6Lexer
+
+    assert Inform6Lexer.analyse_text('#origsource "x";') > 0
