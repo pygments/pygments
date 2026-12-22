@@ -30,7 +30,7 @@ class HareLexer(RegexLexer):
 
     tokens = {
         'whitespace': [
-            (r'^use.*;', Comment.Preproc),
+            (r'^use\b.*;', Comment.Preproc),
             (r'@[a-z]+', Comment.Preproc),
             (r'\n', Whitespace),
             (r'\s+', Whitespace),
