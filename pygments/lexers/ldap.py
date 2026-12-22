@@ -13,7 +13,7 @@ import re
 
 from pygments.lexer import RegexLexer, bygroups, default
 from pygments.token import Operator, Comment, Keyword, Literal, Name, String, \
-    Number, Punctuation, Whitespace, Escape, Error
+    Number, Punctuation, Whitespace, Error
 
 __all__ = ['LdifLexer', 'LdaprcLexer']
 
@@ -104,10 +104,11 @@ class LdifLexer(RegexLexer):
              ("#pop", "dn-value")),
         ],
         "dn-value": [
-            (r'\\[^\n]', Escape),
+            (r'\\[^\n]', String.Escape),
             (r',', Punctuation, ("#pop", "dn")),
             (r'\+', Operator, ("#pop", "dn")),
-            (r'[^,\+\n]+', String),
+            # stop at a backslash so that the escape rule above sees it
+            (r'[^,\+\n\\]+|\\', String),
             (r'\n ', Whitespace),
             (r'\n', Whitespace, "#pop"),
         ],

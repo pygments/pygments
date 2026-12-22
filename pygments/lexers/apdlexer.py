@@ -12,7 +12,7 @@ import re
 
 from pygments.lexer import RegexLexer, include, words, default
 from pygments.token import Comment, Keyword, Name, Number, Operator, \
-    String, Generic, Punctuation, Whitespace, Escape
+    String, Generic, Punctuation, Whitespace
 
 __all__ = ['apdlexer']
 
@@ -563,7 +563,7 @@ class apdlexer(RegexLexer):
         ],
         'non-keyword': [
             (r'!.*\n', Comment, '#pop'),
-            (r'%.*?%', Escape),
+            (r'%.*?%', String.Interpol),
             include('strings'),
             include('nums'),
             (words((elafunf+elafung), suffix=r'\b'), Name.Builtin),

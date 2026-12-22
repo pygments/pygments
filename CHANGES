@@ -31,6 +31,12 @@ Version 2.22.0
   highlighted with ``-l text``, now shows them instead of rendering them
   (#3624)
 
+- The APDL and LDIF lexers no longer use ``Token.Escape``, which is reserved
+  for the verbatim LaTeX of ``LatexEmbeddedLexer``: ``%param%`` substitutions
+  are ``String.Interpol`` and escapes in DN values are ``String.Escape``, and
+  LDIF now also finds escapes in the middle of a DN value. The ``Escape``
+  shortcut was removed from ``pygments.token``; use ``Token.Escape`` (#3241)
+
 - Fixed superlinear regex blowup bugs and infinite loops:
 
   * Fix quadratic running time of the DOCTYPE lookup used for guessing the

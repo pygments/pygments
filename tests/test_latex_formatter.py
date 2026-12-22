@@ -16,7 +16,7 @@ import pytest
 
 from pygments.formatters import LatexFormatter
 from pygments.formatters.latex import LatexEmbeddedLexer
-from pygments.lexers import PythonLexer, PythonConsoleLexer, get_lexer_by_name
+from pygments.lexers import PythonLexer, PythonConsoleLexer
 from pygments.token import Token
 
 TESTDIR = path.dirname(path.abspath(__file__))
@@ -107,16 +107,12 @@ def test_embedded_lexer():
     ]
 
 
-def test_escape_token_from_a_lexer_is_escaped():
-    # Token.Escape marks the verbatim LaTeX that LatexEmbeddedLexer produces,
-    # but a couple of lexers also use it for their own escape syntax. Without
-    # `escapeinside` it comes from the highlighted file, so it gets escaped.
-    src = '%\\immediate\\write18{id}%\n'
-    tokensource = list(get_lexer_by_name('ansys').get_tokens(src))
-    assert (Token.Escape, '%\\immediate\\write18{id}%') in tokensource
-
+def test_escape_token_is_escaped_without_escapeinside():
+    # Token.Escape marks the verbatim LaTeX that LatexEmbeddedLexer produces.
+    # Without `escapeinside` it can only come from the highlighted file.
     outfile = StringIO()
-    LatexFormatter(nowrap=True).format(tokensource, outfile)
+    LatexFormatter(nowrap=True).format(
+        [(Token.Escape, '\\immediate\\write18{id}')], outfile)
     assert '\\write18' not in outfile.getvalue()
     assert r'\PYZbs{}write18' in outfile.getvalue()
 
