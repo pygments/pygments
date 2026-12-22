@@ -15,6 +15,9 @@ Version 2.22.0
   so that static type checkers understand them (#2962, #3260, reported by
   adamchainz)
 
+- Speed up the Python lexer by about 25% by trying the rules for whitespace,
+  numbers, operators and punctuation before those for string prefixes (#3614)
+
 - Fixed bugs:
 
   * ca65: Fix detection of ca65 assembly in ``*.s`` files; the analyser took a
