@@ -19,8 +19,8 @@ from pygments.lexers.c_cpp import CLexer, CppLexer
 from pygments.lexers import _mql_builtins
 
 __all__ = ['PikeLexer', 'NesCLexer', 'ClayLexer', 'ECLexer', 'ValaLexer',
-           'CudaLexer', 'SwigLexer', 'MqlLexer', 'ArduinoLexer', 'CharmciLexer',
-           'OmgIdlLexer', 'PromelaLexer']
+           'CudaLexer', 'OpenCLLexer', 'SwigLexer', 'MqlLexer', 'ArduinoLexer',
+           'CharmciLexer', 'OmgIdlLexer', 'PromelaLexer']
 
 
 class PikeLexer(CppLexer):
@@ -325,6 +325,124 @@ class CudaLexer(CppLexer):
                     token = Name.Function
             yield index, token, value
 
+
+_OPENCL_SCALAR_TYPES = ('char', 'uchar', 'short', 'ushort', 'int', 'uint', 'long',
+                        'ulong', 'float', 'double', 'half')
+_OPENCL_VECTOR_SIZES = ('2', '3', '4', '8', '16')
+
+
+class OpenCLLexer(CLexer):
+    """
+    For OpenCL C kernels.
+    """
+    name = 'OpenCL'
+    url = 'https://www.khronos.org/opencl/'
+    aliases = ['opencl']
+    filenames = ['*.cl']
+    mimetypes = ['text/x-opencl-src']
+    version_added = '2.22'
+    # not CLexer's 0.1, so that Common Lisp and Visual Prolog keep *.cl files
+    # that do not look like OpenCL
+    priority = 0
+
+    tokens = {
+        'keywords': [
+            (words((
+                # address space qualifiers
+                '__global', 'global', '__local', 'local', '__constant',
+                'constant', '__private', 'private', '__generic', 'generic',
+                # function qualifiers
+                '__kernel', 'kernel',
+                # access qualifiers
+                '__read_only', 'read_only', '__write_only', 'write_only',
+                '__read_write', 'read_write',
+                'uniform', 'pipe'), suffix=r'\b'), Keyword),
+            # attributes such as __attribute__((reqd_work_group_size(8, 8, 1)))
+            # between __kernel and the return type
+            (r'(__attribute__)(\s*)(\(\()',
+             bygroups(Keyword, Whitespace, Punctuation), 'attribute'),
+            inherit,
+        ],
+        'attribute': [
+            (r'\)\)', Punctuation, '#pop'),
+            (r'\(', Punctuation, 'attribute-parens'),
+            include('whitespace'),
+            include('statements'),
+        ],
+        'attribute-parens': [
+            (r'\)', Punctuation, '#pop'),
+            (r'\(', Punctuation, '#push'),
+            include('whitespace'),
+            include('statements'),
+        ],
+    }
+    types = {
+        'bool', 'uchar', 'ushort', 'uint', 'ulong', 'half', 'size_t',
+        'ptrdiff_t', 'intptr_t', 'uintptr_t',
+        'image1d_t', 'image1d_array_t', 'image1d_buffer_t', 'image2d_t',
+        'image2d_array_t', 'image2d_depth_t', 'image2d_array_depth_t',
+        'image2d_msaa_t', 'image2d_array_msaa_t', 'image2d_msaa_depth_t',
+        'image2d_array_msaa_depth_t', 'image3d_t', 'sampler_t', 'queue_t',
+        'ndrange_t', 'clk_event_t', 'reserve_id_t', 'event_t',
+        'cl_mem_fence_flags', 'memory_scope', 'memory_order',
+        'atomic_int', 'atomic_uint', 'atomic_long', 'atomic_ulong',
+        'atomic_float', 'atomic_double', 'atomic_intptr_t', 'atomic_uintptr_t',
+        'atomic_size_t', 'atomic_ptrdiff_t', 'atomic_flag',
+    } | {t + n for t in _OPENCL_SCALAR_TYPES for n in _OPENCL_VECTOR_SIZES}
+    builtins = {
+        # work-item functions
+        'get_work_dim', 'get_global_size', 'get_global_id', 'get_local_size',
+        'get_enqueued_local_size', 'get_local_id', 'get_num_groups',
+        'get_group_id', 'get_global_offset', 'get_global_linear_id',
+        'get_local_linear_id', 'get_sub_group_size', 'get_max_sub_group_size',
+        'get_num_sub_groups', 'get_enqueued_num_sub_groups', 'get_sub_group_id',
+        'get_sub_group_local_id',
+        # synchronization and memory fences
+        'barrier', 'work_group_barrier', 'sub_group_barrier', 'mem_fence',
+        'read_mem_fence', 'write_mem_fence', 'atomic_work_item_fence',
+        # asynchronous copies and prefetch
+        'async_work_group_copy', 'async_work_group_strided_copy',
+        'wait_group_events', 'prefetch',
+        # vector data loads and stores
+        'vload_half', 'vstore_half', 'vloada_half', 'vstorea_half',
+        # image functions
+        'read_imagef', 'read_imagei', 'read_imageui', 'read_imageh',
+        'write_imagef', 'write_imagei', 'write_imageui', 'write_imageh',
+        'get_image_width', 'get_image_height', 'get_image_depth',
+        'get_image_dim', 'get_image_array_size',
+        'get_image_channel_data_type', 'get_image_channel_order',
+        'get_image_num_samples',
+        # constants
+        'CLK_LOCAL_MEM_FENCE', 'CLK_GLOBAL_MEM_FENCE', 'CLK_IMAGE_MEM_FENCE',
+        'CLK_NORMALIZED_COORDS_TRUE', 'CLK_NORMALIZED_COORDS_FALSE',
+        'CLK_ADDRESS_NONE', 'CLK_ADDRESS_CLAMP_TO_EDGE', 'CLK_ADDRESS_CLAMP',
+        'CLK_ADDRESS_REPEAT', 'CLK_ADDRESS_MIRRORED_REPEAT',
+        'CLK_FILTER_NEAREST', 'CLK_FILTER_LINEAR',
+    } | {f + n for f in ('vload', 'vstore', 'vload_half', 'vstore_half',
+                         'vloada_half', 'vstorea_half')
+         for n in _OPENCL_VECTOR_SIZES}
+    # conversions and reinterpretations, such as convert_float4_sat_rte and
+    # as_uint
+    _conversion = re.compile(
+        r'(?:convert_(?:bool|%s)(?:%s)?(?:_sat)?(?:_rt[enzp])?|as_(?:%s)(?:%s)?)$'
+        % (('|'.join(_OPENCL_SCALAR_TYPES), '|'.join(_OPENCL_VECTOR_SIZES)) * 2))
+
+    def get_tokens_unprocessed(self, text, stack=('root',)):
+        for index, token, value in CLexer.get_tokens_unprocessed(self, text, stack):
+            if token is Name:
+                if value in self.types:
+                    token = Keyword.Type
+                elif value in self.builtins or self._conversion.match(value):
+                    token = Name.Builtin
+            yield index, token, value
+
+    def analyse_text(text):
+        """Competes with Common Lisp and Visual Prolog on *.cl"""
+        if re.search(r'\b__(?:kernel|global|local|constant)\b|'
+                     r'^[ \t]*kernel\s+void\b|^[ \t]*#[ \t]*pragma[ \t]+OPENCL\b',
+                     text, re.MULTILINE):
+            return 0.9
+        return 0
 
 class SwigLexer(CppLexer):
     """

@@ -1,0 +1,602 @@
+'// Example kernels for the OpenCL C lexer.\n' Comment.Single
+
+'\n'          Text.Whitespace
+
+'#'           Comment.Preproc
+'define TILE 16' Comment.Preproc
+'\n'          Comment.Preproc
+
+'\n'          Text.Whitespace
+
+'constant'    Keyword
+' '           Text.Whitespace
+'float'       Keyword.Type
+' '           Text.Whitespace
+'weights'     Name
+'['           Punctuation
+'3'           Literal.Number.Integer
+']'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+'0.25f'       Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'0.5f'        Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'0.25f'       Literal.Number.Float
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'/* Scales a vector by a factor. */' Comment.Multiline
+'\n'          Text.Whitespace
+
+'__kernel'    Keyword
+' '           Text.Whitespace
+'void'        Keyword.Type
+' '           Text.Whitespace
+'scale'       Name.Function
+'('           Punctuation
+'__global'    Keyword
+' '           Text.Whitespace
+'const'       Keyword
+' '           Text.Whitespace
+'float'       Keyword.Type
+' '           Text.Whitespace
+'*'           Operator
+'in'          Name
+','           Punctuation
+' '           Text.Whitespace
+'__global'    Keyword
+' '           Text.Whitespace
+'float'       Keyword.Type
+' '           Text.Whitespace
+'*'           Operator
+'out'         Name
+','           Punctuation
+'\n'          Text.Whitespace
+
+'                    ' Text.Whitespace
+'const'       Keyword
+' '           Text.Whitespace
+'float'       Keyword.Type
+' '           Text.Whitespace
+'factor'      Name
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'size_t'      Keyword.Type
+' '           Text.Whitespace
+'i'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'get_global_id' Name.Builtin
+'('           Punctuation
+'0'           Literal.Number.Integer
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'out'         Name
+'['           Punctuation
+'i'           Name
+']'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'in'          Name
+'['           Punctuation
+'i'           Name
+']'           Punctuation
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'factor'      Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'kernel'      Keyword
+' '           Text.Whitespace
+'void'        Keyword.Type
+' '           Text.Whitespace
+'blur'        Name.Function
+'('           Punctuation
+'read_only'   Keyword
+' '           Text.Whitespace
+'image2d_t'   Keyword.Type
+' '           Text.Whitespace
+'src'         Name
+','           Punctuation
+' '           Text.Whitespace
+'write_only'  Keyword
+' '           Text.Whitespace
+'image2d_t'   Keyword.Type
+' '           Text.Whitespace
+'dst'         Name
+','           Punctuation
+'\n'          Text.Whitespace
+
+'                 ' Text.Whitespace
+'sampler_t'   Keyword.Type
+' '           Text.Whitespace
+'sampler'     Name
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'int2'        Keyword.Type
+' '           Text.Whitespace
+'pos'         Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'('           Punctuation
+'int2'        Keyword.Type
+')'           Punctuation
+'('           Punctuation
+'get_global_id' Name.Builtin
+'('           Punctuation
+'0'           Literal.Number.Integer
+')'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'get_global_id' Name.Builtin
+'('           Punctuation
+'1'           Literal.Number.Integer
+')'           Punctuation
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'float4'      Keyword.Type
+' '           Text.Whitespace
+'sum'         Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'('           Punctuation
+'float4'      Keyword.Type
+')'           Punctuation
+'('           Punctuation
+'0.0f'        Literal.Number.Float
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'for'         Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'int'         Keyword.Type
+' '           Text.Whitespace
+'d'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'-1'          Literal.Number.Integer
+';'           Punctuation
+' '           Text.Whitespace
+'d'           Name
+' '           Text.Whitespace
+'<'           Operator
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+';'           Punctuation
+' '           Text.Whitespace
+'d'           Name
+'+'           Operator
+'+'           Operator
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'sum'         Name
+' '           Text.Whitespace
+'+'           Operator
+'='           Operator
+' '           Text.Whitespace
+'weights'     Name
+'['           Punctuation
+'d'           Name
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+']'           Punctuation
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'read_imagef' Name.Builtin
+'('           Punctuation
+'src'         Name
+','           Punctuation
+' '           Text.Whitespace
+'sampler'     Name
+','           Punctuation
+' '           Text.Whitespace
+'pos'         Name
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'('           Punctuation
+'int2'        Keyword.Type
+')'           Punctuation
+'('           Punctuation
+'d'           Name
+','           Punctuation
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+')'           Punctuation
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'write_imagef' Name.Builtin
+'('           Punctuation
+'dst'         Name
+','           Punctuation
+' '           Text.Whitespace
+'pos'         Name
+','           Punctuation
+' '           Text.Whitespace
+'sum'         Name
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'__kernel'    Keyword
+' '           Text.Whitespace
+'__attribute__' Keyword
+'(('          Punctuation
+'reqd_work_group_size' Name
+'('           Punctuation
+'TILE'        Name
+','           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+')'           Punctuation
+'))'          Punctuation
+'\n'          Text.Whitespace
+
+'void'        Keyword.Type
+' '           Text.Whitespace
+'reduce'      Name.Function
+'('           Punctuation
+'__global'    Keyword
+' '           Text.Whitespace
+'const'       Keyword
+' '           Text.Whitespace
+'uint'        Keyword.Type
+' '           Text.Whitespace
+'*'           Operator
+'in'          Name
+','           Punctuation
+' '           Text.Whitespace
+'__global'    Keyword
+' '           Text.Whitespace
+'uint'        Keyword.Type
+' '           Text.Whitespace
+'*'           Operator
+'out'         Name
+','           Punctuation
+' '           Text.Whitespace
+'__local'     Keyword
+' '           Text.Whitespace
+'uint'        Keyword.Type
+' '           Text.Whitespace
+'*'           Operator
+'tmp'         Name
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'uint'        Keyword.Type
+' '           Text.Whitespace
+'lid'         Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'get_local_id' Name.Builtin
+'('           Punctuation
+'0'           Literal.Number.Integer
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'tmp'         Name
+'['           Punctuation
+'lid'         Name
+']'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'in'          Name
+'['           Punctuation
+'get_global_id' Name.Builtin
+'('           Punctuation
+'0'           Literal.Number.Integer
+')'           Punctuation
+']'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'barrier'     Name.Builtin
+'('           Punctuation
+'CLK_LOCAL_MEM_FENCE' Name.Builtin
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'for'         Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'uint'        Keyword.Type
+' '           Text.Whitespace
+'s'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'get_local_size' Name.Builtin
+'('           Punctuation
+'0'           Literal.Number.Integer
+')'           Punctuation
+' '           Text.Whitespace
+'/'           Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+';'           Punctuation
+' '           Text.Whitespace
+'s'           Name
+' '           Text.Whitespace
+'>'           Operator
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+';'           Punctuation
+' '           Text.Whitespace
+'s'           Name
+' '           Text.Whitespace
+'>'           Operator
+'>'           Operator
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'if'          Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'lid'         Name
+' '           Text.Whitespace
+'<'           Operator
+' '           Text.Whitespace
+'s'           Name
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'            ' Text.Whitespace
+'tmp'         Name
+'['           Punctuation
+'lid'         Name
+']'           Punctuation
+' '           Text.Whitespace
+'+'           Operator
+'='           Operator
+' '           Text.Whitespace
+'tmp'         Name
+'['           Punctuation
+'lid'         Name
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'s'           Name
+']'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'barrier'     Name.Builtin
+'('           Punctuation
+'CLK_LOCAL_MEM_FENCE' Name.Builtin
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'if'          Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'lid'         Name
+' '           Text.Whitespace
+'='           Operator
+'='           Operator
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'out'         Name
+'['           Punctuation
+'get_group_id' Name.Builtin
+'('           Punctuation
+'0'           Literal.Number.Integer
+')'           Punctuation
+']'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'tmp'         Name
+'['           Punctuation
+'0'           Literal.Number.Integer
+']'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'kernel'      Keyword
+' '           Text.Whitespace
+'void'        Keyword.Type
+' '           Text.Whitespace
+'to_bytes'    Name.Function
+'('           Punctuation
+'global'      Keyword
+' '           Text.Whitespace
+'const'       Keyword
+' '           Text.Whitespace
+'float4'      Keyword.Type
+' '           Text.Whitespace
+'*'           Operator
+'in'          Name
+','           Punctuation
+' '           Text.Whitespace
+'global'      Keyword
+' '           Text.Whitespace
+'uchar4'      Keyword.Type
+' '           Text.Whitespace
+'*'           Operator
+'out'         Name
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'size_t'      Keyword.Type
+' '           Text.Whitespace
+'i'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'get_global_id' Name.Builtin
+'('           Punctuation
+'0'           Literal.Number.Integer
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'float4'      Keyword.Type
+' '           Text.Whitespace
+'v'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'vload4'      Name.Builtin
+'('           Punctuation
+'i'           Name
+','           Punctuation
+' '           Text.Whitespace
+'('           Punctuation
+'global'      Keyword
+' '           Text.Whitespace
+'const'       Keyword
+' '           Text.Whitespace
+'float'       Keyword.Type
+' '           Text.Whitespace
+'*'           Operator
+')'           Punctuation
+'in'          Name
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'out'         Name
+'['           Punctuation
+'i'           Name
+']'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'convert_uchar4_sat_rte' Name.Builtin
+'('           Punctuation
+'v'           Name
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'255.0f'      Literal.Number.Float
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'uint'        Keyword.Type
+' '           Text.Whitespace
+'bits'        Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'as_uint'     Name.Builtin
+'('           Punctuation
+'v'           Name
+'.'           Punctuation
+'x'           Name
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'('           Punctuation
+'void'        Keyword.Type
+')'           Punctuation
+'bits'        Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
