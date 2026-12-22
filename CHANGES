@@ -57,6 +57,8 @@ Version 2.21.1
     lists of comma-separated names (reported by aweiaaaaa)
   * Smarty: Fix quadratic running time of lexer detection on many
     unterminated ``{if}`` or ``{foreach}`` tags (reported by acorn421)
+  * Lasso+CSS: Fix quadratic running time of lexer detection on long words
+    (reported by mauriceng98)
 
 - Fixed bugs:
 

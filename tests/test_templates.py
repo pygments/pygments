@@ -1,7 +1,7 @@
 import pytest
 
-from pygments.lexers.templates import JavascriptDjangoLexer, MasonLexer, \
-    SmartyLexer, SqlJinjaLexer, VelocityLexer
+from pygments.lexers.templates import JavascriptDjangoLexer, LassoCssLexer, \
+    MasonLexer, SmartyLexer, SqlJinjaLexer, VelocityLexer
 
 from pygments.token import Comment
 
@@ -143,3 +143,9 @@ def test_smarty_unterminated_blocks_are_fast(lexerSmarty):
     # many opening tags without a closing tag used to take quadratic time
     assert lexerSmarty.analyse_text('{if aaaaaaaaaa}' * 100000) == 0.0
     assert lexerSmarty.analyse_text('{foreach x}' * 100000) == 0.0
+
+
+def test_lasso_css_long_word():
+    # a long word without any colon used to take quadratic time
+    assert LassoCssLexer.analyse_text('a' * 200000) <= 0.0
+    assert LassoCssLexer.analyse_text('a { color: red; }') > 0.0
