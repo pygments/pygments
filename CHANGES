@@ -103,6 +103,8 @@ Version 2.21.1
 
 - Fixed bugs:
 
+  * YAML: Recognize the registered ``application/yaml`` MIME type (#3515, #3516,
+    reported by dongyikuan919)
   * Markdown: Recognize the standard ``text/markdown`` MIME type (#3296, #3299,
     reported by NicolasGoeddel)
   * Fix the ``ansiyellow`` color, which was a blue-purple and not dark yellow
