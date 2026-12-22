@@ -16,7 +16,7 @@ Version 2.21.1
     block now extends to the end of the text (reported by mootez-1337)
   * APDL, Bash, Fish, Fortran, NCL, Pan, Tcsh: Fix exponential regex
     backtracking on unterminated strings with escape sequences (reported by
-    webinstudio-plugins and Mucahic)
+    webinstudio-plugins, Mucahic and hoseinenddev)
   * Wikitext: Fix infinite loop on ``<syntaxhighlight>``, ``<source>`` and
     ``<score>`` tags without a closing ``>`` (reported by vanschelven)
   * C#, Java, Groovy, Gosu, Ceylon, Xtend, Sarl, Tea, Nemerle, X++, Thrift: Fix
@@ -32,8 +32,8 @@ Version 2.21.1
     Epsilon0xCell)
   * CDDL, Chapel, Factor, Objective-J, Rego, Rell, Scala, Urbiscript: Fix
     exponential regex backtracking on unterminated strings containing many
-    backslashes (reported by manus-pi, Mucahic and NotAFlightRisk, Chapel also
-    by mauriceng98)
+    backslashes (reported by manus-pi, Mucahic, NotAFlightRisk and
+    hoseinenddev, Chapel also by mauriceng98)
   * Urbiscript: Fix quadratic running time on unterminated strings
   * Common Lisp, Emacs Lisp: Fix exponential regex backtracking on symbols
     containing a long run of dots (#3226, #3545)
