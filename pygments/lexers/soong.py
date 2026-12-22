@@ -15,6 +15,9 @@ from pygments.token import Comment, Error, Name, Number, Operator, Punctuation, 
 __all__ = ['SoongLexer']
 
 class SoongLexer(RegexLexer):
+    """
+    Lexer for Soong (Android.bp) build files.
+    """
     name = 'Soong'
     version_added = '2.18'
     url = 'https://source.android.com/docs/setup/reference/androidbp'
