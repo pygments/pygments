@@ -193,7 +193,9 @@ class FantomLexer(RegexLexer):
             (r'\(', Punctuation, 'insideParen'),
             (r'\{', Punctuation, 'insideBrace'),
             (r'\s+', Whitespace),
-            (r'.', Text)
+            # A whole word at once, since every rule above is tried again,
+            # scanning the rest of the word, at each character.
+            (r'\w+|.', Text)
         ],
         'insideParen': [
             (r'\)', Punctuation, '#pop'),

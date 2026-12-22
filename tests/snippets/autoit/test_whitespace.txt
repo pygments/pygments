@@ -1,0 +1,131 @@
+---input---
+Local $a = 1
+   	  
+  While $a < 3
+  
+    $a += 1
+  WEnd
+ 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	x
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+y
+
+---tokens---
+'Local'       Name.Builtin
+' '           Text
+'$a'          Name.Variable
+' '           Text
+'='           Operator
+' '           Text
+'1'           Literal.Number.Integer
+'\n   \t  \n  ' Text
+'While'       Name.Builtin
+' '           Text
+'$a'          Name.Variable
+' '           Text
+'<'           Operator
+' '           Text
+'3'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+' '           Text
+' '           Text
+'\n'          Text.Whitespace
+
+' '           Text
+' '           Text
+' '           Text
+' '           Text
+'$a'          Name.Variable
+' '           Text
+'+'           Operator
+'='           Operator
+' '           Text
+'1'           Literal.Number.Integer
+'\n  '        Text
+'WEnd'        Name.Builtin
+'\n'          Text.Whitespace
+
+' '           Text
+'\t'          Text
+' '           Text
+'\t'          Text
+' '           Text
+'\t'          Text
+' '           Text
+'\t'          Text
+' '           Text
+'\t'          Text
+' '           Text
+'\t'          Text
+' '           Text
+'\t'          Text
+' '           Text
+'\t'          Text
+' '           Text
+'\t'          Text
+' '           Text
+'\t'          Text
+' '           Text
+'\t'          Text
+' '           Text
+'\t'          Text
+' '           Text
+'\t'          Text
+' '           Text
+'\t'          Text
+' '           Text
+'\t'          Text
+' '           Text
+'\t'          Text
+' '           Text
+'\t'          Text
+' '           Text
+'\t'          Text
+' '           Text
+'\t'          Text
+' '           Text
+'\t'          Text
+'x'           Name
+'\n'          Text.Whitespace
+
+' '           Text
+'\n'          Text.Whitespace
+
+' '           Text
+'\n'          Text.Whitespace
+
+' '           Text
+'\n'          Text.Whitespace
+
+' '           Text
+'\n'          Text.Whitespace
+
+' '           Text
+'\n'          Text.Whitespace
+
+' '           Text
+'\n'          Text.Whitespace
+
+' '           Text
+'\n'          Text.Whitespace
+
+' '           Text
+'\n'          Text.Whitespace
+
+' '           Text
+'\n'          Text.Whitespace
+
+' '           Text
+'\n'          Text.Whitespace
+
+'y'           Name
+'\n'          Text.Whitespace

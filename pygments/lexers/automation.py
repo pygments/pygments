@@ -335,7 +335,10 @@ class AutoItLexer(RegexLexer):
             include('garbage'),
         ],
         'commands': [
-            (r'(?i)(\s*)({})\b'.format('|'.join(keywords)),
+            # The leading whitespace is bounded, since the rule is tried again
+            # from each character of a run of whitespace; the lookahead keeps
+            # the keywords from being tried at each length of it.
+            (r'(?i)(\s{{0,128}})(?=\S)({})\b'.format('|'.join(keywords)),
              bygroups(Text, Name.Builtin)),
         ],
         'builtInFunctions': [
@@ -348,7 +351,8 @@ class AutoItLexer(RegexLexer):
         ],
         'labels': [
             # sendkeys
-            (r'(^\s*)(\{\S+?\})', bygroups(Text, Name.Label)),
+            # bounded and guarded like the keyword rule above
+            (r'(^\s{0,128})(?=\{)(\{\S+?\})', bygroups(Text, Name.Label)),
         ],
         'numbers': [
             (r'(\d+\.\d*|\d*\.\d+)([eE][+-]?[0-9]+)?', Number.Float),
