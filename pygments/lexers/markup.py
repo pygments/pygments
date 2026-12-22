@@ -687,7 +687,9 @@ class OrgLexer(RegexLexer):
             (r'^( *)([0-9]+[.)])( \[@[0-9]+\])?', bygroups(Whitespace, Keyword, Generic.Emph)),
 
             # Dynamic blocks
-            (r'(?i)^( *#\+begin: *)([\s\S]*?)(^ *#\+end: *$)',
+            # The lookahead pins the spaces to the end of the header, so they can't be
+            # given back to the lazy body (which would rescan the rest of the text).
+            (r'(?i)^( *#\+begin: *)(?=\S|\n|$)([\s\S]*?)(^ *#\+end: *$)',
              bygroups(Operator.Word, using(this), Operator.Word)),
 
             # Comment blocks
@@ -696,7 +698,7 @@ class OrgLexer(RegexLexer):
 
             # Source code blocks
             # TODO: language-dependent syntax highlighting (see Markdown lexer)
-            (r'(?i)^( *#\+begin_src .*)([\s\S]*?)(^ *#\+end_src *$)',
+            (r'(?i)^( *#\+begin_src .*)(?=\n|$)([\s\S]*?)(^ *#\+end_src *$)',
              bygroups(Operator.Word, Text, Operator.Word)),
 
             # Other blocks

@@ -681,7 +681,9 @@ class DockerLexer(RegexLexer):
             (rf'(ONBUILD)(\s+)({_lb})', bygroups(Keyword, Whitespace, using(BashLexer))),
             (rf'(HEALTHCHECK)(\s+)(({_lb}--\w+=\w+{_lb})*)',
                 bygroups(Keyword, Whitespace, using(BashLexer))),
-            (rf'(VOLUME|ENTRYPOINT|CMD|SHELL)(\s+)({_lb})(\[.*?\])',
+            # No leading `\s*` here: `(\s+)` already consumes all whitespace, and a
+            # second whitespace matcher would allow quadratic+ backtracking.
+            (r'(VOLUME|ENTRYPOINT|CMD|SHELL)(\s+)((?:\\\s*)?)(\[.*?\])',
                 bygroups(Keyword, Whitespace, using(BashLexer), using(JsonLexer))),
             (rf'(LABEL|ENV|ARG)(\s+)(({_lb}\w+=\w+{_lb})*)',
                 bygroups(Keyword, Whitespace, using(BashLexer))),

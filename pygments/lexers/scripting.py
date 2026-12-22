@@ -1400,7 +1400,10 @@ class EasytrieveLexer(RegexLexer):
              bygroups(Keyword.Reserved, Operator)),
             (_OPERATORS_PATTERN, Operator),
             # Procedure declaration
-            (r'(' + _NON_DELIMITER_OR_COMMENT_PATTERN + r'+)(\s*)(\.?)(\s*)(PROC)(\s*\n)',
+            # The name must not contain whitespace, and whitespace after the optional
+            # dot is only matched if there was a dot; otherwise the whitespace groups
+            # could split one run of whitespace in many ways.
+            (r'([^\s\'.,():*]+)(\s*)(\.)?((?(3)\s*))(PROC)(\s*\n)',
              bygroups(Name.Function, Whitespace, Operator, Whitespace,
                       Keyword.Declaration, Whitespace)),
             (r'[0-9]+\.[0-9]*', Number.Float),

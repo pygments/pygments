@@ -7,8 +7,13 @@ Version 2.22.0
 --------------
 (not released yet)
 
+- Updated lexers:
+
+  * Docker, Easytrieve, Org: Fix super-linear regex backtracking on a keyword
+    followed by a long run of whitespace
+
 Version 2.21.0
----------------
+--------------
 (released August 17th, 2026)
 
 - New lexers:
