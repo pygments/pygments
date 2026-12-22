@@ -90,6 +90,9 @@ Version 2.21.1
     trailing blanks (#3593, #3612)
   * Janet: Fix quadratic and cubic running time on runs of backticks without a
     closing run
+  * PHP: Fix quadratic running time on unterminated heredocs, which now extend
+    to the end of the text, and on heredocs with many blank lines; the closing
+    label may be followed by punctuation (#3594, #3611)
 
 - Fixed bugs:
 
