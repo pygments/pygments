@@ -28,6 +28,8 @@ Version 2.22.0
     rules matched any character, and in several lexers the rule for floats
     was never reached because the rule for integers came first. WebAssembly
     hexadecimal integers and Zeek integers were lexed as floats
+  * VB.NET: Lex decimal literals with digit separators (``1_000_000L``,
+    ``1_234.56``) as one number (#3653)
 
 
 Version 2.21.1
