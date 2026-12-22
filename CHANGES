@@ -67,6 +67,8 @@ Version 2.21.1
     strings and regexes containing many backslashes (reported by Mucahic)
   * Minecraft schema: Fix infinite loop on lines starting with ``<!--``
     (reported by zhangyan8216)
+  * LilyPond: Fix quadratic running time on long dotted names (reported by
+    aweiaaaaa)
 
 - Fixed bugs:
 
