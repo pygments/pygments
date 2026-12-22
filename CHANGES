@@ -140,17 +140,15 @@ Version 2.21.0
 
   * Bash: Fix coloured keyword at the beginning of a name (#2926)
   * Boogie: Add missing Boogie and Civl Verifier keywords (#3156)
-  * C#:
-    - Recognize interpolated verbatim strings with either ``$@`` or ``@$``
-      prefixes (#2685)
-    - Support dollar-prefixed and multi-quote raw strings (#3129, #2897)
-    - Recognize ``union`` (#3182)
-  * C/C++:
-    - Add C23/C++26 attributes (#3084)
-    - Add more C2Y keywords (#3092)
-    - Highlight a function following a namespace body (#2928)
-    - Fix C/C++ lexer support for multiline pre-processor comments (#3051)
-    - Add ``.ipp`` as a file extension (#3141, #1008)
+  * C#: Recognize interpolated verbatim strings with either ``$@`` or
+    ``@$`` prefixes (#2685)
+  * C#: Support dollar-prefixed and multi-quote raw strings (#3129, #2897)
+  * C#: Recognize ``union`` (#3182)
+  * C/C++: Add C23/C++26 attributes (#3084)
+  * C: Add more C2Y keywords (#3092)
+  * C/C++: Highlight a function following a namespace body (#2928)
+  * Fix C/C++ lexer support for multiline pre-processor comments (#3051)
+  * C++: Add ``.ipp`` as a file extension (#3141, #1008)
   * Clojure: Recognize named, octal and unicode character literals such as
     ``\space`` and ``\o377`` as a single token (#979)
   * Csound: Add missing opcode parameter type letter (#3161)
@@ -171,9 +169,8 @@ Version 2.21.0
   * Kusto: Recognize member-access dots in dynamic objects (#2779)
   * Lua: Various improvements (#3143)
   * Macaulay2: Update symbols to 1.26.05 (#3120)
-  * Markdown:
-    - Highlight bold-italics (``***...***`` and ``___...___``) (#3067)
-    - Fix mention regex to support hyphens in usernames (#3139, #3135)
+  * Markdown: Highlight bold-italics (``***...***`` and ``___...___``) (#3067)
+  * Markdown: Fix mention regex to support hyphens in usernames (#3139, #3135)
   * Markdown, reStructuredText, TiddlyWiki5: Fix wrong token offsets for
     embedded code blocks (#3133)
   * Mathematica: Recognize ``\[Name]`` named-character escapes such as
@@ -182,10 +179,8 @@ Version 2.21.0
     definition signatures (#659)
   * MySQL: Require a word break after ``SET`` (#3110)
   * PostgreSQL: Add more keywords (#3066)
-  * Python:
-    - Recognize ``sentinel`` (#3114)
-    - Recognize ``frozendict`` (#3119)
-    - Recognize lazy imports (#3115)
+  * Python: Recognize ``sentinel`` (#3114), ``frozendict`` (#3119), and
+    lazy imports (#3115)
   * reStructuredText: Allow ``.`` and ``+`` in directive/role names (#3085)
   * Ruby: Don't duplicate the body of an unterminated heredoc (#2998)
   * Ruby: Treat ``<<`` after ``)``, ``]`` or ``}`` as the shift operator
@@ -202,9 +197,8 @@ Version 2.21.0
     are highlighted correctly (#2823)
   * Vala: Recognize verbatim strings before ordinary quoted strings (#2861)
   * Vala: Recognize conditional compilation directives (#2858)
-  * Vim:
-    - Bump the syntax file to vim 9.2 (#3183, #3174)
-    - Small improvements to the VimScript lexer (#3173)
+  * Vim: Bump the syntax file to vim 9.2 (#3183, #3174)
+  * Vim: Small improvements to the VimScript lexer (#3173)
   * YAML: Add ``yml`` alias (#3169), recognize non-breaking spaces as valid
     scalar content (#2827)
   * WebAssembly: Recognize sign-extension operators (#2991, #3160)
