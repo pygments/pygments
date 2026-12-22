@@ -99,6 +99,8 @@ Version 2.21.1
 
 - Fixed bugs:
 
+  * Fix the ``ansiyellow`` color, which was a blue-purple and not dark yellow
+    (#3302, #3416, reported by BenjyWiener)
   * Batch: Recognize variable expansions with substring or replacement syntax
     (``%var:~0,1%``) inside a token (#3274, #3275)
   * Docker: Fix closing brackets inside JSON string arguments of ``CMD`` and
