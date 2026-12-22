@@ -7,7 +7,7 @@ Version 2.21.1
 --------------
 (not released yet)
 
-- Fixed superlinear regex blowup bugs:
+- Fixed superlinear regex blowup bugs and infinite loops:
 
   * Docker, Easytrieve, Org: Fix super-linear regex backtracking on a keyword
     followed by a long run of whitespace (reported by strnaier-cmyk and
@@ -17,6 +17,8 @@ Version 2.21.1
   * APDL, Bash, Fish, Fortran, NCL, Pan, Tcsh: Fix exponential regex
     backtracking on unterminated strings with escape sequences (reported by
     webinstudio-plugins)
+  * Wikitext: Fix infinite loop on ``<syntaxhighlight>``, ``<source>`` and
+    ``<score>`` tags without a closing ``>`` (reported by vanschelven)
 
 - Fixed bugs:
 
