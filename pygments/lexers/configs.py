@@ -40,19 +40,26 @@ class IniLexer(RegexLexer):
     url = 'https://en.wikipedia.org/wiki/INI_file'
     version_added = ''
 
+    # A key does not end in whitespace: a run of blanks is part of it only if
+    # something else follows, so every character can be matched in one way
+    # only.  The first form stops before the next delimiter that may follow,
+    # the second one ends at the first '=' or ':' of the line.
+    _key = r'((?:[^ \t\n]|[ \t]+(?=[^ \t\n]))*?)'
+    _first_key = r'((?:[^ \t\n=:]|[ \t]+(?=[^ \t\n=:]))*)'
+
     tokens = {
         'root': [
             (r'\s+', Whitespace),
             (r'[;#].*', Comment.Single),
             (r'(\[.*?\])([ \t]*)$', bygroups(Keyword, Whitespace)),
-            (r'''(.*?)([ \t]*)([=:])([ \t]*)(["'])''',
+            (rf'''{_key}([ \t]*)([=:])([ \t]*)(["'])''',
              bygroups(Name.Attribute, Whitespace, Operator, Whitespace, String),
              "quoted_value"),
-            (r'(.*?)([ \t]*)([=:])([ \t]*)([^;#\n]*)(\\)(\s+)',
+            (rf'{_first_key}([ \t]*)([=:])([ \t]*)((?:[^;#\n \t][^;#\n]*)?)(\\)(\s+)',
              bygroups(Name.Attribute, Whitespace, Operator, Whitespace, String,
                       Text, Whitespace),
              "value"),
-            (r'(.*?)([ \t]*)([=:])([ \t]*)([^ ;#\n]*(?: +[^ ;#\n]+)*)',
+            (rf'{_first_key}([ \t]*)([=:])([ \t]*)([^ ;#\n]*(?: +[^ ;#\n]+)*)',
              bygroups(Name.Attribute, Whitespace, Operator, Whitespace, String)),
             # standalone option, supported by some INI parsers
             (r'(.+?)$', Name.Attribute),
@@ -62,6 +69,9 @@ class IniLexer(RegexLexer):
              bygroups(String, String, Whitespace), "#pop"),
             (r'[;#].*', Comment.Single),
             (r'$', String, "#pop"),
+            # No closing quote on the line: take the text up to a comment at
+            # once, since the rule above scans to the end of the line each time.
+            (r'''[^"'\n;#]+''', Error),
         ],
         'value': [     # line continuation
             (r'\s+', Whitespace),
@@ -99,6 +109,9 @@ class DesktopLexer(RegexLexer):
             (r'(\[[^\]\n]+\])(\n)', bygroups(Keyword, Whitespace)),
             (r'([-A-Za-z0-9]+)(\[[^\] \t=]+\])?([ \t]*)(=)([ \t]*)([^\n]*)([ \t\n]*\n)',
              bygroups(Name.Attribute, Name.Namespace, Whitespace, Operator, Whitespace, String, Whitespace)),
+            # A key that the rule above did not accept: take all of it at once,
+            # since that rule scans the whole run each time it fails.
+            (r'[-A-Za-z0-9]+', Error),
         ],
     }
 
@@ -129,19 +142,24 @@ class SystemdLexer(RegexLexer):
             (r'^[ \t]*\n', Whitespace),
             (r'^([;#].*)(\n)', bygroups(Comment.Single, Whitespace)),
             (r'(\[[^\]\n]+\])(\n)', bygroups(Keyword, Whitespace)),
-            (r'([^=]+)([ \t]*)(=)([ \t]*)([^\n]*)(\\)(\n)',
-             bygroups(Name.Attribute, Whitespace, Operator, Whitespace, String,
+            # The lookahead rejects a line without '=' at once; the key (with
+            # any blanks before the '=') ends exactly at the '=', and a value
+            # does not start with whitespace, which is the preceding group's.
+            (r'(?=[^=\n]*=)([^=\n]+)(=)([ \t]*)((?:[^\n \t][^\n]*)?)(\\)(\n)',
+             bygroups(Name.Attribute, Operator, Whitespace, String,
                       Text, Whitespace),
              "value"),
-            (r'([^=]+)([ \t]*)(=)([ \t]*)([^\n]*)(\n)',
-             bygroups(Name.Attribute, Whitespace, Operator, Whitespace, String, Whitespace)),
+            (r'(?=[^=\n]*=)([^=\n]+)(=)([ \t]*)((?:[^\n \t][^\n]*)?)(\n)',
+             bygroups(Name.Attribute, Operator, Whitespace, String, Whitespace)),
+            # a line that is not an assignment
+            (r'[^\n]+', Error),
         ],
         'value': [
             # line continuation
             (r'^([;#].*)(\n)', bygroups(Comment.Single, Whitespace)),
-            (r'([ \t]*)([^\n]*)(\\)(\n)',
+            (r'([ \t]*)((?:[^\n \t][^\n]*)?)(\\)(\n)',
              bygroups(Whitespace, String, Text, Whitespace)),
-            (r'([ \t]*)([^\n]*)(\n)',
+            (r'([ \t]*)((?:[^\n \t][^\n]*)?)(\n)',
              bygroups(Whitespace, String, Whitespace), "#pop"),
         ],
     }

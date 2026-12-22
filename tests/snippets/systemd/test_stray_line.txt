@@ -1,0 +1,35 @@
+---input---
+[Unit]
+Description=A service
+                              not an assignment                              
+Key = value
+Exec=/bin/x \
+  --opt
+
+---tokens---
+'[Unit]'      Keyword
+'\n'          Text.Whitespace
+
+'Description' Name.Attribute
+'='           Operator
+'A service'   Literal.String
+'\n'          Text.Whitespace
+
+'                              not an assignment                              ' Error
+'\n'          Text.Whitespace
+
+'Key '        Name.Attribute
+'='           Operator
+' '           Text.Whitespace
+'value'       Literal.String
+'\n'          Text.Whitespace
+
+'Exec'        Name.Attribute
+'='           Operator
+'/bin/x '     Literal.String
+'\\'          Text
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'--opt'       Literal.String
+'\n'          Text.Whitespace

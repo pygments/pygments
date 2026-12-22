@@ -42,6 +42,9 @@ Version 2.21.1
     strings and cubic running time on long runs of single quotes (#3226,
     reported by frenzymadness)
   * Jasmin: Fix infinite loop on malformed method descriptors (#3619)
+  * Desktop file, INI, Systemd: Fix quadratic and cubic running time on lines
+    with long runs of whitespace and on lines that are not assignments
+    (reported by wsparks-vc)
 
 - Fixed bugs:
 
