@@ -22,6 +22,8 @@ Version 2.21.1
   * C#, Java, Groovy, Gosu, Ceylon, Xtend, Sarl, Tea, Nemerle, X++, Thrift: Fix
     quadratic running time of method detection on many lines of identifiers
     or whitespace (reported by g4lb)
+  * Kuin: Fix exponential regex backtracking on unterminated character literals
+    containing many backslashes (reported by BM2591)
 
 - Fixed bugs:
 
