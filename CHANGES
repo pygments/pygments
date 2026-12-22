@@ -11,6 +11,11 @@ Version 2.22.0
 
   * Text with comments (#3113)
 
+- Updated lexers:
+
+  * VHDL: Add the VHDL-2019 keywords ``view`` and ``private`` (#3104, #3235,
+    reported by Paebbels)
+
 - Use a module-level ``__getattr__`` for the lazy lexer and formatter modules,
   so that static type checkers understand them (#2962, #3260, reported by
   adamchainz)
