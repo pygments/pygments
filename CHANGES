@@ -33,6 +33,9 @@ Version 2.22.0
   * VB.NET: Recognize hexadecimal and octal literals (``&HFF``, ``&O77``)
     instead of lexing the ``&`` as an operator, and add binary literals
     (``&B101``), all with digit separators (#3446)
+  * TOML: Keep up to two quotes before the closing delimiter of a multiline
+    string inside the string, so that a following comment or key is no longer
+    swallowed (#3633)
 
 
 Version 2.21.1
