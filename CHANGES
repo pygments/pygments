@@ -25,7 +25,7 @@ Version 2.21.1
   * Kuin: Fix exponential regex backtracking on unterminated character literals
     containing many backslashes (reported by BM2591)
   * TADS 3: Fix exponential regex backtracking on line comments containing many
-    backslashes (reported by g4lb)
+    backslashes (reported by g4lb and tatianahub)
   * Soong: Fix quadratic running time on long words that are not part of a
     statement (reported by Epsilon0xCell)
   * Zeek: Fix quadratic running time on long runs of digits (reported by
