@@ -52,6 +52,8 @@ Version 2.22.0
     swallowed (#3633)
   * Gherkin: Highlight unquoted numbers in steps as numbers and not as strings
     (#1041, #3652, reported by bhreinb)
+  * Mason, Myghty: End ``<%args>``, ``<%def .foo>`` and other blocks at their
+    closing tags, and fix cubic running time on many blocks (#3616)
 
 
 Version 2.21.1
