@@ -177,11 +177,15 @@ def test_get_lexers():
         for mimetype in mimetypes:
             assert cls == lexers.get_lexer_for_mimetype(mimetype).__class__.__name__
 
-    for _, lname, _, _, _ in lexers.LEXERS.values():
+    for _, lname, _, _, mimetypes in lexers.LEXERS.values():
         lexer_class = lexers.find_lexer_class(lname)
         for mimetype in lexer_class.mimetypes:
             resolved = lexers.get_lexer_for_mimetype(mimetype).__class__
             assert lexer_class is resolved
+        # get_lexer_for_mimetype reads the generated mapping, so a mapping entry the
+        # lexer class does not declare would win over the class's own mimetype list.
+        for mimetype in mimetypes:
+            assert mimetype in lexer_class.mimetypes
 
     try:
         lexers.get_lexer_by_name(None)
