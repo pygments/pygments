@@ -119,6 +119,17 @@ def test_outfile():
             os.unlink(name)
 
 
+@pytest.mark.parametrize('extra_args', [[], ['-s']])
+@pytest.mark.parametrize('option', ['outencoding', 'encoding', 'inencoding'])
+def test_invalid_output_encoding_preserves_file(tmp_path, extra_args, option):
+    outfile = tmp_path / 'result.html'
+    outfile.write_bytes(b'previous output')
+    err = check_failure('-l', 'text', '-o', str(outfile), '-O',
+                        f'{option}=unknown-codec', *extra_args, stdin='hello')
+    assert outfile.read_bytes() == b'previous output'
+    assert 'unknown-codec' in err
+
+
 def test_load_from_file():
     lexer_file = os.path.join(TESTDIR, 'support', 'python_lexer.py')
     formatter_file = os.path.join(TESTDIR, 'support', 'html_formatter.py')
