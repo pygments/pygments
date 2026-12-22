@@ -30,6 +30,9 @@ Version 2.22.0
     hexadecimal integers and Zeek integers were lexed as floats
   * VB.NET: Lex decimal literals with digit separators (``1_000_000L``,
     ``1_234.56``) as one number (#3653)
+  * VB.NET: Recognize hexadecimal and octal literals (``&HFF``, ``&O77``)
+    instead of lexing the ``&`` as an operator, and add binary literals
+    (``&B101``), all with digit separators (#3446)
 
 
 Version 2.21.1
