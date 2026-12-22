@@ -125,6 +125,11 @@ Version 2.21.1
   * Java: Fix indented ``default:`` and labels not being recognized
 
 
+- Updated lexers:
+
+  * Hare: Don't match ``as`` and ``is`` operators inside identifiers such as
+    ``isfile`` (#3308)
+
 Version 2.21.0
 --------------
 (released August 17th, 2026)
