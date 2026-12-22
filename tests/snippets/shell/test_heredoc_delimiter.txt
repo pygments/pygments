@@ -8,6 +8,8 @@ body $END more
 END
 cat <<-STRIP
 	indented
+ spaces
+ STRIP
 	STRIP
 cat <<"QUOTED"
 body QUOTEDx
@@ -26,7 +28,7 @@ QUOTED
 
 'cat'         Text
 ' '           Text.Whitespace
-'<<-STRIP\n\tindented\n\tSTRIP' Literal.String
+'<<-STRIP\n\tindented\n spaces\n STRIP\n\tSTRIP' Literal.String
 '\n'          Text.Whitespace
 
 'cat'         Text
