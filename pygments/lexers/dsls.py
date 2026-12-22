@@ -13,7 +13,7 @@ import re
 from pygments.lexer import ExtendedRegexLexer, RegexLexer, bygroups, words, \
     include, default, this, using, combined
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
-    Number, Punctuation, Whitespace
+    Number, Punctuation, Whitespace, Error
 
 __all__ = ['ProtoBufLexer', 'ZeekLexer', 'PuppetLexer', 'RslLexer',
            'MscgenLexer', 'VGLLexer', 'AlloyLexer', 'PanLexer',
@@ -197,7 +197,7 @@ class ZeekLexer(RegexLexer):
     version_added = '2.5'
 
     _hex = r'[0-9a-fA-F]'
-    _float = r'((\d*\.?\d+)|(\d+\.?\d*))([eE][-+]?\d+)?'
+    _float = r'(?:\d*\.\d+|\d+|\d+\.)(?:[eE][-+]?\d+)?'
     _h = r'[A-Za-z0-9][-A-Za-z0-9]*'
 
     tokens = {
@@ -306,6 +306,11 @@ class ZeekLexer(RegexLexer):
 
             # Hostnames
             (_h + r'(\.' + _h + r')+', String),
+
+            # Digits that none of the rules above accepted, e.g. before a letter:
+            # consume them all at once, or the rules above would fail on every
+            # position of a long run of digits again.
+            (r'\d+', Error),
         ],
 
         'operators': [

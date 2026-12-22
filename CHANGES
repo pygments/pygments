@@ -28,6 +28,8 @@ Version 2.21.1
     backslashes (reported by g4lb)
   * Soong: Fix quadratic running time on long words that are not part of a
     statement (reported by Epsilon0xCell)
+  * Zeek: Fix quadratic running time on long runs of digits (reported by
+    Epsilon0xCell)
 
 - Fixed bugs:
 

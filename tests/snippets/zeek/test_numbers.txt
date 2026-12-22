@@ -1,0 +1,68 @@
+---input---
+local a = 1.5 sec;
+local b = 10msec;
+local c = 3.;
+local d = .5e3 hrs;
+local e = 80/tcp;
+111111111111111111111111111111111111111111111111111111111111-
+111111111111111111111111111111111111111111111111111111111111e
+
+---tokens---
+'local'       Keyword.Declaration
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1.5 sec'     Literal.Number.Float
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'local'       Keyword.Declaration
+' '           Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'10msec'      Literal.Number.Float
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'local'       Keyword.Declaration
+' '           Text.Whitespace
+'c'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'3'           Literal.Number.Float
+'.'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'local'       Keyword.Declaration
+' '           Text.Whitespace
+'d'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'.5e3 hrs'    Literal.Number.Float
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'local'       Keyword.Declaration
+' '           Text.Whitespace
+'e'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'80/tcp'      Literal.Number
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'111111111111111111111111111111111111111111111111111111111111' Literal.Number.Float
+'-'           Operator
+'\n'          Text.Whitespace
+
+'111111111111111111111111111111111111111111111111111111111111' Error
+'e'           Name
+'\n'          Text.Whitespace
