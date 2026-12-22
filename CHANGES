@@ -49,6 +49,10 @@ Version 2.21.1
     containing newlines or backslashes (reported by CodeAnt-AI-Security)
   * Fantom, AutoIt, AutoHotkey: Fix quadratic running time on long words and
     on long runs of whitespace (reported by CodeAnt-AI-Security)
+  * Fix quadratic running time on long words or runs of digits that no rule
+    accepts, in about 60 lexers, among them Terraform, Gnuplot, Makefile,
+    JavaScript, TypeScript, CoffeeScript, LiveScript, QML, Nix, Devicetree,
+    LLVM, OCaml, Bash Session and Luau (reported by redyank)
 
 - Fixed bugs:
 

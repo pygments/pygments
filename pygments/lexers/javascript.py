@@ -113,7 +113,9 @@ class JavascriptLexer(RegexLexer):
             (r'(super)(\s*)(\([\w,?.$\s]+\s*\))',
              bygroups(Keyword, Whitespace), 'slashstartsregex'),
             # Match stuff like: function() {...}
-            (r'([a-zA-Z_?.$][\w?.$]*)(?=\(\) \{)', Name.Other, 'slashstartsregex'),
+            # the length of the name is bounded, since the rule is tried again
+            # from each position of a long run of name characters
+            (r'([a-zA-Z_?.$][\w?.$]{0,100})(?=\(\) \{)', Name.Other, 'slashstartsregex'),
 
             (JS_IDENT, Name.Other),
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
@@ -168,7 +170,7 @@ class TypeScriptLexer(JavascriptLexer):
             (r'\b(module)(\s+)([\w?.$]+)(\s*)',
              bygroups(Keyword.Reserved, Whitespace, Name.Other, Whitespace), 'slashstartsregex'),
             # Match stuff like: (function: return type)
-            (r'([\w?.$]+)(\s*)(:)(\s*)([\w?.$]+)',
+            (r'([\w?.$]{1,100})(\s*)(:)(\s*)([\w?.$]+)',
              bygroups(Name.Other, Whitespace, Operator, Whitespace, Keyword.Type)),
             # Match stuff like: Decorators
             (r'@' + JS_IDENT, Keyword.Declaration),
@@ -346,8 +348,10 @@ class LiveScriptLexer(RegexLexer):
         'root': [
             (r'\A(?=\s|/)', Text, 'slashstartsregex'),
             include('commentsandwhitespace'),
+            # the length of what precedes a backcall is bounded, since the rule
+            # is tried at each position of a line
             (r'(?:\([^()]+\))?[ ]*[~-]{1,2}>|'
-             r'(?:\(?[^()\n]+\)?)?[ ]*<[~-]{1,2}', Name.Function),
+             r'(?:\(?[^()\n]{1,200}\)?)?[ ]*<[~-]{1,2}', Name.Function),
             (r'\+\+|&&|(?<![.$])\b(?:and|x?or|is|isnt|not)\b|\?|:|=|'
              r'\|\||\\(?=\n)|(<<|>>>?|==?|!=?|'
              r'~(?!\~?>)|-(?!\-?>)|<(?!\[)|(?<!\])>|'
@@ -368,7 +372,7 @@ class LiveScriptLexer(RegexLexer):
              r'decodeURIComponent|encodeURI|encodeURIComponent|'
              r'eval|isFinite|isNaN|parseFloat|parseInt|document|window|'
              r'globalThis|Symbol|Symbol|BigInt)\b', Name.Builtin),
-            (r'([$a-zA-Z_][\w.\-:$]*)(\s*)([:=])(\s+)',
+            (r'([$a-zA-Z_][\w.\-:$]{0,100})(\s*)([:=])(\s+)',
                 bygroups(Name.Variable, Whitespace, Operator, Whitespace),
                 'slashstartsregex'),
             (r'(@[$a-zA-Z_][\w.\-:$]*)(\s*)([:=])(\s+)',
@@ -1074,7 +1078,9 @@ class CoffeeScriptLexer(RegexLexer):
              r'decodeURIComponent|encodeURI|encodeURIComponent|'
              r'eval|isFinite|isNaN|parseFloat|parseInt|document|window|globalThis|Symbol)\b',
              Name.Builtin),
-            (r'([$a-zA-Z_][\w.:$]*)(\s*)([:=])(\s+)',
+            # the length of the name is bounded, since the rule is tried again
+            # from each position of a long run of name characters
+            (r'([$a-zA-Z_][\w.:$]{0,100})(\s*)([:=])(\s+)',
                 bygroups(Name.Variable, Whitespace, Operator, Whitespace),
                 'slashstartsregex'),
             (r'(@[$a-zA-Z_][\w.:$]*)(\s*)([:=])(\s+)',

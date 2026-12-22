@@ -65,7 +65,9 @@ class NixLexer(RegexLexer):
             (r'-?[0-9]+', Number.Integer),
 
             # paths
-            (r'[\w.+-]*(\/[\w.+-]+)+', Literal),
+            # the part before the first slash is bounded, since the rule is
+            # tried again from each position of a long word
+            (r'[\w.+-]{0,100}(\/[\w.+-]+)+', Literal),
             (r'~(\/[\w.+-]+)+', Literal),
             (r'\<[\w.+-]+(\/[\w.+-]+)*\>', Literal),
 
@@ -86,7 +88,9 @@ class NixLexer(RegexLexer):
             (r"''", String.Multiline, 'multiline'),
 
             # urls
-            (r'[a-zA-Z][a-zA-Z0-9\+\-\.]*\:[\w%/?:@&=+$,\\.!~*\'-]+', Literal),
+            # the scheme is bounded, since the rule is tried again from each
+            # position of a long word
+            (r'[a-zA-Z][a-zA-Z0-9\+\-\.]{0,100}\:[\w%/?:@&=+$,\\.!~*\'-]+', Literal),
 
             # names of variables
             (r'[\w-]+(?=\s*=)', String.Symbol),

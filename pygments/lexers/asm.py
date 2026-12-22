@@ -15,7 +15,7 @@ from pygments.lexer import RegexLexer, include, bygroups, using, words, \
 from pygments.lexers.c_cpp import CppLexer, CLexer
 from pygments.lexers.d import DLexer
 from pygments.token import Text, Name, Number, String, Comment, Punctuation, \
-    Other, Keyword, Operator, Whitespace
+    Other, Keyword, Operator, Whitespace, Error
 
 __all__ = ['GasLexer', 'ObjdumpLexer', 'DObjdumpLexer', 'CppObjdumpLexer',
            'CObjdumpLexer', 'HsailLexer', 'LlvmLexer', 'LlvmMirBodyLexer',
@@ -370,7 +370,9 @@ class LlvmLexer(RegexLexer):
     #: optional Comment or Whitespace
     string = r'"[^"]*?"'
     identifier = r'([-a-zA-Z$._][\w\-$.]*|' + string + ')'
-    block_label = r'(' + identifier + r'|(\d+))'
+    # the label is bounded, since its rule is tried again from each position of
+    # a long word
+    block_label = r'(([-a-zA-Z$._][\w\-$.]{0,100}|' + string + r')|(\d+))'
 
     tokens = {
         'root': [
@@ -393,7 +395,11 @@ class LlvmLexer(RegexLexer):
             (r'0[xX][KLMHR]?[a-fA-F0-9]+', Number),
             (r'-?\d+(?:[.]\d+)?(?:[eE][-+]?\d+(?:[.]\d+)?)?', Number),
 
-            (r'[=<>{}\[\]()*.,!]|x\b', Punctuation)
+            (r'[=<>{}\[\]()*.,!]|x\b', Punctuation),
+
+            # a word that no rule accepts: take all of it at once, since the
+            # label rule scans the whole word each time it fails
+            (r'[-a-zA-Z$._][\w\-$.]*', Error),
         ],
         'whitespace': [
             (r'\s+', Whitespace),
@@ -931,7 +937,9 @@ class Ca65Lexer(RegexLexer):
         'root': [
             (r';.*', Comment.Single),
             (r'\s+', Whitespace),
-            (r'[a-z_.@$][\w.@$]*:', Name.Label),
+            # the label is bounded, since the rule is tried again from each
+            # position of a long word
+            (r'[a-z_.@$][\w.@$]{0,100}:', Name.Label),
             (r'((ld|st)[axy]|(in|de)[cxy]|asl|lsr|ro[lr]|adc|sbc|cmp|cp[xy]'
              r'|cl[cvdi]|se[cdi]|jmp|jsr|bne|beq|bpl|bmi|bvc|bvs|bcc|bcs'
              r'|p[lh][ap]|rt[is]|brk|nop|ta[xy]|t[xy]a|txs|tsx|and|ora|eor'
@@ -1009,7 +1017,10 @@ class Dasm16Lexer(RegexLexer):
             (identifier + ':', Name.Label),
             (instruction, Name.Function, 'instruction-args'),
             (r'\.' + identifier, Name.Function, 'data-args'),
-            (r'[\r\n]+', Whitespace)
+            (r'[\r\n]+', Whitespace),
+            # a word that no rule accepts: take all of it at once, since the
+            # label rules scan the whole word each time they fail
+            (char + '+', Error),
         ],
 
         'numeric' : [

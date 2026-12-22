@@ -190,9 +190,11 @@ class LilyPondLexer(SchemeLexer):
 
             # Definition of a variable. Support assignments to alist keys
             # (myAlist.my-key.my-nested-key = \markup \spam \eggs).
+            # The lookahead comes first, so that it is not repeated for each
+            # length of the name.
             (r"""(?x)
+               (?= (?: [^\W\d] | - ) (?: [^\W\d] | [\-.] )* \s* = )
                (?: [^\W\d] | - )+
-               (?= (?: [^\W\d] | [\-.] )* \s* = )
               """, Token.Name.Lvalue),
 
             # Virtually everything can appear in markup mode, so we highlight

@@ -13,7 +13,7 @@ import re
 from pygments.lexers import guess_lexer, get_lexer_by_name
 from pygments.lexer import RegexLexer, bygroups, default, include
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
-    Number, Generic, Literal, Punctuation
+    Number, Generic, Literal, Punctuation, Error
 from pygments.util import ClassNotFound
 
 __all__ = ['IrcLogsLexer', 'TodotxtLexer', 'HttpLexer', 'GettextLexer',
@@ -184,6 +184,9 @@ class HttpLexer(RegexLexer):
              bygroups(Keyword.Reserved, Operator, Number, Text, Number, Text,
                       Name.Exception, Text),
              'headers'),
+            # a word that is not a method: take all of it at once, since the
+            # request line rule scans the whole word each time it fails
+            (r'[-_a-zA-Z]+', Error),
         ],
         'headers': [
             (r'([^\s:]+)( *)(:)( *)([^\r\n]*)(\r?\n|\Z)', header_callback),

@@ -13,7 +13,7 @@ import re
 from pygments.lexer import Lexer, RegexLexer, include, bygroups, \
     do_insertions, using
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
-    Punctuation, Whitespace
+    Punctuation, Whitespace, Error
 from pygments.lexers.shell import BashLexer
 
 __all__ = ['MakefileLexer', 'BaseMakefileLexer', 'CMakeLexer']
@@ -103,6 +103,9 @@ class BaseMakefileLexer(RegexLexer):
              'block-header'),
             # expansions
             (r'\$\(', Keyword, 'expansion'),
+            # Text up to a colon that no rule accepts: take all of it at once,
+            # since the rules above scan the rest of the line each time they fail.
+            (r'[^\n:]+', Error),
         ],
         'expansion': [
             (r'[^\w$().-]+', Text),

@@ -200,6 +200,9 @@ class RegeditLexer(RegexLexer):
             (r'(.*?)([ \t]*)(=)([ \t]*)',
              bygroups(Name.Attribute, Whitespace, Operator, Whitespace),
              'value'),
+            # No '=' in the rest of the line: take it up to a comment at once,
+            # since the rule above scans the whole line each time it fails.
+            (r'[^\n;#]+', Error),
         ],
         'value': [
             (r'-', Operator, '#pop'),  # delete value
@@ -394,11 +397,15 @@ class Cfengine3Lexer(RegexLexer):
             (r'(")([^"]+)(")(\s+)(string|slist|int|real)(\s*)(=>)(\s*)',
              bygroups(Punctuation, Name.Variable, Punctuation,
                       Whitespace, Keyword.Type, Whitespace, Operator, Whitespace)),
-            (r'(\S+)(\s*)(=>)(\s*)',
+            # the length of the name is bounded, since the rule is tried again
+            # from each position of a long word
+            (r'(\S{1,100})(\s*)(=>)(\s*)',
              bygroups(Keyword.Reserved, Whitespace, Operator, Text)),
             (r'"', String, 'string'),
             (r'(\w+)(\()', bygroups(Name.Function, Punctuation)),
-            (r'([\w.!&|()]+)(::)', bygroups(Name.Class, Punctuation)),
+            # the class expression is bounded, since the rule is tried again
+            # from each position of a long word
+            (r'([\w.!&|()]{1,200})(::)', bygroups(Name.Class, Punctuation)),
             (r'(\w+)(:)', bygroups(Keyword.Declaration, Punctuation)),
             (r'@[{(][^)}]+[})]', Name.Variable),
             (r'[(){},;]', Punctuation),
@@ -826,6 +833,9 @@ class TerraformLexer(ExtendedRegexLexer):
             include('identifier'),
             include('punctuation'),
             (r'[0-9]+', Number),
+            # A word that no rule accepts: take all of it at once, since the
+            # rules of the 'basic' state scan the whole word each time they fail.
+            (r'[0-9a-zA-Z_-]+', Error),
         ],
         'basic': [
             (r'\s*/\*', Comment.Multiline, 'comment'),
