@@ -683,7 +683,7 @@ class DockerLexer(RegexLexer):
                 bygroups(Keyword, Whitespace, using(BashLexer))),
             # No leading `\s*` here: `(\s+)` already consumes all whitespace, and a
             # second whitespace matcher would allow quadratic+ backtracking.
-            (r'(VOLUME|ENTRYPOINT|CMD|SHELL)(\s+)((?:\\\s*)?)(\[.*?\])',
+            (r'(VOLUME|ENTRYPOINT|CMD|SHELL)(\s+)((?:\\\s*)?)(\[.*\])',
                 bygroups(Keyword, Whitespace, using(BashLexer), using(JsonLexer))),
             (rf'(LABEL|ENV|ARG)(\s+)(({_lb}\w+=\w+{_lb})*)',
                 bygroups(Keyword, Whitespace, using(BashLexer))),
