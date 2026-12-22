@@ -65,6 +65,8 @@ Version 2.21.1
     many ``<`` (reported by mohammedix88)
   * Fancy, Registry: Fix exponential regex backtracking on unterminated
     strings and regexes containing many backslashes (reported by Mucahic)
+  * Minecraft schema: Fix infinite loop on lines starting with ``<!--``
+    (reported by zhangyan8216)
 
 - Fixed bugs:
 
