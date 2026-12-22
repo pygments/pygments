@@ -246,20 +246,22 @@ class RstLexer(RegexLexer):
              bygroups(String.Escape, Text, String, String, Text, String)),
             include('inline'),
         ],
+        # The searches for the end of an inline construct are bounded, since
+        # each opener that is never closed repeats them.
         'inline': [
             (r'\\.', Text),  # escape
             (r'``', String, 'literal'),  # code
-            (r'(`.+?)(<.+?>)(`__?)',  # reference with inline target
+            (r'(`.{1,500}?)(<[^>\n]{1,500}>)(`__?)',  # reference with inline target
              bygroups(String, String.Interpol, String)),
-            (r'`.+?`__?', String),  # reference
-            (r'(`.+?`)(:[a-zA-Z0-9:.+-]+?:)?',
+            (r'`.{1,500}?`__?', String),  # reference
+            (r'(`.{1,500}?`)(:[a-zA-Z0-9:.+-]{1,50}?:)?',
              bygroups(Name.Variable, Name.Attribute)),  # role
-            (r'(:[a-zA-Z0-9:.+-]+?:)(`.+?`)',
+            (r'(:[a-zA-Z0-9:.+-]{1,50}?:)(`.{1,500}?`)',
              bygroups(Name.Attribute, Name.Variable)),  # role (content first)
-            (r'\*\*.+?\*\*', Generic.Strong),  # Strong emphasis
-            (r'\*.+?\*', Generic.Emph),  # Emphasis
-            (r'\[.*?\]_', String),  # Footnote or citation
-            (r'<.+?>', Name.Tag),   # Hyperlink
+            (r'\*\*.{1,500}?\*\*', Generic.Strong),  # Strong emphasis
+            (r'\*.{1,500}?\*', Generic.Emph),  # Emphasis
+            (r'\[.{0,500}?\]_', String),  # Footnote or citation
+            (r'<.{1,500}?>', Name.Tag),   # Hyperlink
             (r'[^\\\n\[*`:]+', Text),
             (r'.', Text),
         ],

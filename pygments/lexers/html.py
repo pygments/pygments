@@ -43,10 +43,12 @@ class HtmlLexer(RegexLexer):
         'root': [
             ('[^<&]+', Text),
             (r'&\S*?;', Name.Entity),
-            (r'\<\!\[CDATA\[.*?\]\]\>', Comment.Preproc),
-            (r'<!--.*?-->', Comment.Multiline),
-            (r'<\?.*?\?>', Comment.Preproc),
-            ('<![^>]*>', Comment.Preproc),
+            # An unclosed construct extends to the end of the text, so the
+            # search for its end is not repeated for each following opener.
+            (r'\<\!\[CDATA\[.*?(?:\]\]\>|\Z)', Comment.Preproc),
+            (r'<!--.*?(?:-->|\Z)', Comment.Multiline),
+            (r'<\?.*?(?:\?>|\Z)', Comment.Preproc),
+            (r'<![^>]*(?:>|\Z)', Comment.Preproc),
             (r'(<)(\s*)(script)(\s*)',
              bygroups(Punctuation, Text, Name.Tag, Text),
              ('script-content', 'tag')),
@@ -213,10 +215,12 @@ class XmlLexer(RegexLexer):
             (r'[^<&\s]+', Text),
             (r'[^<&\S]+', Whitespace),
             (r'&\S*?;', Name.Entity),
-            (r'\<\!\[CDATA\[.*?\]\]\>', Comment.Preproc),
-            (r'<!--.*?-->', Comment.Multiline),
-            (r'<\?.*?\?>', Comment.Preproc),
-            ('<![^>]*>', Comment.Preproc),
+            # An unclosed construct extends to the end of the text, so the
+            # search for its end is not repeated for each following opener.
+            (r'\<\!\[CDATA\[.*?(?:\]\]\>|\Z)', Comment.Preproc),
+            (r'<!--.*?(?:-->|\Z)', Comment.Multiline),
+            (r'<\?.*?(?:\?>|\Z)', Comment.Preproc),
+            (r'<![^>]*(?:>|\Z)', Comment.Preproc),
             (r'<\s*[\w:.-]+', Name.Tag, 'tag'),
             (r'<\s*/\s*[\w:.-]+\s*>', Name.Tag),
         ],

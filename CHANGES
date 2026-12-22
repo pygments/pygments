@@ -71,6 +71,10 @@ Version 2.21.1
     aweiaaaaa)
   * Csound document: Fix quadratic running time on sections without a closing
     tag (reported by aweiaaaaa)
+  * HTML, XML, reStructuredText: Fix quadratic running time on many unclosed
+    comments, CDATA sections, processing instructions and inline constructs;
+    an unclosed comment now extends to the end of the text (reported by
+    VadimToptunov)
 
 - Fixed bugs:
 
