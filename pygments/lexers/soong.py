@@ -9,7 +9,7 @@
 """
 
 from pygments.lexer import RegexLexer, bygroups, include
-from pygments.token import Comment, Name, Number, Operator, Punctuation, \
+from pygments.token import Comment, Error, Name, Number, Operator, Punctuation, \
         String, Whitespace
 
 __all__ = ['SoongLexer']
@@ -36,6 +36,10 @@ class SoongLexer(RegexLexer):
             # Everything else
             include('comments'),
             (r'\s+', Whitespace),  # newlines okay
+
+            # A word that none of the rules above accepted: consume all of it at
+            # once, or they would fail on every position of a long word again.
+            (r'\w+', Error),
         ],
         'assign-rhs': [
             include('expr'),

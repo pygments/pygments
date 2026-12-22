@@ -26,6 +26,8 @@ Version 2.21.1
     containing many backslashes (reported by BM2591)
   * TADS 3: Fix exponential regex backtracking on line comments containing many
     backslashes (reported by g4lb)
+  * Soong: Fix quadratic running time on long words that are not part of a
+    statement (reported by Epsilon0xCell)
 
 - Fixed bugs:
 
