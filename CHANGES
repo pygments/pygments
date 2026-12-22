@@ -19,6 +19,9 @@ Version 2.21.1
     webinstudio-plugins)
   * Wikitext: Fix infinite loop on ``<syntaxhighlight>``, ``<source>`` and
     ``<score>`` tags without a closing ``>`` (reported by vanschelven)
+  * C#, Java, Groovy, Gosu, Ceylon, Xtend, Sarl, Tea, Nemerle, X++, Thrift: Fix
+    quadratic running time of method detection on many lines of identifiers
+    (reported by g4lb)
 
 - Fixed bugs:
 
