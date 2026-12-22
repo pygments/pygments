@@ -94,9 +94,13 @@ Version 2.21.1
   * PHP: Fix quadratic running time on unterminated heredocs, which now extend
     to the end of the text, and on heredocs with many blank lines; the closing
     label may be followed by punctuation (#3594, #3611)
+  * Batch: Fix exponential regex backtracking on many caret escapes in an ``if``
+    operand (#3274, #3275, reported by ekanshul)
 
 - Fixed bugs:
 
+  * Batch: Recognize variable expansions with substring or replacement syntax
+    (``%var:~0,1%``) inside a token (#3274, #3275)
   * Docker: Fix closing brackets inside JSON string arguments of ``CMD`` and
     similar instructions (#3629)
   * Urbiscript: Fix crash on binary blobs whose size exceeds the remaining
