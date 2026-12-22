@@ -11,6 +11,10 @@ Version 2.22.0
 
   * Text with comments (#3113)
 
+- Use a module-level ``__getattr__`` for the lazy lexer and formatter modules,
+  so that static type checkers understand them (#2962, #3260, reported by
+  adamchainz)
+
 
 Version 2.21.1
 --------------
