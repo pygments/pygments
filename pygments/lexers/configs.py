@@ -142,15 +142,16 @@ class SystemdLexer(RegexLexer):
             (r'^[ \t]*\n', Whitespace),
             (r'^([;#].*)(\n)', bygroups(Comment.Single, Whitespace)),
             (r'(\[[^\]\n]+\])(\n)', bygroups(Keyword, Whitespace)),
-            # The lookahead rejects a line without '=' at once; the key (with
-            # any blanks before the '=') ends exactly at the '=', and a value
-            # does not start with whitespace, which is the preceding group's.
-            (r'(?=[^=\n]*=)([^=\n]+)(=)([ \t]*)((?:[^\n \t][^\n]*)?)(\\)(\n)',
-             bygroups(Name.Attribute, Operator, Whitespace, String,
+            (r'[ \t]+', Whitespace),
+            # A key has no whitespace, and a value does not start with any,
+            # which is the preceding group's.
+            (r'([^=\s]+)([ \t]*)(=)([ \t]*)((?:[^\n \t][^\n]*)?)(\\)(\n)',
+             bygroups(Name.Attribute, Whitespace, Operator, Whitespace, String,
                       Text, Whitespace),
              "value"),
-            (r'(?=[^=\n]*=)([^=\n]+)(=)([ \t]*)((?:[^\n \t][^\n]*)?)(\n)',
-             bygroups(Name.Attribute, Operator, Whitespace, String, Whitespace)),
+            (r'([^=\s]+)([ \t]*)(=)([ \t]*)((?:[^\n \t][^\n]*)?)(\n)',
+             bygroups(Name.Attribute, Whitespace, Operator, Whitespace, String,
+                      Whitespace)),
             # a line that is not an assignment
             (r'[^\n]+', Error),
         ],

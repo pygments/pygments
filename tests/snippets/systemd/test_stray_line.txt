@@ -15,10 +15,12 @@ Exec=/bin/x \
 'A service'   Literal.String
 '\n'          Text.Whitespace
 
-'                              not an assignment                              ' Error
+'                              ' Text.Whitespace
+'not an assignment                              ' Error
 '\n'          Text.Whitespace
 
-'Key '        Name.Attribute
+'Key'         Name.Attribute
+' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
 'value'       Literal.String
