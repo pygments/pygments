@@ -24,6 +24,8 @@ Version 2.21.1
     or whitespace (reported by g4lb)
   * Kuin: Fix exponential regex backtracking on unterminated character literals
     containing many backslashes (reported by BM2591)
+  * TADS 3: Fix exponential regex backtracking on line comments containing many
+    backslashes (reported by g4lb)
 
 - Fixed bugs:
 

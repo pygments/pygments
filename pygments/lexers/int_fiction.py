@@ -767,7 +767,9 @@ class Tads3Lexer(RegexLexer):
 
     flags = re.DOTALL | re.MULTILINE
 
-    _comment_single = r'(?://(?:[^\\\n]|\\+[\w\W])*$)'
+    # A run of backslashes is only matched together with the character that
+    # ends it (so the run can't be split in several ways), or at the very end.
+    _comment_single = r'(?://(?:[^\\\n]|\\+[^\\])*(?:\\{2,})?$)'
     _comment_multiline = r'(?:/\*(?:[^*]|\*(?!/))*\*/)'
     _escape = (r'(?:\\(?:[\n\\<>"\'^v bnrt]|u[\da-fA-F]{,4}|x[\da-fA-F]{,2}|'
                r'[0-3]?[0-7]{1,2}))')
