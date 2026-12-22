@@ -55,6 +55,8 @@ Version 2.21.1
     LLVM, OCaml, Bash Session and Luau (reported by redyank)
   * Devicetree: Fix quadratic running time on long node names and on long
     lists of comma-separated names (reported by aweiaaaaa)
+  * Smarty: Fix quadratic running time of lexer detection on many
+    unterminated ``{if}`` or ``{foreach}`` tags (reported by acorn421)
 
 - Fixed bugs:
 

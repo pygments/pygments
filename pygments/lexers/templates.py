@@ -191,13 +191,13 @@ class SmartyLexer(RegexLexer):
 
     def analyse_text(text):
         rv = 0.0
-        if re.search(r'\{if\s+.*?\}.*?\{/if\}', text):
+        if re.search(r'\{if\s+[^{}]*\}', text) and '{/if}' in text:
             rv += 0.15
-        if re.search(r'\{include\s+file=.*?\}', text):
+        if re.search(r'\{include\s+file=[^{}]*\}', text):
             rv += 0.15
-        if re.search(r'\{foreach\s+.*?\}.*?\{/foreach\}', text):
+        if re.search(r'\{foreach\s+[^{}]*\}', text) and '{/foreach}' in text:
             rv += 0.15
-        if re.search(r'\{\$.*?\}', text):
+        if re.search(r'\{\$[^{}]*\}', text):
             rv += 0.01
         return rv
 

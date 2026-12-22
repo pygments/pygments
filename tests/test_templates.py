@@ -1,7 +1,7 @@
 import pytest
 
 from pygments.lexers.templates import JavascriptDjangoLexer, MasonLexer, \
-    SqlJinjaLexer, VelocityLexer
+    SmartyLexer, SqlJinjaLexer, VelocityLexer
 
 from pygments.token import Comment
 
@@ -21,6 +21,10 @@ def lexerVelocity():
 @pytest.fixture(scope='module')
 def lexerSqlJinja():
     yield SqlJinjaLexer()
+
+@pytest.fixture(scope='module')
+def lexerSmarty():
+    yield SmartyLexer()
 
 def test_do_not_mistake_JSDoc_for_django_comment(lexer):
     """
@@ -128,3 +132,14 @@ def test_sql_jinja_dbt_macro(lexerSqlJinja):
     """
     res = lexerSqlJinja.analyse_text(text)
     assert res == 0.15
+
+
+def test_smarty_if_block(lexerSmarty):
+    res = lexerSmarty.analyse_text('{if $a}body{/if}')
+    assert res == 0.15
+
+
+def test_smarty_unterminated_blocks_are_fast(lexerSmarty):
+    # many opening tags without a closing tag used to take quadratic time
+    assert lexerSmarty.analyse_text('{if aaaaaaaaaa}' * 100000) == 0.0
+    assert lexerSmarty.analyse_text('{foreach x}' * 100000) == 0.0
