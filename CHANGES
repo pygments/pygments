@@ -59,6 +59,7 @@ Version 2.21.1
   * AutoHotkey: Fix indented ``*/`` not ending a block comment, and hotkeys
     not being recognized after a non-blank line; indentation is now lexed as
     whitespace
+  * Java: Fix indented ``default:`` and labels not being recognized
 
 
 Version 2.21.0

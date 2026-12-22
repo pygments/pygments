@@ -81,7 +81,7 @@ class CSharpLexer(RegexLexer):
                  r'(\s*)(\()',                               # signature start
                  bygroups(Whitespace, using(this), Name.Function, Whitespace,
                           Punctuation)),
-                (r'^(\s{0,128})(\[.*?\])', bygroups(Whitespace, Name.Attribute)),
+                (r'^([^\S\n]*)(\[.*?\])', bygroups(Whitespace, Name.Attribute)),
                 (r'[^\S\n]+', Whitespace),
                 (r'(\\)(\n)', bygroups(Text, Whitespace)),  # line continuation
                 (r'//.*?\n', Comment.Single),
@@ -231,7 +231,7 @@ class NemerleLexer(RegexLexer):
                  r'(\s*)(\()',                               # signature start
                  bygroups(Whitespace, using(this), Name.Function, Whitespace, \
                           Punctuation)),
-                (r'^(\s{0,128})(\[.*?\])', bygroups(Whitespace, Name.Attribute)),
+                (r'^([^\S\n]*)(\[.*?\])', bygroups(Whitespace, Name.Attribute)),
                 (r'[^\S\n]+', Whitespace),
                 (r'(\\)(\n)', bygroups(Text, Whitespace)),  # line continuation
                 (r'//.*?\n', Comment.Single),
@@ -845,7 +845,7 @@ class XppLexer(RegexLexer):
                 r'(\s*)(\()',                               # signature start
                 bygroups(Whitespace, using(this), Name.Function, Whitespace,
                         Punctuation)),
-            (r'^(\s{0,128})(\[)([^\n]*?)(\])', bygroups(Whitespace, Name.Attribute, Name.Variable.Class, Name.Attribute)),
+            (r'^([^\S\n]*)(\[)([^\n]*?)(\])', bygroups(Whitespace, Name.Attribute, Name.Variable.Class, Name.Attribute)),
             (r'[^\S\n]+', Whitespace),
             (r'(\\)(\n)', bygroups(Text, Whitespace)),  # line continuation
             (r'//[^\n]*?\n', Comment.Single),
