@@ -23,6 +23,10 @@ Version 2.22.0
   * ca65: Fix detection of ca65 assembly in ``*.s`` files; the analyser took a
     stray ``self`` argument and always scored 0 (#3595, #3605, reported by
     eseifert)
+  * AMPL, Elpi, Erlang, F#, Func, JSLT, Jsonnet, Mosel, Nit, Opa, Rocq, Scheme,
+    WebAssembly, Zeek: Fix number literals. An unescaped ``.`` in the number
+    rules matched any character, and in several lexers the rule for floats
+    was never reached because the rule for integers came first
 
 
 Version 2.21.1

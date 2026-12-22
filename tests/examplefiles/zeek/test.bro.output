@@ -1250,7 +1250,7 @@
 ' '           Text.Whitespace
 '<'           Operator
 ' '           Text.Whitespace
-'20000000'    Literal.Number
+'20000000'    Literal.Number.Float
 ' '           Text.Whitespace
 ')'           Punctuation
 ' \n\t\t'     Text.Whitespace
@@ -1717,7 +1717,7 @@
 '>'           Operator
 '='           Operator
 ' '           Text.Whitespace
-'200000000'   Literal.Number
+'200000000'   Literal.Number.Float
 ' '           Text.Whitespace
 ')'           Punctuation
 ' \n\t\t'     Text.Whitespace

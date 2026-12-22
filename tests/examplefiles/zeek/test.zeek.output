@@ -751,7 +751,7 @@
 '"'           Literal.String
 ','           Punctuation
 ' '           Text.Whitespace
-'3.14159'     Literal.Number
+'3.14159'     Literal.Number.Float
 ','           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -1094,7 +1094,7 @@
 '  '          Text.Whitespace
 'print'       Keyword
 ' '           Text.Whitespace
-'3.14159'     Literal.Number
+'3.14159'     Literal.Number.Float
 ';'           Punctuation
 '\n'          Text.Whitespace
 

@@ -139,7 +139,7 @@ class SchemeLexer(RegexLexer):
               )
             '''
 
-        naninf = r'(nan.0|inf.0)'
+        naninf = r'(nan\.0|inf\.0)'
 
         real = rf'''
           (

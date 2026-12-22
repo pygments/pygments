@@ -56,7 +56,7 @@ class JsonnetLexer(RegexLexer):
             (r'"', String, 'doublestring'),
             (r'\|\|\|([\s\S])*\|\|\|', String),
             # Jsonnet has no integers, only an IEEE754 64-bit float
-            (r'[+-]?[0-9]+(.[0-9])?', Number.Float),
+            (r'[+-]?[0-9]+(\.[0-9]+)?', Number.Float),
             (r'[!$~+\-&|^=<>*/%:]', Operator),
             (r'\{', Punctuation, 'object'),
             (r'\[', Punctuation, 'array'),

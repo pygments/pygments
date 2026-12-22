@@ -293,10 +293,10 @@ class ZeekLexer(RegexLexer):
             (r'\d{1,5}/(udp|tcp|icmp|unknown)\b', Number),
 
             # IPv4 Address
-            (r'(\d{1,3}.){3}(\d{1,3})\b', Number),
+            (r'(\d{1,3}\.){3}(\d{1,3})\b', Number),
 
             # IPv6 Address
-            (r'\[([0-9a-fA-F]{0,4}:){2,7}([0-9a-fA-F]{0,4})?((\d{1,3}.){3}(\d{1,3}))?\]', Number),
+            (r'\[([0-9a-fA-F]{0,4}:){2,7}([0-9a-fA-F]{0,4})?((\d{1,3}\.){3}(\d{1,3}))?\]', Number),
 
             # Numeric
             (r'0[xX]' + _hex + r'+\b', Number.Hex),

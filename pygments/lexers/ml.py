@@ -503,7 +503,7 @@ class OpaLexer(RegexLexer):
             (r'@' + ident_re + r'\b', Name.Builtin.Pseudo),
 
             # number literals
-            (r'-?.[\d]+([eE][+\-]?\d+)', Number.Float),
+            (r'-?\.[\d]+([eE][+\-]?\d+)', Number.Float),
             (r'-?\d+\.\d*([eE][+\-]?\d+)', Number.Float),
             (r'-?\d+[eE][+\-]?\d+', Number.Float),
             (r'0[xX][\da-fA-F]+', Number.Hex),

@@ -34,8 +34,9 @@ class JSLTLexer(RegexLexer):
         'root': [
             (r'[\t\n\f\r ]+', Whitespace),
             (r'//.*(\n|\Z)', Comment.Single),
+            (r'-?(0|[1-9][0-9]*)(\.[0-9]+([Ee][+-]?[0-9]+)?|[Ee][+-]?[0-9]+)',
+             Number.Float),
             (r'-?(0|[1-9][0-9]*)', Number.Integer),
-            (r'-?(0|[1-9][0-9]*)(.[0-9]+a)?([Ee][+-]?[0-9]+)', Number.Float),
             (r'"([^"\\]|\\.)*"', String.Double),
             (r'[(),:\[\]{}]', Punctuation),
             (r'(!=|[<=>]=?)', Operator),
