@@ -302,8 +302,7 @@
 ' '           Text.Whitespace
 '{'           Punctuation
 '"'           Literal.String
-'R'           Literal.String
-'O'           Literal.String
+'RO'          Literal.String
 '"'           Literal.String
 '}'           Punctuation
 ' '           Text.Whitespace
@@ -327,17 +326,7 @@
 
 '\t\t\t'      Text.Whitespace
 '/'           Literal.String.Regex
-'^'           Literal.String.Regex
-'d'           Literal.String.Regex
-'?'           Literal.String.Regex
-'n'           Literal.String.Regex
-'s'           Literal.String.Regex
-'['           Literal.String.Regex
-'0'           Literal.String.Regex
-'-'           Literal.String.Regex
-'9'           Literal.String.Regex
-']'           Literal.String.Regex
-'*'           Literal.String.Regex
+'^d?ns[0-9]*' Literal.String.Regex
 '\\.'         Literal.String.Escape
 '/'           Literal.String.Regex
 ' '           Text.Whitespace
@@ -346,17 +335,7 @@
 
 '\t\t\t'      Text.Whitespace
 '/'           Literal.String.Regex
-'^'           Literal.String.Regex
-'s'           Literal.String.Regex
-'m'           Literal.String.Regex
-'t'           Literal.String.Regex
-'p'           Literal.String.Regex
-'['           Literal.String.Regex
-'0'           Literal.String.Regex
-'-'           Literal.String.Regex
-'9'           Literal.String.Regex
-']'           Literal.String.Regex
-'*'           Literal.String.Regex
+'^smtp[0-9]*' Literal.String.Regex
 '\\.'         Literal.String.Escape
 '/'           Literal.String.Regex
 ' '           Text.Whitespace
@@ -365,17 +344,7 @@
 
 '\t\t\t'      Text.Whitespace
 '/'           Literal.String.Regex
-'^'           Literal.String.Regex
-'m'           Literal.String.Regex
-'a'           Literal.String.Regex
-'i'           Literal.String.Regex
-'l'           Literal.String.Regex
-'['           Literal.String.Regex
-'0'           Literal.String.Regex
-'-'           Literal.String.Regex
-'9'           Literal.String.Regex
-']'           Literal.String.Regex
-'*'           Literal.String.Regex
+'^mail[0-9]*' Literal.String.Regex
 '\\.'         Literal.String.Escape
 '/'           Literal.String.Regex
 ' '           Text.Whitespace
@@ -384,16 +353,7 @@
 
 '\t\t\t'      Text.Whitespace
 '/'           Literal.String.Regex
-'^'           Literal.String.Regex
-'p'           Literal.String.Regex
-'o'           Literal.String.Regex
-'p'           Literal.String.Regex
-'['           Literal.String.Regex
-'0'           Literal.String.Regex
-'-'           Literal.String.Regex
-'9'           Literal.String.Regex
-']'           Literal.String.Regex
-'*'           Literal.String.Regex
+'^pop[0-9]*'  Literal.String.Regex
 '\\.'         Literal.String.Escape
 '/'           Literal.String.Regex
 '  '          Text.Whitespace
@@ -402,17 +362,7 @@
 
 '\t\t\t'      Text.Whitespace
 '/'           Literal.String.Regex
-'^'           Literal.String.Regex
-'i'           Literal.String.Regex
-'m'           Literal.String.Regex
-'a'           Literal.String.Regex
-'p'           Literal.String.Regex
-'['           Literal.String.Regex
-'0'           Literal.String.Regex
-'-'           Literal.String.Regex
-'9'           Literal.String.Regex
-']'           Literal.String.Regex
-'*'           Literal.String.Regex
+'^imap[0-9]*' Literal.String.Regex
 '\\.'         Literal.String.Escape
 '/'           Literal.String.Regex
 ' '           Text.Whitespace
@@ -421,16 +371,7 @@
 
 '\t\t\t'      Text.Whitespace
 '/'           Literal.String.Regex
-'^'           Literal.String.Regex
-'w'           Literal.String.Regex
-'w'           Literal.String.Regex
-'w'           Literal.String.Regex
-'['           Literal.String.Regex
-'0'           Literal.String.Regex
-'-'           Literal.String.Regex
-'9'           Literal.String.Regex
-']'           Literal.String.Regex
-'*'           Literal.String.Regex
+'^www[0-9]*'  Literal.String.Regex
 '\\.'         Literal.String.Escape
 '/'           Literal.String.Regex
 '  '          Text.Whitespace
@@ -439,16 +380,7 @@
 
 '\t\t\t'      Text.Whitespace
 '/'           Literal.String.Regex
-'^'           Literal.String.Regex
-'f'           Literal.String.Regex
-'t'           Literal.String.Regex
-'p'           Literal.String.Regex
-'['           Literal.String.Regex
-'0'           Literal.String.Regex
-'-'           Literal.String.Regex
-'9'           Literal.String.Regex
-']'           Literal.String.Regex
-'*'           Literal.String.Regex
+'^ftp[0-9]*'  Literal.String.Regex
 '\\.'         Literal.String.Escape
 '/'           Literal.String.Regex
 '  '          Text.Whitespace
@@ -609,26 +541,14 @@
 ' '           Text.Whitespace
 '['           Punctuation
 '"'           Literal.String
-'s'           Literal.String
-'s'           Literal.String
-'h'           Literal.String
+'ssh'         Literal.String
 '"'           Literal.String
 ']'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
 '"'           Literal.String
-'t'           Literal.String
-'c'           Literal.String
-'p'           Literal.String
-' '           Literal.String
-'p'           Literal.String
-'o'           Literal.String
-'r'           Literal.String
-'t'           Literal.String
-' '           Literal.String
-'2'           Literal.String
-'2'           Literal.String
+'tcp port 22' Literal.String
 '"'           Literal.String
 ' '           Text.Whitespace
 '}'           Punctuation
@@ -958,13 +878,7 @@
 '='           Operator
 ' '           Text.Whitespace
 '"'           Literal.String
-'f'           Literal.String
-'a'           Literal.String
-'i'           Literal.String
-'l'           Literal.String
-'u'           Literal.String
-'r'           Literal.String
-'e'           Literal.String
+'failure'     Literal.String
 '"'           Literal.String
 ';'           Punctuation
 '\n'          Text.Whitespace
@@ -988,17 +902,13 @@
 '?'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
-'t'           Literal.String
-'o'           Literal.String
+'to'          Literal.String
 '"'           Literal.String
 ' '           Text.Whitespace
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
-'f'           Literal.String
-'r'           Literal.String
-'o'           Literal.String
-'m'           Literal.String
+'from'        Literal.String
 '"'           Literal.String
 ';'           Punctuation
 '\n'          Text.Whitespace
@@ -1025,8 +935,7 @@
 '='           Operator
 ' '           Text.Whitespace
 '"'           Literal.String
-'t'           Literal.String
-'o'           Literal.String
+'to'          Literal.String
 '"'           Literal.String
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -1249,31 +1158,7 @@
 'fmt'         Name.Function
 '('           Punctuation
 '"'           Literal.String
-'S'           Literal.String
-'S'           Literal.String
-'H'           Literal.String
-' '           Literal.String
-'p'           Literal.String
-'a'           Literal.String
-'s'           Literal.String
-'s'           Literal.String
-'w'           Literal.String
-'o'           Literal.String
-'r'           Literal.String
-'d'           Literal.String
-' '           Literal.String
-'g'           Literal.String
-'u'           Literal.String
-'e'           Literal.String
-'s'           Literal.String
-'s'           Literal.String
-'i'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-' '           Literal.String
-'b'           Literal.String
-'y'           Literal.String
-' '           Literal.String
+'SSH password guessing by ' Literal.String
 '%s'          Literal.String.Escape
 '"'           Literal.String
 ','           Punctuation
@@ -1295,20 +1180,7 @@
 '('           Punctuation
 '"'           Literal.String
 '%d'          Literal.String.Escape
-' '           Literal.String
-'f'           Literal.String
-'a'           Literal.String
-'i'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
-'d'           Literal.String
-' '           Literal.String
-'l'           Literal.String
-'o'           Literal.String
-'g'           Literal.String
-'i'           Literal.String
-'n'           Literal.String
-'s'           Literal.String
+' failed logins' Literal.String
 '"'           Literal.String
 ','           Punctuation
 ' '           Text.Whitespace
@@ -1393,13 +1265,7 @@
 '='           Operator
 ' '           Text.Whitespace
 '"'           Literal.String
-'s'           Literal.String
-'u'           Literal.String
-'c'           Literal.String
-'c'           Literal.String
-'e'           Literal.String
-'s'           Literal.String
-'s'           Literal.String
+'success'     Literal.String
 '"'           Literal.String
 ';'           Punctuation
 '\n'          Text.Whitespace
@@ -1534,47 +1400,7 @@
 'fmt'         Name.Function
 '('           Punctuation
 '"'           Literal.String
-'S'           Literal.String
-'u'           Literal.String
-'c'           Literal.String
-'c'           Literal.String
-'e'           Literal.String
-'s'           Literal.String
-'s'           Literal.String
-'f'           Literal.String
-'u'           Literal.String
-'l'           Literal.String
-' '           Literal.String
-'S'           Literal.String
-'S'           Literal.String
-'H'           Literal.String
-' '           Literal.String
-'l'           Literal.String
-'o'           Literal.String
-'g'           Literal.String
-'i'           Literal.String
-'n'           Literal.String
-' '           Literal.String
-'b'           Literal.String
-'y'           Literal.String
-' '           Literal.String
-'p'           Literal.String
-'a'           Literal.String
-'s'           Literal.String
-'s'           Literal.String
-'w'           Literal.String
-'o'           Literal.String
-'r'           Literal.String
-'d'           Literal.String
-' '           Literal.String
-'g'           Literal.String
-'u'           Literal.String
-'e'           Literal.String
-'s'           Literal.String
-'s'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-' '           Literal.String
+'Successful SSH login by password guesser ' Literal.String
 '%s'          Literal.String.Escape
 '"'           Literal.String
 ','           Punctuation
@@ -1596,20 +1422,7 @@
 '('           Punctuation
 '"'           Literal.String
 '%d'          Literal.String.Escape
-' '           Literal.String
-'f'           Literal.String
-'a'           Literal.String
-'i'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
-'d'           Literal.String
-' '           Literal.String
-'l'           Literal.String
-'o'           Literal.String
-'g'           Literal.String
-'i'           Literal.String
-'n'           Literal.String
-'s'           Literal.String
+' failed logins' Literal.String
 '"'           Literal.String
 ','           Punctuation
 ' '           Text.Whitespace
@@ -1643,16 +1456,7 @@
 'fmt'         Name.Function
 '('           Punctuation
 '"'           Literal.String
-'S'           Literal.String
-'S'           Literal.String
-'H'           Literal.String
-' '           Literal.String
-'l'           Literal.String
-'o'           Literal.String
-'g'           Literal.String
-'i'           Literal.String
-'n'           Literal.String
-' '           Literal.String
+'SSH login '  Literal.String
 '%s'          Literal.String.Escape
 ' '           Literal.String
 '%s'          Literal.String.Escape
@@ -1670,31 +1474,9 @@
 '%f'          Literal.String.Escape
 ' '           Literal.String
 '%s'          Literal.String.Escape
-' '           Literal.String
-'('           Literal.String
-'t'           Literal.String
-'r'           Literal.String
-'i'           Literal.String
-'g'           Literal.String
-'g'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'e'           Literal.String
-'d'           Literal.String
-' '           Literal.String
-'w'           Literal.String
-'i'           Literal.String
-'t'           Literal.String
-'h'           Literal.String
-' '           Literal.String
+' (triggered with ' Literal.String
 '%d'          Literal.String.Escape
-' '           Literal.String
-'b'           Literal.String
-'y'           Literal.String
-'t'           Literal.String
-'e'           Literal.String
-'s'           Literal.String
-')'           Literal.String
+' bytes)'     Literal.String
 '"'           Literal.String
 ','           Punctuation
 '\n'          Text.Whitespace
@@ -1863,25 +1645,7 @@
 'fmt'         Name.Function
 '('           Punctuation
 '"'           Literal.String
-'S'           Literal.String
-'t'           Literal.String
-'r'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'l'           Literal.String
-'o'           Literal.String
-'g'           Literal.String
-'i'           Literal.String
-'n'           Literal.String
-' '           Literal.String
-'f'           Literal.String
-'r'           Literal.String
-'o'           Literal.String
-'m'           Literal.String
-' '           Literal.String
+'Strange login from ' Literal.String
 '%s'          Literal.String.Escape
 '"'           Literal.String
 ','           Punctuation
@@ -1984,75 +1748,7 @@
 'msg'         Name
 '='           Operator
 '"'           Literal.String
-'D'           Literal.String
-'u'           Literal.String
-'r'           Literal.String
-'i'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-' '           Literal.String
-'b'           Literal.String
-'y'           Literal.String
-'t'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'c'           Literal.String
-'o'           Literal.String
-'u'           Literal.String
-'n'           Literal.String
-'t'           Literal.String
-'i'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-' '           Literal.String
-'i'           Literal.String
-'n'           Literal.String
-' '           Literal.String
-'S'           Literal.String
-'S'           Literal.String
-'H'           Literal.String
-' '           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'a'           Literal.String
-'l'           Literal.String
-'y'           Literal.String
-'s'           Literal.String
-'i'           Literal.String
-'s'           Literal.String
-','           Literal.String
-' '           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-' '           Literal.String
-'o'           Literal.String
-'v'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'l'           Literal.String
-'y'           Literal.String
-' '           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'r'           Literal.String
-'g'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'l'           Literal.String
-'u'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'w'           Literal.String
-'a'           Literal.String
-'s'           Literal.String
-' '           Literal.String
-'s'           Literal.String
-'e'           Literal.String
-'e'           Literal.String
-'n'           Literal.String
-'.'           Literal.String
+'During byte counting in SSH analysis, an overly large value was seen.' Literal.String
 '"'           Literal.String
 ','           Punctuation
 '\n'          Text.Whitespace

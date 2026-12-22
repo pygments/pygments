@@ -421,6 +421,7 @@ class Cfengine3Lexer(RegexLexer):
             (r'\\.', String.Escape),
             (r'"', String, '#pop'),
             (r'\n', String),
+            (r'[^\n"$\\]+', String),
             (r'.', String),
         ],
         'interpol': [
@@ -879,7 +880,7 @@ class TerraformLexer(ExtendedRegexLexer):
             (r'[\[\]()\{\},.?:!=]', Punctuation),
         ],
         'comment': [
-            (r'[^*/]', Comment.Multiline),
+            (r'[^*/]+', Comment.Multiline),
             (r'/\*', Comment.Multiline, '#push'),
             (r'\*/', Comment.Multiline, '#pop'),
             (r'[*/]', Comment.Multiline)
@@ -1136,7 +1137,7 @@ class AugeasLexer(RegexLexer):
             (r'\/', String.Regex, '#pop'),
         ],
         'comment': [
-            (r'[^*)]', Comment.Multiline),
+            (r'[^*)]+', Comment.Multiline),
             (r'\(\*', Comment.Multiline, '#push'),
             (r'\*\)', Comment.Multiline, '#pop'),
             (r'[)*]', Comment.Multiline)

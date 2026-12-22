@@ -580,7 +580,7 @@ class LassoLexer(RegexLexer):
         'noprocess': [
             (r'\[/noprocess\]', Comment.Preproc, '#pop'),
             (r'\[', Other),
-            (r'[^[]', Other),
+            (r'[^[]+', Other),
         ],
         'squarebrackets': [
             (r'\]', Comment.Preproc, '#pop'),
@@ -1162,6 +1162,7 @@ class MaskLexer(RegexLexer):
         'string-base': [
             (r'\\.', String.Escape),
             (r'~\[', String.Interpol, 'interpolation'),
+            (r'[^\'"\\~]+', String.Single),
             (r'.', String.Single),
         ],
         'string-single': [
@@ -1423,8 +1424,8 @@ class EarlGreyLexer(RegexLexer):
              r'U[a-fA-F0-9]{8}|x[a-fA-F0-9]{2}|[0-7]{1,3})', String.Escape)
         ],
         'strings': [
-            (r'[^\\\'"]', String),
-            (r'[\'"\\]', String),
+            (r'[^\\\'"{]+', String),
+            (r'[\'"\\{]', String),
             (r'\n', String)  # All strings are multiline in EG
         ],
         'dqs': [

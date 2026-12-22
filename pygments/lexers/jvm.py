@@ -505,6 +505,7 @@ class GosuLexer(RegexLexer):
             (r'<%!--.*?--%>', Comment.Multiline),
             (r'(<%)|(<%=)', Operator, 'stringTemplate'),
             (r'\$\{', Operator, 'stringTemplateShorthand'),
+            (r'[^"$<\\]+', String),
             (r'.', String)
         ],
         'string': [
@@ -1082,7 +1083,7 @@ class CeylonLexer(RegexLexer):
              Name.Namespace, '#pop')
         ],
         'comment': [
-            (r'[^*/]', Comment.Multiline),
+            (r'[^*/]+', Comment.Multiline),
             (r'/\*', Comment.Multiline, '#push'),
             (r'\*/', Comment.Multiline, '#pop'),
             (r'[*/]', Comment.Multiline)
@@ -1309,6 +1310,7 @@ class XtendLexer(RegexLexer):
         'template': [
             (r"'''", String, '#pop'),
             (r'\u00AB', String, '#pop'),
+            (r"[^'«]+", String),
             (r'.', String)
         ],
     }

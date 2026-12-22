@@ -787,7 +787,7 @@ class EbnfLexer(RegexLexer):
             (r'\(\*', Comment.Multiline, 'comment'),
         ],
         'comment': [
-            (r'[^*)]', Comment.Multiline),
+            (r'[^*)]+', Comment.Multiline),
             include('comment_start'),
             (r'\*\)', Comment.Multiline, '#pop'),
             (r'[*)]', Comment.Multiline),

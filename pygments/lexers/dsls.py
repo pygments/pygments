@@ -338,12 +338,14 @@ class ZeekLexer(RegexLexer):
             (r'\\.', String.Escape),
             (r'%-?[0-9]*(\.[0-9]+)?[DTd-gsx]', String.Escape),
             (r'"', String, '#pop'),
+            (r'[^\n"%\\]+', String),
             (r'.', String),
         ],
 
         'regex': [
             (r'\\.', String.Escape),
             (r'/', String.Regex, '#pop'),
+            (r'[^\n/\\]+', String.Regex),
             (r'.', String.Regex),
         ],
     }

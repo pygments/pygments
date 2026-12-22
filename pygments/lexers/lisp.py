@@ -2376,6 +2376,7 @@ class ShenLexer(RegexLexer):
             (r'"', String, '#pop'),
             (r'c#\d{1,3};', String.Escape),
             (r'~[ARS%]', String.Interpol),
+            (r'[^"c~]+', String),
             (r'(?s).', String),
         ],
 

@@ -1482,7 +1482,7 @@ class EvoqueLexer(RegexLexer):
             (r'#', Other),
         ],
         'comment': [
-            (r'[^\]#]', Comment.Multiline),
+            (r'[^\]#]+', Comment.Multiline),
             (r'#\[', Comment.Multiline, '#push'),
             (r'\]#', Comment.Multiline, '#pop'),
             (r'[\]#]', Comment.Multiline)
@@ -2136,6 +2136,7 @@ class LiquidLexer(RegexLexer):
             (r'(\{%)(\s*)(endcomment)(\s*)(%\})',
              bygroups(Punctuation, Whitespace, Name.Tag, Whitespace,
                       Punctuation), ('#pop', '#pop')),
+            (r'[^\n{]+', Comment),
             (r'.', Comment)
         ],
 

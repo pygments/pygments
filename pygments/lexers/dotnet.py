@@ -305,7 +305,7 @@ class NemerleLexer(RegexLexer):
                 ('(' + cs_ident + r'|\.)+', Name.Namespace, '#pop')
             ],
             'splice-string': [
-                (r'[^"$]',  String),
+                (r'[^"$]+',  String),
                 (r'\$' + cs_ident, Name),
                 (r'(\$)(\()', bygroups(Name, Punctuation),
                  'splice-string-content'),
@@ -313,7 +313,7 @@ class NemerleLexer(RegexLexer):
                 (r'"',  String, '#pop')
             ],
             'splice-string2': [
-                (r'[^#<>$]',  String),
+                (r'[^#<>$]+',  String),
                 (r'\$' + cs_ident, Name),
                 (r'(\$)(\()', bygroups(Name, Punctuation),
                  'splice-string-content'),
@@ -321,7 +321,7 @@ class NemerleLexer(RegexLexer):
                 (r'#>',  String, '#pop')
             ],
             'recursive-string': [
-                (r'[^#<>]',  String),
+                (r'[^#<>]+',  String),
                 (r'<#',  String, '#push'),
                 (r'#>',  String, '#pop')
             ],
@@ -416,7 +416,7 @@ class BooLexer(RegexLexer):
         'comment': [
             ('/[*]', Comment.Multiline, '#push'),
             ('[*]/', Comment.Multiline, '#pop'),
-            ('[^/*]', Comment.Multiline),
+            ('[^/*]+', Comment.Multiline),
             ('[*/]', Comment.Multiline)
         ],
         'funcname': [

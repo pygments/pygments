@@ -126,6 +126,7 @@ class BaseMakefileLexer(RegexLexer):
             (r'\$\(', Keyword, 'expansion'),
             (r'[a-zA-Z_]+', Name),
             (r'\n', Whitespace, '#pop'),
+            (r'[^\n#$,A-Z\\_a-z|]+', Text),
             (r'.', Text),
         ],
     }

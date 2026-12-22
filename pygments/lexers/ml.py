@@ -59,7 +59,7 @@ class SMLLexer(RegexLexer):
     # multiple-character string.
     def stringy(whatkind):
         return [
-            (r'[^"\\]', whatkind),
+            (r'[^"\\]+', whatkind),
             (r'\\[\\"abtnvfr]', String.Escape),
             # Control-character notation is used for codes < 32,
             # where \^@ == \000
@@ -344,7 +344,7 @@ class SMLLexer(RegexLexer):
         ],
 
         'comment': [
-            (r'[^(*)]', Comment.Multiline),
+            (r'[^(*)]+', Comment.Multiline),
             (r'\(\*', Comment.Multiline, '#push'),
             (r'\*\)', Comment.Multiline, '#pop'),
             (r'[(*)]', Comment.Multiline),

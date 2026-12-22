@@ -63,6 +63,7 @@ class StataLexer(RegexLexer):
             (r'\*/\*', Comment.Multiline),
             (r'(\*/\s+\*(?!/)[^\n]*)|(\*/)', Comment.Multiline, '#pop'),
             # Match anything else as a character inside the comment
+            (r'[^*/]+', Comment.Multiline),
             (r'.', Comment.Multiline),
         ],
         'comments-star': [
@@ -78,6 +79,7 @@ class StataLexer(RegexLexer):
             (r'\n', Comment.Special, '#pop'),
             # A // breaks out of a comment for the rest of the line
             (r'//.*?(?=\n)', Comment.Single, '#pop'),
+            (r'[^\n/]+', Comment.Special),
             (r'.', Comment.Special),
         ],
         'comments-double-slash': [

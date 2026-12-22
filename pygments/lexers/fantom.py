@@ -80,6 +80,7 @@ class FantomLexer(RegexLexer):
             (r'\$\w+', String.Interpol),                     # Subst var
             (r'\$\{.*?\}', String.Interpol),                 # Subst expr
             (r'"', Punctuation, '#pop'),                     # Closing quot
+            (r'[^\n"$\\]+', String),
             (r'.', String)                                   # String content
         ],
         'insideUri': [  # TODO: remove copy/paste str/uri
@@ -89,6 +90,7 @@ class FantomLexer(RegexLexer):
             (r'\$\w+', String.Interpol),                     # Subst var
             (r'\$\{.*?\}', String.Interpol),                 # Subst expr
             (r'`', Punctuation, '#pop'),                     # Closing tick
+            (r'[^\n$\\`]+', String.Backtick),
             (r'.', String.Backtick)                          # URI content
         ],
         'protectionKeywords': [

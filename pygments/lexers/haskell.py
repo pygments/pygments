@@ -265,7 +265,7 @@ class IdrisLexer(RegexLexer):
         ],
         'character': [
             # Allows multi-chars, incorrectly.
-            (r"[^\\']", String.Char),
+            (r"[^\\']+", String.Char),
             (r"\\", String.Escape, 'escape'),
             ("'", String.Char, '#pop'),
         ],

@@ -182,32 +182,9 @@
 'CompilerErr' Text
 '('           Punctuation
 '"'           Punctuation
-'J'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-' '           Literal.String
-'p'           Literal.String
-'a'           Literal.String
-'c'           Literal.String
-'k'           Literal.String
-'a'           Literal.String
-'g'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-"'"           Literal.String
+"Java package '" Literal.String
 '$name'       Literal.String.Interpol
-"'"           Literal.String
-' '           Literal.String
-'n'           Literal.String
-'o'           Literal.String
-'t'           Literal.String
-' '           Literal.String
-'f'           Literal.String
-'o'           Literal.String
-'u'           Literal.String
-'n'           Literal.String
-'d'           Literal.String
+"' not found" Literal.String
 '"'           Punctuation
 ','           Text
 ' '           Text.Whitespace
@@ -389,10 +366,7 @@
 'method'      Name.Function
 '('           Punctuation
 '"'           Punctuation
-'m'           Literal.String
-'a'           Literal.String
-'k'           Literal.String
-'e'           Literal.String
+'make'        Literal.String
 '"'           Punctuation
 ')'           Punctuation
 '\n    '      Text.Whitespace
@@ -409,12 +383,7 @@
 'method'      Name.Function
 '('           Punctuation
 '"'           Punctuation
-'<'           Literal.String
-'i'           Literal.String
-'n'           Literal.String
-'i'           Literal.String
-'t'           Literal.String
-'>'           Literal.String
+'<init>'      Literal.String
 '"'           Punctuation
 ')'           Punctuation
 '\n\n    '    Text.Whitespace
@@ -563,49 +532,7 @@
 'err'         Text
 '('           Punctuation
 '"'           Punctuation
-'M'           Literal.String
-'u'           Literal.String
-'s'           Literal.String
-'t'           Literal.String
-' '           Literal.String
-'u'           Literal.String
-'s'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'s'           Literal.String
-'u'           Literal.String
-'p'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-' '           Literal.String
-'c'           Literal.String
-'o'           Literal.String
-'n'           Literal.String
-'s'           Literal.String
-'t'           Literal.String
-'r'           Literal.String
-'u'           Literal.String
-'c'           Literal.String
-'t'           Literal.String
-'o'           Literal.String
-'r'           Literal.String
-' '           Literal.String
-'c'           Literal.String
-'a'           Literal.String
-'l'           Literal.String
-'l'           Literal.String
-' '           Literal.String
-'i'           Literal.String
-'n'           Literal.String
-' '           Literal.String
-'J'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-' '           Literal.String
-'F'           Literal.String
-'F'           Literal.String
-'I'           Literal.String
+'Must use super constructor call in Java FFI' Literal.String
 '"'           Punctuation
 ','           Text
 ' '           Text.Whitespace
@@ -641,12 +568,7 @@
 'method'      Name.Function
 '('           Punctuation
 '"'           Punctuation
-'<'           Literal.String
-'i'           Literal.String
-'n'           Literal.String
-'i'           Literal.String
-'t'           Literal.String
-'>'           Literal.String
+'<init>'      Literal.String
 '"'           Punctuation
 ')'           Punctuation
 '\n\n    '    Text.Whitespace
@@ -1008,39 +930,13 @@
 '?'           Text
 ' '           Text.Whitespace
 '"'           Punctuation
-'I'           Literal.String
-'n'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'l'           Literal.String
-'i'           Literal.String
-'d'           Literal.String
-' '           Literal.String
-'a'           Literal.String
-'r'           Literal.String
-'g'           Literal.String
-'s'           Literal.String
-' '           Literal.String
+'Invalid args ' Literal.String
 '"'           Punctuation
 ' '           Text.Whitespace
 ':'           Text
 ' '           Text.Whitespace
 '"'           Punctuation
-'A'           Literal.String
-'m'           Literal.String
-'b'           Literal.String
-'i'           Literal.String
-'g'           Literal.String
-'u'           Literal.String
-'o'           Literal.String
-'u'           Literal.String
-'s'           Literal.String
-' '           Literal.String
-'c'           Literal.String
-'a'           Literal.String
-'l'           Literal.String
-'l'           Literal.String
-' '           Literal.String
+'Ambiguous call ' Literal.String
 '"'           Punctuation
 ')'           Punctuation
 '\n    '      Text.Whitespace
@@ -1071,8 +967,7 @@
 'join'        Name.Function
 '('           Punctuation
 '"'           Punctuation
-','           Literal.String
-' '           Literal.String
+', '          Literal.String
 '"'           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -1612,54 +1507,9 @@
 'err'         Text
 '('           Punctuation
 '"'           Punctuation
-'C'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'n'           Literal.String
-'o'           Literal.String
-'t'           Literal.String
-' '           Literal.String
-'o'           Literal.String
-'v'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'r'           Literal.String
-'i'           Literal.String
-'d'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'J'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-' '           Literal.String
-'o'           Literal.String
-'v'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'l'           Literal.String
-'o'           Literal.String
-'a'           Literal.String
-'d'           Literal.String
-'e'           Literal.String
-'d'           Literal.String
-' '           Literal.String
-'m'           Literal.String
-'e'           Literal.String
-'t'           Literal.String
-'h'           Literal.String
-'o'           Literal.String
-'d'           Literal.String
-':'           Literal.String
-' '           Literal.String
-"'"           Literal.String
+"Cannot override Java overloaded method: '" Literal.String
 '$jslot'      Literal.String.Interpol
-'.'           Literal.String
-'n'           Literal.String
-'a'           Literal.String
-'m'           Literal.String
-'e'           Literal.String
-"'"           Literal.String
+".name'"      Literal.String
 '"'           Punctuation
 ','           Text
 ' '           Text.Whitespace
@@ -2155,53 +2005,9 @@
 'err'         Text
 '('           Punctuation
 '"'           Punctuation
-'C'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'n'           Literal.String
-'o'           Literal.String
-'t'           Literal.String
-' '           Literal.String
-'s'           Literal.String
-'u'           Literal.String
-'b'           Literal.String
-'c'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'s'           Literal.String
-'s'           Literal.String
-' '           Literal.String
-'f'           Literal.String
-'r'           Literal.String
-'o'           Literal.String
-'m'           Literal.String
-' '           Literal.String
-'J'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-' '           Literal.String
-'i'           Literal.String
-'n'           Literal.String
-'t'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'o'           Literal.String
-'p'           Literal.String
-' '           Literal.String
-'a'           Literal.String
-'r'           Literal.String
-'r'           Literal.String
-'a'           Literal.String
-'y'           Literal.String
-':'           Literal.String
-' '           Literal.String
+'Cannot subclass from Java interop array: ' Literal.String
 '$def'        Literal.String.Interpol
-'.'           Literal.String
-'b'           Literal.String
-'a'           Literal.String
-'s'           Literal.String
-'e'           Literal.String
+'.base'       Literal.String
 '"'           Punctuation
 ','           Text
 ' '           Text.Whitespace
@@ -2288,54 +2094,7 @@
 'err'         Text
 '('           Punctuation
 '"'           Punctuation
-'C'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'n'           Literal.String
-'o'           Literal.String
-'t'           Literal.String
-' '           Literal.String
-'s'           Literal.String
-'u'           Literal.String
-'b'           Literal.String
-'c'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'s'           Literal.String
-'s'           Literal.String
-' '           Literal.String
-'J'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-' '           Literal.String
-'c'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'s'           Literal.String
-'s'           Literal.String
-' '           Literal.String
-'m'           Literal.String
-'o'           Literal.String
-'r'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'t'           Literal.String
-'h'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-' '           Literal.String
-'o'           Literal.String
-'n'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'l'           Literal.String
-'e'           Literal.String
-'v'           Literal.String
-'e'           Literal.String
-'l'           Literal.String
-':'           Literal.String
-' '           Literal.String
+'Cannot subclass Java class more than one level: ' Literal.String
 '$javaBase'   Literal.String.Interpol
 '"'           Punctuation
 ','           Text
@@ -2418,70 +2177,11 @@
 'err'         Text
 '('           Punctuation
 '"'           Punctuation
-'D'           Literal.String
-'u'           Literal.String
-'p'           Literal.String
-'l'           Literal.String
-'i'           Literal.String
-'c'           Literal.String
-'a'           Literal.String
-'t'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'J'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-' '           Literal.String
-'F'           Literal.String
-'F'           Literal.String
-'I'           Literal.String
-' '           Literal.String
-'c'           Literal.String
-'o'           Literal.String
-'n'           Literal.String
-'s'           Literal.String
-'t'           Literal.String
-'r'           Literal.String
-'u'           Literal.String
-'c'           Literal.String
-'t'           Literal.String
-'o'           Literal.String
-'r'           Literal.String
-' '           Literal.String
-'s'           Literal.String
-'i'           Literal.String
-'g'           Literal.String
-'n'           Literal.String
-'a'           Literal.String
-'t'           Literal.String
-'u'           Literal.String
-'r'           Literal.String
-'e'           Literal.String
-'s'           Literal.String
-':'           Literal.String
-' '           Literal.String
-"'"           Literal.String
+"Duplicate Java FFI constructor signatures: '" Literal.String
 '$b'          Literal.String.Interpol
-'.'           Literal.String
-'n'           Literal.String
-'a'           Literal.String
-'m'           Literal.String
-'e'           Literal.String
-"'"           Literal.String
-' '           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'d'           Literal.String
-' '           Literal.String
-"'"           Literal.String
+".name' and '" Literal.String
 '$a'          Literal.String.Interpol
-'.'           Literal.String
-'n'           Literal.String
-'a'           Literal.String
-'m'           Literal.String
-'e'           Literal.String
-"'"           Literal.String
+".name'"      Literal.String
 '"'           Punctuation
 ','           Text
 ' '           Text.Whitespace
@@ -2647,11 +2347,7 @@
 'Loc'         Text
 '('           Punctuation
 '"'           Punctuation
-'d'           Literal.String
-'u'           Literal.String
-'m'           Literal.String
-'m'           Literal.String
-'y'           Literal.String
+'dummy'       Literal.String
 '"'           Punctuation
 ')'           Punctuation
 ','           Text
@@ -2660,11 +2356,7 @@
 ','           Text
 ' '           Text.Whitespace
 '"'           Punctuation
-'d'           Literal.String
-'u'           Literal.String
-'m'           Literal.String
-'m'           Literal.String
-'y'           Literal.String
+'dummy'       Literal.String
 '"'           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -4352,17 +4044,7 @@
 ':='          Operator
 ' '           Text.Whitespace
 '"'           Punctuation
-'F'           Literal.String
-'u'           Literal.String
-'n'           Literal.String
-'c'           Literal.String
-'W'           Literal.String
-'r'           Literal.String
-'a'           Literal.String
-'p'           Literal.String
-'p'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
+'FuncWrapper' Literal.String
 '"'           Punctuation
 ' '           Text.Whitespace
 '+'           Operator
@@ -4458,11 +4140,7 @@
 '='           Operator
 ' '           Text.Whitespace
 '"'           Punctuation
-'_'           Literal.String
-'f'           Literal.String
-'u'           Literal.String
-'n'           Literal.String
-'c'           Literal.String
+'_func'       Literal.String
 '"'           Punctuation
 '\n    '      Text.Whitespace
 '('           Punctuation
@@ -4522,10 +4200,7 @@
 ','           Text
 ' '           Text.Whitespace
 '"'           Punctuation
-'m'           Literal.String
-'a'           Literal.String
-'k'           Literal.String
-'e'           Literal.String
+'make'        Literal.String
 '"'           Punctuation
 ','           Text
 ' '           Text.Whitespace
@@ -4731,10 +4406,7 @@
 ':='          Operator
 ' '           Text.Whitespace
 '"'           Punctuation
-'c'           Literal.String
-'a'           Literal.String
-'l'           Literal.String
-'l'           Literal.String
+'call'        Literal.String
 '"'           Punctuation
 '\n    '      Text.Whitespace
 'call'        Name.Variable
@@ -4956,10 +4628,7 @@
 ','           Text
 '\n      '    Text.Whitespace
 '"'           Punctuation
-'m'           Literal.String
-'a'           Literal.String
-'k'           Literal.String
-'e'           Literal.String
+'make'        Literal.String
 '"'           Punctuation
 ','           Text
 '\n      '    Text.Whitespace
@@ -4988,8 +4657,7 @@
 'JavaParam'   Text
 '('           Punctuation
 '"'           Punctuation
-'o'           Literal.String
-'f'           Literal.String
+'of'          Literal.String
 '"'           Punctuation
 ','           Text
 ' '           Text.Whitespace
@@ -5004,11 +4672,7 @@
 'JavaParam'   Text
 '('           Punctuation
 '"'           Punctuation
-'a'           Literal.String
-'r'           Literal.String
-'r'           Literal.String
-'a'           Literal.String
-'y'           Literal.String
+'array'       Literal.String
 '"'           Punctuation
 ','           Text
 ' '           Text.Whitespace
@@ -5049,13 +4713,7 @@
 ','           Text
 '\n      '    Text.Whitespace
 '"'           Punctuation
-'a'           Literal.String
-'s'           Literal.String
-'A'           Literal.String
-'r'           Literal.String
-'r'           Literal.String
-'a'           Literal.String
-'y'           Literal.String
+'asArray'     Literal.String
 '"'           Punctuation
 ','           Text
 '\n      '    Text.Whitespace
@@ -5071,9 +4729,7 @@
 'JavaParam'   Text
 '('           Punctuation
 '"'           Punctuation
-'c'           Literal.String
-'l'           Literal.String
-'s'           Literal.String
+'cls'         Literal.String
 '"'           Punctuation
 ','           Text
 ' '           Text.Whitespace
@@ -5107,28 +4763,7 @@
 'resolveType' Name.Function
 '('           Punctuation
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'C'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'s'           Literal.String
-'s'           Literal.String
+'[java]java.lang::Class' Literal.String
 '"'           Punctuation
 ')'           Punctuation
 '\n  '        Text.Whitespace
@@ -5157,30 +4792,7 @@
 'resolveType' Name.Function
 '('           Punctuation
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'['           Literal.String
-'O'           Literal.String
-'b'           Literal.String
-'j'           Literal.String
-'e'           Literal.String
-'c'           Literal.String
-'t'           Literal.String
+'[java]java.lang::[Object' Literal.String
 '"'           Punctuation
 ')'           Punctuation
 '\n  '        Text.Whitespace
@@ -5211,64 +4823,12 @@
 '['           Operator
 '\n    '      Text.Whitespace
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'i'           Literal.String
-'o'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'S'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'i'           Literal.String
-'a'           Literal.String
-'l'           Literal.String
-'i'           Literal.String
-'z'           Literal.String
-'a'           Literal.String
-'b'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
+'[java]java.io::Serializable' Literal.String
 '"'           Punctuation
 ','           Text
 '\n    '      Text.Whitespace
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'C'           Literal.String
-'o'           Literal.String
-'m'           Literal.String
-'p'           Literal.String
-'a'           Literal.String
-'r'           Literal.String
-'a'           Literal.String
-'b'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
+'[java]java.lang::Comparable' Literal.String
 '"'           Punctuation
 ','           Text
 '\n  '        Text.Whitespace
@@ -5290,91 +4850,17 @@
 '['           Operator
 '\n    '      Text.Whitespace
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'N'           Literal.String
-'u'           Literal.String
-'m'           Literal.String
-'b'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
+'[java]java.lang::Number' Literal.String
 '"'           Punctuation
 ','           Text
 '\n    '      Text.Whitespace
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'i'           Literal.String
-'o'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'S'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'i'           Literal.String
-'a'           Literal.String
-'l'           Literal.String
-'i'           Literal.String
-'z'           Literal.String
-'a'           Literal.String
-'b'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
+'[java]java.io::Serializable' Literal.String
 '"'           Punctuation
 ','           Text
 '\n    '      Text.Whitespace
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'C'           Literal.String
-'o'           Literal.String
-'m'           Literal.String
-'p'           Literal.String
-'a'           Literal.String
-'r'           Literal.String
-'a'           Literal.String
-'b'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
+'[java]java.lang::Comparable' Literal.String
 '"'           Punctuation
 ','           Text
 '\n  '        Text.Whitespace
@@ -5396,91 +4882,17 @@
 '['           Operator
 '\n    '      Text.Whitespace
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'N'           Literal.String
-'u'           Literal.String
-'m'           Literal.String
-'b'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
+'[java]java.lang::Number' Literal.String
 '"'           Punctuation
 ','           Text
 '\n    '      Text.Whitespace
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'i'           Literal.String
-'o'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'S'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'i'           Literal.String
-'a'           Literal.String
-'l'           Literal.String
-'i'           Literal.String
-'z'           Literal.String
-'a'           Literal.String
-'b'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
+'[java]java.io::Serializable' Literal.String
 '"'           Punctuation
 ','           Text
 '\n    '      Text.Whitespace
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'C'           Literal.String
-'o'           Literal.String
-'m'           Literal.String
-'p'           Literal.String
-'a'           Literal.String
-'r'           Literal.String
-'a'           Literal.String
-'b'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
+'[java]java.lang::Comparable' Literal.String
 '"'           Punctuation
 ','           Text
 '\n  '        Text.Whitespace
@@ -5502,91 +4914,17 @@
 '['           Operator
 '\n    '      Text.Whitespace
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'N'           Literal.String
-'u'           Literal.String
-'m'           Literal.String
-'b'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
+'[java]java.lang::Number' Literal.String
 '"'           Punctuation
 ','           Text
 '\n    '      Text.Whitespace
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'i'           Literal.String
-'o'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'S'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'i'           Literal.String
-'a'           Literal.String
-'l'           Literal.String
-'i'           Literal.String
-'z'           Literal.String
-'a'           Literal.String
-'b'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
+'[java]java.io::Serializable' Literal.String
 '"'           Punctuation
 ','           Text
 '\n    '      Text.Whitespace
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'C'           Literal.String
-'o'           Literal.String
-'m'           Literal.String
-'p'           Literal.String
-'a'           Literal.String
-'r'           Literal.String
-'a'           Literal.String
-'b'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
+'[java]java.lang::Comparable' Literal.String
 '"'           Punctuation
 ','           Text
 '\n  '        Text.Whitespace
@@ -5608,97 +4946,17 @@
 '['           Operator
 '\n    '      Text.Whitespace
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'i'           Literal.String
-'o'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'S'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'i'           Literal.String
-'a'           Literal.String
-'l'           Literal.String
-'i'           Literal.String
-'z'           Literal.String
-'a'           Literal.String
-'b'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
+'[java]java.io::Serializable' Literal.String
 '"'           Punctuation
 ','           Text
 '\n    '      Text.Whitespace
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'C'           Literal.String
-'h'           Literal.String
-'a'           Literal.String
-'r'           Literal.String
-'S'           Literal.String
-'e'           Literal.String
-'q'           Literal.String
-'u'           Literal.String
-'e'           Literal.String
-'n'           Literal.String
-'c'           Literal.String
-'e'           Literal.String
+'[java]java.lang::CharSequence' Literal.String
 '"'           Punctuation
 ','           Text
 '\n    '      Text.Whitespace
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'C'           Literal.String
-'o'           Literal.String
-'m'           Literal.String
-'p'           Literal.String
-'a'           Literal.String
-'r'           Literal.String
-'a'           Literal.String
-'b'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
+'[java]java.lang::Comparable' Literal.String
 '"'           Punctuation
 ','           Text
 '\n  '        Text.Whitespace

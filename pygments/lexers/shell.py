@@ -745,7 +745,7 @@ class PowerShellLexer(RegexLexer):
         'heredoc-double': [
             (r'\n"@', String.Heredoc, '#pop'),
             (r'\$\(', Punctuation, 'child'),
-            (r'[^@\n]+"]', String.Heredoc),
+            (r'[^$\n]+', String.Heredoc),
             (r".", String.Heredoc),
         ]
     }
