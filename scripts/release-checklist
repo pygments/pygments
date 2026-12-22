@@ -5,6 +5,7 @@ Release checklist
 * Check all lexers have ``versionadded:: `` set correctly.
 * ``tox``
 * ``tox -e check``
+* ``tox -e blowup`` (slow: checks that no lexer takes super-linear time on long inputs)
 * LATER when configured properly: ``tox -e pylint``
 * Update version in ``pygments/__init__.py`` (we use ``X.Y.Z``, so a new major release would be ``3.0.0``)
 * Check pyproject.toml metadata: long description, trove classifiers
