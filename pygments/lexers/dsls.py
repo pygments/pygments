@@ -694,8 +694,8 @@ class PanLexer(RegexLexer):
             (r';', Punctuation),
         ],
         'data': [
-            (r'(?s)"(\\\\|\\[0-7]+|\\.|[^"\\])*"', String.Double),
-            (r"(?s)'(\\\\|\\[0-7]+|\\.|[^'\\])*'", String.Single),
+            (r'(?s)"(\\.|[^"\\])*"', String.Double),
+            (r"(?s)'(\\.|[^'\\])*'", String.Single),
             (r'\s+', Whitespace),
             (r'[^=\s\[\]{}()$"\'`\\;#]+', Text),
             (r'\d+(?= |\Z)', Number),

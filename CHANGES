@@ -14,6 +14,9 @@ Version 2.21.1
     mootez-1337)
   * Org: Fix quadratic running time on many unterminated blocks; an unterminated
     block now extends to the end of the text (reported by mootez-1337)
+  * APDL, Bash, Fish, Fortran, NCL, Pan, Tcsh: Fix exponential regex
+    backtracking on unterminated strings with escape sequences (reported by
+    webinstudio-plugins)
 
 - Fixed bugs:
 
