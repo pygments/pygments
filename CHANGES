@@ -36,6 +36,11 @@ Version 2.21.1
   * Urbiscript: Fix quadratic running time on unterminated strings
   * Common Lisp, Emacs Lisp: Fix exponential regex backtracking on symbols
     containing a long run of dots (#3226, #3545)
+  * SPARQL, Turtle, ShExC: Fix quadratic running time on long names that are
+    not valid prefixed names (#3226, reported by pontusj101)
+  * Maple: Fix exponential regex backtracking on unterminated double-quoted
+    strings and cubic running time on long runs of single quotes (#3226,
+    reported by frenzymadness)
 
 - Fixed bugs:
 

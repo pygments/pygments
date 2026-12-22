@@ -1,0 +1,39 @@
+---input---
+PREFIX ex: <http://example.org/>
+SELECT ?x WHERE { ?x ex:p ex:o . }
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+---tokens---
+'PREFIX'      Keyword
+' '           Text
+'ex'          Name.Namespace
+':'           Punctuation
+' '           Text
+'<http://example.org/>' Name.Label
+'\n'          Text
+
+'SELECT'      Keyword
+' '           Text
+'?x'          Name.Variable
+' '           Text
+'WHERE'       Keyword
+' '           Text
+'{'           Punctuation
+' '           Text
+'?x'          Name.Variable
+' '           Text
+'ex'          Name.Namespace
+':'           Punctuation
+'p'           Name.Tag
+' '           Text
+'ex'          Name.Namespace
+':'           Punctuation
+'o'           Name.Tag
+' '           Text
+'.'           Punctuation
+' '           Text
+'}'           Punctuation
+'\n'          Text
+
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' Error
+'\n'          Text
