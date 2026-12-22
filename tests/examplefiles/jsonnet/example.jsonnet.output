@@ -28,9 +28,7 @@
 'import'      Keyword
 ' '           Text.Whitespace
 "'"           Literal.String
-'f'           Literal.String
-'o'           Literal.String
-'o'           Literal.String
+'foo'         Literal.String
 "'"           Literal.String
 ';'           Punctuation
 '\n'          Text.Whitespace
@@ -43,9 +41,7 @@
 '='           Operator
 ' '           Text.Whitespace
 "'"           Literal.String
-'b'           Literal.String
-'a'           Literal.String
-'r'           Literal.String
+'bar'         Literal.String
 "'"           Literal.String
 ';'           Punctuation
 '\n'          Text.Whitespace
@@ -67,16 +63,12 @@
 ' '           Text.Whitespace
 '['           Punctuation
 "'"           Literal.String
-'b'           Literal.String
-'a'           Literal.String
-'z'           Literal.String
+'baz'         Literal.String
 "'"           Literal.String
 ','           Punctuation
 ' '           Text.Whitespace
 "'"           Literal.String
-'q'           Literal.String
-'u'           Literal.String
-'x'           Literal.String
+'qux'         Literal.String
 "'"           Literal.String
 ']'           Punctuation
 ';'           Punctuation
@@ -106,16 +98,12 @@
 ' '           Text.Whitespace
 '['           Punctuation
 "'"           Literal.String
-'b'           Literal.String
-'a'           Literal.String
-'z'           Literal.String
+'baz'         Literal.String
 "'"           Literal.String
 ','           Punctuation
 ' '           Text.Whitespace
 "'"           Literal.String
-'q'           Literal.String
-'u'           Literal.String
-'x'           Literal.String
+'qux'         Literal.String
 "'"           Literal.String
 ']'           Punctuation
 ';'           Punctuation
@@ -129,18 +117,7 @@
 '='           Operator
 ' '           Text.Whitespace
 "'"           Literal.String
-'i'           Literal.String
-'n'           Literal.String
-'t'           Literal.String
-'r'           Literal.String
-'o'           Literal.String
-'d'           Literal.String
-'u'           Literal.String
-'c'           Literal.String
-'t'           Literal.String
-'i'           Literal.String
-'o'           Literal.String
-'n'           Literal.String
+'introduction' Literal.String
 "'"           Literal.String
 ';'           Punctuation
 '\n'          Text.Whitespace
@@ -155,17 +132,7 @@
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
-'i'           Literal.String
-'n'           Literal.String
-'t'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'e'           Literal.String
-'s'           Literal.String
-'t'           Literal.String
-'i'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
+'interesting' Literal.String
 '"'           Literal.String
 ';'           Punctuation
 '\n'          Text.Whitespace
@@ -181,9 +148,7 @@
 '='           Operator
 ' '           Text.Whitespace
 '"'           Literal.String
-'b'           Literal.String
-'a'           Literal.String
-'r'           Literal.String
+'bar'         Literal.String
 '"'           Literal.String
 ','           Punctuation
 '\n  '        Text.Whitespace
@@ -192,10 +157,7 @@
 ':'           Punctuation
 ' '           Text.Whitespace
 "'"           Literal.String
-'e'           Literal.String
-'g'           Literal.String
-'g'           Literal.String
-'s'           Literal.String
+'eggs'        Literal.String
 "'"           Literal.String
 ','           Punctuation
 '\n'          Text.Whitespace
@@ -211,9 +173,7 @@
 '='           Operator
 ' '           Text.Whitespace
 '"'           Literal.String
-'b'           Literal.String
-'a'           Literal.String
-'r'           Literal.String
+'bar'         Literal.String
 '"'           Literal.String
 '}'           Punctuation
 '\n\n\n'      Text.Whitespace
@@ -237,10 +197,7 @@
 ':'           Punctuation
 ' '           Text.Whitespace
 "'"           Literal.String
-'h'           Literal.String
-'u'           Literal.String
-'h'           Literal.String
-'?'           Literal.String
+'huh?'        Literal.String
 "'"           Literal.String
 ','           Punctuation
 '\n  '        Text.Whitespace
@@ -249,18 +206,7 @@
 ':'           Punctuation
 ' '           Text.Whitespace
 "'"           Literal.String
-'e'           Literal.String
-'g'           Literal.String
-'g'           Literal.String
-'s'           Literal.String
-' '           Literal.String
-'/'           Literal.String
-'/'           Literal.String
-' '           Literal.String
-'/'           Literal.String
-'*'           Literal.String
-' '           Literal.String
-'#'           Literal.String
+'eggs // /* #' Literal.String
 "'"           Literal.String
 ','           Punctuation
 '\n  '        Text.Whitespace
@@ -282,10 +228,7 @@
 ':'           Punctuation
 ' '           Text.Whitespace
 "'"           Literal.String
-'e'           Literal.String
-'g'           Literal.String
-'g'           Literal.String
-'s'           Literal.String
+'eggs'        Literal.String
 "'"           Literal.String
 ','           Punctuation
 '\n  '        Text.Whitespace
@@ -294,9 +237,7 @@
 ':'           Punctuation
 ' '           Text.Whitespace
 "'"           Literal.String
-'b'           Literal.String
-'a'           Literal.String
-'r'           Literal.String
+'bar'         Literal.String
 "'"           Literal.String
 ','           Punctuation
 '\n  '        Text.Whitespace
@@ -312,18 +253,13 @@
 ':'           Punctuation
 ' '           Text.Whitespace
 "'"           Literal.String
-'q'           Literal.String
-'u'           Literal.String
-'x'           Literal.String
+'qux'         Literal.String
 "'"           Literal.String
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
 "'"           Literal.String
-'f'           Literal.String
-'u'           Literal.String
-'z'           Literal.String
-'z'           Literal.String
+'fuzz'        Literal.String
 "'"           Literal.String
 ','           Punctuation
 '\n  '        Text.Whitespace
@@ -332,9 +268,7 @@
 ':'           Punctuation
 ' '           Text.Whitespace
 "'"           Literal.String
-'c'           Literal.String
-'o'           Literal.String
-'w'           Literal.String
+'cow'         Literal.String
 "'"           Literal.String
 ','           Punctuation
 '\n  '        Text.Whitespace
@@ -344,9 +278,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 "'"           Literal.String
-'c'           Literal.String
-'o'           Literal.String
-'w'           Literal.String
+'cow'         Literal.String
 "'"           Literal.String
 ')'           Punctuation
 ','           Punctuation
@@ -357,15 +289,12 @@
 ' '           Text.Whitespace
 '['           Punctuation
 "'"           Literal.String
-'b'           Literal.String
-'a'           Literal.String
-'r'           Literal.String
+'bar'         Literal.String
 "'"           Literal.String
 ','           Punctuation
 ' '           Text.Whitespace
 "'"           Literal.String
-'b'           Literal.String
-'a'           Literal.String
+'ba'          Literal.String
 '\\n'         Literal.String.Escape
 'z'           Literal.String
 "'"           Literal.String
@@ -376,24 +305,21 @@
 'spam3'       Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'2.2'         Literal.Number.Float
-'5'           Literal.Number.Float
+'2.25'        Literal.Number.Float
 ','           Punctuation
 '\n  '        Text.Whitespace
 ''            Text
 'spam4'       Name.Variable
 ':::'         Punctuation
 ' '           Text.Whitespace
-'-2.2'        Literal.Number.Float
-'5'           Literal.Number.Float
+'-2.25'       Literal.Number.Float
 ','           Punctuation
 '\n  '        Text.Whitespace
 ''            Text
 'spam5'       Name.Variable
 ':::'         Punctuation
 ' '           Text.Whitespace
-'+2.2'        Literal.Number.Float
-'5'           Literal.Number.Float
+'+2.25'       Literal.Number.Float
 ','           Punctuation
 '\n  '        Text.Whitespace
 ''            Text
@@ -404,11 +330,7 @@
 ':'           Punctuation
 ' '           Text.Whitespace
 "'"           Literal.String
-'h'           Literal.String
-'e'           Literal.String
-'l'           Literal.String
-'l'           Literal.String
-'o'           Literal.String
+'hello'       Literal.String
 "'"           Literal.String
 ' '           Text.Whitespace
 '//moo\n'     Comment.Single
@@ -421,9 +343,7 @@
 '  '          Text.Whitespace
 '['           Operator
 "'"           Literal.String
-'s'           Literal.String
-'p'           Literal.String
-'a'           Literal.String
+'spa'         Literal.String
 "\\'"         Literal.String.Escape
 'm'           Literal.String
 "'"           Literal.String
@@ -431,30 +351,21 @@
 ':'           Punctuation
 ' '           Text.Whitespace
 "'"           Literal.String
-'e'           Literal.String
-'g'           Literal.String
-'g'           Literal.String
-'s'           Literal.String
+'eggs'        Literal.String
 "'"           Literal.String
 ','           Punctuation
 '\n  '        Text.Whitespace
 '['           Operator
 '"'           Literal.String
-'s'           Literal.String
-'p'           Literal.String
-'a'           Literal.String
+'spa'         Literal.String
 '\\"'         Literal.String.Escape
-'m'           Literal.String
-'2'           Literal.String
+'m2'          Literal.String
 '"'           Literal.String
 ']'           Operator
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
-'e'           Literal.String
-'g'           Literal.String
-'g'           Literal.String
-'s'           Literal.String
+'eggs'        Literal.String
 '"'           Literal.String
 ','           Punctuation
 '\n  '        Text.Whitespace
@@ -541,10 +452,7 @@
 'std.type'    Name.Builtin
 '('           Punctuation
 "'"           Literal.String
-'n'           Literal.String
-'u'           Literal.String
-'l'           Literal.String
-'l'           Literal.String
+'null'        Literal.String
 "'"           Literal.String
 ')'           Punctuation
 ','           Punctuation

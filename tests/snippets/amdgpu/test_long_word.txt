@@ -1,0 +1,16 @@
+---input---
+v_add_f32 v0, v1
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-
+
+---tokens---
+'v_add_f32'   Keyword
+' '           Text.Whitespace
+'v0'          Name.Variable
+','           Text
+' '           Text.Whitespace
+'v1'          Name.Variable
+'\n'          Text.Whitespace
+
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' Error
+'-'           Error
+'\n'          Text.Whitespace

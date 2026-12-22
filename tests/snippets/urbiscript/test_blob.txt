@@ -1,0 +1,30 @@
+---input---
+var a = "x\B(3)(abc)y";
+var b = "\B(2)(abc)";
+
+---tokens---
+'var'         Keyword.Declaration
+' '           Text
+'a'           Name.Other
+' '           Text
+'='           Operator
+' '           Text
+'"'           Literal.String.Double
+'x'           Literal.String
+'\\B(3)(abc)' Literal.String.Escape
+'y"'          Literal.String.Double
+';'           Punctuation
+'\n'          Text
+
+'var'         Keyword.Declaration
+' '           Text
+'b'           Name.Other
+' '           Text
+'='           Operator
+' '           Text
+'"'           Literal.String.Double
+''            Literal.String
+'\\B(2)('     Literal.String
+'abc)"'       Literal.String.Double
+';'           Punctuation
+'\n'          Text

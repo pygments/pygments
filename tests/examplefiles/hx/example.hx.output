@@ -93,26 +93,7 @@
 '#error'      Comment.Preproc
 ' '           Text.Whitespace
 '"'           Literal.String.Double
-'C'           Literal.String.Double
-'u'           Literal.String.Double
-'s'           Literal.String.Double
-'t'           Literal.String.Double
-'o'           Literal.String.Double
-'m'           Literal.String.Double
-' '           Literal.String.Double
-'e'           Literal.String.Double
-'r'           Literal.String.Double
-'r'           Literal.String.Double
-'o'           Literal.String.Double
-'r'           Literal.String.Double
-' '           Literal.String.Double
-'m'           Literal.String.Double
-'e'           Literal.String.Double
-'s'           Literal.String.Double
-'s'           Literal.String.Double
-'a'           Literal.String.Double
-'g'           Literal.String.Double
-'e'           Literal.String.Double
+'Custom error message' Literal.String.Double
 '"'           Literal.String.Double
 ' '           Text.Whitespace
 '// will display an error "Custom error message"' Comment.Single
@@ -174,11 +155,7 @@
 
 ''            Text
 '"'           Literal.String.Double
-'h'           Literal.String.Double
-'e'           Literal.String.Double
-'l'           Literal.String.Double
-'l'           Literal.String.Double
-'o'           Literal.String.Double
+'hello'       Literal.String.Double
 '"'           Literal.String.Double
 ';'           Punctuation
 ' '           Text.Whitespace
@@ -187,21 +164,11 @@
 
 ''            Text
 '"'           Literal.String.Double
-'h'           Literal.String.Double
-'e'           Literal.String.Double
-'l'           Literal.String.Double
-'l'           Literal.String.Double
-'o'           Literal.String.Double
-' '           Literal.String.Double
+'hello '      Literal.String.Double
 '\\"'         Literal.String.Escape
-'w'           Literal.String.Double
-'o'           Literal.String.Double
-'r'           Literal.String.Double
-'l'           Literal.String.Double
-'d'           Literal.String.Double
+'world'       Literal.String.Double
 '\\"'         Literal.String.Escape
-' '           Literal.String.Double
-'!'           Literal.String.Double
+' !'          Literal.String.Double
 '"'           Literal.String.Double
 ';'           Punctuation
 ' '           Text.Whitespace
@@ -210,21 +177,7 @@
 
 ''            Text
 "'"           Literal.String.Single
-'h'           Literal.String.Single
-'e'           Literal.String.Single
-'l'           Literal.String.Single
-'l'           Literal.String.Single
-'o'           Literal.String.Single
-' '           Literal.String.Single
-'"'           Literal.String.Single
-'w'           Literal.String.Single
-'o'           Literal.String.Single
-'r'           Literal.String.Single
-'l'           Literal.String.Single
-'d'           Literal.String.Single
-'"'           Literal.String.Single
-' '           Literal.String.Single
-'!'           Literal.String.Single
+'hello "world" !' Literal.String.Single
 "'"           Literal.String.Single
 ';'           Punctuation
 ' '           Text.Whitespace
@@ -391,9 +344,7 @@
 ','           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String.Double
-'f'           Literal.String.Double
-'o'           Literal.String.Double
-'o'           Literal.String.Double
+'foo'         Literal.String.Double
 '"'           Literal.String.Double
 ')'           Punctuation
 ')'           Punctuation
@@ -426,9 +377,7 @@
 ','           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String.Double
-'b'           Literal.String.Double
-'a'           Literal.String.Double
-'r'           Literal.String.Double
+'bar'         Literal.String.Double
 '"'           Literal.String.Double
 ')'           Punctuation
 ')'           Punctuation
@@ -537,9 +486,7 @@
 ','           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String.Double
-'f'           Literal.String.Double
-'o'           Literal.String.Double
-'o'           Literal.String.Double
+'foo'         Literal.String.Double
 '"'           Literal.String.Double
 ']'           Punctuation
 ' '           Text.Whitespace
@@ -555,9 +502,7 @@
 ','           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String.Double
-'f'           Literal.String.Double
-'o'           Literal.String.Double
-'o'           Literal.String.Double
+'foo'         Literal.String.Double
 '"'           Literal.String.Double
 ']'           Punctuation
 ':'           Punctuation
@@ -738,10 +683,7 @@
 'native'      Name.Decorator
 '('           Name.Decorator
 '"'           Literal.String.Double
-'T'           Literal.String.Double
-'e'           Literal.String.Double
-'s'           Literal.String.Double
-'t'           Literal.String.Double
+'Test'        Literal.String.Double
 '"'           Literal.String.Double
 ')'           Name.Decorator
 ' '           Text.Whitespace
@@ -805,8 +747,7 @@
 'macro'       Keyword
 ' '           Text.Whitespace
 '"'           Literal.String.Double
-'o'           Literal.String.Double
-'k'           Literal.String.Double
+'ok'          Literal.String.Double
 '"'           Literal.String.Double
 ';'           Punctuation
 '\n\t'        Text.Whitespace
@@ -1463,9 +1404,7 @@
 'macro'       Keyword
 ' '           Text.Whitespace
 '"'           Literal.String.Double
-'s'           Literal.String.Double
-'u'           Literal.String.Double
-'b'           Literal.String.Double
+'sub'         Literal.String.Double
 '"'           Literal.String.Double
 ','           Punctuation
 ' '           Text.Whitespace
@@ -1486,11 +1425,7 @@
 'macro'       Keyword
 ' '           Text.Whitespace
 '"'           Literal.String.Double
-'H'           Literal.String.Double
-'e'           Literal.String.Double
-'l'           Literal.String.Double
-'l'           Literal.String.Double
-'o'           Literal.String.Double
+'Hello'       Literal.String.Double
 '"'           Literal.String.Double
 '.'           Punctuation
 'toLowerCase' Name
@@ -1580,17 +1515,7 @@
 '+'           Operator
 ' '           Text.Whitespace
 '"'           Literal.String.Double
-' '           Literal.String.Double
-'w'           Literal.String.Double
-'a'           Literal.String.Double
-'s'           Literal.String.Double
-' '           Literal.String.Double
-'c'           Literal.String.Double
-'a'           Literal.String.Double
-'l'           Literal.String.Double
-'l'           Literal.String.Double
-'e'           Literal.String.Double
-'d'           Literal.String.Double
+' was called' Literal.String.Double
 '"'           Literal.String.Double
 ')'           Punctuation
 ';'           Punctuation

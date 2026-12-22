@@ -40,13 +40,4 @@ code block
 'block'       Text
 '\n'          Text.Whitespace
 
-'```'         Text
-'\n'          Text.Whitespace
-
-'\n'          Text.Whitespace
-
-' '           Text
-' '           Text
-' '           Text
-'code'        Text
-'\n'          Text.Whitespace
+'```\n\n   code\n' Literal.String.Backtick

@@ -1,51 +1,10 @@
-'<%'          Name.Tag
-'doc'         Name
-'>'           Operator
-'formatting'  Name
-'.'           Operator
-'myt'         Name
-' '           Text
-'-'           Operator
-' '           Text
-'Provides'    Name
-' '           Text
-'section'     Name
-' '           Text
-'formatting'  Name
-' '           Text
-'elements'    Name
-','           Punctuation
-' '           Text
-'syntax'      Name
-'-'           Operator
-'highlighted' Name
-' '           Text
-'code'        Name
-' '           Text
-'blocks'      Name
-','           Punctuation
-' '           Text
-'and'         Operator.Word
-' '           Text
-'other'       Name
-' '           Text
-'special'     Name
-' '           Text
-'filters'     Name
-'.'           Operator
-'<'           Operator
-'/'           Operator
-'%'           Operator
-'doc'         Name
-'>'           Operator
-'\n'          Text.Whitespace
+'<%doc>'      Name.Tag
+'formatting.myt - Provides section formatting elements, syntax-highlighted code blocks, and other special filters.' Comment.Multiline
+'</%doc>'     Name.Tag
+'\n\n'        Text
 
-'\n'          Text.Whitespace
-
-'<'           Operator
-'%'           Operator
-'global'      Keyword
-'>'           Operator
+'<%global'    Name.Tag
+'>'           Name.Tag
 '\n'          Text.Whitespace
 
 '    '        Text
@@ -63,46 +22,22 @@
 'highlight'   Name.Namespace
 '\n'          Text.Whitespace
 
-'<'           Operator
-'/'           Operator
-'%'           Operator
-'global'      Keyword
-'>'           Operator
-'\n'          Text.Whitespace
+'</%global>'  Name.Tag
+'\n\n'        Text
 
-'\n'          Text.Whitespace
+'<%method'    Name.Tag
+' '           Text
+'section'     Name.Function
+'>'           Name.Tag
+'\n'          Text
 
-'<'           Operator
-'%'           Operator
-'method'      Name
-' '           Text
-'section'     Name
-'>'           Operator
-'\n'          Text.Whitespace
+'<%doc>'      Name.Tag
+'Main section formatting element.' Comment.Multiline
+'</%doc>'     Name.Tag
+'\n'          Text
 
-'<'           Operator
-'%'           Operator
-'doc'         Name
-'>'           Operator
-'Main'        Name
-' '           Text
-'section'     Name
-' '           Text
-'formatting'  Name
-' '           Text
-'element'     Name
-'.'           Operator
-'<'           Operator
-'/'           Operator
-'%'           Operator
-'doc'         Name
-'>'           Operator
-'\n'          Text.Whitespace
-
-'<'           Operator
-'%'           Operator
-'args'        Name
-'>'           Operator
+'<%args'      Name.Tag
+'>'           Name.Tag
 '\n'          Text.Whitespace
 
 '    '        Text
@@ -125,17 +60,11 @@
 'False'       Keyword.Constant
 '\n'          Text.Whitespace
 
-'<'           Operator
-'/'           Operator
-'%'           Operator
-'args'        Name
-'>'           Operator
-'\n'          Text.Whitespace
+'</%args>'    Name.Tag
+'\n'          Text
 
-'<'           Operator
-'%'           Operator
-'init'        Name
-'>'           Operator
+'<%init'      Name.Tag
+'>'           Name.Tag
 '\n'          Text.Whitespace
 
 '    '        Text
@@ -174,24 +103,16 @@
 'path'        Name
 '\n'          Text.Whitespace
 
-'<'           Operator
-'/'           Operator
-'%'           Operator
-'init'        Name
-'>'           Operator
-'\n'          Text.Whitespace
+'</%init>'    Name.Tag
+'\n\n'        Text
 
-'\n'          Text.Whitespace
-
-'<'           Operator
-'A'           Name
+'<A name="'   Other
+'<%'          Name.Tag
 ' '           Text
-'name'        Name
-'='           Operator
-'"'           Literal.String.Double
-'<'           Literal.String.Double
-'% i'         Literal.String.Interpol
-'tem.path '   Literal.String.Double
+'item'        Name
+'.'           Operator
+'path'        Name
+' '           Text
 '%>'          Name.Tag
 '"></a>\n\n<div class="subsection" style="margin-left:' Other
 '<%'          Name.Tag
@@ -210,9 +131,8 @@
 '%>'          Name.Tag
 'px;">\n\n'   Other
 
-'<%'          Name.Tag
-'python'      Name
-'>'           Operator
+'<%python'    Name.Tag
+'>'           Name.Tag
 '\n'          Text.Whitespace
 
 '    '        Text
@@ -280,16 +200,10 @@
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'<'           Operator
-'/'           Operator
-'%'           Operator
-'python'      Name
-'>'           Operator
-'\n'          Text.Whitespace
+'</%python>'  Name.Tag
+'\n\n'        Text
 
-'\n'          Text.Whitespace
-
-'%'           Operator
+'%'           Name.Tag
 ' '           Text
 'if'          Keyword
 ' '           Text
@@ -301,13 +215,10 @@
 ' '           Text
 '1'           Literal.Number.Integer
 ':'           Punctuation
-'\n'          Text.Whitespace
+'\n'          Other
 
-'<'           Operator
-'h3'          Name
-'>'           Operator
-'<'           Operator
-'%'           Operator
+'<h3>'        Other
+'<%'          Name.Tag
 ' '           Text
 'description' Name
 ' '           Text
@@ -438,20 +349,16 @@
 
 '</div>\n\n'  Other
 
-'</%method>\n\n\n' Other
+'</%method>'  Name.Tag
+'\n\n\n'      Text
 
-'<%'          Name.Tag
-'method'      Name
+'<%method'    Name.Tag
 ' '           Text
-'formatplain' Name
-'>'           Operator
-'\n'          Text.Whitespace
-
-'    '        Text
-'<'           Operator
-'%'           Operator
-'filter'      Name.Builtin
-'>'           Operator
+'formatplain' Name.Function
+'>'           Name.Tag
+'\n    '      Text
+'<%filter'    Name.Tag
+'>'           Name.Tag
 '\n'          Text.Whitespace
 
 '        '    Text
@@ -524,15 +431,10 @@
 '\n'          Text.Whitespace
 
 '    '        Text
-'<'           Operator
-'/'           Operator
-'%'           Operator
-'filter'      Name.Builtin
-'>'           Operator
-'\n'          Text.Whitespace
+'</%filter>'  Name.Tag
+'\n'          Text
 
-'<'           Operator
-'%'           Operator
+'<%'          Name.Tag
 ' '           Text
 'm'           Name
 '.'           Operator
@@ -546,32 +448,17 @@
 '%>'          Name.Tag
 '\n'          Text
 
-'</%method>\n\n\n\n\n' Other
+'</%method>'  Name.Tag
+'\n\n\n\n\n'  Text
 
+'<%method'    Name.Tag
+' '           Text
+'codeline trim="both"' Name.Function
+'>'           Name.Tag
+'\n'          Text
+
+'<span class="codeline">' Other
 '<%'          Name.Tag
-'method'      Name
-' '           Text
-'codeline'    Name
-' '           Text
-'trim'        Name
-'='           Operator
-'"'           Literal.String.Double
-'both'        Literal.String.Double
-'"'           Literal.String.Double
-'>'           Operator
-'\n'          Text.Whitespace
-
-'<'           Operator
-'span'        Name
-' '           Text
-'class'       Name
-'='           Operator
-'"'           Literal.String.Double
-'codeline'    Literal.String.Double
-'"'           Literal.String.Double
-'>'           Operator
-'<'           Operator
-'%'           Operator
 ' '           Text
 'm'           Name
 '.'           Operator
@@ -582,23 +469,17 @@
 '%>'          Name.Tag
 '</span>\n'   Other
 
-'</%method>\n\n' Other
+'</%method>'  Name.Tag
+'\n\n'        Text
 
-'<%'          Name.Tag
-'method'      Name
+'<%method'    Name.Tag
 ' '           Text
-'code'        Name
-' '           Text
-'autoflush'   Name
-'='           Operator
-'False'       Keyword.Constant
-'>'           Operator
-'\n'          Text.Whitespace
+'code autoflush=False' Name.Function
+'>'           Name.Tag
+'\n'          Text
 
-'<'           Operator
-'%'           Operator
-'args'        Name
-'>'           Operator
+'<%args'      Name.Tag
+'>'           Name.Tag
 '\n'          Text.Whitespace
 
 '    '        Text
@@ -635,19 +516,11 @@
 'False'       Keyword.Constant
 '\n'          Text.Whitespace
 
-'<'           Operator
-'/'           Operator
-'%'           Operator
-'args'        Name
-'>'           Operator
-'\n'          Text.Whitespace
+'</%args>'    Name.Tag
+'\n\n'        Text
 
-'\n'          Text.Whitespace
-
-'<'           Operator
-'%'           Operator
-'init'        Name
-'>'           Operator
+'<%init'      Name.Tag
+'>'           Name.Tag
 '\n'          Text.Whitespace
 
 '    '        Text
@@ -998,30 +871,26 @@
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'<'           Operator
-'/'           Operator
-'%'           Operator
-'init'        Name
-'>'           Operator
-'\n'          Text.Whitespace
+'</%init>'    Name.Tag
+'\n'          Text
 
-'<'           Operator
-'div'         Name
+'<div class="' Other
+'<%'          Name.Tag
 ' '           Text
-'class'       Name
-'='           Operator
+'use_sliders' Name
+' '           Text
+'and'         Operator.Word
+' '           Text
 '"'           Literal.String.Double
-'<'           Literal.String.Double
-'% u'         Literal.String.Interpol
-'se_sliders and ' Literal.String.Double
+'sliding_code' Literal.String.Double
 '"'           Literal.String.Double
-'sliding_code' Name
+' '           Text
+'or'          Operator.Word
+' '           Text
 '"'           Literal.String.Double
-' or '        Literal.String.Double
+'code'        Literal.String.Double
 '"'           Literal.String.Double
-'code'        Name
-'"'           Literal.String.Double
-' '           Literal.String.Double
+' '           Text
 '%>'          Name.Tag
 '">\n'        Other
 
@@ -1058,27 +927,16 @@
 '%>'          Name.Tag
 '</div>\n'    Other
 
-'</%method>\n\n\n\n\n' Other
+'</%method>'  Name.Tag
+'\n\n\n\n\n'  Text
 
-'<%'          Name.Tag
-'method'      Name
+'<%method'    Name.Tag
 ' '           Text
-'popboxlink'  Name
-' '           Text
-'trim'        Name
-'='           Operator
-'"'           Literal.String.Double
-'both'        Literal.String.Double
-'"'           Literal.String.Double
-'>'           Operator
-' '           Text
-'\n'          Text.Whitespace
-
-'    '        Text
-'<'           Operator
-'%'           Operator
-'args'        Name
-'>'           Operator
+'popboxlink trim="both"' Name.Function
+'>'           Name.Tag
+' \n    '     Text
+'<%args'      Name.Tag
+'>'           Name.Tag
 '\n'          Text.Whitespace
 
 '        '    Text
@@ -1104,18 +962,10 @@
 '\n'          Text.Whitespace
 
 '    '        Text
-'<'           Operator
-'/'           Operator
-'%'           Operator
-'args'        Name
-'>'           Operator
-'\n'          Text.Whitespace
-
-'    '        Text
-'<'           Operator
-'%'           Operator
-'init'        Name
-'>'           Operator
+'</%args>'    Name.Tag
+'\n    '      Text
+'<%init'      Name.Tag
+'>'           Name.Tag
 '\n'          Text.Whitespace
 
 '        '    Text
@@ -1191,21 +1041,14 @@
 '\n'          Text.Whitespace
 
 '    '        Text
-'<'           Operator
-'/'           Operator
-'%'           Operator
-'init'        Name
-'>'           Operator
-'\n'          Text.Whitespace
+'</%init>'    Name.Tag
+'\n'          Text
 
-'javascript'  Name
-':'           Punctuation
-'togglePopbox' Name
-'('           Punctuation
-"'"           Literal.String.Single
-'<'           Literal.String.Single
-'%'           Literal.String.Single
-' name '      Literal.String.Single
+"javascript:togglePopbox('" Other
+'<%'          Name.Tag
+' '           Text
+'name'        Name
+' '           Text
 '%>'          Name.Tag
 "', '"        Other
 '<%'          Name.Tag
@@ -1221,25 +1064,17 @@
 '%>'          Name.Tag
 "')\n"        Other
 
-'</%method>\n\n' Other
+'</%method>'  Name.Tag
+'\n\n'        Text
 
-'<%'          Name.Tag
-'method'      Name
+'<%method'    Name.Tag
 ' '           Text
-'popbox'      Name
-' '           Text
-'trim'        Name
-'='           Operator
-'"'           Literal.String.Double
-'both'        Literal.String.Double
-'"'           Literal.String.Double
-'>'           Operator
-'\n'          Text.Whitespace
+'popbox trim="both"' Name.Function
+'>'           Name.Tag
+'\n'          Text
 
-'<'           Operator
-'%'           Operator
-'args'        Name
-'>'           Operator
+'<%args'      Name.Tag
+'>'           Name.Tag
 '\n'          Text.Whitespace
 
 '    '        Text
@@ -1258,17 +1093,11 @@
 'None'        Keyword.Constant
 '\n'          Text.Whitespace
 
-'<'           Operator
-'/'           Operator
-'%'           Operator
-'args'        Name
-'>'           Operator
-'\n'          Text.Whitespace
+'</%args>'    Name.Tag
+'\n'          Text
 
-'<'           Operator
-'%'           Operator
-'init'        Name
-'>'           Operator
+'<%init'      Name.Tag
+'>'           Name.Tag
 '\n'          Text.Whitespace
 
 '    '        Text
@@ -1306,22 +1135,14 @@
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'<'           Operator
-'/'           Operator
-'%'           Operator
-'init'        Name
-'>'           Operator
-'\n'          Text.Whitespace
+'</%init>'    Name.Tag
+'\n'          Text
 
-'<'           Operator
-'div'         Name
+'<div id="'   Other
+'<%'          Name.Tag
 ' '           Text
-'id'          Name.Builtin
-'='           Operator
-'"'           Literal.String.Double
-'<'           Literal.String.Double
-'%'           Literal.String.Double
-' name '      Literal.String.Double
+'name'        Name
+' '           Text
 '%>'          Name.Tag
 '_div" class="' Other
 '<%'          Name.Tag
@@ -1345,26 +1166,16 @@
 '%>'          Name.Tag
 '</div>\n'    Other
 
-'</%method>\n\n' Other
+'</%method>'  Name.Tag
+'\n\n'        Text
 
-'<%'          Name.Tag
-'method'      Name
+'<%method'    Name.Tag
 ' '           Text
-'poplink'     Name
-' '           Text
-'trim'        Name
-'='           Operator
-'"'           Literal.String.Double
-'both'        Literal.String.Double
-'"'           Literal.String.Double
-'>'           Operator
-'\n'          Text.Whitespace
-
-'    '        Text
-'<'           Operator
-'%'           Operator
-'args'        Name
-'>'           Operator
+'poplink trim="both"' Name.Function
+'>'           Name.Tag
+'\n    '      Text
+'<%args'      Name.Tag
+'>'           Name.Tag
 '\n'          Text.Whitespace
 
 '        '    Text
@@ -1376,18 +1187,10 @@
 '\n'          Text.Whitespace
 
 '    '        Text
-'<'           Operator
-'/'           Operator
-'%'           Operator
-'args'        Name
-'>'           Operator
-'\n'          Text.Whitespace
-
-'    '        Text
-'<'           Operator
-'%'           Operator
-'init'        Name
-'>'           Operator
+'</%args>'    Name.Tag
+'\n    '      Text
+'<%init'      Name.Tag
+'>'           Name.Tag
 '\n'          Text.Whitespace
 
 '        '    Text
@@ -1406,45 +1209,42 @@
 '\n'          Text.Whitespace
 
 '    '        Text
-'<'           Operator
-'/'           Operator
-'%'           Operator
-'init'        Name
-'>'           Operator
-'\n'          Text.Whitespace
-
-'    '        Text.Whitespace
-'\'\'\'PYESC<& nav.myt:link, href=href, text=link, class_="codepoplink" &>PYESC\'\'\'' Literal.String.Doc
-'\n'          Text.Whitespace
-
-'<'           Operator
-'/'           Operator
-'%'           Operator
-'method'      Name
-'>'           Operator
-'\n'          Text.Whitespace
-
-'\n'          Text.Whitespace
-
-'<'           Operator
-'%'           Operator
-'method'      Name
+'</%init>'    Name.Tag
+'\n    '      Text
+"'''PYESC"    Other
+'<& '         Name.Tag
+'nav.myt:link' Name.Function
+','           Punctuation
 ' '           Text
-'codepopper'  Name
+'href'        Name
+'='           Operator
+'href'        Name
+','           Punctuation
 ' '           Text
-'trim'        Name
+'text'        Name
+'='           Operator
+'link'        Name
+','           Punctuation
+' '           Text
+'class_'      Name
 '='           Operator
 '"'           Literal.String.Double
-'both'        Literal.String.Double
+'codepoplink' Literal.String.Double
 '"'           Literal.String.Double
-'>'           Operator
-'\n'          Text.Whitespace
+' '           Text
+'&>'          Name.Tag
+"PYESC'''\n"  Other
 
-'\t'          Text
-'<'           Operator
-'%'           Operator
-'init'        Name
-'>'           Operator
+'</%method>'  Name.Tag
+'\n\n'        Text
+
+'<%method'    Name.Tag
+' '           Text
+'codepopper trim="both"' Name.Function
+'>'           Name.Tag
+'\n\t'        Text
+'<%init'      Name.Tag
+'>'           Name.Tag
 '\n'          Text.Whitespace
 
 '\t\t'        Text
@@ -1490,24 +1290,11 @@
 '\n'          Text.Whitespace
 
 '\t'          Text
-'<'           Operator
-'/'           Operator
-'%'           Operator
-'init'        Name
-'>'           Operator
-'\n'          Text.Whitespace
-
-'    '        Text
-'<'           Operator
-'/'           Operator
-'pre'         Name
-'>'           Operator
-'<'           Operator
-'&'           Operator
-'|'           Operator
-'SELF'        Name
-':'           Punctuation
-'popbox'      Name
+'</%init>'    Name.Tag
+'\n    '      Text
+'</pre>'      Other
+'<&|'         Name.Tag
+'SELF:popbox' Name.Function
 ','           Punctuation
 ' '           Text
 'class_'      Name
@@ -1516,10 +1303,8 @@
 'codepop'     Literal.String.Double
 '"'           Literal.String.Double
 ' '           Text
-'&'           Operator
-'>'           Operator
-'<'           Operator
-'%'           Operator
+'&>'          Name.Tag
+'<%'          Name.Tag
 ' '           Text
 'c'           Name
 ' '           Text
@@ -1527,26 +1312,16 @@
 '</&>'        Name.Tag
 '<pre>\n'     Other
 
-'</%method>\n\n' Other
+'</%method>'  Name.Tag
+'\n\n'        Text
 
-'<%'          Name.Tag
-'method'      Name
+'<%method'    Name.Tag
 ' '           Text
-'poppedcode'  Name
-' '           Text
-'trim'        Name
-'='           Operator
-'"'           Literal.String.Double
-'both'        Literal.String.Double
-'"'           Literal.String.Double
-'>'           Operator
-'\n'          Text.Whitespace
-
-'\t'          Text
-'<'           Operator
-'%'           Operator
-'init'        Name
-'>'           Operator
+'poppedcode trim="both"' Name.Function
+'>'           Name.Tag
+'\n\t'        Text
+'<%init'      Name.Tag
+'>'           Name.Tag
 '\n'          Text.Whitespace
 
 '\t\t'        Text
@@ -1592,33 +1367,15 @@
 '\n'          Text.Whitespace
 
 '\t'          Text
-'<'           Operator
-'/'           Operator
-'%'           Operator
-'init'        Name
-'>'           Operator
-'\n'          Text.Whitespace
-
-'    '        Text
-'<'           Operator
-'/'           Operator
-'pre'         Name
-'>'           Operator
-'<'           Operator
-'div'         Name
-' '           Text
-'class'       Name
-'='           Operator
-'"'           Literal.String.Double
-'codepop'     Literal.String.Double
-'"'           Literal.String.Double
-'>'           Operator
-'<'           Operator
-'%'           Operator
+'</%init>'    Name.Tag
+'\n    '      Text
+'</pre><div class="codepop">' Other
+'<%'          Name.Tag
 ' '           Text
 'c'           Name
 ' '           Text
 '%>'          Name.Tag
 '</div><pre>\n' Other
 
-'</%method>\n' Other
+'</%method>'  Name.Tag
+'\n'          Text

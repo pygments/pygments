@@ -9,7 +9,8 @@
 """
 
 from pygments.lexer import RegexLexer, words
-from pygments.token import Name, Text, Keyword, Whitespace, Number, Comment
+from pygments.token import Name, Text, Keyword, Whitespace, Number, Comment, \
+    Error
 
 import re
 
@@ -49,6 +50,9 @@ class AMDGPULexer(RegexLexer):
             (r'(v[0-9.]+|vcc|exec|v)', Name.Variable),
             (r's[0-9.]+|s', Name.Variable),
             (r'[0-9]+\.[^0-9]+', Number.Float),
-            (r'(0[xX][a-z0-9]+)|([0-9]+)', Number.Integer)
+            (r'(0[xX][a-z0-9]+)|([0-9]+)', Number.Integer),
+            # a word that no rule accepts: take all of it at once, since the
+            # label rule scans the whole word each time it fails
+            (r'[a-z_0-9]+', Error),
         ]
     }

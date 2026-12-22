@@ -156,8 +156,8 @@ class FortranLexer(RegexLexer):
         ],
 
         'strings': [
-            (r'"(\\[0-7]+|\\[^0-7]|[^"\\])*"', String.Double),
-            (r"'(\\[0-7]+|\\[^0-7]|[^'\\])*'", String.Single),
+            (r'(?s)"(\\.|[^"\\])*"', String.Double),
+            (r"(?s)'(\\.|[^'\\])*'", String.Single),
         ],
 
         'nums': [

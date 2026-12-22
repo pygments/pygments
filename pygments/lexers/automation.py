@@ -10,7 +10,7 @@
 
 from pygments.lexer import RegexLexer, include, bygroups, combined
 from pygments.token import Text, Comment, Operator, Name, String, \
-    Number, Punctuation, Generic
+    Number, Punctuation, Generic, Whitespace
 
 __all__ = ['AutohotkeyLexer', 'AutoItLexer']
 
@@ -28,13 +28,19 @@ class AutohotkeyLexer(RegexLexer):
 
     tokens = {
         'root': [
-            (r'^(\s*)(/\*)', bygroups(Text, Comment.Multiline), 'incomment'),
-            (r'^(\s*)(\()', bygroups(Text, Generic), 'incontinuation'),
-            (r'\s+;.*?$', Comment.Single),
+            # Indentation never includes a newline, so that the rules anchored
+            # at the start of a line only look at their own line.
+            (r'^([^\S\n]*)(/\*)', bygroups(Whitespace, Comment.Multiline),
+             'incomment'),
+            (r'^([^\S\n]*)(\()', bygroups(Whitespace, Generic),
+             'incontinuation'),
+            (r'([^\S\n]+)(;.*?$)', bygroups(Whitespace, Comment.Single)),
             (r'^;.*?$', Comment.Single),
             (r'[]{}(),;[]', Punctuation),
             (r'(in|is|and|or|not)\b', Operator.Word),
             (r'\%[a-zA-Z_#@$][\w#@$]*\%', Name.Variable),
+            # before the operators, as a hotkey starts with colons
+            (r'^([^\S\n]*)(::[^:\s]+?::)', bygroups(Whitespace, Name.Label)),
             (r'!=|==|:=|\.=|<<|>>|[-~+/*%=<>&^|?:!.]', Operator),
             include('commands'),
             include('labels'),
@@ -48,17 +54,21 @@ class AutohotkeyLexer(RegexLexer):
             include('garbage'),
         ],
         'incomment': [
-            (r'^\s*\*/', Comment.Multiline, '#pop'),
-            (r'[^*]+', Comment.Multiline),
+            (r'^([^\S\n]*)(\*/)', bygroups(Whitespace, Comment.Multiline),
+             '#pop'),
+            # line by line, so that the end of the comment is looked for at
+            # the start of each line
+            (r'[^*\n]+', Comment.Multiline),
+            (r'\n', Comment.Multiline),
             (r'\*', Comment.Multiline)
         ],
         'incontinuation': [
-            (r'^\s*\)', Generic, '#pop'),
+            (r'^([^\S\n]*)(\))', bygroups(Whitespace, Generic), '#pop'),
             (r'[^)]', Generic),
             (r'[)]', Generic),
         ],
         'commands': [
-            (r'(?i)^(\s*)(global|local|static|'
+            (r'(?i)^([^\S\n]*)(global|local|static|'
              r'#AllowSameLineComments|#ClipboardTimeout|#CommentFlag|'
              r'#ErrorStdOut|#EscapeChar|#HotkeyInterval|#HotkeyModifierTimeout|'
              r'#Hotstring|#IfWinActive|#IfWinExist|#IfWinNotActive|'
@@ -107,7 +117,7 @@ class AutohotkeyLexer(RegexLexer):
              r'WinKill|WinMaximize|WinMenuSelectItem|WinMinimizeAllUndo|'
              r'WinMinimizeAll|WinMinimize|WinMove|WinRestore|WinSetTitle|'
              r'WinSet|WinShow|WinWaitActive|WinWaitClose|WinWaitNotActive|'
-             r'WinWait)\b', bygroups(Text, Name.Builtin)),
+             r'WinWait)\b', bygroups(Whitespace, Name.Builtin)),
         ],
         'builtInFunctions': [
             (r'(?i)(Abs|ACos|Asc|ASin|ATan|Ceil|Chr|Cos|DllCall|Exp|FileExist|'
@@ -164,8 +174,7 @@ class AutohotkeyLexer(RegexLexer):
         'labels': [
             # hotkeys and labels
             # technically, hotkey names are limited to named keys and buttons
-            (r'(^\s*)([^:\s("]+?:{1,2})', bygroups(Text, Name.Label)),
-            (r'(^\s*)(::[^:\s]+?::)', bygroups(Text, Name.Label)),
+            (r'^([^\S\n]*)([^:\s("]+?:{1,2})', bygroups(Whitespace, Name.Label)),
         ],
         'numbers': [
             (r'(\d+\.\d*|\d*\.\d+)([eE][+-]?[0-9]+)?', Number.Float),
@@ -186,7 +195,9 @@ class AutohotkeyLexer(RegexLexer):
             include('strings')
         ],
         'garbage': [
-            (r'[^\S\n]', Text),
+            # a whole run at once, as the rules above scan it from each
+            # of its characters otherwise
+            (r'[^\S\n]+', Whitespace),
             # (r'.', Text),      # no cheating
         ],
     }
@@ -317,12 +328,13 @@ class AutoItLexer(RegexLexer):
             (r';.*\n', Comment.Single),
             (r'(#comments-start|#cs)[\s\S]*?(#comments-end|#ce)',
              Comment.Multiline),
+            # before the punctuation, as a line may start with a brace
+            include('labels'),
             (r'[\[\]{}(),;]', Punctuation),
             (r'(and|or|not)\b', Operator.Word),
             (r'[$|@][a-zA-Z_]\w*', Name.Variable),
             (r'!=|==|:=|\.=|<<|>>|[-~+/*%=<>&^|?:!.]', Operator),
             include('commands'),
-            include('labels'),
             include('builtInFunctions'),
             include('builtInMarcros'),
             (r'"', String, combined('stringescape', 'dqs')),
@@ -335,8 +347,7 @@ class AutoItLexer(RegexLexer):
             include('garbage'),
         ],
         'commands': [
-            (r'(?i)(\s*)({})\b'.format('|'.join(keywords)),
-             bygroups(Text, Name.Builtin)),
+            (r'(?i)({})\b'.format('|'.join(keywords)), Name.Builtin),
         ],
         'builtInFunctions': [
             (r'(?i)({})\b'.format('|'.join(functions)),
@@ -348,7 +359,7 @@ class AutoItLexer(RegexLexer):
         ],
         'labels': [
             # sendkeys
-            (r'(^\s*)(\{\S+?\})', bygroups(Text, Name.Label)),
+            (r'^([^\S\n]*)(\{\S+?\})', bygroups(Whitespace, Name.Label)),
         ],
         'numbers': [
             (r'(\d+\.\d*|\d*\.\d+)([eE][+-]?[0-9]+)?', Number.Float),
@@ -374,6 +385,8 @@ class AutoItLexer(RegexLexer):
             (r"[^'\n]+", String)
         ],
         'garbage': [
-            (r'[^\S\n]', Text),
+            # a whole run at once, as the rules above scan it from each
+            # of its characters otherwise
+            (r'[^\S\n]+', Whitespace),
         ],
     }

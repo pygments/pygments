@@ -1,0 +1,48 @@
+---input---
+echo $'a\11\\b' "c\11"
+echo $'\11\11\11\11\11\11\11\11\11\11\11\11\11\11\11\11
+
+---tokens---
+'echo'        Keyword
+' '           Text
+"$'a\\11\\\\b'" Literal.String.Single
+' '           Text
+'"c\\11"'     Literal.String.Double
+'\n'          Text
+
+'echo'        Keyword
+' '           Text
+"$'"          Name.Variable
+'\\1'         Literal.String.Escape
+'1'           Text
+'\\1'         Literal.String.Escape
+'1'           Text
+'\\1'         Literal.String.Escape
+'1'           Text
+'\\1'         Literal.String.Escape
+'1'           Text
+'\\1'         Literal.String.Escape
+'1'           Text
+'\\1'         Literal.String.Escape
+'1'           Text
+'\\1'         Literal.String.Escape
+'1'           Text
+'\\1'         Literal.String.Escape
+'1'           Text
+'\\1'         Literal.String.Escape
+'1'           Text
+'\\1'         Literal.String.Escape
+'1'           Text
+'\\1'         Literal.String.Escape
+'1'           Text
+'\\1'         Literal.String.Escape
+'1'           Text
+'\\1'         Literal.String.Escape
+'1'           Text
+'\\1'         Literal.String.Escape
+'1'           Text
+'\\1'         Literal.String.Escape
+'1'           Text
+'\\1'         Literal.String.Escape
+'1'           Text
+'\n'          Text

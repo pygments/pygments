@@ -1,59 +1,28 @@
 '# Deal with imports\n' Comment
 
 'import '     Keyword
-'o'           Text
-'t'           Text
-'h'           Text
-'e'           Text
-'r'           Text
-'s'           Text
-'.'           Text
-'i'           Text
-'n'           Text
-'s'           Text
-'t'           Text
-'a'           Text
-'n'           Text
-'c'           Text
-'e'           Text
-'s'           Text
+'others.instances' Text
 ';'           Text
 '\n\n'        Text
 
 'instance of ' Keyword
-'V'           Text
-'M'           Text
+'VM'          Text
 ' '           Text
 '{'           Text
 '\n\t'        Text
 'name:'       Name
 ' '           Text
-'V'           Text
-'M'           Text
-'-'           Text
-'m'           Text
-'y'           Text
-'s'           Text
-'q'           Text
-'l'           Text
+'VM-mysql'    Text
 ';'           Text
 '\n\t'        Text
 'instance of ' Keyword
-'m'           Text
-'y'           Text
-'s'           Text
-'q'           Text
-'l'           Text
+'mysql'       Text
 ' '           Text
 '{'           Text
 '\n\t\t'      Text
 'name:'       Name
 ' '           Text
-'M'           Text
-'y'           Text
-'S'           Text
-'Q'           Text
-'L'           Text
+'MySQL'       Text
 ';'           Text
 '\n\t'        Text
 '}'           Text
@@ -63,15 +32,13 @@
 '\n\n'        Text
 
 'instance of ' Keyword
-'V'           Text
-'M'           Text
+'VM'          Text
 ' '           Text
 '{'           Text
 '\n\t'        Text
 'name:'       Name
 ' '           Text
-'V'           Text
-'M'           Text
+'VM'          Text
 ' '           Text
 ';'           Text
 '\n\t'        Text
@@ -81,62 +48,30 @@
 ';'           Text
 '\n\t\n\t'    Text
 'INSTANCE of ' Keyword
-'t'           Text
-'o'           Text
-'m'           Text
-'c'           Text
-'a'           Text
-'t'           Text
+'tomcat'      Text
 ' '           Text
 '{'           Text
 '\n\t\t'      Text
 'name:'       Name
 ' '           Text
-'T'           Text
-'o'           Text
-'m'           Text
-'c'           Text
-'a'           Text
-'t'           Text
+'Tomcat'      Text
 ';'           Text
 '\n\t\t\n\t\t' Text
 'instance of ' Keyword
-'m'           Text
-'y'           Text
-'-'           Text
-'w'           Text
-'a'           Text
-'r'           Text
-'-'           Text
-'1'           Text
+'my-war-1'    Text
 ' '           Text
 '{'           Text
 '\n\t\t\t'    Text
 'name:'       Name
 ' '           Text
-'m'           Text
-'y'           Text
-'-'           Text
-'w'           Text
-'a'           Text
-'r'           Text
-'-'           Text
-'1'           Text
+'my-war-1'    Text
 ';'           Text
 '\n\t\t\t'    Text
 'full-path:'  Name
 ' '           Text
-'a'           Text
-'p'           Text
-'p'           Text
-'s'           Text
+'apps'        Text
 '/'           Text
-'m'           Text
-'y'           Text
-'-'           Text
-'w'           Text
-'a'           Text
-'r'           Text
+'my-war'      Text
 ';'           Text
 '\n\t\t'      Text
 '}'           Text
