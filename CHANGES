@@ -103,6 +103,8 @@ Version 2.21.1
 
 - Fixed bugs:
 
+  * Markdown: Recognize the standard ``text/markdown`` MIME type (#3296, #3299,
+    reported by NicolasGoeddel)
   * Fix the ``ansiyellow`` color, which was a blue-purple and not dark yellow
     (#3302, #3416, reported by BenjyWiener)
   * Batch: Recognize variable expansions with substring or replacement syntax
