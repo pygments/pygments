@@ -39,7 +39,7 @@ class JavaLexer(RegexLexer):
 
     tokens = {
         'root': [
-            (r'(^\s*)((?:(?:public|private|protected|static|strictfp)(?:\s+))*)(record)\b',
+            (r'(^\s{0,128})((?:(?:public|private|protected|static|strictfp)(?:\s+))*)(record)\b',
              bygroups(Whitespace, using(this), Keyword.Declaration), 'class'),
             (r'[^\S\n]+', Whitespace),
             (r'(//.*?)(\n)', bygroups(Comment.Single, Whitespace)),
@@ -72,8 +72,8 @@ class JavaLexer(RegexLexer):
             (r"'\\.'|'[^\\]'|'\\u[0-9a-fA-F]{4}'", String.Char),
             (r'(\.)((?:[^\W\d]|\$)[\w$]*)', bygroups(Punctuation,
                                                      Name.Attribute)),
-            (r'^(\s*)(default)(:)', bygroups(Whitespace, Keyword, Punctuation)),
-            (r'^(\s*)((?:[^\W\d]|\$)[\w$]*)(:)', bygroups(Whitespace, Name.Label,
+            (r'^(\s{0,128})(default)(:)', bygroups(Whitespace, Keyword, Punctuation)),
+            (r'^(\s{0,128})((?:[^\W\d]|\$)[\w$]*)(:)', bygroups(Whitespace, Name.Label,
                                                           Punctuation)),
             (r'([^\W\d]|\$)[\w$]*', Name),
             (r'([0-9][0-9_]*\.([0-9][0-9_]*)?|'
@@ -462,7 +462,7 @@ class GosuLexer(RegexLexer):
     tokens = {
         'root': [
             # method names
-            (r'^(\s*(?:[a-zA-Z_][\w.\[\]]*\s+){1,32}?)'  # modifiers etc.
+            (r'^(\s{0,128}(?:[a-zA-Z_][\w.\[\]]*\s+){1,32}?)'  # modifiers etc.
              r'([a-zA-Z_]\w*)'                       # method name
              r'(\s*)(\()',                           # signature start
              bygroups(using(this), Name.Function, Whitespace, Operator)),
@@ -572,7 +572,7 @@ class GroovyLexer(RegexLexer):
              r'if|goto|instanceof|new|return|switch|this|throw|try|while|in|as)\b',
              Keyword),
             # method names
-            (r'^(\s*(?:[a-zA-Z_][\w.\[\]]*\s+){1,32}?)'  # return arguments
+            (r'^(\s{0,128}(?:[a-zA-Z_][\w.\[\]]*\s+){1,32}?)'  # return arguments
              r'('
              r'[a-zA-Z_]\w*'                        # method name
              r'|"(?:\\\\|\\[^\\]|[^"\\])*"'         # or double-quoted method name
@@ -976,7 +976,7 @@ class TeaLangLexer(RegexLexer):
     tokens = {
         'root': [
             # method names
-            (r'^(\s*(?:[a-zA-Z_][\w\.\[\]]*\s+){1,32}?)'  # return arguments
+            (r'^(\s{0,128}(?:[a-zA-Z_][\w\.\[\]]*\s+){1,32}?)'  # return arguments
              r'([a-zA-Z_]\w*)'                       # method name
              r'(\s*)(\()',                           # signature start
              bygroups(using(this), Name.Function, Whitespace, Operator)),
@@ -1030,7 +1030,7 @@ class CeylonLexer(RegexLexer):
     tokens = {
         'root': [
             # method names
-            (r'^(\s*(?:[a-zA-Z_][\w.\[\]]*\s+){1,32}?)'  # return arguments
+            (r'^(\s{0,128}(?:[a-zA-Z_][\w.\[\]]*\s+){1,32}?)'  # return arguments
              r'([a-zA-Z_]\w*)'                      # method name
              r'(\s*)(\()',                          # signature start
              bygroups(using(this), Name.Function, Whitespace, Operator)),
@@ -1265,7 +1265,7 @@ class XtendLexer(RegexLexer):
     tokens = {
         'root': [
             # method names
-            (r'^(\s*(?:[a-zA-Z_][\w.\[\]]*\s+){1,32}?)'  # return arguments
+            (r'^(\s{0,128}(?:[a-zA-Z_][\w.\[\]]*\s+){1,32}?)'  # return arguments
              r'([a-zA-Z_$][\w$]*)'                  # method name
              r'(\s*)(\()',                          # signature start
              bygroups(using(this), Name.Function, Whitespace, Operator)),
@@ -1770,7 +1770,7 @@ class SarlLexer(RegexLexer):
     tokens = {
         'root': [
             # method names
-            (r'^(\s*(?:[a-zA-Z_][\w.\[\]]*\s+){1,32}?)'  # return arguments
+            (r'^(\s{0,128}(?:[a-zA-Z_][\w.\[\]]*\s+){1,32}?)'  # return arguments
              r'([a-zA-Z_$][\w$]*)'                      # method name
              r'(\s*)(\()',                             # signature start
              bygroups(using(this), Name.Function, Whitespace, Operator)),

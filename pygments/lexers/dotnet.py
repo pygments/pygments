@@ -81,7 +81,7 @@ class CSharpLexer(RegexLexer):
                  r'(\s*)(\()',                               # signature start
                  bygroups(Whitespace, using(this), Name.Function, Whitespace,
                           Punctuation)),
-                (r'^(\s*)(\[.*?\])', bygroups(Whitespace, Name.Attribute)),
+                (r'^(\s{0,128})(\[.*?\])', bygroups(Whitespace, Name.Attribute)),
                 (r'[^\S\n]+', Whitespace),
                 (r'(\\)(\n)', bygroups(Text, Whitespace)),  # line continuation
                 (r'//.*?\n', Comment.Single),
@@ -231,7 +231,7 @@ class NemerleLexer(RegexLexer):
                  r'(\s*)(\()',                               # signature start
                  bygroups(Whitespace, using(this), Name.Function, Whitespace, \
                           Punctuation)),
-                (r'^(\s*)(\[.*?\])', bygroups(Whitespace, Name.Attribute)),
+                (r'^(\s{0,128})(\[.*?\])', bygroups(Whitespace, Name.Attribute)),
                 (r'[^\S\n]+', Whitespace),
                 (r'(\\)(\n)', bygroups(Text, Whitespace)),  # line continuation
                 (r'//.*?\n', Comment.Single),
@@ -839,13 +839,13 @@ class XppLexer(RegexLexer):
     tokens = {
         'root': [
             # method names
-            (r'(\s*)\b(else|if)\b([^\n])', bygroups(Whitespace, Keyword, using(this))), # ensure that if is not treated like a function
+            (r'(\s{0,128})\b(else|if)\b([^\n])', bygroups(Whitespace, Keyword, using(this))), # ensure that if is not treated like a function
             (r'^([ \t]*)((?:' + XPP_CHARS + r'(?:\[\])?\s+){1,32}?)'  # return type
                 r'(' + XPP_CHARS + ')'                            # method name
                 r'(\s*)(\()',                               # signature start
                 bygroups(Whitespace, using(this), Name.Function, Whitespace,
                         Punctuation)),
-            (r'^(\s*)(\[)([^\n]*?)(\])', bygroups(Whitespace, Name.Attribute, Name.Variable.Class, Name.Attribute)),
+            (r'^(\s{0,128})(\[)([^\n]*?)(\])', bygroups(Whitespace, Name.Attribute, Name.Variable.Class, Name.Attribute)),
             (r'[^\S\n]+', Whitespace),
             (r'(\\)(\n)', bygroups(Text, Whitespace)),  # line continuation
             (r'//[^\n]*?\n', Comment.Single),
