@@ -20,111 +20,75 @@ y
 
 ---tokens---
 'Local'       Name.Builtin
-' '           Text
+' '           Text.Whitespace
 '$a'          Name.Variable
-' '           Text
+' '           Text.Whitespace
 '='           Operator
-' '           Text
+' '           Text.Whitespace
 '1'           Literal.Number.Integer
-'\n   \t  \n  ' Text
+'\n'          Text.Whitespace
+
+'   \t  '     Text.Whitespace
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
 'While'       Name.Builtin
-' '           Text
+' '           Text.Whitespace
 '$a'          Name.Variable
-' '           Text
+' '           Text.Whitespace
 '<'           Operator
-' '           Text
+' '           Text.Whitespace
 '3'           Literal.Number.Integer
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
+'  '          Text.Whitespace
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
-' '           Text
-' '           Text
+'    '        Text.Whitespace
 '$a'          Name.Variable
-' '           Text
+' '           Text.Whitespace
 '+'           Operator
 '='           Operator
-' '           Text
+' '           Text.Whitespace
 '1'           Literal.Number.Integer
-'\n  '        Text
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
 'WEnd'        Name.Builtin
 '\n'          Text.Whitespace
 
-' '           Text
-'\t'          Text
-' '           Text
-'\t'          Text
-' '           Text
-'\t'          Text
-' '           Text
-'\t'          Text
-' '           Text
-'\t'          Text
-' '           Text
-'\t'          Text
-' '           Text
-'\t'          Text
-' '           Text
-'\t'          Text
-' '           Text
-'\t'          Text
-' '           Text
-'\t'          Text
-' '           Text
-'\t'          Text
-' '           Text
-'\t'          Text
-' '           Text
-'\t'          Text
-' '           Text
-'\t'          Text
-' '           Text
-'\t'          Text
-' '           Text
-'\t'          Text
-' '           Text
-'\t'          Text
-' '           Text
-'\t'          Text
-' '           Text
-'\t'          Text
-' '           Text
-'\t'          Text
+' \t \t \t \t \t \t \t \t \t \t \t \t \t \t \t \t \t \t \t \t' Text.Whitespace
 'x'           Name
 '\n'          Text.Whitespace
 
-' '           Text
+' '           Text.Whitespace
 '\n'          Text.Whitespace
 
-' '           Text
+' '           Text.Whitespace
 '\n'          Text.Whitespace
 
-' '           Text
+' '           Text.Whitespace
 '\n'          Text.Whitespace
 
-' '           Text
+' '           Text.Whitespace
 '\n'          Text.Whitespace
 
-' '           Text
+' '           Text.Whitespace
 '\n'          Text.Whitespace
 
-' '           Text
+' '           Text.Whitespace
 '\n'          Text.Whitespace
 
-' '           Text
+' '           Text.Whitespace
 '\n'          Text.Whitespace
 
-' '           Text
+' '           Text.Whitespace
 '\n'          Text.Whitespace
 
-' '           Text
+' '           Text.Whitespace
 '\n'          Text.Whitespace
 
-' '           Text
+' '           Text.Whitespace
 '\n'          Text.Whitespace
 
 'y'           Name

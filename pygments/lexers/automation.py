@@ -328,12 +328,13 @@ class AutoItLexer(RegexLexer):
             (r';.*\n', Comment.Single),
             (r'(#comments-start|#cs)[\s\S]*?(#comments-end|#ce)',
              Comment.Multiline),
+            # before the punctuation, as a line may start with a brace
+            include('labels'),
             (r'[\[\]{}(),;]', Punctuation),
             (r'(and|or|not)\b', Operator.Word),
             (r'[$|@][a-zA-Z_]\w*', Name.Variable),
             (r'!=|==|:=|\.=|<<|>>|[-~+/*%=<>&^|?:!.]', Operator),
             include('commands'),
-            include('labels'),
             include('builtInFunctions'),
             include('builtInMarcros'),
             (r'"', String, combined('stringescape', 'dqs')),
@@ -346,11 +347,7 @@ class AutoItLexer(RegexLexer):
             include('garbage'),
         ],
         'commands': [
-            # The leading whitespace is bounded, since the rule is tried again
-            # from each character of a run of whitespace; the lookahead keeps
-            # the keywords from being tried at each length of it.
-            (r'(?i)(\s{{0,128}})(?=\S)({})\b'.format('|'.join(keywords)),
-             bygroups(Text, Name.Builtin)),
+            (r'(?i)({})\b'.format('|'.join(keywords)), Name.Builtin),
         ],
         'builtInFunctions': [
             (r'(?i)({})\b'.format('|'.join(functions)),
@@ -362,8 +359,7 @@ class AutoItLexer(RegexLexer):
         ],
         'labels': [
             # sendkeys
-            # bounded and guarded like the keyword rule above
-            (r'(^\s{0,128})(?=\{)(\{\S+?\})', bygroups(Text, Name.Label)),
+            (r'^([^\S\n]*)(\{\S+?\})', bygroups(Whitespace, Name.Label)),
         ],
         'numbers': [
             (r'(\d+\.\d*|\d*\.\d+)([eE][+-]?[0-9]+)?', Number.Float),
@@ -389,6 +385,8 @@ class AutoItLexer(RegexLexer):
             (r"[^'\n]+", String)
         ],
         'garbage': [
-            (r'[^\S\n]', Text),
+            # a whole run at once, as the rules above scan it from each
+            # of its characters otherwise
+            (r'[^\S\n]+', Whitespace),
         ],
     }
