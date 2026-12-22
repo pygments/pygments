@@ -129,26 +129,26 @@ class SASLexer(RegexLexer):
         ],
         # SAS is multi-line regardless, but * is ended by ;
         'comments': [
-            (r'^\s*\*.*?;', Comment),
+            (r'^[^\S\n]*\*.*?;', Comment),
             (r'/\*.*?\*/', Comment),
-            (r'^\s*\*[\s\S]*?;', Comment.Multiline),
+            (r'^[^\S\n]*\*[\s\S]*?;', Comment.Multiline),
             (r'/[*][\s\S]*?[*]/', Comment.Multiline),
         ],
         # Special highlight for proc, data, quit, run
         'proc-data': [
-            (r'[^;]\s*(proc \w+|data|run|quit)[\s;]',
+            (r'\b(proc \w+|data|run|quit)[\s;]',
              Keyword.Reserved),
         ],
         # Special highlight cards and datalines
         'cards-datalines': [
-            (r'^\s*(datalines|cards)\s*;\s*$', Keyword, 'data'),
+            (r'^[^\S\n]*(datalines|cards)\s*;\s*$', Keyword, 'data'),
         ],
         'data': [
             (r'([\s\S])*^\s*;\s*$', Other, '#pop'),
         ],
         # Special highlight for put NOTE|ERROR|WARNING (order matters)
         'logs': [
-            (r'\n?^\s*%?put ', Keyword, 'log-messages'),
+            (r'\n?^[^\S\n]*%?put ', Keyword, 'log-messages'),
         ],
         'log-messages': [
             (r'NOTE[:-].*', Generic, '#pop'),

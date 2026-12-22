@@ -441,15 +441,19 @@ class CsoundDocumentLexer(RegexLexer):
 
         'orchestra': [
             (r'<\s*/\s*CsInstruments\s*>', Name.Tag, '#pop'),
-            (r'([\s\S])+?(?=<\s*/\s*CsInstruments\s*>)', using(CsoundOrchestraLexer))
+            (r'([\s\S])+?(?=<\s*/\s*CsInstruments\s*>)', using(CsoundOrchestraLexer)),
+            # without a closing tag, the rest of the text is the body
+            (r'[\s\S]+', using(CsoundOrchestraLexer))
         ],
         'score': [
             (r'<\s*/\s*CsScore\s*>', Name.Tag, '#pop'),
-            (r'([\s\S])+?(?=<\s*/\s*CsScore\s*>)', using(CsoundScoreLexer))
+            (r'([\s\S])+?(?=<\s*/\s*CsScore\s*>)', using(CsoundScoreLexer)),
+            (r'[\s\S]+', using(CsoundScoreLexer))
         ],
         'HTML': [
             (r'<\s*/\s*[Hh][Tt][Mm][Ll]\s*>', Name.Tag, '#pop'),
-            (r'([\s\S])+?(?=<\s*/\s*[Hh][Tt][Mm][Ll]\s*>)', using(HtmlLexer))
+            (r'([\s\S])+?(?=<\s*/\s*[Hh][Tt][Mm][Ll]\s*>)', using(HtmlLexer)),
+            (r'[\s\S]+', using(HtmlLexer))
         ],
 
         'tag': [

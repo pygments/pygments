@@ -1,0 +1,31 @@
+---input---
+PREFIX ex: <http://example.org/>
+ex:S { ex:p . }
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+---tokens---
+'PREFIX'      Keyword
+' '           Text
+'ex'          Name.Namespace
+':'           Punctuation
+' '           Text
+'<http://example.org/>' Name.Label
+'\n'          Text
+
+'ex'          Name.Namespace
+':'           Punctuation
+'S'           Name.Tag
+' '           Text
+'{'           Punctuation
+' '           Text
+'ex'          Name.Namespace
+':'           Punctuation
+'p'           Name.Tag
+' '           Text
+'.'           Punctuation
+' '           Text
+'}'           Punctuation
+'\n'          Text
+
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' Error
+'\n'          Text

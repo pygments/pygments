@@ -488,13 +488,13 @@ class OpenEdgeLexer(RegexLexer):
             (r'.', Name.Variable),  # Lazy catch-all
         ],
         'comment': [
-            (r'[^*/]', Comment.Multiline),
+            (r'[^*/]+', Comment.Multiline),
             (r'/\*', Comment.Multiline, '#push'),
             (r'\*/', Comment.Multiline, '#pop'),
             (r'[*/]', Comment.Multiline)
         ],
         'preprocessor': [
-            (r'[^{}]', Comment.Preproc),
+            (r'[^{}]+', Comment.Preproc),
             (r'\{', Comment.Preproc, '#push'),
             (r'\}', Comment.Preproc, '#pop'),
         ],

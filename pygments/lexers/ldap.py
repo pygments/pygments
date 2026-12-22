@@ -13,7 +13,7 @@ import re
 
 from pygments.lexer import RegexLexer, bygroups, default
 from pygments.token import Operator, Comment, Keyword, Literal, Name, String, \
-    Number, Punctuation, Whitespace, Escape
+    Number, Punctuation, Whitespace, Escape, Error
 
 __all__ = ['LdifLexer', 'LdaprcLexer']
 
@@ -56,6 +56,9 @@ class LdifLexer(RegexLexer):
              bygroups(Name.Attribute, Punctuation), "url"),
             (r'([a-zA-Z]*|[0-9][0-9\.]*[0-9])(::?)',
              bygroups(Name.Attribute, Punctuation), "value"),
+            # a word that no rule accepts: take all of it at once, since the
+            # rules above scan the whole word each time they fail
+            (r'[a-zA-Z0-9.]+', Error),
         ],
         "after-control": [
             (r":<", Punctuation, ("#pop", "url")),

@@ -2115,16 +2115,14 @@
 ' '           Text.Whitespace
 '\\\n'        Text
 
-'\t'          Text
-'\t'          Text
+'\t\t'        Text
 '$('          Keyword
 'LIBRARY'     Name.Variable
 ')'           Keyword
 ' '           Text
 '\\\n'        Text
 
-'\t'          Text
-'\t'          Text
+'\t\t'        Text
 '$('          Keyword
 'RESSRCDIR'   Name.Variable
 ')'           Keyword
@@ -2135,22 +2133,7 @@
 ' '           Text
 '\\\n'        Text
 
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
+'                ' Text
 '$('          Keyword
 'RESSRCDIR'   Name.Variable
 ')'           Keyword
@@ -2161,22 +2144,7 @@
 ' '           Text
 '\\\n'        Text
 
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
+'                ' Text
 '$('          Keyword
 'RESSRCDIR'   Name.Variable
 ')'           Keyword
@@ -2426,10 +2394,7 @@
 ' '           Text
 '\\\n'        Text
 
-'\t'          Text
-'\t'          Text
-'\t'          Text
-'\t'          Text
+'\t\t\t\t'    Text
 '$('          Keyword
 'srcdir'      Name.Variable
 ')'           Keyword
@@ -2444,20 +2409,14 @@
 ' '           Text
 '\\\n'        Text
 
-'\t'          Text
-'\t'          Text
-'\t'          Text
-'\t'          Text
+'\t\t\t\t'    Text
 '$('          Keyword
 'MAKESETUP'   Name.Variable
 ')'           Keyword
 ' '           Text
 '\\\n'        Text
 
-'\t'          Text
-'\t'          Text
-'\t'          Text
-'\t'          Text
+'\t\t\t\t'    Text
 'Modules'     Name
 '/'           Text
 'Setup'       Name
@@ -2466,20 +2425,14 @@
 ' '           Text
 '\\\n'        Text
 
-'\t'          Text
-'\t'          Text
-'\t'          Text
-'\t'          Text
+'\t\t\t\t'    Text
 'Modules'     Name
 '/'           Text
 'Setup'       Name
 ' '           Text
 '\\\n'        Text
 
-'\t'          Text
-'\t'          Text
-'\t'          Text
-'\t'          Text
+'\t\t\t\t'    Text
 'Modules'     Name
 '/'           Text
 'Setup'       Name
@@ -2631,48 +2584,42 @@
 ' '           Text
 '\\\n'        Text
 
-'\t'          Text
-'\t'          Text
+'\t\t'        Text
 '$('          Keyword
 'OBJECT_OBJS' Name.Variable
 ')'           Keyword
 ' '           Text
 '\\\n'        Text
 
-'\t'          Text
-'\t'          Text
+'\t\t'        Text
 '$('          Keyword
 'PYTHON_OBJS' Name.Variable
 ')'           Keyword
 ' '           Text
 '\\\n'        Text
 
-'\t'          Text
-'\t'          Text
+'\t\t'        Text
 '$('          Keyword
 'MODULE_OBJS' Name.Variable
 ')'           Keyword
 ' '           Text
 '\\\n'        Text
 
-'\t'          Text
-'\t'          Text
+'\t\t'        Text
 '$('          Keyword
 'SIGNAL_OBJS' Name.Variable
 ')'           Keyword
 ' '           Text
 '\\\n'        Text
 
-'\t'          Text
-'\t'          Text
+'\t\t'        Text
 '$('          Keyword
 'MODOBJS'     Name.Variable
 ')'           Keyword
 ' '           Text
 '\\\n'        Text
 
-'\t'          Text
-'\t'          Text
+'\t\t'        Text
 '$('          Keyword
 'srcdir'      Name.Variable
 ')'           Keyword
@@ -2908,10 +2855,7 @@
 ' '           Text
 '\\\n'        Text
 
-'\t'          Text
-'\t'          Text
-'\t'          Text
-'\t'          Text
+'\t\t\t\t'    Text
 '$('          Keyword
 'srcdir'      Name.Variable
 ')'           Keyword
@@ -2924,10 +2868,7 @@
 ' '           Text
 '\\\n'        Text
 
-'\t'          Text
-'\t'          Text
-'\t'          Text
-'\t'          Text
+'\t\t\t\t'    Text
 '$('          Keyword
 'srcdir'      Name.Variable
 ')'           Keyword
@@ -3151,10 +3092,7 @@
 ' '           Text
 '\\\n'        Text
 
-'\t'          Text
-'\t'          Text
-'\t'          Text
-'\t'          Text
+'\t\t\t\t'    Text
 '$('          Keyword
 'srcdir'      Name.Variable
 ')'           Keyword
@@ -3949,22 +3887,7 @@
 ' '           Text
 '\\\n'        Text
 
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
+'                ' Text
 'sharedinstall' Name
 ' '           Text
 'oldsharedinstall' Name
@@ -7462,8 +7385,7 @@
 'Python'      Name
 '/'           Text
 'thread_os'   Name
-'2'           Text
-'.'           Text
+'2.'          Text
 'h'           Name
 ' '           Text
 '$('          Keyword
@@ -7632,8 +7554,7 @@
 'threadmodule' Name
 '.'           Text
 'c'           Name
-';'           Text
-' '           Text
+'; '          Text
 '$('          Keyword
 'CC'          Name.Variable
 ')'           Keyword
@@ -7641,9 +7562,7 @@
 '$('          Keyword
 'PY_CFLAGS'   Name.Variable
 ')'           Keyword
-' '           Text
-' '           Text
-'-'           Text
+'  -'         Text
 'c'           Name
 ' '           Text
 '$('          Keyword
@@ -7655,8 +7574,7 @@
 'threadmodule' Name
 '.'           Text
 'c'           Name
-' '           Text
-'-'           Text
+' -'          Text
 'o'           Name
 ' '           Text
 'Modules'     Name
@@ -7674,22 +7592,17 @@
 'threadmodule' Name
 '.'           Text
 'o'           Name
-';'           Text
-' '           Text
+'; '          Text
 '$('          Keyword
 'LDSHARED'    Name.Variable
 ')'           Keyword
-' '           Text
-' '           Text
+'  '          Text
 'Modules'     Name
 '/'           Text
 'threadmodule' Name
 '.'           Text
 'o'           Name
-' '           Text
-' '           Text
-' '           Text
-'-'           Text
+'   -'        Text
 'o'           Name
 ' '           Text
 'Modules'     Name
@@ -7712,8 +7625,7 @@
 'signalmodule' Name
 '.'           Text
 'c'           Name
-';'           Text
-' '           Text
+'; '          Text
 '$('          Keyword
 'CC'          Name.Variable
 ')'           Keyword
@@ -7721,9 +7633,7 @@
 '$('          Keyword
 'PY_CFLAGS'   Name.Variable
 ')'           Keyword
-' '           Text
-' '           Text
-'-'           Text
+'  -'         Text
 'c'           Name
 ' '           Text
 '$('          Keyword
@@ -7735,8 +7645,7 @@
 'signalmodule' Name
 '.'           Text
 'c'           Name
-' '           Text
-'-'           Text
+' -'          Text
 'o'           Name
 ' '           Text
 'Modules'     Name
@@ -7754,22 +7663,17 @@
 'signalmodule' Name
 '.'           Text
 'o'           Name
-';'           Text
-' '           Text
+'; '          Text
 '$('          Keyword
 'LDSHARED'    Name.Variable
 ')'           Keyword
-' '           Text
-' '           Text
+'  '          Text
 'Modules'     Name
 '/'           Text
 'signalmodule' Name
 '.'           Text
 'o'           Name
-' '           Text
-' '           Text
-' '           Text
-'-'           Text
+'   -'        Text
 'o'           Name
 ' '           Text
 'Modules'     Name
@@ -7792,8 +7696,7 @@
 'posixmodule' Name
 '.'           Text
 'c'           Name
-';'           Text
-' '           Text
+'; '          Text
 '$('          Keyword
 'CC'          Name.Variable
 ')'           Keyword
@@ -7801,9 +7704,7 @@
 '$('          Keyword
 'PY_CFLAGS'   Name.Variable
 ')'           Keyword
-' '           Text
-' '           Text
-'-'           Text
+'  -'         Text
 'c'           Name
 ' '           Text
 '$('          Keyword
@@ -7815,8 +7716,7 @@
 'posixmodule' Name
 '.'           Text
 'c'           Name
-' '           Text
-'-'           Text
+' -'          Text
 'o'           Name
 ' '           Text
 'Modules'     Name
@@ -7834,22 +7734,17 @@
 'posixmodule' Name
 '.'           Text
 'o'           Name
-';'           Text
-' '           Text
+'; '          Text
 '$('          Keyword
 'LDSHARED'    Name.Variable
 ')'           Keyword
-' '           Text
-' '           Text
+'  '          Text
 'Modules'     Name
 '/'           Text
 'posixmodule' Name
 '.'           Text
 'o'           Name
-' '           Text
-' '           Text
-' '           Text
-'-'           Text
+'   -'        Text
 'o'           Name
 ' '           Text
 'Modules'     Name
@@ -7872,8 +7767,7 @@
 'errnomodule' Name
 '.'           Text
 'c'           Name
-';'           Text
-' '           Text
+'; '          Text
 '$('          Keyword
 'CC'          Name.Variable
 ')'           Keyword
@@ -7881,9 +7775,7 @@
 '$('          Keyword
 'PY_CFLAGS'   Name.Variable
 ')'           Keyword
-' '           Text
-' '           Text
-'-'           Text
+'  -'         Text
 'c'           Name
 ' '           Text
 '$('          Keyword
@@ -7895,8 +7787,7 @@
 'errnomodule' Name
 '.'           Text
 'c'           Name
-' '           Text
-'-'           Text
+' -'          Text
 'o'           Name
 ' '           Text
 'Modules'     Name
@@ -7914,22 +7805,17 @@
 'errnomodule' Name
 '.'           Text
 'o'           Name
-';'           Text
-' '           Text
+'; '          Text
 '$('          Keyword
 'LDSHARED'    Name.Variable
 ')'           Keyword
-' '           Text
-' '           Text
+'  '          Text
 'Modules'     Name
 '/'           Text
 'errnomodule' Name
 '.'           Text
 'o'           Name
-' '           Text
-' '           Text
-' '           Text
-'-'           Text
+'   -'        Text
 'o'           Name
 ' '           Text
 'Modules'     Name
@@ -7952,8 +7838,7 @@
 'pwdmodule'   Name
 '.'           Text
 'c'           Name
-';'           Text
-' '           Text
+'; '          Text
 '$('          Keyword
 'CC'          Name.Variable
 ')'           Keyword
@@ -7961,9 +7846,7 @@
 '$('          Keyword
 'PY_CFLAGS'   Name.Variable
 ')'           Keyword
-' '           Text
-' '           Text
-'-'           Text
+'  -'         Text
 'c'           Name
 ' '           Text
 '$('          Keyword
@@ -7975,8 +7858,7 @@
 'pwdmodule'   Name
 '.'           Text
 'c'           Name
-' '           Text
-'-'           Text
+' -'          Text
 'o'           Name
 ' '           Text
 'Modules'     Name
@@ -7994,22 +7876,17 @@
 'pwdmodule'   Name
 '.'           Text
 'o'           Name
-';'           Text
-' '           Text
+'; '          Text
 '$('          Keyword
 'LDSHARED'    Name.Variable
 ')'           Keyword
-' '           Text
-' '           Text
+'  '          Text
 'Modules'     Name
 '/'           Text
 'pwdmodule'   Name
 '.'           Text
 'o'           Name
-' '           Text
-' '           Text
-' '           Text
-'-'           Text
+'   -'        Text
 'o'           Name
 ' '           Text
 'Modules'     Name
@@ -8032,8 +7909,7 @@
 '_sre'        Name
 '.'           Text
 'c'           Name
-';'           Text
-' '           Text
+'; '          Text
 '$('          Keyword
 'CC'          Name.Variable
 ')'           Keyword
@@ -8041,9 +7917,7 @@
 '$('          Keyword
 'PY_CFLAGS'   Name.Variable
 ')'           Keyword
-' '           Text
-' '           Text
-'-'           Text
+'  -'         Text
 'c'           Name
 ' '           Text
 '$('          Keyword
@@ -8055,8 +7929,7 @@
 '_sre'        Name
 '.'           Text
 'c'           Name
-' '           Text
-'-'           Text
+' -'          Text
 'o'           Name
 ' '           Text
 'Modules'     Name
@@ -8074,22 +7947,17 @@
 '_sre'        Name
 '.'           Text
 'o'           Name
-';'           Text
-' '           Text
+'; '          Text
 '$('          Keyword
 'LDSHARED'    Name.Variable
 ')'           Keyword
-' '           Text
-' '           Text
+'  '          Text
 'Modules'     Name
 '/'           Text
 '_sre'        Name
 '.'           Text
 'o'           Name
-' '           Text
-' '           Text
-' '           Text
-'-'           Text
+'   -'        Text
 'o'           Name
 ' '           Text
 'Modules'     Name
@@ -8112,8 +7980,7 @@
 '_codecsmodule' Name
 '.'           Text
 'c'           Name
-';'           Text
-' '           Text
+'; '          Text
 '$('          Keyword
 'CC'          Name.Variable
 ')'           Keyword
@@ -8121,9 +7988,7 @@
 '$('          Keyword
 'PY_CFLAGS'   Name.Variable
 ')'           Keyword
-' '           Text
-' '           Text
-'-'           Text
+'  -'         Text
 'c'           Name
 ' '           Text
 '$('          Keyword
@@ -8135,8 +8000,7 @@
 '_codecsmodule' Name
 '.'           Text
 'c'           Name
-' '           Text
-'-'           Text
+' -'          Text
 'o'           Name
 ' '           Text
 'Modules'     Name
@@ -8154,22 +8018,17 @@
 '_codecsmodule' Name
 '.'           Text
 'o'           Name
-';'           Text
-' '           Text
+'; '          Text
 '$('          Keyword
 'LDSHARED'    Name.Variable
 ')'           Keyword
-' '           Text
-' '           Text
+'  '          Text
 'Modules'     Name
 '/'           Text
 '_codecsmodule' Name
 '.'           Text
 'o'           Name
-' '           Text
-' '           Text
-' '           Text
-'-'           Text
+'   -'        Text
 'o'           Name
 ' '           Text
 'Modules'     Name
@@ -8192,8 +8051,7 @@
 'zipimport'   Name
 '.'           Text
 'c'           Name
-';'           Text
-' '           Text
+'; '          Text
 '$('          Keyword
 'CC'          Name.Variable
 ')'           Keyword
@@ -8201,9 +8059,7 @@
 '$('          Keyword
 'PY_CFLAGS'   Name.Variable
 ')'           Keyword
-' '           Text
-' '           Text
-'-'           Text
+'  -'         Text
 'c'           Name
 ' '           Text
 '$('          Keyword
@@ -8215,8 +8071,7 @@
 'zipimport'   Name
 '.'           Text
 'c'           Name
-' '           Text
-'-'           Text
+' -'          Text
 'o'           Name
 ' '           Text
 'Modules'     Name
@@ -8234,22 +8089,17 @@
 'zipimport'   Name
 '.'           Text
 'o'           Name
-';'           Text
-' '           Text
+'; '          Text
 '$('          Keyword
 'LDSHARED'    Name.Variable
 ')'           Keyword
-' '           Text
-' '           Text
+'  '          Text
 'Modules'     Name
 '/'           Text
 'zipimport'   Name
 '.'           Text
 'o'           Name
-' '           Text
-' '           Text
-' '           Text
-'-'           Text
+'   -'        Text
 'o'           Name
 ' '           Text
 'Modules'     Name
@@ -8272,8 +8122,7 @@
 'symtablemodule' Name
 '.'           Text
 'c'           Name
-';'           Text
-' '           Text
+'; '          Text
 '$('          Keyword
 'CC'          Name.Variable
 ')'           Keyword
@@ -8281,9 +8130,7 @@
 '$('          Keyword
 'PY_CFLAGS'   Name.Variable
 ')'           Keyword
-' '           Text
-' '           Text
-'-'           Text
+'  -'         Text
 'c'           Name
 ' '           Text
 '$('          Keyword
@@ -8295,8 +8142,7 @@
 'symtablemodule' Name
 '.'           Text
 'c'           Name
-' '           Text
-'-'           Text
+' -'          Text
 'o'           Name
 ' '           Text
 'Modules'     Name
@@ -8314,22 +8160,17 @@
 'symtablemodule' Name
 '.'           Text
 'o'           Name
-';'           Text
-' '           Text
+'; '          Text
 '$('          Keyword
 'LDSHARED'    Name.Variable
 ')'           Keyword
-' '           Text
-' '           Text
+'  '          Text
 'Modules'     Name
 '/'           Text
 'symtablemodule' Name
 '.'           Text
 'o'           Name
-' '           Text
-' '           Text
-' '           Text
-'-'           Text
+'   -'        Text
 'o'           Name
 ' '           Text
 'Modules'     Name
@@ -8352,8 +8193,7 @@
 'xxsubtype'   Name
 '.'           Text
 'c'           Name
-';'           Text
-' '           Text
+'; '          Text
 '$('          Keyword
 'CC'          Name.Variable
 ')'           Keyword
@@ -8361,9 +8201,7 @@
 '$('          Keyword
 'PY_CFLAGS'   Name.Variable
 ')'           Keyword
-' '           Text
-' '           Text
-'-'           Text
+'  -'         Text
 'c'           Name
 ' '           Text
 '$('          Keyword
@@ -8375,8 +8213,7 @@
 'xxsubtype'   Name
 '.'           Text
 'c'           Name
-' '           Text
-'-'           Text
+' -'          Text
 'o'           Name
 ' '           Text
 'Modules'     Name
@@ -8394,22 +8231,17 @@
 'xxsubtype'   Name
 '.'           Text
 'o'           Name
-';'           Text
-' '           Text
+'; '          Text
 '$('          Keyword
 'LDSHARED'    Name.Variable
 ')'           Keyword
-' '           Text
-' '           Text
+'  '          Text
 'Modules'     Name
 '/'           Text
 'xxsubtype'   Name
 '.'           Text
 'o'           Name
-' '           Text
-' '           Text
-' '           Text
-'-'           Text
+'   -'        Text
 'o'           Name
 ' '           Text
 'Modules'     Name

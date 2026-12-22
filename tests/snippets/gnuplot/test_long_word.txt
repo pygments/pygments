@@ -1,0 +1,13 @@
+---input---
+plot x
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-
+
+---tokens---
+'plot'        Keyword
+' '           Text.Whitespace
+'x'           Name
+'\n'          Text.Whitespace
+
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' Error
+'-'           Error
+'\n'          Text.Whitespace

@@ -46,7 +46,7 @@ class ModelicaLexer(RegexLexer):
             (r'"', String.Double, 'string'),
             (r'[()\[\]{},;]+', Punctuation),
             (r'\.?[*^/+-]|\.|<>|[<>:=]=?', Operator),
-            (r'\d+(\.?\d*[eE][-+]?\d+|\.\d*)', Number.Float),
+            (r'\d+(\.\d*[eE][-+]?\d+|[eE][-+]?\d+|\.\d*)', Number.Float),
             (r'\d+', Number.Integer),
             (words(('abs', 'acos', 'actualStream', 'array', 'asin', 'assert',
                     'AssertionLevel', 'atan', 'atan2',

@@ -12,7 +12,7 @@ import re
 
 from pygments.lexer import RegexLexer, bygroups, default
 from pygments.token import Keyword, Punctuation, String, Number, Operator, \
-    Generic, Whitespace, Name, Literal, Comment, Text
+    Generic, Whitespace, Name, Literal, Comment, Text, Error
 
 __all__ = ['SparqlLexer', 'TurtleLexer', 'ShExCLexer']
 
@@ -140,6 +140,10 @@ class SparqlLexer(RegexLexer):
             (r'"', String, 'single-double-quoted-string'),
             (r"'''", String, 'triple-single-quoted-string'),
             (r"'", String, 'single-single-quoted-string'),
+            # A name that the rules above did not accept: take all of it at
+            # once, since the prefixed name rule scans the whole run each time
+            # it fails.
+            (PN_PREFIX, Error),
         ],
         'triple-double-quoted-string': [
             (r'"""', String, 'end-of-string'),
@@ -277,6 +281,10 @@ class TurtleLexer(RegexLexer):
             (r'"', String, 'single-double-quoted-string'),
             (r"'''", String, 'triple-single-quoted-string'),
             (r"'", String, 'single-single-quoted-string'),
+            # A name that the rules above did not accept: take all of it at
+            # once, since the prefixed name rule scans the whole run each time
+            # it fails.
+            (PN_PREFIX, Error),
         ],
         'triple-double-quoted-string': [
             (r'"""', String, 'end-of-string'),
@@ -434,6 +442,10 @@ class ShExCLexer(RegexLexer):
             (r'"', String, 'single-double-quoted-string'),
             (r"'''", String, 'triple-single-quoted-string'),
             (r"'", String, 'single-single-quoted-string'),
+            # A name that the rules above did not accept: take all of it at
+            # once, since the prefixed name rule scans the whole run each time
+            # it fails.
+            (PN_PREFIX, Error),
         ],
         'triple-double-quoted-string': [
             (r'"""', String, 'end-of-string'),

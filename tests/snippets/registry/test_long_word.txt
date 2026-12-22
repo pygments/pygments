@@ -1,0 +1,10 @@
+---input---
+[HKEY_x]
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+---tokens---
+'[HKEY_x]'    Error
+'\n'          Text.Whitespace
+
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' Error
+'\n'          Text.Whitespace

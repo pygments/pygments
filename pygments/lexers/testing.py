@@ -70,7 +70,7 @@ class GherkinLexer(RegexLexer):
             (r'(<[^>]+>)', Name.Variable),
         ],
         'numbers': [
-            (r'(\d+\.?\d*|\d*\.\d+)([eE][+-]?[0-9]+)?', String),
+            (r'(\d+\.?\d*|\d*\.\d+)([eE][+-]?[0-9]+)?', Number),
         ],
         'string': [
             include('table_vars'),
@@ -129,7 +129,7 @@ class GherkinLexer(RegexLexer):
         ]
     }
 
-    def analyse_text(self, text):
+    def analyse_text(text):
         return
 
 

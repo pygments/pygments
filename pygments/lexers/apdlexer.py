@@ -581,8 +581,8 @@ class apdlexer(RegexLexer):
             (r'[\.(),:&;]', Punctuation),
         ],
         'strings': [
-            (r'(?s)"(\\\\|\\[0-7]+|\\.|[^"\\])*"', String.Double),
-            (r"(?s)'(\\\\|\\[0-7]+|\\.|[^'\\])*'", String.Single),
+            (r'(?s)"(\\.|[^"\\])*"', String.Double),
+            (r"(?s)'(\\.|[^'\\])*'", String.Single),
             (r'[$%]', String.Symbol),
         ],
         'nums': [

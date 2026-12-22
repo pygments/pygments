@@ -104,6 +104,12 @@ def test_guess_lexer_rexx():
     assert lx.__class__.__name__ == 'RexxLexer'
 
 
+def test_inform6_can_guess_from_text():
+    lx = get_lexer_by_name('inform6')
+    assert lx.analyse_text('#origsource "x";') == 0.05
+    assert lx.analyse_text('Constant Story "x";') == 0
+
+
 def test_easytrieve_can_guess_from_text():
     lx = get_lexer_by_name('easytrieve')
     assert lx.analyse_text('MACRO')

@@ -20,6 +20,9 @@ from pygments.token import Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Whitespace
 
 class CodeQLLexer(RegexLexer):
+    """
+    Lexer for CodeQL queries and libraries.
+    """
     name = 'CodeQL'
     aliases = ['codeql', 'ql']
     filenames = ['*.ql', '*.qll']

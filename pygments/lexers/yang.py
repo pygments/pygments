@@ -62,7 +62,7 @@ class YangLexer(RegexLexer):
 
     tokens = {
         'comments': [
-            (r'[^*/]', Comment),
+            (r'[^*/]+', Comment),
             (r'/\*', Comment, '#push'),
             (r'\*/', Comment, '#pop'),
             (r'[*/]', Comment),

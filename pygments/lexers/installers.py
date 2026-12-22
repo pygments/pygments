@@ -181,6 +181,7 @@ class RPMSpecLexer(RegexLexer):
             (r'"', String.Double, '#pop'),
             (r'\\([\\abfnrtv"\']|x[a-fA-F0-9]{2,4}|[0-7]{1,3})', String.Escape),
             include('interpol'),
+            (r'[^\n"$%\\]+', String.Double),
             (r'.', String.Double),
         ],
         'basic': [

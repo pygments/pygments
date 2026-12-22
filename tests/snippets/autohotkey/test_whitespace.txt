@@ -1,0 +1,169 @@
+---input---
+#Include lib.ahk
+   
+  global x := 1   ; counter
+
+  
+  static y
+/*
+   
+  
+*/
+  (
+   
+  text
+   
+  )
+  Label:
+    MsgBox, hi
+  ::btw::by the way
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  ;c
+ 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	x
+
+---tokens---
+'#Include'    Name.Builtin
+' '           Text.Whitespace
+'lib'         Name
+'.'           Operator
+'ahk'         Name
+'\n'          Text.Whitespace
+
+'   '         Text.Whitespace
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'global'      Name.Builtin
+' '           Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+':='          Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'   '         Text.Whitespace
+'; counter'   Comment.Single
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'static'      Name.Builtin
+' '           Text.Whitespace
+'y'           Name
+'\n'          Text.Whitespace
+
+'/*'          Comment.Multiline
+'\n'          Comment.Multiline
+
+'   '         Comment.Multiline
+'\n'          Comment.Multiline
+
+'  '          Comment.Multiline
+'\n'          Comment.Multiline
+
+'*/'          Comment.Multiline
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'('           Generic
+'\n'          Generic
+
+' '           Generic
+' '           Generic
+' '           Generic
+'\n'          Generic
+
+' '           Generic
+' '           Generic
+'t'           Generic
+'e'           Generic
+'x'           Generic
+'t'           Generic
+'\n'          Generic
+
+' '           Generic
+' '           Generic
+' '           Generic
+'\n'          Generic
+
+'  '          Text.Whitespace
+')'           Generic
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'Label:'      Name.Label
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'MsgBox'      Name.Builtin
+','           Punctuation
+' '           Text.Whitespace
+'hi'          Name
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'::btw::'     Name.Label
+'by'          Name
+' '           Text.Whitespace
+'the'         Name
+' '           Text.Whitespace
+'way'         Name
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+';c'          Comment.Single
+'\n'          Text.Whitespace
+
+' \t \t \t \t \t \t \t \t \t \t \t \t \t \t \t \t \t \t \t \t' Text.Whitespace
+'x'           Name
+'\n'          Text.Whitespace
