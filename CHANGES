@@ -28,6 +28,8 @@ Version 2.22.0
     import paths, field list names and ``s!...!...!`` substitutions (#3228)
   * Fix quadratic running time of the vim modeline detection used for
     guessing the lexer on lines with many ``vi:`` or ``vim:`` starts (#3410)
+  * ADL: Fix quadratic running time on a long run of blanks followed by an
+    unexpected character (#3328, reported by BrianWillows)
 
 - Fixed bugs:
 
