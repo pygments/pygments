@@ -36,6 +36,8 @@ Version 2.22.0
   * TOML: Keep up to two quotes before the closing delimiter of a multiline
     string inside the string, so that a following comment or key is no longer
     swallowed (#3633)
+  * Gherkin: Highlight unquoted numbers in steps as numbers and not as strings
+    (#1041, #3652, reported by bhreinb)
 
 
 Version 2.21.1
