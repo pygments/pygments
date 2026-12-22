@@ -560,7 +560,9 @@ class MarkdownLexer(RegexLexer):
                 do_insertions([], lexer.get_tokens_unprocessed(code)),
                 match.start('code'))
 
-        yield match.start('terminator'), String.Backtick, match.group('terminator')
+        terminator = match.group('terminator')
+        if terminator:
+            yield match.start('terminator'), String.Backtick, terminator
 
     tokens = {
         'root': [
@@ -584,7 +586,8 @@ class MarkdownLexer(RegexLexer):
             # quote
             (r'^([^\S\n]*>\s)(.+\n)', bygroups(Keyword, Generic.Emph)),
             # code block fenced by 3 backticks
-            (r'^([^\S\n]*```\n[\w\W]*?^[^\S\n]*```$\n)', String.Backtick),
+            (r'^([^\S\n]*```\n[\w\W]*?(?:^[ \t]*```+[ \t]*(?:\n|\Z)|\Z))',
+             String.Backtick),
             # code block with language
             # Some tools include extra stuff after the language name, just
             # highlight that as text. For example: https://docs.enola.dev/use/execmd
@@ -596,7 +599,7 @@ class MarkdownLexer(RegexLexer):
                  (?P<extra>.*))?
               (?P<newline>\n)
               (?P<code>([\s\S])*?)
-              (?P<terminator>^\s*```$\n)
+              (?P<terminator>^[ \t]*```+[ \t]*(?:\n|\Z)|\Z)
               ''',
              _handle_codeblock),
 

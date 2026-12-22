@@ -85,6 +85,9 @@ Version 2.21.1
   * Bash Session, Fantom: Fix quadratic running time on long words with many
     colons
   * HTTP: Fix quadratic running time on a long header name without a colon
+  * Markdown: Fix quadratic running time on unclosed fenced code blocks, which
+    now extend to the end of the text; a closing fence may be longer or have
+    trailing blanks (#3593, #3612)
 
 - Fixed bugs:
 
