@@ -1,0 +1,28 @@
+---input---
+<p>a < b</p>
+<pre>i < m</pre>
+
+---tokens---
+'<'           Punctuation
+'p'           Name.Tag
+'>'           Punctuation
+'a '          Text
+'<'           Text
+' b'          Text
+'<'           Punctuation
+'/'           Punctuation
+'p'           Name.Tag
+'>'           Punctuation
+'\n'          Text
+
+'<'           Punctuation
+'pre'         Name.Tag
+'>'           Punctuation
+'i '          Text
+'<'           Text
+' m'          Text
+'<'           Punctuation
+'/'           Punctuation
+'pre'         Name.Tag
+'>'           Punctuation
+'\n'          Text

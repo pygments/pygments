@@ -39,6 +39,8 @@ Version 2.21.1
 
 - Fixed bugs:
 
+  * HTML: Fix a ``<`` that does not open a tag in text being lexed as an error,
+    and a tag name being read after whitespace (``a < b``)
   * Docker: Fix closing brackets inside JSON string arguments of ``CMD`` and
     similar instructions (#3629)
   * Urbiscript: Fix crash on binary blobs whose size exceeds the remaining
