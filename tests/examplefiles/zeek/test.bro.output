@@ -195,7 +195,7 @@
 ' '           Text.Whitespace
 '&default'    Keyword.Pseudo
 '='           Operator
-'0'           Literal.Number.Float
+'0'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -229,7 +229,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'30'          Literal.Number.Float
+'30'          Literal.Number.Integer
 ' '           Text.Whitespace
 '&redef'      Keyword.Pseudo
 ';'           Punctuation
@@ -250,7 +250,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'5500'        Literal.Number.Float
+'5500'        Literal.Number.Integer
 ' '           Text.Whitespace
 '&redef'      Keyword.Pseudo
 ';'           Punctuation
@@ -858,7 +858,7 @@
 ' '           Text.Whitespace
 '<'           Operator
 ' '           Text.Whitespace
-'50'          Literal.Number.Float
+'50'          Literal.Number.Integer
 ' '           Text.Whitespace
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -1250,7 +1250,7 @@
 ' '           Text.Whitespace
 '<'           Operator
 ' '           Text.Whitespace
-'20000000'    Literal.Number.Float
+'20000000'    Literal.Number.Integer
 ' '           Text.Whitespace
 ')'           Punctuation
 ' \n\t\t'     Text.Whitespace
@@ -1717,7 +1717,7 @@
 '>'           Operator
 '='           Operator
 ' '           Text.Whitespace
-'200000000'   Literal.Number.Float
+'200000000'   Literal.Number.Integer
 ' '           Text.Whitespace
 ')'           Punctuation
 ' \n\t\t'     Text.Whitespace
@@ -1930,7 +1930,7 @@
 '&priority'   Keyword.Pseudo
 '='           Operator
 '-'           Operator
-'5'           Literal.Number.Float
+'5'           Literal.Number.Integer
 '\n'          Text.Whitespace
 
 '\t'          Text.Whitespace
@@ -2087,7 +2087,7 @@
 ' '           Text.Whitespace
 '&priority'   Keyword.Pseudo
 '='           Operator
-'5'           Literal.Number.Float
+'5'           Literal.Number.Integer
 '\n'          Text.Whitespace
 
 '\t'          Text.Whitespace
@@ -2139,7 +2139,7 @@
 ' '           Text.Whitespace
 '&priority'   Keyword.Pseudo
 '='           Operator
-'5'           Literal.Number.Float
+'5'           Literal.Number.Integer
 '\n'          Text.Whitespace
 
 '\t'          Text.Whitespace

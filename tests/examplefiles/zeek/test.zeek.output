@@ -290,7 +290,7 @@
 ' '           Text.Whitespace
 '&default'    Keyword.Pseudo
 '='           Operator
-'0'           Literal.Number.Float
+'0'           Literal.Number.Integer
 ')'           Punctuation
 ':'           Punctuation
 ' '           Text.Whitespace
@@ -381,7 +381,7 @@
 '  '          Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'0'           Literal.Number.Float
+'0'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -403,7 +403,7 @@
 ' '           Text.Whitespace
 '&priority'   Keyword.Pseudo
 '='           Operator
-'1'           Literal.Number.Float
+'1'           Literal.Number.Integer
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
@@ -519,7 +519,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'10'          Literal.Number.Float
+'10'          Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -539,7 +539,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'0'           Literal.Number.Float
+'0'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text.Whitespace
 '$'           Operator
@@ -683,9 +683,9 @@
 ' '           Text.Whitespace
 's'           Name
 '['           Punctuation
-'1'           Literal.Number.Float
+'1'           Literal.Number.Integer
 ':'           Punctuation
-'3'           Literal.Number.Float
+'3'           Literal.Number.Integer
 ']'           Punctuation
 ';'           Punctuation
 '\n'          Text.Whitespace
@@ -713,11 +713,11 @@
 ' '           Text.Whitespace
 '?'           Punctuation
 ' '           Text.Whitespace
-'2'           Literal.Number.Float
+'2'           Literal.Number.Integer
 ' '           Text.Whitespace
 ':'           Punctuation
 ' '           Text.Whitespace
-'0'           Literal.Number.Float
+'0'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -782,7 +782,7 @@
 '  '          Text.Whitespace
 'case'        Keyword
 ' '           Text.Whitespace
-'1'           Literal.Number.Float
+'1'           Literal.Number.Integer
 ':'           Punctuation
 '\n'          Text.Whitespace
 
@@ -794,7 +794,7 @@
 '  '          Text.Whitespace
 'case'        Keyword
 ' '           Text.Whitespace
-'2'           Literal.Number.Float
+'2'           Literal.Number.Integer
 ':'           Punctuation
 '\n'          Text.Whitespace
 
@@ -865,7 +865,7 @@
 '!'           Operator
 '='           Operator
 ' '           Text.Whitespace
-'0'           Literal.Number.Float
+'0'           Literal.Number.Integer
 ' '           Text.Whitespace
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -884,7 +884,7 @@
 '>'           Operator
 '='           Operator
 ' '           Text.Whitespace
-'5'           Literal.Number.Float
+'5'           Literal.Number.Integer
 ' '           Text.Whitespace
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -895,7 +895,7 @@
 '+'           Operator
 '='           Operator
 ' '           Text.Whitespace
-'0'           Literal.Number.Float
+'0'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -911,7 +911,7 @@
 '='           Operator
 '='           Operator
 ' '           Text.Whitespace
-'8'           Literal.Number.Float
+'8'           Literal.Number.Integer
 ' '           Text.Whitespace
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -922,7 +922,7 @@
 '-'           Operator
 '='           Operator
 ' '           Text.Whitespace
-'0'           Literal.Number.Float
+'0'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -937,7 +937,7 @@
 ' '           Text.Whitespace
 '/'           Operator
 ' '           Text.Whitespace
-'1'           Literal.Number.Float
+'1'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -950,7 +950,7 @@
 ' '           Text.Whitespace
 '/'           Operator
 ' '           Text.Whitespace
-'1'           Literal.Number.Float
+'1'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -963,7 +963,7 @@
 ' '           Text.Whitespace
 '-'           Operator
 ' '           Text.Whitespace
-'1'           Literal.Number.Float
+'1'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -986,14 +986,14 @@
 'print'       Keyword
 ' '           Text.Whitespace
 '~'           Operator
-'5'           Literal.Number.Float
+'5'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
 'print'       Keyword
 ' '           Text.Whitespace
-'1'           Literal.Number.Float
+'1'           Literal.Number.Integer
 ' '           Text.Whitespace
 '&'           Operator
 ' '           Text.Whitespace
@@ -1004,11 +1004,11 @@
 '  '          Text.Whitespace
 'print'       Keyword
 ' '           Text.Whitespace
-'2'           Literal.Number.Float
+'2'           Literal.Number.Integer
 ' '           Text.Whitespace
 '^'           Operator
 ' '           Text.Whitespace
-'5'           Literal.Number.Float
+'5'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1072,10 +1072,10 @@
 '  '          Text.Whitespace
 'print'       Keyword
 ' '           Text.Whitespace
-'0'           Literal.Number.Float
+'0'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text.Whitespace
-'7'           Literal.Number.Float
+'7'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1193,7 +1193,7 @@
 ' '           Text.Whitespace
 '10.0.0.0'    Literal.Number
 '/'           Operator
-'16'          Literal.Number.Float
+'16'          Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1301,7 +1301,7 @@
 ' '           Text.Whitespace
 '[2001:0db8:85a3:0000:0000:8a2e:0370:7334]' Literal.Number
 '/'           Operator
-'64'          Literal.Number.Float
+'64'          Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 

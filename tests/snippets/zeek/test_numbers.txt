@@ -34,7 +34,7 @@ local e = 80/tcp;
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'3'           Literal.Number.Float
+'3'           Literal.Number.Integer
 '.'           Punctuation
 ';'           Punctuation
 '\n'          Text.Whitespace
@@ -59,7 +59,7 @@ local e = 80/tcp;
 ';'           Punctuation
 '\n'          Text.Whitespace
 
-'111111111111111111111111111111111111111111111111111111111111' Literal.Number.Float
+'111111111111111111111111111111111111111111111111111111111111' Literal.Number.Integer
 '-'           Operator
 '\n'          Text.Whitespace
 

@@ -301,7 +301,9 @@ class ZeekLexer(RegexLexer):
             # Numeric
             (r'0[xX]' + _hex + r'+\b', Number.Hex),
             (_float + r'\s*(day|hr|min|sec|msec|usec)s?\b', Number.Float),
-            (_float + r'\b', Number.Float),
+            # a float needs a fraction or an exponent, else it is an integer
+            (r'(?:\d*\.\d+|\d+\.)(?:[eE][-+]?\d+)?\b|\d+[eE][-+]?\d+\b',
+             Number.Float),
             (r'(\d+)\b', Number.Integer),
 
             # Hostnames
