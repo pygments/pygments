@@ -102,7 +102,7 @@
 '18.04'       Literal.Number
 ' # pass: leading whitespace allowed\n' Comment
 
-'\n'          Text.Whitespace
+'\n'          Text
 
 '%setup'      Generic.Heading
 '\n    '      Text.Whitespace
@@ -129,9 +129,7 @@
 '/file1'      Text
 ' '           Text.Whitespace
 '/opt'        Text
-'\n'          Text.Whitespace
-
-'\n'          Text.Whitespace
+'\n\n'        Text.Whitespace
 
 '%environment' Generic.Heading
 '\n    '      Text.Whitespace
@@ -146,9 +144,7 @@
 'LC_ALL'      Name.Variable
 '='           Operator
 'C'           Text
-'\n'          Text.Whitespace
-
-'\n'          Text.Whitespace
+'\n\n'        Text.Whitespace
 
 '%runscript'  Generic.Heading
 '\n    '      Text.Whitespace
@@ -173,9 +169,7 @@
 '"'           Literal.String.Double
 '$@'          Name.Variable
 '"'           Literal.String.Double
-'\n'          Text.Whitespace
-
-'\n'          Text.Whitespace
+'\n\n'        Text.Whitespace
 
 '%startscript' Generic.Heading
 '\n    '      Text.Whitespace
@@ -184,9 +178,7 @@
 '-lp'         Text
 ' '           Text.Whitespace
 '$LISTEN_PORT' Name.Variable
-'\n'          Text.Whitespace
-
-'\n'          Text.Whitespace
+'\n\n'        Text.Whitespace
 
 '%test'       Generic.Heading
 '\n    '      Text.Whitespace
@@ -228,9 +220,7 @@
 '"Container base is not Ubuntu."' Literal.String.Double
 '\n    '      Text.Whitespace
 'fi'          Keyword
-'\n'          Text.Whitespace
-
-'\n'          Text.Whitespace
+'\n\n'        Text.Whitespace
 
 '%labels'     Generic.Heading
 '\n    '      Text.Whitespace
@@ -241,9 +231,7 @@
 'Version'     Text
 ' '           Text.Whitespace
 'v0.0.1'      Text
-'\n'          Text.Whitespace
-
-'\n'          Text.Whitespace
+'\n\n'        Text.Whitespace
 
 '%help'       Generic.Heading
 '\n    '      Text.Whitespace
@@ -278,9 +266,7 @@
 'supported'   Text
 ' '           Text.Whitespace
 'sections.'   Text
-'\n'          Text.Whitespace
-
-'\n'          Text.Whitespace
+'\n\n'        Text.Whitespace
 
 '%post'       Generic.Heading
 '\n    '      Text.Whitespace

@@ -131,7 +131,9 @@
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'\n== Title'  Generic.Heading
+'\n'          Text.Whitespace
+
+'== Title'    Generic.Heading
 '\n'          Text.Whitespace
 
 '#link'       Name.Function

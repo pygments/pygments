@@ -78,10 +78,7 @@
 ')'           Operator
 ' '           Text.Whitespace
 "'''"         Literal.String
-'\n'          Literal.String
-
-'\t'          Literal.String
-'\t'          Literal.String
+'\n\t\t'      Literal.String
 '«'           Literal.String
 'FOR'         Keyword
 ' '           Text.Whitespace
@@ -96,91 +93,19 @@
 ' '           Text.Whitespace
 '1'           Literal.Number.Integer
 '»'           Literal.String
-'\n'          Literal.String
-
-'\t'          Literal.String
-'\t'          Literal.String
-'\t'          Literal.String
+'\n\t\t\t'    Literal.String
 '«'           Literal.String
 'i'           Name
 '.'           Operator
 'Bottles'     Name
 '»'           Literal.String
-' '           Literal.String
-'o'           Literal.String
-'f'           Literal.String
-' '           Literal.String
-'b'           Literal.String
-'e'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-' '           Literal.String
-'o'           Literal.String
-'n'           Literal.String
-' '           Literal.String
-'t'           Literal.String
-'h'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'w'           Literal.String
-'a'           Literal.String
-'l'           Literal.String
-'l'           Literal.String
-','           Literal.String
-' '           Literal.String
+' of beer on the wall, ' Literal.String
 '«'           Literal.String
 'i'           Name
 '.'           Operator
 'bottles'     Name
 '»'           Literal.String
-' '           Literal.String
-'o'           Literal.String
-'f'           Literal.String
-' '           Literal.String
-'b'           Literal.String
-'e'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'.'           Literal.String
-'\n'          Literal.String
-
-'\t'          Literal.String
-'\t'          Literal.String
-'\t'          Literal.String
-'T'           Literal.String
-'a'           Literal.String
-'k'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'o'           Literal.String
-'n'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'d'           Literal.String
-'o'           Literal.String
-'w'           Literal.String
-'n'           Literal.String
-' '           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'d'           Literal.String
-' '           Literal.String
-'p'           Literal.String
-'a'           Literal.String
-'s'           Literal.String
-'s'           Literal.String
-' '           Literal.String
-'i'           Literal.String
-'t'           Literal.String
-' '           Literal.String
-'a'           Literal.String
-'r'           Literal.String
-'o'           Literal.String
-'u'           Literal.String
-'n'           Literal.String
-'d'           Literal.String
-','           Literal.String
-' '           Literal.String
+' of beer.\n\t\t\tTake one down and pass it around, ' Literal.String
 '«'           Literal.String
 '('           Operator
 'i'           Name
@@ -192,172 +117,17 @@
 '.'           Operator
 'bottles'     Name
 '»'           Literal.String
-' '           Literal.String
-'o'           Literal.String
-'f'           Literal.String
-' '           Literal.String
-'b'           Literal.String
-'e'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-' '           Literal.String
-'o'           Literal.String
-'n'           Literal.String
-' '           Literal.String
-'t'           Literal.String
-'h'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'w'           Literal.String
-'a'           Literal.String
-'l'           Literal.String
-'l'           Literal.String
-'.'           Literal.String
-'\n'          Literal.String
-
-'\t'          Literal.String
-'\t'          Literal.String
-'\t'          Literal.String
-'\n'          Literal.String
-
-'\t'          Literal.String
-'\t'          Literal.String
+' of beer on the wall.\n\t\t\t\n\t\t' Literal.String
 '«'           Literal.String
 'ENDFOR'      Keyword
 '»'           Literal.String
-'\n'          Literal.String
-
-'\t'          Literal.String
-'\t'          Literal.String
-'N'           Literal.String
-'o'           Literal.String
-' '           Literal.String
-'m'           Literal.String
-'o'           Literal.String
-'r'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'b'           Literal.String
-'o'           Literal.String
-'t'           Literal.String
-'t'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
-'s'           Literal.String
-' '           Literal.String
-'o'           Literal.String
-'f'           Literal.String
-' '           Literal.String
-'b'           Literal.String
-'e'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-' '           Literal.String
-'o'           Literal.String
-'n'           Literal.String
-' '           Literal.String
-'t'           Literal.String
-'h'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'w'           Literal.String
-'a'           Literal.String
-'l'           Literal.String
-'l'           Literal.String
-','           Literal.String
-' '           Literal.String
-'n'           Literal.String
-'o'           Literal.String
-' '           Literal.String
-'m'           Literal.String
-'o'           Literal.String
-'r'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'b'           Literal.String
-'o'           Literal.String
-'t'           Literal.String
-'t'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
-'s'           Literal.String
-' '           Literal.String
-'o'           Literal.String
-'f'           Literal.String
-' '           Literal.String
-'b'           Literal.String
-'e'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'.'           Literal.String
-'\n'          Literal.String
-
-'\t'          Literal.String
-'\t'          Literal.String
-'G'           Literal.String
-'o'           Literal.String
-' '           Literal.String
-'t'           Literal.String
-'o'           Literal.String
-' '           Literal.String
-'t'           Literal.String
-'h'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'s'           Literal.String
-'t'           Literal.String
-'o'           Literal.String
-'r'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'d'           Literal.String
-' '           Literal.String
-'b'           Literal.String
-'u'           Literal.String
-'y'           Literal.String
-' '           Literal.String
-'s'           Literal.String
-'o'           Literal.String
-'m'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'m'           Literal.String
-'o'           Literal.String
-'r'           Literal.String
-'e'           Literal.String
-','           Literal.String
-' '           Literal.String
+'\n\t\tNo more bottles of beer on the wall, no more bottles of beer.\n\t\tGo to the store and buy some more, ' Literal.String
 '«'           Literal.String
 'all'         Name
 '.'           Operator
 'bottles'     Name
 '»'           Literal.String
-' '           Literal.String
-'o'           Literal.String
-'f'           Literal.String
-' '           Literal.String
-'b'           Literal.String
-'e'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-' '           Literal.String
-'o'           Literal.String
-'n'           Literal.String
-' '           Literal.String
-'t'           Literal.String
-'h'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'w'           Literal.String
-'a'           Literal.String
-'l'           Literal.String
-'l'           Literal.String
-'.'           Literal.String
-'\n'          Literal.String
-
-'\t'          Literal.String
+' of beer on the wall.\n\t' Literal.String
 "'''"         Literal.String
 '\n'          Text.Whitespace
 
@@ -421,14 +191,7 @@
 '«'           Literal.String
 'i'           Name
 '»'           Literal.String
-' '           Literal.String
-'b'           Literal.String
-'o'           Literal.String
-'t'           Literal.String
-'t'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
-'s'           Literal.String
+' bottles'    Literal.String
 "'''"         Literal.String
 '\n'          Text.Whitespace
 

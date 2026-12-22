@@ -1,0 +1,11 @@
+---input---
+#+begin_src python
+#+begin_comment
+#+begin_quote
+:PROPERTIES:
+#+begin: x
+text
+
+---tokens---
+'#+begin_src python' Operator.Word
+'\n#+begin_comment\n#+begin_quote\n:PROPERTIES:\n#+begin: x\ntext\n' Text

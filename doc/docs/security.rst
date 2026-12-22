@@ -31,7 +31,7 @@ When reporting a bug where you suspect super-linear execution times, please make
 sure to attach an input to reproduce it.
 
 `pip-audit`, CVEs, and GitHub security advisories
-===============================================
+=================================================
 
 We've seen various CVEs and security advisories filed against Pygments ignoring
 the guideline above. Typically, they'll report a ReDoS (remote

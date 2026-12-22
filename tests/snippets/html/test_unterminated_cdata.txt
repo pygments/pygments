@@ -1,0 +1,16 @@
+---input---
+<p>ok</p>
+<![CDATA[ x <![CDATA[ y <![CDATA[ z
+
+---tokens---
+'<'           Punctuation
+'p'           Name.Tag
+'>'           Punctuation
+'ok'          Text
+'<'           Punctuation
+'/'           Punctuation
+'p'           Name.Tag
+'>'           Punctuation
+'\n'          Text
+
+'<![CDATA[ x <![CDATA[ y <![CDATA[ z\n' Comment.Preproc

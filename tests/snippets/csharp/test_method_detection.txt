@@ -1,0 +1,226 @@
+---input---
+a
+b c
+a
+b c
+a
+b c
+a
+b c
+a
+b c
+a
+b c
+a
+b c
+a
+b c
+a
+b c
+a
+b c
+a
+b c
+a
+b c
+a
+b c
+a
+b c
+a
+b c
+a
+b c
+a
+b c
+a
+b c
+a
+b c
+a
+b c
+    public static
+    void main(String[] args) {}
+
+---tokens---
+'a'           Name
+'\n'          Text.Whitespace
+
+'b'           Name
+' '           Text.Whitespace
+'c'           Name
+'\n'          Text.Whitespace
+
+'a'           Name
+'\n'          Text.Whitespace
+
+'b'           Name
+' '           Text.Whitespace
+'c'           Name
+'\n'          Text.Whitespace
+
+'a'           Name
+'\n'          Text.Whitespace
+
+'b'           Name
+' '           Text.Whitespace
+'c'           Name
+'\n'          Text.Whitespace
+
+'a'           Name
+'\n'          Text.Whitespace
+
+'b'           Name
+' '           Text.Whitespace
+'c'           Name
+'\n'          Text.Whitespace
+
+'a'           Name
+'\n'          Text.Whitespace
+
+'b'           Name
+' '           Text.Whitespace
+'c'           Name
+'\n'          Text.Whitespace
+
+'a'           Name
+'\n'          Text.Whitespace
+
+'b'           Name
+' '           Text.Whitespace
+'c'           Name
+'\n'          Text.Whitespace
+
+'a'           Name
+'\n'          Text.Whitespace
+
+'b'           Name
+' '           Text.Whitespace
+'c'           Name
+'\n'          Text.Whitespace
+
+'a'           Name
+'\n'          Text.Whitespace
+
+'b'           Name
+' '           Text.Whitespace
+'c'           Name
+'\n'          Text.Whitespace
+
+'a'           Name
+'\n'          Text.Whitespace
+
+'b'           Name
+' '           Text.Whitespace
+'c'           Name
+'\n'          Text.Whitespace
+
+'a'           Name
+'\n'          Text.Whitespace
+
+'b'           Name
+' '           Text.Whitespace
+'c'           Name
+'\n'          Text.Whitespace
+
+'a'           Name
+'\n'          Text.Whitespace
+
+'b'           Name
+' '           Text.Whitespace
+'c'           Name
+'\n'          Text.Whitespace
+
+'a'           Name
+'\n'          Text.Whitespace
+
+'b'           Name
+' '           Text.Whitespace
+'c'           Name
+'\n'          Text.Whitespace
+
+'a'           Name
+'\n'          Text.Whitespace
+
+'b'           Name
+' '           Text.Whitespace
+'c'           Name
+'\n'          Text.Whitespace
+
+'a'           Name
+'\n'          Text.Whitespace
+
+'b'           Name
+' '           Text.Whitespace
+'c'           Name
+'\n'          Text.Whitespace
+
+'a'           Name
+'\n'          Text.Whitespace
+
+'b'           Name
+' '           Text.Whitespace
+'c'           Name
+'\n'          Text.Whitespace
+
+'a'           Name
+'\n'          Text.Whitespace
+
+'b'           Name
+' '           Text.Whitespace
+'c'           Name
+'\n'          Text.Whitespace
+
+'a'           Name
+'\n'          Text.Whitespace
+
+'b'           Name
+' '           Text.Whitespace
+'c'           Name
+'\n'          Text.Whitespace
+
+'a'           Name
+'\n'          Text.Whitespace
+
+'b'           Name
+' '           Text.Whitespace
+'c'           Name
+'\n'          Text.Whitespace
+
+'a'           Name
+'\n'          Text.Whitespace
+
+'b'           Name
+' '           Text.Whitespace
+'c'           Name
+'\n'          Text.Whitespace
+
+'a'           Name
+'\n'          Text.Whitespace
+
+'b'           Name
+' '           Text.Whitespace
+'c'           Name
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'public'      Keyword
+' '           Text.Whitespace
+'static'      Keyword
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'void'        Keyword
+' '           Text.Whitespace
+'main'        Name.Function
+'('           Punctuation
+'String'      Name
+'['           Punctuation
+']'           Punctuation
+' '           Text.Whitespace
+'args'        Name
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace

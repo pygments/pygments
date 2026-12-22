@@ -26,7 +26,7 @@ class NumbaIRLexer(RegexLexer):
     version_added = '2.19'
 
     identifier = r'\$[a-zA-Z0-9._]+'
-    fun_or_var = r'([a-zA-Z_]+[a-zA-Z0-9]*)'
+    fun_or_var = r'([a-zA-Z_]+(?:[0-9][a-zA-Z0-9]*)?)'
 
     tokens = {
         'root' : [

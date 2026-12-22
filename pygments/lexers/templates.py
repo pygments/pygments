@@ -191,13 +191,13 @@ class SmartyLexer(RegexLexer):
 
     def analyse_text(text):
         rv = 0.0
-        if re.search(r'\{if\s+.*?\}.*?\{/if\}', text):
+        if re.search(r'\{if\s+[^{}]*\}', text) and '{/if}' in text:
             rv += 0.15
-        if re.search(r'\{include\s+file=.*?\}', text):
+        if re.search(r'\{include\s+file=[^{}]*\}', text):
             rv += 0.15
-        if re.search(r'\{foreach\s+.*?\}.*?\{/foreach\}', text):
+        if re.search(r'\{foreach\s+[^{}]*\}', text) and '{/foreach}' in text:
             rv += 0.15
-        if re.search(r'\{\$.*?\}', text):
+        if re.search(r'\{\$[^{}]*\}', text):
             rv += 0.01
         return rv
 
@@ -839,8 +839,8 @@ class GenshiTextLexer(RegexLexer):
     tokens = {
         'root': [
             (r'[^#$\s]+', Other),
-            (r'^(\s*)(##.*)$', bygroups(Text, Comment)),
-            (r'^(\s*)(#)', bygroups(Text, Comment.Preproc), 'directive'),
+            (r'^([^\S\n]*)(##.*)$', bygroups(Text, Comment)),
+            (r'^([^\S\n]*)(#)', bygroups(Text, Comment.Preproc), 'directive'),
             include('variable'),
             (r'[#$\s]', Other),
         ],
@@ -1482,7 +1482,7 @@ class EvoqueLexer(RegexLexer):
             (r'#', Other),
         ],
         'comment': [
-            (r'[^\]#]', Comment.Multiline),
+            (r'[^\]#]+', Comment.Multiline),
             (r'#\[', Comment.Multiline, '#push'),
             (r'\]#', Comment.Multiline, '#pop'),
             (r'[\]#]', Comment.Multiline)
@@ -1801,7 +1801,7 @@ class LassoCssLexer(DelegatingLexer):
 
     def analyse_text(text):
         rv = LassoLexer.analyse_text(text) - 0.05
-        if re.search(r'\w+:[^;]+;', text):
+        if re.search(r'\w:[^;]{1,100};', text):
             rv += 0.1
         if 'padding:' in text:
             rv += 0.1
@@ -2136,6 +2136,7 @@ class LiquidLexer(RegexLexer):
             (r'(\{%)(\s*)(endcomment)(\s*)(%\})',
              bygroups(Punctuation, Whitespace, Name.Tag, Whitespace,
                       Punctuation), ('#pop', '#pop')),
+            (r'[^\n{]+', Comment),
             (r'.', Comment)
         ],
 

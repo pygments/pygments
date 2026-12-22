@@ -475,6 +475,9 @@ class LuauLexer(RegexLexer):
         if self.additional_builtins:
             self._builtins.update(self.additional_builtins)
         self._builtins.difference_update(self.disabled_builtins)
+        # only a prefix with at most this many parts can be a builtin
+        self._max_builtin_parts = max(
+            (b.count('.') + 1 for b in self._builtins), default=0)
 
         RegexLexer.__init__(self, **options)
 
@@ -483,19 +486,20 @@ class LuauLexer(RegexLexer):
                 RegexLexer.get_tokens_unprocessed(self, text):
             if token is Name or token is Name.Other:
                 split_value = value.split('.')
-                complete_value = []
+                complete_value = split_value
                 new_index = index
-                for position in range(len(split_value), 0, -1):
+                for position in range(min(len(split_value),
+                                          self._max_builtin_parts), 0, -1):
                     potential_string = '.'.join(split_value[:position])
                     if potential_string in self._builtins:
                         yield index, Name.Builtin, potential_string
                         new_index += len(potential_string)
+                        complete_value = split_value[position:]
 
                         if complete_value:
                             yield new_index, Punctuation, '.'
                             new_index += 1
                         break
-                    complete_value.insert(0, split_value[position - 1])
 
                 for position, substring in enumerate(complete_value):
                     if position + 1 == len(complete_value):
@@ -1238,7 +1242,7 @@ class HybrisLexer(RegexLexer):
     tokens = {
         'root': [
             # method names
-            (r'^(\s*(?:function|method|operator\s+)+?)'
+            (r'^([^\S\n]*(?:function|method|operator\s+)+?)'
              r'([a-zA-Z_]\w*)'
              r'(\s*)(\()', bygroups(Keyword, Name.Function, Text, Operator)),
             (r'[^\S\n]+', Text),
@@ -1400,7 +1404,10 @@ class EasytrieveLexer(RegexLexer):
              bygroups(Keyword.Reserved, Operator)),
             (_OPERATORS_PATTERN, Operator),
             # Procedure declaration
-            (r'(' + _NON_DELIMITER_OR_COMMENT_PATTERN + r'+)(\s*)(\.?)(\s*)(PROC)(\s*\n)',
+            # The name must not contain whitespace, and the whitespace after the
+            # optional dot belongs to the dot, so a run of whitespace can only be
+            # matched in one way.
+            (r'([^\s\'.,():*]+)(\s*)(?:(\.)(\s*))?(PROC)(\s*\n)',
              bygroups(Name.Function, Whitespace, Operator, Whitespace,
                       Keyword.Declaration, Whitespace)),
             (r'[0-9]+\.[0-9]*', Number.Float),

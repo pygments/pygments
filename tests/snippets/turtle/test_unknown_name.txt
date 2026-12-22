@@ -1,0 +1,32 @@
+---input---
+@prefix ex: <http://example.org/> .
+ex:s ex:p ex:o .
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+---tokens---
+'@prefix'     Keyword
+' '           Text.Whitespace
+'ex:'         Name.Namespace
+' '           Text.Whitespace
+'<http://example.org/>' Name.Variable
+' '           Text.Whitespace
+'.'           Punctuation
+'\n'          Text
+
+'ex'          Name.Namespace
+':'           Punctuation
+'s'           Name.Tag
+' '           Text
+'ex'          Name.Namespace
+':'           Punctuation
+'p'           Name.Tag
+' '           Text
+'ex'          Name.Namespace
+':'           Punctuation
+'o'           Name.Tag
+' '           Text
+'.'           Punctuation
+'\n'          Text
+
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' Error
+'\n'          Text

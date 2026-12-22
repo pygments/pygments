@@ -1,36 +1,12 @@
 '{'           Comment.Preproc
-'i'           Comment.Preproc
-'n'           Comment.Preproc
-'c'           Comment.Preproc
-'l'           Comment.Preproc
-'u'           Comment.Preproc
-'d'           Comment.Preproc
-'e'           Comment.Preproc
-'.'           Comment.Preproc
-'i'           Comment.Preproc
+'include.i'   Comment.Preproc
 '}'           Comment.Preproc
 '\n'          Text.Whitespace
 
 '{'           Comment.Preproc
-'n'           Comment.Preproc
-'e'           Comment.Preproc
-'s'           Comment.Preproc
-'t'           Comment.Preproc
-'e'           Comment.Preproc
-'d'           Comment.Preproc
-'.'           Comment.Preproc
-'i'           Comment.Preproc
-' '           Comment.Preproc
+'nested.i '   Comment.Preproc
 '{'           Comment.Preproc
-'i'           Comment.Preproc
-'n'           Comment.Preproc
-'c'           Comment.Preproc
-'l'           Comment.Preproc
-'u'           Comment.Preproc
-'d'           Comment.Preproc
-'e'           Comment.Preproc
-'.'           Comment.Preproc
-'i'           Comment.Preproc
+'include.i'   Comment.Preproc
 '}'           Comment.Preproc
 '}'           Comment.Preproc
 '\n\n&SCOPED-DEFINE MY_NAME "Abe"' Comment.Preproc
@@ -178,118 +154,23 @@
 '\n\n'        Text.Whitespace
 
 '/*'          Comment.Multiline
-' '           Comment.Multiline
-'O'           Comment.Multiline
-'n'           Comment.Multiline
-'e'           Comment.Multiline
-'-'           Comment.Multiline
-'l'           Comment.Multiline
-'i'           Comment.Multiline
-'n'           Comment.Multiline
-'e'           Comment.Multiline
-' '           Comment.Multiline
-'c'           Comment.Multiline
-'o'           Comment.Multiline
-'m'           Comment.Multiline
-'m'           Comment.Multiline
-'e'           Comment.Multiline
-'n'           Comment.Multiline
-'t'           Comment.Multiline
-' '           Comment.Multiline
+' One-line comment ' Comment.Multiline
 '*/'          Comment.Multiline
 '\n'          Text.Whitespace
 
 '/*'          Comment.Multiline
-' '           Comment.Multiline
-'T'           Comment.Multiline
-'w'           Comment.Multiline
-'o'           Comment.Multiline
-'-'           Comment.Multiline
-'l'           Comment.Multiline
-'i'           Comment.Multiline
-'n'           Comment.Multiline
-'e'           Comment.Multiline
-'\n'          Comment.Multiline
-
-' '           Comment.Multiline
-' '           Comment.Multiline
-' '           Comment.Multiline
-'C'           Comment.Multiline
-'o'           Comment.Multiline
-'m'           Comment.Multiline
-'m'           Comment.Multiline
-'e'           Comment.Multiline
-'n'           Comment.Multiline
-'t'           Comment.Multiline
-' '           Comment.Multiline
-' '           Comment.Multiline
+' Two-line\n   Comment  ' Comment.Multiline
 '*/'          Comment.Multiline
 '\n'          Text.Whitespace
 
 '/*'          Comment.Multiline
-'\n'          Comment.Multiline
-
-' '           Comment.Multiline
-' '           Comment.Multiline
-'N'           Comment.Multiline
-'e'           Comment.Multiline
-'s'           Comment.Multiline
-'t'           Comment.Multiline
-'e'           Comment.Multiline
-'d'           Comment.Multiline
-'\n'          Comment.Multiline
-
-' '           Comment.Multiline
-' '           Comment.Multiline
+'\n  Nested\n  ' Comment.Multiline
 '/*'          Comment.Multiline
-'\n'          Comment.Multiline
-
-' '           Comment.Multiline
-' '           Comment.Multiline
-' '           Comment.Multiline
-' '           Comment.Multiline
-'M'           Comment.Multiline
-'u'           Comment.Multiline
-'l'           Comment.Multiline
-'t'           Comment.Multiline
-'i'           Comment.Multiline
-'l'           Comment.Multiline
-'i'           Comment.Multiline
-'n'           Comment.Multiline
-'e'           Comment.Multiline
-'\n'          Comment.Multiline
-
-' '           Comment.Multiline
-' '           Comment.Multiline
-' '           Comment.Multiline
-' '           Comment.Multiline
+'\n    Multiline\n    ' Comment.Multiline
 '/*'          Comment.Multiline
-'\n'          Comment.Multiline
-
-' '           Comment.Multiline
-' '           Comment.Multiline
-' '           Comment.Multiline
-' '           Comment.Multiline
-' '           Comment.Multiline
-' '           Comment.Multiline
-'C'           Comment.Multiline
-'o'           Comment.Multiline
-'m'           Comment.Multiline
-'m'           Comment.Multiline
-'e'           Comment.Multiline
-'n'           Comment.Multiline
-'t'           Comment.Multiline
-'\n'          Comment.Multiline
-
-' '           Comment.Multiline
-' '           Comment.Multiline
-' '           Comment.Multiline
-' '           Comment.Multiline
+'\n      Comment\n    ' Comment.Multiline
 '*/'          Comment.Multiline
-'\n'          Comment.Multiline
-
-' '           Comment.Multiline
-' '           Comment.Multiline
+'\n  '        Comment.Multiline
 '*/'          Comment.Multiline
 '\n'          Comment.Multiline
 
@@ -327,14 +208,7 @@
 '='           Operator
 ' '           Text.Whitespace
 '{'           Comment.Preproc
-'&'           Comment.Preproc
-'M'           Comment.Preproc
-'Y'           Comment.Preproc
-'_'           Comment.Preproc
-'N'           Comment.Preproc
-'A'           Comment.Preproc
-'M'           Comment.Preproc
-'E'           Comment.Preproc
+'&MY_NAME'    Comment.Preproc
 '}'           Comment.Preproc
 '.'           Punctuation
 '\n\n'        Text.Whitespace

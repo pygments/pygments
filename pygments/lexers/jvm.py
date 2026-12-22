@@ -13,7 +13,7 @@ import re
 from pygments.lexer import Lexer, RegexLexer, include, bygroups, using, \
     this, combined, default, words
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
-    Number, Punctuation, Whitespace
+    Number, Punctuation, Whitespace, Error
 from pygments.util import shebang_matches
 from pygments import unistring as uni
 
@@ -39,8 +39,12 @@ class JavaLexer(RegexLexer):
 
     tokens = {
         'root': [
-            (r'(^\s*)((?:(?:public|private|protected|static|strictfp)(?:\s+))*)(record)\b',
+            (r'(^[^\S\n]*)((?:(?:public|private|protected|static|strictfp)(?:\s+))*)(record)\b',
              bygroups(Whitespace, using(this), Keyword.Declaration), 'class'),
+            # before the whitespace rule, so that indented ones are matched
+            (r'^([^\S\n]*)(default)(:)', bygroups(Whitespace, Keyword, Punctuation)),
+            (r'^([^\S\n]*)((?:[^\W\d]|\$)[\w$]*)(:)', bygroups(Whitespace, Name.Label,
+                                                         Punctuation)),
             (r'[^\S\n]+', Whitespace),
             (r'(//.*?)(\n)', bygroups(Comment.Single, Whitespace)),
             (r'/\*.*?\*/', Comment.Multiline),
@@ -50,7 +54,7 @@ class JavaLexer(RegexLexer):
              r'if|goto|instanceof|new|return|switch|this|throw|try|while)\b',
              Keyword),
             # method names
-            (r'((?:(?:[^\W\d]|\$)[\w.\[\]$<>?]*\s+)+?)'  # return arguments
+            (r'((?:(?:[^\W\d]|\$)[\w.\[\]$<>?]*\s+){1,32}?)'  # return arguments
              r'((?:[^\W\d]|\$)[\w$]*)'                  # method name
              r'(\s*)(\()',                              # signature start
              bygroups(using(this), Name.Function, Whitespace, Punctuation)),
@@ -72,9 +76,6 @@ class JavaLexer(RegexLexer):
             (r"'\\.'|'[^\\]'|'\\u[0-9a-fA-F]{4}'", String.Char),
             (r'(\.)((?:[^\W\d]|\$)[\w$]*)', bygroups(Punctuation,
                                                      Name.Attribute)),
-            (r'^(\s*)(default)(:)', bygroups(Whitespace, Keyword, Punctuation)),
-            (r'^(\s*)((?:[^\W\d]|\$)[\w$]*)(:)', bygroups(Whitespace, Name.Label,
-                                                          Punctuation)),
             (r'([^\W\d]|\$)[\w$]*', Name),
             (r'([0-9][0-9_]*\.([0-9][0-9_]*)?|'
              r'\.[0-9][0-9_]*)'
@@ -328,14 +329,14 @@ class ScalaLexer(RegexLexer):
             (r'[0-9]+[lL]', Number.Integer.Long),
             (r'[0-9]+', Number.Integer),
             (r'""".*?"""(?!")', String),
-            (r'"(\\\\|\\"|[^"])*"', String),
+            (r'"(?:\\[\s\S]|[^"\\])*"', String),
             (r"(')(\\.)(')", bygroups(String.Char, String.Escape, String.Char)),
             (r"'[^\\]'|'\\u[0-9a-fA-F]{4}'", String.Char),
         ],
         "strings": [
             (r'[fs]"""', String, 'interpolated-string-triple'),
             (r'[fs]"', String, 'interpolated-string'),
-            (r'raw"(\\\\|\\"|[^"])*"', String),
+            (r'raw"(?:\\[\s\S]|[^"\\])*"', String),
         ],
         'symbols': [
             (rf"('{plainid})(?!')", String.Symbol),
@@ -462,7 +463,7 @@ class GosuLexer(RegexLexer):
     tokens = {
         'root': [
             # method names
-            (r'^(\s*(?:[a-zA-Z_][\w.\[\]]*\s+)+?)'  # modifiers etc.
+            (r'^([^\S\n]*(?:[a-zA-Z_][\w.\[\]]*\s+){1,32}?)'  # modifiers etc.
              r'([a-zA-Z_]\w*)'                       # method name
              r'(\s*)(\()',                           # signature start
              bygroups(using(this), Name.Function, Whitespace, Operator)),
@@ -504,6 +505,7 @@ class GosuLexer(RegexLexer):
             (r'<%!--.*?--%>', Comment.Multiline),
             (r'(<%)|(<%=)', Operator, 'stringTemplate'),
             (r'\$\{', Operator, 'stringTemplateShorthand'),
+            (r'[^"$<\\]+', String),
             (r'.', String)
         ],
         'string': [
@@ -572,7 +574,7 @@ class GroovyLexer(RegexLexer):
              r'if|goto|instanceof|new|return|switch|this|throw|try|while|in|as)\b',
              Keyword),
             # method names
-            (r'^(\s*(?:[a-zA-Z_][\w.\[\]]*\s+)+?)'  # return arguments
+            (r'^(\s{0,128}(?:[a-zA-Z_][\w.\[\]]*\s+){1,32}?)'  # return arguments
              r'('
              r'[a-zA-Z_]\w*'                        # method name
              r'|"(?:\\\\|\\[^\\]|[^"\\])*"'         # or double-quoted method name
@@ -976,7 +978,7 @@ class TeaLangLexer(RegexLexer):
     tokens = {
         'root': [
             # method names
-            (r'^(\s*(?:[a-zA-Z_][\w\.\[\]]*\s+)+?)'  # return arguments
+            (r'^([^\S\n]*(?:[a-zA-Z_][\w\.\[\]]*\s+){1,32}?)'  # return arguments
              r'([a-zA-Z_]\w*)'                       # method name
              r'(\s*)(\()',                           # signature start
              bygroups(using(this), Name.Function, Whitespace, Operator)),
@@ -1030,7 +1032,7 @@ class CeylonLexer(RegexLexer):
     tokens = {
         'root': [
             # method names
-            (r'^(\s*(?:[a-zA-Z_][\w.\[\]]*\s+)+?)'  # return arguments
+            (r'^([^\S\n]*(?:[a-zA-Z_][\w.\[\]]*\s+){1,32}?)'  # return arguments
              r'([a-zA-Z_]\w*)'                      # method name
              r'(\s*)(\()',                          # signature start
              bygroups(using(this), Name.Function, Whitespace, Operator)),
@@ -1081,7 +1083,7 @@ class CeylonLexer(RegexLexer):
              Name.Namespace, '#pop')
         ],
         'comment': [
-            (r'[^*/]', Comment.Multiline),
+            (r'[^*/]+', Comment.Multiline),
             (r'/\*', Comment.Multiline, '#push'),
             (r'\*/', Comment.Multiline, '#pop'),
             (r'[*/]', Comment.Multiline)
@@ -1265,7 +1267,7 @@ class XtendLexer(RegexLexer):
     tokens = {
         'root': [
             # method names
-            (r'^(\s*(?:[a-zA-Z_][\w.\[\]]*\s+)+?)'  # return arguments
+            (r'^([^\S\n]*(?:[a-zA-Z_][\w.\[\]]*\s+){1,32}?)'  # return arguments
              r'([a-zA-Z_$][\w$]*)'                  # method name
              r'(\s*)(\()',                          # signature start
              bygroups(using(this), Name.Function, Whitespace, Operator)),
@@ -1308,6 +1310,7 @@ class XtendLexer(RegexLexer):
         'template': [
             (r"'''", String, '#pop'),
             (r'\u00AB', String, '#pop'),
+            (r"[^'«]+", String),
             (r'.', String)
         ],
     }
@@ -1664,6 +1667,9 @@ class JasminLexer(RegexLexer):
              bygroups(Keyword.Type, Name.Namespace, Name.Class, Punctuation),
              '#pop'),
             (rf'[^{_separator}\[)L]+', Keyword.Type, '#pop'),
+            # an 'L' that does not start a class name; 'descriptors/convert-dots'
+            # enters this state again for as long as it consumes nothing
+            (r'L', Error, '#pop'),
             default('#pop')
         ],
         'descriptor/no-dots': [
@@ -1677,7 +1683,9 @@ class JasminLexer(RegexLexer):
         ],
         'descriptors/convert-dots': [
             (r'\)', Punctuation, '#pop'),
-            default('descriptor/convert-dots')
+            # not at the end of the text, where 'descriptor/convert-dots'
+            # would pop back here without consuming anything, forever
+            (r'(?=[\s\S])', Text, 'descriptor/convert-dots')
         ],
         'enclosing-method': [
             (_ws, Whitespace),
@@ -1770,7 +1778,7 @@ class SarlLexer(RegexLexer):
     tokens = {
         'root': [
             # method names
-            (r'^(\s*(?:[a-zA-Z_][\w.\[\]]*\s+)+?)'  # return arguments
+            (r'^([^\S\n]*(?:[a-zA-Z_][\w.\[\]]*\s+){1,32}?)'  # return arguments
              r'([a-zA-Z_$][\w$]*)'                      # method name
              r'(\s*)(\()',                             # signature start
              bygroups(using(this), Name.Function, Whitespace, Operator)),
