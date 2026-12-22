@@ -27,13 +27,5 @@ x = 1
 '#+end_src'   Operator.Word
 '\n'          Text
 
-'#+begin:'    Name.Namespace
-'                                                                                                                                                                                                                                                                                                            ' Text
-'\n'          Text
-
-'#'           Text
-'+'           Text
-'begin'       Text
-'_'           Text
-'src                                                                                                                                                                                                                                                                                                             ' Text
-'\n'          Text
+'#+begin:                                                                                                                                                                                                                                                                                                            ' Operator.Word
+'\n#+begin_src                                                                                                                                                                                                                                                                                                             \n' Text

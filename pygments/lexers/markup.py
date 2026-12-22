@@ -686,30 +686,37 @@ class OrgLexer(RegexLexer):
             # Ordered list items
             (r'^( *)([0-9]+[.)])( \[@[0-9]+\])?', bygroups(Whitespace, Keyword, Generic.Emph)),
 
+            # Blocks without a closing marker extend to the end of the text, so that
+            # they are scanned once and not again for every following block opener.
+
             # Dynamic blocks
-            # The lookahead pins the spaces to the end of the header, so they can't be
-            # given back to the lazy body (which would rescan the rest of the text).
+            # The first lookahead pins the spaces to the end of the header, so they
+            # can't be given back to the lazy body (which would rescan the rest of
+            # the text).  The second one catches the unterminated case separately,
+            # to avoid lexing the rest of the text recursively.
+            (r'(?i)^( *#\+begin: *)(?=\S|\n|$)(?![\s\S]*?^ *#\+end: *$)([\s\S]*\Z)',
+             bygroups(Operator.Word, Text)),
             (r'(?i)^( *#\+begin: *)(?=\S|\n|$)([\s\S]*?)(^ *#\+end: *$)',
              bygroups(Operator.Word, using(this), Operator.Word)),
 
             # Comment blocks
-            (r'(?i)^( *#\+begin_comment *\n)([\s\S]*?)(^ *#\+end_comment *$)',
+            (r'(?i)^( *#\+begin_comment *\n)([\s\S]*?)(^ *#\+end_comment *$|\Z)',
              bygroups(Operator.Word, Comment.Multiline, Operator.Word)),
 
             # Source code blocks
             # TODO: language-dependent syntax highlighting (see Markdown lexer)
-            (r'(?i)^( *#\+begin_src .*)(?=\n|$)([\s\S]*?)(^ *#\+end_src *$)',
+            (r'(?i)^( *#\+begin_src .*)(?=\n|$)([\s\S]*?)(^ *#\+end_src *$|\Z)',
              bygroups(Operator.Word, Text, Operator.Word)),
 
             # Other blocks
-            (r'(?i)^( *#\+begin_\w+)( *\n)([\s\S]*?)(^ *#\+end_\w+)( *$)',
+            (r'(?i)^( *#\+begin_\w+)( *\n)([\s\S]*?)(?:(^ *#\+end_\w+)( *$)|\Z)',
              bygroups(Operator.Word, Whitespace, Text, Operator.Word, Whitespace)),
 
             # Keywords
             (r'^(#\+\w+:)(.*)$', bygroups(Name.Namespace, Text)),
 
             # Properties and drawers
-            (r'(?i)^( *:\w+: *\n)([\s\S]*?)(^ *:end: *$)',
+            (r'(?i)^( *:\w+: *\n)([\s\S]*?)(^ *:end: *$|\Z)',
              bygroups(Name.Decorator, Comment.Special, Name.Decorator)),
 
             # Line break operator

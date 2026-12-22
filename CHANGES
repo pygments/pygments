@@ -11,6 +11,8 @@ Version 2.21.1
 
   * Docker, Easytrieve, Org: Fix super-linear regex backtracking on a keyword
     followed by a long run of whitespace
+  * Org: Fix quadratic running time on many unterminated blocks; an unterminated
+    block now extends to the end of the text
 
 Version 2.21.0
 --------------
