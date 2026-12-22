@@ -24,6 +24,7 @@ Version 2.22.0
 
 - Updated lexers:
 
+  * G-code: Recognize decimal command numbers such as ``G38.2`` and ``G90.1``
   * VHDL: Add the VHDL-2019 keywords ``view`` and ``private`` (#3104, #3235,
     reported by Paebbels)
 
