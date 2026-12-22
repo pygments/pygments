@@ -33,11 +33,14 @@ Version 2.21.1
   * CDDL, Chapel, Factor, Objective-J, Rego, Rell, Scala, Urbiscript: Fix
     exponential regex backtracking on unterminated strings containing many
     backslashes (reported by manus-pi)
+  * Urbiscript: Fix quadratic running time on unterminated strings
 
 - Fixed bugs:
 
   * Docker: Fix closing brackets inside JSON string arguments of ``CMD`` and
     similar instructions (#3629)
+  * Urbiscript: Fix crash on binary blobs whose size exceeds the remaining
+    text
 
 
 Version 2.21.0
