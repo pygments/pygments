@@ -200,20 +200,20 @@ class RstLexer(RegexLexer):
              r'~{3,}|\^{3,}|_{3,}|\*{3,}|\+{3,}|#{3,})(\n)',
              bygroups(Generic.Heading, Text, Generic.Heading, Text)),
             # Bulleted lists
-            (r'^(\s*)([-*+])( .+\n(?:\1  .+\n)*)',
+            (r'^([^\S\n]*)([-*+])( .+\n(?:\1  .+\n)*)',
              bygroups(Text, Number, using(this, state='inline'))),
             # Numbered lists
-            (r'^(\s*)([0-9#ivxlcmIVXLCM]+\.)( .+\n(?:\1  .+\n)*)',
+            (r'^([^\S\n]*)([0-9#ivxlcmIVXLCM]+\.)( .+\n(?:\1  .+\n)*)',
              bygroups(Text, Number, using(this, state='inline'))),
-            (r'^(\s*)(\(?[0-9#ivxlcmIVXLCM]+\))( .+\n(?:\1  .+\n)*)',
+            (r'^([^\S\n]*)(\(?[0-9#ivxlcmIVXLCM]+\))( .+\n(?:\1  .+\n)*)',
              bygroups(Text, Number, using(this, state='inline'))),
             # Numbered, but keep words at BOL from becoming lists
-            (r'^(\s*)([A-Z]+\.)( .+\n(?:\1  .+\n)+)',
+            (r'^([^\S\n]*)([A-Z]+\.)( .+\n(?:\1  .+\n)+)',
              bygroups(Text, Number, using(this, state='inline'))),
-            (r'^(\s*)(\(?[A-Za-z]+\))( .+\n(?:\1  .+\n)+)',
+            (r'^([^\S\n]*)(\(?[A-Za-z]+\))( .+\n(?:\1  .+\n)+)',
              bygroups(Text, Number, using(this, state='inline'))),
             # Line blocks
-            (r'^(\s*)(\|)( .+\n(?:\|  .+\n)*)',
+            (r'^([^\S\n]*)(\|)( .+\n(?:\|  .+\n)*)',
              bygroups(Text, Operator, using(this, state='inline'))),
             # Sourcecode directives
             (r'^( *\.\.)(\s*)((?:source)?code(?:-block)?)(::)([ \t]*)([^\n]+)'
@@ -573,23 +573,23 @@ class MarkdownLexer(RegexLexer):
             # subheading with '-' underlines (Setext-style)
             (r'^(.+)(\n)(-+)(\n)', bygroups(Generic.Subheading, Text, Generic.Subheading, Text)),
             # task list
-            (r'^(\s*)([*-] )(\[[ xX]\])( .+\n)',
+            (r'^([^\S\n]*)([*-] )(\[[ xX]\])( .+\n)',
             bygroups(Whitespace, Keyword, Keyword, using(this, state='inline'))),
             # bulleted list
-            (r'^(\s*)([*-])(\s)(.+\n)',
+            (r'^([^\S\n]*)([*-])(\s)(.+\n)',
             bygroups(Whitespace, Keyword, Whitespace, using(this, state='inline'))),
             # numbered list
-            (r'^(\s*)([0-9]+\.)( .+\n)',
+            (r'^([^\S\n]*)([0-9]+\.)( .+\n)',
             bygroups(Whitespace, Keyword, using(this, state='inline'))),
             # quote
-            (r'^(\s*>\s)(.+\n)', bygroups(Keyword, Generic.Emph)),
+            (r'^([^\S\n]*>\s)(.+\n)', bygroups(Keyword, Generic.Emph)),
             # code block fenced by 3 backticks
-            (r'^(\s*```\n[\w\W]*?^\s*```$\n)', String.Backtick),
+            (r'^([^\S\n]*```\n[\w\W]*?^[^\S\n]*```$\n)', String.Backtick),
             # code block with language
             # Some tools include extra stuff after the language name, just
             # highlight that as text. For example: https://docs.enola.dev/use/execmd
             (r'''(?x)
-              ^(?P<initial>\s*```)
+              ^(?P<initial>[^\S\n]*```)
               (?P<lang>[\w\-]+)
               (?P<afterlang>
                  (?P<whitespace>[^\S\n]+)
@@ -724,8 +724,8 @@ class OrgLexer(RegexLexer):
             # Line break operator
             (r'\\\\$', Operator),
 
-            (r'^\s*CLOSED:\s+', Generic.Deleted, 'dateline'),
-            (r'^\s*(?:DEADLINE:|SCHEDULED:)\s+', Generic.Error, 'dateline'),
+            (r'^[^\S\n]*CLOSED:\s+', Generic.Deleted, 'dateline'),
+            (r'^[^\S\n]*(?:DEADLINE:|SCHEDULED:)\s+', Generic.Error, 'dateline'),
 
             # Bold
             (_inline(r'\*', r'\*+'), Generic.Strong),
@@ -850,7 +850,7 @@ class TiddlyWiki5Lexer(RegexLexer):
             (r'^(!{2,6})(.+\n)', bygroups(Generic.Subheading, Text)),
             # bulleted or numbered lists or single-line block quotes
             # (can be mixed)
-            (r'^(\s*)([*#>]+)(\s*)(.+\n)',
+            (r'^([^\S\n]*)([*#>]+)(\s*)(.+\n)',
              bygroups(Text, Keyword, Text, using(this, state='inline'))),
             # multi-line block quotes
             (r'^(<<<.*\n)([\w\W]*?)(^<<<.*$)', bygroups(String, Text, String)),
@@ -1256,7 +1256,7 @@ class WikitextLexer(RegexLexer):
                 'extlink-inner'
             ),
             # Tables
-            (r'^(:*)(\s*?)(\{\|)([^\n]*)$', bygroups(Keyword,
+            (r'^(:*)([^\S\n]*?)(\{\|)([^\n]*)$', bygroups(Keyword,
              Whitespace, Punctuation, using(this, state=['root', 'attr'])), 'table'),
             # HTML tags
             (r'(?i)(<)({})\b'.format('|'.join(html_tags)),

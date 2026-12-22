@@ -75,6 +75,10 @@ Version 2.21.1
     comments, CDATA sections, processing instructions and inline constructs;
     an unclosed comment now extends to the end of the text (reported by
     VadimToptunov)
+  * C, C++, Objective-C, Logos, Python, Cython, GDScript, Markdown,
+    reStructuredText, Typst, scdoc, Perl6, Org Mode, Wikitext, Singularity and
+    others (about 40 lexers): Fix quadratic running time on long runs of blank
+    lines
 
 - Fixed bugs:
 

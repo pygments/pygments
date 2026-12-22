@@ -1409,7 +1409,7 @@ class SingularityLexer(RegexLexer):
     version_added = '2.6'
     flags = re.IGNORECASE | re.MULTILINE | re.DOTALL
 
-    _headers = r'^(\s*)(bootstrap|from|osversion|mirrorurl|include|registry|namespace|includecmd)(:)'
+    _headers = r'^([^\S\n]*)(bootstrap|from|osversion|mirrorurl|include|registry|namespace|includecmd)(:)'
     _section = r'^(%(?:pre|post|setup|environment|help|labels|test|runscript|files|startscript))(\s*)'
     _appsect = r'^(%app(?:install|help|run|labels|env|test|files))(\s*)'
 
@@ -1418,13 +1418,13 @@ class SingularityLexer(RegexLexer):
             (_section, bygroups(Generic.Heading, Whitespace), 'script'),
             (_appsect, bygroups(Generic.Heading, Whitespace), 'script'),
             (_headers, bygroups(Whitespace, Keyword, Text)),
-            (r'\s*#.*?\n', Comment),
+            (r'[^\S\n]*#.*?\n', Comment),
             (r'\b(([0-9]+\.?[0-9]*)|(\.[0-9]+))\b', Number),
             (r'[ \t]+', Whitespace),
-            (r'(?!^\s*%).', Text),
+            (r'(?!^[^\S\n]*%).', Text),
         ],
         'script': [
-            (r'(.+?(?=^\s*%))|(.*)', using(BashLexer), '#pop'),
+            (r'(.+?(?=^[^\S\n]*%))|(.*)', using(BashLexer), '#pop'),
         ],
     }
 
