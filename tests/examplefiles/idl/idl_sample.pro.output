@@ -161,7 +161,10 @@
 'r'           Text
 '\n'          Text.Whitespace
 
-'  \n  '      Text.Whitespace
+'  '          Text.Whitespace
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
 '; get random nIndices by finding the indices of the smallest nIndices in a ' Comment.Single
 '\n'          Text.Whitespace
 
@@ -197,7 +200,10 @@
 ')'           Text
 '\n'          Text.Whitespace
 
-'  \n  '      Text.Whitespace
+'  '          Text.Whitespace
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
 '; our random values are uniformly distributed, so ideally the nIndices ' Comment.Single
 '\n'          Text.Whitespace
 
@@ -283,7 +289,9 @@
 ')'           Text
 '\n'          Text.Whitespace
 
-'\n  '        Text.Whitespace
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
 '; the candidates for being in the first nIndices will live in bins 0..bin' Comment.Single
 '\n'          Text.Whitespace
 
@@ -393,7 +401,9 @@
 'endfor'      Keyword
 '\n'          Text.Whitespace
 
-'\n  '        Text.Whitespace
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
 '; get the candidates and sort them' Comment.Single
 '\n'          Text.Whitespace
 
@@ -483,7 +493,9 @@
 ')'           Text
 '\n'          Text.Whitespace
 
-'\n  '        Text.Whitespace
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
 '; return the first nIndices of them' Comment.Single
 '\n'          Text.Whitespace
 
@@ -540,7 +552,9 @@
 'end'         Keyword
 '\n'          Text.Whitespace
 
-'\n\n'        Text.Whitespace
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
 
 '; main-level example program' Comment.Single
 '\n'          Text.Whitespace

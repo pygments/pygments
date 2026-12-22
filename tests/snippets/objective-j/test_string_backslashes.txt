@@ -1,0 +1,41 @@
+---input---
+@import "a\"b"
+#include "a\"b"
+@import "\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+---tokens---
+'@import'     Comment.Preproc
+' '           Text.Whitespace
+'"a\\"b"'     Literal.String.Double
+'\n'          Text.Whitespace
+
+'#include'    Comment.Preproc
+' '           Text.Whitespace
+'"a\\"b"'     Literal.String.Double
+'\n'          Text.Whitespace
+
+'@'           Error
+'import'      Name
+' '           Text.Whitespace
+'"'           Literal.String
+'\\\\'        Literal.String.Escape
+'\\\\'        Literal.String.Escape
+'\\\\'        Literal.String.Escape
+'\\\\'        Literal.String.Escape
+'\\\\'        Literal.String.Escape
+'\\\\'        Literal.String.Escape
+'\\\\'        Literal.String.Escape
+'\\\\'        Literal.String.Escape
+'\\\\'        Literal.String.Escape
+'\\\\'        Literal.String.Escape
+'\\\\'        Literal.String.Escape
+'\\\\'        Literal.String.Escape
+'\\\\'        Literal.String.Escape
+'\\\\'        Literal.String.Escape
+'\\\\'        Literal.String.Escape
+'\\\\'        Literal.String.Escape
+'\\\\'        Literal.String.Escape
+'\\\\'        Literal.String.Escape
+'\\\\'        Literal.String.Escape
+'\\\\'        Literal.String.Escape
+'\n'          Text.Whitespace

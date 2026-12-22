@@ -43,7 +43,7 @@ class SmalltalkLexer(RegexLexer):
         'method definition': [
             # Not perfect can't allow whitespaces at the beginning and the
             # without breaking everything
-            (r'([a-zA-Z]+\w*:)(\s*)(\w+)',
+            (r'([a-zA-Z]\w{0,100}:)(\s*)(\w+)',
              bygroups(Name.Function, Text, Name.Variable)),
             (r'^(\b[a-zA-Z]+\w*\b)(\s*)$', bygroups(Name.Function, Text)),
             (r'^([-+*/\\~<>=|&!?,@%]+)(\s*)(\w+)(\s*)$',

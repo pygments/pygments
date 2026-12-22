@@ -268,7 +268,7 @@ class LogosLexer(ObjectiveCppLexer):
              'function'),
             (r'(%new)(\s*)(\()(.*?)(\))',
              bygroups(Keyword, Text, Keyword, String, Keyword)),
-            (r'(\s*)(%end)(\s*)', bygroups(Text, Keyword, Text)),
+            (r'(%end)(\s*)', bygroups(Keyword, Text)),
             inherit,
         ],
     }

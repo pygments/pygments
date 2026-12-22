@@ -87,6 +87,16 @@ def test_others_work():
     highlight(CODE, Python3Lexer(), HtmlFormatter(style=MyStyle))
 
 
+def test_control_chars_escaped():
+    """Control sequences in the input must not reach the terminal."""
+    # C0 (ESC, BEL, BS), C1 (8-bit CSI and OSC, ST), and tab and newline,
+    # which are kept
+    code = '"\x1b]0;pwned\x07\x08\x9b2J\x9d0;x\x9c\ty"\n'
+    for fmt in (TerminalFormatter(), Terminal256Formatter()):
+        out = strip_ansi(highlight(code, Python3Lexer(), fmt))
+        assert out == '"^[]0;pwned^G^HM-^[2JM-^]0;xM-^\\\ty"\n'
+
+
 def test_256esc_seq():
     """
     Test that a few escape sequences are actually used when using ansi<> color

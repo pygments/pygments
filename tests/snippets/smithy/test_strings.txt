@@ -1,0 +1,37 @@
+---input---
+namespace x
+string A = "a \"b\n"
+string B = 'c \'d'
+"\nnn
+
+
+x
+
+---tokens---
+'namespace'   Keyword.Declaration
+' x'          Name.Class
+'\n'          Text.Whitespace
+
+'string'      Keyword.Declaration
+' A'          Name.Class
+' '           Text.Whitespace
+'='           Name.Decorator
+' '           Text.Whitespace
+'"a \\"b\\n"' Literal.String.Double
+'\n'          Text.Whitespace
+
+'string'      Keyword.Declaration
+' B'          Name.Class
+' '           Text.Whitespace
+'='           Name.Decorator
+' '           Text.Whitespace
+"'c \\'d'"    Literal.String.Single
+'\n'          Text.Whitespace
+
+'"'           Error
+'\\'          Error
+'nnn'         Name.Variable.Class
+'\n\n\n'      Text.Whitespace
+
+'x'           Name.Variable.Class
+'\n'          Text.Whitespace

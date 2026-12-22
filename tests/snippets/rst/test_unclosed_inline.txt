@@ -1,0 +1,124 @@
+---input---
+A `role` and **strong** and *emph* and [1]_ and <http://x>.
+Unclosed: <![CDATA[ :ref: a:: [[[ [section] <![CDATA[ :ref: a:: [[[ [section] <![CDATA[ :ref: a:: [[[ [section] <![CDATA[ :ref: a:: [[[ [section] <![CDATA[ :ref: a:: [[[ [section] <![CDATA[ :ref: a:: [[[ [section] 
+
+---tokens---
+'A '          Text
+'`role`'      Name.Variable
+' and '       Text
+'**strong**'  Generic.Strong
+' and '       Text
+'*emph*'      Generic.Emph
+' and '       Text
+'[1]_'        Literal.String
+' and <http'  Text
+':'           Text
+'//x>.'       Text
+'\n'          Text.Whitespace
+
+'Unclosed'    Text
+':'           Text
+' <!'         Text
+'['           Text
+'CDATA'       Text
+'['           Text
+' '           Text
+':'           Text
+'ref'         Text
+':'           Text
+' a'          Text
+':'           Text
+':'           Text
+' '           Text
+'['           Text
+'['           Text
+'['           Text
+' '           Text
+'['           Text
+'section] <!' Text
+'['           Text
+'CDATA'       Text
+'['           Text
+' '           Text
+':'           Text
+'ref'         Text
+':'           Text
+' a'          Text
+':'           Text
+':'           Text
+' '           Text
+'['           Text
+'['           Text
+'['           Text
+' '           Text
+'['           Text
+'section] <!' Text
+'['           Text
+'CDATA'       Text
+'['           Text
+' '           Text
+':'           Text
+'ref'         Text
+':'           Text
+' a'          Text
+':'           Text
+':'           Text
+' '           Text
+'['           Text
+'['           Text
+'['           Text
+' '           Text
+'['           Text
+'section] <!' Text
+'['           Text
+'CDATA'       Text
+'['           Text
+' '           Text
+':'           Text
+'ref'         Text
+':'           Text
+' a'          Text
+':'           Text
+':'           Text
+' '           Text
+'['           Text
+'['           Text
+'['           Text
+' '           Text
+'['           Text
+'section] <!' Text
+'['           Text
+'CDATA'       Text
+'['           Text
+' '           Text
+':'           Text
+'ref'         Text
+':'           Text
+' a'          Text
+':'           Text
+':'           Text
+' '           Text
+'['           Text
+'['           Text
+'['           Text
+' '           Text
+'['           Text
+'section] <!' Text
+'['           Text
+'CDATA'       Text
+'['           Text
+' '           Text
+':'           Text
+'ref'         Text
+':'           Text
+' a'          Text
+':'           Text
+':'           Text
+' '           Text
+'['           Text
+'['           Text
+'['           Text
+' '           Text
+'['           Text
+'section] '   Text
+'\n'          Text.Whitespace

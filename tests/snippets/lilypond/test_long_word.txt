@@ -1,0 +1,10 @@
+---input---
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa = 1
+
+---tokens---
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' Name.Lvalue
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number
+'\n'          Text.Whitespace

@@ -176,7 +176,7 @@ class FelixLexer(RegexLexer):
             (r'/[*]', Comment.Multiline, 'comment2'),
         ],
         'comment2': [
-            (r'[^/*]', Comment.Multiline),
+            (r'[^/*]+', Comment.Multiline),
             (r'/[*]', Comment.Multiline, '#push'),
             (r'[*]/', Comment.Multiline, '#pop'),
             (r'[/*]', Comment.Multiline),

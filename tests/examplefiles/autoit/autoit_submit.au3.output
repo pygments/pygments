@@ -1,5 +1,5 @@
 '#include'    Name.Builtin
-' '           Text
+' '           Text.Whitespace
 '<'           Operator
 'IE'          Name
 '.'           Operator
@@ -19,11 +19,11 @@
 '\n'          Text.Whitespace
 
 '$oIE'        Name.Variable
-' '           Text
+' '           Text.Whitespace
 '='           Operator
-' '           Text
+' '           Text.Whitespace
 '_IEAttach'   Name
-' '           Text
+' '           Text.Whitespace
 '('           Punctuation
 '$ourl'       Name.Variable
 ','           Punctuation
@@ -31,36 +31,36 @@
 'url'         Literal.String
 '"'           Literal.String
 ')'           Punctuation
-'\n'          Text
+'\n'          Text.Whitespace
 
 'If'          Name.Builtin
-' '           Text
+' '           Text.Whitespace
 '@error'      Name.Variable
-' '           Text
+' '           Text.Whitespace
 '='           Operator
-' '           Text
+' '           Text.Whitespace
 '$_IEStatus_NoMatch' Name.Variable
-' '           Text
+' '           Text.Whitespace
 'Then'        Name.Builtin
 '\n'          Text.Whitespace
 
-'\t'          Text
+'\t'          Text.Whitespace
 '$oIE'        Name.Variable
-' '           Text
+' '           Text.Whitespace
 '='           Operator
-' '           Text
+' '           Text.Whitespace
 '_IECreate'   Name
-' '           Text
+' '           Text.Whitespace
 '('           Punctuation
 '$ourl'       Name.Variable
-' '           Text
+' '           Text.Whitespace
 '&'           Operator
-' '           Text
+' '           Text.Whitespace
 '"'           Literal.String
 'sample.html' Literal.String
 '"'           Literal.String
 ')'           Punctuation
-'\n'          Text
+'\n'          Text.Whitespace
 
 'endIf'       Name.Builtin
 '\n'          Text.Whitespace
@@ -68,15 +68,15 @@
 '\n'          Text.Whitespace
 
 '$oForm'      Name.Variable
-' '           Text
+' '           Text.Whitespace
 '='           Operator
-' '           Text
+' '           Text.Whitespace
 '_IEFormGetObjByName' Name
-' '           Text
+' '           Text.Whitespace
 '('           Punctuation
 '$oIE'        Name.Variable
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '"'           Literal.String
 'form1'       Literal.String
 '"'           Literal.String
@@ -106,15 +106,15 @@
 ';state select\n' Comment.Single
 
 '$oSelect'    Name.Variable
-' '           Text
+' '           Text.Whitespace
 '='           Operator
-' '           Text
+' '           Text.Whitespace
 '_IEFormElementGetObjByName' Name
-' '           Text
+' '           Text.Whitespace
 '('           Punctuation
 '$oForm'      Name.Variable
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '"'           Literal.String
 'state'       Literal.String
 '"'           Literal.String
@@ -122,19 +122,19 @@
 '\n'          Text.Whitespace
 
 '_IEFormElementOptionSelect' Name
-' '           Text
+' '           Text.Whitespace
 '('           Punctuation
 '$oSelect'    Name.Variable
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '"'           Literal.String
 'S2'          Literal.String
 '"'           Literal.String
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '1'           Literal.Number.Integer
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '"'           Literal.String
 'byText'      Literal.String
 '"'           Literal.String
@@ -147,20 +147,20 @@
 '('           Punctuation
 '$oForm'      Name.Variable
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '"'           Literal.String
 '2nd'         Literal.String
 '"'           Literal.String
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '"'           Literal.String
 'type'        Literal.String
 '"'           Literal.String
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '1'           Literal.Number.Integer
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '"'           Literal.String
 'byValue'     Literal.String
 '"'           Literal.String
@@ -170,9 +170,9 @@
 '\n'          Text.Whitespace
 
 '$myvar'      Name.Variable
-' '           Text
+' '           Text.Whitespace
 '='           Operator
-' '           Text
+' '           Text.Whitespace
 "'"           Literal.String
 'boo; bar; "baz"' Literal.String
 "'"           Literal.String
@@ -187,7 +187,7 @@
 '('           Punctuation
 '$oForm'      Name.Variable
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '0'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text.Whitespace

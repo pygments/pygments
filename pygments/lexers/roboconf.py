@@ -75,6 +75,9 @@ class RoboconfInstancesLexer(RegexLexer):
             (r'#.*\n', Comment),
 
             # Default
+            # a whole word at once, since the rule above scans the whole word
+            # each time it fails
+            (r'[\w.-]+', Text),
             (r'[^#]', Text),
             (r'.*\n', Text)
         ]

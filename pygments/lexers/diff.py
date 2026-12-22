@@ -179,7 +179,7 @@ class DarcsPatchLexer(RegexLexer):
             (r'New patches:', Generic.Heading),
             (r'Context:', Generic.Heading),
             (r'Patch bundle hash:', Generic.Heading),
-            (r'(\s*)({})(.*)(\n)'.format('|'.join(DPATCH_KEYWORDS)),
+            (r'^([^\S\n]*)({})(.*)(\n)'.format('|'.join(DPATCH_KEYWORDS)),
                 bygroups(Whitespace, Keyword, Text, Whitespace)),
             (r'\+', Generic.Inserted, "insert"),
             (r'-', Generic.Deleted, "delete"),

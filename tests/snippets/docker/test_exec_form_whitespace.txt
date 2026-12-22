@@ -1,0 +1,29 @@
+---input---
+CMD  \
+  ["a", "b"]
+CMD                                                                                                                                                                                                                                                                                                            
+SHELL	["x"]
+
+---tokens---
+'CMD'         Keyword
+'  '          Text.Whitespace
+'\\\n'        Literal.String.Escape
+
+'  '          Text.Whitespace
+'['           Punctuation
+'"a"'         Literal.String.Double
+','           Punctuation
+' '           Text.Whitespace
+'"b"'         Literal.String.Double
+']'           Punctuation
+'\n'          Text.Whitespace
+
+'CMD'         Keyword
+'                                                                                                                                                                                                                                                                                                            \n' Text.Whitespace
+
+'SHELL'       Keyword
+'\t'          Text.Whitespace
+'['           Punctuation
+'"x"'         Literal.String.Double
+']'           Punctuation
+'\n'          Text.Whitespace
