@@ -32,7 +32,7 @@ Version 2.21.1
     Epsilon0xCell)
   * CDDL, Chapel, Factor, Objective-J, Rego, Rell, Scala, Urbiscript: Fix
     exponential regex backtracking on unterminated strings containing many
-    backslashes (reported by manus-pi)
+    backslashes (reported by manus-pi, Chapel also by mauriceng98)
   * Urbiscript: Fix quadratic running time on unterminated strings
   * Common Lisp, Emacs Lisp: Fix exponential regex backtracking on symbols
     containing a long run of dots (#3226, #3545)
@@ -46,7 +46,8 @@ Version 2.21.1
     with long runs of whitespace and on lines that are not assignments
     (reported by wsparks-vc)
   * Smithy: Fix exponential regex backtracking on unterminated strings
-    containing newlines or backslashes (reported by CodeAnt-AI-Security)
+    containing newlines or backslashes (reported by CodeAnt-AI-Security and
+    mauriceng98)
   * Fantom, AutoIt, AutoHotkey: Fix quadratic running time on long words and
     on long runs of whitespace (reported by CodeAnt-AI-Security)
   * Fix quadratic running time on long words or runs of digits that no rule
