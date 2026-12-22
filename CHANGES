@@ -34,6 +34,8 @@ Version 2.21.1
     exponential regex backtracking on unterminated strings containing many
     backslashes (reported by manus-pi)
   * Urbiscript: Fix quadratic running time on unterminated strings
+  * Common Lisp, Emacs Lisp: Fix exponential regex backtracking on symbols
+    containing a long run of dots (#3226, #3545)
 
 - Fixed bugs:
 

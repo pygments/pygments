@@ -308,8 +308,12 @@ class CommonLispLexer(RegexLexer):
     # couple of useful regexes
 
     # characters that are not macro-characters and can be used to begin a symbol
-    nonmacro = r'\\.|[\w!$%&*+-/<=>?@\[\]^{}~]'
-    constituent = nonmacro + '|[#.:]'
+    nonmacro_chars = r'\w!$%&*+-/<=>?@\[\]^{}~'
+    nonmacro = r'\\.|[' + nonmacro_chars + r']'
+    # Symbols may continue with the same characters plus '#' and ':' ('.' is
+    # already in the `+-/` range).  A single character class gives every
+    # character exactly one way to match, which keeps the repetition linear.
+    constituent = r'\\.|[#:' + nonmacro_chars + r']'
     terminated = r'(?=[ "()\'\n,;`])'  # whitespace or terminating macro characters
 
     # symbol token, reverse-engineered from hyperspec
@@ -1674,8 +1678,12 @@ class EmacsLispLexer(RegexLexer):
     # couple of useful regexes
 
     # characters that are not macro-characters and can be used to begin a symbol
-    nonmacro = r'\\.|[\w!$%&*+-/<=>?@^{}~|]'
-    constituent = nonmacro + '|[#.:]'
+    nonmacro_chars = r'\w!$%&*+-/<=>?@^{}~|'
+    nonmacro = r'\\.|[' + nonmacro_chars + r']'
+    # Symbols may continue with the same characters plus '#' and ':' ('.' is
+    # already in the `+-/` range).  A single character class gives every
+    # character exactly one way to match, which keeps the repetition linear.
+    constituent = r'\\.|[#:' + nonmacro_chars + r']'
     terminated = r'(?=[ "()\]\'\n,;`])'  # whitespace or terminating macro characters
 
     # symbol token, reverse-engineered from hyperspec
