@@ -103,6 +103,10 @@ Version 2.21.1
 
 - Fixed bugs:
 
+  * Docker: Recognize the alternative file names ``Dockerfile.*``,
+    ``*.dockerfile``, ``Containerfile``, ``Containerfile.*`` and
+    ``*.containerfile`` and the ``text/x-dockerfile`` MIME type (#2870, #3257,
+    reported by bhaveshpatel640)
   * YAML: Recognize the registered ``application/yaml`` MIME type (#3515, #3516,
     reported by dongyikuan919)
   * Markdown: Recognize the standard ``text/markdown`` MIME type (#3296, #3299,
