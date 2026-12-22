@@ -396,7 +396,7 @@ def main_inner(parser, argns):
     for fname, fopts in F_opts:
         try:
             lexer.add_filter(fname, **fopts)
-        except ClassNotFound as err:
+        except (ClassNotFound, OptionError) as err:
             print('Error:', err, file=sys.stderr)
             return 1
 
