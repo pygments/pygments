@@ -23,6 +23,14 @@ Version 2.22.0
 - Speed up the Python lexer by about 25% by trying the rules for whitespace,
   numbers, operators and punctuation before those for string prefixes (#3614)
 
+- The Terminal, Terminal256, TerminalTrueColor and IRC formatters now escape
+  the C0 and C1 control characters and ``DEL`` in token text using caret
+  notation (``^[``, ``M-^[``), so that control sequences in the highlighted
+  input no longer reach the terminal. Tab and newline are unchanged. Input
+  that carries its own escape sequences, such as ANSI-colored text
+  highlighted with ``-l text``, now shows them instead of rendering them
+  (#3624)
+
 - Fixed superlinear regex blowup bugs and infinite loops:
 
   * Fix quadratic running time of the DOCTYPE lookup used for guessing the

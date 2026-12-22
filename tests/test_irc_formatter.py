@@ -47,3 +47,11 @@ def test_partial_colorscheme_does_not_hang():
     houtfile = StringIO()
     hfmt.format(list(PythonLexer().get_tokens("if x:\n    pass\n")), houtfile)
     assert houtfile.getvalue() == '\x0302if\x03 x:\n    \x0302pass\x03\n'
+
+def test_control_chars_escaped():
+    hfmt = IRCFormatter()
+    houtfile = StringIO()
+    hfmt.format(PythonLexer().get_tokens('"\x1b]0;pwned\x07"'), houtfile)
+
+    assert '\x1b' not in houtfile.getvalue()
+    assert '^[]0;pwned^G' in houtfile.getvalue()
