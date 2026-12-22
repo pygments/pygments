@@ -183,13 +183,25 @@ def shebang_matches(text, regex):
     return False
 
 
+def _search_doctype(text):
+    """Search `text` for a DOCTYPE declaration.
+
+    The search stops at the last ``>``, so that the ``[^>]*`` in the regex
+    does not rescan the buffer from every ``<!DOCTYPE``.
+    """
+    end = text.rfind('>')
+    if end < 0:
+        return None
+    return doctype_lookup_re.search(text, 0, end + 1)
+
+
 def doctype_matches(text, regex):
     """Check if the doctype matches a regular expression (if present).
 
     Note that this method only checks the first part of a DOCTYPE.
     eg: 'html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"'
     """
-    m = doctype_lookup_re.search(text)
+    m = _search_doctype(text)
     if m is None:
         return False
     doctype = m.group(1)
@@ -212,7 +224,7 @@ def looks_like_xml(text):
     try:
         return _looks_like_xml_cache[key]
     except KeyError:
-        m = doctype_lookup_re.search(text)
+        m = _search_doctype(text)
         if m is not None:
             return True
         rv = tag_re.search(text[:1000]) is not None
