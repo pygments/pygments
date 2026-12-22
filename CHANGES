@@ -26,6 +26,8 @@ Version 2.22.0
   * Objective-J, JSLT, reStructuredText, Perl: Fix exponential regex
     backtracking on runs of backslashes in ``<...>`` include paths, JSLT
     import paths, field list names and ``s!...!...!`` substitutions (#3228)
+  * Fix quadratic running time of the vim modeline detection used for
+    guessing the lexer on lines with many ``vi:`` or ``vim:`` starts (#3410)
 
 - Fixed bugs:
 
