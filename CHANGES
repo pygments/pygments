@@ -41,6 +41,7 @@ Version 2.21.1
   * Maple: Fix exponential regex backtracking on unterminated double-quoted
     strings and cubic running time on long runs of single quotes (#3226,
     reported by frenzymadness)
+  * Jasmin: Fix infinite loop on malformed method descriptors (#3619)
 
 - Fixed bugs:
 

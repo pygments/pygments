@@ -13,7 +13,7 @@ import re
 from pygments.lexer import Lexer, RegexLexer, include, bygroups, using, \
     this, combined, default, words
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
-    Number, Punctuation, Whitespace
+    Number, Punctuation, Whitespace, Error
 from pygments.util import shebang_matches
 from pygments import unistring as uni
 
@@ -1664,6 +1664,9 @@ class JasminLexer(RegexLexer):
              bygroups(Keyword.Type, Name.Namespace, Name.Class, Punctuation),
              '#pop'),
             (rf'[^{_separator}\[)L]+', Keyword.Type, '#pop'),
+            # an 'L' that does not start a class name; 'descriptors/convert-dots'
+            # enters this state again for as long as it consumes nothing
+            (r'L', Error, '#pop'),
             default('#pop')
         ],
         'descriptor/no-dots': [
@@ -1677,7 +1680,9 @@ class JasminLexer(RegexLexer):
         ],
         'descriptors/convert-dots': [
             (r'\)', Punctuation, '#pop'),
-            default('descriptor/convert-dots')
+            # not at the end of the text, where 'descriptor/convert-dots'
+            # would pop back here without consuming anything, forever
+            (r'(?=[\s\S])', Text, 'descriptor/convert-dots')
         ],
         'enclosing-method': [
             (_ws, Whitespace),
