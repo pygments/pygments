@@ -47,8 +47,8 @@ Version 2.21.1
     (reported by wsparks-vc)
   * Smithy: Fix exponential regex backtracking on unterminated strings
     containing newlines or backslashes (reported by CodeAnt-AI-Security)
-  * Fantom, AutoIt: Fix quadratic running time on long words and on long runs
-    of whitespace (reported by CodeAnt-AI-Security)
+  * Fantom, AutoIt, AutoHotkey: Fix quadratic running time on long words and
+    on long runs of whitespace (reported by CodeAnt-AI-Security)
 
 - Fixed bugs:
 
@@ -56,6 +56,9 @@ Version 2.21.1
     similar instructions (#3629)
   * Urbiscript: Fix crash on binary blobs whose size exceeds the remaining
     text
+  * AutoHotkey: Fix indented ``*/`` not ending a block comment, and hotkeys
+    not being recognized after a non-blank line; indentation is now lexed as
+    whitespace
 
 
 Version 2.21.0
