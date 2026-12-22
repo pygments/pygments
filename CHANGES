@@ -77,6 +77,10 @@ Version 2.22.0
   * RegexLexer: Make the lazy processing of the token definitions thread-safe,
     so that using a lexer class from several threads can no longer produce
     wrong token tables (#3346)
+  * LaTeX formatter: Escape ``Token.Escape`` tokens unless the
+    ``escapeinside`` option is set, since lexers (APDL, LDIF) also use that
+    token type for their own escape syntax and so could inject LaTeX into the
+    output (#3241)
 
 
 Version 2.21.1
