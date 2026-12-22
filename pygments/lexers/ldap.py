@@ -34,6 +34,9 @@ class LdifLexer(RegexLexer):
     tokens = {
         'root': [
             (r'\s*\n', Whitespace),
+            # blanks without a newline: take all of them at once, since the
+            # rule above scans the whole run each time it fails
+            (r'[^\S\n]+', Whitespace),
             (r'(-)(\n)', bygroups(Punctuation, Whitespace)),
             (r'(#.*)(\n)', bygroups(Comment.Single, Whitespace)),
             (r'(version)(:)([ \t]*)(.*)([ \t]*\n)', bygroups(Keyword,
@@ -44,12 +47,14 @@ class LdifLexer(RegexLexer):
              bygroups(Keyword, Punctuation, Whitespace, Number, Whitespace)),
             (r'(add|delete|replace)(::?)(\s*)(.*)([ \t]*\n)', bygroups(
                 Keyword, Punctuation, Whitespace, Name.Attribute, Whitespace)),
-            (r'(changetype)(:)([ \t]*)([a-z]*)([ \t]*\n)',
+            # (?![ \t]): the blanks cannot be split between two groups
+            (r'(changetype)(:)([ \t]*)(?![ \t])([a-z]*)([ \t]*\n)',
              bygroups(Keyword, Punctuation, Whitespace, Keyword, Whitespace)),
             (r'(dn|newrdn)(::)', bygroups(Keyword, Punctuation), "base64-dn"),
             (r'(dn|newrdn)(:)', bygroups(Keyword, Punctuation), "dn"),
-            (r'(objectclass)(:)([ \t]*)([^ \t\n]*)([ \t]*\n)', bygroups(
-                Keyword, Punctuation, Whitespace, Name.Class, Whitespace)),
+            (r'(objectclass)(:)([ \t]*)(?![ \t])([^ \t\n]*)([ \t]*\n)',
+             bygroups(Keyword, Punctuation, Whitespace, Name.Class,
+                      Whitespace)),
             (r'([a-zA-Z]*|[0-9][0-9\.]*[0-9])(;)',
              bygroups(Name.Attribute, Punctuation), "property"),
             (r'([a-zA-Z]*|[0-9][0-9\.]*[0-9])(:<)',
@@ -73,20 +78,30 @@ class LdifLexer(RegexLexer):
              bygroups(Name.Property, Punctuation), ("#pop", "value")),
         ],
         'value': [
-            (r'(\s*)([^\n]+\S)(\n )',
+            # the value starts and ends with a non-blank, so that the leading
+            # blanks cannot also be taken as part of the value
+            (r'(\s*)(\S(?:[^\n]*\S)?)(\n )',
              bygroups(Whitespace, String, Whitespace)),
-            (r'(\s*)([^\n]+\S)(\n)',
+            (r'(\s*)(\S(?:[^\n]*\S)?)(\n)',
              bygroups(Whitespace, String, Whitespace), "#pop"),
+            # blanks up to the end of the text: take all of them at once,
+            # since the rules above scan the whole run each time they fail
+            (r'\s+', Whitespace),
         ],
         'url': [
-            (r'([ \t]*)(\S*)([ \t]*\n )',
-             bygroups(Whitespace, Comment.PreprocFile, Whitespace)),
-            (r'([ \t]*)(\S*)([ \t]*\n)', bygroups(Whitespace,
-             Comment.PreprocFile, Whitespace), "#pop"),
+            # see the "dn" state
+            (r'[ \t]+', Whitespace),
+            (r'(\S*)([ \t]*\n )',
+             bygroups(Comment.PreprocFile, Whitespace)),
+            (r'(\S*)([ \t]*\n)', bygroups(
+                Comment.PreprocFile, Whitespace), "#pop"),
         ],
         "dn": [
-            (r'([ \t]*)([-a-zA-Z0-9\.]+)(=)', bygroups(Whitespace,
-             Name.Attribute, Operator), ("#pop", "dn-value")),
+            # blanks that the rule below does not accept: take all of them at
+            # once, since it scans the whole run each time it fails
+            (r'[ \t]+', Whitespace),
+            (r'([-a-zA-Z0-9\.]+)(=)', bygroups(Name.Attribute, Operator),
+             ("#pop", "dn-value")),
         ],
         "dn-value": [
             (r'\\[^\n]', Escape),
@@ -97,6 +112,8 @@ class LdifLexer(RegexLexer):
             (r'\n', Whitespace, "#pop"),
         ],
         "base64-dn": [
+            # see the "dn" state
+            (r'[ \t]+', Whitespace),
             (r'([ \t]*)([^ \t\n][^ \t\n]*[^\n])([ \t]*\n )',
              bygroups(Whitespace, Name, Whitespace)),
             (r'([ \t]*)([^ \t\n][^ \t\n]*[^\n])([ \t]*\n)',

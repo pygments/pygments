@@ -30,6 +30,7 @@ Version 2.22.0
     guessing the lexer on lines with many ``vi:`` or ``vim:`` starts (#3410)
   * ADL: Fix quadratic running time on a long run of blanks followed by an
     unexpected character (#3328, reported by BrianWillows)
+  * Gherkin, LDIF, Zone: Fix quadratic running time on long runs of blanks
 
 - Fixed bugs:
 
