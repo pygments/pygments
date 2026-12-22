@@ -3115,7 +3115,10 @@ class JanetLexer(RegexLexer):
             #
             #   non-empty content enclosed by a pair of n-backticks
             #   with optional leading @
-            (r'@?(`+)([\s\S])+?\1', String),
+            (r'@?(`+)(?!`)([\s\S])+?\1', String),
+            # an unclosed run of backticks is taken at once, since the rule
+            # above scans the rest of the text for each of them
+            (r'@?`+', Error),
 
             # things that hang out on front
             #

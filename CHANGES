@@ -88,6 +88,8 @@ Version 2.21.1
   * Markdown: Fix quadratic running time on unclosed fenced code blocks, which
     now extend to the end of the text; a closing fence may be longer or have
     trailing blanks (#3593, #3612)
+  * Janet: Fix quadratic and cubic running time on runs of backticks without a
+    closing run
 
 - Fixed bugs:
 
