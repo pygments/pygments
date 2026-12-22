@@ -956,9 +956,13 @@ class Ca65Lexer(RegexLexer):
         ]
     }
 
-    def analyse_text(self, text):
-        # comments in GAS start with "#"
-        if re.search(r'^\s*;', text, re.MULTILINE):
+    def analyse_text(text):
+        # Look for directives that GAS does not have. The
+        # operands keep CSS selectors such as ".segment {" from matching.
+        if re.search(r'^[ \t]*\.(?:(?:segment|setcpu)[ \t]+"'
+                     r'|(?:(?:import|export|global)zp|macpack)[ \t]+\w'
+                     r'|(?:endproc|endscope|zeropage)[ \t]*(?:;|$))',
+                     text, re.MULTILINE | re.IGNORECASE):
             return 0.9
 
 

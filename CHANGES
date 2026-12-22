@@ -15,6 +15,12 @@ Version 2.22.0
   so that static type checkers understand them (#2962, #3260, reported by
   adamchainz)
 
+- Fixed bugs:
+
+  * ca65: Fix detection of ca65 assembly in ``*.s`` files; the analyser took a
+    stray ``self`` argument and always scored 0 (#3595, #3605, reported by
+    eseifert)
+
 
 Version 2.21.1
 --------------

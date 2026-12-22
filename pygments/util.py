@@ -9,6 +9,7 @@
 """
 
 import re
+import functools
 from io import TextIOWrapper
 import html
 
@@ -122,6 +123,7 @@ def docstring_headline(obj):
 
 def make_analysator(f):
     """Return a static text analyser function that returns float values."""
+    @functools.wraps(f)
     def text_analyse(text):
         try:
             rv = f(text)
@@ -133,7 +135,6 @@ def make_analysator(f):
             return min(1.0, max(0.0, float(rv)))
         except (ValueError, TypeError):
             return 0.0
-    text_analyse.__doc__ = f.__doc__
     return staticmethod(text_analyse)
 
 

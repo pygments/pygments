@@ -129,7 +129,7 @@ class GherkinLexer(RegexLexer):
         ]
     }
 
-    def analyse_text(self, text):
+    def analyse_text(text):
         return
 
 
