@@ -456,9 +456,11 @@ class ApacheConfLexer(RegexLexer):
         'root': [
             (r'\s+', Whitespace),
             (r'#(.*\\\n)+.*$|(#.*?)$', Comment),
-            (r'(<[^\s>/][^\s>]*)(?:(\s+)(.*))?(>)',
+            # a tag name ends at the next ``<``, so that an unclosed tag does
+            # not make the rules scan the rest of the text
+            (r'(<[^\s<>/][^\s<>]*)(?:(\s+)(.*))?(>)',
              bygroups(Name.Tag, Whitespace, String, Name.Tag)),
-            (r'(</[^\s>]+)(>)',
+            (r'(</[^\s<>]+)(>)',
              bygroups(Name.Tag, Name.Tag)),
             (r'[a-z]\w*', Name.Builtin, 'value'),
             (r'\.+', Text),
