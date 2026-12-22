@@ -378,3 +378,14 @@ def html_escape(string, quote=True) -> str:
         #       warning or error here.
         return html.escape(str(string), quote=quote)
     return ''
+
+
+def escape_option(string, raw=False) -> str:
+    """Return the string option value `string` in the form that is put into
+    markup output: escaped, or as it is if `raw` is true (the
+    ``raw_options`` option of the HTML and SVG formatters).  `None` gives an
+    empty string either way.
+    """
+    if raw:
+        return '' if string is None else string
+    return html_escape(string)

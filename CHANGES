@@ -7,6 +7,17 @@ Version 2.22.0
 --------------
 (not released yet)
 
+- HtmlFormatter, SvgFormatter: HTML-escape all string options that are put
+  into the output (``title``, ``classprefix``, ``prestyles``, ``cssfile``,
+  ``fontfamily`` and ``fontsize`` were missing), the token type names, and the
+  links made with ``tagurlformat``, whose file names from the tags file are
+  also percent-encoded.
+
+  The new option ``raw_options`` turns the escaping of the string options off,
+  for example to use HTML in the ``title`` or in ``lineseparator`` (#3301,
+  #3236, reported by ksanjeev284, eGkritsis, kpatsakis, geostergiop, warsang,
+  ZainabMehmut and WesR).
+
 - New lexers:
 
   * Text with comments (#3113)
