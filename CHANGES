@@ -63,6 +63,9 @@ Version 2.22.0
     (#1041, #3652, reported by bhreinb)
   * Mason, Myghty: End ``<%args>``, ``<%def .foo>`` and other blocks at their
     closing tags, and fix cubic running time on many blocks (#3616)
+  * RawTokenLexer: Reject token names that are not identifiers, since the
+    formatters copy them unescaped into their output (HTML class attributes,
+    the LaTeX ``\PY{...}`` argument) (#3590)
 
 
 Version 2.21.1
