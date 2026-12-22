@@ -1,0 +1,97 @@
+# `function` and `properties` are only special at the start of a line. That has
+# to work for indented lines after a blank line or after trailing blanks, too.
+
+---input---
+classdef Account < handle
+
+    properties (Access = private)
+        balance
+    end
+
+    methods
+        function deposit(obj, x)
+            obj.balance = [1 0
+                           0 1];
+        end
+
+        function withdraw(obj, x)
+        end  
+        function reset(obj)
+        end
+    end
+end
+
+---tokens---
+'classdef'    Keyword
+' '           Text.Whitespace
+'Account'     Name
+' '           Text.Whitespace
+'<'           Operator
+' '           Text.Whitespace
+'handle'      Name.Builtin
+'\n\n    '    Text.Whitespace
+'properties'  Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'Access'      Name.Builtin
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'private'     Keyword
+')'           Punctuation
+'\n        '  Text.Whitespace
+'balance'     Name
+'\n    '      Text.Whitespace
+'end'         Keyword
+'\n\n    '    Text.Whitespace
+'methods'     Keyword
+'\n        '  Text.Whitespace
+'function'    Keyword
+' '           Text.Whitespace
+'deposit'     Name.Function
+'('           Punctuation
+'obj, x'      Text
+')'           Punctuation
+'\n            ' Text.Whitespace
+'obj'         Name
+'.'           Punctuation
+'balance'     Name
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+'\n                           ' Text.Whitespace
+'0'           Literal.Number.Integer
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+']'           Punctuation
+';'           Punctuation
+'\n        '  Text.Whitespace
+'end'         Keyword
+'\n\n        ' Text.Whitespace
+'function'    Keyword
+' '           Text.Whitespace
+'withdraw'    Name.Function
+'('           Punctuation
+'obj, x'      Text
+')'           Punctuation
+'\n        '  Text.Whitespace
+'end'         Keyword
+'  \n        ' Text.Whitespace
+'function'    Keyword
+' '           Text.Whitespace
+'reset'       Name.Function
+'('           Punctuation
+'obj'         Text
+')'           Punctuation
+'\n        '  Text.Whitespace
+'end'         Keyword
+'\n    '      Text.Whitespace
+'end'         Keyword
+'\n'          Text.Whitespace
+
+'end'         Keyword
+'\n'          Text.Whitespace

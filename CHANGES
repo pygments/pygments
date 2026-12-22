@@ -98,6 +98,8 @@ Version 2.22.0
     ``escapeinside`` option is set, since lexers (APDL, LDIF) also use that
     token type for their own escape syntax and so could inject LaTeX into the
     output (#3241)
+  * Matlab: Fix indented ``function`` and ``properties`` not being recognized
+    after a blank line or trailing blanks (regression in 2.21.1)
 
 
 Version 2.21.1
