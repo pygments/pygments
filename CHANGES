@@ -7,6 +7,10 @@ Version 2.22.0
 --------------
 (not released yet)
 
+- New lexers:
+
+  * Text with comments (#3113)
+
 
 Version 2.21.1
 --------------
@@ -227,6 +231,7 @@ Version 2.21.0
 - Allow ``transparent`` as a color style definition (#3180, #3170)
 - HtmlFormatter: ``"`` and ``'`` now render literally (#3185)
 
+
 Version 2.20.0
 --------------
 (released March 29th, 2026)
@@ -276,11 +281,13 @@ Version 2.20.0
 - Fix ``xterm-256`` color table (#3043)
 - Fix ``kwargs`` dictionary getting mutated on each call (#3044)
 
+
 Version 2.19.2
 --------------
 (released June 21st, 2025)
 
 * Lua: Fix regression introduced in 2.19.0 (#2882, #2839)
+
 
 Version 2.19.1
 --------------
@@ -290,6 +297,7 @@ Version 2.19.1
 
   * Ini: Fix quoted string regression introduced in 2.19.0
   * Lua: Fix a regression introduced in 2.19.0
+
 
 Version 2.19.0
 --------------
@@ -341,6 +349,7 @@ Version 2.19.0
 * Ensure lexer metadata is present (#2714)
 * Search more directories on macOS for fonts (#2809)
 * Improve test robustness (#2812)
+
 
 Version 2.18.0
 --------------
@@ -415,11 +424,13 @@ Version 2.18.0
 - Use format strings consistently (#2661)
 - Add ``__class_getitem__`` to ``Formatter`` to improve typing support (#2665)
 
+
 Version 2.17.2
 --------------
 (released November 21, 2023)
 
 - Fix a packaging issue on macOS (#2593)
+
 
 Version 2.17.1
 --------------
@@ -428,6 +439,7 @@ Version 2.17.1
 - Updated lexers:
 
   * TOML: Fix bug making lexing of single-quoted strings too eager
+
 
 Version 2.17.0
 --------------
@@ -486,11 +498,13 @@ Version 2.17.0
   snippets and example files (#2582.)
 - Improve the *Dracula* style definition to make it easier to maintain (#2575)
 
+
 Version 2.16.1
 --------------
 (released August 6th, 2023)
 
 - Fix ``native`` style missing from style list (#2484)
+
 
 Version 2.16.0
 --------------
@@ -541,6 +555,7 @@ Version 2.16.0
 - Improve contrast in Monokai style (#2448)
 - Add documentation how to create terminal code highlighting commands (#2131, #2425)
 - Add support for loading TrueType fonts to the ``ImageFormatter`` (#1960)
+
 
 Version 2.15.1
 --------------
