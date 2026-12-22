@@ -52,7 +52,7 @@ class StataLexer(RegexLexer):
         # - statalist.org/forums/forum/general-stata-discussion/general/1448244
         'comments': [
             (r'(^//|(?<=\s)//)(?!/)', Comment.Single, 'comments-double-slash'),
-            (r'^\s*\*', Comment.Single, 'comments-star'),
+            (r'^[^\S\n]*\*', Comment.Single, 'comments-star'),
             (r'/\*', Comment.Multiline, 'comments-block'),
             (r'(^///|(?<=\s)///)', Comment.Special, 'comments-triple-slash')
         ],
@@ -63,6 +63,7 @@ class StataLexer(RegexLexer):
             (r'\*/\*', Comment.Multiline),
             (r'(\*/\s+\*(?!/)[^\n]*)|(\*/)', Comment.Multiline, '#pop'),
             # Match anything else as a character inside the comment
+            (r'[^*/]+', Comment.Multiline),
             (r'.', Comment.Multiline),
         ],
         'comments-star': [
@@ -78,6 +79,7 @@ class StataLexer(RegexLexer):
             (r'\n', Comment.Special, '#pop'),
             # A // breaks out of a comment for the rest of the line
             (r'//.*?(?=\n)', Comment.Single, '#pop'),
+            (r'[^\n/]+', Comment.Special),
             (r'.', Comment.Special),
         ],
         'comments-double-slash': [
@@ -146,7 +148,7 @@ class StataLexer(RegexLexer):
         'keywords': [
             (words(builtins_functions, prefix = r'\b', suffix = r'(?=\()'),
              Name.Function),
-            (words(builtins_base, prefix = r'(^\s*|\s)', suffix = r'\b'),
+            (words(builtins_base, prefix = r'(^[^\S\n]*|\s)', suffix = r'\b'),
              Keyword),
         ],
         # http://www.stata.com/help.cgi?operators

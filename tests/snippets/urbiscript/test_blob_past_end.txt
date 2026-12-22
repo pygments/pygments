@@ -1,0 +1,15 @@
+---input---
+var c = "\B(5)(ab
+
+---tokens---
+'var'         Keyword.Declaration
+' '           Text
+'c'           Name.Other
+' '           Text
+'='           Operator
+' '           Text
+'"'           Literal.String.Double
+''            Literal.String
+'\\B(5)('     Literal.String
+'ab'          Error
+'\n'          Text

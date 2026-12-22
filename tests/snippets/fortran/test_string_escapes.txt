@@ -1,0 +1,55 @@
+---input---
+print *, "a\11\\b", 'c\11'
+print *, "\11\11\11\11\11\11\11\11\11\11\11\11\11\11\11\11
+
+---tokens---
+'print'       Keyword
+' '           Text.Whitespace
+'*'           Operator
+','           Punctuation
+' '           Text.Whitespace
+'"a\\11\\\\b"' Literal.String.Double
+','           Punctuation
+' '           Text.Whitespace
+"'c\\11'"     Literal.String.Single
+'\n'          Text.Whitespace
+
+'print'       Keyword
+' '           Text.Whitespace
+'*'           Operator
+','           Punctuation
+' '           Text.Whitespace
+'"'           Error
+'\\'          Error
+'11'          Literal.Number.Integer
+'\\'          Error
+'11'          Literal.Number.Integer
+'\\'          Error
+'11'          Literal.Number.Integer
+'\\'          Error
+'11'          Literal.Number.Integer
+'\\'          Error
+'11'          Literal.Number.Integer
+'\\'          Error
+'11'          Literal.Number.Integer
+'\\'          Error
+'11'          Literal.Number.Integer
+'\\'          Error
+'11'          Literal.Number.Integer
+'\\'          Error
+'11'          Literal.Number.Integer
+'\\'          Error
+'11'          Literal.Number.Integer
+'\\'          Error
+'11'          Literal.Number.Integer
+'\\'          Error
+'11'          Literal.Number.Integer
+'\\'          Error
+'11'          Literal.Number.Integer
+'\\'          Error
+'11'          Literal.Number.Integer
+'\\'          Error
+'11'          Literal.Number.Integer
+'\\'          Error
+'11'          Literal.Number.Integer
+'\n'          Text.Whitespace

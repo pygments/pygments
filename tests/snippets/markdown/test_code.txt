@@ -29,7 +29,9 @@ $ unknown
 'fence:'      Text
 '\n'          Text.Whitespace
 
-'\n```\nfoo\n```\n' Literal.String.Backtick
+'\n'          Text.Whitespace
+
+'```\nfoo\n```\n' Literal.String.Backtick
 
 '\n'          Text.Whitespace
 
@@ -42,7 +44,9 @@ $ unknown
 'language:'   Text
 '\n'          Text.Whitespace
 
-'\n```'       Literal.String.Backtick
+'\n'          Text.Whitespace
+
+'```'         Literal.String.Backtick
 'python'      Literal.String.Backtick
 '\n'          Text.Whitespace
 
@@ -66,7 +70,9 @@ $ unknown
 'language:'   Text
 '\n'          Text.Whitespace
 
-'\n```'       Literal.String.Backtick
+'\n'          Text.Whitespace
+
+'```'         Literal.String.Backtick
 'invalid-lexer' Literal.String.Backtick
 '\n'          Text.Whitespace
 
@@ -95,7 +101,9 @@ $ unknown
 'name:'       Text
 '\n'          Text.Whitespace
 
-'\n```'       Literal.String.Backtick
+'\n'          Text.Whitespace
+
+'```'         Literal.String.Backtick
 'shell-session' Literal.String.Backtick
 ' '           Text.Whitespace
 '$?'          Text

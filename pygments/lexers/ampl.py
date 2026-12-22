@@ -78,7 +78,8 @@ class AmplLexer(RegexLexer):
                 'intersection', 'cross', 'setof', 'by', 'less', 'sum', 'prod',
                 'product', 'div', 'mod'), suffix=r'\b'),
              Keyword.Reserved),  # Operator.Name but not enough emphasized with that
-            (r'(\d+\.(?!\.)\d*|\.(?!.)\d+)([eE][+-]?\d+)?', Number.Float),
+            # a leading dot must not be the second dot of a range like `1..5`
+            (r'(\d+\.(?!\.)\d*|(?<!\.)\.\d+)([eE][+-]?\d+)?', Number.Float),
             (r'\d+([eE][+-]?\d+)?', Number.Integer),
             (r'[+-]?Infinity', Number.Integer),
             (r'(\w+|(\.(?!\.)))', Text)

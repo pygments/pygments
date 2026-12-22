@@ -1,0 +1,74 @@
+---input---
+before
+
+```
+plain
+````
+after plain
+
+```python
+x = 1
+```  
+after python
+
+```python
+x = 2
+```
+
+```
+unclosed plain
+
+```python
+unclosed python
+
+---tokens---
+'before'      Text
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'```\nplain\n````\n' Literal.String.Backtick
+
+'after'       Text
+' '           Text
+'plain'       Text
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'```'         Literal.String.Backtick
+'python'      Literal.String.Backtick
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text
+'='           Operator
+' '           Text
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'```  \n'     Literal.String.Backtick
+
+'after'       Text
+' '           Text
+'python'      Text
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'```'         Literal.String.Backtick
+'python'      Literal.String.Backtick
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text
+'='           Operator
+' '           Text
+'2'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'```\n'       Literal.String.Backtick
+
+'\n'          Text.Whitespace
+
+'```\nunclosed plain\n\n```python\nunclosed python\n' Literal.String.Backtick

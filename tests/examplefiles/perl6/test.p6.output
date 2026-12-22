@@ -254,10 +254,14 @@
 ';'           Text
 '\n'          Text
 
-"\n=begin pod\n\nHere's some POD!  Wooo\n\n=end pod" Comment.Multiline
 '\n'          Text
 
-"\n=for Testing\n    This is POD (see? role isn't highlighted)\n\n" Comment.Multiline
+"=begin pod\n\nHere's some POD!  Wooo\n\n=end pod" Comment.Multiline
+'\n'          Text
+
+'\n'          Text
+
+"=for Testing\n    This is POD (see? role isn't highlighted)\n\n" Comment.Multiline
 
 'say'         Name.Builtin
 '('           Text

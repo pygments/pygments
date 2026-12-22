@@ -1,0 +1,27 @@
+---input---
+CMD ["echo", "[ready]", "ok"]
+ENTRYPOINT ["echo", "say \"[ok]\""]
+
+---tokens---
+'CMD'         Keyword
+' '           Text.Whitespace
+'['           Punctuation
+'"echo"'      Literal.String.Double
+','           Punctuation
+' '           Text.Whitespace
+'"[ready]"'   Literal.String.Double
+','           Punctuation
+' '           Text.Whitespace
+'"ok"'        Literal.String.Double
+']'           Punctuation
+'\n'          Text.Whitespace
+
+'ENTRYPOINT'  Keyword
+' '           Text.Whitespace
+'['           Punctuation
+'"echo"'      Literal.String.Double
+','           Punctuation
+' '           Text.Whitespace
+'"say \\"[ok]\\""' Literal.String.Double
+']'           Punctuation
+'\n'          Text.Whitespace

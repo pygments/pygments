@@ -93,11 +93,11 @@ class MatlabLexer(RegexLexer):
             (r'^!.*', String.Other),
             (r'%\{\s*\n', Comment.Multiline, 'blockcomment'),
             (r'%.*$', Comment),
-            (r'(\s*^\s*)(function)\b', bygroups(Whitespace, Keyword), 'deffunc'),
-            (r'(\s*^\s*)(properties)(\s+)(\()',
+            (r'(?:^|(?=\n))(\n?[^\S\n]*)(function)\b', bygroups(Whitespace, Keyword), 'deffunc'),
+            (r'(?:^|(?=\n))(\n?[^\S\n]*)(properties)(\s+)(\()',
              bygroups(Whitespace, Keyword, Whitespace, Punctuation),
              ('defprops', 'propattrs')),
-            (r'(\s*^\s*)(properties)\b',
+            (r'(?:^|(?=\n))(\n?[^\S\n]*)(properties)\b',
              bygroups(Whitespace, Keyword), 'defprops'),
 
             # from 'iskeyword' on version 9.4 (R2018a):
@@ -108,7 +108,7 @@ class MatlabLexer(RegexLexer):
                     'global', 'if', 'methods', 'otherwise', 'parfor',
                     'persistent', 'return', 'spmd', 'switch',
                     'try', 'while'),
-                   prefix=r'(?<!\.)(\s*)(', suffix=r')\b'),
+                   prefix=r'(?<!\.)([^\S\n]*)(', suffix=r')\b'),
              bygroups(Whitespace, Keyword)),
 
             (
@@ -2691,7 +2691,7 @@ class MatlabLexer(RegexLexer):
             # `cd ./ foo`.).  Here, the regex checks that the first word in the
             # line is not followed by <spaces> and then
             # (equal | open-parenthesis | <operator><space> | <space>).
-            (rf'(?:^|(?<=;))(\s*)(\w+)(\s+)(?!=|\(|{_operators}\s|\s)',
+            (rf'(?:^|(?<=;))([^\S\n]*)(\w+)(\s+)(?!=|\(|{_operators}\s|\s)',
              bygroups(Whitespace, Name, Whitespace), 'commandargs'),
 
             include('expressions')

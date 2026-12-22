@@ -1,0 +1,26 @@
+---input---
+service Calculator {
+  i32
+  compute()
+}
+
+---tokens---
+'service'     Keyword.Declaration
+' '           Text.Whitespace
+'Calculator'  Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'i32'         Keyword.Type
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'compute'     Name.Function
+'('           Operator
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

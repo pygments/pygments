@@ -12,7 +12,7 @@ import re
 
 from pygments.lexer import ExtendedRegexLexer, words
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
-    Number, Punctuation
+    Number, Punctuation, Error
 
 __all__ = ['UrbiscriptLexer']
 
@@ -39,22 +39,28 @@ class UrbiscriptLexer(ExtendedRegexLexer):
         text_before_blob = match.group(1)
         blob_start = match.group(2)
         blob_size_str = match.group(3)
-        blob_size = int(blob_size_str)
         yield match.start(), String, text_before_blob
         ctx.pos += len(text_before_blob)
 
+        # a size with more digits than the text has characters can't fit in it
+        # (and would be too big to convert)
+        if len(blob_size_str) <= len(str(len(ctx.text))):
+            blob_end = match.end() + int(blob_size_str)
+        else:
+            blob_end = len(ctx.text)
+
         # if blob size doesn't match blob format (example : "\B(2)(aaa)")
-        # yield blob as a string
-        if ctx.text[match.end() + blob_size] != ")":
+        # or goes past the end of the text, yield blob as a string
+        if blob_end >= len(ctx.text) or ctx.text[blob_end] != ")":
             result = "\\B(" + blob_size_str + ")("
             yield match.start(), String, result
             ctx.pos += len(result)
             return
 
         # if blob is well formatted, yield as Escape
-        blob_text = blob_start + ctx.text[match.end():match.end()+blob_size] + ")"
+        blob_text = blob_start + ctx.text[match.end():blob_end] + ")"
         yield match.start(), String.Escape, blob_text
-        ctx.pos = match.end() + blob_size + 1  # +1 is the ending ")"
+        ctx.pos = blob_end + 1  # +1 is the ending ")"
 
     tokens = {
         'root': [
@@ -115,16 +121,20 @@ class UrbiscriptLexer(ExtendedRegexLexer):
             (r"'", String.Single, "string.single"),
         ],
         'string.double': [
-            (r'((?:\\\\|\\"|[^"])*?)(\\B\((\d+)\)\()', blob_callback),
+            (r'((?:[^"\\]|\\(?!B\(\d+\)\()[\s\S])*)(\\B\((\d+)\)\()', blob_callback),
             (r'(\\\\|\\[^\\]|[^"\\])*?"', String.Double, '#pop'),
+            # No closing quote in the rest of the text: consume what's left of
+            # the line at once, or the rules above would fail on every position.
+            (r'[^"\n]+', Error),
         ],
         'string.single': [
-            (r"((?:\\\\|\\'|[^'])*?)(\\B\((\d+)\)\()", blob_callback),
+            (r"((?:[^'\\]|\\(?!B\(\d+\)\()[\s\S])*)(\\B\((\d+)\)\()", blob_callback),
             (r"(\\\\|\\[^\\]|[^'\\])*?'", String.Single, '#pop'),
+            (r"[^'\n]+", Error),
         ],
         # from http://pygments.org/docs/lexerdevelopment/#changing-states
         'comment': [
-            (r'[^*/]', Comment.Multiline),
+            (r'[^*/]+', Comment.Multiline),
             (r'/\*', Comment.Multiline, '#push'),
             (r'\*/', Comment.Multiline, '#pop'),
             (r'[*/]', Comment.Multiline),
