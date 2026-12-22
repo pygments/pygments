@@ -74,6 +74,9 @@ Version 2.21.0
   * Clojure: Recognize named, octal and unicode character literals such as
     ``\space`` and ``\o377`` as a single token (#979)
   * Csound: Add missing opcode parameter type letter (#3161)
+  * CSS: Allow backslash escapes in identifiers, so a custom property such as
+    ``--vscode-editorBracketHighlight-unexpectedBracket\.foreground`` is a
+    single token instead of an ``Error``
   * CUDA: Derive from the C++ lexer instead of C to highlight C++
     constructs such as ``template``, ``class`` and ``namespace`` (#3127)
   * D: Allow non-ASCII (Unicode) identifiers (#1088)

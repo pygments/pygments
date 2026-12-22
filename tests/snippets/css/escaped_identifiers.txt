@@ -1,0 +1,62 @@
+---input---
+:root {
+  --vscode-editorBracketHighlight-unexpectedBracket\.foreground: rgba(255, 18, 18, .8);
+}
+.a\.b { color: red; }
+#id\.c { color: red; }
+
+---tokens---
+':'           Punctuation
+'root'        Name.Decorator
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'--vscode-editorBracketHighlight-unexpectedBracket\\.foreground' Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'rgba'        Name.Builtin
+'('           Punctuation
+'255'         Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'18'          Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'18'          Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'.8'          Literal.Number.Float
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'.'           Punctuation
+'a\\.b'       Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'color'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'red'         Keyword.Constant
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'#'           Punctuation
+'id\\.c'      Name.Namespace
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'color'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'red'         Keyword.Constant
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
