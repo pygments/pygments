@@ -839,8 +839,8 @@ class GenshiTextLexer(RegexLexer):
     tokens = {
         'root': [
             (r'[^#$\s]+', Other),
-            (r'^(\s*)(##.*)$', bygroups(Text, Comment)),
-            (r'^(\s*)(#)', bygroups(Text, Comment.Preproc), 'directive'),
+            (r'^([^\S\n]*)(##.*)$', bygroups(Text, Comment)),
+            (r'^([^\S\n]*)(#)', bygroups(Text, Comment.Preproc), 'directive'),
             include('variable'),
             (r'[#$\s]', Other),
         ],

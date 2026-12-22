@@ -38,7 +38,7 @@ class FantomLexer(RegexLexer):
                 id=r'[a-zA-Z_]\w*',
                 # all chars which can be part of type definition. Starts with
                 # either letter, or [ (maps), or | (funcs)
-                type=r'(?:\[|[a-zA-Z_]|\|)[:\w\[\]|\->?]*?',
+                type=r'(?:\[|[a-zA-Z_]|\|)[:\w\[\]|\->?]{0,100}?',
             )
         )
 

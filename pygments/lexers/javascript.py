@@ -1350,11 +1350,11 @@ class EarlGreyLexer(RegexLexer):
                     (?<=[=\-]>)|
                     (?<=with|each|with)|
                     (?<=each\*|where)
-                )(\s+)
+                )([^\S\n]+)
                 ([a-zA-Z$_](?:[\w$-]*[\w$])?)(:)''',
              bygroups(Whitespace, Keyword.Control, Punctuation)),
             (r'''(?x)
-                (?<![+\-*/~^<>%&|?!@#.])(\s+)
+                (?<![+\-*/~^<>%&|?!@#.])([^\S\n]+)
                 ([a-zA-Z$_](?:[\w$-]*[\w$])?)(:)''',
              bygroups(Whitespace, Keyword.Control, Punctuation)),
         ],

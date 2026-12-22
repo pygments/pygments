@@ -209,13 +209,13 @@ class IdrisLexer(RegexLexer):
     tokens = {
         'root': [
             # Comments
-            (r'^(\s*)(%({}))'.format('|'.join(directives)),
+            (r'^([^\S\n]*)(%({}))'.format('|'.join(directives)),
              bygroups(Whitespace, Keyword.Reserved)),
-            (r'(\s*)(--(?![!#$%&*+./<=>?@^|_~:\\]).*?)$', bygroups(Whitespace, Comment.Single)),
-            (r'(\s*)(\|{3}.*?)$', bygroups(Whitespace, Comment.Single)),
-            (r'(\s*)(\{-)', bygroups(Whitespace, Comment.Multiline), 'comment'),
+            (r'--(?![!#$%&*+./<=>?@^|_~:\\]).*?$', Comment.Single),
+            (r'\|{3}.*?$', Comment.Single),
+            (r'\{-', Comment.Multiline, 'comment'),
             # Declaration
-            (r'^(\s*)([^\s(){}]+)(\s*)(:)(\s*)',
+            (r'^([^\S\n]*)([^\s(){}]+)(\s*)(:)(\s*)',
              bygroups(Whitespace, Name.Function, Whitespace, Operator.Word, Whitespace)),
             #  Identifiers
             (r'\b({})(?!\')\b'.format('|'.join(reserved)), Keyword.Reserved),
@@ -312,7 +312,7 @@ class AgdaLexer(RegexLexer):
     tokens = {
         'root': [
             # Declaration
-            (r'^(\s*)([^\s(){}]+)(\s*)(:)(\s*)',
+            (r'^([^\S\n]*)([^\s(){}]+)(\s*)(:)(\s*)',
              bygroups(Whitespace, Name.Function, Whitespace,
                       Operator.Word, Whitespace)),
             # Comments

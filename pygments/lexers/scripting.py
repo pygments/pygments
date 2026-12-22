@@ -1242,7 +1242,7 @@ class HybrisLexer(RegexLexer):
     tokens = {
         'root': [
             # method names
-            (r'^(\s*(?:function|method|operator\s+)+?)'
+            (r'^([^\S\n]*(?:function|method|operator\s+)+?)'
              r'([a-zA-Z_]\w*)'
              r'(\s*)(\()', bygroups(Keyword, Name.Function, Text, Operator)),
             (r'[^\S\n]+', Text),

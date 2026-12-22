@@ -79,6 +79,12 @@ Version 2.21.1
     reStructuredText, Typst, scdoc, Perl6, Org Mode, Wikitext, Singularity and
     others (about 40 lexers): Fix quadratic running time on long runs of blank
     lines
+  * Agda, Idris, Hybris, IDL, Darcs Patch, Matlab, SAS, Stata, IRC logs, Genshi
+    Text, ucode, Kernel log, Earl Grey, psql: Fix quadratic running time on
+    long runs of blank lines
+  * Bash Session, Fantom: Fix quadratic running time on long words with many
+    colons
+  * HTTP: Fix quadratic running time on a long header name without a colon
 
 - Fixed bugs:
 
