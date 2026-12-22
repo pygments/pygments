@@ -66,6 +66,9 @@ Version 2.22.0
   * RawTokenLexer: Reject token names that are not identifiers, since the
     formatters copy them unescaped into their output (HTML class attributes,
     the LaTeX ``\PY{...}`` argument) (#3590)
+  * RegexLexer: Make the lazy processing of the token definitions thread-safe,
+    so that using a lexer class from several threads can no longer produce
+    wrong token tables (#3346)
 
 
 Version 2.21.1
