@@ -53,6 +53,8 @@ Version 2.21.1
     accepts, in about 60 lexers, among them Terraform, Gnuplot, Makefile,
     JavaScript, TypeScript, CoffeeScript, LiveScript, QML, Nix, Devicetree,
     LLVM, OCaml, Bash Session and Luau (reported by redyank)
+  * Devicetree: Fix quadratic running time on long node names and on long
+    lists of comma-separated names (reported by aweiaaaaa)
 
 - Fixed bugs:
 

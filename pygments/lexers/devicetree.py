@@ -67,7 +67,9 @@ class DevicetreeLexer(RegexLexer):
             (r'([~!%^&*+=|?:<>/#-])', Operator),
             (r'[(){},.\]]', Punctuation),
             (r'\[', Punctuation, 'bytestring'),
-            (r'[a-zA-Z_][\w-]*(?=(?:\s*,' + _ws + r'[a-zA-Z_][\w-]*)*' + _ws + r'[=;])',
+            # the list is bounded, since the lookahead is repeated for each
+            # name of a long list
+            (r'[a-zA-Z_][\w-]*(?=(?:\s*,' + _ws + r'[a-zA-Z_][\w-]*){0,32}' + _ws + r'[=;])',
              Name),
             (r'[a-zA-Z_]\w*', Name.Attribute),
         ],
@@ -79,7 +81,7 @@ class DevicetreeLexer(RegexLexer):
              bygroups(Operator, Name.Function, Punctuation, Name.Namespace,
                       Punctuation, Comment.Multiline, Punctuation), 'node'),
             # Nodes
-            (r'([^/*@\s&]{1,100}|/)(@?)((?:0x)?[0-9a-fA-F,]{0,100})(' + _ws + r')(\{)',
+            (r'([^/*@\s&]{1,100}|/)(?:(@)((?:0x)?[0-9a-fA-F,]*))?(' + _ws + r')(\{)',
              bygroups(Name.Function, Operator, Number.Integer,
                       Comment.Multiline, Punctuation), 'node'),
 
@@ -97,7 +99,7 @@ class DevicetreeLexer(RegexLexer):
             (r'(&)(?:([A-Za-z_]\w*)|(\{)([^}]+)(\}))(' + _ws + r')(\{)',
              bygroups(Operator, Name.Function, Punctuation, Name.Namespace,
                       Punctuation, Comment.Multiline, Punctuation), '#push'),
-            (r'([^/*@\s&]{1,100}|/)(@?)((?:0x)?[0-9a-fA-F,]{0,100})(' + _ws + r')(\{)',
+            (r'([^/*@\s&]{1,100}|/)(?:(@)((?:0x)?[0-9a-fA-F,]*))?(' + _ws + r')(\{)',
              bygroups(Name.Function, Operator, Number.Integer,
                       Comment.Multiline, Punctuation), '#push'),
 
