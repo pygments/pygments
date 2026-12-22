@@ -98,6 +98,8 @@ Version 2.21.1
     operand (#3274, #3275, reported by ekanshul)
   * TNT: Fix infinite loop on malformed input without a trailing newline when
     ``ensurenl`` is false (#3418, reported by archetelos)
+  * IRC formatter: Fix infinite loop when a custom colorscheme has no entry for
+    the root token (#3641, #3642, reported by DawnofGenX)
 
 - Fixed bugs:
 
