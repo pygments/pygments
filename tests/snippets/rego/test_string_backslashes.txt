@@ -1,0 +1,58 @@
+---input---
+s := "a\"b"
+t := "\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+---tokens---
+'s'           Name
+' '           Text.Whitespace
+':='          Operator
+' '           Text.Whitespace
+'"a\\"b"'     Literal.String.Double
+'\n'          Text.Whitespace
+
+'t'           Name
+' '           Text.Whitespace
+':='          Operator
+' '           Text.Whitespace
+'"'           Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\n'          Text.Whitespace

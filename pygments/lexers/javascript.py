@@ -828,11 +828,11 @@ class ObjectiveJLexer(RegexLexer):
             (';', Punctuation),
         ],
         'whitespace': [
-            (r'(@import)(\s+)("(?:\\\\|\\"|[^"])*")',
+            (r'(@import)(\s+)("(?:\\[\s\S]|[^"\\])*")',
              bygroups(Comment.Preproc, Whitespace, String.Double)),
             (r'(@import)(\s+)(<(?:\\\\|\\>|[^>])*>)',
              bygroups(Comment.Preproc, Whitespace, String.Double)),
-            (r'(#(?:include|import))(\s+)("(?:\\\\|\\"|[^"])*")',
+            (r'(#(?:include|import))(\s+)("(?:\\[\s\S]|[^"\\])*")',
              bygroups(Comment.Preproc, Whitespace, String.Double)),
             (r'(#(?:include|import))(\s+)(<(?:\\\\|\\>|[^>])*>)',
              bygroups(Comment.Preproc, Whitespace, String.Double)),

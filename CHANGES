@@ -30,6 +30,9 @@ Version 2.21.1
     statement (reported by Epsilon0xCell)
   * Zeek: Fix quadratic running time on long runs of digits (reported by
     Epsilon0xCell)
+  * CDDL, Chapel, Factor, Objective-J, Rego, Rell, Scala, Urbiscript: Fix
+    exponential regex backtracking on unterminated strings containing many
+    backslashes (reported by manus-pi)
 
 - Fixed bugs:
 

@@ -1,0 +1,76 @@
+---input---
+var s = "a\"b";
+var c = 'a\'b';
+var t = "\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+---tokens---
+'var'         Keyword.Declaration
+' '           Text
+'s'           Name.Other
+' '           Text
+'='           Operator
+' '           Text
+'"'           Literal.String.Double
+'a\\"b"'      Literal.String.Double
+';'           Punctuation
+'\n'          Text
+
+'var'         Keyword.Declaration
+' '           Text
+'c'           Name.Other
+' '           Text
+'='           Operator
+' '           Text
+"'"           Literal.String.Single
+"a\\'b'"      Literal.String.Single
+';'           Punctuation
+'\n'          Text
+
+'var'         Keyword.Declaration
+' '           Text
+'t'           Name.Other
+' '           Text
+'='           Operator
+' '           Text
+'"'           Literal.String.Double
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\n'          Text

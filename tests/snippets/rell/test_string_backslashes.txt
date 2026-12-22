@@ -1,0 +1,63 @@
+---input---
+val s = "a\"b";
+val t = "\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+---tokens---
+'val'         Keyword.Reserved
+' '           Text.Whitespace
+'s'           Name
+' '           Text.Whitespace
+'='           Punctuation.Marker
+' '           Text.Whitespace
+'"a\\"b"'     Literal.String.Double
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'val'         Keyword.Reserved
+' '           Text.Whitespace
+'t'           Name
+' '           Text.Whitespace
+'='           Punctuation.Marker
+' '           Text.Whitespace
+'"'           Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\n'          Text.Whitespace
