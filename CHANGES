@@ -18,6 +18,15 @@ Version 2.22.0
 - Speed up the Python lexer by about 25% by trying the rules for whitespace,
   numbers, operators and punctuation before those for string prefixes (#3614)
 
+- Fixed superlinear regex blowup bugs and infinite loops:
+
+  * Fix quadratic running time of the DOCTYPE lookup used for guessing the
+    lexer (HTML, XML and many template lexers) on text without a closing
+    ``>`` (#3626)
+  * Objective-J, JSLT, reStructuredText, Perl: Fix exponential regex
+    backtracking on runs of backslashes in ``<...>`` include paths, JSLT
+    import paths, field list names and ``s!...!...!`` substitutions (#3228)
+
 - Fixed bugs:
 
   * ca65: Fix detection of ca65 assembly in ``*.s`` files; the analyser took a
@@ -38,9 +47,6 @@ Version 2.22.0
     swallowed (#3633)
   * Gherkin: Highlight unquoted numbers in steps as numbers and not as strings
     (#1041, #3652, reported by bhreinb)
-  * Fix quadratic running time of the DOCTYPE lookup used for guessing the
-    lexer (HTML, XML and many template lexers) on text without a closing
-    ``>`` (#3626)
 
 
 Version 2.21.1

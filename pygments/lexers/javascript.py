@@ -834,11 +834,11 @@ class ObjectiveJLexer(RegexLexer):
         'whitespace': [
             (r'(@import)(\s+)("(?:\\[\s\S]|[^"\\])*")',
              bygroups(Comment.Preproc, Whitespace, String.Double)),
-            (r'(@import)(\s+)(<(?:\\\\|\\>|[^>])*>)',
+            (r'(@import)(\s+)(<(?:\\[\s\S]|[^>\\])*>)',
              bygroups(Comment.Preproc, Whitespace, String.Double)),
             (r'(#(?:include|import))(\s+)("(?:\\[\s\S]|[^"\\])*")',
              bygroups(Comment.Preproc, Whitespace, String.Double)),
-            (r'(#(?:include|import))(\s+)(<(?:\\\\|\\>|[^>])*>)',
+            (r'(#(?:include|import))(\s+)(<(?:\\[\s\S]|[^>\\])*>)',
              bygroups(Comment.Preproc, Whitespace, String.Double)),
 
             (r'#if\s+0', Comment.Preproc, 'if0'),
