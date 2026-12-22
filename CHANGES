@@ -47,6 +47,7 @@ Version 2.21.1
 
   * Docker: Fix closing brackets inside JSON string arguments of ``CMD`` and
     similar instructions (#3629)
+  * SystemVerilog: Fix lexing of DPI imports such as ``import "DPI-C"`` (#2765)
   * Urbiscript: Fix crash on binary blobs whose size exceeds the remaining
     text
 
