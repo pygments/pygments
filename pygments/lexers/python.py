@@ -230,7 +230,11 @@ class PythonLexer(RegexLexer):
             # `type` soft keyword
             (r'(^[ \t]*)'                     # beginning of line + indentation
              r'(type)\b'                      # the keyword 'type' followed by
-             r'([ \t]+)(' + uni_name + r')',  # the type alias name
+             r'([ \t]+)'
+             r'(?!(?:' +                      # not a keyword, as in `type in x`
+             r'|'.join(k for k in keyword.kwlist if k[0].islower()) +
+             r')\b)'
+             r'(' + uni_name + r')',          # the type alias name
              bygroups(Text, Keyword, Text, Name.Class)),
         ],
         'soft-keywords-inner': [
