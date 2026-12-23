@@ -238,9 +238,33 @@ class BashSessionLexer(ShellSessionBaseLexer):
     _example = "console/example.sh-session"
 
     _innerLexerCls = BashLexer
-    _ps1rgx = re.compile(
-        r'^((?:(?:\[.*?\])|(?:\(\S+\))?(?:| |sh\S*?|\w[^\s@:]*[@:]\S+(?:\s+\S+)' \
-        r'?|\[\S+[@:][^\n]+\].+))\s*[$#%❯]\s*)(.*\n?)')
+    # Prompt detection for interactive shell sessions.
+    # Group 1 captures the full prompt prefix and Group 2 captures
+    # the command text that follows on the same line.
+    _ps1rgx = re.compile(r'''
+        ^(
+            # Prompt may start with a bracketed/parenthesized prefix, e.g.
+            # "[venv]" or "(main)".  The bracket ends at its first "]", so that
+            # the alternatives below are not retried for every later "]".
+            (?:\[[^\]\n]*\]|\(\S+\)\s*)?
+            (?:
+                # Shell name such as "sh-3.2"
+                |(?:ba|z)?sh\S*?
+                # Common "user@host[:path]"-style prompt fragments.
+                |\w[^\s@:]*[@:]\S+(?:\s+\S+)?
+                # Busybox puts the path before the sigil, e.g. "/var/log #".
+                # Starting with "/" or "~" keeps output such as "100% done"
+                # from looking like a prompt.
+                |[~/][^\s$#%❯]*
+                # Bracketed host-style prompt fragments.
+                |\[\S+[@:][^\n]+\].+
+            )?
+            # Final prompt sigil and optional surrounding whitespace.
+            \s*[$#%❯]\s*
+        )
+        # Command entered at the prompt (optionally ending in a newline).
+        (.*\n?)
+    ''', re.VERBOSE)
     _ps2 = '> '
 
 
