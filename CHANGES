@@ -102,6 +102,9 @@ Version 2.22.0
     output (#3241)
   * Groff formatter: Write Unicode code points above U+FFFF with the four to
     six hexadecimal digits groff accepts, instead of eight (#3291)
+  * ANTLR: Fix ``analyse_text`` returning match objects instead of scores,
+    so that grammars were not detected by ``guess_lexer``, and the target
+    detection of the Objective-C variant (#3596, #3599)
 
 
 Version 2.21.1
