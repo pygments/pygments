@@ -33,6 +33,10 @@
 123.123E+123
 123.123e-123
 123.123E-123
+1e10f
+1.toString()
+0..10
+1..<5
 
 
 ---tokens---
@@ -136,4 +140,27 @@
 '\n'          Text.Whitespace
 
 '123.123E-123' Literal.Number.Float
+'\n'          Text.Whitespace
+
+'1e10f'       Literal.Number.Float
+'\n'          Text.Whitespace
+
+'1'           Literal.Number.Integer
+'.'           Punctuation
+'toString'    Name.Attribute
+'('           Punctuation
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'0'           Literal.Number.Integer
+'.'           Punctuation
+'.'           Punctuation
+'10'          Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'1'           Literal.Number.Integer
+'.'           Punctuation
+'.'           Punctuation
+'<'           Operator
+'5'           Literal.Number.Integer
 '\n'          Text.Whitespace
