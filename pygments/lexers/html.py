@@ -57,7 +57,7 @@ class HtmlLexer(RegexLexer):
              ('style-content', 'tag')),
             # note: this allows tag names not used in HTML like <x:with-dash>,
             # this is to support yet-unknown template engines and the like
-            (r'(<)([a-zA-Z][\w:.-]*)',
+            (r'(<)([a-z][\w:.-]*)',
              bygroups(Punctuation, Name.Tag), 'tag'),
             (r'(<)(\s*)(/)(\s*)([\w:.-]+)(\s*)(>)',
              bygroups(Punctuation, Text, Punctuation, Text, Name.Tag, Text,
