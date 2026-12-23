@@ -137,10 +137,11 @@ Version 2.22.0
   * RawTokenLexer: Reject token names that are not identifiers, since the
     formatters copy them unescaped into their output (HTML class attributes,
     the LaTeX ``\PY{...}`` argument) (#3590)
-  * Rust: Recognize a character literal after ``:`` or ``->``
-    (``Punct { char: '\'' }``) (#3273)
   * Rust: Highlight C string literals (``c"..."``) and raw C strings
     (``cr#"..."#``) (#3447)
+  * Rust: Recognize a character literal after ``:`` or ``->``
+    (``Punct { char: '\'' }``) (#3273)
+  * Rust: Support non-ASCII identifiers, lifetimes and labels (#3278)
   * Sass, SCSS: Lex interpolation (``#{...}``) after a selector part or in a
     property name as interpolation, not as an ID selector (#957, #3630)
   * SystemVerilog: Fix lexing of DPI imports such as ``import "DPI-C"`` (#2765)
