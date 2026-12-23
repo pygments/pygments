@@ -107,6 +107,8 @@ Version 2.22.0
   * CSS: Add the ``fr`` and ``x`` units, ``Q``, and the newer font-relative,
     viewport and container-query length units (``lh``, ``dvh``, ``cqw``, ...)
     (#3279)
+  * CSS: Recognize the ``inline-grid``, ``flow-root`` and ``contents``
+    display keywords (#3661)
   * CSS: Keep a dashed identifier in a function argument, such as
     ``attr(data-anchor)``, in one token, lex a ``--name`` value as a variable,
     and allow ``<`` and ``>`` in a function, as in ``type(<custom-ident>)``
