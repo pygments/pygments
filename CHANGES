@@ -203,6 +203,8 @@ Version 2.22.0
     ``#default="props"``, ``#[name]``) like ``:`` and ``@``, and fix quadratic
     running time on many unclosed dynamic arguments such as ``:[`` (#3079,
     #3318)
+  * X10: Highlight ``void`` as a type; the single letters ``v``, ``o``, ``i``
+    and ``d`` were highlighted as types instead
   * YAML: Highlight block plain scalars as strings; they used the style-less
     ``Literal.Scalar.Plain`` (#2149, #3443)
 
