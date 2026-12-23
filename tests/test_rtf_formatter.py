@@ -12,7 +12,7 @@ import re
 import pytest
 
 from pygments.formatters import RtfFormatter
-from pygments.lexers import CppLexer, PythonLexer
+from pygments.lexers import CppLexer, LilyPondLexer, PythonLexer
 from pygments.lexers.special import TextLexer
 from pygments.style import _ansimap, Style
 from pygments.token import Name, String, Token
@@ -93,6 +93,11 @@ def test_ascii_characters():
     expected = r'a b c d ~'
     msg = _build_message(t=t, result=result, expected=expected)
     assert result.endswith(expected+foot), msg
+
+
+def test_unstyled_lilypond_pitches():
+    result = format_rtf('c', lexer=LilyPondLexer)
+    assert result.splitlines()[-2].startswith('c')
 
 
 def test_escape_characters():
