@@ -483,7 +483,7 @@ def main_inner(parser, argns):
     if len(escapeinside) == 2 and isinstance(fmter, LatexFormatter):
         left = escapeinside[0]
         right = escapeinside[1]
-        lexer = LatexEmbeddedLexer(left, right, lexer)
+        lexer = LatexEmbeddedLexer(left, right, lexer, fmter.escapeinstr)
 
     # ... and do it!
     if not argns.s:

@@ -16,7 +16,7 @@ import pytest
 
 from pygments.formatters import LatexFormatter
 from pygments.formatters.latex import LatexEmbeddedLexer
-from pygments.lexers import PythonLexer, PythonConsoleLexer
+from pygments.lexers import JavaLexer, PythonLexer, PythonConsoleLexer
 from pygments.token import Token
 
 TESTDIR = path.dirname(path.abspath(__file__))
@@ -105,6 +105,52 @@ def test_embedded_lexer():
         (Token.Escape, '$1 + z^2$'),
         (Token.Generic.Output, '\n'),
     ]
+
+
+def test_embedded_lexer_escapeinstr():
+    # The Java lexer splits this string into several tokens, so the escape
+    # has to be found in the text and not per token.
+    src = r'x = "abc.|{\color{cyan}{cyan}}|.xyz";'
+
+    def escapes(**options):
+        lexer = LatexEmbeddedLexer('|', '|', JavaLexer(), **options)
+        tokens = list(lexer.get_tokens(src))
+        assert ''.join(v for _, v in tokens).replace('|', '') == src.replace('|', '') + '\n'
+        return [v for t, v in tokens if t is Token.Escape]
+
+    assert escapes() == []
+    assert escapes(escapeinstr=True) == [r'{\color{cyan}{cyan}}']
+
+
+@pytest.mark.parametrize('src, left, right, escapes, errors', [
+    # unmatched delimiters are kept, as errors
+    ('x = "a|b";', '|', '|', [], ['|']),
+    ('x = "a<b";', '<', '>', [], ['<']),
+    ('x = "a|b|c|d";', '|', '|', ['b'], ['|']),
+    # a closing delimiter alone is plain text, and a second opening one is
+    # part of the escape
+    ('x = "a>b";', '<', '>', [], []),
+    ('x = "a<b<c>d";', '<', '>', ['b<c'], []),
+    ('x = "a||b";', '|', '|', [''], []),
+    ('x = "|\\foo|";', '|', '|', ['\\foo'], []),
+    # delimiters pair up across strings, but not with those in comments
+    ('x = "a|b" + "c|d";', '|', '|', ['b" + "c'], []),
+    ('x = 1; // a|b\ny = "c|d|e";', '|', '|', ['d'], []),
+    ('x = """\nab|\\x|cd\nef\n""";', '|', '|', ['\\x'], []),
+])
+def test_embedded_lexer_escapeinstr_delimiters(src, left, right, escapes, errors):
+    tokens = list(LatexEmbeddedLexer(left, right, JavaLexer(), escapeinstr=True)
+                  .get_tokens(src))
+    assert [v for t, v in tokens if t is Token.Escape] == escapes
+    assert [v for t, v in tokens if t is Token.Error] == errors
+    # only the delimiters of the escapes are dropped
+    assert ''.join(left + v + right if t is Token.Escape else v
+                   for t, v in tokens) == src + '\n'
+
+    # without the option, nothing is touched
+    tokens = list(LatexEmbeddedLexer(left, right, JavaLexer()).get_tokens(src))
+    assert ''.join(v for _, v in tokens) == src + '\n'
+    assert all(t not in (Token.Escape, Token.Error) for t, _ in tokens)
 
 
 def test_escape_token_is_escaped_without_escapeinside():

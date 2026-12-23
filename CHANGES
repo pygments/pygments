@@ -50,6 +50,10 @@ Version 2.22.0
   LDIF now also finds escapes in the middle of a DN value. The ``Escape``
   shortcut was removed from ``pygments.token``; use ``Token.Escape`` (#3241)
 
+- New LaTeX formatter option ``escapeinstr``: together with ``escapeinside``
+  it allows escaping to LaTeX in string literals on the command line (#1485,
+  #1486, suggested by cykerway)
+
 - Fixed superlinear regex blowup bugs and infinite loops:
 
   * Fix quadratic running time of the DOCTYPE lookup used for guessing the
