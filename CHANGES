@@ -113,6 +113,8 @@ Version 2.22.0
     closing tags, and fix cubic running time on many blocks (#3616)
   * Python: Highlight ``type`` statements, with ``type`` as a keyword and the
     alias as a class name (#3117)
+  * Python: Highlight comments inside multi-line f-string replacement fields,
+    as permitted since Python 3.12 (#2937, #3276)
   * RawTokenLexer: Reject token names that are not identifiers, since the
     formatters copy them unescaped into their output (HTML class attributes,
     the LaTeX ``\PY{...}`` argument) (#3590)
