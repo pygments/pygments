@@ -95,6 +95,13 @@ def test_ascii_characters():
     assert result.endswith(expected+foot), msg
 
 
+def test_unknown_token_type():
+    # token types that the style does not know fall back to the root type
+    buf = StringIO()
+    RtfFormatter().format([(Token.Custom.Deep, 'x'), (Token.Text, 'y')], buf)
+    assert buf.getvalue().endswith('xy}\n')
+
+
 def test_escape_characters():
     t = '\\ {{'
     result = format_rtf(t)
