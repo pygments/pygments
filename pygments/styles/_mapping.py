@@ -46,6 +46,7 @@ STYLES = {
     'SasStyle': ('pygments.styles.sas', 'sas', ()),
     'SolarizedDarkStyle': ('pygments.styles.solarized', 'solarized-dark', ()),
     'SolarizedLightStyle': ('pygments.styles.solarized', 'solarized-light', ()),
+    'SrceryStyle': ('pygments.styles.srcery', 'srcery', ()),
     'StarofficeStyle': ('pygments.styles.staroffice', 'staroffice', ()),
     'StataDarkStyle': ('pygments.styles.stata_dark', 'stata-dark', ()),
     'StataLightStyle': ('pygments.styles.stata_light', 'stata-light', ()),
