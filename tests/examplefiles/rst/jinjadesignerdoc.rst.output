@@ -608,8 +608,7 @@
 '    '        Text
 '{{'          Comment.Preproc
 ' '           Text
-'4'           Literal.Number
-'2'           Literal.Number
+'42'          Literal.Number
 ' '           Text
 'is'          Keyword
 ' '           Text
@@ -1932,8 +1931,7 @@
 '['           Operator
 '5'           Literal.Number
 ':'           Operator
-'1'           Literal.Number
-'0'           Literal.Number
+'10'          Literal.Number
 ']'           Operator
 ' '           Text
 '%}'          Comment.Preproc
@@ -1954,8 +1952,7 @@
 'items'       Name.Variable
 '['           Operator
 ':'           Operator
-'1'           Literal.Number
-'0'           Literal.Number
+'10'          Literal.Number
 ':'           Operator
 '2'           Literal.Number
 ']'           Operator
@@ -3287,8 +3284,7 @@
 ' '           Text
 '-'           Operator
 ' '           Text
-'4'           Literal.Number
-'2'           Literal.Number
+'42'          Literal.Number
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -3326,8 +3322,7 @@
 ')'           Operator
 '.attribute_too' Name.Variable
 '['           Operator
-'4'           Literal.Number
-'2'           Literal.Number
+'42'          Literal.Number
 ']'           Operator
 ' '           Text
 '}}'          Comment.Preproc

@@ -23,7 +23,9 @@
 'greeting'    Name.Other
 ':'           Operator
 ' '           Text.Whitespace
-"'Hello World!'" Literal.String.Single
+"'"           Literal.String.Single
+'Hello World!' Literal.String.Single
+"'"           Literal.String.Single
 '\n        '  Text.Whitespace
 '}'           Punctuation
 '\n    '      Text.Whitespace
@@ -93,11 +95,15 @@
 ' '           Text.Whitespace
 '?'           Operator
 ' '           Text.Whitespace
-"'YES'"       Literal.String.Single
+"'"           Literal.String.Single
+'YES'         Literal.String.Single
+"'"           Literal.String.Single
 ' '           Text.Whitespace
 ':'           Operator
 ' '           Text.Whitespace
-"'NO'"        Literal.String.Single
+"'"           Literal.String.Single
+'NO'          Literal.String.Single
+"'"           Literal.String.Single
 ' '           Text.Whitespace
 '}}'          Comment.Preproc
 '\n    '      Text
@@ -108,7 +114,8 @@
 '.'           Punctuation
 'split'       Name.Other
 '('           Punctuation
-"''"          Literal.String.Single
+"'"           Literal.String.Single
+"'"           Literal.String.Single
 ')'           Punctuation
 '.'           Punctuation
 'reverse'     Name.Other
@@ -117,7 +124,8 @@
 '.'           Punctuation
 'join'        Name.Other
 '('           Punctuation
-"''"          Literal.String.Single
+"'"           Literal.String.Single
+"'"           Literal.String.Single
 ')'           Punctuation
 ' '           Text.Whitespace
 '}}'          Comment.Preproc
@@ -345,6 +353,54 @@
 '<'           Punctuation
 '/'           Punctuation
 'form'        Name.Tag
+'>'           Punctuation
+'\n    '      Text
+'<!-- v-slot shorthand -->' Comment.Multiline
+'\n    '      Text
+'<'           Punctuation
+'template'    Name.Tag
+' '           Text
+'#'           Punctuation
+'header'      Name.Attribute
+'>'           Punctuation
+'header'      Text
+'<'           Punctuation
+'/'           Punctuation
+'template'    Name.Tag
+'>'           Punctuation
+'\n    '      Text
+'<'           Punctuation
+'template'    Name.Tag
+' '           Text
+'#'           Punctuation
+'default'     Name.Attribute
+'='           Operator
+'"'           Literal.String
+'slotProps'   Name.Other
+'"'           Literal.String
+'>'           Punctuation
+'content'     Text
+'<'           Punctuation
+'/'           Punctuation
+'template'    Name.Tag
+'>'           Punctuation
+'\n    '      Text
+'<'           Punctuation
+'template'    Name.Tag
+' '           Text
+'#'           Punctuation
+'['           Comment.Preproc
+'dynamicSlotName' Name.Other
+']'           Comment.Preproc
+'='           Operator
+'"'           Literal.String
+'slotProps'   Name.Other
+'"'           Literal.String
+'>'           Punctuation
+'content'     Text
+'<'           Punctuation
+'/'           Punctuation
+'template'    Name.Tag
 '>'           Punctuation
 '\n    '      Text
 '<'           Punctuation

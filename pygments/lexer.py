@@ -127,6 +127,8 @@ class Lexer(metaclass=LexerMeta):
     alias_filenames = []
 
     #: A list of MIME types for content that can be lexed with this lexer.
+    #: They must be lowercase, since the lookup ignores the case of the
+    #: requested MIME type.
     mimetypes = []
 
     #: Priority, should multiple lexers match and no content is provided
@@ -231,11 +233,11 @@ class Lexer(metaclass=LexerMeta):
                 text = decoded
             else:
                 text = text.decode(self.encoding)
-                if text.startswith('\ufeff'):
-                    text = text[len('\ufeff'):]
-        else:
-            if text.startswith('\ufeff'):
-                text = text[len('\ufeff'):]
+
+        # A byte order mark is part of the encoding, not of the source code,
+        # so it is dropped for all input types and encodings.
+        if text.startswith('\ufeff'):
+            text = text[len('\ufeff'):]
 
         # text now *is* a unicode string
         text = text.replace('\r\n', '\n')

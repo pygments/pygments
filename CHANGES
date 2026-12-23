@@ -20,12 +20,8 @@ Version 2.22.0
 
 - New lexers:
 
+  * Magik (#2950)
   * Text with comments (#3113)
-
-- Updated lexers:
-
-  * VHDL: Add the VHDL-2019 keywords ``view`` and ``private`` (#3104, #3235,
-    reported by Paebbels)
 
 - Use a module-level ``__getattr__`` for the lazy lexer and formatter modules,
   so that static type checkers understand them (#2962, #3260, reported by
@@ -48,6 +44,93 @@ Version 2.22.0
   LDIF now also finds escapes in the middle of a DN value. The ``Escape``
   shortcut was removed from ``pygments.token``; use ``Token.Escape`` (#3241)
 
+- New LaTeX formatter option ``escapeinstr``: together with ``escapeinside``
+  it allows escaping to LaTeX in string literals on the command line (#1485,
+  #1486, suggested by cykerway)
+
+- New LaTeX formatter option ``docclassoptions`` for the options of the
+  ``\documentclass`` of a full document (#2529, #3523)
+
+- ``get_lexer_for_mimetype`` now ignores the case of the requested MIME type,
+  so that for example the body of an HTTP response with
+  ``Content-Type: Application/JSON`` is highlighted (#3555)
+
+- A UTF-8 byte order mark at the start of byte string input is now removed
+  with the default ``encoding='guess'``, instead of being lexed as an error
+  token, and ``guess_lexer`` ignores it, so that it does not hide a shebang
+  line or XML declaration (#3429)
+
+- Fixed and updated lexers:
+
+  * AMPL, Elpi, Erlang, F#, Func, JSLT, Jsonnet, Mosel, Nit, Opa, Rocq, Scheme,
+    WebAssembly, Zeek: Fix number literals. An unescaped ``.`` in the number
+    rules matched any character, and in several lexers the rule for floats
+    was never reached because the rule for integers came first. WebAssembly
+    hexadecimal integers and Zeek integers were lexed as floats
+  * Angular2, Django/Jinja, Handlebars, Smarty, Twig: Lex complete numeric
+    literals; multi-digit integers, hexadecimal numbers and exponents such as
+    ``1e-10`` were split into several tokens. Django/Jinja also accept ``_``
+    between digits (#3631)
+  * ANTLR: Fix ``analyse_text`` returning match objects instead of scores,
+    so that grammars were not detected by ``guess_lexer``, and the target
+    detection of the Objective-C variant (#3596, #3599)
+  * Bash: End a comment inside backticks at the closing backtick (#983, #3518)
+  * ca65: Fix detection of ca65 assembly in ``*.s`` files; the analyser took a
+    stray ``self`` argument and always scored 0 (#3595, #3605, reported by
+    eseifert)
+  * Crystal, Terraform: Don't duplicate the body of an unterminated heredoc;
+    Terraform: Keep the whitespace between ``<<`` and the heredoc delimiter
+    (#3316)
+  * CSS, Sass, SCSS, Less: Lex eight-digit hex colors with an alpha channel as
+    one token, and only hexadecimal digits after ``#`` as a hex color (#3609)
+  * Docker: Recognize the ``--platform`` option of ``FROM`` before the base
+    image (#3622)
+  * G-code: Recognize decimal command numbers such as ``G38.2`` and ``G90.1``
+    (#3657)
+  * Gherkin: Highlight indented feature headings.
+  * Gherkin: Highlight unquoted numbers in steps as numbers and not as strings
+    (#1041, #3652, reported by bhreinb)
+  * JavaScript, TypeScript, JSX: Highlight escape sequences in strings and
+    template literals as ``String.Escape`` (#1781, #3607)
+  * Kotlin: Support nested block comments (#3613)
+  * Kotlin: Lex hexadecimal, binary, float and unsigned number literals with
+    ``_`` separators and suffixes as single tokens (#2961)
+  * Less: Lex the values of variable definitions and the variable references
+    in values; a hex color in a variable is no longer an ID selector
+  * LilyPond: Lex bass figures and their modifiers, such as ``\\`` and ``/``,
+    inside angle brackets that start with a number (#2285, #3635)
+  * LLVM: Add the byte type ``bN`` and the ``bitinsert``, ``bitextract`` and
+    ``ptrtoaddr`` instructions (#3458)
+  * Makefile: Highlight the GNU make ``override`` directive as a keyword
+    (#2683, #3306)
+  * Mason, Myghty: End ``<%args>``, ``<%def .foo>`` and other blocks at their
+    closing tags, and fix cubic running time on many blocks (#3616)
+  * Matlab: Fix indented ``function`` and ``properties`` not being recognized
+    after a blank line or trailing blanks (regression in 2.21.1) (#3656)
+  * RawTokenLexer: Reject token names that are not identifiers, since the
+    formatters copy them unescaped into their output (HTML class attributes,
+    the LaTeX ``\PY{...}`` argument) (#3590)
+  * Sass, SCSS: Lex interpolation (``#{...}``) after a selector part or in a
+    property name as interpolation, not as an ID selector (#957, #3630)
+  * SystemVerilog: Fix lexing of DPI imports such as ``import "DPI-C"`` (#2765)
+  * TOML: Keep up to two quotes before the closing delimiter of a multiline
+    string inside the string, so that a following comment or key is no longer
+    swallowed (#3633)
+  * Typst: Lex chained inline code such as ``#datetime.today().display("foo")``,
+    end inline code at a ``;``, and lex ``==`` and ``=>`` as single operators
+    (#2874)
+  * VB.NET: Lex decimal literals with digit separators (``1_000_000L``,
+    ``1_234.56``) as one number (#3653)
+  * VB.NET: Recognize hexadecimal and octal literals (``&HFF``, ``&O77``)
+    instead of lexing the ``&`` as an operator, and add binary literals
+    (``&B101``), all with digit separators (#3446)
+  * VHDL: Add the VHDL-2019 keywords ``view`` and ``private`` (#3104, #3235,
+    reported by Paebbels)
+  * Vue: Lex the ``#`` shorthand for ``v-slot`` (``#header``,
+    ``#default="props"``, ``#[name]``) like ``:`` and ``@``, and fix quadratic
+    running time on many unclosed dynamic arguments such as ``:[`` (#3079,
+    #3318)
+
 - Fixed superlinear regex blowup bugs and infinite loops:
 
   * Fix quadratic running time of the DOCTYPE lookup used for guessing the
@@ -66,31 +149,8 @@ Version 2.22.0
     Matlab, Bugs, Jags, Stan, Promela, Rebol, Easytrieve) on long runs of
     blank lines, which made ``guess_lexer()`` very slow (#3425)
 
-- Fixed bugs:
+- Other fixed bugs:
 
-  * ca65: Fix detection of ca65 assembly in ``*.s`` files; the analyser took a
-    stray ``self`` argument and always scored 0 (#3595, #3605, reported by
-    eseifert)
-  * AMPL, Elpi, Erlang, F#, Func, JSLT, Jsonnet, Mosel, Nit, Opa, Rocq, Scheme,
-    WebAssembly, Zeek: Fix number literals. An unescaped ``.`` in the number
-    rules matched any character, and in several lexers the rule for floats
-    was never reached because the rule for integers came first. WebAssembly
-    hexadecimal integers and Zeek integers were lexed as floats
-  * VB.NET: Lex decimal literals with digit separators (``1_000_000L``,
-    ``1_234.56``) as one number (#3653)
-  * VB.NET: Recognize hexadecimal and octal literals (``&HFF``, ``&O77``)
-    instead of lexing the ``&`` as an operator, and add binary literals
-    (``&B101``), all with digit separators (#3446)
-  * TOML: Keep up to two quotes before the closing delimiter of a multiline
-    string inside the string, so that a following comment or key is no longer
-    swallowed (#3633)
-  * Gherkin: Highlight unquoted numbers in steps as numbers and not as strings
-    (#1041, #3652, reported by bhreinb)
-  * Mason, Myghty: End ``<%args>``, ``<%def .foo>`` and other blocks at their
-    closing tags, and fix cubic running time on many blocks (#3616)
-  * RawTokenLexer: Reject token names that are not identifiers, since the
-    formatters copy them unescaped into their output (HTML class attributes,
-    the LaTeX ``\PY{...}`` argument) (#3590)
   * RegexLexer: Make the lazy processing of the token definitions thread-safe,
     so that using a lexer class from several threads can no longer produce
     wrong token tables (#3346)
@@ -98,8 +158,10 @@ Version 2.22.0
     ``escapeinside`` option is set, since lexers (APDL, LDIF) also use that
     token type for their own escape syntax and so could inject LaTeX into the
     output (#3241)
-  * Matlab: Fix indented ``function`` and ``properties`` not being recognized
-    after a blank line or trailing blanks (regression in 2.21.1)
+  * Groff formatter: Write Unicode code points above U+FFFF with the four to
+    six hexadecimal digits groff accepts, instead of eight (#3291)
+  * pygmentize: Allow external formatters (``-x``) when generating style
+    definitions with ``-S`` (#1769, #3509)
 
 
 Version 2.21.1

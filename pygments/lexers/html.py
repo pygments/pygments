@@ -655,9 +655,13 @@ class VueLexer(HtmlLexer):
         ],
         'tag': [
             (r'\s+', Text),
-            (r'((?:[@:]|v-)(?:[.\w:-]|\[[^\]]*?\])+\s*)(=)(\s*)',
+            # A dynamic argument ``[expr]`` stops at the next ``[``, so that an
+            # unclosed one does not make every later ``[`` scan to the end.
+            (r'((?:[@:#]|v-)(?:[.\w:-]|\[[^\][]*\])+\s*)(=)(\s*)',
              bygroups(using(this, state=['name']), Operator, Text),
              'attr-directive'),
+            (r'(?:[@:#]|v-)(?:[.\w:-]|\[[^\][]*\])+',
+             using(this, state=['name'])),
             (r'([\w:-]+\s*)(=)(\s*)', bygroups(Name.Attribute, Operator, Text),
              'attr'),
             (r'[\w:-]+', Name.Attribute),
@@ -665,8 +669,8 @@ class VueLexer(HtmlLexer):
         ],
         'name': [
             (r'[\w-]+', Name.Attribute),
-            (r'[:@.]', Punctuation),
-            (r'(\[)([^\]]*?)(\])', bygroups(Comment.Preproc,
+            (r'[:@.#]', Punctuation),
+            (r'(\[)([^\][]*)(\])', bygroups(Comment.Preproc,
              using(JavascriptLexer), Comment.Preproc)),
         ],
         'attr-directive': [

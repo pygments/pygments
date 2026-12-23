@@ -1,0 +1,77 @@
+---input---
+/Hello\,\s\w+!/
+/Hello\,\s\w+!/i
+/[a-t]-[1-4]/
+/a\/b/i
+/abc\d{2,4}/i
+/Foo(bAr)?/i
+/[aB]*c,/im
+//
+x << /ab+/i
+s.matches?(/a.*/)
+x << a / b / c
+x << 6/3
+
+---tokens---
+'/Hello\\,\\s\\w+!/' Literal.String.Regex
+'\n'          Text.Whitespace
+
+'/Hello\\,\\s\\w+!/i' Literal.String.Regex
+'\n'          Text.Whitespace
+
+'/[a-t]-[1-4]/' Literal.String.Regex
+'\n'          Text.Whitespace
+
+'/a\\/b/i'    Literal.String.Regex
+'\n'          Text.Whitespace
+
+'/abc\\d{2,4}/i' Literal.String.Regex
+'\n'          Text.Whitespace
+
+'/Foo(bAr)?/i' Literal.String.Regex
+'\n'          Text.Whitespace
+
+'/[aB]*c,/im' Literal.String.Regex
+'\n'          Text.Whitespace
+
+'//'          Literal.String.Regex
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'<<'          Operator
+' '           Text.Whitespace
+'/ab+/i'      Literal.String.Regex
+'\n'          Text.Whitespace
+
+'s'           Name
+'.'           Punctuation
+'matches?'    Name
+'('           Punctuation
+'/a.*/'       Literal.String.Regex
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'<<'          Operator
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'/'           Operator
+' '           Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'/'           Operator
+' '           Text.Whitespace
+'c'           Name
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'<<'          Operator
+' '           Text.Whitespace
+'6'           Literal.Number.Integer
+'/'           Operator
+'3'           Literal.Number.Integer
+'\n'          Text.Whitespace
