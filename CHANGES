@@ -231,6 +231,11 @@ Version 2.22.0
     a ``<...>`` list of words can be at most 500 characters long
   * Luau: Fix exponential running time on ``type`` or ``export`` followed by
     many comments
+  * Cypher: Fix quadratic running time on many ``-[`` without a closing
+    ``]-``; the part between the brackets of a relationship can be at most
+    500 characters long
+  * Inform 6: Fix exponential running time on a keyword or name followed by a
+    long run of blanks before something unexpected
 
 - Other fixed bugs:
 
