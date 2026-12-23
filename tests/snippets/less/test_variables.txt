@@ -1,0 +1,81 @@
+Variable definitions and references, also as mixin parameters.
+
+---input---
+@base: #FFAA0080;
+@width: 10px + @gap;
+.mixin(@a: 1px; @b: 2) { width: @a; }
+.box { @c: fade(@base, 10%); color: @c }
+
+---tokens---
+'@base'       Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'#FFAA0080'   Literal.Number.Hex
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'@width'      Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'10'          Literal.Number.Integer
+'px'          Keyword.Type
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'@gap'        Name.Variable
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'.'           Punctuation
+'mixin'       Name.Class
+'('           Operator
+'@a'          Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'px'          Keyword.Type
+';'           Punctuation
+' '           Text.Whitespace
+'@b'          Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+')'           Punctuation
+' '           Text.Whitespace
+''            Text
+'{'           Punctuation
+' '           Text.Whitespace
+'width'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'@a'          Name.Variable
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'.'           Punctuation
+'box'         Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'@c'          Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'fade'        Name.Function
+'('           Punctuation
+'@base'       Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'10'          Literal.Number.Integer
+'%'           Keyword.Type
+')'           Punctuation
+';'           Punctuation
+' '           Text.Whitespace
+'color'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'@c'          Name.Variable
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace

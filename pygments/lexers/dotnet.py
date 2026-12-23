@@ -166,11 +166,7 @@ class CSharpLexer(RegexLexer):
 
     def __init__(self, **options):
         level = get_choice_opt(options, 'unicodelevel', list(self.tokens), 'basic')
-        if level not in self._all_tokens:
-            # compile the regexes now
-            self._tokens = self.__class__.process_tokendef(level)
-        else:
-            self._tokens = self._all_tokens[level]
+        self._tokens = self.__class__.get_variant_tokens(level)
 
         RegexLexer.__init__(self, **options)
 
@@ -338,11 +334,7 @@ class NemerleLexer(RegexLexer):
     def __init__(self, **options):
         level = get_choice_opt(options, 'unicodelevel', list(self.tokens),
                                'basic')
-        if level not in self._all_tokens:
-            # compile the regexes now
-            self._tokens = self.__class__.process_tokendef(level)
-        else:
-            self._tokens = self._all_tokens[level]
+        self._tokens = self.__class__.get_variant_tokens(level)
 
         RegexLexer.__init__(self, **options)
 
@@ -543,7 +535,7 @@ class VbNetLexer(RegexLexer):
     }
 
     def analyse_text(text):
-        if re.search(r'^\s*(#If|Module|Namespace)', text, re.MULTILINE):
+        if re.search(r'^[^\S\n]*(#If|Module|Namespace)', text, re.MULTILINE):
             return 0.5
 
 

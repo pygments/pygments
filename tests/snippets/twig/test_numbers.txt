@@ -1,0 +1,22 @@
+---input---
+{{ 42 + 1e-10 + 0xFF + 3.5 }}
+
+---tokens---
+'{{'          Comment.Preproc
+' '           Text
+'42'          Literal.Number
+' '           Text
+'+'           Operator
+' '           Text
+'1e-10'       Literal.Number
+' '           Text
+'+'           Operator
+' '           Text
+'0xFF'        Literal.Number
+' '           Text
+'+'           Operator
+' '           Text
+'3.5'         Literal.Number
+' '           Text
+'}}'          Comment.Preproc
+'\n'          Other

@@ -13,7 +13,9 @@
 'color'       Name.Other
 ':'           Operator
 ' '           Text.Whitespace
-"'red'"       Literal.String.Single
+"'"           Literal.String.Single
+'red'         Literal.String.Single
+"'"           Literal.String.Single
 ' '           Text.Whitespace
 '}'           Punctuation
 '}'           Punctuation

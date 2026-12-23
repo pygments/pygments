@@ -115,6 +115,9 @@ class BashLexer(RegexLexer):
         ],
         'backticks': [
             (r'`', String.Backtick, '#pop'),
+            # A backtick closes the substitution even within a comment.
+            (r'#(?:\\[^\n]|[^`\\\n])*(?:\\?\n|(?=`))',
+             Comment.Single),
             include('root'),
         ],
     }

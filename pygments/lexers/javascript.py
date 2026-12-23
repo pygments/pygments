@@ -28,6 +28,7 @@ JS_IDENT_PART = ('(?:[$' + uni.combine('Lu', 'Ll', 'Lt', 'Lm', 'Lo', 'Nl',
                                        'Mn', 'Mc', 'Nd', 'Pc') +
                  '\u200c\u200d]|\\\\u[a-fA-F0-9]{4})')
 JS_IDENT = JS_IDENT_START + '(?:' + JS_IDENT_PART + ')*'
+JS_ESCAPE = r'\\(?:x[0-9a-fA-F]{2}|u(?:[0-9a-fA-F]{4}|\{[0-9a-fA-F]+\})|\r\n|.)'
 
 
 class JavascriptLexer(RegexLexer):
@@ -118,15 +119,28 @@ class JavascriptLexer(RegexLexer):
             (r'([a-zA-Z_?.$][\w?.$]{0,100})(?=\(\) \{)', Name.Other, 'slashstartsregex'),
 
             (JS_IDENT, Name.Other),
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
-            (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
+            # only if the string is closed, so that a stray quote (like an
+            # apostrophe in JSX text) does not start one
+            (r'"(?=(?:[^"\\\n]|\\.)*")', String.Double, 'string-double'),
+            (r"'(?=(?:[^'\\\n]|\\.)*')", String.Single, 'string-single'),
             (r'`', String.Backtick, 'interp'),
             # private identifier
             (r'#[a-zA-Z_]\w*', Name),
         ],
+        # a string does not continue after an unescaped newline
+        'string-double': [
+            (r'"', String.Double, '#pop'),
+            (JS_ESCAPE, String.Escape),
+            (r'[^"\\\n]+', String.Double),
+        ],
+        'string-single': [
+            (r"'", String.Single, '#pop'),
+            (JS_ESCAPE, String.Escape),
+            (r"[^'\\\n]+", String.Single),
+        ],
         'interp': [
             (r'`', String.Backtick, '#pop'),
-            (r'\\.', String.Backtick),
+            (JS_ESCAPE, String.Escape),
             (r'\$\{', String.Interpol, 'interp-inside'),
             (r'\$', String.Backtick),
             (r'[^`\\$]+', String.Backtick),
@@ -1011,7 +1025,7 @@ class ObjectiveJLexer(RegexLexer):
     }
 
     def analyse_text(text):
-        if re.search(r'^\s*@import\s+[<"]', text, re.MULTILINE):
+        if re.search(r'^[^\S\n]*@import\s+[<"]', text, re.MULTILINE):
             # special directive found in most Objective-J files
             return True
         return False

@@ -365,6 +365,8 @@ class SystemVerilogLexer(RegexLexer):
             (r'\n', Whitespace, '#pop'),
         ],
         'import': [
+            # DPI import, e.g. `import "DPI-C" function void f();`
+            (r'"[^"\n]*"', String, '#pop'),
             (r'[\w:]+\*?', Name.Namespace, '#pop')
         ]
     }
@@ -447,11 +449,12 @@ class VhdlLexer(RegexLexer):
                 'literal', 'loop', 'map', 'mod', 'nand', 'new',
                 'next', 'nor', 'not', 'null', 'of', 'on',
                 'open', 'or', 'others', 'out', 'package', 'port',
-                'postponed', 'procedure', 'process', 'pure', 'range', 'record',
-                'register', 'reject', 'rem', 'return', 'rol', 'ror', 'select',
+                'postponed', 'private', 'procedure', 'process', 'pure',
+                'range', 'record', 'register', 'reject', 'rem', 'return',
+                'rol', 'ror', 'select',
                 'severity', 'signal', 'shared', 'sla', 'sll', 'sra',
                 'srl', 'subtype', 'then', 'to', 'transport', 'type',
-                'units', 'until', 'use', 'variable', 'wait', 'when',
+                'units', 'until', 'use', 'variable', 'view', 'wait', 'when',
                 'while', 'with', 'xnor', 'xor'), suffix=r'\b'),
              Keyword),
         ],

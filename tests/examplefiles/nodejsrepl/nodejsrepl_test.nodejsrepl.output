@@ -32,7 +32,9 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-"'4'"         Literal.String.Single
+"'"           Literal.String.Single
+'4'           Literal.String.Single
+"'"           Literal.String.Single
 '\n'          Text.Whitespace
 
 'undefined'   Keyword.Constant
@@ -43,7 +45,9 @@
 'b'           Name.Other
 '\n'          Text.Whitespace
 
-"'4'"         Literal.String.Single
+"'"           Literal.String.Single
+'4'           Literal.String.Single
+"'"           Literal.String.Single
 '\n'          Text.Whitespace
 
 '>'           Generic.Prompt
