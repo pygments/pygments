@@ -134,7 +134,8 @@ class VimLexer(RegexLexer):
             (r'^([ \t:]*)(' + _python + r')([ \t])(.*)',
              bygroups(using(this), Keyword, Text, using(PythonLexer))),
 
-            (r'^\s*".*', Comment),
+            # not `\s*`, which would run over all the blank lines that follow
+            (r'^[ \t]*".*', Comment),
 
             (r'[ \t]+', Text),
             # TODO: regexes can have other delims

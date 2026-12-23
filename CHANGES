@@ -302,7 +302,12 @@ Version 2.21.1
     63 characters are no longer matched as one name
   * PromQL: Fix quadratic running time on long words in label matchers; a
     label without a matcher is now a ``Name.Label`` and not an error
+  * Augeas: Fix quadratic running time on many unclosed ``(``
   * Earl Grey: Fix quadratic running time on long runs of operator characters
+  * MCFunction, Mathematica: Fix quadratic running time on long words
+    without a ``/`` or a backtick
+  * NASM, TASM, Rd, VimL: Fix quadratic running time on many blank lines; the
+    line break before a directive or comment is no longer part of its token
   * USD: Fix quadratic running time on long runs of hyphens
   * HTML, XML, reStructuredText: Fix quadratic running time on many unclosed
     comments, CDATA sections, processing instructions and inline constructs;

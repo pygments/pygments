@@ -186,7 +186,8 @@ class RdLexer(RegexLexer):
             # macros
             (r'\\[a-zA-Z]+\b', Keyword),
             # special preprocessor macros
-            (r'^\s*#(?:ifn?def|endif).*\b', Comment.Preproc),
+            # not `\s*`, which would run over all the blank lines that follow
+            (r'^[ \t]*#(?:ifn?def|endif).*\b', Comment.Preproc),
             # non-escaped brackets
             (r'[{}]', Name.Builtin),
             # everything else

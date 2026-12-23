@@ -772,7 +772,8 @@ class NasmLexer(RegexLexer):
     flags = re.IGNORECASE | re.MULTILINE
     tokens = {
         'root': [
-            (r'^\s*%', Comment.Preproc, 'preproc'),
+            # not `\s*`, which would run over all the blank lines that follow
+            (r'^[ \t]*%', Comment.Preproc, 'preproc'),
             include('whitespace'),
             (identifier + ':', Name.Label),
             (rf'({identifier})(\s+)(equ)',
@@ -871,7 +872,8 @@ class TasmLexer(RegexLexer):
     flags = re.IGNORECASE | re.MULTILINE
     tokens = {
         'root': [
-            (r'^\s*%', Comment.Preproc, 'preproc'),
+            # not `\s*`, which would run over all the blank lines that follow
+            (r'^[ \t]*%', Comment.Preproc, 'preproc'),
             include('whitespace'),
             (identifier + ':', Name.Label),
             (directives, Keyword, 'instruction-args'),
