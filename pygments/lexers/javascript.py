@@ -454,6 +454,9 @@ class DartLexer(RegexLexer):
 
     flags = re.MULTILINE | re.DOTALL
 
+    _digits = r'[0-9](?:_*[0-9])*'
+    _exponent = rf'[eE][+-]?{_digits}'
+
     tokens = {
         'root': [
             include('string_literal'),
@@ -478,11 +481,10 @@ class DartLexer(RegexLexer):
             (r'@[a-zA-Z_$]\w*', Name.Decorator),
             (r'[a-zA-Z_$]\w*:', Name.Label),
             (r'[a-zA-Z_$]\w*', Name),
+            (r'0[xX][0-9a-fA-F](?:_*[0-9a-fA-F])*', Number.Hex),
+            (rf'{_digits}(?:\.{_digits})?(?:{_exponent})?', Number),
+            (rf'\.{_digits}(?:{_exponent})?', Number),
             (r'[(){}\[\],.;]', Punctuation),
-            (r'0[xX][0-9a-fA-F]+', Number.Hex),
-            # DIGIT+ (‘.’ DIGIT*)? EXPONENT?
-            (r'\d+(\.\d*)?([eE][+-]?\d+)?', Number),
-            (r'\.\d+([eE][+-]?\d+)?', Number),  # ‘.’ DIGIT+ EXPONENT?
             (r'\n', Whitespace)
             # pseudo-keyword negate intentionally left out
         ],

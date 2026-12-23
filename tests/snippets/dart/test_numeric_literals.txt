@@ -1,0 +1,38 @@
+---input---
+64__000_000
+0xFF_00_a0
+1_024.12_50
+.25_0
+6.02_2e+2_3
+4_2E-0_1
+1_000.toString()
+_42
+
+---tokens---
+'64__000_000' Literal.Number
+'\n'          Text.Whitespace
+
+'0xFF_00_a0'  Literal.Number.Hex
+'\n'          Text.Whitespace
+
+'1_024.12_50' Literal.Number
+'\n'          Text.Whitespace
+
+'.25_0'       Literal.Number
+'\n'          Text.Whitespace
+
+'6.02_2e+2_3' Literal.Number
+'\n'          Text.Whitespace
+
+'4_2E-0_1'    Literal.Number
+'\n'          Text.Whitespace
+
+'1_000'       Literal.Number
+'.'           Punctuation
+'toString'    Name
+'('           Punctuation
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'_42'         Name
+'\n'          Text.Whitespace

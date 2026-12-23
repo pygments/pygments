@@ -126,6 +126,10 @@ Version 2.22.0
     (#3267)
   * CSS, Sass, SCSS, Less: Lex eight-digit hex colors with an alpha channel as
     one token, and only hexadecimal digits after ``#`` as a hex color (#3609)
+  * Dart: Lex digit separators in number literals (``1_000_000``,
+    ``0xFF_00``, ``3.14_15``), and a ``.`` that no digit follows as
+    punctuation, so that ``1.toString()`` and ``1..toString()`` keep the dot
+    out of the number (#3669)
   * Debian Sourcelist: Lex the URI after an options block such as
     ``[trusted=yes]`` as a string instead of a component, and end a line
     without a URI at the line end (#2695, #3431)
