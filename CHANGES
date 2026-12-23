@@ -116,6 +116,8 @@ Version 2.22.0
   * Gherkin: Highlight indented feature headings.
   * Gherkin: Highlight unquoted numbers in steps as numbers and not as strings
     (#1041, #3652, reported by bhreinb)
+  * Hare: Don't highlight ``as`` and ``is`` at the start of an identifier such
+    as ``isfile`` (#3308, #3359)
   * IDL: Highlight comments that follow code (#1173, #3388)
   * J: Lex primitives that are an operator followed by ``.`` or ``:``
     (``?.``, ``+.``, ``{:``, ``{::``, ``&.:``) as one operator (#1149, #3412)
