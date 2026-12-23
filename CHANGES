@@ -150,6 +150,8 @@ Version 2.22.0
     25 lexers (C and its relatives, Antlr, VB.NET, Jasmin, Smali, Objective-J,
     Matlab, Bugs, Jags, Stan, Promela, Rebol, Easytrieve) on long runs of
     blank lines, which made ``guess_lexer()`` very slow (#3425)
+  * PacmanConf, Smalltalk: Fix quadratic running time on a long word that is
+    followed by punctuation
 
 - Other fixed bugs:
 

@@ -1105,8 +1105,10 @@ class PacmanConfLexer(RegexLexer):
                 ), suffix=r'\b'),
              Name.Variable),
 
-            # fallback
+            # fallback; a word is consumed as a whole, so that the assignment
+            # rule above does not rescan it from every character on
             (r'\s+', Whitespace),
+            (r'\w+', Text),
             (r'.', Text),
         ],
     }
