@@ -44,6 +44,10 @@ PAYLOADS = {
     'blanks': lambda n: ' ' * n + 'a',
     'blank lines': lambda n: ' \n' * (n // 2),
     'blank tabbed lines': lambda n: ' \t\n' * (n // 3),
+    'word in a block': lambda n: 'a {' + 'b' * n,
+    'hyphenated words in a block': lambda n: 'a {' + 'b-' * (n // 2),
+    'dashes in a call': lambda n: 'a { b: cc(' + '-' * n,
+    'unclosed calls': lambda n: 'a { b: ' + 'url(' * (n // 4),
 }
 
 

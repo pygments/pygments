@@ -69,7 +69,7 @@ class UsdLexer(RegexLexer):
             (",", Punctuation),
             (";", Punctuation),  # ";"s are allowed to combine separate metadata lines
             ("=", Operator),
-            (r"[-]*([0-9]*[.])?[0-9]+(?:e[+-]*\d+)?", Number),
+            (r"-?([0-9]*[.])?[0-9]+(?:e[+-]?\d+)?", Number),
             (r"'''[\s\S]*?'''", String),
             (r'"""[\s\S]*?"""', String),
             (r"'.*?'", String),

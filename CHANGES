@@ -294,6 +294,16 @@ Version 2.21.1
   * CSS, Sass, SCSS, Less: Fix quadratic running time on a long word without
     a colon inside a block, on long runs of hyphens in a function call and on
     many unclosed ``url(``
+  * Arturo, Gnuplot: Fix quadratic running time on many unclosed ``(`` in a
+    line; parentheses can no longer be nested in the conditions of ``(...)?``
+    and in the parameters of a function definition
+  * Devicetree, Fancy, Zeek: Fix quadratic running time on long hyphenated
+    words; names of more than 100 characters and host name labels of more than
+    63 characters are no longer matched as one name
+  * PromQL: Fix quadratic running time on long words in label matchers; a
+    label without a matcher is now a ``Name.Label`` and not an error
+  * Earl Grey: Fix quadratic running time on long runs of operator characters
+  * USD: Fix quadratic running time on long runs of hyphens
   * HTML, XML, reStructuredText: Fix quadratic running time on many unclosed
     comments, CDATA sections, processing instructions and inline constructs;
     an unclosed comment now extends to the end of the text (reported by

@@ -198,7 +198,10 @@ class ZeekLexer(RegexLexer):
 
     _hex = r'[0-9a-fA-F]'
     _float = r'(?:\d*\.\d+|\d+|\d+\.)(?:[eE][-+]?\d+)?'
-    _h = r'[A-Za-z0-9][-A-Za-z0-9]*'
+    # a label of a host name has at most 63 characters; the bound keeps the
+    # attempt at a long hyphenated word from scanning all of it again at
+    # every one of its characters
+    _h = r'[A-Za-z0-9][-A-Za-z0-9]{0,62}'
 
     tokens = {
         'root': [

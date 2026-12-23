@@ -69,7 +69,9 @@ class DevicetreeLexer(RegexLexer):
             (r'\[', Punctuation, 'bytestring'),
             # the list is bounded, since the lookahead is repeated for each
             # name of a long list
-            (r'[a-zA-Z_][\w-]*(?=(?:\s*,' + _ws + r'[a-zA-Z_][\w-]*){0,32}' + _ws + r'[=;])',
+            # and so is the length of the names
+            (r'[a-zA-Z_][\w-]{0,99}'
+             r'(?=(?:\s*,' + _ws + r'[a-zA-Z_][\w-]{0,99}){0,32}' + _ws + r'[=;])',
              Name),
             (r'[a-zA-Z_]\w*', Name.Attribute),
         ],

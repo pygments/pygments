@@ -94,7 +94,7 @@ class ArturoLexer(RegexLexer):
             (r'\.\w+\??:?', Name.Attribute),        # attributes
 
             # Switch structure
-            (r'(\()(.*?)(\)\?)',
+            (r'(\()([^()\n]*)(\)\?)',
              bygroups(Punctuation, using(this), Punctuation)),
 
             # Single Line Strings
