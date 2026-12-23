@@ -24,6 +24,7 @@ Version 2.22.0
 
 - Updated lexers:
 
+  * Bash: End a comment inside backticks at the closing backtick (#983, #3518)
   * G-code: Recognize decimal command numbers such as ``G38.2`` and ``G90.1``
     (#3657)
   * Gherkin: Highlight indented feature headings.
