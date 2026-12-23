@@ -1,0 +1,35 @@
+---input---
+<a :[x #[y @[z v-on:[w]="f" #[ok]>
+
+---tokens---
+'<'           Punctuation
+'a'           Name.Tag
+' '           Text
+':'           Name.Attribute
+'['           Error
+'x'           Name.Attribute
+' '           Text
+'#'           Error
+'['           Error
+'y'           Name.Attribute
+' '           Text
+'@'           Error
+'['           Error
+'z'           Name.Attribute
+' '           Text
+'v-on'        Name.Attribute
+':'           Punctuation
+'['           Comment.Preproc
+'w'           Name.Other
+']'           Comment.Preproc
+'='           Operator
+'"'           Literal.String
+'f'           Name.Other
+'"'           Literal.String
+' '           Text
+'#'           Punctuation
+'['           Comment.Preproc
+'ok'          Name.Other
+']'           Comment.Preproc
+'>'           Punctuation
+'\n'          Text
