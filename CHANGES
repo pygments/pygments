@@ -109,6 +109,7 @@ Version 2.22.0
     (#3316)
   * Terraform: Keep the whitespace between ``<<`` and the heredoc delimiter
     (#3316)
+  * SystemVerilog: Fix lexing of DPI imports such as ``import "DPI-C"`` (#2765)
 
 
 Version 2.21.1
