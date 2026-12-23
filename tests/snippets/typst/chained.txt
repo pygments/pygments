@@ -4,6 +4,10 @@
 ).display(
   "foo"
 )bar
+#let foo = 2
+#foo;$#foo;1$bar
+#baz[something()].more()text()
+#foo.bar();baz
 
 ---tokens---
 '#datetime'   Name.Variable
@@ -22,4 +26,43 @@
 
 ')'           Punctuation
 'bar'         Text
+'\n'          Text.Whitespace
+
+'#let'        Keyword.Declaration
+' '           Text.Whitespace
+'foo'         Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'#foo'        Name.Variable
+';'           Punctuation
+'$'           Punctuation
+'#foo'        Name.Variable
+';'           Punctuation
+'1'           Literal.Number
+'$'           Punctuation
+'bar'         Text
+'\n'          Text.Whitespace
+
+'#baz'        Name.Function
+'['           Punctuation
+'something()' Text
+']'           Punctuation
+'.'           Punctuation
+'more'        Name.Function
+'('           Punctuation
+')'           Punctuation
+'text()'      Text
+'\n'          Text.Whitespace
+
+'#foo'        Name.Variable
+'.'           Punctuation
+'bar'         Name.Function
+'('           Punctuation
+')'           Punctuation
+';'           Punctuation
+'baz'         Text
 '\n'          Text.Whitespace

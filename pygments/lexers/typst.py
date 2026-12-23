@@ -144,6 +144,8 @@ class TypstLexer(RegexLexer):
             (r'(\.)([a-zA-Z_][a-zA-Z0-9_-]*)(\()', bygroups(Punctuation, Name.Function, Punctuation), 'code'),
             (r'(\.)([a-zA-Z_][a-zA-Z0-9_-]*)(\[)', bygroups(Punctuation, Name.Function, Punctuation), 'markup'),
             (r'(\.)([a-zA-Z_][a-zA-Z0-9_-]*)', bygroups(Punctuation, Name.Function)),
+            # a semicolon ends the code and is not part of the markup
+            (r';', Punctuation, '#pop'),
             default('#pop')
         ],
         # Inline code (initiated by #) that could have spaces.
