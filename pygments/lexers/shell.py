@@ -240,15 +240,19 @@ class BashSessionLexer(ShellSessionBaseLexer):
     # the command text that follows on the same line.
     _ps1rgx = re.compile(r'''
         ^(
-            # Prompt may start with a bracketed/parenthesized prefix, e.g. "[venv]" or "(main)".
-            (?:\[.*?\]|\(\S+\)\s*)?
+            # Prompt may start with a bracketed/parenthesized prefix, e.g.
+            # "[venv]" or "(main)".  The bracket ends at its first "]", so that
+            # the alternatives below are not retried for every later "]".
+            (?:\[[^\]\n]*\]|\(\S+\)\s*)?
             (?:
                 # Shell name such as "sh-3.2"
                 |(?:ba|z)?sh\S*?
                 # Common "user@host[:path]"-style prompt fragments.
                 |\w+\S+[@:]\S+(?:\s+\S+)?
-                # Busybox puts the path before the sigil, e.g. "/var/log #"
-                |[a-z0-9~/]+
+                # Busybox puts the path before the sigil, e.g. "/var/log #".
+                # Starting with "/" or "~" keeps output such as "100% done"
+                # from looking like a prompt.
+                |[~/][^\s$#%❯]*
                 # Bracketed host-style prompt fragments.
                 |\[\S+[@:][^\n]+\].+
             )?
