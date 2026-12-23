@@ -50,6 +50,10 @@ Version 2.22.0
 - New LaTeX formatter option ``docclassoptions`` for the options of the
   ``\documentclass`` of a full document (#2529, #3523)
 
+- ``get_lexer_for_mimetype`` now ignores the case of the requested MIME type,
+  so that for example the body of an HTTP response with
+  ``Content-Type: Application/JSON`` is highlighted (#3555)
+
 - Fixed and updated lexers:
 
   * AMPL, Elpi, Erlang, F#, Func, JSLT, Jsonnet, Mosel, Nit, Opa, Rocq, Scheme,
