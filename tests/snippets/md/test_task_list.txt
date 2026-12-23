@@ -24,7 +24,9 @@
 'task'        Text
 '\n'          Text.Whitespace
 
-'\n  '        Text.Whitespace
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
 '* '          Keyword
 '[ ]'         Keyword
 ' '           Text

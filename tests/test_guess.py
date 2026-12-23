@@ -6,6 +6,7 @@
     :license: BSD, see LICENSE for details.
 """
 
+import time
 from pathlib import Path
 
 import pytest
@@ -16,11 +17,47 @@ from pygments.lexers import (
     get_lexer_by_name,
     get_lexer_for_filename,
     guess_lexer,
+    guess_lexer_for_filename,
 )
 from pygments.lexers.basic import CbmBasicV2Lexer
 from pygments.lexers.ecl import ECLLexer
 
 TESTDIR = Path(__file__).resolve().parent
+
+ANTLR_TARGETS = [
+    ('antlr-cpp', 'C'),
+    ('antlr-objc', 'ObjC'),
+    ('antlr-csharp', 'CSharp2'),
+    ('antlr-python', 'Python'),
+    ('antlr-java', 'Java'),
+    ('antlr-ruby', 'Ruby'),
+    ('antlr-perl', 'Perl5'),
+    ('antlr-actionscript', 'ActionScript'),
+]
+
+
+def antlr_grammar(target=None):
+    text = 'grammar T;\n'
+    if target is not None:
+        text += f'options {{\n    language = {target};\n}}\n'
+    return text
+
+
+@pytest.mark.parametrize('alias,target', [('antlr', None), *ANTLR_TARGETS])
+def test_antlr_analyse_text(alias, target):
+    expected = 0.9 if alias == 'antlr-java' else 1.0
+    assert get_lexer_by_name(alias).analyse_text(antlr_grammar(target)) == expected
+    assert get_lexer_by_name(alias).analyse_text('plain text') == 0.0
+    assert get_lexer_by_name(alias).analyse_text('options {\n language = Python;\n}\n') == 0.0
+    if target is not None and alias != 'antlr-java':
+        assert get_lexer_by_name(alias).analyse_text(antlr_grammar()) == 0.0
+
+
+@pytest.mark.parametrize('alias,target', ANTLR_TARGETS)
+@pytest.mark.parametrize('select', [get_lexer_for_filename, guess_lexer_for_filename])
+def test_antlr_target_filename_selection(alias, target, select):
+    lexer = select('sample.g', antlr_grammar(target))
+    assert type(lexer) is type(get_lexer_by_name(alias))
 
 
 def get_input(lexer, filename):
@@ -102,6 +139,12 @@ def test_guess_lexer_jcl():
 def test_guess_lexer_rexx():
     lx = guess_lexer(get_input('rexx', 'example.rexx'))
     assert lx.__class__.__name__ == 'RexxLexer'
+
+
+def test_inform6_can_guess_from_text():
+    lx = get_lexer_by_name('inform6')
+    assert lx.analyse_text('#origsource "x";') == 0.05
+    assert lx.analyse_text('Constant Story "x";') == 0
 
 
 def test_easytrieve_can_guess_from_text():
@@ -210,6 +253,17 @@ def test_ecl_analyze_text():
             """
     res = ECLLexer.analyse_text(text)
     assert res == 0.01
+
+
+@pytest.mark.parametrize("text", ["\n" * 40000, "\n " * 40000, " " * 100000],
+                         ids=["newlines", "indented-lines", "spaces"])
+def test_guess_lexer_whitespace_is_fast(text):
+    # Several analyse_text() heuristics used to scan for leading whitespace
+    # in a way that was quadratic in the number of blank lines.
+    start = time.time()
+    guess_lexer(text)
+    # Generous limit to avoid false positives when starved for CPU time.
+    assert time.time() - start < 10
 
 
 def iter_fixture_dir(sub_dir):

@@ -26,6 +26,7 @@
 from pygments.formatter import Formatter
 from pygments.console import codes
 from pygments.style import ansicolors
+from pygments.util import escape_control_chars
 
 
 __all__ = ['Terminal256Formatter', 'TerminalTrueColorFormatter']
@@ -254,6 +255,7 @@ class Terminal256Formatter(Formatter):
             self._write_lineno(outfile)
 
         for ttype, value in tokensource:
+            value = escape_control_chars(value)
             not_found = True
             while ttype and not_found:
                 try:

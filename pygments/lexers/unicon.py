@@ -380,7 +380,7 @@ class UcodeLexer(RegexLexer):
             (r'[+-]?\d*\.\d+(E[-+]?\d+)?', Number.Float),
             (r'[+-]?\d+\.\d*(E[-+]?\d+)?', Number.Float),
             (r"(<>|=>|[()|:;,.'`]|[{}]|[%^]|[&?])", Punctuation),
-            (r'\s+\b', Text),
+            (r'\s+', Text),
             (r'[\w-]+', Text),
         ],
     }

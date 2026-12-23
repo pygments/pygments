@@ -13,7 +13,7 @@ import re
 from pygments.lexer import Lexer, RegexLexer, bygroups, do_insertions, \
     default, line_re
 from pygments.token import Comment, Operator, Keyword, Name, String, \
-    Number, Punctuation, Generic, Literal, Whitespace
+    Number, Punctuation, Generic, Literal, Whitespace, Error
 
 __all__ = ['DylanLexer', 'DylanConsoleLexer', 'DylanLidLexer']
 
@@ -234,6 +234,9 @@ class DylanLidLexer(RegexLexer):
             # lid header
             (r'(.*?)(:)([ \t]*)(.*(?:\n[ \t].+)*)',
              bygroups(Name.Attribute, Operator, Whitespace, String)),
+            # no ':' in the rest of the line: take all of it at once, since the
+            # rule above scans the whole line each time it fails
+            (r'[^\n]+', Error),
         ]
     }
 

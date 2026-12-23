@@ -1001,7 +1001,9 @@
 ')'           Operator
 '\n'          Text.Whitespace
 
-'\n  '        Text.Whitespace
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
 'isOdd'       Name.Function
 ' '           Text.Whitespace
 ':'           Operator.Word

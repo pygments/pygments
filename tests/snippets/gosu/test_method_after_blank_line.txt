@@ -1,0 +1,73 @@
+---input---
+class A {
+  var x = 1
+
+  function foo(a : int) {
+  }
+
+
+    public function bar() {
+  }
+}
+
+---tokens---
+'class'       Keyword.Declaration
+' '           Text.Whitespace
+'A'           Name.Class
+' '           Text.Whitespace
+'{'           Operator
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'var'         Keyword.Declaration
+' '           Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'function'    Keyword.Declaration
+' '           Text.Whitespace
+'foo'         Name.Function
+'('           Operator
+'a'           Name
+' '           Text.Whitespace
+':'           Operator
+' '           Text.Whitespace
+'int'         Keyword.Type
+')'           Operator
+' '           Text.Whitespace
+'{'           Operator
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'}'           Operator
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'public'      Keyword.Declaration
+' '           Text.Whitespace
+'function'    Keyword.Declaration
+' '           Text.Whitespace
+'bar'         Name.Function
+'('           Operator
+')'           Operator
+' '           Text.Whitespace
+'{'           Operator
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'}'           Operator
+'\n'          Text.Whitespace
+
+'}'           Operator
+'\n'          Text.Whitespace

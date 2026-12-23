@@ -16,32 +16,7 @@ provider "azurerm" { # (1)
 '// Non-idiomatic single line comment\n' Comment.Single
 
 '/*'          Comment.Multiline
-' '           Comment.Multiline
-'m'           Comment.Multiline
-'u'           Comment.Multiline
-'l'           Comment.Multiline
-'t'           Comment.Multiline
-'i'           Comment.Multiline
-'l'           Comment.Multiline
-'i'           Comment.Multiline
-'n'           Comment.Multiline
-'e'           Comment.Multiline
-'\n'          Comment.Multiline
-
-'\n'          Comment.Multiline
-
-' '           Comment.Multiline
-' '           Comment.Multiline
-'c'           Comment.Multiline
-'o'           Comment.Multiline
-'m'           Comment.Multiline
-'m'           Comment.Multiline
-'e'           Comment.Multiline
-'n'           Comment.Multiline
-'t'           Comment.Multiline
-'\n'          Comment.Multiline
-
-'\n'          Comment.Multiline
+' multiline\n\n  comment\n\n' Comment.Multiline
 
 '*/'          Comment.Multiline
 '\n'          Text.Whitespace

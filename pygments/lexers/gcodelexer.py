@@ -27,7 +27,7 @@ class GcodeLexer(RegexLexer):
     tokens = {
         'root': [
             (r';.*\n', Comment),
-            (r'^[gmGM]\d{1,4}\s', Name.Builtin),  # M or G commands
+            (r'^[gmGM]\d{1,4}(?:\.\d+)?\s', Name.Builtin),  # M or G commands
             (r'([^gGmM])([+-]?\d*[.]?\d+)', bygroups(Keyword, Number)),
             (r'\s', Text.Whitespace),
             (r'.*\n', Text),

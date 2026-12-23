@@ -119,10 +119,14 @@
 'paragraph'   Text
 '\n'          Text.Whitespace
 
-'\n    > '    Keyword
+'\n'          Text.Whitespace
+
+'    > '      Keyword
 "I'm a blockquote\n" Generic.Emph
 
-'\n    ```'   Literal.String.Backtick
+'\n'          Text.Whitespace
+
+'    ```'     Literal.String.Backtick
 'c'           Literal.String.Backtick
 '\n'          Text.Whitespace
 

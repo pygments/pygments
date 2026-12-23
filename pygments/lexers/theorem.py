@@ -131,11 +131,13 @@ class RocqLexer(RegexLexer):
 
             (r"[^\W\d][\w']*", Name),
 
+            # the digits after the dot are required: `1.` ends a sentence
+            (r'\d[\d_]*(\.[\d_]+([eE][+\-]?\d[\d_]*)?|[eE][+\-]?\d[\d_]*)',
+             Number.Float),
             (r'\d[\d_]*', Number.Integer),
             (r'0[xX][\da-fA-F][\da-fA-F_]*', Number.Hex),
             (r'0[oO][0-7][0-7_]*', Number.Oct),
             (r'0[bB][01][01_]*', Number.Bin),
-            (r'-?\d[\d_]*(.[\d_]*)?([eE][+\-]?\d[\d_]*)', Number.Float),
 
             (r"'(?:(\\[\\\"'ntbr ])|(\\[0-9]{3})|(\\x[0-9a-fA-F]{2}))'", String.Char),
 

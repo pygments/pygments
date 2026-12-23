@@ -1,0 +1,40 @@
+---input---
+name = "x"
+cc_library {
+    name: "foo",
+}
+stray-words here
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA-
+
+---tokens---
+'name'        Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"x"'         Literal.String
+'\n'          Text.Whitespace
+
+'cc_library'  Name.Function
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'name'        Name
+':'           Punctuation
+' '           Text.Whitespace
+'"foo"'       Literal.String
+','           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'stray'       Error
+'-'           Error
+'words'       Error
+' '           Text.Whitespace
+'here'        Error
+'\n'          Text.Whitespace
+
+'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' Error
+'-'           Error
+'\n'          Text.Whitespace

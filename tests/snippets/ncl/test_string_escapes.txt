@@ -1,0 +1,50 @@
+---input---
+x = "a\11\\b"
+x = "\11\11\11\11\11\11\11\11\11\11\11\11\11\11\11\11
+
+---tokens---
+'x'           Name
+' '           Text
+'='           Punctuation
+' '           Text
+'"a\\11\\\\b"' Literal.String.Double
+'\n'          Text
+
+'x'           Name
+' '           Text
+'='           Punctuation
+' '           Text
+'"'           Error
+'\\'          Punctuation
+'11'          Literal.Number.Integer
+'\\'          Punctuation
+'11'          Literal.Number.Integer
+'\\'          Punctuation
+'11'          Literal.Number.Integer
+'\\'          Punctuation
+'11'          Literal.Number.Integer
+'\\'          Punctuation
+'11'          Literal.Number.Integer
+'\\'          Punctuation
+'11'          Literal.Number.Integer
+'\\'          Punctuation
+'11'          Literal.Number.Integer
+'\\'          Punctuation
+'11'          Literal.Number.Integer
+'\\'          Punctuation
+'11'          Literal.Number.Integer
+'\\'          Punctuation
+'11'          Literal.Number.Integer
+'\\'          Punctuation
+'11'          Literal.Number.Integer
+'\\'          Punctuation
+'11'          Literal.Number.Integer
+'\\'          Punctuation
+'11'          Literal.Number.Integer
+'\\'          Punctuation
+'11'          Literal.Number.Integer
+'\\'          Punctuation
+'11'          Literal.Number.Integer
+'\\'          Punctuation
+'11'          Literal.Number.Integer
+'\n'          Text

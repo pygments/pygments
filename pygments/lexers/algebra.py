@@ -293,6 +293,7 @@ class BCLexer(RegexLexer):
             # bc doesn't support exponential
             (r'[0-9]+(\.[0-9]*)?', Number),
             (r'\.[0-9]+', Number),
+            (r'[^\n!"%&()*+,\-./0-9;<=>\^a-fhilp-sw{|}]+', Text),
             (r'.', Text)
         ],
         'comment': [

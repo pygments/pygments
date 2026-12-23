@@ -1,0 +1,16 @@
+---input---
+root {
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+}
+
+---tokens---
+'root'        Error
+' '           Text
+'{'           Operator
+'\n'          Text
+
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' Error
+'\n'          Text
+
+'}'           Operator
+'\n'          Text
