@@ -1,0 +1,95 @@
+---input---
+echo !!
+echo !$ !* !^ !# !1 !-2
+echo !?foo bar? and !?
+ls !(a|b)
+echo '!quoted' "!dquoted"
+if [ "$a" != "$b" ]; then echo ok; fi
+echo done! and !\! escaped
+
+---tokens---
+'echo'        Name.Builtin
+' '           Text.Whitespace
+'!!'          Literal.String.Interpol
+'\n'          Text.Whitespace
+
+'echo'        Name.Builtin
+' '           Text.Whitespace
+'!$'          Literal.String.Interpol
+' '           Text.Whitespace
+'!*'          Literal.String.Interpol
+' '           Text.Whitespace
+'!^'          Literal.String.Interpol
+' '           Text.Whitespace
+'!#'          Literal.String.Interpol
+' '           Text.Whitespace
+'!1'          Literal.String.Interpol
+' '           Text.Whitespace
+'!-2'         Literal.String.Interpol
+'\n'          Text.Whitespace
+
+'echo'        Name.Builtin
+' '           Text.Whitespace
+'!?foo bar?'  Literal.String.Interpol
+' '           Text.Whitespace
+'and'         Text
+' '           Text.Whitespace
+'!?'          Literal.String.Interpol
+'\n'          Text.Whitespace
+
+'ls'          Text
+' '           Text.Whitespace
+'!'           Text
+'('           Operator
+'a'           Text
+'|'           Punctuation
+'b'           Text
+')'           Operator
+'\n'          Text.Whitespace
+
+'echo'        Name.Builtin
+' '           Text.Whitespace
+"'!quoted'"   Literal.String.Single
+' '           Text.Whitespace
+'"!dquoted"'  Literal.String.Double
+'\n'          Text.Whitespace
+
+'if'          Keyword
+' '           Text.Whitespace
+'['           Operator
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'$a'          Name.Variable
+'"'           Literal.String.Double
+' '           Text.Whitespace
+'!'           Text
+'='           Operator
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'$b'          Name.Variable
+'"'           Literal.String.Double
+' '           Text.Whitespace
+']'           Operator
+';'           Punctuation
+' '           Text.Whitespace
+'then'        Keyword
+' '           Text.Whitespace
+'echo'        Name.Builtin
+' '           Text.Whitespace
+'ok'          Text
+';'           Punctuation
+' '           Text.Whitespace
+'fi'          Keyword
+'\n'          Text.Whitespace
+
+'echo'        Name.Builtin
+' '           Text.Whitespace
+'done!'       Text
+' '           Text.Whitespace
+'and'         Text
+' '           Text.Whitespace
+'!'           Text
+'\\!'         Literal.String.Escape
+' '           Text.Whitespace
+'escaped'     Text
+'\n'          Text.Whitespace

@@ -83,6 +83,8 @@ Version 2.22.0
     so that grammars were not detected by ``guess_lexer``, and the target
     detection of the Objective-C variant (#3596, #3599)
   * Bash: End a comment inside backticks at the closing backtick (#983, #3518)
+  * Bash: Highlight history expansion (``!!``, ``!$``, ``!n``, ``!?string?``
+    and the other forms from the Bash manual) as interpolation (#2721)
   * Bash Session: Recognize BusyBox path prompts (``/var/log # ls``) and
     prompts that follow a ``[...]`` prefix without a space, and lex the
     prompt regex in a more readable layout (#3194)

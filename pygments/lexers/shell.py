@@ -67,6 +67,12 @@ class BashLexer(RegexLexer):
             (r'\A#!.+\n', Comment.Hashbang),
             (r'#.*\n', Comment.Single),
             (r'\\[\w\W]', String.Escape),
+            # History expansion, see "History Expansion" in the Bash manual.
+            # A ``!`` followed by ``=``, whitespace, ``(`` or the end of the
+            # line is a literal, and inside single quotes ``!`` is literal
+            # too, so only the unambiguous forms are matched here.
+            (r'(?<!\\)!(?:[!$*^%#]|-\d+|\d+|\?(?:[^?\\\n]|\\.)*\??)',
+             String.Interpol),
             (r'(\b\w+)(\s*)(\+?=)', bygroups(Name.Variable, Whitespace, Operator)),
             (r'[\[\]{}()=]', Operator),
             (r'<<<', Operator),  # here-string
