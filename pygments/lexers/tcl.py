@@ -92,6 +92,12 @@ class TclLexer(RegexLexer):
             # except a closing brace.
             (r'\$[\w.:]+', Name.Variable),
             (r'\$\{', Name.Variable, 'braced-variable'),
+            (r'\$', Text),  # a lone $ is a literal character
+            # Backslash quotes the next character or starts an escape
+            # (\$, \n, \}, octal, \xhh, \uhhhh, ...). These are valid Tcl,
+            # not errors.
+            (r'\\(?:[0-7]{1,3}|x[0-9a-fA-F]{1,2}|u[0-9a-fA-F]{1,4}|'
+             r'U[0-9a-fA-F]{1,8}|.|\n)', String.Escape),
             (r'[\w.,@:-]+', Text),
         ],
         'braced-variable': [
