@@ -4,7 +4,7 @@
 
     Lexers for MUMPS
 
-    :copyright: Copyright 2006-2026 by the Pygments team, see AUTHORS.
+    :copyright: Copyright 2006-present by the Pygments team, see AUTHORS.
     :license: BSD, see LICENSE for details.
 """
 
