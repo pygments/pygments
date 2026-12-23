@@ -126,6 +126,9 @@ Version 2.22.0
     ``_`` separators and suffixes as single tokens (#2961)
   * Less: Lex the values of variable definitions and the variable references
     in values; a hex color in a variable is no longer an ID selector
+  * Less: Lex the blocks of at-rules like ``@media``, and nested rules, mixin
+    calls, nested at-rules and detached ruleset calls inside a block, which
+    were lexed as errors
   * LilyPond: Lex bass figures and their modifiers, such as ``\\`` and ``/``,
     inside angle brackets that start with a number (#2285, #3635)
   * LLVM: Add the byte type ``bN`` and the ``bitinsert``, ``bitextract`` and

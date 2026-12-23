@@ -613,6 +613,19 @@ class ScssLexer(RegexLexer):
     tokens['selector'].extend([(r'\n', Whitespace), (r'[;{}]', Punctuation, '#pop')])
 
 
+# The at-rules of CSS, for telling them from a variable at the top level.
+_less_at_rules = '|'.join((
+    'media', 'supports', 'import', 'charset', 'namespace', 'plugin',
+    'font-face', 'page', 'layer', 'container', 'property', 'counter-style',
+    'font-palette-values', 'position-try', 'view-transition', 'document',
+    'starting-style', 'scope', 'viewport', r'(?:-[a-z]+-)?keyframes',
+))
+
+
+# The rest of a statement up to a "{" that is not the start of `@{variable}`.
+_less_up_to_brace = r'(?:@\{[^}]*\}|[^;{}@]|@(?!\{))*\{'
+
+
 class LessCssLexer(CssLexer):
     """
     For LESS styleshets.
@@ -636,14 +649,11 @@ class LessCssLexer(CssLexer):
         'root': [
             (r'(@[\w-]+)(:)', bygroups(Name.Variable, Punctuation),
              'less-value'),
-            (r'@[\w-]+', Name.Variable),
-            (r'//.*\n', Comment.Single),
-            (r'/\*[\s\S]*?\*/', Comment.Multiline),
-            inherit,
-        ],
-        'atcontent': [
-            (r'(@[\w-]+)(:)', bygroups(Name.Variable, Punctuation),
-             'less-value'),
+            # a variable, for example a mixin parameter; the at-rules go to
+            # the rules of `basics`
+            (r'@(?!(?:' + _less_at_rules + r')(?![\w-]))[\w-]+',
+             Name.Variable),
+            (r'@\{[\w-]+\}', Name.Variable),
             (r'//.*\n', Comment.Single),
             (r'/\*[\s\S]*?\*/', Comment.Multiline),
             inherit,
@@ -651,15 +661,59 @@ class LessCssLexer(CssLexer):
         'atrule': [
             (r'//.*\n', Comment.Single),
             (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            # like a rule, the block can hold declarations, nested rules and
+            # mixin calls
+            (r'\{', Punctuation, ('#pop', 'content')),
+            (r'@\{[\w-]+\}', Name.Variable),
+            (r'@@?[\w-]+', Name.Variable),
             inherit,
         ],
         'content': [
             (r'\{', Punctuation, '#push'),
-            (r'(@[\w-]+)(:)', bygroups(Name.Variable, Punctuation),
-             'less-value'),
+            # the lookaheads below must start at a statement
+            (r'\s+', Whitespace),
             (r'//.*\n', Comment.Single),
             (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'@\{[\w-]+\}', Name.Variable),
+            (r'(@[\w-]+)(:)', bygroups(Name.Variable, Punctuation),
+             'less-value'),
+            # call of a detached ruleset
+            (r'(@[\w-]+)(\s*)(\()(\s*)(\))',
+             bygroups(Name.Variable, Whitespace, Punctuation, Whitespace,
+                      Punctuation)),
+            (r'(@)([\w-]+)', bygroups(Punctuation, Keyword), 'atrule'),
+            # A statement that starts with `.`, `#` or `&` is a nested rule
+            # if a "{" comes before the next ";" or "}", else a mixin call
+            # or `&:extend(...)`.
+            (r'(?=[.#&]' + _less_up_to_brace + r')', Text, 'less-selector'),
+            (r'(?=[.#&])', Text, 'less-mixin-call'),
+            # `a:hover {` is a nested rule, `color: red;` a declaration
+            (r'(?=[\w-]+\s*:' + _less_up_to_brace + r')', Text,
+             'less-selector'),
+            # any other statement that does not start like a declaration
+            (r'(?![\w-]+\s*:)(?=[\w*>~+\[:|-])', Text, 'less-selector'),
             inherit,
+        ],
+        'less-selector': [
+            (r'(?=[;}])', Text, '#pop'),
+            (r'\{', Punctuation, ('#pop', 'content')),
+            (r'@\{[\w-]+\}', Name.Variable),
+            (r'@@?[\w-]+', Name.Variable),
+            (r'//.*\n', Comment.Single),
+            (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            include('basics'),
+        ],
+        'less-mixin-call': [
+            (r';', Punctuation, '#pop'),
+            (r'(?=\})', Text, '#pop'),
+            (r'\s+', Whitespace),
+            (r'//.*\n', Comment.Single),
+            (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'(\.|\#)([\w-]+)', bygroups(Punctuation, Name.Class)),
+            (r'\(', Punctuation, 'function-start'),
+            (r'!important', Comment.Preproc),
+            (r'[&>:+~]', Operator),
+            (r'[\w-]+', Name.Function),
         ],
         # The value of a variable: like a property value, but it ends before
         # a brace, since it can also be a mixin parameter default.
@@ -678,6 +732,12 @@ class LessCssLexer(CssLexer):
             (r'//.*\n', Comment.Single),
             (r'/\*[\s\S]*?\*/', Comment.Multiline),
             (r'@@?[\w-]+', Name.Variable),
+            # `&:extend(.a all)`
+            (r'(\.)([a-zA-Z_-][\w-]*)', bygroups(Punctuation, Name.Class)),
+            # a group in an operation, as in `percentage((@a / @b))`
+            (r'\(', Punctuation, 'function-start'),
+            # separates the arguments of a mixin call, which can be named
+            (r'[;:]', Punctuation),
             inherit,
         ],
     }

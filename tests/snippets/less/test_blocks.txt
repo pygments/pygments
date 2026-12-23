@@ -1,0 +1,83 @@
+A block can hold declarations, nested rules, mixin calls and at-rules.
+
+---input---
+@media @phone { .box { .mixin(2px; 3); &:hover { color: red } } }
+.a-@{b} { @media (min-width:40rem) { c: d } @detached(); }
+
+---tokens---
+'@'           Punctuation
+'media'       Keyword
+' '           Text.Whitespace
+'@phone'      Name.Variable
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+''            Text
+'.'           Punctuation
+'box'         Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+''            Text
+'.'           Punctuation
+'mixin'       Name.Class
+'('           Punctuation
+'2'           Literal.Number.Integer
+'px'          Keyword.Type
+';'           Punctuation
+' '           Text.Whitespace
+'3'           Literal.Number.Integer
+')'           Punctuation
+';'           Punctuation
+' '           Text.Whitespace
+''            Text
+'&'           Operator
+':'           Punctuation
+'hover'       Name.Decorator
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'color'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'red'         Keyword.Constant
+' '           Text.Whitespace
+'}'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'.'           Punctuation
+'a-'          Name.Class
+'@{b}'        Name.Variable
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'@'           Punctuation
+'media'       Keyword
+' '           Text.Whitespace
+'('           Operator
+'min-width'   Name.Tag
+':'           Operator
+'40'          Literal.Number.Integer
+'rem'         Keyword.Type
+')'           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'c'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'d'           Name
+' '           Text.Whitespace
+'}'           Punctuation
+' '           Text.Whitespace
+'@detached'   Name.Variable
+'('           Punctuation
+')'           Punctuation
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
