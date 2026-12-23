@@ -702,7 +702,7 @@ class PanLexer(RegexLexer):
             (r'\\[\w\W]', String.Escape),
             (r'(\b\w+)(\s*)(=)', bygroups(Name.Variable, Whitespace, Operator)),
             (r'[\[\]{}()=]+', Operator),
-            (r'<<\s*(\'?)\\?(\w+)[\w\W]+?\2', String),
+            (r'<<\s*(\'?)\\?(\w+)\b[\w\W]+?\2', String),
             (r';', Punctuation),
         ],
         'data': [

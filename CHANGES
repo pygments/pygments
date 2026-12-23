@@ -91,7 +91,8 @@ Version 2.22.0
   * Bash: End a comment inside backticks at the closing backtick (#983, #3518)
   * Bash, Fish, Tcsh: End a here-document at the line that contains only the
     delimiter, and not at the first occurrence of the delimiter in its body;
-    with ``<<-`` the delimiter may be indented with tabs (#3591, #3606)
+    with ``<<-`` the delimiter may be indented with tabs, and a here-document
+    without a delimiter line extends to the end of the text (#3591, #3606)
   * Bash Session: Recognize BusyBox path prompts (``/var/log # ls``) and
     prompts that follow a ``[...]`` prefix without a space, and lex the
     prompt regex in a more readable layout (#3194)
@@ -224,6 +225,10 @@ Version 2.22.0
     blank lines, which made ``guess_lexer()`` very slow (#3425)
   * PacmanConf, Smalltalk: Fix quadratic running time on a long word that is
     followed by punctuation
+  * Bash, Fish, Pan, Tcsh: Fix cubic running time on ``<<`` followed by a long
+    word without a line break
+  * Perl6: Fix quadratic running time on many ``<`` without a closing ``>``;
+    a ``<...>`` list of words can be at most 500 characters long
 
 - Other fixed bugs:
 

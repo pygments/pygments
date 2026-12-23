@@ -70,8 +70,11 @@ class BashLexer(RegexLexer):
             (r'(\b\w+)(\s*)(\+?=)', bygroups(Name.Variable, Whitespace, Operator)),
             (r'[\[\]{}()=]', Operator),
             (r'<<<', Operator),  # here-string
-            (r'<<-\s*([\'"]?)\\?(\w+)\1[^\n]*\n[\w\W]*?^\t*\2$', String),
-            (r'<<\s*([\'"]?)\\?(\w+)\1[^\n]*\n[\w\W]*?^\2$', String),
+            # a here-document without its delimiter line extends to the end
+            (r'<<-\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
+             r'(?:[\w\W]*?^\t*\2$|[\w\W]*)', String),
+            (r'<<\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
+             r'(?:[\w\W]*?^\2$|[\w\W]*)', String),
             (r'&&|\|\|', Operator),
         ],
         'data': [
@@ -634,8 +637,8 @@ class TcshLexer(RegexLexer):
             (r'\\[\w\W]', String.Escape),
             (r'(\b\w+)(\s*)(=)', bygroups(Name.Variable, Text, Operator)),
             (r'[\[\]{}()=]+', Operator),
-            (r'<<-\s*([\'"]?)\\?(\w+)\1[^\n]*\n[\w\W]*?^\t*\2$', String),
-            (r'<<\s*([\'"]?)\\?(\w+)\1[^\n]*\n[\w\W]*?^\2$', String),
+            (r'<<\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
+             r'(?:[\w\W]*?^\2$|[\w\W]*)', String),
             (r';', Punctuation),
         ],
         'data': [
@@ -858,8 +861,10 @@ class FishShellLexer(RegexLexer):
             (r'\\[\w\W]', String.Escape),
             (r'(\b\w+)(\s*)(=)', bygroups(Name.Variable, Whitespace, Operator)),
             (r'[\[\]()=]', Operator),
-            (r'<<-\s*([\'"]?)\\?(\w+)\1[^\n]*\n[\w\W]*?^\t*\2$', String),
-            (r'<<\s*([\'"]?)\\?(\w+)\1[^\n]*\n[\w\W]*?^\2$', String),
+            (r'<<-\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
+             r'(?:[\w\W]*?^\t*\2$|[\w\W]*)', String),
+            (r'<<\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
+             r'(?:[\w\W]*?^\2$|[\w\W]*)', String),
         ],
         'data': [
             (r'(?s)\$?"(\\.|[^"\\$])*"', String.Double),

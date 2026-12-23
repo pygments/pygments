@@ -637,7 +637,7 @@ class Perl6Lexer(ExtendedRegexLexer):
              r'(?P=first_char)*)', brackets_callback(String.Regex)),
             (r'(?:s|ss|tr)\s*(?::[\w\s:]+)?\s*/(?:\\\\|\\/|.)*?/(?:\\\\|\\/|.)*?/',
              String.Regex),
-            (r'<[^\s=].*?\S>', String),
+            (r'<[^\s=].{0,500}?\S>', String),
             (_build_word_match(PERL6_OPERATORS), Operator),
             (r'\w' + PERL6_IDENTIFIER_RANGE + '*', Name),
             (r"'(\\\\|\\[^\\]|[^'\\])*'", String),
