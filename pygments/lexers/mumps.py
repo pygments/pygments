@@ -4,7 +4,7 @@
 
     Lexers for MUMPS
 
-    :copyright: Copyright 2006-2023 by the Pygments team, see AUTHORS.
+    :copyright: Copyright 2006-2026 by the Pygments team, see AUTHORS.
     :license: BSD, see LICENSE for details.
 """
 
@@ -14,14 +14,15 @@ from pygments.token import Whitespace, Keyword, Operator, Number, Name, Punctuat
 
 __all__ = ['MumpsLexer']
 
+
 class MumpsLexer(ExtendedRegexLexer):
     """
     Lexer for ANSI-standard M[UMPS].
-
     """
     url = "https://en.wikipedia.org/wiki/MUMPS"
     name = 'MUMPS'
-    aliases = ['mumps', 'm']
+    version_added = '2.22'
+    aliases = ['mumps']
     # Filenames aren't meaningful in M, but some implementations allow file export/import of routines
     # For example, YottaDB would have the source file for "dmex" in "dmex.m"
     filenames = ['*.m', '*.mumps', '*.epc', '*.int']
@@ -35,22 +36,28 @@ class MumpsLexer(ExtendedRegexLexer):
 
     # Definitions of groups that we implement as regular expressions
     # 6.1 - Routine head 'routinehead'
-    name_re = '[%A-Za-z][A-Za-z0-9]*'
-    # 7.1.4.1 - String literal 'strlit'
-    strlit_re = '"(""|[^"])*"'
+    name_re = '[%a-z][a-z0-9]*'
+    # 7.1.4.1 - String literal 'strlit', which cannot span lines
+    strlit_re = '"(""|[^"\n])*"'
     # 7.1.4.10 - Intrinsic special variables 'svn'
     svn_re = words(('$DEVICE', '$D', '$ECODE', '$EC', '$ESTACK', '$ES', '$ETRAP', '$ET', '$HOROLOG', '$H', '$IO', '$I', '$JOB', '$J', '$KEY', '$K', '$PRINCIPAL', '$P', '$QUIT', '$Q', '$STACK', '$ST', '$STORAGE', '$S', '$SYSTEM', '$SY', '$TEST', '$T', '$TLEVEL', '$TL', '$TRESTART', '$TR', '$X', '$Y'), suffix=r'\b(?!\()')
 
     def analyse_text(text):
-        if re.search(r'^[%A-Za-z][A-Za-z0-9]* ;', text):
+        # The first line holds the routine name and maybe a comment, the
+        # next one is an indented command line.
+        if not re.match(r'%?[a-z][a-z0-9]*[ \t]*(?:;.*)?\n[ \t]+\S', text,
+                        re.IGNORECASE):
+            return 0
+        # Dotted blocks and $-functions are characteristic of M.
+        if re.search(r'^[ \t]+\.[ \t]|\$[a-z]{1,9}\(|\$\$[%a-z]', text,
+                     re.IGNORECASE | re.MULTILINE):
             return 0.3
-        if re.search(r'^[%A-Za-z][A-Za-z0-9]*\n', text):
-            return 0.1
+        return 0.1
 
     # Parsing states
     tokens = {
         'root': [
-            ('^' + name_re + r'(?=\n)', Name.Namespace),
+            (r'\A' + name_re + r'(?=\n)', Name.Namespace),
             default(('#pop', 'linebody', 'linestart'))
         ],
         ###
@@ -79,6 +86,10 @@ class MumpsLexer(ExtendedRegexLexer):
             (r'(' + name_re + r')(\()(\))( +)', bygroups(Name.Function, Punctuation, Punctuation, Whitespace), '#pop'), # 6.2.2 formalline
             (r'(' + name_re + r')(\()', bygroups(Name.Function, Punctuation), ('#pop', 'ls', 'close_paren', 'l_name')),
             (r'(' + name_re + r')( +)', bygroups(Name.Label, Whitespace), ('#pop', 'li_chain')), #6.2.3 - Label
+            # A label that is followed by anything else is consumed as a
+            # whole, so that the rules above don't rescan it from every
+            # character on.
+            (name_re, Name.Label, '#pop'),
             (r' +', Whitespace, ('#pop', 'li_chain')),
         ],
         'li_chain': [
@@ -214,7 +225,7 @@ class MumpsLexer(ExtendedRegexLexer):
             (r'(\$STACK|\$ST)(\()', bygroups(Name.Function, Punctuation), ('#pop', 'close_paren', 'expr', 'opt_param_comma', 'expr')),
             (r'(\$TEXT|\$T)(\()', bygroups(Name.Function, Punctuation), ('#pop', 'close_paren', 'textarg')),
             (r'(\$TRANSLATE|\$TR)(\()', bygroups(Name.Function, Punctuation), ('#pop', 'close_paren', 'expr', 'opt_param_comma', 'expr', 'comma', 'expr')),
-            (r'(\$VIEW|$V)(\()(\))', bygroups(Name.Function, Punctuation, Punctuation), '#pop'),
+            (r'(\$VIEW|\$V)(\()(\))', bygroups(Name.Function, Punctuation, Punctuation), '#pop'),
         ],
         'opt_param_comma': [
             include('comma'),
@@ -254,9 +265,9 @@ class MumpsLexer(ExtendedRegexLexer):
         'patatom_choice': [
             (r'\(', Punctuation, ('#pop', 'close_paren', 'l_patatom')),
             ( strlit_re , String, '#pop'),
-            ('[A-Xa-x]+', Name.Entity, '#pop'),
-            ('Y[A-XZa-xz]*Y', Name.Entity, '#pop'),
-            ('Z[A-Ya-y]*Z', Name.Entity, '#pop'),
+            ('[a-x]+', Name.Entity, '#pop'),
+            ('y[a-xz]*y', Name.Entity, '#pop'),
+            ('z[a-y]*z', Name.Entity, '#pop'),
         ],
         ###
         # 8 - Commands
