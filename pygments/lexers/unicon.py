@@ -34,7 +34,7 @@ class UniconLexer(RegexLexer):
     tokens = {
         'root': [
             (r'[^\S\n]+', Text),
-            (r'#.*?\n', Comment.Single),
+            (r'#[^\n]*\n', Comment.Single),
             (r'class|method|procedure', Keyword.Declaration, 'subprogram'),
             (r'(record)(\s+)(\w+)',
              bygroups(Keyword.Declaration, Text, Keyword.Type), 'type_def'),
@@ -178,7 +178,7 @@ class IconLexer(RegexLexer):
     tokens = {
         'root': [
             (r'[^\S\n]+', Text),
-            (r'#.*?\n', Comment.Single),
+            (r'#[^\n]*\n', Comment.Single),
             (r'class|method|procedure', Keyword.Declaration, 'subprogram'),
             (r'(record)(\s+)(\w+)',
              bygroups(Keyword.Declaration, Text, Keyword.Type), 'type_def'),

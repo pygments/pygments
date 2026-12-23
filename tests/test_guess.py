@@ -328,3 +328,13 @@ def test_filename_matching(example_file):
             matches.append(pattern)
 
     assert matches, f"No {klass.filenames} patterns matches {example_file.name!r}"
+
+
+def test_objc_file():
+    lx = guess_lexer(get_input('objective-c', 'objc_example.m'))
+    assert lx.__class__.__name__ == 'ObjectiveCLexer'
+
+
+def test_mumps_file():
+    lx = guess_lexer(get_input('mumps', 'EXAMPLE.m'))
+    assert lx.__class__.__name__ == 'MumpsLexer'

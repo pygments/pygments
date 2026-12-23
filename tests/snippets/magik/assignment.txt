@@ -3,6 +3,9 @@ a << 1
 b ^<< 1
 c +<< 1
 d _orif<< a
+a /<< b
+a /^<< b
+a _MOD<< b
 
 ---tokens---
 'a'           Name
@@ -31,4 +34,25 @@ d _orif<< a
 '_orif<<'     Operator
 ' '           Text.Whitespace
 'a'           Name
+'\n'          Text.Whitespace
+
+'a'           Name
+' '           Text.Whitespace
+'/<<'         Operator
+' '           Text.Whitespace
+'b'           Name
+'\n'          Text.Whitespace
+
+'a'           Name
+' '           Text.Whitespace
+'/^<<'        Operator
+' '           Text.Whitespace
+'b'           Name
+'\n'          Text.Whitespace
+
+'a'           Name
+' '           Text.Whitespace
+'_MOD<<'      Operator
+' '           Text.Whitespace
+'b'           Name
 '\n'          Text.Whitespace

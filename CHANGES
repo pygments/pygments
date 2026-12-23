@@ -7,7 +7,8 @@ Version 2.22.0
 --------------
 (not released yet)
 
-- HtmlFormatter, SvgFormatter: HTML-escape all string options that are put
+- **Potential breakage:**
+  HtmlFormatter, SvgFormatter: HTML-escape all string options that are put
   into the output (``title``, ``classprefix``, ``prestyles``, ``cssfile``,
   ``fontfamily`` and ``fontsize`` were missing), the token type names, and the
   links made with ``tagurlformat``, whose file names from the tags file are
@@ -21,35 +22,44 @@ Version 2.22.0
 - New lexers:
 
   * Magik (#2950)
+  * MUMPS (#2089)
   * Text with comments (#3113)
 
-- Use a module-level ``__getattr__`` for the lazy lexer and formatter modules,
-  so that static type checkers understand them (#2962, #3260, reported by
-  adamchainz)
+- New/updated styles:
 
-- Speed up the Python lexer by about 25% by trying the rules for whitespace,
-  numbers, operators and punctuation before those for string prefixes (#3614)
+  * Everforest dark and light (#2797)
+  * No Clown Fiesta (#2948)
+  * Srcery (#2761)
+  * Tomorrow, Tomorrow Night, Night Blue, Night Bright and Night Eighties
+    (#960, #3142, #3244)
+  * Coffee: Give built-ins their own color and darken the preprocessor
+    comments (#2830)
 
-- The Terminal, Terminal256, TerminalTrueColor and IRC formatters now escape
-  the C0 and C1 control characters and ``DEL`` in token text using caret
-  notation (``^[``, ``M-^[``), so that control sequences in the highlighted
-  input no longer reach the terminal. Tab and newline are unchanged. Input
-  that carries its own escape sequences, such as ANSI-colored text
-  highlighted with ``-l text``, now shows them instead of rendering them
-  (#3624)
+- Optimizations:
 
-- The APDL and LDIF lexers no longer use ``Token.Escape``, which is reserved
-  for the verbatim LaTeX of ``LatexEmbeddedLexer``: ``%param%`` substitutions
-  are ``String.Interpol`` and escapes in DN values are ``String.Escape``, and
-  LDIF now also finds escapes in the middle of a DN value. The ``Escape``
-  shortcut was removed from ``pygments.token``; use ``Token.Escape`` (#3241)
+  * Python: Lex about 25% faster by trying the rules for whitespace, numbers,
+    operators and punctuation before those for string prefixes (#3614)
+  * Build the regular expressions of ``words()`` rules, which every lexer
+    uses, about a third faster, so that a lexer is ready sooner on its first
+    use (#3230)
+  * Many lexers: Match the rest of a line with ``[^\n]*`` instead of the lazy
+    ``.*?``, which makes text that is mostly long comments up to twice as fast
+    to lex (#3188)
 
-- New LaTeX formatter option ``escapeinstr``: together with ``escapeinside``
-  it allows escaping to LaTeX in string literals on the command line (#1485,
-  #1486, suggested by cykerway)
+- Updated formatters:
 
-- New LaTeX formatter option ``docclassoptions`` for the options of the
-  ``\documentclass`` of a full document (#2529, #3523)
+  * The Terminal, Terminal256, TerminalTrueColor and IRC formatters now escape
+    the C0 and C1 control characters and ``DEL`` in token text using caret
+    notation (``^[``, ``M-^[``), so that control sequences in the highlighted
+    input no longer reach the terminal. Tab and newline are unchanged. Input
+    that carries its own escape sequences, such as ANSI-colored text
+    highlighted with ``-l text``, now shows them instead of rendering them
+    (#3624)
+  * New LaTeX formatter option ``escapeinstr``: together with ``escapeinside``
+    it allows escaping to LaTeX in string literals on the command line (#1485,
+    #1486, suggested by cykerway)
+  * New LaTeX formatter option ``docclassoptions`` for the options of the
+    ``\documentclass`` of a full document (#2529, #3523)
 
 - ``get_lexer_for_mimetype`` now ignores the case of the requested MIME type,
   so that for example the body of an HTTP response with
@@ -59,6 +69,10 @@ Version 2.22.0
   with the default ``encoding='guess'``, instead of being lexed as an error
   token, and ``guess_lexer`` ignores it, so that it does not hide a shebang
   line or XML declaration (#3429)
+
+- Use a module-level ``__getattr__`` for the lazy lexer and formatter modules,
+  so that static type checkers understand them (#2962, #3260, reported by
+  adamchainz)
 
 - Fixed and updated lexers:
 
@@ -75,6 +89,9 @@ Version 2.22.0
     so that grammars were not detected by ``guess_lexer``, and the target
     detection of the Objective-C variant (#3596, #3599)
   * Bash: End a comment inside backticks at the closing backtick (#983, #3518)
+  * Bash Session: Recognize BusyBox path prompts (``/var/log # ls``) and
+    prompts that follow a ``[...]`` prefix without a space, and lex the
+    prompt regex in a more readable layout (#3194)
   * ca65: Fix detection of ca65 assembly in ``*.s`` files; the analyser took a
     stray ``self`` argument and always scored 0 (#3595, #3605, reported by
     eseifert)
@@ -83,6 +100,9 @@ Version 2.22.0
     (#3316)
   * CSS, Sass, SCSS, Less: Lex eight-digit hex colors with an alpha channel as
     one token, and only hexadecimal digits after ``#`` as a hex color (#3609)
+  * Debian Sourcelist: Lex the URI after an options block such as
+    ``[trusted=yes]`` as a string instead of a component, and end a line
+    without a URI at the line end (#2695, #3431)
   * Docker: Recognize the ``--platform`` option of ``FROM`` before the base
     image (#3622)
   * G-code: Recognize decimal command numbers such as ``G38.2`` and ``G90.1``
@@ -90,6 +110,7 @@ Version 2.22.0
   * Gherkin: Highlight indented feature headings.
   * Gherkin: Highlight unquoted numbers in steps as numbers and not as strings
     (#1041, #3652, reported by bhreinb)
+  * IDL: Highlight comments that follow code (#1173, #3388)
   * JavaScript, TypeScript, JSX: Highlight escape sequences in strings and
     template literals as ``String.Escape`` (#1781, #3607)
   * Kotlin: Support nested block comments (#3613)
@@ -101,18 +122,31 @@ Version 2.22.0
     inside angle brackets that start with a number (#2285, #3635)
   * LLVM: Add the byte type ``bN`` and the ``bitinsert``, ``bitextract`` and
     ``ptrtoaddr`` instructions (#3458)
+  * Magik: Lex a ``/`` after an operand as a division and not as the start
+    of a regex, and fix ``/^<<`` and upper-case ``_RETURN`` (#3666)
   * Makefile: Highlight the GNU make ``override`` directive as a keyword
     (#2683, #3306)
+  * HTML: Fix a ``<`` or ``&`` that is plain text being lexed as an error, and
+    a tag name being read after whitespace or from a digit (``a < b``, ``a<5``)
   * Mason, Myghty: End ``<%args>``, ``<%def .foo>`` and other blocks at their
     closing tags, and fix cubic running time on many blocks (#3616)
-  * Matlab: Fix indented ``function`` and ``properties`` not being recognized
-    after a blank line or trailing blanks (regression in 2.21.1) (#3656)
+  * Python: Highlight ``type`` statements, with ``type`` as a keyword and the
+    alias as a class name (#3117)
+  * Python: Highlight comments inside multi-line f-string replacement fields,
+    as permitted since Python 3.12 (#2937, #3276)
   * RawTokenLexer: Reject token names that are not identifiers, since the
     formatters copy them unescaped into their output (HTML class attributes,
     the LaTeX ``\PY{...}`` argument) (#3590)
+  * Rust: Highlight C string literals (``c"..."``) and raw C strings
+    (``cr#"..."#``) (#3447)
+  * Rust: Recognize a character literal after ``:`` or ``->``
+    (``Punct { char: '\'' }``) (#3273)
+  * Rust: Support non-ASCII identifiers, lifetimes and labels (#3278)
   * Sass, SCSS: Lex interpolation (``#{...}``) after a selector part or in a
     property name as interpolation, not as an ID selector (#957, #3630)
   * SystemVerilog: Fix lexing of DPI imports such as ``import "DPI-C"`` (#2765)
+  * Tcl: Allow any character except ``}`` in ``${name}`` variables (#965,
+    #3398)
   * TOML: Keep up to two quotes before the closing delimiter of a multiline
     string inside the string, so that a following comment or key is no longer
     swallowed (#3633)
@@ -126,10 +160,13 @@ Version 2.22.0
     (``&B101``), all with digit separators (#3446)
   * VHDL: Add the VHDL-2019 keywords ``view`` and ``private`` (#3104, #3235,
     reported by Paebbels)
+  * VimL: Add the aliases ``vimscript`` and ``viml`` (#3193)
   * Vue: Lex the ``#`` shorthand for ``v-slot`` (``#header``,
     ``#default="props"``, ``#[name]``) like ``:`` and ``@``, and fix quadratic
     running time on many unclosed dynamic arguments such as ``:[`` (#3079,
     #3318)
+  * YAML: Highlight block plain scalars as strings; they used the style-less
+    ``Literal.Scalar.Plain`` (#2149, #3443)
 
 - Fixed superlinear regex blowup bugs and infinite loops:
 
@@ -148,6 +185,8 @@ Version 2.22.0
     25 lexers (C and its relatives, Antlr, VB.NET, Jasmin, Smali, Objective-J,
     Matlab, Bugs, Jags, Stan, Promela, Rebol, Easytrieve) on long runs of
     blank lines, which made ``guess_lexer()`` very slow (#3425)
+  * PacmanConf, Smalltalk: Fix quadratic running time on a long word that is
+    followed by punctuation
 
 - Other fixed bugs:
 
@@ -162,6 +201,12 @@ Version 2.22.0
     six hexadecimal digits groff accepts, instead of eight (#3291)
   * pygmentize: Allow external formatters (``-x``) when generating style
     definitions with ``-S`` (#1769, #3509)
+  * RTF formatter: Fix a ``KeyError`` for token types that the style does not
+    know, such as ``Token.Pitch`` in the LilyPond lexer (#3662, #3663)
+  * Man page: Document the ``-v``, ``-s``, ``-x`` and ``--json`` options of
+    ``pygmentize`` (#1004, #3472)
+  * Lexers no longer use ``Token.Escape``, which is reserved for the verbatim
+    LaTeX of ``LatexEmbeddedLexer`` (#3241)
 
 
 Version 2.21.1

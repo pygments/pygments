@@ -1,0 +1,28 @@
+---input---
+$ pip install requests
+100% complete
+100%|██████████| 62.6/62.6 kB
+/ # ls
+bin etc
+50 # not a prompt
+
+---tokens---
+'$ '          Generic.Prompt
+'pip'         Text
+' '           Text.Whitespace
+'install'     Text
+' '           Text.Whitespace
+'requests'    Text
+'\n'          Text.Whitespace
+
+'100% complete\n' Generic.Output
+
+'100%|██████████| 62.6/62.6 kB\n' Generic.Output
+
+'/ # '        Generic.Prompt
+'ls'          Text
+'\n'          Text.Whitespace
+
+'bin etc\n'   Generic.Output
+
+'50 # not a prompt\n' Generic.Output
