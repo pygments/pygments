@@ -73,7 +73,7 @@ class FuncLexer(RegexLexer):
             include('strings'),
             (r'\s+', Whitespace),
             (r'version|not-version', Keyword),
-            (r'(>=|<=|=|>|<|\^)?([0-9]+)(.[0-9]+)?(.[0-9]+)?', Number), # version
+            (r'(>=|<=|=|>|<|\^)?([0-9]+)(\.[0-9]+)?(\.[0-9]+)?', Number), # version
             (r';', Text, '#pop')
         ],
         'strings': [

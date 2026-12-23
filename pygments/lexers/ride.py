@@ -128,7 +128,7 @@ class RideLexer(RegexLexer):
         ],
 
         'singlequote': [
-            (r'[^\']', String),
+            (r'[^\']+', String),
             (r'\'', String, '#pop'),
         ],
 

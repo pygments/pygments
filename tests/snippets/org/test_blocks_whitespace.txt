@@ -1,0 +1,31 @@
+---input---
+#+begin: clocktable :scope file
+body
+#+end:
+#+begin_src python
+x = 1
+#+end_src
+#+begin:                                                                                                                                                                                                                                                                                                            
+#+begin_src                                                                                                                                                                                                                                                                                                             
+
+---tokens---
+'#+begin: '   Operator.Word
+'clocktable ' Text
+':'           Text
+'scope file'  Text
+'\n'          Text
+
+'body'        Text
+'\n'          Text
+
+'#+end:'      Operator.Word
+'\n'          Text
+
+'#+begin_src python' Operator.Word
+'\nx = 1\n'   Text
+
+'#+end_src'   Operator.Word
+'\n'          Text
+
+'#+begin:                                                                                                                                                                                                                                                                                                            ' Operator.Word
+'\n#+begin_src                                                                                                                                                                                                                                                                                                             \n' Text

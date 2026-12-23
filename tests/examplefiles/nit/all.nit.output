@@ -140,8 +140,8 @@
 'result'      Name
 ' '           Text
 '='           Operator
-' 0'          Literal.Number.Float
-'.0'          Literal.Number.Float
+' '           Text
+'0.0'         Literal.Number.Float
 '\n\t\t\t'    Text
 'last_op'     Name
 ' '           Text
@@ -213,8 +213,8 @@
 'current'     Name
 ' '           Text
 '='           Operator
-' 0'          Literal.Number.Float
-'.0'          Literal.Number.Float
+' '           Text
+'0.0'         Literal.Number.Float
 '\n\n\t\t'    Text
 'var'         Keyword
 ' '           Text
@@ -241,8 +241,8 @@
 'current'     Name
 ' '           Text
 '*'           Operator
-' 10'         Literal.Number.Float
-'.0'          Literal.Number.Float
+' '           Text
+'10.0'        Literal.Number.Float
 ' '           Text
 '+'           Operator
 ' '           Text
@@ -265,8 +265,8 @@
 'to_f'        Name
 ' '           Text
 '*'           Operator
-' 10'         Literal.Number.Float
-'.0'          Literal.Number.Float
+' '           Text
+'10.0'        Literal.Number.Float
 '.'           Punctuation
 'pow'         Name
 '('           Punctuation
@@ -281,7 +281,8 @@
 ' '           Text
 '-'           Operator
 '='           Operator
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 '\n\t\t'      Text
 'end'         Keyword
 '\n\n\t\t'    Text
@@ -316,8 +317,8 @@
 'current'     Name
 ' '           Text
 '='           Operator
-' 0'          Literal.Number.Float
-'.0'          Literal.Number.Float
+' '           Text
+'0.0'         Literal.Number.Float
 '\n\t\t'      Text
 'if'          Keyword
 ' '           Text
@@ -335,7 +336,8 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'-1'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
 '\n\t'        Text
 'end'         Keyword
 '\n\n\t'      Text
@@ -374,8 +376,8 @@
 'result'      Name
 ' '           Text
 '='           Operator
-' 0'          Literal.Number.Float
-'.0'          Literal.Number.Float
+' '           Text
+'0.0'         Literal.Number.Float
 '\n\n\t\t'    Text
 'var'         Keyword
 ' '           Text
@@ -398,8 +400,8 @@
 'current'     Name
 ' '           Text
 '='           Operator
-' 0'          Literal.Number.Float
-'.0'          Literal.Number.Float
+' '           Text
+'0.0'         Literal.Number.Float
 '\n\n\t\t'    Text
 'if'          Keyword
 ' '           Text
@@ -626,7 +628,8 @@
 'after_point' Name
 ' '           Text
 '='           Operator
-' 0'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
 '\n\t\t'      Text
 'else'        Keyword
 '\n\t\t    '  Text
@@ -726,7 +729,8 @@
 'result'      Name
 '.'           Punctuation
 'to_precision_native' Name
-'(6'          Literal.Number.Float
+'('           Punctuation
+'6'           Literal.Number.Integer
 ')'           Punctuation
 '\n\t\t\t\t'  Text
 'var'         Keyword
@@ -833,7 +837,8 @@
 's'           Name
 '.'           Punctuation
 'substring'   Name
-'(0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text
 'index'       Name
@@ -848,7 +853,8 @@
 's'           Name
 '.'           Punctuation
 'length'      Name
-'-1'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
 ']'           Punctuation
 ' '           Text
 '=='          Operator
@@ -864,13 +870,15 @@
 's'           Name
 '.'           Punctuation
 'substring'   Name
-'(0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text
 's'           Name
 '.'           Punctuation
 'length'      Name
-'-1'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
 '\n\t\t\t\t'  Text
 'end'         Keyword
@@ -949,7 +957,8 @@
 ' '           Text
 'GtkWindow'   Name.Class
 '('           Punctuation
-' 0'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n\n\t\t'    Text
@@ -960,8 +969,10 @@
 'new'         Keyword
 ' '           Text
 'GtkGrid'     Name.Class
-'(5'          Literal.Number.Float
-',5'          Literal.Number.Float
+'('           Punctuation
+'5'           Literal.Number.Integer
+','           Punctuation
+'5'           Literal.Number.Integer
 ','           Punctuation
 'true'        Name
 ')'           Punctuation
@@ -995,13 +1006,17 @@
 ' '           Text
 'lbl_disp'    Name
 ','           Punctuation
-' 0'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
 ','           Punctuation
-' 0'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
 ','           Punctuation
-' 5'          Literal.Number.Float
+' '           Text
+'5'           Literal.Number.Integer
 ','           Punctuation
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n\n\t\t'    Text
@@ -1013,7 +1028,8 @@
 ' '           Text
 'in'          Keyword
 ' '           Text
-'[0'          Literal.Number.Float
+'['           Punctuation
+'0'           Literal.Number.Integer
 '..'          Punctuation
 '9'           Literal.Number.Integer
 ']'           Punctuation
@@ -1043,9 +1059,11 @@
 '.'           Punctuation
 'request_size' Name
 '('           Punctuation
-' 64'         Literal.Number.Float
+' '           Text
+'64'          Literal.Number.Integer
 ','           Punctuation
-' 64'         Literal.Number.Float
+' '           Text
+'64'          Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n\t\t\t'    Text
@@ -1069,7 +1087,8 @@
 'n'           Name
 ' '           Text
 '=='          Operator
-' 0'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
 ' '           Text
 'then'        Keyword
 '\n\t\t\t\t'  Text
@@ -1080,13 +1099,17 @@
 ' '           Text
 'but'         Name
 ','           Punctuation
-' 0'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
 ','           Punctuation
-' 4'          Literal.Number.Float
+' '           Text
+'4'           Literal.Number.Integer
 ','           Punctuation
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 ','           Punctuation
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n\t\t\t'    Text
@@ -1102,21 +1125,28 @@
 ' '           Text
 '('           Punctuation
 'n'           Name
-'-1'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
-'%3'          Literal.Number.Float
+'%'           Operator
+'3'           Literal.Number.Integer
 ','           Punctuation
-' 3'          Literal.Number.Float
+' '           Text
+'3'           Literal.Number.Integer
 '-'           Operator
 '('           Punctuation
 'n'           Name
-'-1'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
-'/3'          Literal.Number.Float
+'/'           Operator
+'3'           Literal.Number.Integer
 ','           Punctuation
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 ','           Punctuation
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n\t\t'      Text
@@ -1129,7 +1159,8 @@
 'r'           Name
 ' '           Text
 '='           Operator
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 '\n\t\t'      Text
 'for'         Keyword
 ' '           Text
@@ -1176,9 +1207,11 @@
 '.'           Punctuation
 'request_size' Name
 '('           Punctuation
-' 64'         Literal.Number.Float
+' '           Text
+'64'          Literal.Number.Integer
 ','           Punctuation
-' 64'         Literal.Number.Float
+' '           Text
+'64'          Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n\t\t\t'    Text
@@ -1204,20 +1237,24 @@
 ' '           Text
 'but'         Name
 ','           Punctuation
-' 3'          Literal.Number.Float
+' '           Text
+'3'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text
 'r'           Name
 ','           Punctuation
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 ','           Punctuation
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n\t\t\t'    Text
 'r'           Name
 '+'           Operator
-'=1'          Literal.Number.Float
+'='           Operator
+'1'           Literal.Number.Integer
 '\n\t\t'      Text
 'end'         Keyword
 '\n\n\t\t'    Text
@@ -1242,9 +1279,11 @@
 '.'           Punctuation
 'request_size' Name
 '('           Punctuation
-' 64'         Literal.Number.Float
+' '           Text
+'64'          Literal.Number.Integer
 ','           Punctuation
-' 64'         Literal.Number.Float
+' '           Text
+'64'          Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n\t\t'      Text
@@ -1270,13 +1309,17 @@
 ' '           Text
 'but_eq'      Name
 ','           Punctuation
-' 4'          Literal.Number.Float
+' '           Text
+'4'           Literal.Number.Integer
 ','           Punctuation
-' 3'          Literal.Number.Float
+' '           Text
+'3'           Literal.Number.Integer
 ','           Punctuation
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 ','           Punctuation
-' 2'          Literal.Number.Float
+' '           Text
+'2'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n\n\t\t'    Text
@@ -1301,9 +1344,11 @@
 '.'           Punctuation
 'request_size' Name
 '('           Punctuation
-' 64'         Literal.Number.Float
+' '           Text
+'64'          Literal.Number.Integer
 ','           Punctuation
-' 64'         Literal.Number.Float
+' '           Text
+'64'          Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n\t\t'      Text
@@ -1329,13 +1374,17 @@
 ' '           Text
 'but_dot'     Name
 ','           Punctuation
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 ','           Punctuation
-' 4'          Literal.Number.Float
+' '           Text
+'4'           Literal.Number.Integer
 ','           Punctuation
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 ','           Punctuation
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n\n\t\t'    Text
@@ -1362,9 +1411,11 @@
 '.'           Punctuation
 'request_size' Name
 '('           Punctuation
-' 64'         Literal.Number.Float
+' '           Text
+'64'          Literal.Number.Integer
 ','           Punctuation
-' 64'         Literal.Number.Float
+' '           Text
+'64'          Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n\t\t'      Text
@@ -1388,13 +1439,17 @@
 ' '           Text
 'but_c'       Name
 ','           Punctuation
-' 2'          Literal.Number.Float
+' '           Text
+'2'           Literal.Number.Integer
 ','           Punctuation
-' 4'          Literal.Number.Float
+' '           Text
+'4'           Literal.Number.Integer
 ','           Punctuation
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 ','           Punctuation
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n\n\t\t'    Text
@@ -1426,7 +1481,8 @@
 '.'           Punctuation
 'push_digit'  Name
 '('           Punctuation
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -1435,7 +1491,8 @@
 '.'           Punctuation
 'push_digit'  Name
 '('           Punctuation
-' 2'          Literal.Number.Float
+' '           Text
+'2'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -1454,7 +1511,8 @@
 '.'           Punctuation
 'push_digit'  Name
 '('           Punctuation
-' 3'          Literal.Number.Float
+' '           Text
+'3'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -1473,7 +1531,8 @@
 '.'           Punctuation
 'push_digit'  Name
 '('           Punctuation
-' 2'          Literal.Number.Float
+' '           Text
+'2'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -1500,7 +1559,8 @@
 '.'           Punctuation
 'to_precision' Name
 '('           Punctuation
-' 2'          Literal.Number.Float
+' '           Text
+'2'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -1533,7 +1593,8 @@
 '.'           Punctuation
 'push_digit'  Name
 '('           Punctuation
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -1542,7 +1603,8 @@
 '.'           Punctuation
 'push_digit'  Name
 '('           Punctuation
-' 4'          Literal.Number.Float
+' '           Text
+'4'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -1556,7 +1618,8 @@
 '.'           Punctuation
 'push_digit'  Name
 '('           Punctuation
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -1575,7 +1638,8 @@
 '.'           Punctuation
 'push_digit'  Name
 '('           Punctuation
-' 3'          Literal.Number.Float
+' '           Text
+'3'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -1600,7 +1664,8 @@
 '.'           Punctuation
 'to_precision' Name
 '('           Punctuation
-' 2'          Literal.Number.Float
+' '           Text
+'2'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -1634,7 +1699,8 @@
 '.'           Punctuation
 'push_digit'  Name
 '('           Punctuation
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -1643,7 +1709,8 @@
 '.'           Punctuation
 'push_digit'  Name
 '('           Punctuation
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -1668,7 +1735,8 @@
 '.'           Punctuation
 'to_precision' Name
 '('           Punctuation
-' 2'          Literal.Number.Float
+' '           Text
+'2'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -1701,7 +1769,8 @@
 '.'           Punctuation
 'push_digit'  Name
 '('           Punctuation
-' 4'          Literal.Number.Float
+' '           Text
+'4'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -1710,7 +1779,8 @@
 '.'           Punctuation
 'push_digit'  Name
 '('           Punctuation
-' 2'          Literal.Number.Float
+' '           Text
+'2'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -1724,7 +1794,8 @@
 '.'           Punctuation
 'push_digit'  Name
 '('           Punctuation
-' 3'          Literal.Number.Float
+' '           Text
+'3'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -1743,7 +1814,8 @@
 '.'           Punctuation
 'push_digit'  Name
 '('           Punctuation
-' 3'          Literal.Number.Float
+' '           Text
+'3'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -1768,7 +1840,8 @@
 '.'           Punctuation
 'to_precision' Name
 '('           Punctuation
-' 2'          Literal.Number.Float
+' '           Text
+'2'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -1804,7 +1877,8 @@
 '.'           Punctuation
 'push_digit'  Name
 '('           Punctuation
-' 5'          Literal.Number.Float
+' '           Text
+'5'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -1813,7 +1887,8 @@
 '.'           Punctuation
 'push_digit'  Name
 '('           Punctuation
-' 0'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -1827,7 +1902,8 @@
 '.'           Punctuation
 'push_digit'  Name
 '('           Punctuation
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -1836,7 +1912,8 @@
 '.'           Punctuation
 'push_digit'  Name
 '('           Punctuation
-' 2'          Literal.Number.Float
+' '           Text
+'2'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -1845,7 +1922,8 @@
 '.'           Punctuation
 'push_digit'  Name
 '('           Punctuation
-' 3'          Literal.Number.Float
+' '           Text
+'3'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -1864,7 +1942,8 @@
 '.'           Punctuation
 'push_digit'  Name
 '('           Punctuation
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -1889,7 +1968,8 @@
 '.'           Punctuation
 'to_precision' Name
 '('           Punctuation
-' 3'          Literal.Number.Float
+' '           Text
+'3'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -1925,7 +2005,8 @@
 '.'           Punctuation
 'push_digit'  Name
 '('           Punctuation
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -1934,7 +2015,8 @@
 '.'           Punctuation
 'push_digit'  Name
 '('           Punctuation
-' 0'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -1953,7 +2035,8 @@
 '.'           Punctuation
 'push_digit'  Name
 '('           Punctuation
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -1962,7 +2045,8 @@
 '.'           Punctuation
 'push_digit'  Name
 '('           Punctuation
-' 0'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -1997,7 +2081,8 @@
 '.'           Punctuation
 'to_precision' Name
 '('           Punctuation
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -2842,7 +2927,8 @@
 ' '           Text
 'in'          Keyword
 ' '           Text
-'[1'          Literal.Number.Float
+'['           Punctuation
+'1'           Literal.Number.Integer
 '..'          Punctuation
 'step'        Name
 '['           Punctuation
@@ -3041,7 +3127,8 @@
 'index'       Name
 ' '           Text
 '=='          Operator
-' 0'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
 ' '           Text
 'or'          Keyword
 ' '           Text
@@ -3086,7 +3173,8 @@
 ' '           Text
 '+'           Operator
 '='           Operator
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 '\n\t'        Text
 'end'         Keyword
 '\n\n\t'      Text
@@ -3142,7 +3230,8 @@
 'index'       Name
 ' '           Text
 '='           Operator
-' 0'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
 '\n\t'        Text
 'end'         Keyword
 '\n'          Text
@@ -3168,19 +3257,26 @@
 '.'           Punctuation
 'add_all'     Name
 '('           Punctuation
-'[1'          Literal.Number.Float
+'['           Punctuation
+'1'           Literal.Number.Integer
 ','           Punctuation
-' 2'          Literal.Number.Float
+' '           Text
+'2'           Literal.Number.Integer
 ','           Punctuation
-' 3'          Literal.Number.Float
+' '           Text
+'3'           Literal.Number.Integer
 ','           Punctuation
-' 4'          Literal.Number.Float
+' '           Text
+'4'           Literal.Number.Integer
 ','           Punctuation
-' 5'          Literal.Number.Float
+' '           Text
+'5'           Literal.Number.Integer
 ','           Punctuation
-' 6'          Literal.Number.Float
+' '           Text
+'6'           Literal.Number.Integer
 ','           Punctuation
-' 7'          Literal.Number.Float
+' '           Text
+'7'           Literal.Number.Integer
 ']'           Punctuation
 ')'           Punctuation
 '\n'          Text
@@ -3205,7 +3301,8 @@
 'i'           Name
 '.'           Punctuation
 'push'        Name
-'(8'          Literal.Number.Float
+'('           Punctuation
+'8'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text
 
@@ -3226,7 +3323,8 @@
 'i'           Name
 '.'           Punctuation
 'unshift'     Name
-'(0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text
 
@@ -3243,7 +3341,8 @@
 'i'           Name
 '.'           Punctuation
 'josephus'    Name
-'(3'          Literal.Number.Float
+'('           Punctuation
+'3'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text
 
@@ -3370,134 +3469,140 @@
 
 'var'         Keyword
 ' '           Text
-'c1'          Literal.Number.Float
+'c1'          Name
 ' '           Text
 '='           Operator
 ' '           Text
 'new'         Keyword
 ' '           Text
 'Clock'       Name.Class
-'(8'          Literal.Number.Float
+'('           Punctuation
+'8'           Literal.Number.Integer
 ','           Punctuation
-' 12'         Literal.Number.Float
+' '           Text
+'12'          Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text
 
 'var'         Keyword
 ' '           Text
-'c2'          Literal.Number.Float
+'c2'          Name
 ' '           Text
 '='           Operator
 ' '           Text
 'new'         Keyword
 ' '           Text
 'Clock'       Name.Class
-'(8'          Literal.Number.Float
+'('           Punctuation
+'8'           Literal.Number.Integer
 ','           Punctuation
-' 13'         Literal.Number.Float
+' '           Text
+'13'          Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text
 
 'var'         Keyword
 ' '           Text
-'c3'          Literal.Number.Float
+'c3'          Name
 ' '           Text
 '='           Operator
 ' '           Text
 'new'         Keyword
 ' '           Text
 'Clock'       Name.Class
-'(9'          Literal.Number.Float
+'('           Punctuation
+'9'           Literal.Number.Integer
 ','           Punctuation
-' 13'         Literal.Number.Float
+' '           Text
+'13'          Literal.Number.Integer
 ')'           Punctuation
 '\n\n'        Text
 
 'print'       Name
 ' '           Text
 '"{'          Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '}<{'         Literal.String
-'c2'          Literal.Number.Float
+'c2'          Name
 '}? {'        Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '<'           Operator
-'c2'          Literal.Number.Float
+'c2'          Name
 '}"'          Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
 '"{'          Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '}<={'        Literal.String
-'c2'          Literal.Number.Float
+'c2'          Name
 '}? {'        Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '<='          Operator
-'c2'          Literal.Number.Float
+'c2'          Name
 '}"'          Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
 '"{'          Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '}>{'         Literal.String
-'c2'          Literal.Number.Float
+'c2'          Name
 '}? {'        Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '>'           Operator
-'c2'          Literal.Number.Float
+'c2'          Name
 '}"'          Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
 '"{'          Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '}>={'        Literal.String
-'c2'          Literal.Number.Float
+'c2'          Name
 '}? {'        Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '>='          Operator
-'c2'          Literal.Number.Float
+'c2'          Name
 '}"'          Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
 '"{'          Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '}<=>{'       Literal.String
-'c2'          Literal.Number.Float
+'c2'          Name
 '}? {'        Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '<='          Operator
 '>'           Operator
-'c2'          Literal.Number.Float
+'c2'          Name
 '}"'          Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
 '"{'          Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '},{'         Literal.String
-'c2'          Literal.Number.Float
+'c2'          Name
 '}? max={'    Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '.'           Punctuation
 'max'         Name
 '('           Punctuation
-'c2'          Literal.Number.Float
+'c2'          Name
 ')'           Punctuation
 '} min={'     Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '.'           Punctuation
 'min'         Name
 '('           Punctuation
-'c2'          Literal.Number.Float
+'c2'          Name
 ')'           Punctuation
 '}"'          Literal.String
 '\n'          Text
@@ -3505,20 +3610,20 @@
 'print'       Name
 ' '           Text
 '"{'          Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '}.is_between({' Literal.String
-'c2'          Literal.Number.Float
+'c2'          Name
 '}, {'        Literal.String
-'c3'          Literal.Number.Float
+'c3'          Name
 '})? {'       Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '.'           Punctuation
 'is_between'  Name
 '('           Punctuation
-'c2'          Literal.Number.Float
+'c2'          Name
 ','           Punctuation
 ' '           Text
-'c3'          Literal.Number.Float
+'c3'          Name
 ')'           Punctuation
 '}"'          Literal.String
 '\n'          Text
@@ -3526,20 +3631,20 @@
 'print'       Name
 ' '           Text
 '"{'          Literal.String
-'c2'          Literal.Number.Float
+'c2'          Name
 '}.is_between({' Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '}, {'        Literal.String
-'c3'          Literal.Number.Float
+'c3'          Name
 '})? {'       Literal.String
-'c2'          Literal.Number.Float
+'c2'          Name
 '.'           Punctuation
 'is_between'  Name
 '('           Punctuation
-'c1'          Literal.Number.Float
+'c1'          Name
 ','           Punctuation
 ' '           Text
-'c3'          Literal.Number.Float
+'c3'          Name
 ')'           Punctuation
 '}"'          Literal.String
 '\n\n'        Text
@@ -3549,100 +3654,101 @@
 '"-"'         Literal.String
 '\n\n'        Text
 
-'c1'          Literal.Number.Float
+'c1'          Name
 '.'           Punctuation
 'minutes'     Name
 ' '           Text
 '+'           Operator
 '='           Operator
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 '\n\n'        Text
 
 'print'       Name
 ' '           Text
 '"{'          Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '}<{'         Literal.String
-'c2'          Literal.Number.Float
+'c2'          Name
 '}? {'        Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '<'           Operator
-'c2'          Literal.Number.Float
+'c2'          Name
 '}"'          Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
 '"{'          Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '}<={'        Literal.String
-'c2'          Literal.Number.Float
+'c2'          Name
 '}? {'        Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '<='          Operator
-'c2'          Literal.Number.Float
+'c2'          Name
 '}"'          Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
 '"{'          Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '}>{'         Literal.String
-'c2'          Literal.Number.Float
+'c2'          Name
 '}? {'        Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '>'           Operator
-'c2'          Literal.Number.Float
+'c2'          Name
 '}"'          Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
 '"{'          Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '}>={'        Literal.String
-'c2'          Literal.Number.Float
+'c2'          Name
 '}? {'        Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '>='          Operator
-'c2'          Literal.Number.Float
+'c2'          Name
 '}"'          Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
 '"{'          Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '}<=>{'       Literal.String
-'c2'          Literal.Number.Float
+'c2'          Name
 '}? {'        Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '<='          Operator
 '>'           Operator
-'c2'          Literal.Number.Float
+'c2'          Name
 '}"'          Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
 '"{'          Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '},{'         Literal.String
-'c2'          Literal.Number.Float
+'c2'          Name
 '}? max={'    Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '.'           Punctuation
 'max'         Name
 '('           Punctuation
-'c2'          Literal.Number.Float
+'c2'          Name
 ')'           Punctuation
 '} min={'     Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '.'           Punctuation
 'min'         Name
 '('           Punctuation
-'c2'          Literal.Number.Float
+'c2'          Name
 ')'           Punctuation
 '}"'          Literal.String
 '\n'          Text
@@ -3650,20 +3756,20 @@
 'print'       Name
 ' '           Text
 '"{'          Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '}.is_between({' Literal.String
-'c2'          Literal.Number.Float
+'c2'          Name
 '}, {'        Literal.String
-'c3'          Literal.Number.Float
+'c3'          Name
 '})? {'       Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '.'           Punctuation
 'is_between'  Name
 '('           Punctuation
-'c2'          Literal.Number.Float
+'c2'          Name
 ','           Punctuation
 ' '           Text
-'c3'          Literal.Number.Float
+'c3'          Name
 ')'           Punctuation
 '}"'          Literal.String
 '\n'          Text
@@ -3671,20 +3777,20 @@
 'print'       Name
 ' '           Text
 '"{'          Literal.String
-'c2'          Literal.Number.Float
+'c2'          Name
 '}.is_between({' Literal.String
-'c1'          Literal.Number.Float
+'c1'          Name
 '}, {'        Literal.String
-'c3'          Literal.Number.Float
+'c3'          Name
 '})? {'       Literal.String
-'c2'          Literal.Number.Float
+'c2'          Name
 '.'           Punctuation
 'is_between'  Name
 '('           Punctuation
-'c1'          Literal.Number.Float
+'c1'          Name
 ','           Punctuation
 ' '           Text
-'c3'          Literal.Number.Float
+'c3'          Name
 ')'           Punctuation
 '}"'          Literal.String
 '\n'          Text
@@ -3778,7 +3884,8 @@
 'total_minutes' Name
 ' '           Text
 '%'           Operator
-' 60'         Literal.Number.Float
+' '           Text
+'60'          Literal.Number.Integer
 '\n\t\n\t'    Text
 '# set the number of minutes in the current hour.' Comment.Single
 '\n\t'        Text
@@ -3808,7 +3915,8 @@
 'hours'       Name
 ' '           Text
 '*'           Operator
-' 60'         Literal.Number.Float
+' '           Text
+'60'          Literal.Number.Integer
 ' '           Text
 '+'           Operator
 ' '           Text
@@ -3832,7 +3940,8 @@
 'total_minutes' Name
 ' '           Text
 '/'           Operator
-' 60'         Literal.Number.Float
+' '           Text
+'60'          Literal.Number.Integer
 '\n\n\t'      Text
 '# set the number of hours' Comment.Single
 '\n\t'        Text
@@ -3860,7 +3969,8 @@
 'h'           Name
 ' '           Text
 '*'           Operator
-' 60'         Literal.Number.Float
+' '           Text
+'60'          Literal.Number.Integer
 ' '           Text
 '+'           Operator
 ' '           Text
@@ -3882,7 +3992,8 @@
 'total_minutes' Name
 ' '           Text
 '/'           Operator
-' 12'         Literal.Number.Float
+' '           Text
+'12'          Literal.Number.Integer
 '\n\n\t'      Text
 '# replace the arrow of hours (from 0 to 59).' Comment.Single
 '\n\t'        Text
@@ -3910,7 +4021,8 @@
 'h'           Name
 ' '           Text
 '*'           Operator
-' 12'         Literal.Number.Float
+' '           Text
+'12'          Literal.Number.Integer
 '\n\n\t'      Text
 'redef'       Keyword
 ' '           Text
@@ -3950,7 +4062,8 @@
 '='           Operator
 ' '           Text
 'hours'       Name
-'*60'         Literal.Number.Float
+'*'           Operator
+'60'          Literal.Number.Integer
 ' '           Text
 '+'           Operator
 ' '           Text
@@ -4031,8 +4144,10 @@
 'new'         Keyword
 ' '           Text
 'Clock'       Name.Class
-'(10'         Literal.Number.Float
-',50'         Literal.Number.Float
+'('           Punctuation
+'10'          Literal.Number.Integer
+','           Punctuation
+'50'          Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text
 
@@ -4049,7 +4164,8 @@
 ' '           Text
 '+'           Operator
 '='           Operator
-' 22'         Literal.Number.Float
+' '           Text
+'22'          Literal.Number.Integer
 '\n'          Text
 
 'print'       Name
@@ -4065,12 +4181,14 @@
 'c'           Name
 '.'           Punctuation
 'hour_pos'    Name
-'/5'          Literal.Number.Float
+'/'           Operator
+'5'           Literal.Number.Integer
 '} and the long arrow in on the {' Literal.String
 'c'           Name
 '.'           Punctuation
 'minutes'     Name
-'/5'          Literal.Number.Float
+'/'           Operator
+'5'           Literal.Number.Integer
 '}."'         Literal.String
 '\n\n'        Text
 
@@ -4080,7 +4198,8 @@
 ' '           Text
 '-'           Operator
 '='           Operator
-' 2'          Literal.Number.Float
+' '           Text
+'2'           Literal.Number.Integer
 '\n'          Text
 
 'print'       Name
@@ -4092,23 +4211,25 @@
 
 'var'         Keyword
 ' '           Text
-'c2'          Literal.Number.Float
+'c2'          Name
 ' '           Text
 '='           Operator
 ' '           Text
 'new'         Keyword
 ' '           Text
 'Clock'       Name.Class
-'(9'          Literal.Number.Float
+'('           Punctuation
+'9'           Literal.Number.Integer
 ','           Punctuation
-' 11'         Literal.Number.Float
+' '           Text
+'11'          Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text
 
 'print'       Name
 ' '           Text
 '"It\'s {'    Literal.String
-'c2'          Literal.Number.Float
+'c2'          Name
 '} on the second clock."' Literal.String
 '\n'          Text
 
@@ -4119,23 +4240,24 @@
 ' '           Text
 '=='          Operator
 ' '           Text
-'c2'          Literal.Number.Float
+'c2'          Name
 '}."'         Literal.String
 '\n'          Text
 
-'c2'          Literal.Number.Float
+'c2'          Name
 '.'           Punctuation
 'minutes'     Name
 ' '           Text
 '+'           Operator
 '='           Operator
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 '\n'          Text
 
 'print'       Name
 ' '           Text
 '"It\'s now {' Literal.String
-'c2'          Literal.Number.Float
+'c2'          Name
 '} on the second clock."' Literal.String
 '\n'          Text
 
@@ -4146,7 +4268,7 @@
 ' '           Text
 '=='          Operator
 ' '           Text
-'c2'          Literal.Number.Float
+'c2'          Name
 '}."'         Literal.String
 '\n'          Text
 
@@ -4373,7 +4495,8 @@
 'length'      Name
 ' '           Text
 '<'           Operator
-' 2'          Literal.Number.Float
+' '           Text
+'2'           Literal.Number.Integer
 ' '           Text
 'then'        Keyword
 '\n\t'        Text
@@ -4401,7 +4524,8 @@
 '='           Operator
 ' '           Text
 'args'        Name
-'[1'          Literal.Number.Float
+'['           Punctuation
+'1'           Literal.Number.Integer
 ']'           Punctuation
 '\n\t'        Text
 'var'         Keyword
@@ -4425,7 +4549,8 @@
 'if'          Keyword
 ' '           Text
 'args'        Name
-'[0'          Literal.Number.Float
+'['           Punctuation
+'0'           Literal.Number.Integer
 ']'           Punctuation
 ' '           Text
 '=='          Operator
@@ -4515,7 +4640,8 @@
 'if'          Keyword
 ' '           Text
 'args'        Name
-'[0'          Literal.Number.Float
+'['           Punctuation
+'0'           Literal.Number.Integer
 ']'           Punctuation
 ' '           Text
 '=='          Operator
@@ -4685,7 +4811,8 @@
 'if'          Keyword
 ' '           Text
 'args'        Name
-'[0'          Literal.Number.Float
+'['           Punctuation
+'0'           Literal.Number.Integer
 ']'           Punctuation
 ' '           Text
 '=='          Operator
@@ -5413,13 +5540,17 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'/2'          Literal.Number.Float
+'/'           Operator
+'2'           Literal.Number.Integer
 ')'           Punctuation
-',1'          Literal.Number.Float
-',0'          Literal.Number.Float
+','           Punctuation
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -5434,14 +5565,19 @@
 'P'           Name.Class
 '('           Punctuation
 's'           Name
-'/2'          Literal.Number.Float
-',1'          Literal.Number.Float
+'/'           Operator
+'2'           Literal.Number.Integer
+','           Punctuation
+'1'           Literal.Number.Integer
 ')'           Punctuation
-',0'          Literal.Number.Float
-',1'          Literal.Number.Float
+','           Punctuation
+'0'           Literal.Number.Integer
+','           Punctuation
+'1'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'-2'          Literal.Number.Float
+'-'           Operator
+'2'           Literal.Number.Integer
 ')'           Punctuation
 ']'           Punctuation
 '\n\t\t'      Text
@@ -5467,13 +5603,17 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'/2'          Literal.Number.Float
+'/'           Operator
+'2'           Literal.Number.Integer
 ')'           Punctuation
-',1'          Literal.Number.Float
-',0'          Literal.Number.Float
+','           Punctuation
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -5510,10 +5650,12 @@
 ' '           Text
 'in'          Keyword
 ' '           Text
-'[1'          Literal.Number.Float
+'['           Punctuation
+'1'           Literal.Number.Integer
 '..'          Punctuation
 's'           Name
-'-1'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
 '['           Punctuation
 ' '           Text
 'do'          Keyword
@@ -5530,16 +5672,20 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(1'          Literal.Number.Float
+'('           Punctuation
+'1'           Literal.Number.Integer
 ','           Punctuation
 'y'           Name
 ')'           Punctuation
 ','           Punctuation
-' 1'          Literal.Number.Float
-',0'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'-2'          Literal.Number.Float
+'-'           Operator
+'2'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text
 ')'           Punctuation
@@ -5574,13 +5720,17 @@
 'P'           Name.Class
 '('           Punctuation
 's'           Name
-'-1'          Literal.Number.Float
-',0'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
 ' '           Text
-'-1'          Literal.Number.Float
-',1'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
+','           Punctuation
+'1'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text
 's'           Name
@@ -5602,12 +5752,13 @@
 '\n\t\t\t'    Text
 'var'         Keyword
 ' '           Text
-'q4'          Literal.Number.Float
+'q4'          Name
 ' '           Text
 '='           Operator
 ' '           Text
 's'           Name
-'/4'          Literal.Number.Float
+'/'           Operator
+'4'           Literal.Number.Integer
 '\n\t\t\t'    Text
 'var'         Keyword
 ' '           Text
@@ -5625,12 +5776,16 @@
 'P'           Name.Class
 '('           Punctuation
 's'           Name
-'-1'          Literal.Number.Float
-',0'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
-'-1'          Literal.Number.Float
-',1'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
+','           Punctuation
+'1'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -5642,9 +5797,10 @@
 ' '           Text
 'in'          Keyword
 ' '           Text
-'[0'          Literal.Number.Float
+'['           Punctuation
+'0'           Literal.Number.Integer
 '..'          Punctuation
-'q4'          Literal.Number.Float
+'q4'          Name
 '['           Punctuation
 ' '           Text
 'do'          Keyword
@@ -5663,15 +5819,18 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 'l'           Name
 ')'           Punctuation
 ','           Punctuation
-' 1'          Literal.Number.Float
-',0'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 ','           Punctuation
-'q4'          Literal.Number.Float
+'0'           Literal.Number.Integer
+','           Punctuation
+'q4'          Name
 ')'           Punctuation
 ','           Punctuation
 ' '           Text
@@ -5685,19 +5844,23 @@
 'P'           Name.Class
 '('           Punctuation
 's'           Name
-'-1'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'-1'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
 '-'           Operator
 'l'           Name
 ')'           Punctuation
 ','           Punctuation
 ' '           Text
-'-1'          Literal.Number.Float
-',0'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
 ','           Punctuation
-'q4'          Literal.Number.Float
+'0'           Literal.Number.Integer
+','           Punctuation
+'q4'          Name
 ')'           Punctuation
 ' '           Text
 ']'           Punctuation
@@ -5733,12 +5896,16 @@
 'P'           Name.Class
 '('           Punctuation
 's'           Name
-'/2'          Literal.Number.Float
-',0'          Literal.Number.Float
+'/'           Operator
+'2'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
-' 0'          Literal.Number.Float
-',1'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
+','           Punctuation
+'1'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -5750,13 +5917,17 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'-1'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
-',1'          Literal.Number.Float
-',0'          Literal.Number.Float
+','           Punctuation
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -5772,15 +5943,20 @@
 'P'           Name.Class
 '('           Punctuation
 's'           Name
-'/2'          Literal.Number.Float
-',0'          Literal.Number.Float
+'/'           Operator
+'2'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
-'-1'          Literal.Number.Float
-',1'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
+','           Punctuation
+'1'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'/2'          Literal.Number.Float
+'/'           Operator
+'2'           Literal.Number.Integer
 ')'           Punctuation
 ']'           Punctuation
 '\n\t\t'      Text
@@ -5806,12 +5982,16 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
-',0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
-' 1'          Literal.Number.Float
-',0'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -5825,14 +6005,19 @@
 'P'           Name.Class
 '('           Punctuation
 's'           Name
-'-1'          Literal.Number.Float
-',0'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ')'           Punctuation
-',0'          Literal.Number.Float
-',1'          Literal.Number.Float
+','           Punctuation
+'0'           Literal.Number.Integer
+','           Punctuation
+'1'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'/2'          Literal.Number.Float
+'/'           Operator
+'2'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
 '\n\t\t\t\t'  Text
@@ -5844,13 +6029,17 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'-1'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
-',1'          Literal.Number.Float
-',0'          Literal.Number.Float
+','           Punctuation
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -5864,17 +6053,22 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'/2'          Literal.Number.Float
+'/'           Operator
+'2'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
-' 0'          Literal.Number.Float
-',1'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
+','           Punctuation
+'1'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'/2'          Literal.Number.Float
+'/'           Operator
+'2'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
 '\n\t\t\t\t'  Text
@@ -5886,14 +6080,18 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'/2'          Literal.Number.Float
+'/'           Operator
+'2'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
-' 1'          Literal.Number.Float
-',0'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -5921,12 +6119,16 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
-',0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
-' 1'          Literal.Number.Float
-',0'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -5940,11 +6142,15 @@
 'P'           Name.Class
 '('           Punctuation
 's'           Name
-'-1'          Literal.Number.Float
-',0'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ')'           Punctuation
-',0'          Literal.Number.Float
-',1'          Literal.Number.Float
+','           Punctuation
+'0'           Literal.Number.Integer
+','           Punctuation
+'1'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -5958,13 +6164,17 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'-1'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
-',1'          Literal.Number.Float
-',0'          Literal.Number.Float
+','           Punctuation
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -5978,14 +6188,18 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'/2'          Literal.Number.Float
+'/'           Operator
+'2'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
-' 1'          Literal.Number.Float
-',0'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -6015,11 +6229,15 @@
 'P'           Name.Class
 '('           Punctuation
 's'           Name
-'-1'          Literal.Number.Float
-',0'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ')'           Punctuation
-',0'          Literal.Number.Float
-',1'          Literal.Number.Float
+','           Punctuation
+'0'           Literal.Number.Integer
+','           Punctuation
+'1'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -6033,15 +6251,20 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
-',0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
-' 0'          Literal.Number.Float
-',1'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
+','           Punctuation
+'1'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'/2'          Literal.Number.Float
+'/'           Operator
+'2'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
 '\n\t\t\t\t'  Text
@@ -6053,14 +6276,18 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'/2'          Literal.Number.Float
+'/'           Operator
+'2'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
-' 1'          Literal.Number.Float
-',0'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -6088,12 +6315,16 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
-',0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
-' 1'          Literal.Number.Float
-',0'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -6107,16 +6338,21 @@
 'P'           Name.Class
 '('           Punctuation
 's'           Name
-'-1'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'/2'          Literal.Number.Float
+'/'           Operator
+'2'           Literal.Number.Integer
 ')'           Punctuation
-',0'          Literal.Number.Float
-',1'          Literal.Number.Float
+','           Punctuation
+'0'           Literal.Number.Integer
+','           Punctuation
+'1'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'/2'          Literal.Number.Float
+'/'           Operator
+'2'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
 '\n\t\t\t\t'  Text
@@ -6128,13 +6364,17 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'-1'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
-',1'          Literal.Number.Float
-',0'          Literal.Number.Float
+','           Punctuation
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -6148,15 +6388,20 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
-',0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
-' 0'          Literal.Number.Float
-',1'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
+','           Punctuation
+'1'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'/2'          Literal.Number.Float
+'/'           Operator
+'2'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
 '\n\t\t\t\t'  Text
@@ -6168,14 +6413,18 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'/2'          Literal.Number.Float
+'/'           Operator
+'2'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
-' 1'          Literal.Number.Float
-',0'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -6203,12 +6452,16 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
-',0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
-' 1'          Literal.Number.Float
-',0'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -6222,16 +6475,21 @@
 'P'           Name.Class
 '('           Punctuation
 's'           Name
-'-1'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'/2'          Literal.Number.Float
+'/'           Operator
+'2'           Literal.Number.Integer
 ')'           Punctuation
-',0'          Literal.Number.Float
-',1'          Literal.Number.Float
+','           Punctuation
+'0'           Literal.Number.Integer
+','           Punctuation
+'1'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'/2'          Literal.Number.Float
+'/'           Operator
+'2'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
 '\n\t\t\t\t'  Text
@@ -6243,13 +6501,17 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'-1'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
-',1'          Literal.Number.Float
-',0'          Literal.Number.Float
+','           Punctuation
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -6263,12 +6525,16 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
-',0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
-' 0'          Literal.Number.Float
-',1'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
+','           Punctuation
+'1'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -6282,14 +6548,18 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'/2'          Literal.Number.Float
+'/'           Operator
+'2'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
-' 1'          Literal.Number.Float
-',0'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -6316,8 +6586,10 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
-',0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ')'           Punctuation
 '\n\t\t\t'    Text
 'var'         Keyword
@@ -6331,8 +6603,10 @@
 'P'           Name.Class
 '('           Punctuation
 's'           Name
-'-1'          Literal.Number.Float
-',0'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ')'           Punctuation
 '\n\t\t\t'    Text
 'return'      Keyword
@@ -6344,8 +6618,10 @@
 '('           Punctuation
 'tl'          Name
 ','           Punctuation
-' 1'          Literal.Number.Float
-',0'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -6357,8 +6633,10 @@
 '('           Punctuation
 'tr'          Name
 ','           Punctuation
-'-1'          Literal.Number.Float
-',1'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
+','           Punctuation
+'1'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -6386,12 +6664,16 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
-',0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
-' 1'          Literal.Number.Float
-',0'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -6405,11 +6687,15 @@
 'P'           Name.Class
 '('           Punctuation
 's'           Name
-'-1'          Literal.Number.Float
-',0'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ')'           Punctuation
-',0'          Literal.Number.Float
-',1'          Literal.Number.Float
+','           Punctuation
+'0'           Literal.Number.Integer
+','           Punctuation
+'1'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -6423,13 +6709,17 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'-1'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
-',1'          Literal.Number.Float
-',0'          Literal.Number.Float
+','           Punctuation
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -6443,12 +6733,16 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
-',0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
-' 0'          Literal.Number.Float
-',1'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
+','           Punctuation
+'1'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -6462,14 +6756,18 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'/2'          Literal.Number.Float
+'/'           Operator
+'2'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
-' 1'          Literal.Number.Float
-',0'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -6497,12 +6795,16 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
-',0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
-' 1'          Literal.Number.Float
-',0'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -6516,11 +6818,15 @@
 'P'           Name.Class
 '('           Punctuation
 's'           Name
-'-1'          Literal.Number.Float
-',0'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ')'           Punctuation
-',0'          Literal.Number.Float
-',1'          Literal.Number.Float
+','           Punctuation
+'0'           Literal.Number.Integer
+','           Punctuation
+'1'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -6534,13 +6840,17 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'-1'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
-',1'          Literal.Number.Float
-',0'          Literal.Number.Float
+','           Punctuation
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -6554,15 +6864,20 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
-',0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
-' 0'          Literal.Number.Float
-',1'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
+','           Punctuation
+'1'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'/2'          Literal.Number.Float
+'/'           Operator
+'2'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
 '\n\t\t\t\t'  Text
@@ -6574,14 +6889,18 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'/2'          Literal.Number.Float
+'/'           Operator
+'2'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
-' 1'          Literal.Number.Float
-',0'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -6609,12 +6928,16 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
-',0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
-' 1'          Literal.Number.Float
-',0'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -6628,11 +6951,15 @@
 'P'           Name.Class
 '('           Punctuation
 's'           Name
-'-1'          Literal.Number.Float
-',0'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ')'           Punctuation
-',0'          Literal.Number.Float
-',1'          Literal.Number.Float
+','           Punctuation
+'0'           Literal.Number.Integer
+','           Punctuation
+'1'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -6646,13 +6973,17 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
-'-1'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
-',1'          Literal.Number.Float
-',0'          Literal.Number.Float
+','           Punctuation
+'1'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -6666,12 +6997,16 @@
 'new'         Keyword
 ' '           Text
 'P'           Name.Class
-'(0'          Literal.Number.Float
-',0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
+','           Punctuation
+'0'           Literal.Number.Integer
 ')'           Punctuation
 ','           Punctuation
-' 0'          Literal.Number.Float
-',1'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
+','           Punctuation
+'1'           Literal.Number.Integer
 ','           Punctuation
 's'           Name
 ')'           Punctuation
@@ -6768,7 +7103,8 @@
 '+'           Operator
 '('           Punctuation
 'length'      Name
-'-1'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
 '*'           Operator
 'gap'         Name
@@ -6803,7 +7139,8 @@
 ' '           Text
 'in'          Keyword
 ' '           Text
-'[0'          Literal.Number.Float
+'['           Punctuation
+'0'           Literal.Number.Integer
 '..'          Punctuation
 'w'           Name
 '['           Punctuation
@@ -6841,7 +7178,8 @@
 'ci'          Name
 ' '           Text
 '='           Operator
-' 0'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
 '\n\t\t'      Text
 'for'         Keyword
 ' '           Text
@@ -6951,7 +7289,8 @@
 ' '           Text
 'in'          Keyword
 ' '           Text
-'[0'          Literal.Number.Float
+'['           Punctuation
+'0'           Literal.Number.Integer
 '..'          Punctuation
 'line'        Name
 '.'           Punctuation
@@ -7033,7 +7372,8 @@
 ' '           Text
 '+'           Operator
 '='           Operator
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 '\n\t\t'      Text
 'end'         Keyword
 '\n\n\t\t'    Text
@@ -7049,7 +7389,8 @@
 ' '           Text
 'in'          Keyword
 ' '           Text
-'[0'          Literal.Number.Float
+'['           Punctuation
+'0'           Literal.Number.Integer
 '..'          Punctuation
 'size'        Name
 '['           Punctuation
@@ -7060,7 +7401,8 @@
 '['           Punctuation
 'c'           Name
 ']'           Punctuation
-'[0'          Literal.Number.Float
+'['           Punctuation
+'0'           Literal.Number.Integer
 ']'           Punctuation
 ' '           Text
 '='           Operator
@@ -7075,7 +7417,8 @@
 '+'           Operator
 'c'           Name
 ']'           Punctuation
-'[0'          Literal.Number.Float
+'['           Punctuation
+'0'           Literal.Number.Integer
 ']'           Punctuation
 '\n\t\t\t\t'  Text
 'map'         Name
@@ -7088,7 +7431,8 @@
 '+'           Operator
 'c'           Name
 ']'           Punctuation
-'[0'          Literal.Number.Float
+'['           Punctuation
+'0'           Literal.Number.Integer
 ']'           Punctuation
 ' '           Text
 '='           Operator
@@ -7105,7 +7449,8 @@
 ' '           Text
 'in'          Keyword
 ' '           Text
-'[0'          Literal.Number.Float
+'['           Punctuation
+'0'           Literal.Number.Integer
 '..'          Punctuation
 'h'           Name
 '['           Punctuation
@@ -7118,7 +7463,8 @@
 ' '           Text
 'in'          Keyword
 ' '           Text
-'[0'          Literal.Number.Float
+'['           Punctuation
+'0'           Literal.Number.Integer
 '..'          Punctuation
 'w'           Name
 '['           Punctuation
@@ -7234,12 +7580,14 @@
 'a'           Name
 ' '           Text
 '='           Operator
-' 567'        Literal.Number.Float
+' '           Text
+'567'         Literal.Number.Integer
 '\n\t'        Text
 'b'           Name
 ' '           Text
 '='           Operator
-' 13'         Literal.Number.Float
+' '           Text
+'13'          Literal.Number.Integer
 '\n\t'        Text
 'op_char'     Name
 ' '           Text
@@ -7256,12 +7604,14 @@
 'disp_size'   Name
 ' '           Text
 '='           Operator
-' 8'          Literal.Number.Float
+' '           Text
+'8'           Literal.Number.Integer
 '\n\t'        Text
 'disp_gap'    Name
 ' '           Text
 '='           Operator
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 '\n'          Text
 
 'else'        Keyword
@@ -7301,7 +7651,8 @@
 'gets'        Name
 '.'           Punctuation
 'chars'       Name
-'[0'          Literal.Number.Float
+'['           Punctuation
+'0'           Literal.Number.Integer
 ']'           Punctuation
 '\n\n\t'      Text
 'printn'      Name
@@ -7315,7 +7666,8 @@
 'gets'        Name
 '.'           Punctuation
 'chars'       Name
-'[0'          Literal.Number.Float
+'['           Punctuation
+'0'           Literal.Number.Integer
 ']'           Punctuation
 '\n\n\t'      Text
 'printn'      Name
@@ -7421,7 +7773,8 @@
 ')'           Punctuation
 ' '           Text
 '+'           Operator
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 '\n\n'        Text
 
 '# draw first line' Comment.Single
@@ -7455,7 +7808,8 @@
 ' '           Text
 'in'          Keyword
 ' '           Text
-'[0'          Literal.Number.Float
+'['           Punctuation
+'0'           Literal.Number.Integer
 '..'          Punctuation
 'd'           Name
 '['           Punctuation
@@ -7516,7 +7870,8 @@
 '-'           Operator
 ' '           Text
 'len_b'       Name
-'-1'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
 '\n'          Text
 
 'var'         Keyword
@@ -7536,7 +7891,8 @@
 ' '           Text
 'in'          Keyword
 ' '           Text
-'[0'          Literal.Number.Float
+'['           Punctuation
+'0'           Literal.Number.Integer
 '..'          Punctuation
 'd'           Name
 '['           Punctuation
@@ -7594,7 +7950,8 @@
 ' '           Text
 'in'          Keyword
 ' '           Text
-'[0'          Literal.Number.Float
+'['           Punctuation
+'0'           Literal.Number.Integer
 '..'          Punctuation
 'disp_size'   Name
 '*'           Operator
@@ -7602,7 +7959,8 @@
 '+'           Operator
 '('           Punctuation
 'max_len'     Name
-'-1'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
 '*'           Operator
 'disp_gap'    Name
@@ -7657,7 +8015,8 @@
 ' '           Text
 'in'          Keyword
 ' '           Text
-'[0'          Literal.Number.Float
+'['           Punctuation
+'0'           Literal.Number.Integer
 '..'          Punctuation
 'd'           Name
 '['           Punctuation
@@ -7841,7 +8200,8 @@
 'usage'       Name
 '\n\t'        Text
 'exit'        Name
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 '\n'          Text
 
 'end'         Keyword
@@ -8072,7 +8432,8 @@
 '\n\n'        Text
 
 'print'       Name
-' 12'         Literal.Number.Float
+' '           Text
+'12'          Literal.Number.Integer
 '.'           Punctuation
 'fib'         Name
 '\n\n'        Text
@@ -8088,11 +8449,13 @@
 '\n\n'        Text
 
 'print'       Name
-' 100'        Literal.Number.Float
+' '           Text
+'100'         Literal.Number.Integer
 '.'           Punctuation
 'atan_with'   Name
 '('           Punctuation
-' 200'        Literal.Number.Float
+' '           Text
+'200'         Literal.Number.Integer
 ' '           Text
 ')'           Punctuation
 '\n'          Text
@@ -8182,12 +8545,14 @@
 'self'        Keyword
 ' '           Text
 '<'           Operator
-' 2'          Literal.Number.Float
+' '           Text
+'2'           Literal.Number.Integer
 ' '           Text
 'then'        Keyword
 '\n\t\t\t'    Text
 'return'      Keyword
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 '\n\t\t'      Text
 'else'        Keyword
 '\n\t\t\t'    Text
@@ -8195,7 +8560,8 @@
 ' '           Text
 '('           Punctuation
 'self'        Name
-'-2'          Literal.Number.Float
+'-'           Operator
+'2'           Literal.Number.Integer
 ')'           Punctuation
 '.'           Punctuation
 'fibonacci'   Name
@@ -8204,7 +8570,8 @@
 ' '           Text
 '('           Punctuation
 'self'        Name
-'-1'          Literal.Number.Float
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
 '.'           Punctuation
 'fibonacci'   Name
@@ -8232,7 +8599,8 @@
 '"Usage: fibonnaci <integer>"' Literal.String
 ' \n\t'       Text
 'exit'        Name
-' 0'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
 ' \n'         Text
 
 'end'         Keyword
@@ -8248,7 +8616,8 @@
 'length'      Name
 ' '           Text
 '!='          Operator
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 ' '           Text
 'then'        Keyword
 '\n\t'        Text
@@ -9203,7 +9572,8 @@
 'sum'         Name
 ' '           Text
 '='           Operator
-' 0'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
 '\n\t\t'      Text
 'var'         Keyword
 ' '           Text
@@ -9313,21 +9683,24 @@
 'l'           Name
 '.'           Punctuation
 'push'        Name
-'(1'          Literal.Number.Float
+'('           Punctuation
+'1'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text
 
 'l'           Name
 '.'           Punctuation
 'push'        Name
-'(2'          Literal.Number.Float
+'('           Punctuation
+'2'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text
 
 'l'           Name
 '.'           Punctuation
 'push'        Name
-'(3'          Literal.Number.Float
+'('           Punctuation
+'3'           Literal.Number.Integer
 ')'           Punctuation
 '\n\n'        Text
 
@@ -9378,7 +9751,8 @@
 'i'           Name
 ' '           Text
 '*'           Operator
-' 10'         Literal.Number.Float
+' '           Text
+'10'          Literal.Number.Integer
 '\n'          Text
 
 'end'         Keyword
@@ -9390,7 +9764,8 @@
 'l'           Name
 '.'           Punctuation
 'push'        Name
-'(5'          Literal.Number.Float
+'('           Punctuation
+'5'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text
 
@@ -9403,7 +9778,8 @@
 'or'          Keyword
 ' '           Text
 'else'        Keyword
-' 0'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
 ' '           Text
 '# l.pop gives 5, so print 5' Comment.Single
 '\n'          Text
@@ -9417,7 +9793,8 @@
 'or'          Keyword
 ' '           Text
 'else'        Keyword
-' 0'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
 ' '           Text
 '# l.pop gives null, so print the alternative: 0' Comment.Single
 '\n\n\n'      Text
@@ -9503,7 +9880,7 @@
 
 'import'      Keyword
 ' '           Text
-'x11'         Literal.Number.Float
+'x11'         Name
 '\n\n'        Text
 
 'if'          Keyword
@@ -9519,7 +9896,8 @@
 'then'        Keyword
 ' '           Text
 'exit'        Name
-'(0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
 ')'           Punctuation
 '\n\n'        Text
 
@@ -9528,7 +9906,8 @@
 'window_width' Name
 ' '           Text
 '='           Operator
-' 800'        Literal.Number.Float
+' '           Text
+'800'         Literal.Number.Integer
 '\n'          Text
 
 'var'         Keyword
@@ -9536,7 +9915,8 @@
 'window_height' Name
 ' '           Text
 '='           Operator
-' 600'        Literal.Number.Float
+' '           Text
+'600'         Literal.Number.Integer
 '\n\n'        Text
 
 '#'           Comment.Single
@@ -9578,15 +9958,13 @@
 
 'var'         Keyword
 ' '           Text
-'x11'         Literal.Number.Float
-'_window_handle' Name.Variable.Instance
+'x11_window_handle' Name
 ' '           Text
 '='           Operator
 ' '           Text
 'sdl_wm_info' Name
 '.'           Punctuation
-'x11'         Literal.Number.Float
-'_window_handle' Name.Variable.Instance
+'x11_window_handle' Name
 '\n\n'        Text
 
 '#'           Comment.Single
@@ -9612,7 +9990,8 @@
 'x_display'   Name
 ' '           Text
 '!='          Operator
-' 0'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
 ' '           Text
 'else'        Keyword
 ' '           Text
@@ -9742,7 +10121,8 @@
 'blue_size'   Name
 ' '           Text
 '='           Operator
-' 8'          Literal.Number.Float
+' '           Text
+'8'           Literal.Number.Integer
 '\n'          Text
 
 'config_chooser' Name
@@ -9750,7 +10130,8 @@
 'green_size'  Name
 ' '           Text
 '='           Operator
-' 8'          Literal.Number.Float
+' '           Text
+'8'           Literal.Number.Integer
 '\n'          Text
 
 'config_chooser' Name
@@ -9758,7 +10139,8 @@
 'red_size'    Name
 ' '           Text
 '='           Operator
-' 8'          Literal.Number.Float
+' '           Text
+'8'           Literal.Number.Integer
 '\n'          Text
 
 '#config_chooser.alpha_size = 8' Comment.Single
@@ -9960,11 +10342,11 @@
 'config'      Name
 ','           Punctuation
 ' '           Text
-'x11'         Literal.Number.Float
-'_window_handle' Name.Variable.Instance
+'x11_window_handle' Name
 ','           Punctuation
 ' '           Text
-'[0'          Literal.Number.Float
+'['           Punctuation
+'0'           Literal.Number.Integer
 ']'           Punctuation
 ')'           Punctuation
 '\n'          Text
@@ -10263,7 +10645,8 @@
 'program'     Name
 '.'           Punctuation
 'bind_attrib_location' Name
-'(0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text
 '"vPosition"' Literal.String
@@ -10304,35 +10687,35 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'[0'          Literal.Number.Float
-'.0'          Literal.Number.Float
-','           Punctuation
-' 0'          Literal.Number.Float
-'.5'          Literal.Number.Float
-','           Punctuation
-' 0'          Literal.Number.Float
-'.0'          Literal.Number.Float
+'['           Punctuation
+'0.0'         Literal.Number.Float
 ','           Punctuation
 ' '           Text
-'-0'          Literal.Number.Float
-'.5'          Literal.Number.Float
+'0.5'         Literal.Number.Float
 ','           Punctuation
 ' '           Text
-'-0'          Literal.Number.Float
-'.5'          Literal.Number.Float
-','           Punctuation
-' 0'          Literal.Number.Float
-'.0'          Literal.Number.Float
-','           Punctuation
-' 0'          Literal.Number.Float
-'.5'          Literal.Number.Float
+'0.0'         Literal.Number.Float
 ','           Punctuation
 ' '           Text
-'-0'          Literal.Number.Float
-'.5'          Literal.Number.Float
+'-'           Operator
+'0.5'         Literal.Number.Float
 ','           Punctuation
-' 0'          Literal.Number.Float
-'.0'          Literal.Number.Float
+' '           Text
+'-'           Operator
+'0.5'         Literal.Number.Float
+','           Punctuation
+' '           Text
+'0.0'         Literal.Number.Float
+','           Punctuation
+' '           Text
+'0.5'         Literal.Number.Float
+','           Punctuation
+' '           Text
+'-'           Operator
+'0.5'         Literal.Number.Float
+','           Punctuation
+' '           Text
+'0.0'         Literal.Number.Float
 ']'           Punctuation
 '\n'          Text
 
@@ -10345,9 +10728,11 @@
 'new'         Keyword
 ' '           Text
 'VertexArray' Name.Class
-'(0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
-' 3'          Literal.Number.Float
+' '           Text
+'3'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text
 'vertices'    Name
@@ -10360,17 +10745,17 @@
 '\n'          Text
 
 'gl_clear_color' Name
-'(0'          Literal.Number.Float
-'.5'          Literal.Number.Float
+'('           Punctuation
+'0.5'         Literal.Number.Float
 ','           Punctuation
-' 0'          Literal.Number.Float
-'.0'          Literal.Number.Float
+' '           Text
+'0.0'         Literal.Number.Float
 ','           Punctuation
-' 0'          Literal.Number.Float
-'.5'          Literal.Number.Float
+' '           Text
+'0.5'         Literal.Number.Float
 ','           Punctuation
-' 1'          Literal.Number.Float
-'.0'          Literal.Number.Float
+' '           Text
+'1.0'         Literal.Number.Float
 ')'           Punctuation
 '\n'          Text
 
@@ -10380,7 +10765,8 @@
 ' '           Text
 'in'          Keyword
 ' '           Text
-'[0'          Literal.Number.Float
+'['           Punctuation
+'0'           Literal.Number.Integer
 '..'          Punctuation
 '10000'       Literal.Number.Integer
 '['           Punctuation
@@ -10394,9 +10780,11 @@
 'assert_no_gl_error' Name
 '\n\t'        Text
 'gl_viewport' Name
-'(0'          Literal.Number.Float
+'('           Punctuation
+'0'           Literal.Number.Integer
 ','           Punctuation
-' 0'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text
 'width'       Name
@@ -10676,7 +11064,8 @@
 'sum'         Name
 ' '           Text
 '='           Operator
-' 0'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
 '\n\t'        Text
 'for'         Keyword
 ' '           Text
@@ -10738,14 +11127,16 @@
 'sum'         Name
 ' '           Text
 '='           Operator
-' 0'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
 '\n\t'        Text
 'var'         Keyword
 ' '           Text
 'i'           Name
 ' '           Text
 '='           Operator
-' 0'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
 '\n\t'        Text
 'while'       Keyword
 ' '           Text
@@ -10779,7 +11170,8 @@
 'i'           Name
 ' '           Text
 '+'           Operator
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 '\n\t'        Text
 'end'         Keyword
 '\n\t'        Text
@@ -10800,13 +11192,17 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'[10'         Literal.Number.Float
+'['           Punctuation
+'10'          Literal.Number.Integer
 ','           Punctuation
-' 5'          Literal.Number.Float
+' '           Text
+'5'           Literal.Number.Integer
 ','           Punctuation
-' 8'          Literal.Number.Float
+' '           Text
+'8'           Literal.Number.Integer
 ','           Punctuation
-' 9'          Literal.Number.Float
+' '           Text
+'9'           Literal.Number.Integer
 ']'           Punctuation
 '\n'          Text
 
@@ -10893,7 +11289,8 @@
 'length'      Name
 ' '           Text
 '<'           Operator
-' 2'          Literal.Number.Float
+' '           Text
+'2'           Literal.Number.Integer
 ' '           Text
 'then'        Keyword
 '\n\t'        Text
@@ -10920,12 +11317,14 @@
 'client'      Name
 '('           Punctuation
 'args'        Name
-'[0'          Literal.Number.Float
+'['           Punctuation
+'0'           Literal.Number.Integer
 ']'           Punctuation
 ','           Punctuation
 ' '           Text
 'args'        Name
-'[1'          Literal.Number.Float
+'['           Punctuation
+'1'           Literal.Number.Integer
 ']'           Punctuation
 '.'           Punctuation
 'to_i'        Name
@@ -10993,7 +11392,8 @@
 's'           Name
 '.'           Punctuation
 'read'        Name
-'(100'        Literal.Number.Float
+'('           Punctuation
+'100'         Literal.Number.Integer
 ')'           Punctuation
 '}"'          Literal.String
 '\n\t'        Text
@@ -11098,12 +11498,14 @@
 'server'      Name
 '('           Punctuation
 'args'        Name
-'[0'          Literal.Number.Float
+'['           Punctuation
+'0'           Literal.Number.Integer
 ']'           Punctuation
 '.'           Punctuation
 'to_i'        Name
 ','           Punctuation
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text
 
@@ -11198,13 +11600,16 @@
 '('           Punctuation
 'max'         Name
 ','           Punctuation
-' 4'          Literal.Number.Float
+' '           Text
+'4'           Literal.Number.Integer
 ','           Punctuation
-' 0'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text
 '=='          Operator
-' 0'          Literal.Number.Float
+' '           Text
+'0'           Literal.Number.Integer
 ' '           Text
 'then'        Keyword
 '\n\t\t'      Text
@@ -11263,7 +11668,8 @@
 'ns'          Name
 '.'           Punctuation
 'read'        Name
-'(100'        Literal.Number.Float
+'('           Punctuation
+'100'         Literal.Number.Integer
 ')'           Punctuation
 '}"'          Literal.String
 '\n\t\t'      Text
@@ -11480,9 +11886,11 @@
 ' '           Text
 '"Bach"'      Literal.String
 ','           Punctuation
-' 1685'       Literal.Number.Float
+' '           Text
+'1685'        Literal.Number.Integer
 ','           Punctuation
-' 1750'       Literal.Number.Float
+' '           Text
+'1750'        Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text
 
@@ -11495,9 +11903,11 @@
 ' '           Text
 '"Handel"'    Literal.String
 ','           Punctuation
-' 1685'       Literal.Number.Float
+' '           Text
+'1685'        Literal.Number.Integer
 ','           Punctuation
-' 1759'       Literal.Number.Float
+' '           Text
+'1759'        Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text
 
@@ -11510,9 +11920,11 @@
 ' '           Text
 '"Mozart"'    Literal.String
 ','           Punctuation
-' 1756'       Literal.Number.Float
+' '           Text
+'1756'        Literal.Number.Integer
 ','           Punctuation
-' 1791'       Literal.Number.Float
+' '           Text
+'1791'        Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text
 
@@ -11591,9 +12003,11 @@
 'new'         Keyword
 ' '           Text
 'WebSocket'   Name.Class
-'(8088'       Literal.Number.Float
+'('           Punctuation
+'8088'        Literal.Number.Integer
 ','           Punctuation
-' 1'          Literal.Number.Float
+' '           Text
+'1'           Literal.Number.Integer
 ')'           Punctuation
 '\n\n'        Text
 
@@ -11722,7 +12136,8 @@
 'sock'        Name
 '.'           Punctuation
 'can_read'    Name
-'(10'         Literal.Number.Float
+'('           Punctuation
+'10'          Literal.Number.Integer
 ')'           Punctuation
 ' '           Text
 'then'        Keyword

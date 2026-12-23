@@ -109,7 +109,7 @@ class JLexer(RegexLexer):
         ],
 
         'comment': [
-            (r'[^)]', Comment.Multiline),
+            (r'[^)]+', Comment.Multiline),
             (r'^\)', Comment.Multiline, '#pop'),
             (r'[)]', Comment.Multiline),
         ],

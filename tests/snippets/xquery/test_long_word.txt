@@ -1,0 +1,18 @@
+---input---
+let $aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa := 1 return $aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+---tokens---
+'let'         Keyword
+' '           Text.Whitespace
+'$'           Name.Variable
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' Name
+' '           Text.Whitespace
+':='          Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'return'      Keyword
+' '           Text.Whitespace
+'$'           Name.Variable
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' Name
+'\n'          Text.Whitespace

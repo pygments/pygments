@@ -1,0 +1,27 @@
+---input---
+GET / HTTP/1.1
+Host: example.org
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+X-Header: 1
+
+---tokens---
+'GET'         Name.Function
+' '           Text
+'/'           Name.Namespace
+' '           Text
+'HTTP'        Keyword.Reserved
+'/'           Operator
+'1.1'         Literal.Number
+'\n'          Text
+
+'Host'        Name.Attribute
+''            Text
+':'           Operator
+' '           Text
+'example.org' Literal
+'\n'          Text
+
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' Error
+'\n'          Text
+
+'X-Header: 1\n' Text
