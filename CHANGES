@@ -47,6 +47,9 @@ Version 2.22.0
   it allows escaping to LaTeX in string literals on the command line (#1485,
   #1486, suggested by cykerway)
 
+- New LaTeX formatter option ``docclassoptions`` for the options of the
+  ``\documentclass`` of a full document (#2529, #3523)
+
 - Fixed and updated lexers:
 
   * AMPL, Elpi, Erlang, F#, Func, JSLT, Jsonnet, Mosel, Nit, Opa, Rocq, Scheme,

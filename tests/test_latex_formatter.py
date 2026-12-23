@@ -14,6 +14,8 @@ from textwrap import dedent
 
 import pytest
 
+from pygments import highlight
+from pygments.cmdline import main
 from pygments.formatters import LatexFormatter
 from pygments.formatters.latex import LatexEmbeddedLexer
 from pygments.lexers import JavaLexer, PythonLexer, PythonConsoleLexer
@@ -189,3 +191,23 @@ def test_embedded_lexer_inherits_options():
 
     # An option passed explicitly to the wrapper still takes precedence.
     assert LatexEmbeddedLexer('|', '|', inner, stripnl=True).stripnl is True
+
+
+def test_docclassoptions(tmp_path):
+    def highlight_py(**options):
+        return highlight('x = 1\n', PythonLexer(), LatexFormatter(**options))
+
+    assert r'\documentclass{article}' in highlight_py(full=True)
+    assert r'\documentclass[12pt,a4paper]{report}' in highlight_py(
+        full=True, docclass='report', docclassoptions='12pt,a4paper')
+    # only used for full documents
+    assert 'documentclass' not in highlight_py(docclassoptions='12pt')
+
+    # a comma-separated value needs -P, as -O splits on commas
+    source = tmp_path / 'example.py'
+    source.write_text('x = 1\n')
+    output = tmp_path / 'example.tex'
+    assert main(['pygmentize', '-l', 'python', '-f', 'latex', '-O', 'full=1',
+                 '-P', 'docclassoptions=12pt,a4paper', '-o', str(output),
+                 str(source)]) == 0
+    assert r'\documentclass[12pt,a4paper]{article}' in output.read_text()
