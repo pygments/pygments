@@ -10,8 +10,18 @@
 """
 
 from pygments.style import Style
-from pygments.token import Token, Keyword, Name, Comment, String, Error, \
-     Number, Operator, Generic
+from pygments.token import (
+    Comment,
+    Error,
+    Generic,
+    Keyword,
+    Name,
+    Number,
+    Operator,
+    Punctuation,
+    String,
+    Token,
+)
 
 
 __all__ = ['SrceryStyle']
@@ -26,47 +36,52 @@ class SrceryStyle(Style):
 
     name = 'srcery'
 
-    background_color = '#1C1B19'
-    highlight_color = '#303030'
+    background_color = '#121110'  # black
+    highlight_color = '#262522'   # gray2 (ColorColumn)
 
     styles = {
-        Token:              '#dddddd',
+        Token:              '#FCE8C3',  # bright_white (Normal)
 
-        Comment:            'italic #8A8A8A',
-        Comment.Preproc:    '#2BE4D0',
-        Comment.Special:    'bold italic #FCE8C3',
+        Comment:            'italic #917E6B',  # bright_black
+        Comment.Preproc:    '#0AAEB3',         # cyan (PreProc)
+        Comment.Special:    'italic #2BE4D0',  # bright_cyan (SpecialComment)
 
-        Keyword:            '#F75341',
-        Operator.Word:      '#F75341',
+        Keyword:            '#EF2F27',         # red (Keyword / Statement)
+        Keyword.Namespace:  '#F75341',         # bright_red (Include)
+        Keyword.Type:       'italic #68A8E4',  # bright_blue (Type)
 
-        String:             '#98BC37',
-        String.Escape:      '#FF8700',
+        Operator:           '#C5B088',         # white (Operator)
+        Operator.Word:      '#C5B088',         # white (@keyword.operator)
+        Punctuation:        '#917E6B',         # bright_black (Delimiter)
 
-        Number:             '#98BC37',
+        String:             '#98BC37',         # bright_green (String)
+        String.Char:        '#519F50',         # green (Character)
+        String.Escape:      '#FBB829',         # yellow (SpecialChar)
 
-        Name.Builtin:       '#FF8700',
-        Name.Variable:      '#68A8E4',
-        Name.Constant:      '#98BC37',
-        Name.Class:         '#2BE4D0',
-        Name.Function:      '#2BE4D0',
-        Name.Namespace:     '#2BE4D0',
-        Name.Exception:     '#F75341',
-        Name.Tag:           '#2BE4D0',
-        Name.Attribute:     '#FED06E',
-        Name.Decorator:     '#F75341',
+        Number:             '#FF5C8F',         # bright_magenta (Number / Float)
 
-        Generic.Heading:    'bold #FCE8C3',
-        Generic.Subheading: 'underline #FCE8C3',
-        Generic.Deleted:    'bg:#F75341 #1C1B19',
-        Generic.Inserted:   'bg:#b8bb26 #1C1B19',
-        Generic.Error:      '#F75341',
+        Name.Builtin:       '#FBB829',         # yellow (@function.builtin)
+        Name.Variable:      '#FCE8C3',         # bright_white (Variable)
+        Name.Constant:      '#FF5C8F',         # bright_magenta (Constant)
+        Name.Class:         'italic #68A8E4',  # bright_blue (Type)
+        Name.Function:      '#FBB829',         # yellow (Function)
+        Name.Namespace:     '#0AAEB3',         # cyan (Structure)
+        Name.Exception:     '#EF2F27',         # red (Exception)
+        Name.Tag:           '#68A8E4',         # bright_blue
+        Name.Attribute:     '#FBB829',         # yellow (htmlArg / @tag.attribute)
+        Name.Decorator:     '#FF8700',         # bright_orange (Decorator)
+
+        Generic.Heading:    'bold #68A8E4',         # bright_blue (SrceryH1)
+        Generic.Subheading: 'bold #FBB829',         # yellow (SrceryH2)
+        Generic.Deleted:    'bg:#4F2321 #FCE8C3',   # dark_red (DiffDelete)
+        Generic.Inserted:   'bg:#294229 #FCE8C3',   # dark_green (DiffAdd)
+        Generic.Error:      '#F75341',              # bright_red (SrceryDiagError)
         Generic.Emph:       'italic',
         Generic.Strong:     'bold',
         Generic.EmphStrong: 'bold italic',
-        Generic.Prompt:     '#8A8A8A',
-        # this is actually from gruvbox-dark
-        Generic.Output:     '#f2e5bc',
-        Generic.Traceback:  '#F75341',
+        Generic.Prompt:     '#917E6B',              # bright_black
+        Generic.Output:     '#C5B088',              # white
+        Generic.Traceback:  '#EF2F27',              # red
 
-        Error:              'bg:#F75341 #1C1B19'
+        Error:              'bold bg:#EF2F27 #121110',  # red bg, black fg
     }
