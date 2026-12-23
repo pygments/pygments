@@ -1,0 +1,30 @@
+---input---
+a { display: inline-grid; }
+div { display: flow-root; }
+
+---tokens---
+'a'           Name.Tag
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'display'     Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'inline-grid' Keyword.Constant
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'div'         Name.Tag
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'display'     Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'flow-root'   Keyword.Constant
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
