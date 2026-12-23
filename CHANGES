@@ -148,6 +148,8 @@ Version 2.22.0
     ``_`` separators and suffixes as single tokens (#2961)
   * Kotlin: Lex a ``$`` in a string that does not start a template, such as
     a lone ``$`` or ``$1``, as literal text and not as an error (#3269)
+  * Kuin: Don't accept a colon before the exponent of a float literal
+    (``1.5:e+3``)
   * Less: Lex the values of variable definitions and the variable references
     in values; a hex color in a variable is no longer an ID selector
   * Less: Lex the blocks of at-rules like ``@media``, and nested rules, mixin
