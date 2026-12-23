@@ -124,6 +124,15 @@ def test_guess_lexer_gap():
     assert lx.__class__.__name__ == 'GAPLexer'
 
 
+@pytest.mark.parametrize('text, lexer_name', [
+    ('#!/usr/bin/env python\nprint(1)\n', 'PythonLexer'),
+    ('<?xml version="1.0"?>\n<a/>\n', 'XmlLexer'),
+])
+def test_guess_lexer_ignores_bom(text, lexer_name):
+    for data in (text, '\ufeff' + text, text.encode('utf-8-sig')):
+        assert guess_lexer(data).__class__.__name__ == lexer_name
+
+
 def test_guess_lexer_easytrieve():
     lx = guess_lexer(get_input('easytrieve', 'example.ezt'))
     assert lx.__class__.__name__ == 'EasytrieveLexer'
@@ -319,3 +328,13 @@ def test_filename_matching(example_file):
             matches.append(pattern)
 
     assert matches, f"No {klass.filenames} patterns matches {example_file.name!r}"
+
+
+def test_objc_file():
+    lx = guess_lexer(get_input('objective-c', 'objc_example.m'))
+    assert lx.__class__.__name__ == 'ObjectiveCLexer'
+
+
+def test_mumps_file():
+    lx = guess_lexer(get_input('mumps', 'EXAMPLE.m'))
+    assert lx.__class__.__name__ == 'MumpsLexer'

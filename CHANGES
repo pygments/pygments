@@ -20,6 +20,8 @@ Version 2.22.0
 
 - New lexers:
 
+  * Magik (#2950)
+  * MUMPS (#2089)
   * Text with comments (#3113)
 
 - Use a module-level ``__getattr__`` for the lazy lexer and formatter modules,
@@ -54,6 +56,11 @@ Version 2.22.0
   so that for example the body of an HTTP response with
   ``Content-Type: Application/JSON`` is highlighted (#3555)
 
+- A UTF-8 byte order mark at the start of byte string input is now removed
+  with the default ``encoding='guess'``, instead of being lexed as an error
+  token, and ``guess_lexer`` ignores it, so that it does not hide a shebang
+  line or XML declaration (#3429)
+
 - Fixed and updated lexers:
 
   * AMPL, Elpi, Erlang, F#, Func, JSLT, Jsonnet, Mosel, Nit, Opa, Rocq, Scheme,
@@ -77,6 +84,9 @@ Version 2.22.0
     (#3316)
   * CSS, Sass, SCSS, Less: Lex eight-digit hex colors with an alpha channel as
     one token, and only hexadecimal digits after ``#`` as a hex color (#3609)
+  * Debian Sourcelist: Lex the URI after an options block such as
+    ``[trusted=yes]`` as a string instead of a component, and end a line
+    without a URI at the line end (#2695, #3431)
   * Diff: Optionally highlight the language of code inside unified diff hunks.
   * Docker: Recognize the ``--platform`` option of ``FROM`` before the base
     image (#3622)
@@ -88,21 +98,36 @@ Version 2.22.0
   * JavaScript, TypeScript, JSX: Highlight escape sequences in strings and
     template literals as ``String.Escape`` (#1781, #3607)
   * Kotlin: Support nested block comments (#3613)
+  * Kotlin: Lex hexadecimal, binary, float and unsigned number literals with
+    ``_`` separators and suffixes as single tokens (#2961)
   * Less: Lex the values of variable definitions and the variable references
     in values; a hex color in a variable is no longer an ID selector
   * LilyPond: Lex bass figures and their modifiers, such as ``\\`` and ``/``,
     inside angle brackets that start with a number (#2285, #3635)
+  * LLVM: Add the byte type ``bN`` and the ``bitinsert``, ``bitextract`` and
+    ``ptrtoaddr`` instructions (#3458)
+  * Magik: Lex a ``/`` after an operand as a division and not as the start
+    of a regex, and fix ``/^<<`` and upper-case ``_RETURN`` (#3666)
+  * Makefile: Highlight the GNU make ``override`` directive as a keyword
+    (#2683, #3306)
   * Mason, Myghty: End ``<%args>``, ``<%def .foo>`` and other blocks at their
     closing tags, and fix cubic running time on many blocks (#3616)
+  * Python: Highlight ``type`` statements, with ``type`` as a keyword and the
+    alias as a class name (#3117)
   * RawTokenLexer: Reject token names that are not identifiers, since the
     formatters copy them unescaped into their output (HTML class attributes,
     the LaTeX ``\PY{...}`` argument) (#3590)
   * Sass, SCSS: Lex interpolation (``#{...}``) after a selector part or in a
     property name as interpolation, not as an ID selector (#957, #3630)
   * SystemVerilog: Fix lexing of DPI imports such as ``import "DPI-C"`` (#2765)
+  * Tcl: Allow any character except ``}`` in ``${name}`` variables (#965,
+    #3398)
   * TOML: Keep up to two quotes before the closing delimiter of a multiline
     string inside the string, so that a following comment or key is no longer
     swallowed (#3633)
+  * Typst: Lex chained inline code such as ``#datetime.today().display("foo")``,
+    end inline code at a ``;``, and lex ``==`` and ``=>`` as single operators
+    (#2874)
   * VB.NET: Lex decimal literals with digit separators (``1_000_000L``,
     ``1_234.56``) as one number (#3653)
   * VB.NET: Recognize hexadecimal and octal literals (``&HFF``, ``&O77``)
@@ -110,6 +135,10 @@ Version 2.22.0
     (``&B101``), all with digit separators (#3446)
   * VHDL: Add the VHDL-2019 keywords ``view`` and ``private`` (#3104, #3235,
     reported by Paebbels)
+  * Vue: Lex the ``#`` shorthand for ``v-slot`` (``#header``,
+    ``#default="props"``, ``#[name]``) like ``:`` and ``@``, and fix quadratic
+    running time on many unclosed dynamic arguments such as ``:[`` (#3079,
+    #3318)
 
 - Fixed superlinear regex blowup bugs and infinite loops:
 
@@ -128,6 +157,8 @@ Version 2.22.0
     25 lexers (C and its relatives, Antlr, VB.NET, Jasmin, Smali, Objective-J,
     Matlab, Bugs, Jags, Stan, Promela, Rebol, Easytrieve) on long runs of
     blank lines, which made ``guess_lexer()`` very slow (#3425)
+  * PacmanConf, Smalltalk: Fix quadratic running time on a long word that is
+    followed by punctuation
 
 - Other fixed bugs:
 
@@ -142,6 +173,8 @@ Version 2.22.0
     six hexadecimal digits groff accepts, instead of eight (#3291)
   * pygmentize: Allow external formatters (``-x``) when generating style
     definitions with ``-S`` (#1769, #3509)
+  * RTF formatter: Fix a ``KeyError`` for token types that the style does not
+    know, such as ``Token.Pitch`` in the LilyPond lexer (#3662, #3663)
 
 
 Version 2.21.1

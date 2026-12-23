@@ -310,7 +310,7 @@ class RtfFormatter(Formatter):
                     lineno_str = "".rjust(linenos_width)
                 outfile.write(self._lineno_template % lineno_str)
 
-            while not self.style.styles_token(ttype) and ttype.parent:
+            while not self.style.styles_token(ttype) and ttype.parent is not None:
                 ttype = ttype.parent
             style = self.style.style_for_token(ttype)
             buf = []
