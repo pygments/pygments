@@ -177,6 +177,7 @@ class MonteLexer(RegexLexer):
             ('"', String.Double, 'root'),
             (_escape_pattern, String.Escape),
             (r'\n', String.Double),
+            (r'[^\n"\\]+', String.Double),
             ('.', String.Double),
         ],
         'ql': [
@@ -188,6 +189,7 @@ class MonteLexer(RegexLexer):
             (r'@\{', String.Interpol, 'qlNest'),
             (r'\$' + _identifier, Name),
             ('@' + _identifier, Name),
+            (r'[^\n$@`]+', String.Backtick),
             ('.', String.Backtick),
         ],
         'qlNest': [

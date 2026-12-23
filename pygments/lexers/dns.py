@@ -67,6 +67,9 @@ class DnsZoneLexer(RegexLexer):
             (r'^([^ \t\n]*)([ \t]+)(?:' + CLASSES_RE + "([ \t]+))?(?:([0-9]+[smhdw]?)([ \t]+))?([A-Z]+)([ \t]+)", 
                 bygroups(Name, Whitespace, Number.Integer, Whitespace, Name.Class, Whitespace, Keyword.Type, Whitespace),
                 "values"),
+            # blanks that no rule above accepts: take all of them at once, since
+            # the comment rule scans the whole run each time it fails
+            (r'[ \t]+', Whitespace),
         ],
         # Parsing values:
         'values': [

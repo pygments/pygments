@@ -156,17 +156,6 @@ div.sphinxsidebar {
     min-width: 200px;
 }
 
-div.sphinxsidebar .logo {
-    font-size: 1.8em;
-    color: #666;
-    font-weight: 300;
-    text-align: center;
-}
-
-div.sphinxsidebar .logo img {
-    vertical-align: middle;
-}
-
 div.sphinxsidebar input {
     border: 1px solid #aaa;
     font-family: {{ theme_font }}, 'Lucida Grande', 'Lucida Sans Unicode', 'Geneva',

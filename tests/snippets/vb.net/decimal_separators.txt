@@ -1,0 +1,45 @@
+---input---
+Dim count = 1_000_000L + 2_500
+Dim price = 1_234.56
+Dim _total = 42 _
+    + 1_000UI
+
+---tokens---
+'Dim'         Keyword
+' '           Text.Whitespace
+'count'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1_000_000L'  Literal.Number.Integer
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'2_500'       Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'Dim'         Keyword
+' '           Text.Whitespace
+'price'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1_234.56'    Literal.Number.Float
+'\n'          Text.Whitespace
+
+'Dim'         Keyword
+' '           Text.Whitespace
+'_total'      Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'42'          Literal.Number.Integer
+' '           Text.Whitespace
+'_'           Text
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1_000UI'     Literal.Number.Integer
+'\n'          Text.Whitespace

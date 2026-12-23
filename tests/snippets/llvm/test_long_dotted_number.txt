@@ -1,0 +1,55 @@
+---input---
+define void @f() {
+1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.
+x:
+}
+
+---tokens---
+'define'      Keyword
+' '           Text.Whitespace
+'void'        Keyword
+' '           Text.Whitespace
+'@f'          Name.Variable.Global
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'1.1'         Literal.Number
+'.'           Punctuation
+'1.1'         Literal.Number
+'.'           Punctuation
+'1.1'         Literal.Number
+'.'           Punctuation
+'1.1'         Literal.Number
+'.'           Punctuation
+'1.1'         Literal.Number
+'.'           Punctuation
+'1.1'         Literal.Number
+'.'           Punctuation
+'1.1'         Literal.Number
+'.'           Punctuation
+'1.1'         Literal.Number
+'.'           Punctuation
+'1.1'         Literal.Number
+'.'           Punctuation
+'1.1'         Literal.Number
+'.'           Punctuation
+'1.1'         Literal.Number
+'.'           Punctuation
+'1.1'         Literal.Number
+'.'           Punctuation
+'1.1'         Literal.Number
+'.'           Punctuation
+'1.1'         Literal.Number
+'.'           Punctuation
+'1.1'         Literal.Number
+'.'           Punctuation
+'\n'          Text.Whitespace
+
+'x:'          Name.Label
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

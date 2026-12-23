@@ -59,7 +59,7 @@ class SMLLexer(RegexLexer):
     # multiple-character string.
     def stringy(whatkind):
         return [
-            (r'[^"\\]', whatkind),
+            (r'[^"\\]+', whatkind),
             (r'\\[\\"abtnvfr]', String.Escape),
             # Control-character notation is used for codes < 32,
             # where \^@ == \000
@@ -344,7 +344,7 @@ class SMLLexer(RegexLexer):
         ],
 
         'comment': [
-            (r'[^(*)]', Comment.Multiline),
+            (r'[^(*)]+', Comment.Multiline),
             (r'\(\*', Comment.Multiline, '#push'),
             (r'\*\)', Comment.Multiline, '#pop'),
             (r'[(*)]', Comment.Multiline),
@@ -406,7 +406,7 @@ class OcamlLexer(RegexLexer):
 
             (r"[^\W\d][\w']*", Name),
 
-            (r'-?\d[\d_]*(.[\d_]*)?([eE][+\-]?\d[\d_]*)', Number.Float),
+            (r'-?\d[\d_]*(\.[\d_]*)?([eE][+\-]?\d[\d_]*)', Number.Float),
             (r'0[xX][\da-fA-F][\da-fA-F_]*', Number.Hex),
             (r'0[oO][0-7][0-7_]*', Number.Oct),
             (r'0[bB][01][01_]*', Number.Bin),
@@ -503,8 +503,8 @@ class OpaLexer(RegexLexer):
             (r'@' + ident_re + r'\b', Name.Builtin.Pseudo),
 
             # number literals
-            (r'-?.[\d]+([eE][+\-]?\d+)', Number.Float),
-            (r'-?\d+.\d*([eE][+\-]?\d+)', Number.Float),
+            (r'-?\.[\d]+([eE][+\-]?\d+)', Number.Float),
+            (r'-?\d+\.\d*([eE][+\-]?\d+)', Number.Float),
             (r'-?\d+[eE][+\-]?\d+', Number.Float),
             (r'0[xX][\da-fA-F]+', Number.Hex),
             (r'0[oO][0-7]+', Number.Oct),
@@ -821,7 +821,7 @@ class ReasonLexer(RegexLexer):
 
             (r"[^\W\d][\w']*", Name),
 
-            (r'-?\d[\d_]*(.[\d_]*)?([eE][+\-]?\d[\d_]*)', Number.Float),
+            (r'-?\d[\d_]*(\.[\d_]*)?([eE][+\-]?\d[\d_]*)', Number.Float),
             (r'0[xX][\da-fA-F][\da-fA-F_]*', Number.Hex),
             (r'0[oO][0-7][0-7_]*', Number.Oct),
             (r'0[bB][01][01_]*', Number.Bin),
@@ -919,7 +919,7 @@ class FStarLexer(RegexLexer):
 
             (r"[^\W\d][\w']*", Name),
 
-            (r'-?\d[\d_]*(.[\d_]*)?([eE][+\-]?\d[\d_]*)', Number.Float),
+            (r'-?\d[\d_]*(\.[\d_]*)?([eE][+\-]?\d[\d_]*)', Number.Float),
             (r'0[xX][\da-fA-F][\da-fA-F_]*', Number.Hex),
             (r'0[oO][0-7][0-7_]*', Number.Oct),
             (r'0[bB][01][01_]*', Number.Bin),

@@ -148,35 +148,11 @@
 '\n'          Text.Whitespace
 
 '/*'          Comment.Multiline
-'\n'          Comment.Multiline
-
-' '           Comment.Multiline
-' '           Comment.Multiline
+'\n  '        Comment.Multiline
 '/*'          Comment.Multiline
-'\n'          Comment.Multiline
-
-' '           Comment.Multiline
-' '           Comment.Multiline
-'f'           Comment.Multiline
-'o'           Comment.Multiline
-'o'           Comment.Multiline
-' '           Comment.Multiline
-'b'           Comment.Multiline
-'a'           Comment.Multiline
-'r'           Comment.Multiline
-'\n'          Comment.Multiline
-
-' '           Comment.Multiline
-' '           Comment.Multiline
+'\n  foo bar\n  ' Comment.Multiline
 '*/'          Comment.Multiline
-'\n'          Comment.Multiline
-
-'a'           Comment.Multiline
-'s'           Comment.Multiline
-'d'           Comment.Multiline
-'a'           Comment.Multiline
-'s'           Comment.Multiline
-'\n'          Comment.Multiline
+'\nasdas\n'   Comment.Multiline
 
 '*/'          Comment.Multiline
 '\n\n'        Text.Whitespace

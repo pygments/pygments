@@ -1,0 +1,16 @@
+---input---
+Section "x"
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+EndSection
+
+---tokens---
+'Section'     Literal.String.Escape
+' '           Text
+'"x"'         Literal.String.Escape
+'\n'          Text
+
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' Name.Builtin
+'\n'          Text
+
+'EndSection'  Name.Constant
+'\n'          Text

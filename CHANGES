@@ -3,9 +3,108 @@ Pygments changelog
 
 Pull request numbers before 2.4.2 are not linked as they refer to the now defunct Bitbucket project.
 
-Version 2.21.1
+Version 2.22.0
 --------------
 (not released yet)
+
+- HtmlFormatter, SvgFormatter: HTML-escape all string options that are put
+  into the output (``title``, ``classprefix``, ``prestyles``, ``cssfile``,
+  ``fontfamily`` and ``fontsize`` were missing), the token type names, and the
+  links made with ``tagurlformat``, whose file names from the tags file are
+  also percent-encoded.
+
+  The new option ``raw_options`` turns the escaping of the string options off,
+  for example to use HTML in the ``title`` or in ``lineseparator`` (#3301,
+  #3236, reported by ksanjeev284, eGkritsis, kpatsakis, geostergiop, warsang,
+  ZainabMehmut and WesR).
+
+- New lexers:
+
+  * Text with comments (#3113)
+
+- Updated lexers:
+
+  * VHDL: Add the VHDL-2019 keywords ``view`` and ``private`` (#3104, #3235,
+    reported by Paebbels)
+
+- Use a module-level ``__getattr__`` for the lazy lexer and formatter modules,
+  so that static type checkers understand them (#2962, #3260, reported by
+  adamchainz)
+
+- Speed up the Python lexer by about 25% by trying the rules for whitespace,
+  numbers, operators and punctuation before those for string prefixes (#3614)
+
+- The Terminal, Terminal256, TerminalTrueColor and IRC formatters now escape
+  the C0 and C1 control characters and ``DEL`` in token text using caret
+  notation (``^[``, ``M-^[``), so that control sequences in the highlighted
+  input no longer reach the terminal. Tab and newline are unchanged. Input
+  that carries its own escape sequences, such as ANSI-colored text
+  highlighted with ``-l text``, now shows them instead of rendering them
+  (#3624)
+
+- The APDL and LDIF lexers no longer use ``Token.Escape``, which is reserved
+  for the verbatim LaTeX of ``LatexEmbeddedLexer``: ``%param%`` substitutions
+  are ``String.Interpol`` and escapes in DN values are ``String.Escape``, and
+  LDIF now also finds escapes in the middle of a DN value. The ``Escape``
+  shortcut was removed from ``pygments.token``; use ``Token.Escape`` (#3241)
+
+- Fixed superlinear regex blowup bugs and infinite loops:
+
+  * Fix quadratic running time of the DOCTYPE lookup used for guessing the
+    lexer (HTML, XML and many template lexers) on text without a closing
+    ``>`` (#3626)
+  * Objective-J, JSLT, reStructuredText, Perl: Fix exponential regex
+    backtracking on runs of backslashes in ``<...>`` include paths, JSLT
+    import paths, field list names and ``s!...!...!`` substitutions (#3228)
+  * Fix quadratic running time of the vim modeline detection used for
+    guessing the lexer on lines with many ``vi:`` or ``vim:`` starts (#3410)
+  * ADL: Fix quadratic running time on a long run of blanks followed by an
+    unexpected character (#3328, reported by BrianWillows)
+  * Gherkin, LDIF, Zone: Fix quadratic running time on long runs of blanks
+  * Fix quadratic running time of the ``analyse_text()`` heuristics of about
+    25 lexers (C and its relatives, Antlr, VB.NET, Jasmin, Smali, Objective-J,
+    Matlab, Bugs, Jags, Stan, Promela, Rebol, Easytrieve) on long runs of
+    blank lines, which made ``guess_lexer()`` very slow (#3425)
+
+- Fixed bugs:
+
+  * ca65: Fix detection of ca65 assembly in ``*.s`` files; the analyser took a
+    stray ``self`` argument and always scored 0 (#3595, #3605, reported by
+    eseifert)
+  * AMPL, Elpi, Erlang, F#, Func, JSLT, Jsonnet, Mosel, Nit, Opa, Rocq, Scheme,
+    WebAssembly, Zeek: Fix number literals. An unescaped ``.`` in the number
+    rules matched any character, and in several lexers the rule for floats
+    was never reached because the rule for integers came first. WebAssembly
+    hexadecimal integers and Zeek integers were lexed as floats
+  * VB.NET: Lex decimal literals with digit separators (``1_000_000L``,
+    ``1_234.56``) as one number (#3653)
+  * VB.NET: Recognize hexadecimal and octal literals (``&HFF``, ``&O77``)
+    instead of lexing the ``&`` as an operator, and add binary literals
+    (``&B101``), all with digit separators (#3446)
+  * TOML: Keep up to two quotes before the closing delimiter of a multiline
+    string inside the string, so that a following comment or key is no longer
+    swallowed (#3633)
+  * Gherkin: Highlight unquoted numbers in steps as numbers and not as strings
+    (#1041, #3652, reported by bhreinb)
+  * Mason, Myghty: End ``<%args>``, ``<%def .foo>`` and other blocks at their
+    closing tags, and fix cubic running time on many blocks (#3616)
+  * RawTokenLexer: Reject token names that are not identifiers, since the
+    formatters copy them unescaped into their output (HTML class attributes,
+    the LaTeX ``\PY{...}`` argument) (#3590)
+  * RegexLexer: Make the lazy processing of the token definitions thread-safe,
+    so that using a lexer class from several threads can no longer produce
+    wrong token tables (#3346)
+  * LaTeX formatter: Escape ``Token.Escape`` tokens unless the
+    ``escapeinside`` option is set, since lexers (APDL, LDIF) also use that
+    token type for their own escape syntax and so could inject LaTeX into the
+    output (#3241)
+  * HTML: Fix a ``<`` or ``&`` that is plain text being lexed as an error, and
+    a tag name being read after whitespace or from a digit (``a < b``, ``a<5``)
+
+
+Version 2.21.1
+--------------
+(released December 22nd, 2026)
 
 - Fixed superlinear regex blowup bugs and infinite loops:
 
@@ -16,7 +115,7 @@ Version 2.21.1
     block now extends to the end of the text (reported by mootez-1337)
   * APDL, Bash, Fish, Fortran, NCL, Pan, Tcsh: Fix exponential regex
     backtracking on unterminated strings with escape sequences (reported by
-    webinstudio-plugins)
+    webinstudio-plugins, Mucahic and hoseinenddev)
   * Wikitext: Fix infinite loop on ``<syntaxhighlight>``, ``<source>`` and
     ``<score>`` tags without a closing ``>`` (reported by vanschelven)
   * C#, Java, Groovy, Gosu, Ceylon, Xtend, Sarl, Tea, Nemerle, X++, Thrift: Fix
@@ -25,26 +124,104 @@ Version 2.21.1
   * Kuin: Fix exponential regex backtracking on unterminated character literals
     containing many backslashes (reported by BM2591)
   * TADS 3: Fix exponential regex backtracking on line comments containing many
-    backslashes (reported by g4lb)
+    backslashes (reported by g4lb, tatianahub and router0mail)
   * Soong: Fix quadratic running time on long words that are not part of a
     statement (reported by Epsilon0xCell)
   * Zeek: Fix quadratic running time on long runs of digits (reported by
     Epsilon0xCell)
   * CDDL, Chapel, Factor, Objective-J, Rego, Rell, Scala, Urbiscript: Fix
     exponential regex backtracking on unterminated strings containing many
-    backslashes (reported by manus-pi)
+    backslashes (reported by manus-pi, Mucahic, NotAFlightRisk,
+    hoseinenddev, avinashgogawale and plotarmordev, Chapel also by
+    mauriceng98)
   * Urbiscript: Fix quadratic running time on unterminated strings
   * Common Lisp, Emacs Lisp: Fix exponential regex backtracking on symbols
     containing a long run of dots (#3226, #3545)
+  * SPARQL, Turtle, ShExC: Fix quadratic running time on long names that are
+    not valid prefixed names (#3226, reported by pontusj101)
+  * Maple: Fix exponential regex backtracking on unterminated double-quoted
+    strings and cubic running time on long runs of single quotes (#3226,
+    reported by frenzymadness and Mucahic)
+  * Jasmin: Fix infinite loop on malformed method descriptors (#3619)
+  * Desktop file, INI, Systemd: Fix quadratic and cubic running time on lines
+    with long runs of whitespace and on lines that are not assignments
+    (reported by wsparks-vc)
+  * Smithy: Fix exponential regex backtracking on unterminated strings
+    containing newlines or backslashes (reported by CodeAnt-AI-Security,
+    mauriceng98 and Mucahic)
+  * Fantom, AutoIt, AutoHotkey: Fix quadratic running time on long words and
+    on long runs of whitespace (reported by CodeAnt-AI-Security)
+  * Fix quadratic running time on long words or runs of digits that no rule
+    accepts, in about 60 lexers, among them Terraform, Gnuplot, Makefile,
+    JavaScript, TypeScript, CoffeeScript, LiveScript, QML, Nix, Devicetree,
+    LLVM, OCaml, Bash Session and Luau (reported by redyank)
+  * Devicetree: Fix quadratic running time on long node names and on long
+    lists of comma-separated names (reported by aweiaaaaa)
+  * Smarty: Fix quadratic running time of lexer detection on many
+    unterminated ``{if}`` or ``{foreach}`` tags (reported by acorn421)
+  * Lasso+CSS: Fix quadratic running time of lexer detection on long words
+    (reported by mauriceng98)
+  * ApacheConf: Fix quadratic running time on unterminated tags containing
+    many ``<`` (reported by mohammedix88)
+  * Fancy, Registry: Fix exponential regex backtracking on unterminated
+    strings and regexes containing many backslashes (reported by Mucahic)
+  * Minecraft schema: Fix infinite loop on lines starting with ``<!--``
+    (reported by zhangyan8216)
+  * LilyPond: Fix quadratic running time on long dotted names (reported by
+    aweiaaaaa)
+  * Csound document: Fix quadratic running time on sections without a closing
+    tag (reported by aweiaaaaa)
+  * HTML, XML, reStructuredText: Fix quadratic running time on many unclosed
+    comments, CDATA sections, processing instructions and inline constructs;
+    an unclosed comment now extends to the end of the text (reported by
+    VadimToptunov)
+  * C, C++, Objective-C, Logos, Python, Cython, GDScript, Markdown,
+    reStructuredText, Typst, scdoc, Perl6, Org Mode, Wikitext, Singularity and
+    others (about 40 lexers): Fix quadratic running time on long runs of blank
+    lines
+  * Agda, Idris, Hybris, IDL, Darcs Patch, Matlab, SAS, Stata, IRC logs, Genshi
+    Text, ucode, Kernel log, Earl Grey, psql: Fix quadratic running time on
+    long runs of blank lines
+  * Bash Session, Fantom: Fix quadratic running time on long words with many
+    colons
+  * HTTP: Fix quadratic running time on a long header name without a colon
+  * Markdown: Fix quadratic running time on unclosed fenced code blocks, which
+    now extend to the end of the text; a closing fence may be longer or have
+    trailing blanks (#3593, #3612)
+  * Janet: Fix quadratic and cubic running time on runs of backticks without a
+    closing run
+  * PHP: Fix quadratic running time on unterminated heredocs, which now extend
+    to the end of the text, and on heredocs with many blank lines; the closing
+    label may be followed by punctuation (#3594, #3611)
+  * Batch: Fix exponential regex backtracking on many caret escapes in an ``if``
+    operand (#3274, #3275, reported by ekanshul)
+  * TNT: Fix infinite loop on malformed input without a trailing newline when
+    ``ensurenl`` is false (#3418, reported by archetelos)
+  * IRC formatter: Fix infinite loop when a custom colorscheme has no entry for
+    the root token (#3641, #3642, reported by DawnofGenX)
 
 - Fixed bugs:
 
-  * HTML: Fix a ``<`` or ``&`` that is plain text being lexed as an error, and
-    a tag name being read after whitespace or from a digit (``a < b``, ``a<5``)
+  * Docker: Recognize the alternative file names ``Dockerfile.*``,
+    ``*.dockerfile``, ``Containerfile``, ``Containerfile.*`` and
+    ``*.containerfile`` and the ``text/x-dockerfile`` MIME type (#2870, #3257,
+    reported by bhaveshpatel640)
+  * YAML: Recognize the registered ``application/yaml`` MIME type (#3515, #3516,
+    reported by dongyikuan919)
+  * Markdown: Recognize the standard ``text/markdown`` MIME type (#3296, #3299,
+    reported by NicolasGoeddel)
+  * Fix the ``ansiyellow`` color, which was a blue-purple and not dark yellow
+    (#3302, #3416, reported by BenjyWiener)
+  * Batch: Recognize variable expansions with substring or replacement syntax
+    (``%var:~0,1%``) inside a token (#3274, #3275)
   * Docker: Fix closing brackets inside JSON string arguments of ``CMD`` and
     similar instructions (#3629)
   * Urbiscript: Fix crash on binary blobs whose size exceeds the remaining
     text
+  * AutoHotkey: Fix indented ``*/`` not ending a block comment, and hotkeys
+    not being recognized after a non-blank line; indentation is now lexed as
+    whitespace
+  * Java: Fix indented ``default:`` and labels not being recognized
 
 
 Version 2.21.0
@@ -62,17 +239,15 @@ Version 2.21.0
 
   * Bash: Fix coloured keyword at the beginning of a name (#2926)
   * Boogie: Add missing Boogie and Civl Verifier keywords (#3156)
-  * C#:
-    - Recognize interpolated verbatim strings with either ``$@`` or ``@$``
-      prefixes (#2685)
-    - Support dollar-prefixed and multi-quote raw strings (#3129, #2897)
-    - Recognize ``union`` (#3182)
-  * C/C++:
-    - Add C23/C++26 attributes (#3084)
-    - Add more C2Y keywords (#3092)
-    - Highlight a function following a namespace body (#2928)
-    - Fix C/C++ lexer support for multiline pre-processor comments (#3051)
-    - Add ``.ipp`` as a file extension (#3141, #1008)
+  * C#: Recognize interpolated verbatim strings with either ``$@`` or
+    ``@$`` prefixes (#2685)
+  * C#: Support dollar-prefixed and multi-quote raw strings (#3129, #2897)
+  * C#: Recognize ``union`` (#3182)
+  * C/C++: Add C23/C++26 attributes (#3084)
+  * C: Add more C2Y keywords (#3092)
+  * C/C++: Highlight a function following a namespace body (#2928)
+  * Fix C/C++ lexer support for multiline pre-processor comments (#3051)
+  * C++: Add ``.ipp`` as a file extension (#3141, #1008)
   * Clojure: Recognize named, octal and unicode character literals such as
     ``\space`` and ``\o377`` as a single token (#979)
   * Csound: Add missing opcode parameter type letter (#3161)
@@ -93,9 +268,8 @@ Version 2.21.0
   * Kusto: Recognize member-access dots in dynamic objects (#2779)
   * Lua: Various improvements (#3143)
   * Macaulay2: Update symbols to 1.26.05 (#3120)
-  * Markdown:
-    - Highlight bold-italics (``***...***`` and ``___...___``) (#3067)
-    - Fix mention regex to support hyphens in usernames (#3139, #3135)
+  * Markdown: Highlight bold-italics (``***...***`` and ``___...___``) (#3067)
+  * Markdown: Fix mention regex to support hyphens in usernames (#3139, #3135)
   * Markdown, reStructuredText, TiddlyWiki5: Fix wrong token offsets for
     embedded code blocks (#3133)
   * Mathematica: Recognize ``\[Name]`` named-character escapes such as
@@ -104,10 +278,8 @@ Version 2.21.0
     definition signatures (#659)
   * MySQL: Require a word break after ``SET`` (#3110)
   * PostgreSQL: Add more keywords (#3066)
-  * Python:
-    - Recognize ``sentinel`` (#3114)
-    - Recognize ``frozendict`` (#3119)
-    - Recognize lazy imports (#3115)
+  * Python: Recognize ``sentinel`` (#3114), ``frozendict`` (#3119), and
+    lazy imports (#3115)
   * reStructuredText: Allow ``.`` and ``+`` in directive/role names (#3085)
   * Ruby: Don't duplicate the body of an unterminated heredoc (#2998)
   * Ruby: Treat ``<<`` after ``)``, ``]`` or ``}`` as the shift operator
@@ -124,9 +296,8 @@ Version 2.21.0
     are highlighted correctly (#2823)
   * Vala: Recognize verbatim strings before ordinary quoted strings (#2861)
   * Vala: Recognize conditional compilation directives (#2858)
-  * Vim:
-    - Bump the syntax file to vim 9.2 (#3183, #3174)
-    - Small improvements to the VimScript lexer (#3173)
+  * Vim: Bump the syntax file to vim 9.2 (#3183, #3174)
+  * Vim: Small improvements to the VimScript lexer (#3173)
   * YAML: Add ``yml`` alias (#3169), recognize non-breaking spaces as valid
     scalar content (#2827)
   * WebAssembly: Recognize sign-extension operators (#2991, #3160)
@@ -149,6 +320,7 @@ Version 2.21.0
 - Fix invalid ``-L`` values report success (#3217)
 - Allow ``transparent`` as a color style definition (#3180, #3170)
 - HtmlFormatter: ``"`` and ``'`` now render literally (#3185)
+
 
 Version 2.20.0
 --------------
@@ -199,11 +371,13 @@ Version 2.20.0
 - Fix ``xterm-256`` color table (#3043)
 - Fix ``kwargs`` dictionary getting mutated on each call (#3044)
 
+
 Version 2.19.2
 --------------
 (released June 21st, 2025)
 
 * Lua: Fix regression introduced in 2.19.0 (#2882, #2839)
+
 
 Version 2.19.1
 --------------
@@ -213,6 +387,7 @@ Version 2.19.1
 
   * Ini: Fix quoted string regression introduced in 2.19.0
   * Lua: Fix a regression introduced in 2.19.0
+
 
 Version 2.19.0
 --------------
@@ -264,6 +439,7 @@ Version 2.19.0
 * Ensure lexer metadata is present (#2714)
 * Search more directories on macOS for fonts (#2809)
 * Improve test robustness (#2812)
+
 
 Version 2.18.0
 --------------
@@ -338,11 +514,13 @@ Version 2.18.0
 - Use format strings consistently (#2661)
 - Add ``__class_getitem__`` to ``Formatter`` to improve typing support (#2665)
 
+
 Version 2.17.2
 --------------
 (released November 21, 2023)
 
 - Fix a packaging issue on macOS (#2593)
+
 
 Version 2.17.1
 --------------
@@ -351,6 +529,7 @@ Version 2.17.1
 - Updated lexers:
 
   * TOML: Fix bug making lexing of single-quoted strings too eager
+
 
 Version 2.17.0
 --------------
@@ -409,11 +588,13 @@ Version 2.17.0
   snippets and example files (#2582.)
 - Improve the *Dracula* style definition to make it easier to maintain (#2575)
 
+
 Version 2.16.1
 --------------
 (released August 6th, 2023)
 
 - Fix ``native`` style missing from style list (#2484)
+
 
 Version 2.16.0
 --------------
@@ -464,6 +645,7 @@ Version 2.16.0
 - Improve contrast in Monokai style (#2448)
 - Add documentation how to create terminal code highlighting commands (#2131, #2425)
 - Add support for loading TrueType fonts to the ``ImageFormatter`` (#1960)
+
 
 Version 2.15.1
 --------------

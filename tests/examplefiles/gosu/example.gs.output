@@ -349,58 +349,19 @@
 '('           Operator
 ' '           Text.Whitespace
 '"'           Literal.String
-'P'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'s'           Literal.String
-'o'           Literal.String
-'n'           Literal.String
-' '           Literal.String
-'{'           Literal.String
-' '           Literal.String
-'N'           Literal.String
-'a'           Literal.String
-'m'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-':'           Literal.String
-' '           Literal.String
+'Person { Name : ' Literal.String
 '${'          Operator
 'Name'        Name
 '}'           Operator
-','           Literal.String
-' '           Literal.String
-'A'           Literal.String
-'g'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-':'           Literal.String
-' '           Literal.String
+', Age : '    Literal.String
 '${'          Operator
 'Age'         Name
 '}'           Operator
-','           Literal.String
-' '           Literal.String
-'R'           Literal.String
-'e'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'t'           Literal.String
-'i'           Literal.String
-'o'           Literal.String
-'n'           Literal.String
-'s'           Literal.String
-'h'           Literal.String
-'i'           Literal.String
-'p'           Literal.String
-' '           Literal.String
-':'           Literal.String
-' '           Literal.String
+', Relationship : ' Literal.String
 '${'          Operator
 'RelationshipOfPerson' Name
 '}'           Operator
-' '           Literal.String
-'}'           Literal.String
+' }'          Literal.String
 '"'           Literal.String
 ' '           Text.Whitespace
 ')'           Operator
@@ -453,45 +414,13 @@
 '('           Operator
 ' '           Text.Whitespace
 '"'           Literal.String
-'T'           Literal.String
-'h'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'i'           Literal.String
-'s'           Literal.String
-' '           Literal.String
-'a'           Literal.String
-'l'           Literal.String
-'r'           Literal.String
-'e'           Literal.String
-'a'           Literal.String
-'d'           Literal.String
-'y'           Literal.String
-' '           Literal.String
-'s'           Literal.String
-'o'           Literal.String
-'m'           Literal.String
-'e'           Literal.String
-'o'           Literal.String
-'n'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'n'           Literal.String
-'a'           Literal.String
-'m'           Literal.String
-'e'           Literal.String
-'d'           Literal.String
-' '           Literal.String
-"'"           Literal.String
+"There is already someone named '" Literal.String
 '${'          Operator
 'p'           Name
 '.'           Operator
 'Name'        Name.Attribute
 '}'           Operator
-"'"           Literal.String
-'.'           Literal.String
+"'."          Literal.String
 '"'           Literal.String
 ' '           Text.Whitespace
 ')'           Operator
@@ -740,59 +669,7 @@
 '('           Operator
 ' '           Text.Whitespace
 '"'           Literal.String
-'S'           Literal.String
-'E'           Literal.String
-'L'           Literal.String
-'E'           Literal.String
-'C'           Literal.String
-'T'           Literal.String
-' '           Literal.String
-'n'           Literal.String
-'a'           Literal.String
-'m'           Literal.String
-'e'           Literal.String
-','           Literal.String
-' '           Literal.String
-'a'           Literal.String
-'g'           Literal.String
-'e'           Literal.String
-','           Literal.String
-' '           Literal.String
-'r'           Literal.String
-'e'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'t'           Literal.String
-'i'           Literal.String
-'o'           Literal.String
-'n'           Literal.String
-'s'           Literal.String
-'h'           Literal.String
-'i'           Literal.String
-'p'           Literal.String
-' '           Literal.String
-'F'           Literal.String
-'R'           Literal.String
-'O'           Literal.String
-'M'           Literal.String
-' '           Literal.String
-'P'           Literal.String
-'E'           Literal.String
-'O'           Literal.String
-'P'           Literal.String
-'L'           Literal.String
-'E'           Literal.String
-' '           Literal.String
-'W'           Literal.String
-'H'           Literal.String
-'E'           Literal.String
-'R'           Literal.String
-'E'           Literal.String
-' '           Literal.String
-'I'           Literal.String
-'D'           Literal.String
-'='           Literal.String
-'?'           Literal.String
+'SELECT name, age, relationship FROM PEOPLE WHERE ID=?' Literal.String
 '"'           Literal.String
 ')'           Operator
 ' '           Text.Whitespace
@@ -860,10 +737,7 @@
 '('           Operator
 ' '           Text.Whitespace
 '"'           Literal.String
-'n'           Literal.String
-'a'           Literal.String
-'m'           Literal.String
-'e'           Literal.String
+'name'        Literal.String
 '"'           Literal.String
 ' '           Text.Whitespace
 ')'           Operator
@@ -877,9 +751,7 @@
 '('           Operator
 ' '           Text.Whitespace
 '"'           Literal.String
-'a'           Literal.String
-'g'           Literal.String
-'e'           Literal.String
+'age'         Literal.String
 '"'           Literal.String
 ' '           Text.Whitespace
 ')'           Operator
@@ -898,18 +770,7 @@
 '('           Operator
 ' '           Text.Whitespace
 '"'           Literal.String
-'r'           Literal.String
-'e'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'t'           Literal.String
-'i'           Literal.String
-'o'           Literal.String
-'n'           Literal.String
-'s'           Literal.String
-'h'           Literal.String
-'i'           Literal.String
-'p'           Literal.String
+'relationship' Literal.String
 '"'           Literal.String
 ' '           Text.Whitespace
 ')'           Operator

@@ -311,28 +311,7 @@
 '='           Operator
 ' '           Text
 '(*'          Comment.Multiline
-' '           Comment.Multiline
-'t'           Comment.Multiline
-'h'           Comment.Multiline
-'i'           Comment.Multiline
-'s'           Comment.Multiline
-' '           Comment.Multiline
-'i'           Comment.Multiline
-'s'           Comment.Multiline
-' '           Comment.Multiline
-'a'           Comment.Multiline
-' '           Comment.Multiline
-'c'           Comment.Multiline
-'o'           Comment.Multiline
-'m'           Comment.Multiline
-'m'           Comment.Multiline
-'e'           Comment.Multiline
-'n'           Comment.Multiline
-'t'           Comment.Multiline
-' '           Comment.Multiline
-'"'           Comment.Multiline
-'"'           Comment.Multiline
-' '           Comment.Multiline
+' this is a comment "" ' Comment.Multiline
 '*)'          Comment.Multiline
 ' '           Text
 '"(*"'        Literal.String.Double
@@ -355,15 +334,7 @@
 ';'           Punctuation
 ' '           Text
 '(*'          Comment.Multiline
-' '           Comment.Multiline
-'?'           Comment.Multiline
-' '           Comment.Multiline
-'.'           Comment.Multiline
-'.'           Comment.Multiline
-'.'           Comment.Multiline
-' '           Comment.Multiline
-'?'           Comment.Multiline
-' '           Comment.Multiline
+' ? ... ? '   Comment.Multiline
 '*)'          Comment.Multiline
 '\n\n'        Text
 

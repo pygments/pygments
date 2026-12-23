@@ -1,0 +1,66 @@
+---input---
+x = /a\/b/i
+y = m/ok/
+z = /\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+---tokens---
+'x'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'/a\\/b/i'    Literal.String.Regex
+'\n'          Text.Whitespace
+
+'y'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'m/ok/'       Literal.String.Regex
+'\n'          Text.Whitespace
+
+'z'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'/'           Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\\'          Punctuation
+'\n'          Text.Whitespace

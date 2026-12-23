@@ -124,6 +124,7 @@ class NimrodLexer(RegexLexer):
         'chars': [
             (r'\\([\\abcefnrtvl"\']|x[a-f0-9]{2}|[0-9]{1,3})', String.Escape),
             (r"'", String.Char, '#pop'),
+            (r"[^\n'\\]+", String.Char),
             (r".", String.Char)
         ],
         'strings': [

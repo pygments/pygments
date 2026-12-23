@@ -1,0 +1,13 @@
+---input---
+Real x = 1.5e3;
+
+---tokens---
+'Real'        Name.Builtin
+' '           Text
+'x'           Name
+' '           Text
+'='           Operator
+' '           Text
+'1.5e3'       Literal.Number.Float
+';'           Punctuation
+'\n'          Text

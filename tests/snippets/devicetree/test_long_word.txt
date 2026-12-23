@@ -1,0 +1,31 @@
+---input---
+/ {
+	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: node@1 {
+	};
+};
+
+---tokens---
+'/'           Name.Function
+' '           Comment.Multiline
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'\t'          Text.Whitespace
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' Name.Label
+':'           Punctuation
+' '           Text.Whitespace
+'node'        Name.Function
+'@'           Operator
+'1'           Literal.Number.Integer
+' '           Comment.Multiline
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'\t'          Text.Whitespace
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace

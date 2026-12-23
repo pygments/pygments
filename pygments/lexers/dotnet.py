@@ -81,7 +81,7 @@ class CSharpLexer(RegexLexer):
                  r'(\s*)(\()',                               # signature start
                  bygroups(Whitespace, using(this), Name.Function, Whitespace,
                           Punctuation)),
-                (r'^(\s{0,128})(\[.*?\])', bygroups(Whitespace, Name.Attribute)),
+                (r'^([^\S\n]*)(\[.*?\])', bygroups(Whitespace, Name.Attribute)),
                 (r'[^\S\n]+', Whitespace),
                 (r'(\\)(\n)', bygroups(Text, Whitespace)),  # line continuation
                 (r'//.*?\n', Comment.Single),
@@ -166,11 +166,7 @@ class CSharpLexer(RegexLexer):
 
     def __init__(self, **options):
         level = get_choice_opt(options, 'unicodelevel', list(self.tokens), 'basic')
-        if level not in self._all_tokens:
-            # compile the regexes now
-            self._tokens = self.__class__.process_tokendef(level)
-        else:
-            self._tokens = self._all_tokens[level]
+        self._tokens = self.__class__.get_variant_tokens(level)
 
         RegexLexer.__init__(self, **options)
 
@@ -231,7 +227,7 @@ class NemerleLexer(RegexLexer):
                  r'(\s*)(\()',                               # signature start
                  bygroups(Whitespace, using(this), Name.Function, Whitespace, \
                           Punctuation)),
-                (r'^(\s{0,128})(\[.*?\])', bygroups(Whitespace, Name.Attribute)),
+                (r'^([^\S\n]*)(\[.*?\])', bygroups(Whitespace, Name.Attribute)),
                 (r'[^\S\n]+', Whitespace),
                 (r'(\\)(\n)', bygroups(Text, Whitespace)),  # line continuation
                 (r'//.*?\n', Comment.Single),
@@ -305,7 +301,7 @@ class NemerleLexer(RegexLexer):
                 ('(' + cs_ident + r'|\.)+', Name.Namespace, '#pop')
             ],
             'splice-string': [
-                (r'[^"$]',  String),
+                (r'[^"$]+',  String),
                 (r'\$' + cs_ident, Name),
                 (r'(\$)(\()', bygroups(Name, Punctuation),
                  'splice-string-content'),
@@ -313,7 +309,7 @@ class NemerleLexer(RegexLexer):
                 (r'"',  String, '#pop')
             ],
             'splice-string2': [
-                (r'[^#<>$]',  String),
+                (r'[^#<>$]+',  String),
                 (r'\$' + cs_ident, Name),
                 (r'(\$)(\()', bygroups(Name, Punctuation),
                  'splice-string-content'),
@@ -321,7 +317,7 @@ class NemerleLexer(RegexLexer):
                 (r'#>',  String, '#pop')
             ],
             'recursive-string': [
-                (r'[^#<>]',  String),
+                (r'[^#<>]+',  String),
                 (r'<#',  String, '#push'),
                 (r'#>',  String, '#pop')
             ],
@@ -338,11 +334,7 @@ class NemerleLexer(RegexLexer):
     def __init__(self, **options):
         level = get_choice_opt(options, 'unicodelevel', list(self.tokens),
                                'basic')
-        if level not in self._all_tokens:
-            # compile the regexes now
-            self._tokens = self.__class__.process_tokendef(level)
-        else:
-            self._tokens = self._all_tokens[level]
+        self._tokens = self.__class__.get_variant_tokens(level)
 
         RegexLexer.__init__(self, **options)
 
@@ -416,7 +408,7 @@ class BooLexer(RegexLexer):
         'comment': [
             ('/[*]', Comment.Multiline, '#push'),
             ('[*]/', Comment.Multiline, '#pop'),
-            ('[^/*]', Comment.Multiline),
+            ('[^/*]+', Comment.Multiline),
             ('[*/]', Comment.Multiline)
         ],
         'funcname': [
@@ -447,6 +439,8 @@ class VbNetLexer(RegexLexer):
     uni_name = '[_' + uni.combine('Ll', 'Lt', 'Lm', 'Nl') + ']' + \
                '[' + uni.combine('Ll', 'Lt', 'Lm', 'Nl', 'Nd', 'Pc',
                                  'Cf', 'Mn', 'Mc') + ']*'
+
+    digits = r'\d(?:_*\d)*'
 
     flags = re.MULTILINE | re.IGNORECASE
     tokens = {
@@ -498,6 +492,9 @@ class VbNetLexer(RegexLexer):
              r'UShort)\b', Keyword.Type),
             (r'(?<!\.)(AddressOf|And|AndAlso|As|GetType|In|Is|IsNot|Like|Mod|'
              r'Or|OrElse|TypeOf|Xor)\b', Operator.Word),
+            (r'&H_*[0-9a-f](?:_*[0-9a-f])*([SILDFR]|US|UI|UL)?', Number.Integer),
+            (r'&O_*[0-7](?:_*[0-7])*([SILDFR]|US|UI|UL)?', Number.Integer),
+            (r'&B_*[01](?:_*[01])*([SILDFR]|US|UI|UL)?', Number.Integer),
             (r'&=|[*]=|/=|\\=|\^=|\+=|-=|<<=|>>=|<<|>>|:=|'
              r'<=|>=|<>|[-&*/\\^+=<>\[\]]',
              Operator),
@@ -505,10 +502,8 @@ class VbNetLexer(RegexLexer):
             (r'(_)(\n)', bygroups(Text, Whitespace)),  # Line continuation  (must be before Name)
             (uni_name + '[%&@!#$]?', Name),
             ('#.*?#', Literal.Date),
-            (r'(\d+\.\d*|\d*\.\d+)(F[+-]?[0-9]+)?', Number.Float),
-            (r'\d+([SILDFR]|US|UI|UL)?', Number.Integer),
-            (r'&H[0-9a-f]+([SILDFR]|US|UI|UL)?', Number.Integer),
-            (r'&O[0-7]+([SILDFR]|US|UI|UL)?', Number.Integer),
+            (rf'({digits}\.(?:{digits})?|\.{digits})(F[+-]?[0-9]+)?', Number.Float),
+            (rf'{digits}([SILDFR]|US|UI|UL)?', Number.Integer),
         ],
         'string': [
             (r'""', String),
@@ -540,7 +535,7 @@ class VbNetLexer(RegexLexer):
     }
 
     def analyse_text(text):
-        if re.search(r'^\s*(#If|Module|Namespace)', text, re.MULTILINE):
+        if re.search(r'^[^\S\n]*(#If|Module|Namespace)', text, re.MULTILINE):
             return 0.5
 
 
@@ -707,12 +702,13 @@ class FSharpLexer(RegexLexer):
 
             (r"[^\W\d][\w']*", Name),
 
+            # `\.(?!\.)` keeps the dots of a range such as `1..5` out of the number
+            (r'\d[\d_]*(\.(?!\.)[\d_]*([eE][+\-]?\d[\d_]*)?|[eE][+\-]?\d[\d_]*)'
+             r'[fFmM]?', Number.Float),
             (r'\d[\d_]*[uU]?[yslLnQRZINGmM]?', Number.Integer),
             (r'0[xX][\da-fA-F][\da-fA-F_]*[uU]?[yslLn]?[fF]?', Number.Hex),
             (r'0[oO][0-7][0-7_]*[uU]?[yslLn]?', Number.Oct),
             (r'0[bB][01][01_]*[uU]?[yslLn]?', Number.Bin),
-            (r'-?\d[\d_]*(.[\d_]*)?([eE][+\-]?\d[\d_]*)[fFmM]?',
-             Number.Float),
 
             (r"'(?:(\\[\\\"'ntbr ])|(\\[0-9]{3})|(\\x[0-9a-fA-F]{2}))'B?",
              String.Char),
@@ -845,7 +841,7 @@ class XppLexer(RegexLexer):
                 r'(\s*)(\()',                               # signature start
                 bygroups(Whitespace, using(this), Name.Function, Whitespace,
                         Punctuation)),
-            (r'^(\s{0,128})(\[)([^\n]*?)(\])', bygroups(Whitespace, Name.Attribute, Name.Variable.Class, Name.Attribute)),
+            (r'^([^\S\n]*)(\[)([^\n]*?)(\])', bygroups(Whitespace, Name.Attribute, Name.Variable.Class, Name.Attribute)),
             (r'[^\S\n]+', Whitespace),
             (r'(\\)(\n)', bygroups(Text, Whitespace)),  # line continuation
             (r'//[^\n]*?\n', Comment.Single),

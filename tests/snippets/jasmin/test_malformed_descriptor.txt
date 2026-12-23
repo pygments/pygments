@@ -1,0 +1,41 @@
+---input---
+.method foo(Lfoo)V
+invokevirtual a/b/c(I[Lx)V
+.method bar(L)V
+
+---tokens---
+'.method'     Keyword.Reserved
+' '           Text.Whitespace
+'foo'         Name.Function
+'('           Punctuation
+'L'           Error
+''            Text
+'foo'         Keyword.Type
+')'           Punctuation
+'V'           Keyword.Type
+'\n'          Text.Whitespace
+
+'invokevirtual' Keyword.Reserved
+' '           Text.Whitespace
+'a/'          Name.Namespace
+'b/'          Name.Class
+'c'           Name.Function
+'('           Punctuation
+'I'           Keyword.Type
+''            Text
+'['           Punctuation
+'L'           Error
+''            Text
+'x'           Keyword.Type
+')'           Punctuation
+'V'           Keyword.Type
+'\n'          Text.Whitespace
+
+'.method'     Keyword.Reserved
+' '           Text.Whitespace
+'bar'         Name.Function
+'('           Punctuation
+'L'           Error
+')'           Punctuation
+'V'           Keyword.Type
+'\n'          Text.Whitespace
