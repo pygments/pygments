@@ -54,6 +54,10 @@ Version 2.22.0
     rules matched any character, and in several lexers the rule for floats
     was never reached because the rule for integers came first. WebAssembly
     hexadecimal integers and Zeek integers were lexed as floats
+  * Angular2, Django/Jinja, Handlebars, Smarty, Twig: Lex complete numeric
+    literals; multi-digit integers, hexadecimal numbers and exponents such as
+    ``1e-10`` were split into several tokens. Django/Jinja also accept ``_``
+    between digits (#3631)
   * ANTLR: Fix ``analyse_text`` returning match objects instead of scores,
     so that grammars were not detected by ``guess_lexer``, and the target
     detection of the Objective-C variant (#3596, #3599)
