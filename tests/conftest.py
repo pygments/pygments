@@ -27,6 +27,8 @@ from pygments.token import Error
 def pytest_addoption(parser):
     parser.addoption('--update-goldens', action='store_true',
                      help='reset golden master benchmarks')
+    parser.addoption('--blowup', action='store_true',
+                     help='also run the (slow) lexer running time tests')
 
 
 class LexerTestItem(pytest.Item):

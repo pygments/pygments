@@ -1,0 +1,18 @@
+---input---
+[HKEY_LOCAL_MACHINE\Software]
+"a\"b\\c"="1"
+"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+---tokens---
+'['           Keyword
+'HKEY_LOCAL_MACHINE' Name.Builtin
+'\\Software]' Keyword
+'\n'          Text.Whitespace
+
+'"a\\"b\\\\c"' Name.Attribute
+'='           Operator
+'"1"'         Literal.String
+'\n'          Text.Whitespace
+
+'"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\' Error
+'\n'          Text.Whitespace

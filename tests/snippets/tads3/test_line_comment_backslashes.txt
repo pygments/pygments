@@ -1,0 +1,43 @@
+---input---
+x = 1; // plain
+y = 2; // continued \
+still comment
+z = 3; //\\
+w = 4;
+//\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+---tokens---
+''            Text
+'x'           Name.Class
+' '           Text
+'='           Punctuation
+' '           Text
+'1'           Literal.Number.Integer
+';'           Punctuation
+' '           Text
+'// plain'    Comment.Single
+'\n'          Text
+
+''            Text
+'y'           Name.Class
+' '           Text
+'='           Punctuation
+' '           Text
+'2'           Literal.Number.Integer
+';'           Punctuation
+' '           Text
+'// continued \\\nstill comment' Comment.Single
+'\n'          Text
+
+''            Text
+'z'           Name.Class
+' '           Text
+'='           Punctuation
+' '           Text
+'3'           Literal.Number.Integer
+';'           Punctuation
+' '           Text
+'//\\\\\nw = 4;' Comment.Single
+'\n'          Text
+
+'//\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\n' Comment.Single

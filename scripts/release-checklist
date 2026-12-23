@@ -2,19 +2,22 @@ Release checklist
 =================
 
 * Check ``git status``
-* Check all lexers have ``versionadded:: `` set correctly.
+* Check that all new lexers have ``version_added`` set to the new version (``'X.Y'``, without a patch level).
 * ``tox``
 * ``tox -e check``
+* ``tox -e regexlint``
+* ``tox -e doc``
+* ``tox -e blowup`` (slow: checks that no lexer takes super-linear time on long inputs)
 * LATER when configured properly: ``tox -e pylint``
 * Update version in ``pygments/__init__.py`` (we use ``X.Y.Z``, so a new major release would be ``3.0.0``)
 * Check pyproject.toml metadata: long description, trove classifiers
-* Update release date/code name in ``CHANGES``
+* Update the release date in ``CHANGES``
 * ``git commit``
+* ``git push``
 * Wait for the CI to finish
-* ``git clean -xdf`` (warning: removes all untracked and ignored files,
-   do a dry run with ``git clean -xdfn`` first)
+* ``git clean -xdf`` (warning: removes all untracked and ignored files, do a dry run with ``git clean -xdfn`` first)
 * ``python3 -m build``
-* Check the size of the generated packages. If they're significantly different from the last release, check if the repository is in a modified state and that ``git clean`` was run.
+* Check the size of the generated packages. If they're significantly different from the last release, check if the repository is in a modified state and that ``git clean`` was run
 * ``twine upload --repository test-pygments dist/*`` (``dist`` must only contain the current files given we used ``git clean -xdf``)
 * Check Test-PyPI release page for obvious errors (like different file sizes!)
 * ``twine upload --repository pygments dist/*``

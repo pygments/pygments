@@ -86,7 +86,7 @@
 ':'           Text
 '\n'          Text.Whitespace
 
-'\n'          Text
+'\n'          Text.Whitespace
 
 '*'           Literal.Number
 ' Most programming languages are ' Text
@@ -104,7 +104,7 @@
 '  C, Pascal, and even Unix shells are procedural languages.' Text
 '\n'          Text.Whitespace
 
-'\n'          Text
+'\n'          Text.Whitespace
 
 '*'           Literal.Number
 ' In '        Text
@@ -130,7 +130,7 @@
 '  etc.'      Text
 '\n'          Text.Whitespace
 
-'\n'          Text
+'\n'          Text.Whitespace
 
 '*'           Literal.Number
 ' '           Text
@@ -153,7 +153,7 @@
 '  of object-oriented features.' Text
 '\n'          Text.Whitespace
 
-'\n'          Text
+'\n'          Text.Whitespace
 
 '*'           Literal.Number
 ' '           Text
@@ -333,7 +333,7 @@
 ':'           Text
 '\n'          Text.Whitespace
 
-'\n'          Text
+'\n'          Text.Whitespace
 
 '*'           Literal.Number
 ' Formal provability.' Text
@@ -1767,7 +1767,7 @@
 ':'           Text
 '\n'          Text.Whitespace
 
-'\n'          Text
+'\n'          Text.Whitespace
 
 '*'           Literal.Number
 ' '           Text
@@ -1787,7 +1787,7 @@
 "  where the generator's execution is paused." Text
 '\n'          Text.Whitespace
 
-'\n'          Text
+'\n'          Text.Whitespace
 
 '*'           Literal.Number
 ' '           Text
@@ -2496,7 +2496,7 @@
 ':'           Text
 '\n'          Text.Whitespace
 
-'\n'          Text
+'\n'          Text.Whitespace
 
 '1)'          Literal.Number
 ' Write a lambda function.' Text
@@ -2560,7 +2560,7 @@
 ':'           Text
 '\n'          Text.Whitespace
 
-'\n'          Text
+'\n'          Text.Whitespace
 
 '*'           Literal.Number
 ' Functions that create a new iterator based on an existing iterator.' Text
@@ -3258,7 +3258,7 @@
 ':'           Text
 '\n'          Text.Whitespace
 
-'\n'          Text
+'\n'          Text.Whitespace
 
 '*'           Literal.Number
 ' Math operations' Text

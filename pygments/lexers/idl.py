@@ -249,7 +249,7 @@ class IDLLexer(RegexLexer):
 
     tokens = {
         'root': [
-            (r'(^\s*)(;.*?)(\n)', bygroups(Whitespace, Comment.Single,
+            (r'^([^\S\n]*)(;.*?)(\n)', bygroups(Whitespace, Comment.Single,
                 Whitespace)),
             (words(_RESERVED, prefix=r'\b', suffix=r'\b'), Keyword),
             (words(_BUILTIN_LIB, prefix=r'\b', suffix=r'\b'), Name.Builtin),

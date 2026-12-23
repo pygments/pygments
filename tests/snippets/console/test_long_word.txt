@@ -1,0 +1,20 @@
+---input---
+$ ls
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+user@host:~$ echo hi
+hi
+
+---tokens---
+'$ '          Generic.Prompt
+'ls'          Text
+'\n'          Text.Whitespace
+
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n' Generic.Output
+
+'user@host:~$ ' Generic.Prompt
+'echo'        Name.Builtin
+' '           Text.Whitespace
+'hi'          Text
+'\n'          Text.Whitespace
+
+'hi\n'        Generic.Output

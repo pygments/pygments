@@ -119,12 +119,14 @@ class HaxeLexer(ExtendedRegexLexer):
         'string-single': [
             (r"'", String.Single, '#pop'),
             (r'\\.', String.Escape),
+            (r"[^$'\\]+", String.Single),
             (r'.', String.Single),
         ],
 
         'string-double': [
             (r'"', String.Double, '#pop'),
             (r'\\.', String.Escape),
+            (r'[^"\\]+', String.Double),
             (r'.', String.Double),
         ],
 

@@ -1,0 +1,29 @@
+---input---
+<%args>
+y
+</%args>
+<%def .foo>
+x
+</%def>
+
+---tokens---
+'<%args'      Name.Tag
+'>'           Name.Tag
+'\n'          Text.Whitespace
+
+'y'           Name
+'\n'          Text.Whitespace
+
+'</%args>'    Name.Tag
+'\n'          Text
+
+'<%def'       Name.Tag
+' '           Text
+'.foo'        Name.Function
+'>'           Name.Tag
+'\n'          Text
+
+'x\n'         Other
+
+'</%def>'     Name.Tag
+'\n'          Text

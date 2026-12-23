@@ -1,7 +1,5 @@
 '<%!-- defined in example/PersonCSVTemplate.gst --%>' Comment.Multiline
-'\n'          Literal.String
-
-'\n'          Literal.String
+'\n\n'        Literal.String
 
 '<%@ '        Operator
 'params'      Name.Decorator
@@ -20,9 +18,7 @@
 ')'           Operator
 ' '           Text.Whitespace
 '%>'          Operator
-'\n'          Literal.String
-
-'\n'          Literal.String
+'\n\n'        Literal.String
 
 '<%'          Operator
 '  '          Text.Whitespace
@@ -40,31 +36,26 @@
 '{'           Operator
 ' '           Text.Whitespace
 '%>'          Operator
-'\n'          Literal.String
-
-'\n'          Literal.String
+'\n\n'        Literal.String
 
 '${'          Operator
 'user'        Name
 '.'           Operator
 'LastName'    Name.Attribute
 '}'           Operator
-','           Literal.String
-' '           Literal.String
+', '          Literal.String
 '${'          Operator
 'user'        Name
 '.'           Operator
 'FirstName'   Name.Attribute
 '}'           Operator
-','           Literal.String
-' '           Literal.String
+', '          Literal.String
 '${'          Operator
 'user'        Name
 '.'           Operator
 'Department'  Name.Attribute
 '}'           Operator
-' '           Literal.String
-' '           Literal.String
+'  '          Literal.String
 '<%'          Operator
 '  '          Text.Whitespace
 '}'           Operator

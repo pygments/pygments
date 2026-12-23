@@ -139,7 +139,7 @@ class SchemeLexer(RegexLexer):
               )
             '''
 
-        naninf = r'(nan.0|inf.0)'
+        naninf = r'(nan\.0|inf\.0)'
 
         real = rf'''
           (
@@ -308,8 +308,12 @@ class CommonLispLexer(RegexLexer):
     # couple of useful regexes
 
     # characters that are not macro-characters and can be used to begin a symbol
-    nonmacro = r'\\.|[\w!$%&*+-/<=>?@\[\]^{}~]'
-    constituent = nonmacro + '|[#.:]'
+    nonmacro_chars = r'\w!$%&*+-/<=>?@\[\]^{}~'
+    nonmacro = r'\\.|[' + nonmacro_chars + r']'
+    # Symbols may continue with the same characters plus '#' and ':' ('.' is
+    # already in the `+-/` range).  A single character class gives every
+    # character exactly one way to match, which keeps the repetition linear.
+    constituent = r'\\.|[#:' + nonmacro_chars + r']'
     terminated = r'(?=[ "()\'\n,;`])'  # whitespace or terminating macro characters
 
     # symbol token, reverse-engineered from hyperspec
@@ -1674,8 +1678,12 @@ class EmacsLispLexer(RegexLexer):
     # couple of useful regexes
 
     # characters that are not macro-characters and can be used to begin a symbol
-    nonmacro = r'\\.|[\w!$%&*+-/<=>?@^{}~|]'
-    constituent = nonmacro + '|[#.:]'
+    nonmacro_chars = r'\w!$%&*+-/<=>?@^{}~|'
+    nonmacro = r'\\.|[' + nonmacro_chars + r']'
+    # Symbols may continue with the same characters plus '#' and ':' ('.' is
+    # already in the `+-/` range).  A single character class gives every
+    # character exactly one way to match, which keeps the repetition linear.
+    constituent = r'\\.|[#:' + nonmacro_chars + r']'
     terminated = r'(?=[ "()\]\'\n,;`])'  # whitespace or terminating macro characters
 
     # symbol token, reverse-engineered from hyperspec
@@ -2368,6 +2376,7 @@ class ShenLexer(RegexLexer):
             (r'"', String, '#pop'),
             (r'c#\d{1,3};', String.Escape),
             (r'~[ARS%]', String.Interpol),
+            (r'[^"c~]+', String),
             (r'(?s).', String),
         ],
 
@@ -3106,7 +3115,10 @@ class JanetLexer(RegexLexer):
             #
             #   non-empty content enclosed by a pair of n-backticks
             #   with optional leading @
-            (r'@?(`+)([\s\S])+?\1', String),
+            (r'@?(`+)(?!`)([\s\S])+?\1', String),
+            # an unclosed run of backticks is taken at once, since the rule
+            # above scans the rest of the text for each of them
+            (r'@?`+', Error),
 
             # things that hang out on front
             #

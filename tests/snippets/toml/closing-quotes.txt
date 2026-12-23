@@ -1,0 +1,60 @@
+---input---
+basic = """He said "hello"""" # basic
+literal = '''It's 'quoted'''' # literal
+array = ["""two quotes""""", '''two quotes''''', 42]
+next = true
+
+---tokens---
+'basic'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"""'         Literal.String.Double
+'He said '    Literal.String.Double
+'"'           Literal.String.Double
+'hello'       Literal.String.Double
+'""""'        Literal.String.Double
+' '           Text.Whitespace
+'# basic'     Comment.Single
+'\n'          Text.Whitespace
+
+'literal'     Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'''"         Literal.String.Single
+'It'          Literal.String.Single
+"'"           Literal.String.Single
+'s '          Literal.String.Single
+"'"           Literal.String.Single
+'quoted'      Literal.String.Single
+"''''"        Literal.String.Single
+' '           Text.Whitespace
+'# literal'   Comment.Single
+'\n'          Text.Whitespace
+
+'array'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'['           Punctuation
+'"""'         Literal.String.Double
+'two quotes'  Literal.String.Double
+'"""""'       Literal.String.Double
+','           Punctuation
+' '           Text.Whitespace
+"'''"         Literal.String.Single
+'two quotes'  Literal.String.Single
+"'''''"       Literal.String.Single
+','           Punctuation
+' '           Text.Whitespace
+'42'          Literal.Number.Integer
+']'           Punctuation
+'\n'          Text.Whitespace
+
+'next'        Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'true'        Keyword.Constant
+'\n'          Text.Whitespace

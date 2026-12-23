@@ -1,0 +1,95 @@
+---input---
+Local $a = 1
+   	  
+  While $a < 3
+  
+    $a += 1
+  WEnd
+ 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	 	x
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+y
+
+---tokens---
+'Local'       Name.Builtin
+' '           Text.Whitespace
+'$a'          Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'   \t  '     Text.Whitespace
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'While'       Name.Builtin
+' '           Text.Whitespace
+'$a'          Name.Variable
+' '           Text.Whitespace
+'<'           Operator
+' '           Text.Whitespace
+'3'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'$a'          Name.Variable
+' '           Text.Whitespace
+'+'           Operator
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'WEnd'        Name.Builtin
+'\n'          Text.Whitespace
+
+' \t \t \t \t \t \t \t \t \t \t \t \t \t \t \t \t \t \t \t \t' Text.Whitespace
+'x'           Name
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'\n'          Text.Whitespace
+
+'y'           Name
+'\n'          Text.Whitespace

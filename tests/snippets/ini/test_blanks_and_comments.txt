@@ -1,0 +1,70 @@
+---input---
+[main]
+key = value
+key[section]=                              value                              
+spaced                              name
+a = 1 ; y = 2 \
+b = 3
+c = v \
+  more
+q="unterminated                               
+d =                               
+
+---tokens---
+'[main]'      Keyword
+'\n'          Text.Whitespace
+
+'key'         Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'value'       Literal.String
+'\n'          Text.Whitespace
+
+'key[section]' Name.Attribute
+'='           Operator
+'                              ' Text.Whitespace
+'value'       Literal.String
+'                              \n' Text.Whitespace
+
+'spaced                              name' Name.Attribute
+'\n'          Text.Whitespace
+
+'a'           Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.String
+' '           Text.Whitespace
+'; y = 2 \\'  Comment.Single
+'\n'          Text.Whitespace
+
+'b'           Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'3'           Literal.String
+'\n'          Text.Whitespace
+
+'c'           Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'v '          Literal.String
+'\\'          Text
+'\n  '        Text.Whitespace
+'more'        Literal.String
+'\n'          Text.Whitespace
+
+'q'           Name.Attribute
+'='           Operator
+'"'           Literal.String
+'unterminated                               ' Error
+''            Literal.String
+'\n'          Text.Whitespace
+
+'d'           Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+'                               ' Text.Whitespace
+'\n'          Text.Whitespace

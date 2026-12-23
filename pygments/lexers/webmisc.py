@@ -80,7 +80,7 @@ class XQueryLexer(ExtendedRegexLexer):
     # ncnamechar = ncnamestartchar + (r"|-|\.|[0-9]|\u00B7|[\u0300-\u036F]|"
     #                                 r"[\u203F-\u2040]")
     ncnamechar = r"(?:" + ncnamestartchar + r"|-|\.|[0-9])"
-    ncname = f"(?:{ncnamestartchar}+{ncnamechar}*)"
+    ncname = f"(?:{ncnamestartchar}{ncnamechar}*)"
     pitarget_namestartchar = r"(?:[A-KN-WYZ]|_|:|[a-kn-wyz])"
     pitarget_namechar = r"(?:" + pitarget_namestartchar + r"|-|\.|[0-9])"
     pitarget = f"{pitarget_namestartchar}+{pitarget_namechar}*"
@@ -854,7 +854,9 @@ class QmlLexer(RegexLexer):
             # QML insertions
             (r'\bid\s*:\s*[A-Za-z][\w.]*', Keyword.Declaration,
              'slashstartsregex'),
-            (r'\b[A-Za-z][\w.]*\s*:', Keyword, 'slashstartsregex'),
+            # the length of the name is bounded, since the rule is tried again
+            # from each position of a long run of name characters
+            (r'\b[A-Za-z][\w.]{0,100}\s*:', Keyword, 'slashstartsregex'),
 
             # the rest from JavascriptLexer
             (r'(for|in|while|do|break|return|continue|switch|case|default|if|else|'

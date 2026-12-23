@@ -1,0 +1,49 @@
+---input---
+w := "a a a a a a a a a a a a a a a a a a a a 
+
+---tokens---
+'w'           Name
+' '           Text.Whitespace
+':='          Operator
+' '           Text.Whitespace
+'"'           Error
+'a'           Name
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'a'           Name
+' \n'         Text.Whitespace

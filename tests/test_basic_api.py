@@ -6,6 +6,7 @@
     :license: BSD, see LICENSE for details.
 """
 
+import inspect
 import pathlib
 import random
 from io import StringIO, BytesIO
@@ -35,6 +36,7 @@ def test_lexer_instantiate_all(name):
     # instantiate every lexer, to see if the token type defs are correct
     getattr(lexers, name)
 
+
 major, minor, micro = (int(x) for x in __version__.split("."))
 
 @pytest.mark.parametrize('cls', lexers._iter_lexerclasses(plugins=False))
@@ -63,6 +65,11 @@ def test_lexer_classes(cls):
         p = pathlib.Path(path.join(TESTDIR, "examplefiles", cls._example))
         assert p.is_file(), f"Example file {p} not found"
         assert p.parent.name in cls.aliases, f"Example file {p} not in alias directory"
+    # `make_analysator` calls `analyse_text(text)` and turns any exception into
+    # a score of 0, so an analyser that also declares `self` would silently
+    # never score anything.
+    assert len(inspect.signature(cls.analyse_text).parameters) == 1, \
+        f"{cls.__name__}.analyse_text must take only the text, not `self`"
     result = cls.analyse_text("abc")
     assert isinstance(result, float) and 0.0 <= result <= 1.0
     result = cls.analyse_text(".abc")
