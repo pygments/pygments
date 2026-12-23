@@ -89,6 +89,9 @@ Version 2.22.0
     so that grammars were not detected by ``guess_lexer``, and the target
     detection of the Objective-C variant (#3596, #3599)
   * Bash: End a comment inside backticks at the closing backtick (#983, #3518)
+  * Bash, Fish, Tcsh: End a here-document at the line that contains only the
+    delimiter, and not at the first occurrence of the delimiter in its body;
+    with ``<<-`` the delimiter may be indented with tabs (#3591, #3606)
   * Bash Session: Recognize BusyBox path prompts (``/var/log # ls``) and
     prompts that follow a ``[...]`` prefix without a space, and lex the
     prompt regex in a more readable layout (#3194)
