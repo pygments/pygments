@@ -24,8 +24,9 @@ Version 2.22.0
 
 - Updated lexers:
 
+  * G-code: Recognize decimal command numbers such as ``G38.2`` and ``G90.1``
+    (#3657)
   * Gherkin: Highlight indented feature headings.
-
   * VHDL: Add the VHDL-2019 keywords ``view`` and ``private`` (#3104, #3235,
     reported by Paebbels)
 
@@ -100,6 +101,16 @@ Version 2.22.0
     ``escapeinside`` option is set, since lexers (APDL, LDIF) also use that
     token type for their own escape syntax and so could inject LaTeX into the
     output (#3241)
+  * Groff formatter: Write Unicode code points above U+FFFF with the four to
+    six hexadecimal digits groff accepts, instead of eight (#3291)
+  * ANTLR: Fix ``analyse_text`` returning match objects instead of scores,
+    so that grammars were not detected by ``guess_lexer``, and the target
+    detection of the Objective-C variant (#3596, #3599)
+  * Crystal, Terraform: Don't duplicate the body of an unterminated heredoc
+    (#3316)
+  * Terraform: Keep the whitespace between ``<<`` and the heredoc delimiter
+    (#3316)
+  * SystemVerilog: Fix lexing of DPI imports such as ``import "DPI-C"`` (#2765)
 
 
 Version 2.21.1
