@@ -384,6 +384,8 @@ class VhdlLexer(RegexLexer):
     version_added = '1.5'
     flags = re.MULTILINE | re.IGNORECASE
 
+    _digits = r'\d+(?:_\d+)*'
+
     tokens = {
         'root': [
             (r'\s+', Whitespace),
@@ -460,8 +462,8 @@ class VhdlLexer(RegexLexer):
         ],
         'numbers': [
             (r'\d{1,2}#[0-9a-f_]+#?', Number.Integer),
-            (r'\d+', Number.Integer),
-            (r'(\d+\.\d*|\.\d+|\d+)E[+-]?\d+', Number.Float),
+            (rf'{_digits}\.{_digits}(?:e[+-]?{_digits})?', Number.Float),
+            (rf'{_digits}(?:e\+?{_digits})?', Number.Integer),
             (r'X"[0-9a-f_]+"', Number.Hex),
             (r'O"[0-7_]+"', Number.Oct),
             (r'B"[01_]+"', Number.Bin),

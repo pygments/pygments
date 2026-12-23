@@ -803,9 +803,7 @@
 ':'           Operator
 '='           Operator
 ' '           Text.Whitespace
-'3'           Literal.Number.Integer
-'.'           Punctuation
-'14159'       Literal.Number.Integer
+'3.14159'     Literal.Number.Float
 ';'           Punctuation
 '\n    '      Text.Whitespace
 'constant'    Keyword
@@ -823,9 +821,35 @@
 ' '           Text.Whitespace
 '/'           Operator
 ' '           Text.Whitespace
-'2'           Literal.Number.Integer
-'.'           Punctuation
-'0'           Literal.Number.Integer
+'2.0'         Literal.Number.Float
+';'           Punctuation
+'\n    '      Text.Whitespace
+'constant'    Keyword
+' '           Text.Whitespace
+'clock_hz'    Name
+' '           Text.Whitespace
+':'           Operator
+' '           Text.Whitespace
+'integer'     Keyword.Type
+' '           Text.Whitespace
+':'           Operator
+'='           Operator
+' '           Text.Whitespace
+'10_000e+3'   Literal.Number.Integer
+';'           Punctuation
+'\n    '      Text.Whitespace
+'constant'    Keyword
+' '           Text.Whitespace
+'tolerance'   Name
+' '           Text.Whitespace
+':'           Operator
+' '           Text.Whitespace
+'real'        Name
+' '           Text.Whitespace
+':'           Operator
+'='           Operator
+' '           Text.Whitespace
+'1.0_5E-6'    Literal.Number.Float
 ';'           Punctuation
 '\n    '      Text.Whitespace
 'constant'    Keyword
