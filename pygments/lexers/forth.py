@@ -141,9 +141,9 @@ class ForthLexer(RegexLexer):
              r'cfield:|end-structure)(?!\S)', Keyword),
 
             # Numbers
-            (r'(\$[0-9A-F]+)', Number.Hex),
-            (r'(\#|%|&|\-|\+)?[0-9]+', Number.Integer),
-            (r'(\#|%|&|\-|\+)?[0-9.]+', Keyword.Type),
+            (r'\$[0-9A-F]+', Number.Hex),
+            (r'[#%&\-+]?[0-9]+', Number.Integer),
+            (r'[#%&\-+]?[0-9.]+', Keyword.Type),
             # amforth specific
             (r'(@i|!i|@e|!e|pause|noop|turnkey|sleep|'
              r'itype|icompare|sp@|sp!|rp@|rp!|up@|up!|'

@@ -423,7 +423,7 @@ class AntlrLexer(RegexLexer):
             # Rules start with small letter.
             (r'\$?[a-z_]\w*', Name.Variable),
             # operators
-            (r'(\+|\||->|=>|=|\(|\)|\.\.|\.|\?|\*|\^|!|\#|~)', Operator),
+            (r'\+|\||->|=>|=|\(|\)|\.\.|\.|\?|\*|\^|!|\#|~', Operator),
             (r',', Punctuation),
             (r'\[', Punctuation, 'nested-arg-action'),
             (r'\{', Punctuation, 'action'),
@@ -774,7 +774,7 @@ class EbnfLexer(RegexLexer):
             include('identifier'),
             (r'"[^"]*"', String.Double),
             (r"'[^']*'", String.Single),
-            (r'(\?[^?]*\?)', Name.Entity),
+            (r'\?[^?]*\?', Name.Entity),
             (r'[\[\]{}(),|]', Punctuation),
             (r'-', Operator),
             (r';', Punctuation, '#pop'),
@@ -793,6 +793,6 @@ class EbnfLexer(RegexLexer):
             (r'[*)]', Comment.Multiline),
         ],
         'identifier': [
-            (r'([a-zA-Z][\w \-]*)', Keyword),
+            (r'[a-zA-Z][\w \-]*', Keyword),
         ],
     }

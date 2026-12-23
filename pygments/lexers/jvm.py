@@ -744,7 +744,7 @@ class IokeLexer(RegexLexer):
             # DefaultBehaviour
             (r'(kind|cellDescriptionDict|cellSummary|genSym|inspect|notice)'
              r'(?![\w!:?])', Keyword),
-            (r'(use|destructuring)', Keyword.Reserved),
+            (r'use|destructuring', Keyword.Reserved),
 
             # DefaultBehavior BaseBehavior
             (r'(cell\?|cellOwner\?|cellOwner|cellNames|cells|cell|'
@@ -801,7 +801,7 @@ class IokeLexer(RegexLexer):
              Operator),
 
             # Punctuation
-            (r'(\`\`|\`|\'\'|\'|\.|\,|@@|@|\[|\]|\(|\)|\{|\})', Punctuation),
+            (r'\`\`|\`|\'\'|\'|\.|\,|@@|@|\[|\]|\(|\)|\{|\}', Punctuation),
 
             # kinds
             (r'[A-Z][\w!:?]*', Name.Class),
@@ -1303,8 +1303,8 @@ class XtendLexer(RegexLexer):
             (r'(class|interface)(\s+)', bygroups(Keyword.Declaration, Whitespace),
              'class'),
             (r'(import)(\s+)', bygroups(Keyword.Namespace, Whitespace), 'import'),
-            (r"(''')", String, 'template'),
-            (r'(\u00BB)', String, 'template'),
+            (r"'''", String, 'template'),
+            (r'\u00BB', String, 'template'),
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
             (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
             (r'[a-zA-Z_]\w*:', Name.Label),
@@ -1392,7 +1392,7 @@ class PigLexer(RegexLexer):
         'operators': [
             (r'[#=,./%+\-?]', Operator),
             (r'(eq|gt|lt|gte|lte|neq|matches)\b', Operator),
-            (r'(==|<=|<|>=|>|!=)', Operator),
+            (r'==|<=|<|>=|>|!=', Operator),
         ],
     }
 
@@ -1505,7 +1505,7 @@ class GoloLexer(RegexLexer):
         'operators': [
             (r'[#=,./%+\-?]', Operator),
             (r'(eq|gt|lt|gte|lte|neq|matches)\b', Operator),
-            (r'(==|<=|<|>=|>|!=)', Operator),
+            (r'==|<=|<|>=|>|!=', Operator),
         ],
     }
 

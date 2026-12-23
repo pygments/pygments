@@ -28,10 +28,10 @@ class RtsLexer(RegexLexer):
         'root' : [
             (r"'(\\\\|\\[^\\]|[^'\\])*'", String),
             (r'"', String, 'escapable-string'),
-            (r'(0x[0-9a-fA-F]+|\d+)', Number),
+            (r'0x[0-9a-fA-F]+|\d+', Number),
             (r'\d+\.\d+', Number.Float),
             (r'\$[a-zA-Z]\w*', Name.Variable),
-            (r'(if|else|for(each)?|in|while|do|break|sub|return|import)', Keyword),
+            (r'if|else|for(each)?|in|while|do|break|sub|return|import', Keyword),
             (r'[a-zA-Z][\w.]*', Name.Function),
             (r'[-+*/%=,;(){}<>^.!~|&\[\]\?\:]', Operator),
             (r'(>=|<=|==|!=|'

@@ -67,7 +67,7 @@ class AdaLexer(RegexLexer):
             include('numbers'),
             (r"'[^']'", String.Character),
             (r'(\w+)(\s*|[(,])', bygroups(Name, using(this))),
-            (r"(<>|=>|:=|@|[\[\]]|[()|:;,.'])", Punctuation),
+            (r"<>|=>|:=|@|[\[\]]|[()|:;,.']", Punctuation),
             (r'[*<>+=/&-]', Operator),
             (r'\n+', Text),
         ],
@@ -87,7 +87,7 @@ class AdaLexer(RegexLexer):
             include('root'),
         ],
         'end': [
-            ('(if|case|record|loop|select)', Keyword.Reserved),
+            ('if|case|record|loop|select', Keyword.Reserved),
             (r'"[^"]+"|[\w.]+', Name.Function),
             (r'\s+', Text),
             (';', Punctuation, '#pop'),
@@ -131,7 +131,7 @@ class AdaLexer(RegexLexer):
             ('is', Keyword.Reserved, '#pop'),
             (';', Punctuation, '#pop'),
             (r'\(', Punctuation, 'package_instantiation'),
-            (r'([\w.]+)', Name.Class),
+            (r'[\w.]+', Name.Class),
             include('root'),
         ],
         'package_instantiation': [

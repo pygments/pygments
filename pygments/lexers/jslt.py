@@ -39,7 +39,7 @@ class JSLTLexer(RegexLexer):
             (r'-?(0|[1-9][0-9]*)', Number.Integer),
             (r'"([^"\\]|\\.)*"', String.Double),
             (r'[(),:\[\]{}]', Punctuation),
-            (r'(!=|[<=>]=?)', Operator),
+            (r'!=|[<=>]=?', Operator),
             (r'[*+/|-]', Operator),
             (r'\.', Operator),
             (words(('import',), suffix=_WORD_END), Keyword.Namespace, combined('import-path', 'whitespace')),

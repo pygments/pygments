@@ -115,7 +115,7 @@ class CddlLexer(RegexLexer):
             ),
             (r"[?+]", Operator),  # occurrence
             (r"\^", Operator),  # cuts
-            (r"(\.\.\.|\.\.)", Operator),  # rangeop
+            (r"\.\.\.|\.\.", Operator),  # rangeop
             (words(_controls, suffix=r"\b"), Operator.Word),  # ctlops
             # into choice op
             (rf"&(?=\s*({_re_id}|\())", Operator),

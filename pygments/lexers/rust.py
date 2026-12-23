@@ -107,7 +107,7 @@ class RustLexer(RegexLexer):
             # Path separators, so types don't catch them.
             (r'::\b', Punctuation),
             # Types in positions.
-            (r'(?::|->)', Punctuation, 'typename'),
+            (r':|->', Punctuation, 'typename'),
             # Labels
             (r'(break|continue)(\b\s*)(\'[a-zA-Z_\u0080-\U0010ffff]\w*)?',
              bygroups(Keyword, Text.Whitespace, Name.Label)),
@@ -194,7 +194,7 @@ class RustLexer(RegexLexer):
             default('#pop'),
         ],
         'lifetime': [
-            (r"(static|_)", Name.Builtin),
+            (r"static|_", Name.Builtin),
             (r"[a-zA-Z_\u0080-\U0010ffff]\w*", Name.Attribute),
             default('#pop'),
         ],

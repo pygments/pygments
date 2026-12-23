@@ -64,7 +64,7 @@ class DevicetreeLexer(RegexLexer):
             (words(('compatible', 'model', 'phandle', 'status', '#address-cells',
                     '#size-cells', 'reg', 'virtual-reg', 'ranges', 'dma-ranges',
                     'device_type', 'name'), suffix=r'\b'), Keyword.Reserved),
-            (r'([~!%^&*+=|?:<>/#-])', Operator),
+            (r'[~!%^&*+=|?:<>/#-]', Operator),
             (r'[(){},.\]]', Punctuation),
             (r'\[', Punctuation, 'bytestring'),
             # the list is bounded, since the lookahead is repeated for each

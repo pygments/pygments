@@ -320,7 +320,7 @@ class ZeekLexer(RegexLexer):
 
         'operators': [
             (r'[!%*/+<=>~|&^-]', Operator),
-            (r'([-+=&|]{2}|[+=!><-]=)', Operator),
+            (r'[-+=&|]{2}|[+=!><-]=', Operator),
             (r'(in|as|is|of)\b', Operator.Word),
             (r'\??\$', Operator),
         ],
@@ -388,7 +388,7 @@ class PuppetLexer(RegexLexer):
         ],
 
         'operators': [
-            (r'(=>|\?|<|>|=|\+|-|/|\*|~|!|\|)', Operator),
+            (r'=>|\?|<|>|=|\+|-|/|\*|~|!|\|', Operator),
             (r'(in|and|or|not)\b', Operator.Word),
         ],
 
@@ -579,7 +579,7 @@ class VGLLexer(RegexLexer):
              r'|global|set|join|library|compile_option|file|exists|create|copy'
              r'|delete|enable|windows|name|notprotected)(?! *[=<>.,()])',
              Keyword),
-            (r'(true|false|null|empty|error|locked)', Keyword.Constant),
+            (r'true|false|null|empty|error|locked', Keyword.Constant),
             (r'[~^*#!%&\[\]()<>|+=:;,./?-]', Operator),
             (r'"[^"]*"', String),
             (r'(\.)([a-z_$][\w$]*)', bygroups(Operator, Name.Attribute)),
@@ -790,7 +790,7 @@ class CrmshLexer(RegexLexer):
             (rf'([\w#$-]+)(?:(:)({rsc_role_action}))?(?![\w#$-])',
              bygroups(Name, Punctuation, Operator.Word)),
             # punctuation
-            (r'(\\(?=\n)|[\[\](){}/:@])', Punctuation),
+            (r'\\(?=\n)|[\[\](){}/:@]', Punctuation),
             (r'\s+|\n', Whitespace),
         ],
     }

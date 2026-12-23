@@ -117,7 +117,7 @@ class LogtalkLexer(RegexLexer):
             (r'0x[0-9a-fA-F]+', Number.Hex),
             (r'\d+\.?\d*(?:[eE][+-]?\d+)?', Number),
             # Variables
-            (r'([A-Z_][a-zA-Z0-9_]*)', Name.Variable),
+            (r'[A-Z_][a-zA-Z0-9_]*', Name.Variable),
             # Event handlers
             (r'(after|before)(?=[(])', Keyword),
             # Message forwarding handler
@@ -193,7 +193,7 @@ class LogtalkLexer(RegexLexer):
             (r'\bhalt\b', Keyword),
             (r'halt(?=[(])', Keyword),
             # Message sending operators
-            (r'(::|:|\^\^)', Operator),
+            (r'::|:|\^\^', Operator),
             # External call
             (r'[{}]', Keyword),
             # Logic and control
@@ -202,28 +202,28 @@ class LogtalkLexer(RegexLexer):
             # Sorting
             (r'(key)?sort(?=[(])', Keyword),
             # Bitwise functors
-            (r'(>>|<<|/\\|\\\\|\\)', Operator),
+            (r'>>|<<|/\\|\\\\|\\', Operator),
             # Predicate aliases
             (r'\bas\b', Operator),
             # Arithmetic evaluation
             (r'\bis\b', Keyword),
             # Arithmetic comparison
-            (r'(=:=|=\\=|<|=<|>=|>)', Operator),
+            (r'=:=|=\\=|<|=<|>=|>', Operator),
             # Term creation and decomposition
             (r'=\.\.', Operator),
             # Term unification
-            (r'(=|\\=)', Operator),
+            (r'=|\\=', Operator),
             # Term comparison
-            (r'(==|\\==|@=<|@<|@>=|@>)', Operator),
+            (r'==|\\==|@=<|@<|@>=|@>', Operator),
             # Evaluable functors
-            (r'(//|[-+*/])', Operator),
+            (r'//|[-+*/]', Operator),
             (r'\b(e|pi|div|mod|rem)\b', Operator),
             # Other arithmetic functors
             (r'\b\*\*\b', Operator),
             # DCG rules
             (r'-->', Operator),
             # Control constructs
-            (r'([!;]|->)', Operator),
+            (r'[!;]|->', Operator),
             # Logic and control
             (r'\\+', Operator),
             # Mode operators
@@ -284,16 +284,16 @@ class LogtalkLexer(RegexLexer):
             (r'0x[0-9a-fA-F]+', Number.Hex),
             (r'\d+\.?\d*(?:[eE][+-]?\d+)?', Number),
             # Variables
-            (r'([A-Z_][a-zA-Z0-9_]*)', Name.Variable),
+            (r'[A-Z_][a-zA-Z0-9_]*', Name.Variable),
             # Atoms
             (r"[a-z][a-zA-Z0-9_]*", Text),
             (r"'", String, 'quoted_atom'),
             # Double-quoted terms
             (r'"', String, 'double_quoted_term'),
             # End of entity-opening directive
-            (r'([)]\.)', Text, 'root'),
+            (r'[)]\.', Text, 'root'),
             # Scope operator
-            (r'(::)', Operator),
+            (r'::', Operator),
             # Punctuation
             (r'[()\[\],.|]', Text),
             # Comments

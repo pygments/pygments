@@ -82,7 +82,7 @@ class BareLexer(RegexLexer):
             (r'\(', Text, 'union'),
             (r'(\[)([a-z][a-z-A-Z0-9]+)(\])', bygroups(Text, Keyword, Text)),
             (r'(\[)([A-Z][a-z-A-Z0-9]+)(\])', bygroups(Text, Name.Class, Text)),
-            (r'([A-Z][a-z-A-Z0-9]+)', Name.Class),
+            (r'[A-Z][a-z-A-Z0-9]+', Name.Class),
             (words(keywords), Keyword),
             (r'\n', Text, '#pop'),
             (r'\{', Text, 'struct'),

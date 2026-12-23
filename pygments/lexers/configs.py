@@ -601,7 +601,7 @@ class SquidConfLexer(RegexLexer):
             (words(actions_log, prefix=r'log/', suffix=r'='), String),
             (words(acls, prefix=r'\b', suffix=r'\b'), Keyword),
             (ip, Number.Float),
-            (r'(?:\b\d+\b(?:-\b\d+|%)?)', Number),
+            (r'\b\d+\b(?:-\b\d+|%)?', Number),
             (r'\S+', Text),
         ],
         'comment': [

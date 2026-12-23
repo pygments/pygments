@@ -576,7 +576,7 @@ class apdlexer(RegexLexer):
         ],
         'core': [
             # Operators
-            (r'(\*\*|\*|\+|-|\/|<|>|<=|>=|==|\/=|=|\(|\))', Operator),
+            (r'\*\*|\*|\+|-|\/|<|>|<=|>=|==|\/=|=|\(|\)', Operator),
             (r'/EOF', Generic.Emph),
             (r'[\.(),:&;]', Punctuation),
         ],
@@ -587,7 +587,7 @@ class apdlexer(RegexLexer):
         ],
         'nums': [
             (r'[+-]?\d*\.\d+([efEF][-+]?\d+)?', Number.Float), # with dot
-            (r'([+-]?\d+([efEF][-+]?\d+))', Number.Float), # With scientific notation
+            (r'[+-]?\d+([efEF][-+]?\d+)', Number.Float), # With scientific notation
             (r'\b\d+(?![.ef])', Number.Integer), # integer simple
         ]
     }

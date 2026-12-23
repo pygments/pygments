@@ -345,7 +345,7 @@ class SwigLexer(CppLexer):
         ],
         'statements': [
             # SWIG directives
-            (r'(%[a-z_][a-z0-9_]*)', Name.Function),
+            (r'%[a-z_][a-z0-9_]*', Name.Function),
             # Special variables
             (r'\$\**\&?\w+', Name),
             # Stringification / additional preprocessor directives

@@ -43,18 +43,18 @@ class GherkinLexer(RegexLexer):
         'feature_elements': [
             (step_keywords, Keyword, "step_content_stack"),
             include('comments'),
-            (r"(\s|.)", Name.Function),
+            (r"\s|.", Name.Function),
         ],
         'feature_elements_on_stack': [
             (step_keywords, Keyword, "#pop:2"),
             include('comments'),
-            (r"(\s|.)", Name.Function),
+            (r"\s|.", Name.Function),
         ],
         'examples_table': [
             (blank_run_start + blank + r"+\|", Keyword,
              'examples_table_header'),
             include('comments'),
-            (r"(\s|.)", Name.Function),
+            (r"\s|.", Name.Function),
         ],
         'examples_table_header': [
             (blank_run_start + blank + r"+\|\s*$", Keyword, "#pop:2"),
@@ -71,17 +71,17 @@ class GherkinLexer(RegexLexer):
         'narrative': [
             include('scenario_sections_on_stack'),
             include('comments'),
-            (r"(\s|.)", Name.Function),
+            (r"\s|.", Name.Function),
         ],
         'table_vars': [
-            (r'(<[^>]+>)', Name.Variable),
+            (r'<[^>]+>', Name.Variable),
         ],
         'numbers': [
             (r'(\d+\.?\d*|\d*\.\d+)([eE][+-]?[0-9]+)?', Number),
         ],
         'string': [
             include('table_vars'),
-            (r'(\s|.)', String),
+            (r'\s|.', String),
         ],
         'py_string': [
             (r'"""', Keyword, "#pop"),
@@ -100,7 +100,7 @@ class GherkinLexer(RegexLexer):
             include('table_vars'),
             include('numbers'),
             include('comments'),
-            (r'(\s|.)', Name.Function),
+            (r'\s|.', Name.Function),
         ],
         'table_content': [
             (blank_run_start + blank + r"+\|\s*$", Keyword, "#pop"),
@@ -133,7 +133,7 @@ class GherkinLexer(RegexLexer):
             (examples_keywords,
              bygroups(Name.Function, Keyword, Keyword, Name.Function),
              'examples_table'),
-            (r'(\s|.)', Name.Function),
+            (r'\s|.', Name.Function),
         ]
     }
 

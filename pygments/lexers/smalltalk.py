@@ -175,7 +175,7 @@ class NewspeakLexer(RegexLexer):
             (r'[\[\]]', Punctuation),
             (r'[{}]', Punctuation),
 
-            (r'(\^|\+|\/|~|\*|<|>|=|@|%|\||&|\?|!|,|-|:)', Operator),
+            (r'\^|\+|\/|~|\*|<|>|=|@|%|\||&|\?|!|,|-|:', Operator),
             (r'[.;]', Punctuation),
             include('whitespace'),
             include('literals'),

@@ -152,7 +152,7 @@ class RebolLexer(RegexLexer):
             (r'([^(^{")\s/[\]]+)(?=[:({"\s/\[\]])', word_callback),
             (r'<[\w:.-]*>', Name.Tag),
             (r'<[^(<>\s")]+', Name.Tag, 'tag'),
-            (r'([^(^{")\s]+)', Text),
+            (r'[^(^{")\s]+', Text),
         ],
         'string': [
             (r'[^(^")]+', String),
@@ -344,7 +344,7 @@ class RedLexer(RegexLexer):
             (r'([^(^{^")\s/[\]]+)(?=[:({"\s/\[\]])', word_callback),
             (r'<[\w:.-]*>', Name.Tag),
             (r'<[^(<>\s")]+', Name.Tag, 'tag'),
-            (r'([^(^{")\s]+)', Text),
+            (r'[^(^{")\s]+', Text),
         ],
         'string': [
             (r'[^(^")]+', String),

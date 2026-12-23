@@ -428,7 +428,7 @@ class PostgresExplainLexer(RegexLexer):
 
             # Special keyword to handle ON CONFLICT
             (r'Conflict(ing)? ', Comment.Preproc, 'conflict'),
-            (r'(Tuples Inserted: )', Comment.Preproc, 'predicate'),
+            (r'Tuples Inserted: ', Comment.Preproc, 'predicate'),
 
             # Special keyword for InitPlan or SubPlan
             (r'(InitPlan|SubPlan)( )(\d+)( )',
@@ -480,7 +480,7 @@ class PostgresExplainLexer(RegexLexer):
 
             # Handle JIT counters
             (r'(JIT|Functions|Options|Timing)(:)', bygroups(Comment.Preproc, Punctuation)),
-            (r'(Inlining|Optimization|Expressions|Deforming|Generation|Emission|Total)', Keyword.Pseudo),
+            (r'Inlining|Optimization|Expressions|Deforming|Generation|Emission|Total', Keyword.Pseudo),
 
             # Handle Triggers counters
             (r'(Trigger)( )(\S*)(:)( )',

@@ -96,7 +96,7 @@ class MoinWikiLexer(RegexLexer):
              bygroups(Generic.Heading, using(this), Generic.Heading, String)),
             # Literal code blocks, with optional shebang
             (r'(\{\{\{)(\n#!.+)?', bygroups(Name.Builtin, Name.Namespace), 'codeblock'),
-            (r'(\'\'\'?|\|\||`|__|~~|\^|,,|::)', Comment),  # Formatting
+            (r'\'\'\'?|\|\||`|__|~~|\^|,,|::', Comment),  # Formatting
             # Lists
             (r'^( +)([.*-])( )', bygroups(Text, Name.Builtin, Text)),
             (r'^( +)([a-z]{1,5}\.)( )', bygroups(Text, Name.Builtin, Text)),

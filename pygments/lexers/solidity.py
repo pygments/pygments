@@ -68,8 +68,8 @@ class SolidityLexer(RegexLexer):
             (r'/(\\\n)?[*][\w\W]*', Comment.Multiline)
         ],
         'constants': [
-            (r'("(\\"|.)*?")', String.Double),
-            (r"('(\\'|.)*?')", String.Single),
+            (r'"(\\"|.)*?"', String.Double),
+            (r"'(\\'|.)*?'", String.Single),
             (r'\b0[xX][0-9a-fA-F]+\b', Number.Hex),
             (r'\b\d+\b', Number.Decimal),
         ],

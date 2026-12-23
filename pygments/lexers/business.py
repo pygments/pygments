@@ -53,7 +53,7 @@ class CobolLexer(RegexLexer):
             (r'[ \t]+', Whitespace),
         ],
         'comment': [
-            (r'(^.{6}[*/].*\n|^.{6}|\*>.*\n)', Comment),
+            (r'^.{6}[*/].*\n|^.{6}|\*>.*\n', Comment),
         ],
         'core': [
             # Figurative constants
@@ -175,11 +175,11 @@ class CobolLexer(RegexLexer):
              r'BINARY)\s*($|(?=[^\w\-]))', Keyword.Type),
 
             # Operators
-            (r'(\*\*|\*|\+|-|/|<=|>=|<|>|==|/=|=)', Operator),
+            (r'\*\*|\*|\+|-|/|<=|>=|<|>|==|/=|=', Operator),
 
             # (r'(::)', Keyword.Declaration),
 
-            (r'([(),;:&%.])', Punctuation),
+            (r'[(),;:&%.]', Punctuation),
 
             # Intrinsics
             (r'(^|(?<=[^\w\-]))(ABS|ACOS|ANNUITY|ASIN|ATAN|BYTE-LENGTH|'
@@ -234,7 +234,7 @@ class CobolFreeformatLexer(CobolLexer):
 
     tokens = {
         'comment': [
-            (r'(\*>.*\n|^\w*\*.*$)', Comment),
+            (r'\*>.*\n|^\w*\*.*$', Comment),
         ],
     }
 

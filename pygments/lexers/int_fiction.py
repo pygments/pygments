@@ -438,7 +438,7 @@ class Inform6Lexer(RegexLexer):
             (r'(font|style)\b', Keyword,
              ('default', 'miscellaneous-keyword?')),
             (r'for\b', Keyword, ('for', '(?')),
-            (r'(if|switch|while)', Keyword,
+            (r'if|switch|while', Keyword,
              ('expression', '_expression', '(?')),
             (r'(jump|save|restore)\b', Keyword, ('default', 'label?')),
             (r'objectloop\b', Keyword,

@@ -683,7 +683,7 @@ class LlvmMirLexer(RegexLexer):
         ],
         'llvm_ir': [
             # Documents end with '...' or '---'
-            (r'(\.\.\.|(?=---))', Keyword, '#pop'),
+            (r'\.\.\.|(?=---)', Keyword, '#pop'),
             # Delegate to the LlvmLexer
             (r'([\s\S]+?)(?=(\.\.\.|---))', bygroups(using(LlvmLexer))),
         ],
@@ -691,7 +691,7 @@ class LlvmMirLexer(RegexLexer):
             # Comments are hashes at the YAML level
             (r'#.*', Comment),
             # Documents end with '...' or '---'
-            (r'(\.\.\.|(?=---))', Keyword, '#pop'),
+            (r'\.\.\.|(?=---)', Keyword, '#pop'),
             # Handle the simple attributes
             (r'name:', Keyword, 'name'),
             (words(('alignment', ),
@@ -724,7 +724,7 @@ class LlvmMirLexer(RegexLexer):
         'llvm_mir_body': [
             # Documents end with '...' or '---'.
             # We have to pop llvm_mir_body and llvm_mir
-            (r'(\.\.\.|(?=---))', Keyword, '#pop:2'),
+            (r'\.\.\.|(?=---)', Keyword, '#pop:2'),
             # Delegate the body block to the LlvmMirBodyLexer
             (r'([\s\S]+?)(?=\.\.\.|---)', bygroups(using(LlvmMirBodyLexer))),
             # The '...' is optional. If we didn't already find it then it isn't

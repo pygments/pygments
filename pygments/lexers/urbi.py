@@ -106,7 +106,7 @@ class UrbiscriptLexer(ExtendedRegexLexer):
              Name.Builtin),
             (r'(?:this)\b', Name.Builtin.Pseudo),
             # don't match single | and &
-            (r'(?:[-=+*%/<>~^:]+|\.&?|\|\||&&)', Operator),
+            (r'[-=+*%/<>~^:]+|\.&?|\|\||&&', Operator),
             (r'(?:and_eq|and|bitand|bitor|in|not|not_eq|or_eq|or|xor_eq|xor)\b',
              Operator.Word),
             (r'[{}\[\]()]+', Punctuation),

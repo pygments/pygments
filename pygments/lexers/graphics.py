@@ -606,7 +606,7 @@ class GnuplotLexer(RegexLexer):
             (r'"', String, 'dqstring'),
             (r"'", String, 'sqstring'),
             (r'(\d+\.\d*|\.\d+|\d+)[eE][+-]?\d+', Number.Float),
-            (r'(\d+\.\d*|\.\d+)', Number.Float),
+            (r'\d+\.\d*|\.\d+', Number.Float),
             (r'-?\d+', Number.Integer),
             ('[,.~!%^&*+=|?:<>/-]', Operator),
             (r'[{}()\[\]]', Punctuation),

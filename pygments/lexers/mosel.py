@@ -434,14 +434,14 @@ class MoselLexer(RegexLexer):
             (r'0[xX][0-9a-fA-F]+', Number),
             (r'"', String.Double, 'double_quote'),
             (r'\'', String.Single, 'single_quote'),
-            (r'(\w+|(\.(?!\.)))', Text),
+            (r'\w+|(\.(?!\.))', Text),
         ],
         'single_quote': [
             (r'\'', String.Single, '#pop'),
             (r'[^\']+', String.Single),
         ],
         'double_quote': [
-            (r'(\\"|\\[0-7]{1,3}\D|\\[abfnrtv]|\\\\)', String.Escape),
+            (r'\\"|\\[0-7]{1,3}\D|\\[abfnrtv]|\\\\', String.Escape),
             (r'\"', String.Double, '#pop'),
             (r'[^"\\]+', String.Double),
         ],

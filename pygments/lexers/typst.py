@@ -98,7 +98,7 @@ class TypstLexer(RegexLexer):
             include('into_code'),
             (r'([a-zA-Z][a-zA-Z0-9-]*)(\s*)(\()', bygroups(Name.Function, Whitespace, Punctuation)),
             (r'([a-zA-Z][a-zA-Z0-9-]*)(:)', bygroups(Name.Variable, Punctuation)), # named arguments in math functions
-            (r'([a-zA-Z][a-zA-Z0-9-]*)', Name.Variable), # both variables and symbols (_ isn't supported for variables)
+            (r'[a-zA-Z][a-zA-Z0-9-]*', Name.Variable), # both variables and symbols (_ isn't supported for variables)
             (r'[0-9]+(\.[0-9]+)?', Number),
             (r'\.{1,3}|\(|\)|,|\{|\}', Punctuation),
             (r'"[^"]*"', String.Double),
@@ -135,7 +135,7 @@ class TypstLexer(RegexLexer):
             # FIXME: make this work
             ## (r'(import|include)( *)(")([^"])(")',
             ##  bygroups(Keyword.Reserved, Text, Punctuation, String.Double, Punctuation)),
-            (r'([a-zA-Z_][a-zA-Z0-9_-]*)', Name.Variable),
+            (r'[a-zA-Z_][a-zA-Z0-9_-]*', Name.Variable),
             (r'[ \t\n]+', Whitespace),
             (r':', Punctuation), # from imports like "import a: b" or "show: text.with(..)"
         ],

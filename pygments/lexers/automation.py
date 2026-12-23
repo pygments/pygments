@@ -49,7 +49,7 @@ class AutohotkeyLexer(RegexLexer):
             (r'"', String, combined('stringescape', 'dqs')),
             include('numbers'),
             (r'[a-zA-Z_#@$][\w#@$]*', Name),
-            (r'\\|\'', Text),
+            (r"[\\']", Text),
             (r'\`([,%`abfnrtv\-+;])', String.Escape),
             include('garbage'),
         ],
@@ -341,7 +341,7 @@ class AutoItLexer(RegexLexer):
             (r"'", String, 'sqs'),
             include('numbers'),
             (r'[a-zA-Z_#@$][\w#@$]*', Name),
-            (r'\\|\'', Text),
+            (r"[\\']", Text),
             (r'\`([,%`abfnrtv\-+;])', String.Escape),
             (r'_\n', Text),  # Line continuation
             include('garbage'),

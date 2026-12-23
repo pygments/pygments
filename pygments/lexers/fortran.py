@@ -90,9 +90,9 @@ class FortranLexer(RegexLexer):
              Keyword.Type),
 
             # Operators
-            (r'(\*\*|\*|\+|-|\/|<|>|<=|>=|==|\/=|=)', Operator),
+            (r'\*\*|\*|\+|-|\/|<|>|<=|>=|==|\/=|=', Operator),
 
-            (r'(::)', Keyword.Declaration),
+            (r'::', Keyword.Declaration),
 
             (r'[()\[\],:&%;.]', Punctuation),
             # Intrinsics
@@ -195,7 +195,7 @@ class FortranFixedLexer(RegexLexer):
             (r'[C*].*\n', Comment),
             (r'#.*\n', Comment.Preproc),
             (r' {0,4}!.*\n', Comment),
-            (r'(.{5})', Name.Label, 'cont-char'),
+            (r'.{5}', Name.Label, 'cont-char'),
             (r'.*\n', using(FortranLexer)),
         ],
         'cont-char': [

@@ -230,10 +230,10 @@ class SchemeLexer(RegexLexer):
             (r"#\\([()/'\"._!§$%& ?=+-]|[a-zA-Z0-9]+)", String.Char, "#pop"),
 
             # constants
-            (r'(#t|#f)', Name.Constant, '#pop'),
+            (r'#t|#f', Name.Constant, '#pop'),
 
             # special operators
-            (r"('|#|`|,@|,|\.)", Operator),
+            (r"'|#|`|,@|,|\.", Operator),
 
             # first variable in a quoted string like
             # '(this is syntactic sugar)
@@ -458,7 +458,7 @@ class CommonLispLexer(RegexLexer):
             (r'#[+-]', Operator),
 
             # special operators that should have been parsed already
-            (r'(,@|,|\.)', Operator),
+            (r',@|,|\.', Operator),
 
             # special constants
             (r'(t|nil)' + terminated, Name.Constant),
@@ -2274,7 +2274,7 @@ class EmacsLispLexer(RegexLexer):
             (r'#\d+#', Operator),
 
             # special operators that should have been parsed already
-            (r'(,@|,|\.|:)', Operator),
+            (r',@|,|\.|:', Operator),
 
             # special constants
             (r'(t|nil)' + terminated, Name.Constant),
@@ -2375,13 +2375,13 @@ class ShenLexer(RegexLexer):
             (r'\s+', Whitespace),
             (r'_{5,}', Punctuation),
             (r'={5,}', Punctuation),
-            (r'(;|:=|\||--?>|<--?)', Punctuation),
-            (r'(:-|:|\{|\})', Literal),
+            (r';|:=|\||--?>|<--?', Punctuation),
+            (r':-|:|\{|\}', Literal),
             (r'[+-]*\d*\.\d+(e[+-]?\d+)?', Number.Float),
             (r'[+-]*\d+', Number.Integer),
             (r'"', String, 'string'),
             (variable, Name.Variable),
-            (r'(true|false|<>|\[\])', Keyword.Pseudo),
+            (r'true|false|<>|\[\]', Keyword.Pseudo),
             (symbol_name, Literal),
             (r'[\[\]()]', Punctuation),
         ],
@@ -2514,10 +2514,10 @@ class CPSALexer(RegexLexer):
             (r"#\\([()/'\"._!§$%& ?=+-]|[a-zA-Z0-9]+)", String.Char),
 
             # constants
-            (r'(#t|#f)', Name.Constant),
+            (r'#t|#f', Name.Constant),
 
             # special operators
-            (r"('|#|`|,@|,|\.)", Operator),
+            (r"'|#|`|,@|,|\.", Operator),
 
             # highlight the keywords
             (words(_keywords, suffix=r'\b'), Keyword),
@@ -2692,7 +2692,7 @@ class XtlangLexer(RegexLexer):
             (r"#\\([()/'\"._!§$%& ?=+-]|[a-zA-Z0-9]+)", String.Char),
 
             # special operators
-            (r"('|#|`|,@|,|\.)", Operator),
+            (r"'|#|`|,@|,|\.", Operator),
 
             # keywords
             (words(scheme_keywords, prefix=r'(?<=\()'), Keyword),
@@ -2724,7 +2724,7 @@ class XtlangLexer(RegexLexer):
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
 
             # true/false constants
-            (r'(#t|#f)', Name.Constant),
+            (r'#t|#f', Name.Constant),
 
             # keywords
             (words(common_keywords, prefix=r'(?<=\()'), Keyword),
@@ -2802,7 +2802,7 @@ class FennelLexer(RegexLexer):
 
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
 
-            (r'(true|false|nil)', Name.Constant),
+            (r'true|false|nil', Name.Constant),
 
             # these are technically strings, but it's worth visually
             # distinguishing them because their intent is different

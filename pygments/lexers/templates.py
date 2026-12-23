@@ -385,7 +385,7 @@ class DjangoLexer(RegexLexer):
             (r'\.\w+', Name.Variable),
             (r':?"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
             (r":?'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
-            (r'([{}()\[\]+\-*/%,:~]|[><=]=?|!=)', Operator),
+            (r'[{}()\[\]+\-*/%,:~]|[><=]=?|!=', Operator),
             # Jinja allows single underscores between digits
             (r"0[xX][0-9a-fA-F]+(?:_[0-9a-fA-F]+)*[Ll]?|"
              r"[0-9]+(?:_[0-9]+)*(?:\.(?:[0-9]+(?:_[0-9]+)*)?)?"
@@ -2219,7 +2219,7 @@ class TwigLexer(RegexLexer):
             (r'\.[0-9]+', Number),
             (r':?"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
             (r":?'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
-            (r'([{}()\[\]+\-*/,:~%]|\.\.|\?|:|\*\*|\/\/|!=|[><=]=?)', Operator),
+            (r'[{}()\[\]+\-*/,:~%]|\.\.|\?|:|\*\*|\/\/|!=|[><=]=?', Operator),
             (r"0[xX][0-9a-fA-F]+[Ll]?|"
              r"[0-9]+(?:\.[0-9]*)?(?:[eE][+-]?[0-9]+)?[flFLdD]?", Number),
         ],

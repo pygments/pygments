@@ -82,7 +82,7 @@ class AmplLexer(RegexLexer):
             (r'(\d+\.(?!\.)\d*|(?<!\.)\.\d+)([eE][+-]?\d+)?', Number.Float),
             (r'\d+([eE][+-]?\d+)?', Number.Integer),
             (r'[+-]?Infinity', Number.Integer),
-            (r'(\w+|(\.(?!\.)))', Text)
+            (r'\w+|(\.(?!\.))', Text)
         ]
 
     }

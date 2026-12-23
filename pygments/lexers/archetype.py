@@ -163,7 +163,7 @@ class OdinLexer(AtomsLexer):
         ],
         'root': [
             include('whitespace'),
-            (r'([Tt]rue|[Ff]alse)', Literal),
+            (r'[Tt]rue|[Ff]alse', Literal),
             include('values'),
             # x-ref path
             (r'/', Punctuation, 'path'),
@@ -233,7 +233,7 @@ class CadlLexer(AtomsLexer):
             # attribute name
             (r'[a-z_]\w*', Name.Class),
             (r'\[', Punctuation, 'any_code'),
-            (r'(~|//|\\\\|\+|-|/|\*|\^|!=|=|<=|>=|<|>]?)', Operator),
+            (r'~|//|\\\\|\+|-|/|\*|\^|!=|=|<=|>=|<|>]?', Operator),
             (r'\(', Punctuation),
             (r'\)', Punctuation),
             # for lists of values
@@ -292,7 +292,7 @@ class AdlLexer(AtomsLexer):
         'metadata': [
             (r'\)', Punctuation, '#pop'),
             (r';', Punctuation),
-            (r'([Tt]rue|[Ff]alse)', Literal),
+            (r'[Tt]rue|[Ff]alse', Literal),
             # numbers and version ids
             (r'\d+(\.\d+)*', Literal),
             # Guids

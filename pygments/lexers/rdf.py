@@ -122,7 +122,7 @@ class SparqlLexer(RegexLexer):
              r'count|sum|min|max|avg|sample|group_concat|separator)\b',
              Name.Function),
             # boolean literals ::
-            (r'(true|false)', Keyword.Constant),
+            (r'true|false', Keyword.Constant),
             # double literals ::
             (r'[+\-]?(\d+\.\d*' + EXPONENT + r'|\.?\d+' + EXPONENT + ')', Number.Float),
             # decimal literals ::
@@ -130,7 +130,7 @@ class SparqlLexer(RegexLexer):
             # integer literals ::
             (r'[+\-]?\d+', Number.Integer),
             # operators ::
-            (r'(\|\||&&|=|\*|\-|\+|/|!=|<=|>=|!|<|>)', Operator),
+            (r'\|\||&&|=|\*|\-|\+|/|!=|<=|>=|!|<|>', Operator),
             # punctuation characters ::
             (r'[(){}.;,:^\[\]]', Punctuation),
             # line comments ::
@@ -422,7 +422,7 @@ class ShExCLexer(RegexLexer):
             (r'(' + PN_PREFIX + r')?(\:)(' + PN_LOCAL + ')?',
              bygroups(Name.Namespace, Punctuation, Name.Tag)),
             # boolean literals ::
-            (r'(true|false)', Keyword.Constant),
+            (r'true|false', Keyword.Constant),
             # double literals ::
             (r'[+\-]?(\d+\.\d*' + EXPONENT + r'|\.?\d+' + EXPONENT + ')', Number.Float),
             # decimal literals ::

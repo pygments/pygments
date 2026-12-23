@@ -60,8 +60,8 @@ class BlitzMaxLexer(RegexLexer):
             # Other
             (rf'(?:(?:(:)?([ \t]*)(:?{bmax_vopwords}|([+\-*/&|~]))|Or|And|Not|[=<>^]))', Operator),
             (r'[(),.:\[\]]', Punctuation),
-            (r'(?:#[\w \t]*)', Name.Label),
-            (r'(?:\?[\w \t]*)', Comment.Preproc),
+            (r'#[\w \t]*', Name.Label),
+            (r'\?[\w \t]*', Comment.Preproc),
             # Identifiers
             (rf'\b(New)\b([ \t]?)([(]?)({bmax_name})',
              bygroups(Keyword.Reserved, Whitespace, Punctuation, Name.Class)),
@@ -145,7 +145,7 @@ class BlitzBasicLexer(RegexLexer):
                     'First', 'Last', 'Before', 'After'),
                    prefix=r'\b', suffix=r'\b'),
              Operator),
-            (r'([+\-*/~=<>^])', Operator),
+            (r'[+\-*/~=<>^]', Operator),
             (r'[(),:\[\]\\]', Punctuation),
             (rf'\.([ \t]*)({bb_name})', Name.Label),
             # Identifiers
@@ -623,7 +623,7 @@ class BBCBasicLexer(RegexLexer):
             (r'(GOTO|GOSUB|THEN|RESTORE)(\s*)(\d+)',
              bygroups(Keyword, Whitespace, Name.Label)),
 
-            (r'(TRUE|FALSE)', Keyword.Constant),
+            (r'TRUE|FALSE', Keyword.Constant),
             (r'(PAGE|LOMEM|HIMEM|TIME|WIDTH|ERL|ERR|REPORT\$|POS|VPOS|VOICES)',
              Keyword.Pseudo),
 
@@ -640,8 +640,8 @@ class BBCBasicLexer(RegexLexer):
             (r'[+-]?[0-9]+E[+-]?[0-9]+', Number.Float),
             (r'[+-]?\d+', Number.Integer),
 
-            (r'([A-Za-z_@][\w@]*[%$]?)', Name.Variable),
-            (r'([+\-]=|[$!|?+\-*/%^=><();]|>=|<=|<>|<<|>>|>>>|,)', Operator),
+            (r'[A-Za-z_@][\w@]*[%$]?', Name.Variable),
+            (r'[+\-]=|[$!|?+\-*/%^=><();]|>=|<=|<>|<<|>>|>>>|,', Operator),
         ],
         'string': [
             (r'[^"\n]+', String.Double),

@@ -317,7 +317,7 @@ class UcodeLexer(RegexLexer):
 
     tokens = {
         'root': [
-            (r'(#.*\n)', Comment),
+            (r'#.*\n', Comment),
             (words((
                 'con', 'declend', 'end',
                 'global',
@@ -379,7 +379,7 @@ class UcodeLexer(RegexLexer):
             (r'\d+(\s*|\.$|$)', Number.Integer),
             (r'[+-]?\d*\.\d+(E[-+]?\d+)?', Number.Float),
             (r'[+-]?\d+\.\d*(E[-+]?\d+)?', Number.Float),
-            (r"(<>|=>|[()|:;,.'`]|[{}]|[%^]|[&?])", Punctuation),
+            (r"<>|=>|[()|:;,.'`]|[{}]|[%^]|[&?]", Punctuation),
             (r'\s+', Text),
             (r'[\w-]+', Text),
         ],

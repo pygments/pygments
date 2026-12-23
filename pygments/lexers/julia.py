@@ -115,7 +115,7 @@ class JuliaLexer(RegexLexer):
             (r'(where)(\s+)(' + allowed_variable + ')',
                 bygroups(Keyword, Whitespace, Keyword.Type)),
             # - curly expressions in general
-            (r'(\{)', Punctuation, 'curly'),
+            (r'\{', Punctuation, 'curly'),
             # - names as part of type declaration
             (r'(abstract|primitive)([ \t]+)(type\b)([\s()]+)(' +
                 allowed_variable + r')',

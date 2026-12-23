@@ -526,7 +526,7 @@ class DartLexer(RegexLexer):
             (r'"""', String.Double, '#pop'),
             (r'[^"$\\]+', String.Double),
             include('string_common'),
-            (r'(\$|\")+', String.Double)
+            (r'[$"]+', String.Double)
         ],
         'string_single': [
             (r"'", String.Single, '#pop'),
@@ -538,7 +538,7 @@ class DartLexer(RegexLexer):
             (r"'''", String.Single, '#pop'),
             (r'[^\'$\\]+', String.Single),
             include('string_common'),
-            (r'(\$|\')+', String.Single)
+            (r"[$']+", String.Single)
         ]
     }
 
@@ -741,8 +741,8 @@ class LassoLexer(RegexLexer):
             include('lasso'),
         ],
         'requiresection': [
-            (r'(([a-z_][\w.]*=?|[-+*/%])(?=\s*\())', Name, 'requiresignature'),
-            (r'(([a-z_][\w.]*=?|[-+*/%])(?=(\s*::\s*[\w.]+)?\s*,))', Name),
+            (r'([a-z_][\w.]*=?|[-+*/%])(?=\s*\()', Name, 'requiresignature'),
+            (r'([a-z_][\w.]*=?|[-+*/%])(?=(\s*::\s*[\w.]+)?\s*,)', Name),
             (r'[a-z_][\w.]*=?|[-+*/%]', Name, '#pop'),
             (r'(::)(\s*)([a-z_][\w.]*)',
                 bygroups(Punctuation, Whitespace, Name.Label)),
@@ -750,7 +750,7 @@ class LassoLexer(RegexLexer):
             include('whitespacecomments'),
         ],
         'requiresignature': [
-            (r'(\)(?=(\s*::\s*[\w.]+)?\s*,))', Punctuation, '#pop'),
+            (r'\)(?=(\s*::\s*[\w.]+)?\s*,)', Punctuation, '#pop'),
             (r'\)', Punctuation, '#pop:2'),
             (r'-?[a-z_][\w.]*', Name.Attribute),
             (r'(::)(\s*)([a-z_][\w.]*)',
@@ -937,7 +937,7 @@ class ObjectiveJLexer(RegexLexer):
             (r'([a-zA-Z_]\w*)(' + _ws + r'\()([a-zA-Z_]\w*)(\))',
              bygroups(Name.Class, using(this), Name.Label, Text), '#pop'),
             # simple interface / implementation
-            (r'([a-zA-Z_]\w*)', Name.Class, '#pop'),
+            (r'[a-zA-Z_]\w*', Name.Class, '#pop'),
         ],
         'forward_classname': [
             (r'([a-zA-Z_]\w*)(\s*)(,)(\s*)',
@@ -989,18 +989,18 @@ class ObjectiveJLexer(RegexLexer):
              Name.Function),
 
             # smallest possible selector piece
-            (r'(:)', Name.Function),
+            (r':', Name.Function),
 
             # var args
             (r'(,' + _ws + r'\.\.\.)', using(this)),
 
             # param name
-            (r'([$a-zA-Z_]\w+)', Text),
+            (r'[$a-zA-Z_]\w+', Text),
         ],
         'expression': [
             (r'([$a-zA-Z_]\w*)(\()', bygroups(Name.Function,
                                               Punctuation)),
-            (r'(\))', Punctuation, "#pop"),
+            (r'\)', Punctuation, "#pop"),
         ],
         'string': [
             (r'"', String, '#pop'),
@@ -1168,10 +1168,10 @@ class MaskLexer(RegexLexer):
             (r'"""', String, 'string-trpl-double'),
             (r"'", String, 'string-single'),
             (r'"', String, 'string-double'),
-            (r'([\w-]+)', Name.Tag, 'node'),
-            (r'([^.#;{>\s]+)', Name.Class, 'node'),
-            (r'(#[\w-]+)', Name.Function, 'node'),
-            (r'(\.[\w-]+)', Name.Variable.Class, 'node')
+            (r'[\w-]+', Name.Tag, 'node'),
+            (r'[^.#;{>\s]+', Name.Class, 'node'),
+            (r'#[\w-]+', Name.Function, 'node'),
+            (r'\.[\w-]+', Name.Variable.Class, 'node')
         ],
         'string-base': [
             (r'\\.', String.Escape),

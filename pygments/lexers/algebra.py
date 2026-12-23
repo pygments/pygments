@@ -180,10 +180,10 @@ class MathematicaLexer(RegexLexer):
             # Named character escapes, e.g. \[Nu], \[CapitalAlpha].
             (r'\\\[[A-Za-z][A-Za-z0-9]*\]', String.Escape),
 
-            (r'([a-zA-Z][A-Za-z0-9]*`)', Name.Namespace),
-            (r'([A-Za-z0-9]*_+[A-Za-z0-9]*)', Name.Variable),
+            (r'[a-zA-Z][A-Za-z0-9]*`', Name.Namespace),
+            (r'[A-Za-z0-9]*_+[A-Za-z0-9]*', Name.Variable),
             (r'#\d*', Name.Variable),
-            (r'([a-zA-Z]+[a-zA-Z0-9]*)', Name),
+            (r'[a-zA-Z]+[a-zA-Z0-9]*', Name),
 
             (r'-?\d+\.\d*', Number.Float),
             (r'-?\d*\.\d+', Number.Float),

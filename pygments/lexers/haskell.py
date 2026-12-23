@@ -223,8 +223,8 @@ class IdrisLexer(RegexLexer):
             (r"('')?[A-Z][\w\']*", Keyword.Type),
             (r'[a-z][\w\']*', Text),
             #  Special Symbols
-            (r'(<-|::|->|=>|=)', Operator.Word),  # specials
-            (r'([(){}\[\]:!#$%&*+.\\/<=>?@^|~-]+)', Operator.Word),  # specials
+            (r'<-|::|->|=>|=', Operator.Word),  # specials
+            (r'[(){}\[\]:!#$%&*+.\\/<=>?@^|~-]+', Operator.Word),  # specials
             #  Numbers
             (r'\d+[eE][+-]?\d+', Number.Float),
             (r'\d+\.\d+([eE][+-]?\d+)?', Number.Float),
@@ -245,7 +245,7 @@ class IdrisLexer(RegexLexer):
         'funclist': [
             (r'\s+', Whitespace),
             (r'[A-Z]\w*', Keyword.Type),
-            (r'(_[\w\']+|[a-z][\w\']*)', Name.Function),
+            (r'_[\w\']+|[a-z][\w\']*', Name.Function),
             (r'--.*$', Comment.Single),
             (r'\{-', Comment.Multiline, 'comment'),
             (r',', Punctuation),
@@ -328,7 +328,7 @@ class AgdaLexer(RegexLexer):
             (r'\b(Set|Prop)[\u2080-\u2089]*\b', Keyword.Type),
             #  Special Symbols
             (r'[(){}]', Operator),
-            (r'(\.{1,3}|\||\u03BB|\u2200|\u2192|:|=|->)', Operator.Word),
+            (r'\.{1,3}|\||\u03BB|\u2200|\u2192|:|=|->', Operator.Word),
             #  Numbers
             (r'\d+[eE][+-]?\d+', Number.Float),
             (r'\d+\.\d+([eE][+-]?\d+)?', Number.Float),
@@ -442,7 +442,7 @@ class CryptolLexer(RegexLexer):
         'funclist': [
             (r'\s+', Whitespace),
             (r'[A-Z]\w*', Keyword.Type),
-            (r'(_[\w\']+|[a-z][\w\']*)', Name.Function),
+            (r'_[\w\']+|[a-z][\w\']*', Name.Function),
             # TODO: these don't match the comments in docs, remove.
             # (r'--(?![!#$%&*+./<=>?@^|_~:\\]).*?$', Comment.Single),
             # (r'{-', Comment.Multiline, 'comment'),

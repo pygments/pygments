@@ -108,7 +108,7 @@ class TactLexer(RegexLexer):
             (r'(?=\b(?:(?:get|native|extends|mutates|virtual|override|inline|abstract)\s*)*const\b)', Keyword, 'const-declaration'),
         ],
         'const-declaration': [
-            (r'(;)', Punctuation, '#pop'),
+            (r';', Punctuation, '#pop'),
             (r'const', Keyword),
             (words(('get', 'native', 'extends', 'mutates', 'virtual', 'override', 'inline', 'abstract'), suffix=r'\b'), Keyword),
             (r'\b\w+\b', Name.Constant),
@@ -118,7 +118,7 @@ class TactLexer(RegexLexer):
             (r'\s+', Whitespace),
         ],
         'init-declaration-in': [
-            (r'(init)', Keyword, 'init-declaration')
+            (r'init', Keyword, 'init-declaration')
         ],
         'init-declaration': [
             (r'(?<=\})', Punctuation, '#pop'),
@@ -128,7 +128,7 @@ class TactLexer(RegexLexer):
             (r'\s+', Whitespace),
         ],
         'receive-declaration-in': [
-            (r'(receive|exernal)', Keyword, 'receive-declaration')
+            (r'receive|exernal', Keyword, 'receive-declaration')
         ],
         'receive-declaration': [
             (r'(?<=\})', Punctuation, '#pop'),
@@ -137,7 +137,7 @@ class TactLexer(RegexLexer):
             include('block-declaration-in'),
         ],
         'bounce-declaration-in': [
-            (r'(bounced)', Keyword, 'bounce-declaration')
+            (r'bounced', Keyword, 'bounce-declaration')
         ],
         'bounce-declaration': [
             (r'(?<=\})', Punctuation, '#pop'),
@@ -212,7 +212,7 @@ class TactLexer(RegexLexer):
             (r'(\b\w+)(\s*)(\{)', bygroups(Name.Class, Whitespace, Punctuation), 'struct-init')
         ],
         'struct-init': [
-            (r'(\})', Punctuation, '#pop'),
+            (r'\}', Punctuation, '#pop'),
             include('comments'),
             include('struct-property-in'),
             (r'\s+', Whitespace),
@@ -222,16 +222,16 @@ class TactLexer(RegexLexer):
             (r'(\b[\w]+)(\s*)(:)', bygroups(Name.Property, Whitespace, Punctuation), 'struct-property')
         ],
         'struct-property': [
-            (r'(?=\}|\,)', Punctuation, '#pop'),
+            (r'(?=[},])', Punctuation, '#pop'),
             include('comments'),
             include('expressions'),
             (r'\s+', Whitespace),
         ],
         'variable-init-in': [
-            (r'(=)', Operator, 'variable-init')
+            (r'=', Operator, 'variable-init')
         ],
         'variable-init': [
-            (r'(?=\}|\{|\,|\;)',Punctuation, '#pop'),
+            (r'(?=[}{,;])',Punctuation, '#pop'),
             include('comments'),
             include('expressions'),
             (r'\s+', Whitespace),
@@ -240,7 +240,7 @@ class TactLexer(RegexLexer):
             (r'(:)(\s+)', bygroups(Punctuation, Whitespace), 'type-annotation')
         ],
         'type-annotation': [
-            (r'(?=\{|\;|\=|\,|\))', Punctuation, '#pop'),
+            (r'(?=[{;=,)])', Punctuation, '#pop'),
             include('comments'),
             include('type-as-in'),
             include('type-generic-in'),
@@ -263,14 +263,14 @@ class TactLexer(RegexLexer):
             (r'\b(as)(\s+)', bygroups(Keyword, Whitespace), 'type-as'),
         ],
         'type-as': [
-            (r'(?=\{|\;|\=|\,|\)|\>)', Punctuation, '#pop'),
+            (r'(?=[{;=,)>])', Punctuation, '#pop'),
             include('comments'),
             (r'\b\w+', Keyword.Type),
             (r'\s+', Whitespace),
         ],
         'keywords': [
             (words(('if', 'else', 'while', 'do', 'until', 'repeat', 'return', 'extends', 'mutates', 'virtual', 'override', 'inline', 'native', 'let', 'const', 'fun', 'self', 'is', 'initOf', 'map', 'bounced', 'get', 'as'), prefix=r'\b', suffix=r'\b'), Keyword),
-            (r'(<=>|>=|<=|!=|==|\^>>|~>>|>>|<<|\/%|\^%|~%|\^\/|~\/|\+=|-=|\*=|\/=|~\/=|\^\/=|%=|\^%=|<<=|>>=|~>>=|\^>>=|&=|\|=|\^=|\^|=|~|\/|%|-|\*|\+|>|<|&|\||:|\?)', Operator),
+            (r'<=>|>=|<=|!=|==|\^>>|~>>|>>|<<|\/%|\^%|~%|\^\/|~\/|\+=|-=|\*=|\/=|~\/=|\^\/=|%=|\^%=|<<=|>>=|~>>=|\^>>=|&=|\|=|\^=|\^|=|~|\/|%|-|\*|\+|>|<|&|\||:|\?', Operator),
             (words(('true', 'false'), prefix=r'\b', suffix=r'\b'), Keyword.Constant),
         ],
         'string-in': [
@@ -283,7 +283,7 @@ class TactLexer(RegexLexer):
         ],
         'numeric': [
             (r'(?:\b0[xX])[0-9a-fA-F][0-9a-fA-F_]*\b', Number.Hex),
-            (r'(?:\b[0-9]+\b)', Number.Integer),
+            (r'\b[0-9]+\b', Number.Integer),
         ],
         'comments': [
             (r'//.*', Comment.Single),

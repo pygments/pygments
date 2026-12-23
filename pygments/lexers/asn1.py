@@ -155,7 +155,7 @@ class Asn1Lexer(RegexLexer):
             # Type identifier:
             (r"&?[A-Z][-a-zA-Z0-9]*[a-zA-Z0-9]\b", Name.Type),
             # Operators:
-            (r"(::=|\.\.\.|\.\.|\[\[|\]\]|\||\^|-)", Operator),
+            (r"::=|\.\.\.|\.\.|\[\[|\]\]|\||\^|-", Operator),
             # Punctuation:
             (r"[.,{}()\[\]]", Punctuation),
             # String:

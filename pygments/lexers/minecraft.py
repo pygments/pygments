@@ -54,7 +54,7 @@ class SNBTLexer(RegexLexer):
         ],
 
         "literals": [
-            (r"(true|false)", Keyword.Constant),
+            (r"true|false", Keyword.Constant),
             (r"-?\d+[eE]-?\d+", Number.Float),
             (r"-?\d*\.\d+[fFdD]?", Number.Float),
             (r"-?\d+[bBsSlLfFdD]?", Number.Integer),
@@ -195,7 +195,7 @@ class MCFunctionLexer(RegexLexer):
 
         "literals": [
             (r"\.\.", Literal),
-            (r"(true|false)", Keyword.Pseudo),
+            (r"true|false", Keyword.Pseudo),
 
             # these are like unquoted strings and appear in many places
             (r"[A-Za-z_]+", Name.Variable.Class),

@@ -716,7 +716,7 @@ class LessCssLexer(CssLexer):
             (r'\s+', Whitespace),
             (r'//.*\n', Comment.Single),
             (r'/\*[\s\S]*?\*/', Comment.Multiline),
-            (r'(\.|\#)([\w-]+)', bygroups(Punctuation, Name.Class)),
+            (r'([.#])([\w-]+)', bygroups(Punctuation, Name.Class)),
             (r'\(', Punctuation, 'function-start'),
             (r'!important', Comment.Preproc),
             (r'[&>:+~]', Operator),

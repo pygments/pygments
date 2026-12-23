@@ -373,13 +373,13 @@ class XQueryLexer(ExtendedRegexLexer):
             (r'(allowing)(\s+)(empty)',
              bygroups(Keyword, Whitespace, Keyword)),
             (r'external', Keyword),
-            (r'(start|when|end)', Keyword, 'root'),
+            (r'start|when|end', Keyword, 'root'),
             (r'(only)(\s+)(end)', bygroups(Keyword, Whitespace, Keyword),
              'root'),
             (r'collation', Keyword, 'uritooperator'),
 
             # eXist specific XQUF
-            (r'(into|following|preceding|with)', Keyword, 'root'),
+            (r'into|following|preceding|with', Keyword, 'root'),
 
             # support for current context on rhs of Simple Map Operator
             (r'\.', Operator),
@@ -601,7 +601,7 @@ class XQueryLexer(ExtendedRegexLexer):
             (r'#\)', Punctuation, 'operator'),
             (r'\t|\r|\n|[\u0020-\uD7FF]|[\uE000-\uFFFD]|[\U00010000-\U0010FFFF]',
              Literal),
-            (r'(\s+)', Whitespace),
+            (r'\s+', Whitespace),
         ],
         'occurrenceindicator': [
             include('whitespace'),
@@ -617,7 +617,7 @@ class XQueryLexer(ExtendedRegexLexer):
         'qname_braren': [
             include('whitespace'),
             (r'(\{)', pushstate_operator_root_callback),
-            (r'(\()', Punctuation, 'root'),
+            (r'\(', Punctuation, 'root'),
         ],
         'element_qname': [
             (qname, Name.Variable, 'root'),
@@ -633,9 +633,9 @@ class XQueryLexer(ExtendedRegexLexer):
             # order on numbers matters - handle most complex first
             (r'\d+(\.\d*)?[eE][+-]?\d+', Number.Float, 'operator'),
             (r'(\.\d+)[eE][+-]?\d+', Number.Float, 'operator'),
-            (r'(\.\d+|\d+\.\d*)', Number.Float, 'operator'),
-            (r'(\d+)', Number.Integer, 'operator'),
-            (r'(\.\.|\.|\))', Punctuation, 'operator'),
+            (r'\.\d+|\d+\.\d*', Number.Float, 'operator'),
+            (r'\d+', Number.Integer, 'operator'),
+            (r'\.\.|\.|\)', Punctuation, 'operator'),
             (r'(declare)(\s+)(construction)',
              bygroups(Keyword.Declaration, Text, Keyword.Declaration), 'operator'),
             (r'(declare)(\s+)(default)(\s+)(order)',
@@ -782,7 +782,7 @@ class XQueryLexer(ExtendedRegexLexer):
             # eXist specific XQUF
             (r'(update)(\s*)(insert|delete|replace|value|rename)',
              bygroups(Keyword, Whitespace, Keyword)),
-            (r'(into|following|preceding|with)', Keyword),
+            (r'into|following|preceding|with', Keyword),
 
             # Marklogic specific
             (r'(try)(\s*)', bygroups(Keyword, Whitespace), 'root'),
@@ -795,7 +795,7 @@ class XQueryLexer(ExtendedRegexLexer):
             (r'(@'+ncname+')', Name.Attribute, 'operator'),
             (r'@\*:'+ncname, Name.Attribute, 'operator'),
             (r'@\*', Name.Attribute, 'operator'),
-            (r'(@)', Name.Attribute, 'operator'),
+            (r'@', Name.Attribute, 'operator'),
 
             (r'//|/|\+|-|;|,|\(|\)', Punctuation),
 

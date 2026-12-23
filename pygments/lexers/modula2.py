@@ -189,7 +189,7 @@ class Modula2Lexer(RegexLexer):
             (r'\(\*!m2iso\+xds\*\)', Comment.Special),
         ],
         'identifiers': [
-            (r'([a-zA-Z_$][\w$]*)', Name),
+            (r'[a-zA-Z_$][\w$]*', Name),
         ],
         'prefixed_number_literals': [
             #
