@@ -1,0 +1,21 @@
+---input---
+def int
+    compute() { 1 }
+
+---tokens---
+'def'         Keyword.Declaration
+' '           Text.Whitespace
+'int'         Keyword.Type
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'compute'     Name.Function
+'('           Operator
+')'           Operator
+' '           Text.Whitespace
+'{'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'}'           Operator
+'\n'          Text.Whitespace

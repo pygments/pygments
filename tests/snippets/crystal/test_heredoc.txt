@@ -1,0 +1,22 @@
+---input---
+x = <<-EOF
+alpha
+beta
+EOF
+
+---tokens---
+'x'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'<<-'         Operator
+''            Literal.String.Heredoc
+'EOF'         Literal.String.Delimiter
+''            Literal.String.Heredoc
+'\n'          Text.Whitespace
+
+'alpha\n'     Literal.String.Heredoc
+
+'beta\n'      Literal.String.Heredoc
+
+'EOF\n'       Literal.String.Delimiter

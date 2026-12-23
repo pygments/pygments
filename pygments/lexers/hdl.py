@@ -365,6 +365,8 @@ class SystemVerilogLexer(RegexLexer):
             (r'\n', Whitespace, '#pop'),
         ],
         'import': [
+            # DPI import, e.g. `import "DPI-C" function void f();`
+            (r'"[^"\n]*"', String, '#pop'),
             (r'[\w:]+\*?', Name.Namespace, '#pop')
         ]
     }

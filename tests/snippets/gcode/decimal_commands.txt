@@ -1,0 +1,49 @@
+Decimal G-code commands keep their subcodes and following parameters highlighted.
+
+---input---
+G38.2 Z-10 F100
+g38.3 Z-1.5 F50
+G90.1
+G91.1
+G1 X10 Y20
+M104 S200
+; G38.2 Z-10 F100
+G38.2suffix X10
+
+---tokens---
+'G38.2 '      Name.Builtin
+'Z'           Keyword
+'-10'         Literal.Number
+' '           Text.Whitespace
+'F'           Keyword
+'100'         Literal.Number
+'\n'          Text.Whitespace
+
+'g38.3 '      Name.Builtin
+'Z'           Keyword
+'-1.5'        Literal.Number
+' '           Text.Whitespace
+'F'           Keyword
+'50'          Literal.Number
+'\n'          Text.Whitespace
+
+'G90.1\n'     Name.Builtin
+
+'G91.1\n'     Name.Builtin
+
+'G1 '         Name.Builtin
+'X'           Keyword
+'10'          Literal.Number
+' '           Text.Whitespace
+'Y'           Keyword
+'20'          Literal.Number
+'\n'          Text.Whitespace
+
+'M104 '       Name.Builtin
+'S'           Keyword
+'200'         Literal.Number
+'\n'          Text.Whitespace
+
+'; G38.2 Z-10 F100\n' Comment
+
+'G38.2suffix X10\n' Text
