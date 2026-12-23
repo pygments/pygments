@@ -1,0 +1,62 @@
+---input---
+match (x) {
+case 1 => y;
+};
+let a = b[x..y];
+fn f(xs: int...) void = void;
+
+---tokens---
+'match'       Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'x'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'case'        Keyword
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'=>'          Operator
+' '           Text.Whitespace
+'y'           Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'};'          Punctuation
+'\n'          Text.Whitespace
+
+'let'         Keyword
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'b'           Name
+'['           Punctuation
+'x'           Name
+'..'          Operator
+'y'           Name
+'];'          Punctuation
+'\n'          Text.Whitespace
+
+'fn'          Keyword
+' '           Text.Whitespace
+'f'           Name
+'('           Punctuation
+'xs'          Name
+':'           Operator
+' '           Text.Whitespace
+'int'         Keyword.Type
+'...'         Operator
+')'           Punctuation
+' '           Text.Whitespace
+'void'        Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'void'        Keyword.Type
+';'           Punctuation
+'\n'          Text.Whitespace
