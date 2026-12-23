@@ -91,8 +91,12 @@ class TclLexer(RegexLexer):
             # whereas the braced `${name}` form may contain any character
             # except a closing brace.
             (r'\$[\w.:]+', Name.Variable),
-            (r'\$\{[^}]+\}', Name.Variable),
+            (r'\$\{', Name.Variable, 'braced-variable'),
             (r'[\w.,@:-]+', Text),
+        ],
+        'braced-variable': [
+            (r'[^}]+', Name.Variable),
+            (r'\}', Name.Variable, '#pop'),
         ],
         'params': [
             (r';', Keyword, '#pop'),

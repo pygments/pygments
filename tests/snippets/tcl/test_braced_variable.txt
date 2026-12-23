@@ -2,19 +2,31 @@
 puts ${my var}
 puts ${a(1)}
 puts ${x$y}
+puts ${unclosed
 
 ---tokens---
 'puts'        Name.Builtin
 ' '           Text.Whitespace
-'${my var}'   Name.Variable
+'${'          Name.Variable
+'my var'      Name.Variable
+'}'           Name.Variable
 '\n'          Text
 
 'puts'        Name.Builtin
 ' '           Text.Whitespace
-'${a(1)}'     Name.Variable
+'${'          Name.Variable
+'a(1)'        Name.Variable
+'}'           Name.Variable
 '\n'          Text
 
 'puts'        Name.Builtin
 ' '           Text.Whitespace
-'${x$y}'      Name.Variable
+'${'          Name.Variable
+'x$y'         Name.Variable
+'}'           Name.Variable
 '\n'          Text
+
+'puts'        Name.Builtin
+' '           Text.Whitespace
+'${'          Name.Variable
+'unclosed\n'  Name.Variable
