@@ -119,6 +119,9 @@ Version 2.22.0
   * Hare: Don't highlight ``as`` and ``is`` at the start of an identifier such
     as ``isfile`` (#3308, #3359)
   * Hare: Lex ``=>`` as one operator and not as ``=`` and ``>``
+  * Hare: Lex the ``..`` of ranges such as ``1..3``, ``..3`` and ``f(x)..y``
+    as an operator, and not as part of a number or of the punctuation
+    before it
   * IDL: Highlight comments that follow code (#1173, #3388)
   * J: Lex primitives that are an operator followed by ``.`` or ``:``
     (``?.``, ``+.``, ``{:``, ``{::``, ``&.:``) as one operator (#1149, #3412)
