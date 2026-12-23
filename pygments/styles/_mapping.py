@@ -33,6 +33,7 @@ STYLES = {
     'MurphyStyle': ('pygments.styles.murphy', 'murphy', ()),
     'NativeStyle': ('pygments.styles.native', 'native', ()),
     'NightOwlStyle': ('pygments.styles.night_owl', 'night-owl', ()),
+    'NoClownFiestaStyle': ('pygments.styles.no_clown_fiesta', 'no-clown-fiesta', ()),
     'NordDarkerStyle': ('pygments.styles.nord', 'nord-darker', ()),
     'NordStyle': ('pygments.styles.nord', 'nord', ()),
     'OneDarkStyle': ('pygments.styles.onedark', 'one-dark', ()),
