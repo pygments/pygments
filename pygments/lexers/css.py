@@ -584,7 +584,14 @@ class ScssLexer(RegexLexer):
     for group, common in common_sass_tokens.items():
         tokens[group] = copy.copy(common)
     tokens['value'].extend([(r'\n', Whitespace), (r'[;{}]', Punctuation, '#pop')])
-    tokens['selector'].extend([(r'\n', Whitespace), (r'[;{}]', Punctuation, '#pop')])
+    tokens['selector'] = [
+        # A declaration can follow another property while still in selector state.
+        (r'([\w-]+)([ \t]*:)(?=\s*#[a-f0-9]{1,8}(?![\w-]))',
+         bygroups(Name.Attribute, Operator), ('#pop', 'value')),
+        *tokens['selector'],
+        (r'\n', Whitespace),
+        (r'[;{}]', Punctuation, '#pop'),
+    ]
 
 
 class LessCssLexer(CssLexer):

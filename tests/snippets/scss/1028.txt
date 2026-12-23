@@ -1,0 +1,46 @@
+---input---
+#abc {
+  width: 5px;
+  color: #000000;
+}
+@mixin button {
+  background-color:#Aa00FF80;
+}
+
+---tokens---
+'#'           Name.Namespace
+'abc'         Name.Namespace
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'width'       Name.Tag
+':'           Name.Decorator
+' '           Text.Whitespace
+'5px'         Name.Tag
+';'           Operator
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'color'       Name.Attribute
+':'           Operator
+' '           Text.Whitespace
+'#000000'     Literal.Number.Hex
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'@mixin'      Keyword
+' button'     Name.Function
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'background-color' Name.Attribute
+':'           Operator
+'#Aa00FF80'   Literal.Number.Hex
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
