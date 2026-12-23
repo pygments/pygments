@@ -1,0 +1,89 @@
+---input---
+<?php
+$a = <<<EOT
+line
+
+  EOT;
+f(<<<EOT
+EOTmore
+EOT, 1);
+$b = <<<"A"
+unclosed
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+---tokens---
+'<?php'       Comment.Preproc
+'\n'          Text
+
+'$a'          Name.Variable
+' '           Text
+'='           Operator
+' '           Text
+'<<<'         Literal.String
+'EOT'         Literal.String.Delimiter
+'\nline\n\n  ' Literal.String
+'EOT'         Literal.String.Delimiter
+';'           Punctuation
+'\n'          Text
+
+'f'           Name.Other
+'('           Punctuation
+'<<<'         Literal.String
+'EOT'         Literal.String.Delimiter
+'\nEOTmore\n' Literal.String
+
+'EOT'         Literal.String.Delimiter
+','           Punctuation
+' '           Text
+'1'           Literal.Number.Integer
+');'          Punctuation
+'\n'          Text
+
+'$b'          Name.Variable
+' '           Text
+'='           Operator
+' '           Text
+'<<<'         Literal.String
+'"'           Literal.String
+'A'           Literal.String.Delimiter
+'"\nunclosed\n\n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n' Literal.String

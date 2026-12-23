@@ -6,6 +6,7 @@
     :license: BSD, see LICENSE for details.
 """
 
+import time
 from pathlib import Path
 
 import pytest
@@ -101,6 +102,12 @@ def test_guess_lexer_jcl():
 def test_guess_lexer_rexx():
     lx = guess_lexer(get_input('rexx', 'example.rexx'))
     assert lx.__class__.__name__ == 'RexxLexer'
+
+
+def test_inform6_can_guess_from_text():
+    lx = get_lexer_by_name('inform6')
+    assert lx.analyse_text('#origsource "x";') == 0.05
+    assert lx.analyse_text('Constant Story "x";') == 0
 
 
 def test_easytrieve_can_guess_from_text():
@@ -203,6 +210,17 @@ def test_ecl_analyze_text():
             """
     res = ECLLexer.analyse_text(text)
     assert res == 0.01
+
+
+@pytest.mark.parametrize("text", ["\n" * 40000, "\n " * 40000, " " * 100000],
+                         ids=["newlines", "indented-lines", "spaces"])
+def test_guess_lexer_whitespace_is_fast(text):
+    # Several analyse_text() heuristics used to scan for leading whitespace
+    # in a way that was quadratic in the number of blank lines.
+    start = time.time()
+    guess_lexer(text)
+    # Generous limit to avoid false positives when starved for CPU time.
+    assert time.time() - start < 10
 
 
 def iter_fixture_dir(sub_dir):

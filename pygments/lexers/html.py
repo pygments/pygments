@@ -13,7 +13,7 @@ import re
 from pygments.lexer import RegexLexer, ExtendedRegexLexer, include, bygroups, \
     default, using, inherit, this
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
-    Punctuation, Whitespace
+    Punctuation, Whitespace, Error
 from pygments.util import looks_like_xml, html_doctype_matches
 
 from pygments.lexers.javascript import JavascriptLexer
@@ -43,10 +43,12 @@ class HtmlLexer(RegexLexer):
         'root': [
             ('[^<&]+', Text),
             (r'&\S*?;', Name.Entity),
-            (r'\<\!\[CDATA\[.*?\]\]\>', Comment.Preproc),
-            (r'<!--.*?-->', Comment.Multiline),
-            (r'<\?.*?\?>', Comment.Preproc),
-            ('<![^>]*>', Comment.Preproc),
+            # An unclosed construct extends to the end of the text, so the
+            # search for its end is not repeated for each following opener.
+            (r'\<\!\[CDATA\[.*?(?:\]\]\>|\Z)', Comment.Preproc),
+            (r'<!--.*?(?:-->|\Z)', Comment.Multiline),
+            (r'<\?.*?(?:\?>|\Z)', Comment.Preproc),
+            (r'<![^>]*(?:>|\Z)', Comment.Preproc),
             (r'(<)(\s*)(script)(\s*)',
              bygroups(Punctuation, Text, Name.Tag, Text),
              ('script-content', 'tag')),
@@ -213,10 +215,12 @@ class XmlLexer(RegexLexer):
             (r'[^<&\s]+', Text),
             (r'[^<&\S]+', Whitespace),
             (r'&\S*?;', Name.Entity),
-            (r'\<\!\[CDATA\[.*?\]\]\>', Comment.Preproc),
-            (r'<!--.*?-->', Comment.Multiline),
-            (r'<\?.*?\?>', Comment.Preproc),
-            ('<![^>]*>', Comment.Preproc),
+            # An unclosed construct extends to the end of the text, so the
+            # search for its end is not repeated for each following opener.
+            (r'\<\!\[CDATA\[.*?(?:\]\]\>|\Z)', Comment.Preproc),
+            (r'<!--.*?(?:-->|\Z)', Comment.Multiline),
+            (r'<\?.*?(?:\?>|\Z)', Comment.Preproc),
+            (r'<![^>]*(?:>|\Z)', Comment.Preproc),
             (r'<\s*[\w:.-]+', Name.Tag, 'tag'),
             (r'<\s*/\s*[\w:.-]+\s*>', Name.Tag),
         ],
@@ -622,6 +626,9 @@ class UrlEncodedLexer(RegexLexer):
     tokens = {
         'root': [
             ('([^&=]*)(=)([^=&]*)(&?)', bygroups(Name.Tag, Operator, String, Punctuation)),
+            # a name without '=': take all of it at once, since the rule above
+            # scans the whole name each time it fails
+            (r'[^&=]+', Error),
         ],
     }
     

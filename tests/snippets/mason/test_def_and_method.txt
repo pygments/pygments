@@ -1,0 +1,41 @@
+---input---
+<%def .foo>
+x
+</%def>
+<%method m>
+% my $x = 1;
+</%method>
+
+---tokens---
+'<%def'       Name.Tag
+' '           Text.Whitespace
+'.foo'        Name.Function
+'>'           Name.Tag
+'\n'          Text.Whitespace
+
+'x\n'         Text
+
+'</%def>'     Name.Tag
+'\n'          Text.Whitespace
+
+'<%method'    Name.Tag
+' '           Text.Whitespace
+'m'           Name.Function
+'>'           Name.Tag
+'\n'          Text.Whitespace
+
+'%'           Name.Tag
+' '           Text.Whitespace
+'my'          Keyword
+' '           Text.Whitespace
+'$'           Name.Variable
+'x'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+';'           Punctuation
+'\n'          Other
+
+'</%method>'  Name.Tag
+'\n'          Text.Whitespace

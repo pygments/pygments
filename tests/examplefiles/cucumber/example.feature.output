@@ -66,7 +66,9 @@
 '2'           Name.Function
 '\n'          Name.Function
 
-'\n#comment'  Comment
+'\n'          Name.Function
+
+'#comment'    Comment
 '\n'          Name.Function
 
 'Scenario Outline' Keyword
@@ -134,7 +136,9 @@
 '  '          Name.Function
 'Examples'    Keyword
 ':'           Keyword
-'\n    |'     Keyword
+'\n'          Name.Function
+
+'    |'       Keyword
 ' '           Name.Variable
 'x'           Name.Variable
 '    |'       Keyword

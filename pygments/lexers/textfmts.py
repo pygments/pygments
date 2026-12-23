@@ -13,11 +13,11 @@ import re
 from pygments.lexers import guess_lexer, get_lexer_by_name
 from pygments.lexer import RegexLexer, bygroups, default, include
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
-    Number, Generic, Literal, Punctuation
+    Number, Generic, Literal, Punctuation, Error
 from pygments.util import ClassNotFound
 
 __all__ = ['IrcLogsLexer', 'TodotxtLexer', 'HttpLexer', 'GettextLexer',
-           'NotmuchLexer', 'KernelLogLexer']
+           'NotmuchLexer', 'KernelLogLexer', 'TextWithCommentsLexer']
 
 
 class IrcLogsLexer(RegexLexer):
@@ -60,19 +60,19 @@ class IrcLogsLexer(RegexLexer):
             # log start/end
             (r'^\*\*\*\*(.*)\*\*\*\*$', Comment),
             # hack
-            ("^" + timestamp + r'(\s*<[^>]*>\s*)$', bygroups(Comment.Preproc, Name.Tag)),
+            ("^" + timestamp + r'([^\S\n]*<[^>]*>[^\S\n]*)$', bygroups(Comment.Preproc, Name.Tag)),
             # normal msgs
             ("^" + timestamp + r"""
-                (\s*<.*?>\s*)          # Nick """,
+                ([^\S\n]*<.*?>[^\S\n]*)          # Nick """,
              bygroups(Comment.Preproc, Name.Tag), 'msg'),
             # /me msgs
             ("^" + timestamp + r"""
-                (\s*[*]\s+)            # Star
+                ([^\S\n]*[*][^\S\n]+)            # Star
                 (\S+\s+.*?\n)          # Nick + rest of message """,
              bygroups(Comment.Preproc, Keyword, Generic.Inserted)),
             # join/part msgs
             ("^" + timestamp + r"""
-                (\s*(?:\*{3}|<?-[!@=P]?->?)\s*)  # Star(s) or symbols
+                ([^\S\n]*(?:\*{3}|<?-[!@=P]?->?)[^\S\n]*)  # Star(s) or symbols
                 (\S+\s+)                     # Nick + Space
                 (.*?\n)                         # Rest of message """,
              bygroups(Comment.Preproc, Keyword, String, Comment)),
@@ -184,11 +184,17 @@ class HttpLexer(RegexLexer):
              bygroups(Keyword.Reserved, Operator, Number, Text, Number, Text,
                       Name.Exception, Text),
              'headers'),
+            # a word that is not a method: take all of it at once, since the
+            # request line rule scans the whole word each time it fails
+            (r'[-_a-zA-Z]+', Error),
         ],
         'headers': [
             (r'([^\s:]+)( *)(:)( *)([^\r\n]*)(\r?\n|\Z)', header_callback),
             (r'([\t ]+)([^\r\n]+)(\r?\n|\Z)', continuous_header_callback),
-            (r'\r?\n', Text, 'content')
+            (r'\r?\n', Text, 'content'),
+            # a header name without a colon: take all of it at once, since the
+            # header rule scans the whole word each time it fails
+            (r'[^\s:]+', Error),
         ],
         'content': [
             (r'.+', content_callback)
@@ -399,12 +405,12 @@ class KernelLogLexer(RegexLexer):
 
     tokens = {
         'root': [
-            (r'^[^:]+:debug : (?=\[)', Text, 'debug'),
-            (r'^[^:]+:info  : (?=\[)', Text, 'info'),
-            (r'^[^:]+:warn  : (?=\[)', Text, 'warn'),
-            (r'^[^:]+:notice: (?=\[)', Text, 'warn'),
-            (r'^[^:]+:err   : (?=\[)', Text, 'error'),
-            (r'^[^:]+:crit  : (?=\[)', Text, 'error'),
+            (r'^[^:\n]+:debug : (?=\[)', Text, 'debug'),
+            (r'^[^:\n]+:info  : (?=\[)', Text, 'info'),
+            (r'^[^:\n]+:warn  : (?=\[)', Text, 'warn'),
+            (r'^[^:\n]+:notice: (?=\[)', Text, 'warn'),
+            (r'^[^:\n]+:err   : (?=\[)', Text, 'error'),
+            (r'^[^:\n]+:crit  : (?=\[)', Text, 'error'),
             (r'^(?=\[)', Text, 'unknown'),
         ],
         'unknown': [
@@ -433,4 +439,27 @@ class KernelLogLexer(RegexLexer):
             include('base'),
             (r'.+\n', Generic.Error, '#pop')
         ]
+    }
+
+
+class TextWithCommentsLexer(RegexLexer):
+    """
+    Lexer that highlights ``#`` comment lines but displays everything else as text.
+    Useful for example for ``.gitignore`` files, interactive git rebasing sessions,
+    or just config-style files.
+    Note that in the middle of a line, the ``#`` character has to be preceded by a
+    whitespace character.
+    """
+    name = 'Text with comments'
+    aliases = ['text-with-comments']
+    url = ''
+    version_added = '2.22'
+
+    tokens = {
+        'root': [
+            (r'^(#.*)(\n?)', bygroups(Comment.Single, Text.Whitespace)),
+            (r'([^\n]*?[ \t])(#.*)(\n?)', bygroups(Text, Comment.Single, Text.Whitespace)),
+            (r'\n', Text.Whitespace),
+            (r'[^\n]+', Text),
+        ],
     }

@@ -533,7 +533,7 @@ class Inform6Lexer(RegexLexer):
         """We try to find a keyword which seem relatively common, unfortunately
         there is a decent overlap with Smalltalk keywords otherwise here.."""
         result = 0
-        if re.search('\borigsource\b', text, re.IGNORECASE):
+        if re.search(r'\borigsource\b', text, re.IGNORECASE):
             result += 0.05
 
         return result
@@ -733,10 +733,7 @@ class Inform7Lexer(RegexLexer):
 
     def __init__(self, **options):
         level = options.get('i6t', '+i6t-not-inline')
-        if level not in self._all_tokens:
-            self._tokens = self.__class__.process_tokendef(level)
-        else:
-            self._tokens = self._all_tokens[level]
+        self._tokens = self.__class__.get_variant_tokens(level)
         RegexLexer.__init__(self, **options)
 
 

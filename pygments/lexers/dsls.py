@@ -293,15 +293,17 @@ class ZeekLexer(RegexLexer):
             (r'\d{1,5}/(udp|tcp|icmp|unknown)\b', Number),
 
             # IPv4 Address
-            (r'(\d{1,3}.){3}(\d{1,3})\b', Number),
+            (r'(\d{1,3}\.){3}(\d{1,3})\b', Number),
 
             # IPv6 Address
-            (r'\[([0-9a-fA-F]{0,4}:){2,7}([0-9a-fA-F]{0,4})?((\d{1,3}.){3}(\d{1,3}))?\]', Number),
+            (r'\[([0-9a-fA-F]{0,4}:){2,7}([0-9a-fA-F]{0,4})?((\d{1,3}\.){3}(\d{1,3}))?\]', Number),
 
             # Numeric
             (r'0[xX]' + _hex + r'+\b', Number.Hex),
             (_float + r'\s*(day|hr|min|sec|msec|usec)s?\b', Number.Float),
-            (_float + r'\b', Number.Float),
+            # a float needs a fraction or an exponent, else it is an integer
+            (r'(?:\d*\.\d+|\d+\.)(?:[eE][-+]?\d+)?\b|\d+[eE][-+]?\d+\b',
+             Number.Float),
             (r'(\d+)\b', Number.Integer),
 
             # Hostnames
@@ -338,12 +340,14 @@ class ZeekLexer(RegexLexer):
             (r'\\.', String.Escape),
             (r'%-?[0-9]*(\.[0-9]+)?[DTd-gsx]', String.Escape),
             (r'"', String, '#pop'),
+            (r'[^\n"%\\]+', String),
             (r'.', String),
         ],
 
         'regex': [
             (r'\\.', String.Escape),
             (r'/', String.Regex, '#pop'),
+            (r'[^\n/\\]+', String.Regex),
             (r'.', String.Regex),
         ],
     }

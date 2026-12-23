@@ -134,7 +134,7 @@ class UrbiscriptLexer(ExtendedRegexLexer):
         ],
         # from http://pygments.org/docs/lexerdevelopment/#changing-states
         'comment': [
-            (r'[^*/]', Comment.Multiline),
+            (r'[^*/]+', Comment.Multiline),
             (r'/\*', Comment.Multiline, '#push'),
             (r'\*/', Comment.Multiline, '#pop'),
             (r'[*/]', Comment.Multiline),

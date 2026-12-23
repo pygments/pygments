@@ -107,6 +107,23 @@ def test_embedded_lexer():
     ]
 
 
+def test_escape_token_is_escaped_without_escapeinside():
+    # Token.Escape marks the verbatim LaTeX that LatexEmbeddedLexer produces.
+    # Without `escapeinside` it can only come from the highlighted file.
+    outfile = StringIO()
+    LatexFormatter(nowrap=True).format(
+        [(Token.Escape, '\\immediate\\write18{id}')], outfile)
+    assert '\\write18' not in outfile.getvalue()
+    assert r'\PYZbs{}write18' in outfile.getvalue()
+
+
+def test_escape_token_stays_verbatim_with_escapeinside():
+    outfile = StringIO()
+    LatexFormatter(nowrap=True, escapeinside='||').format(
+        [(Token.Escape, '$z^2$')], outfile)
+    assert '$z^2$' in outfile.getvalue()
+
+
 def test_embedded_lexer_inherits_options():
     # gh-2975: wrapping a lexer in LatexEmbeddedLexer (as the command line
     # does when `escapeinside` is set) must not override the wrapped lexer's

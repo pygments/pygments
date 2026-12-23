@@ -139,7 +139,7 @@ class SchemeLexer(RegexLexer):
               )
             '''
 
-        naninf = r'(nan.0|inf.0)'
+        naninf = r'(nan\.0|inf\.0)'
 
         real = rf'''
           (
@@ -2376,6 +2376,7 @@ class ShenLexer(RegexLexer):
             (r'"', String, '#pop'),
             (r'c#\d{1,3};', String.Escape),
             (r'~[ARS%]', String.Interpol),
+            (r'[^"c~]+', String),
             (r'(?s).', String),
         ],
 
@@ -3114,7 +3115,10 @@ class JanetLexer(RegexLexer):
             #
             #   non-empty content enclosed by a pair of n-backticks
             #   with optional leading @
-            (r'@?(`+)([\s\S])+?\1', String),
+            (r'@?(`+)(?!`)([\s\S])+?\1', String),
+            # an unclosed run of backticks is taken at once, since the rule
+            # above scans the rest of the text for each of them
+            (r'@?`+', Error),
 
             # things that hang out on front
             #
