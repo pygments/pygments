@@ -1,10 +1,12 @@
 """
-pygments.styles.everforest
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-pygments version of the "everforest" vim theme.
-https://github.com/sainnhe/everforest
-:copyright: Copyright 2006-2023 by the Pygments team, see AUTHORS.
-:license: BSD, see LICENSE for details.
+    pygments.styles.everforest
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    pygments version of the "everforest" vim theme.
+    https://github.com/sainnhe/everforest
+
+    :copyright: Copyright 2006-present by the Pygments team, see AUTHORS.
+    :license: BSD, see LICENSE for details.
 """
 
 from pygments.style import Style
@@ -18,6 +20,7 @@ from pygments.token import (
     Operator,
     Punctuation,
     String,
+    Token,
 )
 
 __all__ = ["EverforestDarkStyle", "EverforestLightStyle"]
@@ -33,6 +36,7 @@ class EverforestDarkStyle(Style):
     line_number_color = "#7a8478"  # grey1
 
     styles = {
+        Token: "#d3c6aa",
         Comment: "italic #859289",
         Comment.Preproc: "noitalic #7fbbb3",
         Comment.Special: "noitalic #e67e80",
@@ -87,6 +91,7 @@ class EverforestLightStyle(Style):
     line_number_color = "#a6b0a0"
 
     styles = {
+        Token: "#5c6a72",
         Comment: "italic #829181",
         Comment.Preproc: "noitalic #3a94c5",
         Comment.Special: "noitalic #f85552",
