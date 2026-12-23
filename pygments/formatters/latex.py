@@ -308,14 +308,13 @@ class LatexFormatter(Formatter):
             border = ndef['border'] if _is_hex_color(ndef['border']) else None
             bgcolor = ndef['bgcolor'] if _is_hex_color(ndef['bgcolor']) else None
             if color:
-                cmndef += (r'\def\$$@tc##1{{\textcolor[rgb]{{{}}}{{##1}}}}'.format(rgbcolor(color)))
+                cmndef += (rf'\def\$$@tc##1{{\textcolor[rgb]{{{rgbcolor(color)}}}{{##1}}}}')
             if border:
-                cmndef += (r'\def\$$@bc##1{{{{\setlength{{\fboxsep}}{{\string -\fboxrule}}'
-                           r'\fcolorbox[rgb]{{{}}}{{{}}}{{\strut ##1}}}}}}'.format(rgbcolor(border),
-                            rgbcolor(bgcolor)))
+                cmndef += (r'\def\$$@bc##1{{\setlength{\fboxsep}{\string -\fboxrule}'
+                           rf'\fcolorbox[rgb]{{{rgbcolor(border)}}}{{{rgbcolor(bgcolor)}}}{{\strut ##1}}}}}}')
             elif bgcolor:
-                cmndef += (r'\def\$$@bc##1{{{{\setlength{{\fboxsep}}{{0pt}}'
-                           r'\colorbox[rgb]{{{}}}{{\strut ##1}}}}}}'.format(rgbcolor(bgcolor)))
+                cmndef += (r'\def\$$@bc##1{{\setlength{\fboxsep}{0pt}'
+                           rf'\colorbox[rgb]{{{rgbcolor(bgcolor)}}}{{\strut ##1}}}}}}')
             if cmndef == '':
                 continue
             cmndef = cmndef.replace('$$', cp)
