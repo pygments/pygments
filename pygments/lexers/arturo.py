@@ -89,7 +89,7 @@ class ArturoLexer(RegexLexer):
             (r'\w+\b\??:', Name.Label),             # label
             # Note: Literals can be labeled too
             (r'\'(?:\w+\b\??:?)', Keyword.Declaration),  # literal
-            (r'\:\w+', Keyword.Type),               # type
+            (r':\w+', Keyword.Type),               # type
             # Note: Attributes can be labeled too
             (r'\.\w+\??:?', Name.Attribute),        # attributes
 
@@ -101,11 +101,11 @@ class ArturoLexer(RegexLexer):
             (r'"',   String.Double, 'inside-simple-string'),
             (r'»',   String.Single, 'inside-smart-string'),
             (r'«««', String.Double, 'inside-safe-string'),
-            (r'\{\/', String.Single, 'inside-regex-string'),
+            (r'\{/', String.Single, 'inside-regex-string'),
 
             # Multi Line Strings
-            (r'\{\:', String.Double, 'inside-curly-verb-string'),
-            (r'(\{)(\!)(\w+)(\s)([\w\W]*?)(^\})', handle_annotated_strings),
+            (r'\{:', String.Double, 'inside-curly-verb-string'),
+            (r'(\{)(!)(\w+)(\s)([\w\W]*?)(^\})', handle_annotated_strings),
             (r'\{', String.Single, 'inside-curly-string'),
             (r'\-{3,}', String.Single, 'inside-eof-string'),
 
@@ -134,7 +134,7 @@ class ArturoLexer(RegexLexer):
             (r'[^|]+', using(this)),
         ],
         'inside-template': [
-            (r'\|\|\>', String.Interpol, '#pop'),
+            (r'\|\|>', String.Interpol, '#pop'),
             (r'[^|]+', using(this)),
         ],
         'string-escape': [
@@ -144,49 +144,49 @@ class ArturoLexer(RegexLexer):
         'inside-simple-string': [
             include('string-escape'),
             (r'\|', String.Interpol, 'inside-interpol'),        # Interpolation
-            (r'\<\|\|', String.Interpol, 'inside-template'),    # Templates
+            (r'<\|\|', String.Interpol, 'inside-template'),    # Templates
             (r'"', String.Double, '#pop'),   # Closing Quote
             (r'[^|"]+', String)              # String Content
         ],
         'inside-smart-string': [
             include('string-escape'),
             (r'\|', String.Interpol, 'inside-interpol'),        # Interpolation
-            (r'\<\|\|', String.Interpol, 'inside-template'),    # Templates
+            (r'<\|\|', String.Interpol, 'inside-template'),    # Templates
             (r'\n', String.Single, '#pop'),  # Closing Quote
             (r'[^|\n]+', String)             # String Content
         ],
         'inside-safe-string': [
             include('string-escape'),
             (r'\|', String.Interpol, 'inside-interpol'),        # Interpolation
-            (r'\<\|\|', String.Interpol, 'inside-template'),    # Templates
+            (r'<\|\|', String.Interpol, 'inside-template'),    # Templates
             (r'»»»', String.Double, '#pop'),    # Closing Quote
             (r'[^|»]+', String)                 # String Content
         ],
         'inside-regex-string': [
             (r'\\[sSwWdDbBZApPxucItnvfr0]+', String.Escape),
             (r'\|', String.Interpol, 'inside-interpol'),        # Interpolation
-            (r'\<\|\|', String.Interpol, 'inside-template'),    # Templates
-            (r'\/\}', String.Single, '#pop'),  # Closing Quote
-            (r'[^|\/]+', String.Regex),        # String Content
+            (r'<\|\|', String.Interpol, 'inside-template'),    # Templates
+            (r'/\}', String.Single, '#pop'),  # Closing Quote
+            (r'[^|/]+', String.Regex),        # String Content
         ],
         'inside-curly-verb-string': [
             include('string-escape'),
             (r'\|', String.Interpol, 'inside-interpol'),        # Interpolation
-            (r'\<\|\|', String.Interpol, 'inside-template'),    # Templates
-            (r'\:\}', String.Double, '#pop'),  # Closing Quote
+            (r'<\|\|', String.Interpol, 'inside-template'),    # Templates
+            (r':\}', String.Double, '#pop'),  # Closing Quote
             (r'[^|<:]+', String),              # String Content
         ],
         'inside-curly-string': [
             include('string-escape'),
             (r'\|', String.Interpol, 'inside-interpol'),        # Interpolation
-            (r'\<\|\|', String.Interpol, 'inside-template'),    # Templates
+            (r'<\|\|', String.Interpol, 'inside-template'),    # Templates
             (r'\}', String.Single, '#pop'),   # Closing Quote
             (r'[^|<}]+', String),             # String Content
         ],
         'inside-eof-string': [
             include('string-escape'),
             (r'\|', String.Interpol, 'inside-interpol'),        # Interpolation
-            (r'\<\|\|', String.Interpol, 'inside-template'),    # Templates
+            (r'<\|\|', String.Interpol, 'inside-template'),    # Templates
             (r'\Z', String.Single, '#pop'),   # Closing Quote
             (r'[^|<]+', String),              # String Content
         ],

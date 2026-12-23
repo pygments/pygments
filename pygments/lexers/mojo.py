@@ -70,8 +70,8 @@ class MojoLexer(RegexLexer):
             (
                 r"\{"
                 r"((\w+)((\.\w+)|(\[[^\]]+\]))*)?"  # field name
-                r"(\![sra])?"  # conversion
-                r"(\:(.?[<>=\^])?[-+ ]?#?0?(\d+)?,?(\.\d+)?[E-GXb-gnosx%]?)?"
+                r"(![sra])?"  # conversion
+                r"(:(.?[<>=\^])?[-+ ]?#?0?(\d+)?,?(\.\d+)?[E-GXb-gnosx%]?)?"
                 r"\}",
                 String.Interpol,
             ),
@@ -242,7 +242,7 @@ class MojoLexer(RegexLexer):
             # without format specifier
             (
                 r"(=\s*)?"  # debug (https://bugs.python.org/issue36817)
-                r"(\![sraf])?"  # conversion
+                r"(![sraf])?"  # conversion
                 r"\}",
                 String.Interpol,
                 "#pop",
@@ -251,7 +251,7 @@ class MojoLexer(RegexLexer):
             # we'll catch the remaining '}' in the outer scope
             (
                 r"(=\s*)?"  # debug (https://bugs.python.org/issue36817)
-                r"(\![sraf])?"  # conversion
+                r"(![sraf])?"  # conversion
                 r":",
                 String.Interpol,
                 "#pop",

@@ -110,7 +110,7 @@ class SparqlLexer(RegexLexer):
             #  # variables ::
             ('[?$]' + VARNAME, Name.Variable),
             # prefixed names ::
-            (r'(' + PN_PREFIX + r')?(\:)(' + PN_LOCAL + r')?',
+            (r'(' + PN_PREFIX + r')?(:)(' + PN_LOCAL + r')?',
              bygroups(Name.Namespace, Punctuation, Name.Tag)),
             # function names ::
             (r'(?i)(str|lang|langmatches|datatype|bound|iri|uri|bnode|rand|abs|'
@@ -238,7 +238,7 @@ class TurtleLexer(RegexLexer):
                 PN_CHARS_GRP + ':]|' + PLX + '))?')
 
     patterns = {
-        'PNAME_NS': r'((?:[a-zA-Z][\w-]*)?\:)',  # Simplified character range
+        'PNAME_NS': r'((?:[a-zA-Z][\w-]*)?:)',  # Simplified character range
         'IRIREF': r'(<[^<>"{}|^`\\\x00-\x20]*>)'
     }
 
@@ -261,7 +261,7 @@ class TurtleLexer(RegexLexer):
             (r'{IRIREF}'.format(**patterns), Name.Variable),
 
             # PrefixedName
-            (r'(' + PN_PREFIX + r')?(\:)(' + PN_LOCAL + r')?',
+            (r'(' + PN_PREFIX + r')?(:)(' + PN_LOCAL + r')?',
              bygroups(Name.Namespace, Punctuation, Name.Tag)),
 
             # BlankNodeLabel
@@ -419,7 +419,7 @@ class ShExCLexer(RegexLexer):
             # blank nodes ::
             ('(' + BLANK_NODE_LABEL + ')', Name.Label),
             # prefixed names ::
-            (r'(' + PN_PREFIX + r')?(\:)(' + PN_LOCAL + ')?',
+            (r'(' + PN_PREFIX + r')?(:)(' + PN_LOCAL + ')?',
              bygroups(Name.Namespace, Punctuation, Name.Tag)),
             # boolean literals ::
             (r'true|false', Keyword.Constant),

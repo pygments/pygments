@@ -38,7 +38,7 @@ class AutohotkeyLexer(RegexLexer):
             (r'^;[^\n]*$', Comment.Single),
             (r'[]{}(),;[]', Punctuation),
             (r'(in|is|and|or|not)\b', Operator.Word),
-            (r'\%[a-zA-Z_#@$][\w#@$]*\%', Name.Variable),
+            (r'%[a-zA-Z_#@$][\w#@$]*%', Name.Variable),
             # before the operators, as a hotkey starts with colons
             (r'^([^\S\n]*)(::[^:\s]+?::)', bygroups(Whitespace, Name.Label)),
             (r'!=|==|:=|\.=|<<|>>|[-~+/*%=<>&^|?:!.]', Operator),
@@ -50,7 +50,7 @@ class AutohotkeyLexer(RegexLexer):
             include('numbers'),
             (r'[a-zA-Z_#@$][\w#@$]*', Name),
             (r"[\\']", Text),
-            (r'\`([,%`abfnrtv\-+;])', String.Escape),
+            (r'`([,%`abfnrtv\-+;])', String.Escape),
             include('garbage'),
         ],
         'incomment': [
@@ -185,7 +185,7 @@ class AutohotkeyLexer(RegexLexer):
             (r'\d+', Number.Integer)
         ],
         'stringescape': [
-            (r'\"\"|\`([,%`abfnrtv])', String.Escape),
+            (r'\"\"|`([,%`abfnrtv])', String.Escape),
         ],
         'strings': [
             (r'[^"\n]+', String),
@@ -342,7 +342,7 @@ class AutoItLexer(RegexLexer):
             include('numbers'),
             (r'[a-zA-Z_#@$][\w#@$]*', Name),
             (r"[\\']", Text),
-            (r'\`([,%`abfnrtv\-+;])', String.Escape),
+            (r'`([,%`abfnrtv\-+;])', String.Escape),
             (r'_\n', Text),  # Line continuation
             include('garbage'),
         ],
@@ -370,7 +370,7 @@ class AutoItLexer(RegexLexer):
             (r'\d+', Number.Integer)
         ],
         'stringescape': [
-            (r'\"\"|\`([,%`abfnrtv])', String.Escape),
+            (r'\"\"|`([,%`abfnrtv])', String.Escape),
         ],
         'strings': [
             (r'[^"\n]+', String),
@@ -380,7 +380,7 @@ class AutoItLexer(RegexLexer):
             include('strings')
         ],
         'sqs': [
-            (r'\'\'|\`([,%`abfnrtv])', String.Escape),
+            (r'\'\'|`([,%`abfnrtv])', String.Escape),
             (r"'", String, '#pop'),
             (r"[^'\n]+", String)
         ],

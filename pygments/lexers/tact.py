@@ -149,7 +149,7 @@ class TactLexer(RegexLexer):
             (r'(?=\b(?:(?:get|native|extends|mutates|virtual|override|inline|abstract)\s*)*fun\b)', Keyword, 'fun-declaration')
         ],
         'fun-declaration': [
-            (r'(?<=\}|\;)', Punctuation, '#pop'),
+            (r'(?<=\}|;)', Punctuation, '#pop'),
             (r'fun', Keyword),
             (r'\b(get|native|extends|mutates|virtual|override|inline|abstract)\b', Keyword),
             (r'\b[\w]+', Name.Function),
@@ -270,7 +270,7 @@ class TactLexer(RegexLexer):
         ],
         'keywords': [
             (words(('if', 'else', 'while', 'do', 'until', 'repeat', 'return', 'extends', 'mutates', 'virtual', 'override', 'inline', 'native', 'let', 'const', 'fun', 'self', 'is', 'initOf', 'map', 'bounced', 'get', 'as'), prefix=r'\b', suffix=r'\b'), Keyword),
-            (r'<=>|>=|<=|!=|==|\^>>|~>>|>>|<<|\/%|\^%|~%|\^\/|~\/|\+=|-=|\*=|\/=|~\/=|\^\/=|%=|\^%=|<<=|>>=|~>>=|\^>>=|&=|\|=|\^=|\^|=|~|\/|%|-|\*|\+|>|<|&|\||:|\?', Operator),
+            (r'<=>|>=|<=|!=|==|\^>>|~>>|>>|<<|/%|\^%|~%|\^/|~/|\+=|-=|\*=|/=|~/=|\^/=|%=|\^%=|<<=|>>=|~>>=|\^>>=|&=|\|=|\^=|\^|=|~|/|%|-|\*|\+|>|<|&|\||:|\?', Operator),
             (words(('true', 'false'), prefix=r'\b', suffix=r'\b'), Keyword.Constant),
         ],
         'string-in': [

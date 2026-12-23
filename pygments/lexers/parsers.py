@@ -51,7 +51,7 @@ class RagelLexer(RegexLexer):
             (r'\s+', Whitespace)
         ],
         'comments': [
-            (r'\#.*$', Comment),
+            (r'#.*$', Comment),
         ],
         'keywords': [
             (r'(access|action|alphtype)\b', Keyword),
@@ -110,7 +110,7 @@ class RagelLexer(RegexLexer):
                 r"'(\\\\|\\[^\\]|[^'\\])*'",
                 r'//.*$\n?',            # single line comment
                 r'/\*[\s\S]*?\*/',      # multi-line javadoc-style comment
-                r'\#.*$\n?',            # ruby comment
+                r'#.*$\n?',            # ruby comment
 
                 # regular expression: There's no reason for it to start
                 # with a * and this stops confusion with comments.
@@ -151,7 +151,7 @@ class RagelEmbeddedLexer(RegexLexer):
                 r"'(\\\\|\\[^\\]|[^'\\])*'",
                 r'/\*[\s\S]*?\*/',      # multi-line javadoc-style comment
                 r'//.*$\n?',  # single line comment
-                r'\#.*$\n?',  # ruby/ragel comment
+                r'#.*$\n?',  # ruby/ragel comment
                 r'/(?!\*)(\\\\|\\[^\\]|[^/\\])*/',  # regular expression
 
                 # / is safe now that we've handled regex and javadoc comments
@@ -198,7 +198,7 @@ class RagelEmbeddedLexer(RegexLexer):
                 r"\[(\\\\|\\[^\\]|[^\]\\])*\]",  # square bracket literal
                 r'/\*[\s\S]*?\*/',          # multi-line javadoc-style comment
                 r'//.*$\n?',                # single line comment
-                r'\#.*$\n?',                # ruby/ragel comment
+                r'#.*$\n?',                # ruby/ragel comment
             )) + r')+', using(RagelLexer)),
 
             (r'\}%%', Punctuation, '#pop'),
@@ -423,7 +423,7 @@ class AntlrLexer(RegexLexer):
             # Rules start with small letter.
             (r'\$?[a-z_]\w*', Name.Variable),
             # operators
-            (r'\+|\||->|=>|=|\(|\)|\.\.|\.|\?|\*|\^|!|\#|~', Operator),
+            (r'\+|\||->|=>|=|\(|\)|\.\.|\.|\?|\*|\^|!|#|~', Operator),
             (r',', Punctuation),
             (r'\[', Punctuation, 'nested-arg-action'),
             (r'\{', Punctuation, 'action'),

@@ -173,7 +173,7 @@ class HaxeLexer(ExtendedRegexLexer):
 
         'preproc-expr': [
             (r'\s+', Whitespace),
-            (r'\!', Comment.Preproc),
+            (r'!', Comment.Preproc),
             (r'\(', Comment.Preproc, ('#pop', 'preproc-parenthesis')),
 
             (ident, Comment.Preproc, '#pop'),
@@ -209,7 +209,7 @@ class HaxeLexer(ExtendedRegexLexer):
         # same as 'preproc-expr' but able to chain 'preproc-expr-chain'
         'preproc-expr-in-parenthesis': [
             (r'\s+', Whitespace),
-            (r'\!', Comment.Preproc),
+            (r'!', Comment.Preproc),
             (r'\(', Comment.Preproc,
              ('#pop', 'preproc-expr-chain', 'preproc-parenthesis')),
 

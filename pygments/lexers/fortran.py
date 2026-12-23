@@ -90,7 +90,7 @@ class FortranLexer(RegexLexer):
              Keyword.Type),
 
             # Operators
-            (r'\*\*|\*|\+|-|\/|<|>|<=|>=|==|\/=|=', Operator),
+            (r'\*\*|\*|\+|-|/|<|>|<=|>=|==|/=|=', Operator),
 
             (r'::', Keyword.Declaration),
 

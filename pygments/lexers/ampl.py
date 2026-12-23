@@ -70,7 +70,7 @@ class AmplLexer(RegexLexer):
                 'match', 'sub', 'gsub', 'print', 'printf', 'next', 'nextw', 'prev',
                 'prevw', 'first', 'last', 'ord', 'ord0', 'card', 'arity',
                 'indexarity'), prefix=r'\b', suffix=r'\b'), Name.Builtin),
-            (r'(\+|\-|\*|/|\*\*|=|<=|>=|==|\||\^|<|>|\!|\.\.|:=|\&|\!=|<<|>>)',
+            (r'(\+|\-|\*|/|\*\*|=|<=|>=|==|\||\^|<|>|!|\.\.|:=|&|!=|<<|>>)',
              Operator),
             (words((
                 'or', 'exists', 'forall', 'and', 'in', 'not', 'within', 'union',

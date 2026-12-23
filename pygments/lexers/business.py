@@ -313,7 +313,7 @@ class ABAPLexer(RegexLexer):
              r')\b', Keyword),
 
             # keyword kombinations
-            (r'(?<![-\>])(CREATE\s+(PUBLIC|PRIVATE|DATA|OBJECT)|'
+            (r'(?<![->])(CREATE\s+(PUBLIC|PRIVATE|DATA|OBJECT)|'
              r'(PUBLIC|PRIVATE|PROTECTED)\s+SECTION|'
              r'(TYPE|LIKE)\s+((LINE\s+OF|REF\s+TO|'
              r'(SORTED|STANDARD|HASHED)\s+TABLE\s+OF))?|'
@@ -587,10 +587,10 @@ class MaqlLexer(RegexLexer):
             # STRING
             (r'"', String, 'string-literal'),
             #  RELATION
-            (r'\<\>|\!\=', Operator),
-            (r'\=|\>\=|\>|\<\=|\<', Operator),
+            (r'<>|!=', Operator),
+            (r'=|>=|>|<=|<', Operator),
             # :=
-            (r'\:\=', Operator),
+            (r':=', Operator),
             # OBJECT
             (r'\[[^]]+\]', Name.Variable.Class),
             # keywords

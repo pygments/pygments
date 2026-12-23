@@ -287,7 +287,7 @@ class LuauLexer(RegexLexer):
             (rf'type\b(?={_s}+[a-zA-Z_])', Keyword.Reserved, 'type_declaration'),
             (rf'export\b(?={_s}+[a-zA-Z_])', Keyword.Reserved),
 
-            (r'(?:\.\.|//|[+\-*\/%^<>=])=?', Operator, 'expression'),
+            (r'(?:\.\.|//|[+\-*/%^<>=])=?', Operator, 'expression'),
             (r'~=', Operator, 'expression'),
 
             (words((
@@ -621,7 +621,7 @@ class ChaiscriptLexer(RegexLexer):
             (r'\s+', Text),
             (r'//.*?\n', Comment.Single),
             (r'/\*.*?\*/', Comment.Multiline),
-            (r'^\#.*?\n', Comment.Single)
+            (r'^#.*?\n', Comment.Single)
         ],
         'slashstartsregex': [
             include('commentsandwhitespace'),

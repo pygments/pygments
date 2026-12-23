@@ -100,8 +100,8 @@ class JLexer(RegexLexer):
 
             # Short Keywords
             (r'[abCdDeEfHiIjLMoprtT]\.',  Keyword.Reserved),
-            (r'[aDiLpqsStux]\:', Keyword.Reserved),
-            (r'(_[0-9])\:', Keyword.Constant),
+            (r'[aDiLpqsStux]:', Keyword.Reserved),
+            (r'(_[0-9]):', Keyword.Constant),
 
             # Parens
             (r'\(', Punctuation, 'parentheses'),

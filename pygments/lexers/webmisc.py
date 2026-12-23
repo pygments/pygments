@@ -424,12 +424,12 @@ class XQueryLexer(ExtendedRegexLexer):
             (qname, Name.Decorator),
             (r'(\()(' + stringdouble + ')', bygroups(Punctuation, String.Double)),
             (r'(\()(' + stringsingle + ')', bygroups(Punctuation, String.Single)),
-            (r'(\,)(\s+)(' + stringdouble + ')',
+            (r'(,)(\s+)(' + stringdouble + ')',
              bygroups(Punctuation, Text, String.Double)),
-            (r'(\,)(\s+)(' + stringsingle + ')',
+            (r'(,)(\s+)(' + stringsingle + ')',
              bygroups(Punctuation, Text, String.Single)),
             (r'\)', Punctuation),
-            (r'(\s+)(\%)', bygroups(Text, Name.Decorator), 'annotationname'),
+            (r'(\s+)(%)', bygroups(Text, Name.Decorator), 'annotationname'),
             (r'(\s+)(variable)(\s+)(\$)',
              bygroups(Text, Keyword.Declaration, Text, Name.Variable), 'varname'),
             (r'(\s+)(function)(\s+)',
@@ -461,7 +461,7 @@ class XQueryLexer(ExtendedRegexLexer):
             (r'(item)(\s*)(\()(\s*)(\))(?=[*+?])',
              bygroups(Keyword, Text, Punctuation, Text, Punctuation),
              'occurrenceindicator'),
-            (r'(\(\#)(\s*)', bygroups(Punctuation, Text), 'pragma'),
+            (r'(\(#)(\s*)', bygroups(Punctuation, Text), 'pragma'),
             (r';', Punctuation, '#pop'),
             (r'then|else', Keyword, '#pop'),
             (r'(at)(\s+)(' + stringdouble + ')',
@@ -687,7 +687,7 @@ class XQueryLexer(ExtendedRegexLexer):
              'varname'),
 
             # ANNOTATED GLOBAL VARIABLES AND FUNCTIONS
-            (r'(declare)(\s+)(\%)', bygroups(Keyword.Declaration, Whitespace,
+            (r'(declare)(\s+)(%)', bygroups(Keyword.Declaration, Whitespace,
                                              Name.Decorator),
              'annotationname'),
 
@@ -910,7 +910,7 @@ class CirruLexer(RegexLexer):
             (r'.', String.Escape, '#pop'),
         ],
         'function': [
-            (r'\,', Operator, '#pop'),
+            (r',', Operator, '#pop'),
             (r'[^\s"()]+', Name.Function, '#pop'),
             (r'\)', Operator, '#pop'),
             (r'(?=\n)', Text, '#pop'),
@@ -957,7 +957,7 @@ class SlimLexer(ExtendedRegexLexer):
 
         'css': [
             (r'\.[\w:-]+', Name.Class, 'tag'),
-            (r'\#[\w:-]+', Name.Function, 'tag'),
+            (r'#[\w:-]+', Name.Function, 'tag'),
         ],
 
         'eval-or-plain': [

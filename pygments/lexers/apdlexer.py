@@ -576,7 +576,7 @@ class apdlexer(RegexLexer):
         ],
         'core': [
             # Operators
-            (r'\*\*|\*|\+|-|\/|<|>|<=|>=|==|\/=|=|\(|\)', Operator),
+            (r'\*\*|\*|\+|-|/|<|>|<=|>=|==|/=|=|\(|\)', Operator),
             (r'/EOF', Generic.Emph),
             (r'[\.(),:&;]', Punctuation),
         ],

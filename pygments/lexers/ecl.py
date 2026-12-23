@@ -38,7 +38,7 @@ class ECLLexer(RegexLexer):
         ],
         'whitespace': [
             (r'\s+', Whitespace),
-            (r'\/\/.*', Comment.Single),
+            (r'//.*', Comment.Single),
             (r'/(\\\n)?\*[\s\S]*?\*(\\\n)?/', Comment.Multiline),
         ],
         'statements': [

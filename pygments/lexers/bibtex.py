@@ -72,7 +72,7 @@ class BibTeXLexer(ExtendedRegexLexer):
         ],
         'command-body': [
             include('whitespace'),
-            (r'[^\s\,\}]+', Name.Label, ('#pop', 'fields')),
+            (r'[^\s,\}]+', Name.Label, ('#pop', 'fields')),
         ],
         'fields': [
             include('whitespace'),

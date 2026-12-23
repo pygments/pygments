@@ -36,7 +36,7 @@ class BddLexer(RegexLexer):
         ],
         'miscellaneous': [
             (r'<|>|\[|\]|=|\||:|\(|\)|\{|\}|,|\.|;|-|_|\$', Punctuation),
-            (r'(?<=\<)[^\\>]+(?=\>)', Name.Variable),
+            (r'(?<=<)[^\\>]+(?=>)', Name.Variable),
             (r'"([^\"]*)"', String),
             (r'^@\S+', Name.Label),
         ],

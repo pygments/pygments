@@ -44,7 +44,7 @@ class GSQLLexer(RegexLexer):
             include('operators'),
         ],
         'comment': [
-            (r'\#.*', Comment.Single),
+            (r'#.*', Comment.Single),
             (r'/\*[\s\S]*?\*/', Comment.Multiline),
         ],
         'keywords': [
@@ -80,9 +80,9 @@ class GSQLLexer(RegexLexer):
                     'sumaccum')), Name.Builtin),
         ],
         'relations': [
-            (r'(-\s?)(\(.*\:\w?\))(\s?-)', bygroups(Operator, using(this), Operator)),
+            (r'(-\s?)(\(.*:\w?\))(\s?-)', bygroups(Operator, using(this), Operator)),
             (r'->|<-', Operator),
-            (r'[.*{}\[\]\<\>\_]', Punctuation),
+            (r'[.*{}\[\]<>_]', Punctuation),
         ],
         'strings': [
             (r'"([^"\\]|\\.)*"', String),
@@ -96,8 +96,8 @@ class GSQLLexer(RegexLexer):
             (r'\d+\.\d+|\d+', Number),
         ],
         'operators': [
-            (r'\$|[^0-9|\/|\-](\-\=|\+\=|\*\=|\\\=|\=|\=\=|\=\=\=|'
-             r'\+|\-|\*|\\|\+\=|\>|\<)[^\>|\/]', Operator),
+            (r'\$|[^0-9|/|\-](\-=|\+=|\*=|\\=|=|==|===|'
+             r'\+|\-|\*|\\|\+=|>|<)[^>|/]', Operator),
             (r'[|(),;=\-+*/><:]', Operator),
         ],
     }

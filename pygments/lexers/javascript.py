@@ -282,7 +282,7 @@ class KalLexer(RegexLexer):
                 'isFinite', 'isNaN', 'isSafeInteger', 'parseFloat', 'parseInt',
                 'document', 'window', 'globalThis', 'Symbol', 'print'),
                 suffix=r'\b'), Name.Builtin),
-            (r'([$a-zA-Z_][\w.$]*)(\s*)(:|[+\-*/]?\=)?\b',
+            (r'([$a-zA-Z_][\w.$]*)(\s*)(:|[+\-*/]?=)?\b',
                 bygroups(Name.Variable, Whitespace, Operator)),
             (r'[0-9][0-9]*\.[0-9]+([eE][0-9]+)?[fd]?', Number.Float),
             (r'0x[0-9a-fA-F]+', Number.Hex),
@@ -368,7 +368,7 @@ class LiveScriptLexer(RegexLexer):
              r'(?:\(?[^()\n]{1,200}\)?)?[ ]*<[~-]{1,2}', Name.Function),
             (r'\+\+|&&|(?<![.$])\b(?:and|x?or|is|isnt|not)\b|\?|:|=|'
              r'\|\||\\(?=\n)|(<<|>>>?|==?|!=?|'
-             r'~(?!\~?>)|-(?!\-?>)|<(?!\[)|(?<!\])>|'
+             r'~(?!~?>)|-(?!\-?>)|<(?!\[)|(?<!\])>|'
              r'[+*`%&|^/])=?',
              Operator, 'slashstartsregex'),
             (r'[{(\[;,]', Punctuation, 'slashstartsregex'),
@@ -494,8 +494,8 @@ class DartLexer(RegexLexer):
             (r'\s+', Whitespace),
             (r'\b(as|deferred|show|hide)\b', Keyword),
             (r'[a-zA-Z_$]\w*', Name),
-            (r'\,', Punctuation),
-            (r'\;', Punctuation, '#pop')
+            (r',', Punctuation),
+            (r';', Punctuation, '#pop')
         ],
         'string_literal': [
             # Raw strings.
@@ -1207,7 +1207,7 @@ class MaskLexer(RegexLexer):
         'node': [
             (r'\s+', Whitespace),
             (r'\.', Name.Variable.Class, 'node-class'),
-            (r'\#', Name.Function, 'node-id'),
+            (r'#', Name.Function, 'node-id'),
             (r'(style)([ \t]*)(=)',
                 bygroups(Name.Attribute, Whitespace, Operator),
                 'node-attr-style-value'),
@@ -1335,7 +1335,7 @@ class EarlGreyLexer(RegexLexer):
         ],
         'assignment': [
             (r'(\.)?([a-zA-Z$_](?:[\w$\-]*[\w$])?)'
-             r'(?=\s+[+\-*/~^<>%&|?!@#.]*\=\s)',
+             r'(?=\s+[+\-*/~^<>%&|?!@#.]*=\s)',
              bygroups(Punctuation, Name.Variable))
         ],
         'errors': [

@@ -175,7 +175,7 @@ class ScalaLexer(RegexLexer):
 
     flags = re.MULTILINE | re.DOTALL
 
-    opchar = '[!#%&*\\-\\/:?@^' + uni.combine('Sm', 'So') + ']'
+    opchar = '[!#%&*\\-/:?@^' + uni.combine('Sm', 'So') + ']'
     letter = '[_\\$' + uni.combine('Ll', 'Lu', 'Lo', 'Nl', 'Lt') + ']'
     upperLetter = '[' + uni.combine('Lu', 'Lt') + ']'
     letterOrDigit = f'(?:{letter}|[0-9])'
@@ -719,7 +719,7 @@ class IokeLexer(RegexLexer):
 
             # Base
             (r'(cell\?|cellNames|cellOwner\?|cellOwner|cells|cell|'
-             r'documentation|hash|identity|mimic|removeCell\!|undefineCell\!)'
+             r'documentation|hash|identity|mimic|removeCell!|undefineCell!)'
              r'(?![\w!:?])', Keyword),
 
             # Ground
@@ -733,9 +733,9 @@ class IokeLexer(RegexLexer):
              r'case:otherwise|case:xor)(?![\w!:?])', Keyword.Reserved),
 
             # DefaultBehaviour Reflection
-            (r'(asText|become\!|derive|freeze\!|frozen\?|in\?|is\?|kind\?|'
-             r'mimic\!|mimics|mimics\?|prependMimic\!|removeAllMimics\!|'
-             r'removeMimic\!|same\?|send|thaw\!|uniqueHexId)'
+            (r'(asText|become!|derive|freeze!|frozen\?|in\?|is\?|kind\?|'
+             r'mimic!|mimics|mimics\?|prependMimic!|removeAllMimics!|'
+             r'removeMimic!|same\?|send|thaw!|uniqueHexId)'
              r'(?![\w!:?])', Keyword),
 
             # DefaultBehaviour Aspects
@@ -758,8 +758,8 @@ class IokeLexer(RegexLexer):
              r'(?![\w!:?])', Keyword.Reserved),
 
             # DefaultBehaviour Conditions
-            (r'(availableRestarts|bind|error\!|findRestart|handle|'
-             r'invokeRestart|rescue|restart|signal\!|warn\!)'
+            (r'(availableRestarts|bind|error!|findRestart|handle|'
+             r'invokeRestart|rescue|restart|signal!|warn!)'
              r'(?![\w!:?])', Keyword.Reserved),
 
             # constants
@@ -793,15 +793,15 @@ class IokeLexer(RegexLexer):
             (r'(&&>>|\|\|>>|\*\*>>|:::|::|\.\.\.|===|\*\*>|\*\*=|&&>|&&=|'
              r'\|\|>|\|\|=|\->>|\+>>|!>>|<>>>|<>>|&>>|%>>|#>>|@>>|/>>|\*>>|'
              r'\?>>|\|>>|\^>>|~>>|\$>>|=>>|<<=|>>=|<=>|<\->|=~|!~|=>|\+\+|'
-             r'\-\-|<=|>=|==|!=|&&|\.\.|\+=|\-=|\*=|\/=|%=|&=|\^=|\|=|<\-|'
-             r'\+>|!>|<>|&>|%>|#>|\@>|\/>|\*>|\?>|\|>|\^>|~>|\$>|<\->|\->|'
-             r'<<|>>|\*\*|\?\||\?&|\|\||>|<|\*|\/|%|\+|\-|&|\^|\||=|\$|!|~|'
+             r'\-\-|<=|>=|==|!=|&&|\.\.|\+=|\-=|\*=|/=|%=|&=|\^=|\|=|<\-|'
+             r'\+>|!>|<>|&>|%>|#>|@>|/>|\*>|\?>|\|>|\^>|~>|\$>|<\->|\->|'
+             r'<<|>>|\*\*|\?\||\?&|\|\||>|<|\*|/|%|\+|\-|&|\^|\||=|\$|!|~|'
              r'\?|#|\u2260|\u2218|\u2208|\u2209)', Operator),
             (r'(and|nand|or|xor|nor|return|import)(?![\w!?])',
              Operator),
 
             # Punctuation
-            (r'\`\`|\`|\'\'|\'|\.|\,|@@|@|\[|\]|\(|\)|\{|\}', Punctuation),
+            (r'``|`|\'\'|\'|\.|,|@@|@|\[|\]|\(|\)|\{|\}', Punctuation),
 
             # kinds
             (r'[A-Z][\w!:?]*', Name.Class),

@@ -812,7 +812,7 @@ class ReasonLexer(RegexLexer):
             (r'\b([A-Z][\w\']*)(?=\s*\.)', Name.Namespace, 'dotted'),
             (r'\b([A-Z][\w\']*)', Name.Class),
             (r'//[^\n]*\n', Comment.Single),
-            (r'\/\*(?!/)', Comment.Multiline, 'comment'),
+            (r'/\*(?!/)', Comment.Multiline, 'comment'),
             (r'\b({})\b'.format('|'.join(keywords)), Keyword),
             (r'({})'.format('|'.join(keyopts[::-1])), Operator.Word),
             (rf'({infix_syms}|{prefix_syms})?{operators}', Operator),
@@ -838,8 +838,8 @@ class ReasonLexer(RegexLexer):
         ],
         'comment': [
             (r'[^/*]+', Comment.Multiline),
-            (r'\/\*', Comment.Multiline, '#push'),
-            (r'\*\/', Comment.Multiline, '#pop'),
+            (r'/\*', Comment.Multiline, '#push'),
+            (r'\*/', Comment.Multiline, '#pop'),
             (r'\*', Comment.Multiline),
         ],
         'string': [
@@ -909,7 +909,7 @@ class FStarLexer(RegexLexer):
             (r'\b([A-Z][\w\']*)(?=\s*\.)', Name.Namespace, 'dotted'),
             (r'\b([A-Z][\w\']*)', Name.Class),
             (r'\(\*(?![)])', Comment, 'comment'),
-            (r'\/\/.+$', Comment),
+            (r'//.+$', Comment),
             (r'\b({})\b'.format('|'.join(keywords)), Keyword),
             (r'\b({})\b'.format('|'.join(assume_keywords)), Name.Exception),
             (r'\b({})\b'.format('|'.join(decl_keywords)), Keyword.Declaration),
@@ -929,8 +929,8 @@ class FStarLexer(RegexLexer):
              String.Char),
             (r"'.'", String.Char),
             (r"'", Keyword),  # a stray quote is another syntax element
-            (r"\`([\w\'.]+)\`", Operator.Word),  # for infix applications
-            (r"\`", Keyword),  # for quoting
+            (r"`([\w\'.]+)`", Operator.Word),  # for infix applications
+            (r"`", Keyword),  # for quoting
             (r'"', String.Double, 'string'),
 
             (r'[~?][a-z][\w\']*:', Name.Variable),

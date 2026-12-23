@@ -242,7 +242,7 @@ class PraatLexer(RegexLexer):
             include('string_interpolated'),
         ],
         'operator': [
-            (r'[+\/*<>=!-]=?|[&*|][&*|]?|\^|<>', Operator),
+            (r'[+/*<>=!-]=?|[&*|][&*|]?|\^|<>', Operator),
             (r'(?<![\w.])(and|or|not|div|mod)(?![\w.])', Operator.Word),
         ],
         'string_interpolated': [

@@ -280,7 +280,7 @@ class JagsLexer(RegexLexer):
             # Assignment operators
             (r'<-|~', Operator),
             # # JAGS includes many more than OpenBUGS
-            (r'\+|-|\*|\/|\|\|[&]{2}|[<>=]=?|\^|%.*?%', Operator),
+            (r'\+|-|\*|/|\|\|[&]{2}|[<>=]=?|\^|%.*?%', Operator),
             (r'[{}]', Punctuation),
         ]
     }

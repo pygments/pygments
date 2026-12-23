@@ -148,7 +148,7 @@ class MCFunctionLexer(RegexLexer):
             #  a `/` must be present "somewhere"
             # only at the start of a word, so that a long word without a
             # `/` is not scanned again from each of its characters
-            (r"(?<![a-z0-9_.\-])#?[a-z0-9_\.\-]+\/[a-z0-9_\.\-\/]+",
+            (r"(?<![a-z0-9_.\-])#?[a-z0-9_\.\-]+/[a-z0-9_\.\-/]+",
              Name.Function),
         ],
 
@@ -273,7 +273,7 @@ class MCFunctionLexer(RegexLexer):
             # resource names (for advancements)
             #  can omit `:` to default `minecraft:`
             # must check if there is a future equals sign if `:` is in the name
-            (r"#?[a-z_][a-z_\.\-]*\:[a-z0-9_\.\-/]+(?=\s*\=)", Name.Attribute, "property.delimiter"),
+            (r"#?[a-z_][a-z_\.\-]*:[a-z0-9_\.\-/]+(?=\s*=)", Name.Attribute, "property.delimiter"),
             (r"#?[a-z_][a-z0-9_\.\-/]+", Name.Attribute, "property.delimiter"),
 
             # unquoted NBT key
@@ -310,7 +310,7 @@ class MCFunctionLexer(RegexLexer):
             include("whitespace"),
 
             # unquoted resource names are valid literals here
-            (r"#?[a-z_][a-z_\.\-]*\:[a-z0-9_\.\-/]+", Name.Tag),
+            (r"#?[a-z_][a-z_\.\-]*:[a-z0-9_\.\-/]+", Name.Tag),
             (r"#?[a-z_][a-z0-9_\.\-/]+", Name.Tag),
 
             include("literals"),

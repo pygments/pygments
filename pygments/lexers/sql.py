@@ -237,10 +237,10 @@ class PlPgsqlLexer(PostgresBase, RegexLexer):
 
     # Add specific PL/pgSQL rules (before the SQL ones)
     tokens['root'][:0] = [
-        (r'\%[a-z]\w*\b', Name.Builtin),     # actually, a datatype
+        (r'%[a-z]\w*\b', Name.Builtin),     # actually, a datatype
         (r':=', Operator),
-        (r'\<\<[a-z]\w*\>\>', Name.Label),
-        (r'\#[a-z]\w*\b', Keyword.Pseudo),   # #variable_conflict
+        (r'<<[a-z]\w*>>', Name.Label),
+        (r'#[a-z]\w*\b', Keyword.Pseudo),   # #variable_conflict
     ]
 
 
@@ -390,7 +390,7 @@ class PostgresExplainLexer(RegexLexer):
 
     tokens = {
         'root': [
-            (r':|\(|\)|ms|kB|->|\.\.|\,|\/|=|%|text', Punctuation),
+            (r':|\(|\)|ms|kB|->|\.\.|,|/|=|%|text', Punctuation),
             (r'\s+', Whitespace),
 
             # This match estimated cost and effectively measured counters with ANALYZE
@@ -550,7 +550,7 @@ class PostgresExplainLexer(RegexLexer):
         ],
         'setting': [
             (r'([a-z_]*?)(\s*)(=)(\s*)(\'.*?\')', bygroups(Name.Attribute, Whitespace, Operator, Whitespace, String)),
-            (r'\, ', Punctuation),
+            (r', ', Punctuation),
         ],
         'init_plan': [
             (r'\(', Punctuation),

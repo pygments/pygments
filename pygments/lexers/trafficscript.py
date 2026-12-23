@@ -33,7 +33,7 @@ class RtsLexer(RegexLexer):
             (r'\$[a-zA-Z]\w*', Name.Variable),
             (r'if|else|for(each)?|in|while|do|break|sub|return|import', Keyword),
             (r'[a-zA-Z][\w.]*', Name.Function),
-            (r'[-+*/%=,;(){}<>^.!~|&\[\]\?\:]', Operator),
+            (r'[-+*/%=,;(){}<>^.!~|&\[\]\?:]', Operator),
             (r'(>=|<=|==|!=|'
              r'&&|\|\||'
              r'\+=|.=|-=|\*=|/=|%=|<<=|>>=|&=|\|=|\^=|'

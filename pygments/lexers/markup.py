@@ -1187,7 +1187,7 @@ class WikitextLexer(RegexLexer):
         ],
         'redirect-inner': [
             (r'(\]\])(\s*?\n)', bygroups(Punctuation, Whitespace), '#pop'),
-            (r'(\#)([^#]*?)', bygroups(Punctuation, Name.Label)),
+            (r'(#)([^#]*?)', bygroups(Punctuation, Name.Label)),
             (rf'(?i)[{title_char}]+', Name.Tag),
         ],
         'list': [

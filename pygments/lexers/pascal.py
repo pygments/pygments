@@ -560,7 +560,7 @@ class DelphiLexer(Lexer):
                 elif not self.is_portugol and scanner.scan(r"'"):
                     token = String
                     stack.append('string')
-                elif not self.is_portugol and scanner.scan(r'\#(\d+|\$[0-9A-Fa-f]+)'):
+                elif not self.is_portugol and scanner.scan(r'#(\d+|\$[0-9A-Fa-f]+)'):
                     token = String.Char
                 elif not self.is_portugol and scanner.scan(r'\$[0-9A-Fa-f]+'):
                     token = Number.Hex

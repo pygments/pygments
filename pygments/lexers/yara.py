@@ -31,7 +31,7 @@ class YaraLexer(RegexLexer):
         'root': [
             (r'\s+', Whitespace),
             (r'//[^\n]*$', Comment.Single),
-            (r'\#[^\n]*$', Comment.Single),
+            (r'#[^\n]*$', Comment.Single),
             (r'/\*', Comment.Multiline, 'comment'),
             (words(('rule', 'private', 'global', 'import', 'include'),
                    prefix=r'\b', suffix=r'\b'),

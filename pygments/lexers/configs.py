@@ -1129,12 +1129,12 @@ class AugeasLexer(RegexLexer):
             (r'(module)(\s*)([^\s=]+)', bygroups(Keyword.Namespace, Whitespace, Name.Namespace)),
             (r'(let)(\s*)([^\s=]+)', bygroups(Keyword.Declaration, Whitespace, Name.Variable)),
             (r'(del|store|value|counter|seq|key|label|autoload|incl|excl|transform|test|get|put)(\s+)', bygroups(Name.Builtin, Whitespace)),
-            (r'(\()([^:()]+)(\:)(unit|string|regexp|lens|tree|filter)(\))', bygroups(Punctuation, Name.Variable, Punctuation, Keyword.Type, Punctuation)),
+            (r'(\()([^:()]+)(:)(unit|string|regexp|lens|tree|filter)(\))', bygroups(Punctuation, Name.Variable, Punctuation, Keyword.Type, Punctuation)),
             (r'\(\*', Comment.Multiline, 'comment'),
             (r'[*+\-.;=?|]', Operator),
             (r'[()\[\]{}]', Operator),
             (r'"', String.Double, 'string'),
-            (r'\/', String.Regex, 'regex'),
+            (r'/', String.Regex, 'regex'),
             (r'([A-Z]\w*)(\.)(\w+)', bygroups(Name.Namespace, Punctuation, Name.Variable)),
             (r'.', Name.Variable),
             (r'\s+', Whitespace),
@@ -1147,7 +1147,7 @@ class AugeasLexer(RegexLexer):
         'regex': [
             (r'\\.', String.Escape),
             (r'[^/]', String.Regex),
-            (r'\/', String.Regex, '#pop'),
+            (r'/', String.Regex, '#pop'),
         ],
         'comment': [
             (r'[^*)]+', Comment.Multiline),
@@ -1473,7 +1473,7 @@ class UnixConfigLexer(RegexLexer):
             (r'\n', Whitespace),
             (r':', Punctuation),
             (r'[0-9]+', Number),
-            (r'((?!\n)[a-zA-Z0-9\_\-\s\(\),]){2,}', Text),
+            (r'((?!\n)[a-zA-Z0-9_\-\s\(\),]){2,}', Text),
             (r'[^:\n]+', String),
         ],
     }

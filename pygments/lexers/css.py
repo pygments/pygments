@@ -196,9 +196,9 @@ class CssLexer(RegexLexer):
             (r'\s+', Whitespace),
             (r'/\*[\s\S]*?\*/', Comment),
             (r'\{', Punctuation, 'content'),
-            (r'(\:{1,2})([\w-]+)', bygroups(Punctuation, Name.Decorator)),
+            (r'(:{1,2})([\w-]+)', bygroups(Punctuation, Name.Decorator)),
             (r'(\.)([\w-]+)', bygroups(Punctuation, Name.Class)),
-            (r'(\#)([\w-]+)', bygroups(Punctuation, Name.Namespace)),
+            (r'(#)([\w-]+)', bygroups(Punctuation, Name.Namespace)),
             # at-rules whose block holds declarations, like a rule does
             (r'(@)(font-face|property|counter-style|font-palette-values|'
              r'position-try|view-transition)\b',
@@ -240,12 +240,12 @@ class CssLexer(RegexLexer):
             (r'^@.*?$', Comment.Preproc),
 
             (words(_vendor_prefixes,), Keyword.Pseudo),
-            (r'('+r'|'.join(_css_properties)+r')(\s*)(\:)',
+            (r'('+r'|'.join(_css_properties)+r')(\s*)(:)',
              bygroups(Keyword, Whitespace, Punctuation), 'value-start'),
-            (r'([-]+[a-zA-Z_][\w-]*)(\s*)(\:)', bygroups(Name.Variable, Whitespace, Punctuation),
+            (r'([-]+[a-zA-Z_][\w-]*)(\s*)(:)', bygroups(Name.Variable, Whitespace, Punctuation),
              'value-start'),
             # not `a:hover {` or `a::before {`, the selector of a nested rule
-            (r'([a-zA-Z_][\w-]*)(\s*)(\:)(?![^;{}]{0,200}\{)',
+            (r'([a-zA-Z_][\w-]*)(\s*)(:)(?![^;{}]{0,200}\{)',
              bygroups(Name, Whitespace, Punctuation), 'value-start'),
 
             (r'/\*[\s\S]*?\*/', Comment),
@@ -268,7 +268,7 @@ class CssLexer(RegexLexer):
             (words(_color_keywords, suffix=r'\b'), Keyword.Constant),
             # for transition-property etc.
             (words(_css_properties, suffix=r'\b'), Keyword),
-            (r'\!important', Comment.Preproc),
+            (r'!important', Comment.Preproc),
             (r'/\*[\s\S]*?\*/', Comment),
 
             include('numeric-values'),
@@ -318,7 +318,7 @@ class CssLexer(RegexLexer):
         ],
         'numeric-values': [
             # 3, 4, 6 or 8 (with alpha) digits are valid, 1-8 are lexed
-            (r'\#[a-fA-F0-9]{1,8}', Number.Hex),
+            (r'#[a-fA-F0-9]{1,8}', Number.Hex),
             include('numbers'),
         ],
         'numbers': [
@@ -375,14 +375,14 @@ common_sass_tokens = {
             'black', 'silver', 'gray', 'white', 'maroon', 'red', 'purple', 'fuchsia', 'green',
             'lime', 'olive', 'yellow', 'navy', 'blue', 'teal', 'aqua'), suffix=r'\b'),
          Name.Builtin),
-        (r'\!(important|default)', Name.Exception),
+        (r'!(important|default)', Name.Exception),
         (r'(true|false)', Name.Pseudo),
         (r'(and|or|not)', Operator.Word),
         (r'/\*', Comment.Multiline, 'inline-comment'),
         (r'//[^\n]*', Comment.Single),
-        (r'\#[a-f0-9]{1,8}', Number.Hex),
-        (r'(-?\d+)(\%|[a-z]+)?', bygroups(Number.Integer, Keyword.Type)),
-        (r'(-?\d*\.\d+)(\%|[a-z]+)?', bygroups(Number.Float, Keyword.Type)),
+        (r'#[a-f0-9]{1,8}', Number.Hex),
+        (r'(-?\d+)(%|[a-z]+)?', bygroups(Number.Integer, Keyword.Type)),
+        (r'(-?\d*\.\d+)(%|[a-z]+)?', bygroups(Number.Float, Keyword.Type)),
         (r'#\{', String.Interpol, 'interpolation'),
         (r'[~^*!&%<>|+=@:,./?-]+', Operator),
         (r'[\[\]()]+', Punctuation),
@@ -398,10 +398,10 @@ common_sass_tokens = {
 
     'selector': [
         (r'[ \t]+', Whitespace),
-        (r'\:', Name.Decorator, 'pseudo-class'),
+        (r':', Name.Decorator, 'pseudo-class'),
         (r'\.', Name.Class, 'class'),
         (r'#\{', String.Interpol, 'interpolation'),
-        (r'\#', Name.Namespace, 'id'),
+        (r'#', Name.Namespace, 'id'),
         (r'[\w-]+', Name.Tag),
         (r'\$[\w-]+', Name.Variable),
         (r'&', Keyword),

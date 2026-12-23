@@ -340,14 +340,14 @@ class SwigLexer(CppLexer):
     tokens = {
         'root': [
             # Match it here so it won't be matched as a function in the rest of root
-            (r'\$\**\&?\w+', Name),
+            (r'\$\**&?\w+', Name),
             inherit
         ],
         'statements': [
             # SWIG directives
             (r'%[a-z_][a-z0-9_]*', Name.Function),
             # Special variables
-            (r'\$\**\&?\w+', Name),
+            (r'\$\**&?\w+', Name),
             # Stringification / additional preprocessor directives
             (r'##*[a-zA-Z_]\w*', Comment.Preproc),
             inherit,
@@ -597,7 +597,7 @@ class OmgIdlLexer(CLexer):
             (r'(?i)[+-]?0x[0-9a-f]+', Number.Hex),
             (r'[+-]?[1-9]\d*', Number.Integer),
             (r'[+-]?0[0-7]*', Number.Oct),
-            (r'[\+\-\*\/%^&\|~]', Operator),
+            (r'[\+\-\*/%^&\|~]', Operator),
             (words(('<<', '>>')), Operator),
             (scoped_name, Name),
             (r'[{};:,<>\[\]]', Punctuation),

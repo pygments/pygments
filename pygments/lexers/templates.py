@@ -1898,7 +1898,7 @@ class HandlebarsLexer(RegexLexer):
         'variable': [
             (r'[()/@a-zA-Z][\w-]*', Name.Variable),
             (r'\.[\w-]+', Name.Variable),
-            (r'(this\/|\.\/|(\.\.\/)+)[\w-]+', Name.Variable),
+            (r'(this/|\./|(\.\./)+)[\w-]+', Name.Variable),
         ],
         'generic': [
             include('variable'),
@@ -2182,7 +2182,7 @@ class TwigLexer(RegexLexer):
             (r'[^{]+', Other),
             (r'\{\{', Comment.Preproc, 'var'),
             # twig comments
-            (r'\{\#.*?\#\}', Comment),
+            (r'\{#.*?#\}', Comment),
             # raw twig blocks
             (r'(\{%)(-?\s*)(raw)(\s*-?)(%\})(.*?)'
              r'(\{%)(-?\s*)(endraw)(\s*-?)(%\})',
@@ -2219,7 +2219,7 @@ class TwigLexer(RegexLexer):
             (r'\.[0-9]+', Number),
             (r':?"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
             (r":?'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
-            (r'[{}()\[\]+\-*/,:~%]|\.\.|\?|:|\*\*|\/\/|!=|[><=]=?', Operator),
+            (r'[{}()\[\]+\-*/,:~%]|\.\.|\?|:|\*\*|//|!=|[><=]=?', Operator),
             (r"0[xX][0-9a-fA-F]+[Ll]?|"
              r"[0-9]+(?:\.[0-9]*)?(?:[eE][+-]?[0-9]+)?[flFLdD]?", Number),
         ],

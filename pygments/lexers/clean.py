@@ -63,7 +63,7 @@ class CleanLexer(ExtendedRegexLexer):
             (r'/\*\*', Comment.Special, 'comments.in'),
         ],
         'comments.in': [
-            (r'\*\/', Comment.Multiline, '#pop'),
+            (r'\*/', Comment.Multiline, '#pop'),
             (r'/\*', Comment.Multiline, '#push'),
             (r'[^*/]+', Comment.Multiline),
             (r'\*(?!/)', Comment.Multiline),

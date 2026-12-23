@@ -92,8 +92,8 @@ class CrystalLexer(ExtendedRegexLexer):
     def gen_crystalstrings_rules():
         states = {}
         states['strings'] = [
-            (r'\:\w+[!?]?', String.Symbol),
-            (words(CRYSTAL_OPERATORS, prefix=r'\:'), String.Symbol),
+            (r':\w+[!?]?', String.Symbol),
+            (words(CRYSTAL_OPERATORS, prefix=r':'), String.Symbol),
             (r":'(\\\\|\\[^\\]|[^'\\])*'", String.Symbol),
             # This allows arbitrary text after '\ for simplicity
             (r"'(\\\\|\\'|[^']|\\[^'\\]+)'", String.Char),
