@@ -127,6 +127,8 @@ Version 2.22.0
     image (#3622)
   * Sass, SCSS: Lex interpolation (``#{...}``) after a selector part or in a
     property name as interpolation, not as an ID selector (#957, #3630)
+  * pygmentize: Allow external formatters (``-x``) when generating style
+    definitions with ``-S`` (#1769, #3509)
 
 
 Version 2.21.1
