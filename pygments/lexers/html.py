@@ -55,13 +55,15 @@ class HtmlLexer(RegexLexer):
              ('style-content', 'tag')),
             # note: this allows tag names not used in HTML like <x:with-dash>,
             # this is to support yet-unknown template engines and the like
-            (r'(<)([\w:.-]+)',
+            (r'(<)([a-zA-Z][\w:.-]*)',
              bygroups(Punctuation, Name.Tag), 'tag'),
             (r'(<)(\s*)(/)(\s*)([\w:.-]+)(\s*)(>)',
              bygroups(Punctuation, Text, Punctuation, Text, Name.Tag, Text,
                       Punctuation)),
             # a '<' that opens nothing is text, not an error
             (r'<(?![!?/])', Text),
+            # and so is an '&' that starts no character reference
+            (r'&', Text),
         ],
         'tag': [
             (r'\s+', Text),

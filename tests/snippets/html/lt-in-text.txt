@@ -1,6 +1,8 @@
 ---input---
 <p>a < b</p>
 <pre>i < m</pre>
+<p>x<5 && y>2</p>
+<x:with-dash>1<2</x:with-dash>
 
 ---tokens---
 '<'           Punctuation
@@ -24,5 +26,32 @@
 '<'           Punctuation
 '/'           Punctuation
 'pre'         Name.Tag
+'>'           Punctuation
+'\n'          Text
+
+'<'           Punctuation
+'p'           Name.Tag
+'>'           Punctuation
+'x'           Text
+'<'           Text
+'5 '          Text
+'&'           Text
+'&'           Text
+' y>2'        Text
+'<'           Punctuation
+'/'           Punctuation
+'p'           Name.Tag
+'>'           Punctuation
+'\n'          Text
+
+'<'           Punctuation
+'x:with-dash' Name.Tag
+'>'           Punctuation
+'1'           Text
+'<'           Text
+'2'           Text
+'<'           Punctuation
+'/'           Punctuation
+'x:with-dash' Name.Tag
 '>'           Punctuation
 '\n'          Text
