@@ -47,12 +47,12 @@ class C3Lexer(RegexLexer):
             (words((
                 'alias', 'attrmacro', 'bitstruct', 'const', 'distinct', 'enum',
                 'excuse', 'extern', 'fn', 'inline', 'interface', 'macro',
-                'static', 'struct', 'tlocal', 'union', 'var',
+                'static', 'struct', 'tlocal', 'typedef', 'union', 'var',
             ), suffix=r'\b'), Keyword.Declaration),
             (words((
                 'asm', 'assert', 'break', 'case', 'catch', 'continue', 'default',
                 'defer', 'do', 'else', 'for', 'foreach', 'foreach_r', 'if',
-                'nextcase', 'return', 'switch', 'try', 'while',
+                'lengthof', 'nextcase', 'return', 'switch', 'try', 'while',
             ), suffix=r'\b'), Keyword),
             (words((
                 'any', 'bool', 'char', 'double', 'float', 'ichar', 'int',
