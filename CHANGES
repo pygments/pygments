@@ -76,7 +76,8 @@ Version 2.21.0
   * Csound: Add missing opcode parameter type letter (#3161)
   * CSS: Allow backslash escapes in identifiers, so a custom property such as
     ``--vscode-editorBracketHighlight-unexpectedBracket\.foreground`` is a
-    single token instead of an ``Error``
+    single token instead of an ``Error``. SCSS and Sass selectors accept them
+    too
   * CUDA: Derive from the C++ lexer instead of C to highlight C++
     constructs such as ``template``, ``class`` and ``namespace`` (#3127)
   * D: Allow non-ASCII (Unicode) identifiers (#1088)
