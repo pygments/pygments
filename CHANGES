@@ -105,6 +105,10 @@ Version 2.22.0
   * ANTLR: Fix ``analyse_text`` returning match objects instead of scores,
     so that grammars were not detected by ``guess_lexer``, and the target
     detection of the Objective-C variant (#3596, #3599)
+  * Crystal, Terraform: Don't duplicate the body of an unterminated heredoc
+    (#3316)
+  * Terraform: Keep the whitespace between ``<<`` and the heredoc delimiter
+    (#3316)
 
 
 Version 2.21.1

@@ -1,0 +1,20 @@
+The whitespace between << and the delimiter must be kept.
+
+---input---
+x = << EOF
+alpha
+EOF
+
+---tokens---
+'x'           Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'<<'          Operator
+' '           Text.Whitespace
+'EOF'         Literal.String.Delimiter
+'\n'          Literal.String.Heredoc
+
+'alpha\n'     Literal.String.Heredoc
+
+'EOF\n'       Literal.String.Delimiter
