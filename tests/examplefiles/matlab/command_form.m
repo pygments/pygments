@@ -6,6 +6,10 @@ x = 1
     load first.mat; delete second.txt
 load file.mat ... continuation
 sin
+load ...
+  file.mat
+x ...
+  + 1
 x = sin + 1
 delete('first.txt')
 cd ./ folder

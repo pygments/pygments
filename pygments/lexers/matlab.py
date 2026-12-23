@@ -65,7 +65,10 @@ class MatlabLexer(RegexLexer):
                  'persistent', 'return', 'spmd', 'switch',
                  'try', 'while')
     _command = (r'([a-zA-Z_]\w*)([ \t]+)'
-                rf'(?!=|\(|%|,|;|\.\.\.|(?:{_operators})\s|\s)')
+                # Check the first argument on the logical line, including
+                # expressions such as "x ...\n  + 1".
+                r'(?=(?:\.\.\..*\n[ \t]*)*'
+                rf'(?!=|\(|%|,|;|\.\.\.|(?:{_operators})\s)\S)')
 
     tokens = {
         'expressions': [
@@ -2741,6 +2744,7 @@ class MatlabLexer(RegexLexer):
             (rf'(?:{_operators})(?=\s)', Operator, '#pop'),
             (r"[ \t]+", Whitespace),
             ("'[^']*'", String),
+            (r'(\.\.\.)(.*)(\n[ \t]*)', bygroups(Keyword, Comment, Whitespace)),
             (r"(?:[^',;%.\s]|\.(?!\.\.))+", String),
             # A comma can start another command here, but not in arbitrary
             # expressions such as f(a, b -1). Leave keywords to the root state.

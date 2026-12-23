@@ -48,7 +48,23 @@
 ' continuation' Comment
 '\n'          Text.Whitespace
 
-'sin'         Name.Builtin
+'sin'         Literal.String
+'\n'          Text.Whitespace
+
+'load'        Name.Builtin
+' '           Text.Whitespace
+'...'         Keyword
+'\n  '        Text.Whitespace
+'file.mat'    Literal.String
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'...'         Keyword
+'\n  '        Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
 '\n'          Text.Whitespace
 
 'x'           Name
