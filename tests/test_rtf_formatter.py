@@ -12,7 +12,7 @@ import re
 import pytest
 
 from pygments.formatters import RtfFormatter
-from pygments.lexers import CppLexer, LilyPondLexer, PythonLexer
+from pygments.lexers import CppLexer, PythonLexer
 from pygments.lexers.special import TextLexer
 from pygments.style import _ansimap, Style
 from pygments.token import Name, String, Token
@@ -95,9 +95,11 @@ def test_ascii_characters():
     assert result.endswith(expected+foot), msg
 
 
-def test_unstyled_lilypond_pitches():
-    result = format_rtf('c', lexer=LilyPondLexer)
-    assert result.splitlines()[-2].startswith('c')
+def test_unknown_token_type():
+    # token types that the style does not know fall back to the root type
+    buf = StringIO()
+    RtfFormatter().format([(Token.Custom.Deep, 'x'), (Token.Text, 'y')], buf)
+    assert buf.getvalue().endswith('xy}\n')
 
 
 def test_escape_characters():
