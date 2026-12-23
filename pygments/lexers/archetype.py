@@ -210,8 +210,7 @@ class CadlLexer(AtomsLexer):
             # is_in / not is_in char
             ('[\u2208\u2209]', Operator),
             # there_exists / not there_exists / for_all / and / or
-            ('(\u2203|\u2204|\u2200|\u2227|\u2228|\u22BB|\223C)',
-             Operator),
+            ('[\u2203\u2204\u2200\u2227\u2228\u22BB\u223C]', Operator),
             # regex in slot or as string constraint
             (r'(\{)(\s*)(/[^}]+/)(\s*)(\})',
              bygroups(Punctuation, Whitespace, String.Regex, Whitespace, Punctuation)),

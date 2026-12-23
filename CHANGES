@@ -88,6 +88,8 @@ Version 2.22.0
   * ANTLR: Fix ``analyse_text`` returning match objects instead of scores,
     so that grammars were not detected by ``guess_lexer``, and the target
     detection of the Objective-C variant (#3596, #3599)
+  * Archetype (cADL): Lex the tilde operator ``∼`` (U+223C); a typo in the
+    escape made the rule match a control character followed by ``C``
   * Bash: End a comment inside backticks at the closing backtick (#983, #3518)
   * Bash, Fish, Tcsh: End a here-document at the line that contains only the
     delimiter, and not at the first occurrence of the delimiter in its body;
