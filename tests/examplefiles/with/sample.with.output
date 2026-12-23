@@ -1,0 +1,174 @@
+'// A sample With program to test the Pygments lexer' Comment.Single
+'\n'          Text
+
+'//! This is a documentation comment' Comment.Special
+'\n'          Text
+
+'fn'          Keyword
+' '           Text
+'main'        Name
+'('           Punctuation
+')'           Punctuation
+':'           Punctuation
+'\n    '      Text
+'let'         Keyword
+' '           Text
+'x'           Name
+':'           Punctuation
+' '           Text
+'i32'         Name.Builtin
+' '           Text
+'='           Operator
+' '           Text
+'42'          Literal.Number.Integer
+'\n    '      Text
+'var'         Keyword
+' '           Text
+'name'        Name
+' '           Text
+'='           Operator
+' '           Text
+'"'           Literal.String
+'Alice'       Literal.String
+'"'           Literal.String
+'\n    \n    ' Text
+'// Regular string' Comment.Single
+'\n    '      Text
+'let'         Keyword
+' '           Text
+'greeting'    Name
+' '           Text
+'='           Operator
+' '           Text
+'"'           Literal.String
+'Hello, {name}!' Literal.String
+'"'           Literal.String
+'\n    \n    ' Text
+'// F-string with interpolation' Comment.Single
+'\n    '      Text
+'let'         Keyword
+' '           Text
+'msg'         Name
+' '           Text
+'='           Operator
+' '           Text
+'f"'          Literal.String.Interpol
+'User '       Literal.String
+'{'           Literal.String.Interpol
+'name'        Name
+'}'           Literal.String.Interpol
+' has '       Literal.String
+'{'           Literal.String.Interpol
+'x'           Name
+'}'           Literal.String.Interpol
+' points'     Literal.String
+'"'           Literal.String.Interpol
+'\n    \n    ' Text
+'// Numbers'  Comment.Single
+'\n    '      Text
+'let'         Keyword
+' '           Text
+'hex'         Name
+' '           Text
+'='           Operator
+' '           Text
+'0xFF'        Literal.Number.Hex
+'\n    '      Text
+'let'         Keyword
+' '           Text
+'bin'         Name
+' '           Text
+'='           Operator
+' '           Text
+'0b1010'      Literal.Number.Bin
+'\n    '      Text
+'let'         Keyword
+' '           Text
+'float'       Name
+' '           Text
+'='           Operator
+' '           Text
+'3.14'        Literal.Number.Float
+'\n    \n    ' Text
+'// Regex'    Comment.Single
+'\n    '      Text
+'if'          Keyword
+' '           Text
+'name'        Name
+' '           Text
+'=~'          Operator
+' '           Text
+'/'           Literal.String.Regex
+'alice'       Literal.String.Regex
+'/i'          Literal.String.Regex
+':'           Punctuation
+'\n        '  Text
+'print'       Name
+'('           Punctuation
+'"'           Literal.String
+'Match!'      Literal.String
+'"'           Literal.String
+')'           Punctuation
+'\n    \n    ' Text
+'// Boolean constants' Comment.Single
+'\n    '      Text
+'let'         Keyword
+' '           Text
+'flag'        Name
+' '           Text
+'='           Operator
+' '           Text
+'true'        Keyword.Constant
+'\n    '      Text
+'let'         Keyword
+' '           Text
+'empty'       Name
+':'           Punctuation
+' '           Text
+'Option'      Name.Builtin
+'['           Punctuation
+'i32'         Name.Builtin
+']'           Punctuation
+' '           Text
+'='           Operator
+' '           Text
+'None'        Name.Builtin
+'\n    \n    ' Text
+'// Type annotation' Comment.Single
+'\n    '      Text
+'let'         Keyword
+' '           Text
+'result'      Name
+':'           Punctuation
+' '           Text
+'Result'      Name.Builtin
+'['           Punctuation
+'i32'         Name.Builtin
+','           Punctuation
+' '           Text
+'str'         Name.Builtin
+']'           Punctuation
+' '           Text
+'='           Operator
+' '           Text
+'Ok'          Name.Builtin
+'('           Punctuation
+'10'          Literal.Number.Integer
+')'           Punctuation
+'\n    \n    ' Text
+'for'         Keyword
+' '           Text
+'i'           Name
+' '           Text
+'in'          Keyword
+' '           Text
+'0'           Literal.Number.Integer
+'..'          Operator
+'10'          Literal.Number.Integer
+':'           Punctuation
+'\n        '  Text
+'print'       Name
+'('           Punctuation
+'i'           Name
+')'           Punctuation
+'\n'          Text
