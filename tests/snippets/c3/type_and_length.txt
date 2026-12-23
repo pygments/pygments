@@ -1,0 +1,80 @@
+---input---
+module example;
+
+typedef MyInt = int;
+alias IntAlias = int;
+
+fn usz count_values()
+{
+    usz lengthof_values = lengthof({ 1, 2, 3 });
+    return lengthof_values;
+}
+
+---tokens---
+'module'      Keyword.Namespace
+' '           Text.Whitespace
+'example'     Name
+';'           Punctuation
+'\n\n'        Text.Whitespace
+
+'typedef'     Keyword.Declaration
+' '           Text.Whitespace
+'MyInt'       Name.Class
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'int'         Keyword.Type
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'alias'       Keyword.Declaration
+' '           Text.Whitespace
+'IntAlias'    Name.Class
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'int'         Keyword.Type
+';'           Punctuation
+'\n\n'        Text.Whitespace
+
+'fn'          Keyword.Declaration
+' '           Text.Whitespace
+'usz'         Keyword.Type
+' '           Text.Whitespace
+'count_values' Name.Function
+'('           Punctuation
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'usz'         Keyword.Type
+' '           Text.Whitespace
+'lengthof_values' Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'lengthof'    Keyword
+'('           Punctuation
+'{'           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'3'           Literal.Number.Integer
+' '           Text.Whitespace
+'}'           Punctuation
+')'           Punctuation
+';'           Punctuation
+'\n    '      Text.Whitespace
+'return'      Keyword
+' '           Text.Whitespace
+'lengthof_values' Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
