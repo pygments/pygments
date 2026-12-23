@@ -31,6 +31,8 @@ Version 2.22.0
     template literals as ``String.Escape`` (#1781, #3607)
   * Less: Lex the values of variable definitions and the variable references
     in values; a hex color in a variable is no longer an ID selector
+  * LilyPond: Lex bass figures and their modifiers, such as ``\\`` and ``/``,
+    inside angle brackets that start with a number (#2285, #3635)
   * VHDL: Add the VHDL-2019 keywords ``view`` and ``private`` (#3104, #3235,
     reported by Paebbels)
 
