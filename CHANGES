@@ -79,6 +79,7 @@ Version 2.22.0
     (#1041, #3652, reported by bhreinb)
   * JavaScript, TypeScript, JSX: Highlight escape sequences in strings and
     template literals as ``String.Escape`` (#1781, #3607)
+  * Kotlin: Support nested block comments (#3613)
   * Less: Lex the values of variable definitions and the variable references
     in values; a hex color in a variable is no longer an ID selector
   * LilyPond: Lex bass figures and their modifiers, such as ``\\`` and ``/``,

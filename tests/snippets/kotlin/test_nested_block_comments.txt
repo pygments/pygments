@@ -1,0 +1,26 @@
+---input---
+/* outer
+   /* inner */
+   val hidden = 1
+*/
+val visible = 2
+
+---tokens---
+'/*'          Comment.Multiline
+' outer\n   ' Comment.Multiline
+'/*'          Comment.Multiline
+' inner '     Comment.Multiline
+'*/'          Comment.Multiline
+'\n   val hidden = 1\n' Comment.Multiline
+
+'*/'          Comment.Multiline
+'\n'          Text.Whitespace
+
+'val'         Keyword.Declaration
+' '           Text.Whitespace
+'visible'     Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'2'           Literal.Number
+'\n'          Text.Whitespace
