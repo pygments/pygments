@@ -83,6 +83,9 @@ Version 2.22.0
     (#3316)
   * CSS, Sass, SCSS, Less: Lex eight-digit hex colors with an alpha channel as
     one token, and only hexadecimal digits after ``#`` as a hex color (#3609)
+  * Debian Sourcelist: Lex the URI after an options block such as
+    ``[trusted=yes]`` as a string instead of a component, and end a line
+    without a URI at the line end (#2695, #3431)
   * Docker: Recognize the ``--platform`` option of ``FROM`` before the base
     image (#3622)
   * G-code: Recognize decimal command numbers such as ``G38.2`` and ``G90.1``
