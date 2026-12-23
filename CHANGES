@@ -107,6 +107,9 @@ Version 2.22.0
   * TOML: Keep up to two quotes before the closing delimiter of a multiline
     string inside the string, so that a following comment or key is no longer
     swallowed (#3633)
+  * Typst: Lex chained inline code such as ``#datetime.today().display("foo")``,
+    end inline code at a ``;``, and lex ``==`` and ``=>`` as single operators
+    (#2874)
   * VB.NET: Lex decimal literals with digit separators (``1_000_000L``,
     ``1_234.56``) as one number (#3653)
   * VB.NET: Recognize hexadecimal and octal literals (``&HFF``, ``&O77``)
