@@ -94,8 +94,9 @@ class JLexer(RegexLexer):
             (r'=[.:]', Operator),
 
             # Builtins, including the primitives that are an operator
-            # followed by "." or ":" (``+.``, ``/:``, ``?.``)
-            (r'[-=+*#$%@!~`^&";:.,<>{}\[\]\\|/?][.:]?', Operator),
+            # followed by "." or ":" (``+.``, ``/:``, ``?.``) and the two
+            # three-character ones (``{::``, ``&.:``)
+            (r'\{::|&\.:|[-=+*#$%@!~`^&";:.,<>{}\[\]\\|/?][.:]?', Operator),
 
             # Short Keywords
             (r'[abCdDeEfHiIjLMoprtT]\.',  Keyword.Reserved),

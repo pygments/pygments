@@ -112,7 +112,7 @@ Version 2.22.0
     (#1041, #3652, reported by bhreinb)
   * IDL: Highlight comments that follow code (#1173, #3388)
   * J: Lex primitives that are an operator followed by ``.`` or ``:``
-    (``?.``, ``+.``, ``{:``) as one operator (#1149, #3412)
+    (``?.``, ``+.``, ``{:``, ``{::``, ``&.:``) as one operator (#1149, #3412)
   * JavaScript, TypeScript, JSX: Highlight escape sequences in strings and
     template literals as ``String.Escape`` (#1781, #3607)
   * Kotlin: Support nested block comments (#3613)
