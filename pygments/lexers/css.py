@@ -14,7 +14,7 @@ import copy
 from pygments.lexer import ExtendedRegexLexer, RegexLexer, include, bygroups, \
     default, words, inherit
 from pygments.token import Comment, Operator, Keyword, Name, String, Number, \
-    Punctuation, Whitespace
+    Punctuation, Text, Whitespace
 from pygments.lexers._css_builtins import _css_properties
 
 __all__ = ['CssLexer', 'SassLexer', 'ScssLexer', 'LessCssLexer']
@@ -600,12 +600,16 @@ class LessCssLexer(CssLexer):
         #     inherit,
         # ],
         'root': [
-            (r'@\w+', Name.Variable),
+            (r'(@[\w-]+)(:)', bygroups(Name.Variable, Punctuation),
+             'less-value'),
+            (r'@[\w-]+', Name.Variable),
             (r'//.*\n', Comment.Single),
             (r'/\*[\s\S]*?\*/', Comment.Multiline),
             inherit,
         ],
         'atcontent': [
+            (r'(@[\w-]+)(:)', bygroups(Name.Variable, Punctuation),
+             'less-value'),
             (r'//.*\n', Comment.Single),
             (r'/\*[\s\S]*?\*/', Comment.Multiline),
             inherit,
@@ -617,18 +621,29 @@ class LessCssLexer(CssLexer):
         ],
         'content': [
             (r'\{', Punctuation, '#push'),
+            (r'(@[\w-]+)(:)', bygroups(Name.Variable, Punctuation),
+             'less-value'),
             (r'//.*\n', Comment.Single),
             (r'/\*[\s\S]*?\*/', Comment.Multiline),
             inherit,
         ],
+        # The value of a variable: like a property value, but it ends before
+        # a brace, since it can also be a mixin parameter default.
+        'less-value': [
+            (r';', Punctuation, '#pop'),
+            (r'(?=[{}])', Text, '#pop'),
+            include('value-start'),
+        ],
         'value-start': [
             (r'//.*\n', Comment.Single),
             (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'@@?[\w-]+', Name.Variable),
             inherit,
         ],
         'function-start': [
             (r'//.*\n', Comment.Single),
             (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'@@?[\w-]+', Name.Variable),
             inherit,
         ],
     }
