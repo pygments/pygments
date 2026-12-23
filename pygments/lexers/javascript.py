@@ -183,6 +183,10 @@ class TypeScriptLexer(JavascriptLexer):
             # are not mis-tokenized as the contextual namespace keyword.
             (r'\b(module)(\s+)([\w?.$]+)(\s*)',
              bygroups(Keyword.Reserved, Whitespace, Name.Other, Whitespace), 'slashstartsregex'),
+            # A variable initializer introduces a value, unlike "type T = {...}".
+            (r'(const|let|var)(\s+)(' + JS_IDENT + r')(\s*)(=)(\s*)(\{)',
+             bygroups(Keyword.Declaration, Whitespace, Name.Other, Whitespace,
+                      Operator, Whitespace, Punctuation), ('object', 'object-key')),
             # Match stuff like: (function: return type)
             (r'([\w?.$]{1,100})(\s*)(:)(\s*)([\w?.$]+)',
              bygroups(Name.Other, Whitespace, Operator, Whitespace, Keyword.Type)),
@@ -191,6 +195,27 @@ class TypeScriptLexer(JavascriptLexer):
             inherit,
             # private identifier
             (r'#[a-zA-Z_]\w*', Name),
+        ],
+        'object-key': [
+            include('commentsandwhitespace'),
+            # Consume the key and colon before the type annotation rule can
+            # take the value. Let the normal rules classify the expression.
+            (r'(' + JS_IDENT + r')(\s*)(:)', bygroups(Name.Other, Whitespace, Operator),
+             ('#pop', 'slashstartsregex')),
+            default('#pop'),
+        ],
+        'object': [
+            (r',', Punctuation, 'object-key'),
+            (r'\{', Punctuation, ('#push', 'object-key')),
+            (r'\}', Punctuation, '#pop'),
+            (r'[(\[]', Punctuation, ('object-group', 'slashstartsregex')),
+            include('root'),
+        ],
+        'object-group': [
+            # A comma in a parameter list does not introduce a property.
+            (r'[(\[]', Punctuation, ('#push', 'slashstartsregex')),
+            (r'[)\]]', Punctuation, '#pop'),
+            include('root'),
         ],
     }
 
