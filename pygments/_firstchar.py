@@ -110,34 +110,69 @@ def _build(rules):
     if len(broad) == len(rules):
         return None, rules
 
-    # Collect every character that some rule specifically starts with.
-    starts = set()
-    for rule, chars in firsts:
+    # For every character, the indices of the rules that start with it.
+    starting = {}
+    for i, (rule, chars) in enumerate(firsts):
         if chars is not None:
-            starts |= chars
+            for ch in chars:
+                starting.setdefault(ch, []).append(i)
 
     # A rule belongs in a character's bucket if it is broad (matches any char)
     # or explicitly starts with that character; keep the original rule order.
+    # Characters with the same rules share one list.
+    broad_idx = [i for i, (rule, chars) in enumerate(firsts) if chars is None]
+    lists = {}
     buckets = {}
-    for ch in starts:
-        buckets[ch] = [rule for rule, chars in firsts
-                       if chars is None or ch in chars]
+    for ch, idx in starting.items():
+        key = tuple(idx)
+        rules_for_ch = lists.get(key)
+        if rules_for_ch is None:
+            rules_for_ch = lists[key] = [firsts[i][0]
+                                         for i in sorted(broad_idx + idx)]
+        buckets[ch] = rules_for_ch
     return buckets, broad
 
 
-# Cache keyed by the identity of the processed-tokendefs dict.  id() values can
-# be reused after garbage collection, so the entry is validated by identity.
-_cache = {}
+class TokenDefs(dict):
+    """The processed token definitions ``{state: [rule, ...]}`` of a lexer.
+
+    Besides the rules, it holds the first-character dispatch tables, which are
+    built for a state when the lexer first enters it.
+    """
+
+    __slots__ = ('_dispatch',)
+
+    def __init__(self, *args, **kwds):
+        super().__init__(*args, **kwds)
+        self._dispatch = _Dispatch(self)
+
+    @property
+    def dispatch(self):
+        """``{state: (buckets, broad)}``, filled in as states are used."""
+        return self._dispatch
+
+
+class _Dispatch(dict):
+    """The dispatch tables of a :class:`TokenDefs`, built on first access."""
+
+    __slots__ = ('_tokendefs',)
+
+    def __init__(self, tokendefs):
+        super().__init__()
+        self._tokendefs = tokendefs
+
+    def __missing__(self, state):
+        rules = self._tokendefs[state]  # KeyError for an unknown state
+        try:
+            entry = _build(rules)
+        except Exception:  # never let dispatch break lexing
+            entry = None, rules
+        self[state] = entry
+        return entry
 
 
 def state_dispatch(tokendefs):
-    """Return ``{state: (buckets, broad)}`` for a processed tokendefs dict."""
-    entry = _cache.get(id(tokendefs))
-    if entry is not None and entry[0] is tokendefs:
-        return entry[1]
-    try:
-        dispatch = {state: _build(rules) for state, rules in tokendefs.items()}
-    except Exception:  # never let dispatch break lexing
-        dispatch = {state: (None, rules) for state, rules in tokendefs.items()}
-    _cache[id(tokendefs)] = (tokendefs, dispatch)
-    return dispatch
+    """Return the lazily built ``{state: (buckets, broad)}`` of *tokendefs*."""
+    if isinstance(tokendefs, TokenDefs):
+        return tokendefs.dispatch
+    return _Dispatch(tokendefs)

@@ -18,7 +18,7 @@ from pygments.token import Error, Text, Other, Whitespace, _TokenType
 from pygments.util import get_bool_opt, get_int_opt, get_list_opt, \
     make_analysator, Future, guess_decode
 from pygments.regexopt import regex_opt
-from pygments._firstchar import state_dispatch
+from pygments._firstchar import TokenDefs, state_dispatch
 
 __all__ = ['Lexer', 'RegexLexer', 'ExtendedRegexLexer', 'DelegatingLexer',
            'LexerContext', 'include', 'inherit', 'bygroups', 'using', 'this',
@@ -596,7 +596,7 @@ class RegexLexerMeta(LexerMeta):
 
     def process_tokendef(cls, name, tokendefs=None):
         """Preprocess a dictionary of token definitions."""
-        processed = cls._all_tokens[name] = {}
+        processed = cls._all_tokens[name] = TokenDefs()
         tokendefs = tokendefs or cls.tokens[name]
         for state in list(tokendefs):
             cls._process_state(tokendefs, processed, state)
