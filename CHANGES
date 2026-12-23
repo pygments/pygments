@@ -98,6 +98,7 @@ Version 2.22.0
   * Gherkin: Highlight indented feature headings.
   * Gherkin: Highlight unquoted numbers in steps as numbers and not as strings
     (#1041, #3652, reported by bhreinb)
+  * IDL: Highlight comments that follow code (#1173, #3388)
   * JavaScript, TypeScript, JSX: Highlight escape sequences in strings and
     template literals as ``String.Escape`` (#1781, #3607)
   * Kotlin: Support nested block comments (#3613)

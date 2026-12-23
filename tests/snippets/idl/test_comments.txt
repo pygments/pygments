@@ -1,0 +1,49 @@
+---input---
+; standalone
+  ; indented
+x = 5  ; inline
+print, "a;b" ; after a double-quoted semicolon
+print, 'a;b' ; after a single-quoted semicolon
+y = 1 ;; two semicolons
+
+---tokens---
+'; standalone' Comment.Single
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'; indented'  Comment.Single
+'\n'          Text.Whitespace
+
+'x'           Text
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'5'           Literal.Number.Integer
+'  '          Text.Whitespace
+'; inline'    Comment.Single
+'\n'          Text.Whitespace
+
+'print'       Name.Builtin
+','           Text
+' '           Text.Whitespace
+'"a;b"'       Literal.String.Double
+' '           Text.Whitespace
+'; after a double-quoted semicolon' Comment.Single
+'\n'          Text.Whitespace
+
+'print'       Name.Builtin
+','           Text
+' '           Text.Whitespace
+"'a;b'"       Literal.String.Single
+' '           Text.Whitespace
+'; after a single-quoted semicolon' Comment.Single
+'\n'          Text.Whitespace
+
+'y'           Text
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+';; two semicolons' Comment.Single
+'\n'          Text.Whitespace
