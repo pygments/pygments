@@ -34,7 +34,7 @@ class MagikLexer(RegexLexer):
     aliases = ["magik"]
     filenames = ["*.magik"]
     mimetypes = ["text/x-magik"]
-    version_added = "2.20"
+    version_added = "2.22"
     url = "https://en.wikipedia.org/wiki/Magik_(programming_language)"
 
     tokens = {
@@ -64,9 +64,9 @@ class MagikLexer(RegexLexer):
             # Catch
             (r"(?i)\b(_catch|_endcatch)\b", Keyword),
             # Throw
-            (r"(?i)_throw", Keyword),
+            (r"(?i)\b_throw\b", Keyword),
             # Primitive
-            (r"(?i)_primitive", Keyword),
+            (r"(?i)\b_primitive\b", Keyword),
             # Try
             (r"(?i)\b(_try|_when|_endtry)\b", Keyword),
             # Protect
@@ -76,7 +76,7 @@ class MagikLexer(RegexLexer):
             # Arguments
             (r"(?i)\b(_gather|_scatter|_allresults|_optional)\b", Keyword),
             # With
-            (r"(?i)_with", Keyword),
+            (r"(?i)\b_with\b", Keyword),
             # Built-ins
             (r"(?i)\b(_package|_thisthread)\b", Name.Builtin),
             # Special keywords
@@ -84,22 +84,25 @@ class MagikLexer(RegexLexer):
             # Kleenean
             (r"(?i)\b(_true|_false|_maybe)\b", Literal),
             # Unset
-            (r"(?i)_unset", Literal),
+            (r"(?i)\b_unset\b", Literal),
             # Assignment operators
             (
                 r"(<<|\^<<|_and<<|_andif<<|_or<<|_orif<<|_xor<<|\*\*<<|\*\*\^<<|\*<<|\*\^<<|/<<|/^<<|_mod<<|_div<<|-<<|-\^<<|\+<<|\+\^<<)",
                 Operator,
             ),
             # Return operators
-            (r"(>>|_return)", Operator),
+            (r"(>>|_return\b)", Operator),
             # Relational operators
-            (r"(?i)(_isnt|_is|_cf|=|~=|<>|>=|<=|<|>)", Operator),
+            (r"(?i)(_isnt\b|_is\b|_cf\b|=|~=|<>|>=|<=|<|>)", Operator),
             # Logical operators
             (r"(?i)\b(_and|_or|_xor|_andif|_orif)\b", Operator),
+            # Regex literal: a "/" that does not follow an operand starts one,
+            # and it has to end on the same line. Otherwise it is a division.
+            (r"(?<![\w)\]}])/(?=\S)(?:[^/\\\n]|\\.)*/[qisdlmucx]*", String.Regex),
             # Arithmetic operators
-            (r"(?i)(\*\*|\*|/|_mod|_div)", Operator),
+            (r"(?i)(\*\*|\*|/|_mod\b|_div\b)", Operator),
             # Unary operators
-            (r"(?i)(\+|-|_not|~)", Operator),
+            (r"(?i)(\+|-|_not\b|~)", Operator),
             # Numbers
             (r"\b\d+\.\d+([eE&][+-]?\d+)?\b", Number.Float),
             (r"\b\d+[eE&][+-]?\d+\b", Number.Float),
@@ -122,8 +125,6 @@ class MagikLexer(RegexLexer):
             (r"'([^'\\\n]|\\.)*'", String.Single),
             # Character literal
             (r"%([a-zA-Z][a-zA-Z0-9_?!]*|.| )", String.Char),
-            # Regex literal
-            (r"/([^/\\]|\\.)*/[qisdlmucx]*", String.Regex),
             (r"\\", String.Regex),
             # Punctuation
             (r"[\[\]\|@{}().,;$]", Punctuation),

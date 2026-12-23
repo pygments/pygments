@@ -7,93 +7,71 @@
 /Foo(bAr)?/i
 /[aB]*c,/im
 //
+x << /ab+/i
+s.matches?(/a.*/)
+x << a / b / c
+x << 6/3
 
 ---tokens---
-'/'           Operator
-'Hello'       Name
-'\\'          Literal.String.Regex
-','           Punctuation
-'\\'          Literal.String.Regex
+'/Hello\\,\\s\\w+!/' Literal.String.Regex
+'\n'          Text.Whitespace
+
+'/Hello\\,\\s\\w+!/i' Literal.String.Regex
+'\n'          Text.Whitespace
+
+'/[a-t]-[1-4]/' Literal.String.Regex
+'\n'          Text.Whitespace
+
+'/a\\/b/i'    Literal.String.Regex
+'\n'          Text.Whitespace
+
+'/abc\\d{2,4}/i' Literal.String.Regex
+'\n'          Text.Whitespace
+
+'/Foo(bAr)?/i' Literal.String.Regex
+'\n'          Text.Whitespace
+
+'/[aB]*c,/im' Literal.String.Regex
+'\n'          Text.Whitespace
+
+'//'          Literal.String.Regex
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'<<'          Operator
+' '           Text.Whitespace
+'/ab+/i'      Literal.String.Regex
+'\n'          Text.Whitespace
+
 's'           Name
-'\\'          Literal.String.Regex
-'w'           Name
-'+'           Operator
-'!'           Name
-'/'           Operator
-'\n'          Text.Whitespace
-
-'/'           Operator
-'Hello'       Name
-'\\'          Literal.String.Regex
-','           Punctuation
-'\\'          Literal.String.Regex
-'s'           Name
-'\\'          Literal.String.Regex
-'w'           Name
-'+'           Operator
-'!'           Name
-'/'           Operator
-'i'           Name
-'\n'          Text.Whitespace
-
-'/'           Operator
-'['           Punctuation
-'a'           Name
-'-'           Operator
-'t'           Name
-']'           Punctuation
-'-'           Operator
-'['           Punctuation
-'1'           Literal.Number.Integer
-'-'           Operator
-'4'           Literal.Number.Integer
-']'           Punctuation
-'/'           Operator
-'\n'          Text.Whitespace
-
-'/'           Operator
-'a'           Name
-'\\'          Literal.String.Regex
-'/'           Operator
-'b'           Name
-'/'           Operator
-'i'           Name
-'\n'          Text.Whitespace
-
-'/'           Operator
-'abc'         Name
-'\\'          Literal.String.Regex
-'d'           Name
-'{'           Punctuation
-'2'           Literal.Number.Integer
-','           Punctuation
-'4'           Literal.Number.Integer
-'}'           Punctuation
-'/'           Operator
-'i'           Name
-'\n'          Text.Whitespace
-
-'/'           Operator
-'Foo'         Name
+'.'           Punctuation
+'matches?'    Name
 '('           Punctuation
-'bAr'         Name
+'/a.*/'       Literal.String.Regex
 ')'           Punctuation
-'?'           Name
-'/'           Operator
-'i'           Name
 '\n'          Text.Whitespace
 
+'x'           Name
+' '           Text.Whitespace
+'<<'          Operator
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
 '/'           Operator
-'['           Punctuation
-'aB'          Name
-']'           Punctuation
-'*'           Operator
+' '           Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'/'           Operator
+' '           Text.Whitespace
 'c'           Name
-','           Punctuation
-'/'           Operator
-'im'          Name
 '\n'          Text.Whitespace
 
+'x'           Name
+' '           Text.Whitespace
+'<<'          Operator
+' '           Text.Whitespace
+'6'           Literal.Number.Integer
 '/'           Operator
-'/'           Operator
+'3'           Literal.Number.Integer
 '\n'          Text.Whitespace
