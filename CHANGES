@@ -185,6 +185,9 @@ Version 2.22.0
   * Rust: Support non-ASCII identifiers, lifetimes and labels (#3278)
   * Sass, SCSS: Lex interpolation (``#{...}``) after a selector part or in a
     property name as interpolation, not as an ID selector (#957, #3630)
+  * SCSS: Lex a declaration such as ``color: #000000`` as a property and
+    its value, not as a selector, so a hex color is no longer an ID selector
+    (#1028, #3671)
   * SystemVerilog: Fix lexing of DPI imports such as ``import "DPI-C"`` (#2765)
   * Tcl: Allow any character except ``}`` in ``${name}`` variables (#965,
     #3398)

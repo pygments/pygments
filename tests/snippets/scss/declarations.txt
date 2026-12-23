@@ -1,0 +1,71 @@
+---input---
+#abc {
+  width: 5px;
+  color: #000000;
+  margin: 0 auto;
+  background:#Aa00FF80;
+  border: 1px solid #{$c};
+  &:hover { color: red }
+}
+
+---tokens---
+'#'           Name.Namespace
+'abc'         Name.Namespace
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'width'       Name.Attribute
+':'           Operator
+' '           Text.Whitespace
+'5'           Literal.Number.Integer
+'px'          Keyword.Type
+';'           Punctuation
+'\n  '        Text.Whitespace
+'color'       Name.Attribute
+':'           Operator
+' '           Text.Whitespace
+'#000000'     Literal.Number.Hex
+';'           Punctuation
+'\n  '        Text.Whitespace
+'margin'      Name.Attribute
+':'           Operator
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+' '           Text.Whitespace
+'auto'        Name.Constant
+';'           Punctuation
+'\n  '        Text.Whitespace
+'background'  Name.Attribute
+':'           Operator
+'#Aa00FF80'   Literal.Number.Hex
+';'           Punctuation
+'\n  '        Text.Whitespace
+'border'      Name.Attribute
+':'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'px'          Keyword.Type
+' '           Text.Whitespace
+'solid'       Name.Constant
+' '           Text.Whitespace
+'#{'          Literal.String.Interpol
+'$c'          Name.Variable
+'}'           Literal.String.Interpol
+';'           Punctuation
+'\n  '        Text.Whitespace
+'&'           Keyword
+':'           Name.Decorator
+'hover'       Name.Decorator
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'color'       Name.Attribute
+':'           Operator
+' '           Text.Whitespace
+'red'         Name.Entity
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

@@ -597,6 +597,9 @@ class ScssLexer(RegexLexer):
             # TODO: broken, and prone to infinite loops.
             # (r'(?=[^;{}][;}])', Name.Attribute, 'attr'),
             # (r'(?=[^;{}:]+:[^a-z])', Name.Attribute, 'attr'),
+            # A declaration ends with ``;`` or ``}`` before any ``{`` opens a block.
+            (r'([\w-]+)([ \t]*)(:)(?=(?:#\{[^}]*\}|[^;{}])*[;}])',
+             bygroups(Name.Attribute, Whitespace, Operator), 'value'),
             default('selector'),
         ],
 
