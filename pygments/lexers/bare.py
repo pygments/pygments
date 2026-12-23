@@ -78,7 +78,7 @@ class BareLexer(RegexLexer):
             (r'\[\]', Text),
             (r'#[^\n]*$', Comment, '#pop'),
             (r'(\[)(\d+)(\])', bygroups(Text, Literal, Text)),
-            (r'<|>', Text),
+            (r'[<>]', Text),
             (r'\(', Text, 'union'),
             (r'(\[)([a-z][a-z-A-Z0-9]+)(\])', bygroups(Text, Keyword, Text)),
             (r'(\[)([A-Z][a-z-A-Z0-9]+)(\])', bygroups(Text, Name.Class, Text)),

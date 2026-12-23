@@ -97,7 +97,7 @@ class BlueprintLexer(RegexLexer):
              "brace-block"),
             # Misc
             include("value"),
-            (r",|\.", Punctuation),
+            (r"[,.]", Punctuation),
         ],
         "block-content": [
             # Import statements

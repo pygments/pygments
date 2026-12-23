@@ -105,7 +105,7 @@ class ArturoLexer(RegexLexer):
 
             # Multi Line Strings
             (r'\{\:', String.Double, 'inside-curly-verb-string'),
-            (r'(\{)(\!)(\w+)(\s|\n)([\w\W]*?)(^\})', handle_annotated_strings),
+            (r'(\{)(\!)(\w+)(\s)([\w\W]*?)(^\})', handle_annotated_strings),
             (r'\{', String.Single, 'inside-curly-string'),
             (r'\-{3,}', String.Single, 'inside-eof-string'),
 

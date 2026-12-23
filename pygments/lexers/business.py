@@ -207,8 +207,8 @@ class CobolLexer(RegexLexer):
         'strings': [
             # apparently strings can be delimited by EOL if they are continued
             # in the next line
-            (r'"[^"\n]*("|\n)', String.Double),
-            (r"'[^'\n]*('|\n)", String.Single),
+            (r'"[^"\n]*(["\n])', String.Double),
+            (r"'[^'\n]*(['\n])", String.Single),
         ],
 
         'nums': [
@@ -372,7 +372,7 @@ class ABAPLexer(RegexLexer):
              r'VALUE\s+CHECK|VISIBLE\s+LENGTH|HEADER\s+LINE|COMMON\s+PART)\b', Keyword),
 
             # single word keywords.
-            (r'(^|(?<=(\s|\.)))(ABBREVIATED|ABSTRACT|ADD|ALIASES|ALIGN|ALPHA|'
+            (r'(^|(?<=([\s.])))(ABBREVIATED|ABSTRACT|ADD|ALIASES|ALIGN|ALPHA|'
              r'ASSERT|AS|ASSIGN(ING)?|AT(\s+FIRST)?|'
              r'BACK|BLOCK|BREAK-POINT|'
              r'CASE|CAST|CATCH|CHANGING|CHECK|CLASS|CLEAR|COLLECT|COLOR|COMMIT|COND|CONV|'

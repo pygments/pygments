@@ -32,7 +32,7 @@ class GAPLexer(RegexLexer):
         'root': [
             (r'#.*$', Comment.Single),
             (r'"(?:[^"\\]|\\.)*"', String),
-            (r'\(|\)|\[|\]|\{|\}', Punctuation),
+            (r'[()\[\]{}]', Punctuation),
             (r'''(?x)\b(?:
                 if|then|elif|else|fi|
                 for|while|do|od|
@@ -213,7 +213,7 @@ class MuPADLexer(RegexLexer):
             (r'//[^\n]*$', Comment.Single),
             (r'/\*', Comment.Multiline, 'comment'),
             (r'"(?:[^"\\]|\\.)*"', String),
-            (r'\(|\)|\[|\]|\{|\}', Punctuation),
+            (r'[()\[\]{}]', Punctuation),
             (r'''(?x)\b(?:
                 next|break|end|
                 axiom|end_axiom|category|end_category|domain|end_domain|inherits|
