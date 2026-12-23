@@ -13,8 +13,8 @@ import copy
 
 from pygments.lexer import ExtendedRegexLexer, RegexLexer, include, bygroups, \
     default, words, inherit
-from pygments.token import Comment, Operator, Keyword, Name, String, Number, \
-    Punctuation, Text, Whitespace
+from pygments.token import Comment, Error, Operator, Keyword, Name, String, \
+    Number, Punctuation, Text, Whitespace
 from pygments.lexers._css_builtins import _css_properties
 
 __all__ = ['CssLexer', 'SassLexer', 'ScssLexer', 'LessCssLexer']
@@ -252,6 +252,10 @@ class CssLexer(RegexLexer):
              'value-start'),
 
             (r'/\*[\s\S]*?\*/', Comment),
+            # Take a word that is not a declaration as a whole, so that the
+            # rules above do not look at it again at every one of its
+            # characters.
+            (r'[\w-]+', Error),
         ],
         'value-start': [
             (r'\s+', Whitespace),
@@ -281,7 +285,7 @@ class CssLexer(RegexLexer):
         ],
         'function-start': [
             (r'\s+', Whitespace),
-            (r'[-]+([A-Za-z][\w+]*[-]*)+', Name.Variable),
+            (r'-{1,2}([A-Za-z][\w+]*[-]*)+', Name.Variable),
             include('urls'),
             (words(_vendor_prefixes,), Keyword.Pseudo),
             (words(_keyword_values, suffix=r'\b'), Keyword.Constant),
@@ -301,6 +305,8 @@ class CssLexer(RegexLexer):
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
             (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
             (r'[a-zA-Z_-]\w*', Name),
+            # a group, as in `calc((1px + 2px) * 3)`
+            (r'\(', Punctuation, 'function-start'),
             (r'\)', Punctuation, '#pop'),
         ],
         'urls': [
@@ -308,8 +314,8 @@ class CssLexer(RegexLexer):
                                                String.Double, Punctuation)),
             (r"(url)(\()('.*?')(\))", bygroups(Name.Builtin, Punctuation,
                                                String.Single, Punctuation)),
-            (r'(url)(\()(.*?)(\))', bygroups(Name.Builtin, Punctuation,
-                                             String.Other, Punctuation)),
+            (r'(url)(\()((?:\\[\s\S]|[^()\\])*)(\))',
+             bygroups(Name.Builtin, Punctuation, String.Other, Punctuation)),
         ],
         'numeric-values': [
             # 3, 4, 6 or 8 (with alpha) digits are valid, 1-8 are lexed
@@ -687,8 +693,9 @@ class LessCssLexer(CssLexer):
             # or `&:extend(...)`.
             (r'(?=[.#&]' + _less_up_to_brace + r')', Text, 'less-selector'),
             (r'(?=[.#&])', Text, 'less-mixin-call'),
-            # `a:hover {` is a nested rule, `color: red;` a declaration
-            (r'(?=[\w-]+\s*:' + _less_up_to_brace + r')', Text,
+            # `a:hover {` is a nested rule, `color: red;` a declaration, and
+            # so is `font: {`, which holds nested properties
+            (r'(?=[\w-]+\s*:(?!\s*\{)' + _less_up_to_brace + r')', Text,
              'less-selector'),
             # any other statement that does not start like a declaration
             (r'(?![\w-]+\s*:)(?=[\w*>~+\[:|-])', Text, 'less-selector'),
@@ -725,7 +732,10 @@ class LessCssLexer(CssLexer):
         'value-start': [
             (r'//.*\n', Comment.Single),
             (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'@\{[\w-]+\}', Name.Variable),
             (r'@@?[\w-]+', Name.Variable),
+            # the nested properties of `font: { family: fantasy }`
+            (r'\{', Punctuation, ('#pop', 'content')),
             inherit,
         ],
         'function-start': [
@@ -734,8 +744,6 @@ class LessCssLexer(CssLexer):
             (r'@@?[\w-]+', Name.Variable),
             # `&:extend(.a all)`
             (r'(\.)([a-zA-Z_-][\w-]*)', bygroups(Punctuation, Name.Class)),
-            # a group in an operation, as in `percentage((@a / @b))`
-            (r'\(', Punctuation, 'function-start'),
             # separates the arguments of a mixin call, which can be named
             (r'[;:]', Punctuation),
             inherit,

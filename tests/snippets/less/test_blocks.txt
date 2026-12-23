@@ -3,6 +3,7 @@ A block can hold declarations, nested rules, mixin calls and at-rules.
 ---input---
 @media @phone { .box { .mixin(2px; 3); &:hover { color: red } } }
 .a-@{b} { @media (min-width:40rem) { c: d } @detached(); }
+.e { font: { family: fantasy } }
 
 ---tokens---
 '@'           Punctuation
@@ -78,6 +79,26 @@ A block can hold declarations, nested rules, mixin calls and at-rules.
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'.'           Punctuation
+'e'           Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'font'        Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'family'      Name
+':'           Punctuation
+' '           Text.Whitespace
+'fantasy'     Keyword.Constant
+' '           Text.Whitespace
+'}'           Punctuation
 ' '           Text.Whitespace
 '}'           Punctuation
 '\n'          Text.Whitespace

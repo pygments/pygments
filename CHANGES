@@ -127,8 +127,8 @@ Version 2.22.0
   * Less: Lex the values of variable definitions and the variable references
     in values; a hex color in a variable is no longer an ID selector
   * Less: Lex the blocks of at-rules like ``@media``, and nested rules, mixin
-    calls, nested at-rules and detached ruleset calls inside a block, which
-    were lexed as errors
+    calls, nested at-rules, detached ruleset calls and nested properties such
+    as ``font: { ... }`` inside a block, which were lexed as errors
   * LilyPond: Lex bass figures and their modifiers, such as ``\\`` and ``/``,
     inside angle brackets that start with a number (#2285, #3635)
   * LLVM: Add the byte type ``bN`` and the ``bitinsert``, ``bitextract`` and
@@ -291,6 +291,9 @@ Version 2.21.1
     aweiaaaaa)
   * Csound document: Fix quadratic running time on sections without a closing
     tag (reported by aweiaaaaa)
+  * CSS, Sass, SCSS, Less: Fix quadratic running time on a long word without
+    a colon inside a block, on long runs of hyphens in a function call and on
+    many unclosed ``url(``
   * HTML, XML, reStructuredText: Fix quadratic running time on many unclosed
     comments, CDATA sections, processing instructions and inline constructs;
     an unclosed comment now extends to the end of the text (reported by
