@@ -6,6 +6,7 @@ Release checklist
 * ``tox``
 * ``tox -e check``
 * ``tox -e regexlint``
+* ``tox -e token-references`` (only a report: look through the listed tokens for typos in new lexers)
 * ``tox -e doc``
 * ``tox -e blowup`` (slow: checks that no lexer takes super-linear time on long inputs)
 * LATER when configured properly: ``tox -e pylint``
