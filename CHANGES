@@ -115,6 +115,8 @@ Version 2.22.0
   * Terraform: Keep the whitespace between ``<<`` and the heredoc delimiter
     (#3316)
   * SystemVerilog: Fix lexing of DPI imports such as ``import "DPI-C"`` (#2765)
+  * CSS, Sass, SCSS, Less: Lex eight-digit hex colors with an alpha channel as
+    one token, and only hexadecimal digits after ``#`` as a hex color (#3609)
 
 
 Version 2.21.1
