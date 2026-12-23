@@ -569,9 +569,7 @@ class GnuplotLexer(RegexLexer):
             (r'[a-zA-Z_]\w*', Error),
         ],
         'comment': [
-            (r'[^\\\n]+', Comment),
-            (r'\\\n', Comment),
-            (r'\\', Comment),
+            (r'(?:.|(?<=\\)\n)+', Comment),
             # don't add the newline to the Comment token
             default('#pop'),
         ],
