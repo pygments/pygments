@@ -5,11 +5,15 @@
 ' '           Text.Whitespace
 'Name'        Name.Other
 '='           Operator
-'"Foo.MyZebraList"' Literal.String.Double
+'"'           Literal.String.Double
+'Foo.MyZebraList' Literal.String.Double
+'"'           Literal.String.Double
 ' '           Text.Whitespace
 'Language'    Name.Other
 '='           Operator
-'"JavaScript"' Literal.String.Double
+'"'           Literal.String.Double
+'JavaScript'  Literal.String.Double
+'"'           Literal.String.Double
 ' '           Text.Whitespace
 '%>'          Name.Tag
 '\n\n'        Text
@@ -50,7 +54,9 @@
 ' '           Text.Whitespace
 '?'           Operator
 ' '           Text.Whitespace
-"'0'"         Literal.String.Single
+"'"           Literal.String.Single
+'0'           Literal.String.Single
+"'"           Literal.String.Single
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
@@ -102,7 +108,9 @@
 ' '           Text.Whitespace
 '['           Punctuation
 ' '           Text.Whitespace
-'"item"'      Literal.String.Double
+'"'           Literal.String.Double
+'item'        Literal.String.Double
+'"'           Literal.String.Double
 ' '           Text.Whitespace
 ']'           Punctuation
 ';'           Punctuation
@@ -127,7 +135,9 @@
 '.'           Punctuation
 'push'        Name.Other
 '('           Punctuation
-'"item-alt"'  Literal.String.Double
+'"'           Literal.String.Double
+'item-alt'    Literal.String.Double
+'"'           Literal.String.Double
 ')'           Punctuation
 ';'           Punctuation
 '\n\t\t'      Text.Whitespace
@@ -145,7 +155,9 @@
 '.'           Punctuation
 'push'        Name.Other
 '('           Punctuation
-'"item-selected"' Literal.String.Double
+'"'           Literal.String.Double
+'item-selected' Literal.String.Double
+'"'           Literal.String.Double
 ')'           Punctuation
 ';'           Punctuation
 '\n\t\t'      Text.Whitespace
@@ -157,7 +169,9 @@
 '.'           Punctuation
 'join'        Name.Other
 '('           Punctuation
-'" "'         Literal.String.Double
+'"'           Literal.String.Double
+' '           Literal.String.Double
+'"'           Literal.String.Double
 ')'           Punctuation
 ';'           Punctuation
 '\n\t'        Text.Whitespace
@@ -191,7 +205,9 @@
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
-"':'"         Literal.String.Single
+"'"           Literal.String.Single
+':'           Literal.String.Single
+"'"           Literal.String.Single
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
@@ -206,7 +222,9 @@
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
-"':'"         Literal.String.Single
+"'"           Literal.String.Single
+':'           Literal.String.Single
+"'"           Literal.String.Single
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace

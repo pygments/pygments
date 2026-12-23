@@ -30,7 +30,9 @@
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
-'" moved "'   Literal.String.Double
+'"'           Literal.String.Double
+' moved '     Literal.String.Double
+'"'           Literal.String.Double
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
@@ -38,7 +40,9 @@
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
-'"m."'        Literal.String.Double
+'"'           Literal.String.Double
+'m.'          Literal.String.Double
+'"'           Literal.String.Double
 ')'           Punctuation
 ';'           Punctuation
 '\n    '      Text.Whitespace
@@ -81,7 +85,9 @@
 '\n        '  Text.Whitespace
 'alert'       Name.Other
 '('           Punctuation
-'"Slithering..."' Literal.String.Double
+'"'           Literal.String.Double
+'Slithering...' Literal.String.Double
+'"'           Literal.String.Double
 ')'           Punctuation
 ';'           Punctuation
 '\n        '  Text.Whitespace
@@ -132,7 +138,9 @@
 '\n        '  Text.Whitespace
 'alert'       Name.Other
 '('           Punctuation
-'"Galloping..."' Literal.String.Double
+'"'           Literal.String.Double
+'Galloping...' Literal.String.Double
+'"'           Literal.String.Double
 ')'           Punctuation
 ';'           Punctuation
 '\n        '  Text.Whitespace
@@ -157,7 +165,9 @@
 'templateUrl' Name.Other
 ':'           Operator
 ' '           Text.Whitespace
-'"app/components/LoginForm.html"' Literal.String.Double
+'"'           Literal.String.Double
+'app/components/LoginForm.html' Literal.String.Double
+'"'           Literal.String.Double
 ','           Punctuation
 '\n    '      Text.Whitespace
 'directives'  Name.Other
@@ -182,7 +192,9 @@
 'selector'    Name.Other
 ':'           Operator
 ' '           Text.Whitespace
-'"login-form"' Literal.String.Double
+'"'           Literal.String.Double
+'login-form'  Literal.String.Double
+'"'           Literal.String.Double
 '\n'          Text.Whitespace
 
 '}'           Punctuation
@@ -209,7 +221,9 @@
 ' '           Text.Whitespace
 'Snake'       Name.Other
 '('           Punctuation
-'"Sammy the Python"' Literal.String.Double
+'"'           Literal.String.Double
+'Sammy the Python' Literal.String.Double
+'"'           Literal.String.Double
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -226,7 +240,9 @@
 ' '           Text.Whitespace
 'Horse'       Name.Other
 '('           Punctuation
-'"Tommy the Palomino"' Literal.String.Double
+'"'           Literal.String.Double
+'Tommy the Palomino' Literal.String.Double
+'"'           Literal.String.Double
 ')'           Punctuation
 '\n\n'        Text.Whitespace
 
