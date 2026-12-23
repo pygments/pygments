@@ -13,6 +13,7 @@ from io import StringIO
 from pygments.formatter import Formatter
 from pygments.lexer import Lexer, do_insertions
 from pygments.token import Token, STANDARD_TYPES
+from pygments.style import _is_hex_color
 from pygments.util import get_bool_opt, get_int_opt
 
 
@@ -130,16 +131,6 @@ STYLE_TEMPLATE = r'''
 \def\%(cp)sZrb{]}
 \makeatother
 '''
-
-
-_HEX_DIGITS = frozenset('0123456789abcdefABCDEF')
-
-
-def _is_hex_color(color):
-    if not isinstance(color, str):
-        return False
-    color = color.removeprefix('#')
-    return len(color) == 6 and all(c in _HEX_DIGITS for c in color)
 
 
 def _get_ttype_name(ttype):

@@ -10,6 +10,16 @@
 
 from pygments.token import Token, STANDARD_TYPES
 
+_HEX_DIGITS = frozenset('0123456789abcdefABCDEF')
+
+
+def _is_hex_color(color):
+    if not isinstance(color, str):
+        return False
+    color = color.removeprefix('#')
+    return len(color) == 6 and all(c in _HEX_DIGITS for c in color)
+
+
 # Default mapping of ansixxx to RGB colors.
 _ansimap = {
     # dark

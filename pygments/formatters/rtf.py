@@ -10,21 +10,11 @@
 
 from collections import OrderedDict
 from pygments.formatter import Formatter
-from pygments.style import _ansimap
+from pygments.style import _ansimap, _is_hex_color
 from pygments.util import get_bool_opt, get_int_opt, get_list_opt, surrogatepair
 
 
 __all__ = ['RtfFormatter']
-
-
-_HEX_DIGITS = frozenset('0123456789abcdefABCDEF')
-
-
-def _is_hex_color(color):
-    if not isinstance(color, str):
-        return False
-    color = color.removeprefix('#')
-    return len(color) == 6 and all(c in _HEX_DIGITS for c in color)
 
 
 class RtfFormatter(Formatter):
