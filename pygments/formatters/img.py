@@ -35,6 +35,16 @@ __all__ = ['ImageFormatter', 'GifImageFormatter', 'JpgImageFormatter',
            'BmpImageFormatter']
 
 
+def _is_hex_color(color):
+    # Style colors can also be 'transparent', 'var(...)' or 'calc(...)',
+    # which cannot be rendered into an image.
+    if not isinstance(color, str):
+        return False
+    color = color.removeprefix('#')
+    return len(color) in (3, 6) and all(
+        c in '0123456789abcdefABCDEF' for c in color)
+
+
 # For some unknown reason every font calls it something different
 STYLES = {
     'NORMAL':     ['', 'Roman', 'Book', 'Normal', 'Regular', 'Medium'],
@@ -398,10 +408,10 @@ class ImageFormatter(Formatter):
         self.encoding = 'latin1'  # let pygments.format() do the right thing
         # Read the style
         self.styles = dict(self.style)
-        if self.style.background_color is None:
-            self.background_color = '#fff'
-        else:
+        if _is_hex_color(self.style.background_color):
             self.background_color = self.style.background_color
+        else:
+            self.background_color = '#fff'
         # Image options
         self.image_format = get_choice_opt(
             options, 'image_format', ['png', 'jpeg', 'gif', 'bmp'],
@@ -440,7 +450,9 @@ class ImageFormatter(Formatter):
             except ValueError:
                 pass
         self.hl_color = options.get('hl_color',
-                                    self.style.highlight_color) or '#f90'
+                                    self.style.highlight_color)
+        if not _is_hex_color(self.hl_color):
+            self.hl_color = '#f90'
         self.drawables = []
 
     def get_style_defs(self, arg=''):
@@ -487,7 +499,7 @@ class ImageFormatter(Formatter):
         """
         Get the correct color for the token from the style.
         """
-        if style['color'] is not None:
+        if _is_hex_color(style['color']):
             fill = '#' + style['color']
         else:
             fill = '#000'
@@ -497,7 +509,7 @@ class ImageFormatter(Formatter):
         """
         Get the correct background color for the token from the style.
         """
-        if style['bgcolor'] is not None:
+        if _is_hex_color(style['bgcolor']):
             bg_color = '#' + style['bgcolor']
         else:
             bg_color = None
