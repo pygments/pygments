@@ -210,11 +210,7 @@ class Terminal256Formatter(Formatter):
             index = color
             self.best_match[color] = index
         if index is None:
-            try:
-                rgb = int(str(color), 16)
-            except ValueError:
-                rgb = 0
-
+            rgb = int(color.removeprefix('#'), 16)
             r = (rgb >> 16) & 0xff
             g = (rgb >> 8) & 0xff
             b = rgb & 0xff
@@ -223,22 +219,22 @@ class Terminal256Formatter(Formatter):
         return index
 
     def _setup_styles(self):
-        for ttype, ndef in self.style:
+        for ttype, ndef in self.style.iter_styles():
             escape = EscapeSequence()
             # get foreground from ansicolor if set
-            if ndef['ansicolor']:
-                escape.fg = self._color_index(ndef['ansicolor'])
-            elif ndef['color']:
-                escape.fg = self._color_index(ndef['color'])
-            if ndef['bgansicolor']:
-                escape.bg = self._color_index(ndef['bgansicolor'])
-            elif ndef['bgcolor']:
-                escape.bg = self._color_index(ndef['bgcolor'])
-            if self.usebold and ndef['bold']:
+            if ndef.ansicolor:
+                escape.fg = self._color_index(ndef.ansicolor)
+            elif ndef.color:
+                escape.fg = self._color_index(ndef.color)
+            if ndef.bgansicolor:
+                escape.bg = self._color_index(ndef.bgansicolor)
+            elif ndef.bgcolor:
+                escape.bg = self._color_index(ndef.bgcolor)
+            if self.usebold and ndef.bold:
                 escape.bold = True
-            if self.useunderline and ndef['underline']:
+            if self.useunderline and ndef.underline:
                 escape.underline = True
-            if self.useitalic and ndef['italic']:
+            if self.useitalic and ndef.italic:
                 escape.italic = True
             self.style_string[str(ttype)] = (escape.color_string(),
                                              escape.reset_string())
@@ -314,27 +310,24 @@ class TerminalTrueColorFormatter(Terminal256Formatter):
         pass
 
     def _color_tuple(self, color):
-        try:
-            rgb = int(str(color), 16)
-        except ValueError:
-            return None
+        rgb = int(color.removeprefix('#'), 16)
         r = (rgb >> 16) & 0xff
         g = (rgb >> 8) & 0xff
         b = rgb & 0xff
         return (r, g, b)
 
     def _setup_styles(self):
-        for ttype, ndef in self.style:
+        for ttype, ndef in self.style.iter_styles():
             escape = EscapeSequence()
-            if ndef['color']:
-                escape.fg = self._color_tuple(ndef['color'])
-            if ndef['bgcolor']:
-                escape.bg = self._color_tuple(ndef['bgcolor'])
-            if self.usebold and ndef['bold']:
+            if ndef.color:
+                escape.fg = self._color_tuple(ndef.color)
+            if ndef.bgcolor:
+                escape.bg = self._color_tuple(ndef.bgcolor)
+            if self.usebold and ndef.bold:
                 escape.bold = True
-            if self.useunderline and ndef['underline']:
+            if self.useunderline and ndef.underline:
                 escape.underline = True
-            if self.useitalic and ndef['italic']:
+            if self.useitalic and ndef.italic:
                 escape.italic = True
             self.style_string[str(ttype)] = (escape.true_color_string(),
                                              escape.reset_string())

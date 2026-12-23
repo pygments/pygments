@@ -60,6 +60,27 @@ Version 2.22.0
     #1486, suggested by cykerway)
   * New LaTeX formatter option ``docclassoptions`` for the options of the
     ``\documentclass`` of a full document (#2529, #3523)
+  * Image, LaTeX, RTF: No longer fail on a style color that has no RGB value,
+    such as ``transparent``, ``var(...)`` or ``calc(...)``, or on an ANSI
+    color name or a three-digit color in a border, the background, the
+    highlight or the line numbers. The color is ignored, or in the case of the
+    ANSI name converted to its RGB value (#3639, #3640, #3646, #3665)
+  * Terminal256: Ignore such a style color, which used to be black
+  * Groff, Pango markup, BBCode: Do not write such a style color into the
+    output
+  * SVG: Write such a style color as it is, instead of with a ``#`` in front
+  * HTML: Write every color in the CSS in the same short form, such as
+    ``#FFF`` instead of ``#ffffff``; only the colors of tokens used to be
+    written like this, and not the background and line number colors
+  * RTF: Look up the style of each token type only once
+
+- Styles: The new methods ``token_style()``, ``iter_styles()`` and
+  ``global_colors()`` return the style of a token, of all tokens and the colors
+  of the style as a whole as dataclasses, with RGB colors as ``#rrggbb``. A
+  color that is not RGB is ``None``, unless ``css_colors=True`` is passed,
+  which also allows CSS values such as ``transparent`` and writes RGB colors in
+  the shortest form. ``style_for_token()``, ``list_styles()`` and iterating
+  over a style object directly are deprecated.
 
 - ``get_lexer_for_mimetype`` now ignores the case of the requested MIME type,
   so that for example the body of an HTTP response with

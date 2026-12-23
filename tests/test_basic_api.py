@@ -16,8 +16,9 @@ import re
 import pytest
 
 from pygments import lexers, formatters, plugin, lex, format, __version__
-from pygments.token import _TokenType, Name, Text
+from pygments.token import _TokenType, Name, Text, Token
 from pygments.lexer import RegexLexer
+from pygments.style import Style
 from pygments.formatter import Formatter
 from pygments.formatters.img import FontNotFound
 from pygments.lexers import LEXERS
@@ -338,6 +339,38 @@ def test_formatter_unicode_handling(cls):
         inst = cls()
         out = format(tokens, inst)
         assert isinstance(out, bytes), f'{cls}: {out!r}'
+
+
+class NonRgbColorsStyle(Style):
+    background_color = 'transparent'
+    highlight_color = 'var(--highlight)'
+    line_number_color = 'ansired'
+    line_number_background_color = 'calc(1)'
+    line_number_special_color = '#abc'
+    line_number_special_background_color = 'inherit'
+    styles = {
+        Token: 'transparent bg:var(--bg) border:ansiblue',
+        Token.Keyword: 'calc(1) bg:transparent border:#0f0',
+        Token.String: '#f00 bg:#0f0 border:transparent',
+    }
+
+
+@pytest.mark.parametrize('cls', [getattr(formatters, name)
+                                 for name in formatters.FORMATTERS])
+def test_formatter_non_rgb_style_colors(cls):
+    # a style color can be a CSS value or an ANSI name; a formatter must cope
+    # with it, either by passing it on or by ignoring it
+    tokens = list(lexers.PythonLexer().get_tokens('def f():\n    return "x"\n'))
+    try:
+        inst = cls(style=NonRgbColorsStyle, linenos=True, hl_lines=[1])
+    except (ImportError, FontNotFound) as e:
+        pytest.skip(str(e))
+
+    out = format(tokens, inst)
+    if isinstance(out, str) and cls.__name__ not in ('HtmlFormatter',
+                                                     'SvgFormatter'):
+        assert 'var(' not in out
+        assert 'calc(' not in out
 
 
 def test_get_formatters():

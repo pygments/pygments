@@ -9,9 +9,11 @@
 import re
 from io import StringIO
 
+import pytest
+
 from pygments.lexers.sql import PlPgsqlLexer
 from pygments.formatters import TerminalFormatter, Terminal256Formatter, \
-    HtmlFormatter, LatexFormatter
+    TerminalTrueColorFormatter, HtmlFormatter, LatexFormatter
 
 from pygments.style import Style
 from pygments.token import Token
@@ -110,3 +112,18 @@ def test_256esc_seq():
     assert '92;42' in termtest('123')
     assert '90' in termtest('#comment')
     assert '94;41' in termtest('"String"')
+
+
+@pytest.mark.parametrize('formatter', [Terminal256Formatter,
+                                       TerminalTrueColorFormatter])
+def test_colors_without_rgb_value_are_ignored(formatter):
+    class NonRgbStyle(Style):
+        styles = {Token: 'transparent bg:var(--bg)',
+                  Token.Keyword: 'calc(1) bg:transparent bold'}
+
+    out = highlight('if x:\n  pass\n', Python3Lexer(),
+                    formatter(style=NonRgbStyle))
+    # neither a foreground (38;...) nor a background (48;...) color is set
+    assert '38;' not in out
+    assert '48;' not in out
+    assert '\x1b[01m' in out  # the bold of the keywords is kept
