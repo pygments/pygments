@@ -109,6 +109,8 @@ Version 2.22.0
     (#2683, #3306)
   * Mason, Myghty: End ``<%args>``, ``<%def .foo>`` and other blocks at their
     closing tags, and fix cubic running time on many blocks (#3616)
+  * Python: Highlight ``type`` statements, with ``type`` as a keyword and the
+    alias as a class name (#3117)
   * RawTokenLexer: Reject token names that are not identifiers, since the
     formatters copy them unescaped into their output (HTML class attributes,
     the LaTeX ``\PY{...}`` argument) (#3590)
