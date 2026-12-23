@@ -98,6 +98,8 @@ Version 2.22.0
   * Crystal, Terraform: Don't duplicate the body of an unterminated heredoc;
     Terraform: Keep the whitespace between ``<<`` and the heredoc delimiter
     (#3316)
+  * CSS: Add the ``fr`` unit and the newer font-relative, viewport and
+    container-query length units (``lh``, ``dvh``, ``cqw``, ...) (#3279)
   * CSS, Sass, SCSS, Less: Lex eight-digit hex colors with an alpha channel as
     one token, and only hexadecimal digits after ``#`` as a hex color (#3609)
   * Debian Sourcelist: Lex the URI after an options block such as
