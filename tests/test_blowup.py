@@ -48,6 +48,7 @@ PAYLOADS = {
     'hyphenated words in a block': lambda n: 'a {' + 'b-' * (n // 2),
     'dashes in a call': lambda n: 'a { b: cc(' + '-' * n,
     'unclosed calls': lambda n: 'a { b: ' + 'url(' * (n // 4),
+    'colons before a brace': lambda n: 'a { ' + 'x: ' * (n // 3) + '{',
 }
 
 

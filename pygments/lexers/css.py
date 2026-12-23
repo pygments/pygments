@@ -244,8 +244,9 @@ class CssLexer(RegexLexer):
              bygroups(Keyword, Whitespace, Punctuation), 'value-start'),
             (r'([-]+[a-zA-Z_][\w-]*)(\s*)(\:)', bygroups(Name.Variable, Whitespace, Punctuation),
              'value-start'),
-            (r'([a-zA-Z_][\w-]*)(\s*)(\:)', bygroups(Name, Whitespace, Punctuation),
-             'value-start'),
+            # not `a:hover {` or `a::before {`, the selector of a nested rule
+            (r'([a-zA-Z_][\w-]*)(\s*)(\:)(?![^;{}]{0,200}\{)',
+             bygroups(Name, Whitespace, Punctuation), 'value-start'),
 
             (r'/\*[\s\S]*?\*/', Comment),
 
