@@ -14,7 +14,7 @@ import copy
 from pygments.lexer import ExtendedRegexLexer, RegexLexer, include, bygroups, \
     default, words, inherit
 from pygments.token import Comment, Operator, Keyword, Name, String, Number, \
-    Punctuation, Whitespace
+    Punctuation, Text, Whitespace
 from pygments.lexers._css_builtins import _css_properties
 
 __all__ = ['CssLexer', 'SassLexer', 'ScssLexer', 'LessCssLexer']
@@ -289,7 +289,8 @@ class CssLexer(RegexLexer):
                                              String.Other, Punctuation)),
         ],
         'numeric-values': [
-            (r'\#[a-zA-Z0-9]{1,6}', Number.Hex),
+            # 3, 4, 6 or 8 (with alpha) digits are valid, 1-8 are lexed
+            (r'\#[a-fA-F0-9]{1,8}', Number.Hex),
             (r'[+\-]?[0-9]*[.][0-9]+', Number.Float, 'numeric-end'),
             (r'[+\-]?[0-9]+', Number.Integer, 'numeric-end'),
         ],
@@ -348,7 +349,7 @@ common_sass_tokens = {
         (r'(and|or|not)', Operator.Word),
         (r'/\*', Comment.Multiline, 'inline-comment'),
         (r'//[^\n]*', Comment.Single),
-        (r'\#[a-z0-9]{1,6}', Number.Hex),
+        (r'\#[a-f0-9]{1,8}', Number.Hex),
         (r'(-?\d+)(\%|[a-z]+)?', bygroups(Number.Integer, Keyword.Type)),
         (r'(-?\d*\.\d+)(\%|[a-z]+)?', bygroups(Number.Float, Keyword.Type)),
         (r'#\{', String.Interpol, 'interpolation'),
@@ -368,10 +369,10 @@ common_sass_tokens = {
         (r'[ \t]+', Whitespace),
         (r'\:', Name.Decorator, 'pseudo-class'),
         (r'\.', Name.Class, 'class'),
+        (r'#\{', String.Interpol, 'interpolation'),
         (r'\#', Name.Namespace, 'id'),
         (rf'{_ident_char}+', Name.Tag),
         (r'\$[\w-]+', Name.Variable),
-        (r'#\{', String.Interpol, 'interpolation'),
         (r'&', Keyword),
         (r'[~^*!&\[\]()<>|+=@:;,./?-]', Operator),
         (r'"', String.Double, 'string-double'),
@@ -607,12 +608,16 @@ class LessCssLexer(CssLexer):
         #     inherit,
         # ],
         'root': [
-            (r'@\w+', Name.Variable),
+            (r'(@[\w-]+)(:)', bygroups(Name.Variable, Punctuation),
+             'less-value'),
+            (r'@[\w-]+', Name.Variable),
             (r'//.*\n', Comment.Single),
             (r'/\*[\s\S]*?\*/', Comment.Multiline),
             inherit,
         ],
         'atcontent': [
+            (r'(@[\w-]+)(:)', bygroups(Name.Variable, Punctuation),
+             'less-value'),
             (r'//.*\n', Comment.Single),
             (r'/\*[\s\S]*?\*/', Comment.Multiline),
             inherit,
@@ -624,18 +629,29 @@ class LessCssLexer(CssLexer):
         ],
         'content': [
             (r'\{', Punctuation, '#push'),
+            (r'(@[\w-]+)(:)', bygroups(Name.Variable, Punctuation),
+             'less-value'),
             (r'//.*\n', Comment.Single),
             (r'/\*[\s\S]*?\*/', Comment.Multiline),
             inherit,
         ],
+        # The value of a variable: like a property value, but it ends before
+        # a brace, since it can also be a mixin parameter default.
+        'less-value': [
+            (r';', Punctuation, '#pop'),
+            (r'(?=[{}])', Text, '#pop'),
+            include('value-start'),
+        ],
         'value-start': [
             (r'//.*\n', Comment.Single),
             (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'@@?[\w-]+', Name.Variable),
             inherit,
         ],
         'function-start': [
             (r'//.*\n', Comment.Single),
             (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'@@?[\w-]+', Name.Variable),
             inherit,
         ],
     }

@@ -202,12 +202,14 @@ class PythonLexer(RegexLexer):
              r'(\![sraf])?'     # conversion
              r':', String.Interpol, '#pop'),
             (r'\s+', Whitespace),  # allow new lines
+            (r'#.*$', Comment.Single),  # allowed since Python 3.12
             include('expr'),
         ],
         'expr-inside-fstring-inner': [
             (r'[{([]', Punctuation, 'expr-inside-fstring-inner'),
             (r'[])}]', Punctuation, '#pop'),
             (r'\s+', Whitespace),  # allow new lines
+            (r'#.*$', Comment.Single),  # allowed since Python 3.12
             include('expr'),
         ],
         'expr-keywords': [
@@ -236,6 +238,15 @@ class PythonLexer(RegexLexer):
                                        # pattern matching (but None/True/False is ok)
              _LOWERCASE_PYTHON_KEYWORDS + r')\b))',
              bygroups(Text, Keyword), 'soft-keywords-inner'),
+            # `type` soft keyword
+            (r'(^[ \t]*)'                     # beginning of line + indentation
+             r'(type)\b'                      # the keyword 'type' followed by
+             r'([ \t]+)'
+             r'(?!(?:' +                      # not a keyword, as in `type in x`
+             r'|'.join(k for k in keyword.kwlist if k[0].islower()) +
+             r')\b)'
+             r'(' + uni_name + r')',          # the type alias name
+             bygroups(Text, Keyword, Text, Name.Class)),
         ],
         'soft-keywords-inner': [
             # optional `_` keyword

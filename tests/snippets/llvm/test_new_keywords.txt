@@ -1,0 +1,76 @@
+---input---
+define b8 @f(b32 %x) {
+  %e = bitextract i8, b32 %x, i32 24
+  %r = bitinsert b32 %x, i8 %e, i32 8
+  %a = ptrtoaddr ptr %p to i64
+}
+
+---tokens---
+'define'      Keyword
+' '           Text.Whitespace
+'b8'          Keyword.Type
+' '           Text.Whitespace
+'@f'          Name.Variable.Global
+'('           Punctuation
+'b32'         Keyword.Type
+' '           Text.Whitespace
+'%x'          Name.Variable
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'%e'          Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'bitextract'  Keyword
+' '           Text.Whitespace
+'i8'          Keyword.Type
+','           Punctuation
+' '           Text.Whitespace
+'b32'         Keyword.Type
+' '           Text.Whitespace
+'%x'          Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'i32'         Keyword.Type
+' '           Text.Whitespace
+'24'          Literal.Number
+'\n  '        Text.Whitespace
+'%r'          Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'bitinsert'   Keyword
+' '           Text.Whitespace
+'b32'         Keyword.Type
+' '           Text.Whitespace
+'%x'          Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'i8'          Keyword.Type
+' '           Text.Whitespace
+'%e'          Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'i32'         Keyword.Type
+' '           Text.Whitespace
+'8'           Literal.Number
+'\n  '        Text.Whitespace
+'%a'          Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'ptrtoaddr'   Keyword
+' '           Text.Whitespace
+'ptr'         Keyword.Type
+' '           Text.Whitespace
+'%p'          Name.Variable
+' '           Text.Whitespace
+'to'          Keyword
+' '           Text.Whitespace
+'i64'         Keyword.Type
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
