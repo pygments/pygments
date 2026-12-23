@@ -105,6 +105,8 @@ Version 2.22.0
     inside angle brackets that start with a number (#2285, #3635)
   * LLVM: Add the byte type ``bN`` and the ``bitinsert``, ``bitextract`` and
     ``ptrtoaddr`` instructions (#3458)
+  * Magik: Lex a ``/`` after an operand as a division and not as the start
+    of a regex, and fix ``/^<<`` and upper-case ``_RETURN`` (#3666)
   * Makefile: Highlight the GNU make ``override`` directive as a keyword
     (#2683, #3306)
   * Mason, Myghty: End ``<%args>``, ``<%def .foo>`` and other blocks at their
