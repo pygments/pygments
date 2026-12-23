@@ -73,7 +73,7 @@ class TealLexer(RegexLexer):
             (r'0x[\da-fA-F]+', Number.Hex),
             (r'\d+', Number.Integer),
             (keywords, Keyword),
-            (identifier, Name.Attributes),  # branch targets
+            (identifier, Name.Label),  # branch targets
             (newline, Text, '#pop'),
         ],
         'string': [

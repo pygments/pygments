@@ -57,7 +57,7 @@ class UsdLexer(RegexLexer):
                       Name.Keyword.Tokens, Whitespace, Operator)),
         ] +
         _keywords(KEYWORDS, Keyword.Tokens) +
-        _keywords(SPECIAL_NAMES, Name.Builtins) +
+        _keywords(SPECIAL_NAMES, Name.Builtin) +
         _keywords(COMMON_ATTRIBUTES, Name.Attribute) +
         [(r"\b\w+:[\w:]+\b", Name.Attribute)] +
         _keywords(OPERATORS, Operator) +  # more attributes
@@ -65,11 +65,11 @@ class UsdLexer(RegexLexer):
         _keywords(TYPES, Keyword.Type) +
         [
             (r"[(){}\[\]]", Punctuation),
-            ("#.*?$", Comment.Single),
+            (r"#[^\n]*$", Comment.Single),
             (",", Punctuation),
             (";", Punctuation),  # ";"s are allowed to combine separate metadata lines
             ("=", Operator),
-            (r"[-]*([0-9]*[.])?[0-9]+(?:e[+-]*\d+)?", Number),
+            (r"-?([0-9]*[.])?[0-9]+(?:e[+-]?\d+)?", Number),
             (r"'''[\s\S]*?'''", String),
             (r'"""[\s\S]*?"""', String),
             (r"'.*?'", String),

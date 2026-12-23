@@ -498,7 +498,9 @@ class FancyLexer(RegexLexer):
                 'FancySpec', 'Method', 'Package', 'Range'), suffix=r'\b'),
              Name.Builtin),
             # functions
-            (r'[a-zA-Z](\w|[-+?!=*/^><%])*:', Name.Function),
+            # the bound keeps the attempt at a long word that does not end in
+            # a colon from scanning all of it again at each of its characters
+            (r'[a-zA-Z](?:\w|[-+?!=*/^><%]){0,99}:', Name.Function),
             # operators, must be below functions
             (r'[-+*/~,<>=&!?%^\[\].$]+', Operator),
             (r'[A-Z]\w*', Name.Constant),

@@ -11,7 +11,11 @@ set size 10; puts ${size}x${size}
 ' '           Text.Whitespace
 'puts'        Name.Builtin
 ' '           Text.Whitespace
-'${size}'     Name.Variable
+'${'          Name.Variable
+'size'        Name.Variable
+'}'           Name.Variable
 'x'           Text
-'${size}'     Name.Variable
+'${'          Name.Variable
+'size'        Name.Variable
+'}'           Name.Variable
 '\n'          Text

@@ -1294,7 +1294,9 @@ class EarlGreyLexer(RegexLexer):
                 prefix=r'(?<=\s|\[)', suffix=r'(?![\w$\-])'),
              Operator.Word),
             (r'[*@]?->', Name.Function),
-            (r'[+\-*/~^<>%&|?!@#.]*=', Operator.Word),
+            # the bound keeps the attempt at a long run of operator
+            # characters from scanning all of it again at each of them
+            (r'[+\-*/~^<>%&|?!@#.]{0,3}=', Operator.Word),
             (r'\.{2,3}', Operator.Word),  # Range Operator
             (r'([+*/~^<>&|?!]+)|([#\-](?=\s))|@@+(?=\s)|=+', Operator),
             (r'(?<![\w$\-])(var|let)(?:[^\w$])', Keyword.Declaration),

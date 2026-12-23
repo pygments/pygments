@@ -73,8 +73,8 @@ class ArturoLexer(RegexLexer):
 
     tokens = {
         'root': [
-            (r';.*?$', Comment.Single),
-            (r'^((\s#!)|(#!)).*?$', Comment.Hashbang),
+            (r';[^\n]*$', Comment.Single),
+            (r'^((\s#!)|(#!))[^\n]*$', Comment.Hashbang),
 
             # Constants
             (words(('false', 'true', 'maybe'),      # boolean
@@ -94,7 +94,7 @@ class ArturoLexer(RegexLexer):
             (r'\.\w+\??:?', Name.Attribute),        # attributes
 
             # Switch structure
-            (r'(\()(.*?)(\)\?)',
+            (r'(\()([^()\n]*)(\)\?)',
              bygroups(Punctuation, using(this), Punctuation)),
 
             # Single Line Strings

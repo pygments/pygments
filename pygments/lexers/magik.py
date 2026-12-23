@@ -8,7 +8,7 @@
     :license: BSD, see LICENSE for details.
 """
 
-from pygments.lexer import RegexLexer
+from pygments.lexer import RegexLexer, bygroups, default
 
 __all__ = ["MagikLexer"]
 
@@ -49,84 +49,98 @@ class MagikLexer(RegexLexer):
             # Method
             (r"(?i)\b(_abstract|_private|_iter|_method|_endmethod)\b", Keyword),
             # Procedure
-            (r"(?i)\b(_proc|_endproc)\b", Keyword),
+            (r"(?i)\b_proc\b", Keyword),
             # Block
-            (r"(?i)\b(_block|_endblock)\b", Keyword),
+            (r"(?i)\b_block\b", Keyword),
             # If
-            (r"(?i)\b(_if|_then|_elif|_else|_endif)\b", Keyword),
+            (r"(?i)\b(_if|_then|_elif|_else)\b", Keyword),
             # Loop
             (
-                r"(?i)\b(_loop|_for|_over|_while|_finally|_loopbody|_leave|_continue|_endloop)\b",
+                r"(?i)\b(_loop|_for|_over|_while|_finally|_loopbody|_leave|_continue)\b",
                 Keyword,
+            ),
+            # Ends of the constructs above and below that can be used as a value
+            (
+                r"(?i)\b_end(block|catch|if|lock|loop|proc|protect|try)\b",
+                Keyword,
+                "operand",
             ),
             # Handling
             (r"(?i)\b(_handling|_default)\b", Keyword),
             # Catch
-            (r"(?i)\b(_catch|_endcatch)\b", Keyword),
+            (r"(?i)\b_catch\b", Keyword),
             # Throw
             (r"(?i)\b_throw\b", Keyword),
             # Primitive
             (r"(?i)\b_primitive\b", Keyword),
             # Try
-            (r"(?i)\b(_try|_when|_endtry)\b", Keyword),
+            (r"(?i)\b(_try|_when)\b", Keyword),
             # Protect
-            (r"(?i)\b(_protect|_locking|_protection|_endprotect)\b", Keyword),
+            (r"(?i)\b(_protect|_locking|_protection)\b", Keyword),
             # Lock
-            (r"(?i)\b(_lock|_endlock)\b", Keyword),
+            (r"(?i)\b_lock\b", Keyword),
             # Arguments
             (r"(?i)\b(_gather|_scatter|_allresults|_optional)\b", Keyword),
             # With
             (r"(?i)\b_with\b", Keyword),
             # Built-ins
-            (r"(?i)\b(_package|_thisthread)\b", Name.Builtin),
+            (r"(?i)\b_package\b", Name.Builtin),
+            (r"(?i)\b_thisthread\b", Name.Builtin, "operand"),
             # Special keywords
-            (r"(?i)\b(_self|_super|_clone)\b", Name.Class),
+            (r"(?i)\b(_self|_super|_clone)\b", Name.Class, "operand"),
             # Kleenean
-            (r"(?i)\b(_true|_false|_maybe)\b", Literal),
+            (r"(?i)\b(_true|_false|_maybe)\b", Literal, "operand"),
             # Unset
-            (r"(?i)\b_unset\b", Literal),
+            (r"(?i)\b_unset\b", Literal, "operand"),
             # Assignment operators
             (
-                r"(<<|\^<<|_and<<|_andif<<|_or<<|_orif<<|_xor<<|\*\*<<|\*\*\^<<|\*<<|\*\^<<|/<<|/^<<|_mod<<|_div<<|-<<|-\^<<|\+<<|\+\^<<)",
+                r"(?i)(<<|\^<<|_and<<|_andif<<|_or<<|_orif<<|_xor<<|\*\*<<|\*\*\^<<|\*<<|\*\^<<|/<<|/\^<<|_mod<<|_div<<|-<<|-\^<<|\+<<|\+\^<<)",
                 Operator,
             ),
             # Return operators
-            (r"(>>|_return\b)", Operator),
+            (r"(?i)(>>|_return\b)", Operator),
             # Relational operators
             (r"(?i)(_isnt\b|_is\b|_cf\b|=|~=|<>|>=|<=|<|>)", Operator),
             # Logical operators
             (r"(?i)\b(_and|_or|_xor|_andif|_orif)\b", Operator),
-            # Regex literal: a "/" that does not follow an operand starts one,
-            # and it has to end on the same line. Otherwise it is a division.
-            (r"(?<![\w)\]}])/(?=\S)(?:[^/\\\n]|\\.)*/[qisdlmucx]*", String.Regex),
+            # Regex literal: has to end on the same line, an unterminated one
+            # takes the rest of the line. A "/" that follows an operand is a
+            # division, and is handled in the "operand" state.
+            (r"/(?:[^/\\\n]|\\.)*(?:/[qisdlmucx]*)?", String.Regex),
             # Arithmetic operators
             (r"(?i)(\*\*|\*|/|_mod\b|_div\b)", Operator),
             # Unary operators
             (r"(?i)(\+|-|_not\b|~)", Operator),
             # Numbers
-            (r"\b\d+\.\d+([eE&][+-]?\d+)?\b", Number.Float),
-            (r"\b\d+[eE&][+-]?\d+\b", Number.Float),
-            (r"\b\d+\b", Number.Integer),
-            (r"\b(?:[2-9]|[1-2]\d|3[0-6])[rR][a-zA-Z0-9]+\b", Number.Integer),
+            (r"\b\d+\.\d+([eE&][+-]?\d+)?\b", Number.Float, "operand"),
+            (r"\b\d+[eE&][+-]?\d+\b", Number.Float, "operand"),
+            (r"\b\d+\b", Number.Integer, "operand"),
+            (r"\b(?:[2-9]|[1-2]\d|3[0-6])[rR][a-zA-Z0-9]+\b", Number.Integer, "operand"),
             # Symbols
-            (r":[\w?!]+", String.Symbol),
+            (r":[\w?!]+", String.Symbol, "operand"),
             # Piped symbols
-            (r":\|[^|]*\|", String.Symbol),
+            (r":\|[^|]*\|", String.Symbol, "operand"),
             # Pragma
             (r"(?i)_pragma.*", String.Doc),
             # Identifiers
-            (r"\|[\w?!]+\|", Name.Variable),
-            (r"![\w?!]+!", Name.Variable),
-            (r"[\w?!]+:[\w?!]+", Name.Variable.Global),
-            (r"@[\w?!:]+", Name.Label),
-            (r"[\w?!]+", Name),
+            (r"\|[\w?!]+\|", Name.Variable, "operand"),
+            (r"![\w?!]+!", Name.Variable, "operand"),
+            (r"[\w?!]+:[\w?!]+", Name.Variable.Global, "operand"),
+            (r"@[\w?!:]+", Name.Label, "operand"),
+            (r"[\w?!]+", Name, "operand"),
             # Strings
-            (r'"([^"\\\n]|\\.)*"', String.Double),
-            (r"'([^'\\\n]|\\.)*'", String.Single),
+            (r'"([^"\\\n]|\\.)*"', String.Double, "operand"),
+            (r"'([^'\\\n]|\\.)*'", String.Single, "operand"),
             # Character literal
-            (r"%([a-zA-Z][a-zA-Z0-9_?!]*|.| )", String.Char),
+            (r"%([a-zA-Z][a-zA-Z0-9_?!]*|.| )", String.Char, "operand"),
             (r"\\", String.Regex),
             # Punctuation
-            (r"[\[\]\|@{}().,;$]", Punctuation),
-        ]
+            (r"[\])}|]", Punctuation, "operand"),
+            (r"[\[@{(.,;$]", Punctuation),
+        ],
+        # Directly after an operand, on the same line, a "/" is a division.
+        "operand": [
+            (r"([^\S\n]*)(/\^<<|/<<|/)", bygroups(Whitespace, Operator), "#pop"),
+            default("#pop"),
+        ],
     }

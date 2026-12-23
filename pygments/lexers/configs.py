@@ -1105,8 +1105,10 @@ class PacmanConfLexer(RegexLexer):
                 ), suffix=r'\b'),
              Name.Variable),
 
-            # fallback
+            # fallback; a word is consumed as a whole, so that the assignment
+            # rule above does not rescan it from every character on
             (r'\s+', Whitespace),
+            (r'\w+', Text),
             (r'.', Text),
         ],
     }
@@ -1127,7 +1129,7 @@ class AugeasLexer(RegexLexer):
             (r'(module)(\s*)([^\s=]+)', bygroups(Keyword.Namespace, Whitespace, Name.Namespace)),
             (r'(let)(\s*)([^\s=]+)', bygroups(Keyword.Declaration, Whitespace, Name.Variable)),
             (r'(del|store|value|counter|seq|key|label|autoload|incl|excl|transform|test|get|put)(\s+)', bygroups(Name.Builtin, Whitespace)),
-            (r'(\()([^:]+)(\:)(unit|string|regexp|lens|tree|filter)(\))', bygroups(Punctuation, Name.Variable, Punctuation, Keyword.Type, Punctuation)),
+            (r'(\()([^:()]+)(\:)(unit|string|regexp|lens|tree|filter)(\))', bygroups(Punctuation, Name.Variable, Punctuation, Keyword.Type, Punctuation)),
             (r'\(\*', Comment.Multiline, 'comment'),
             (r'[*+\-.;=?|]', Operator),
             (r'[()\[\]{}]', Operator),

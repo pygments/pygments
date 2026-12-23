@@ -917,7 +917,7 @@ class HxmlLexer(RegexLexer):
             # Separator
             (r'(--)(next)', bygroups(Punctuation, Generic.Heading)),
             # Compiler switches with one dash
-            (r'(-)(prompt|debug|v)', bygroups(Punctuation, Keyword.Keyword)),
+            (r'(-)(prompt|debug|v)', bygroups(Punctuation, Keyword)),
             # Compilerswitches with two dashes
             (r'(--)(neko-source|flash-strict|flash-use-stage|no-opt|no-traces|'
              r'no-inline|times|no-output)', bygroups(Punctuation, Keyword)),

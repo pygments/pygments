@@ -34,6 +34,7 @@ TIMEOUT = 10
 
 PAYLOADS = {
     'word': lambda n: 'a' * n,
+    'word and punctuation': lambda n: 'a' * n + ';',
     'words': lambda n: 'aa ' * (n // 3),
     'digits': lambda n: '1' * n,
     'dotted word': lambda n: 'a.' * (n // 2),
@@ -43,6 +44,11 @@ PAYLOADS = {
     'blanks': lambda n: ' ' * n + 'a',
     'blank lines': lambda n: ' \n' * (n // 2),
     'blank tabbed lines': lambda n: ' \t\n' * (n // 3),
+    'word in a block': lambda n: 'a {' + 'b' * n,
+    'hyphenated words in a block': lambda n: 'a {' + 'b-' * (n // 2),
+    'dashes in a call': lambda n: 'a { b: cc(' + '-' * n,
+    'unclosed calls': lambda n: 'a { b: ' + 'url(' * (n // 4),
+    'colons before a brace': lambda n: 'a { ' + 'x: ' * (n // 3) + '{',
 }
 
 

@@ -1579,7 +1579,7 @@ class ColdfusionLexer(RegexLexer):
         ],
         'string': [
             (r'""', String.Double),
-            (r'#.+?#', String.Interp),
+            (r'#.+?#', String.Interpol),
             (r'[^"#]+', String.Double),
             (r'#', String.Double),
             (r'"', String.Double, '#pop'),

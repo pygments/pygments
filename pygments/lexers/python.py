@@ -194,20 +194,22 @@ class PythonLexer(RegexLexer):
             (r'[{([]', Punctuation, 'expr-inside-fstring-inner'),
             # without format specifier
             (r'(=\s*)?'         # debug (https://bugs.python.org/issue36817)
-             r'(\![sraf])?'     # conversion
+             r'(\![sraf]\s*)?'  # conversion (whitespace allowed since 3.12)
              r'\}', String.Interpol, '#pop'),
             # with format specifier
             # we'll catch the remaining '}' in the outer scope
             (r'(=\s*)?'         # debug (https://bugs.python.org/issue36817)
-             r'(\![sraf])?'     # conversion
+             r'(\![sraf]\s*)?'  # conversion (whitespace allowed since 3.12)
              r':', String.Interpol, '#pop'),
             (r'\s+', Whitespace),  # allow new lines
+            (r'#.*$', Comment.Single),  # allowed since Python 3.12
             include('expr'),
         ],
         'expr-inside-fstring-inner': [
             (r'[{([]', Punctuation, 'expr-inside-fstring-inner'),
             (r'[])}]', Punctuation, '#pop'),
             (r'\s+', Whitespace),  # allow new lines
+            (r'#.*$', Comment.Single),  # allowed since Python 3.12
             include('expr'),
         ],
         'expr-keywords': [
@@ -236,6 +238,15 @@ class PythonLexer(RegexLexer):
                                        # pattern matching (but None/True/False is ok)
              _LOWERCASE_PYTHON_KEYWORDS + r')\b))',
              bygroups(Text, Keyword), 'soft-keywords-inner'),
+            # `type` soft keyword
+            (r'(^[ \t]*)'                     # beginning of line + indentation
+             r'(type)\b'                      # the keyword 'type' followed by
+             r'([ \t]+)'
+             r'(?!(?:' +                      # not a keyword, as in `type in x`
+             r'|'.join(k for k in keyword.kwlist if k[0].islower()) +
+             r')\b)'
+             r'(' + uni_name + r')',          # the type alias name
+             bygroups(Text, Keyword, Text, Name.Class)),
         ],
         'soft-keywords-inner': [
             # optional `_` keyword
@@ -1038,7 +1049,7 @@ class DgLexer(RegexLexer):
     tokens = {
         'root': [
             (r'\s+', Text),
-            (r'#.*?$', Comment.Single),
+            (r'#[^\n]*$', Comment.Single),
 
             (r'(?i)0b[01]+', Number.Bin),
             (r'(?i)0o[0-7]+', Number.Oct),

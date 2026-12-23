@@ -408,7 +408,7 @@ class AsymptoteLexer(RegexLexer):
     version_added = '1.2'
 
     #: optional Comment or Whitespace
-    _ws = r'(?:\s|//.*?\n|/\*.*?\*/)+'
+    _ws = r'(?:\s|//[^\n]*\n|/\*.*?\*/)+'
 
     tokens = {
         'whitespace': [
@@ -559,7 +559,7 @@ class GnuplotLexer(RegexLexer):
              Keyword, 'noargs'),
             (r'([a-zA-Z_]\w*)(\s*)(=)',
              bygroups(Name.Variable, Whitespace, Operator), 'genericargs'),
-            (r'([a-zA-Z_]\w*)(\s*)(\()(.*?)(\))(\s*)(=)',
+            (r'([a-zA-Z_]\w*)(\s*)(\()([^()\n]*)(\))(\s*)(=)',
              bygroups(Name.Function, Whitespace, Punctuation,
                       Text, Punctuation, Whitespace, Operator), 'genericargs'),
             (r'@[a-zA-Z_]\w*', Name.Constant),  # macros

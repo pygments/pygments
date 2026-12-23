@@ -337,3 +337,13 @@ def test_guess_lexer_redis():
     chat = '12:30> good morning\n12:31> how are you\n'
     assert RedisLexer.analyse_text(chat) == 0
     assert guess_lexer(chat).name != 'Redis'
+
+
+def test_objc_file():
+    lx = guess_lexer(get_input('objective-c', 'objc_example.m'))
+    assert lx.__class__.__name__ == 'ObjectiveCLexer'
+
+
+def test_mumps_file():
+    lx = guess_lexer(get_input('mumps', 'EXAMPLE.m'))
+    assert lx.__class__.__name__ == 'MumpsLexer'

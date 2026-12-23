@@ -258,12 +258,12 @@ class SourcesListLexer(RegexLexer):
     tokens = {
         'root': [
             (r'\s+', Whitespace),
-            (r'#.*?$', Comment),
+            (r'#[^\n]*$', Comment),
             (r'^(deb(?:-src)?)(\s+)',
              bygroups(Keyword, Whitespace), 'distribution')
         ],
         'distribution': [
-            (r'#.*?$', Comment, '#pop'),
+            (r'#[^\n]*$', Comment, '#pop'),
             (r'\$\(ARCH\)', Name.Variable),
             (r'[^\s$[]+', String),
             (r'\[', String.Other, 'escaped-distribution'),
@@ -271,13 +271,19 @@ class SourcesListLexer(RegexLexer):
             (r'\s+', Whitespace, 'components')
         ],
         'escaped-distribution': [
-            (r'\]', String.Other, '#pop'),
+            (r'\]', String.Other, ('#pop', 'after-options')),
             (r'\$\(ARCH\)', Name.Variable),
             (r'[^\]$]+', String.Other),
             (r'\$', String.Other)
         ],
-        'components': [
+        'after-options': [
             (r'#.*?$', Comment, '#pop:2'),
+            (r'[^\S\n]+', Whitespace),
+            (r'$', Text, '#pop:2'),
+            default('#pop'),
+        ],
+        'components': [
+            (r'#[^\n]*$', Comment, '#pop:2'),
             (r'$', Text, '#pop:2'),
             (r'\s+', Whitespace),
             (r'\S+', Keyword.Pseudo),

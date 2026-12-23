@@ -17,7 +17,7 @@ from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
 __all__ = ['RConsoleLexer', 'SLexer', 'RdLexer']
 
 
-line_re  = re.compile('.*?\n')
+line_re  = re.compile('[^\n]*\n')
 
 
 class RConsoleLexer(Lexer):
@@ -186,7 +186,8 @@ class RdLexer(RegexLexer):
             # macros
             (r'\\[a-zA-Z]+\b', Keyword),
             # special preprocessor macros
-            (r'^\s*#(?:ifn?def|endif).*\b', Comment.Preproc),
+            # not `\s*`, which would run over all the blank lines that follow
+            (r'^[ \t]*#(?:ifn?def|endif).*\b', Comment.Preproc),
             # non-escaped brackets
             (r'[{}]', Name.Builtin),
             # everything else

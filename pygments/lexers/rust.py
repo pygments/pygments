@@ -74,15 +74,15 @@ class RustLexer(RegexLexer):
             # Whitespace and Comments
             (r'\n', Whitespace),
             (r'\s+', Whitespace),
-            (r'//!.*?\n', String.Doc),
-            (r'///(\n|[^/].*?\n)', String.Doc),
+            (r'//![^\n]*\n', String.Doc),
+            (r'///(\n|[^/][^\n]*\n)', String.Doc),
             (r'//(.*?)\n', Comment.Single),
             (r'/\*\*(\n|[^/*])', String.Doc, 'doccomment'),
             (r'/\*!', String.Doc, 'doccomment'),
             (r'/\*', Comment.Multiline, 'comment'),
 
             # Macro parameters
-            (r"""\$([a-zA-Z_]\w*|\(,?|\),?|,?)""", Comment.Preproc),
+            (r"""\$([a-zA-Z_\u0080-\U0010ffff]\w*|\(,?|\),?|,?)""", Comment.Preproc),
             # Keywords
             (words(('as', 'async', 'await', 'box', 'const', 'crate', 'dyn',
                     'else', 'extern', 'for', 'if', 'impl', 'in', 'loop',
@@ -109,7 +109,7 @@ class RustLexer(RegexLexer):
             # Types in positions.
             (r'(?::|->)', Punctuation, 'typename'),
             # Labels
-            (r'(break|continue)(\b\s*)(\'[A-Za-z_]\w*)?',
+            (r'(break|continue)(\b\s*)(\'[a-zA-Z_\u0080-\U0010ffff]\w*)?',
              bygroups(Keyword, Text.Whitespace, Name.Label)),
 
             # Character literals
@@ -132,10 +132,10 @@ class RustLexer(RegexLexer):
              'number_lit'),
             (r'[0-9][0-9_]*', Number.Integer, 'number_lit'),
 
-            # String literals
-            (r'b"', String, 'bytestring'),
+            # String literals (C strings allow both byte and Unicode escapes)
+            (r'[bc]"', String, 'bytestring'),
             (r'"', String, 'string'),
-            (r'(?s)b?r(#*)".*?"\1', String),
+            (r'(?s)[bc]?r(#*)".*?"\1', String),
 
             # Lifetime names
             (r"'", Operator, 'lifetime'),
@@ -146,9 +146,9 @@ class RustLexer(RegexLexer):
             (r'[+\-*/%&|<>^!~@=:?]', Operator),
 
             # Identifiers
-            (r'[a-zA-Z_]\w*', Name),
+            (r'[a-zA-Z_\u0080-\U0010ffff]\w*', Name),
             # Raw identifiers
-            (r'r#[a-zA-Z_]\w*', Name),
+            (r'r#[a-zA-Z_\u0080-\U0010ffff]\w*', Name),
 
             # Attributes
             (r'#!?\[', Comment.Preproc, 'attribute['),
@@ -172,26 +172,30 @@ class RustLexer(RegexLexer):
         ],
         'modname': [
             (r'\s+', Whitespace),
-            (r'[a-zA-Z_]\w*', Name.Namespace, '#pop'),
+            (r'[a-zA-Z_\u0080-\U0010ffff]\w*', Name.Namespace, '#pop'),
             default('#pop'),
         ],
         'funcname': [
             (r'\s+', Whitespace),
-            (r'[a-zA-Z_]\w*', Name.Function, '#pop'),
+            (r'[a-zA-Z_\u0080-\U0010ffff]\w*', Name.Function, '#pop'),
             default('#pop'),
         ],
         'typename': [
             (r'\s+', Whitespace),
             (r'&', Keyword.Pseudo),
+            # a character literal, e.g. in `Foo { c: '\'' }` or `f(c: 'a')`
+            (r"""'(\\['"\\nrt]|\\x[0-7][0-9a-fA-F]|\\0"""
+             r"""|\\u\{[0-9a-fA-F]{1,6}\}|.)'""",
+             String.Char, '#pop'),
             (r"'", Operator, 'lifetime'),
             builtin_funcs_types,
             keyword_types,
-            (r'[a-zA-Z_]\w*', Name.Class, '#pop'),
+            (r'[a-zA-Z_\u0080-\U0010ffff]\w*', Name.Class, '#pop'),
             default('#pop'),
         ],
         'lifetime': [
             (r"(static|_)", Name.Builtin),
-            (r"[a-zA-Z_]+\w*", Name.Attribute),
+            (r"[a-zA-Z_\u0080-\U0010ffff]\w*", Name.Attribute),
             default('#pop'),
         ],
         'number_lit': [

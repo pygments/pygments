@@ -1243,7 +1243,10 @@ class KotlinLexer(RegexLexer):
             (r'\\"', String),  # escaped quote
             (r'\\', String),  # bare backslash
             (r'\$\{', String.Interpol, 'interpolation'),
-            (r'(\$)(\w+)', bygroups(String.Interpol, Name)),
+            # a `$` starts a template only before an identifier, so `$1` and a
+            # lone `$` are literal text
+            (r'(\$)((?!\d)\w+)', bygroups(String.Interpol, Name)),
+            (r'\$', String),
             (r'[^\\"$]+', String)
         ],
         'interpolation': [

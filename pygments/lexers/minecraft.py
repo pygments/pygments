@@ -146,7 +146,10 @@ class MCFunctionLexer(RegexLexer):
             (r"#?[a-z_][a-z_.-]*:[a-z0-9_./-]+", Name.Function),
             # similar to above except optional `:``
             #  a `/` must be present "somewhere"
-            (r"#?[a-z0-9_\.\-]+\/[a-z0-9_\.\-\/]+", Name.Function),
+            # only at the start of a word, so that a long word without a
+            # `/` is not scanned again from each of its characters
+            (r"(?<![a-z0-9_.\-])#?[a-z0-9_\.\-]+\/[a-z0-9_\.\-\/]+",
+             Name.Function),
         ],
 
         "whitespace": [
@@ -332,7 +335,7 @@ class MCSchemaLexer(RegexLexer):
     tokens = {
         'commentsandwhitespace': [
             (r'\s+', Whitespace),
-            (r'//.*?$', Comment.Single),
+            (r'//[^\n]*$', Comment.Single),
             (r'/\*.*?\*/', Comment.Multiline)
         ],
         'slashstartsregex': [
