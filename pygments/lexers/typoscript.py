@@ -39,13 +39,15 @@ class TypoScriptCssDataLexer(RegexLexer):
     tokens = {
         'root': [
             # marker: ###MARK###
-            (r'(.*)(###\w+###)(.*)', bygroups(String, Name.Constant, String)),
+            # the text before the marker is bounded, since the rule is tried
+            # again from each position of a long line
+            (r'(.{0,200})(###\w+###)(.*)', bygroups(String, Name.Constant, String)),
             # constant: {$some.constant}
             (r'(\{)(\$)((?:[\w\-]+\.)*)([\w\-]+)(\})',
              bygroups(String.Symbol, Operator, Name.Constant,
                       Name.Constant, String.Symbol)),  # constant
             # constant: {register:somevalue}
-            (r'(.*)(\{)([\w\-]+)(\s*:\s*)([\w\-]+)(\})(.*)',
+            (r'(.{0,200})(\{)([\w\-]+)(\s*:\s*)([\w\-]+)(\})(.*)',
              bygroups(String, String.Symbol, Name.Constant, Operator,
                       Name.Constant, String.Symbol, String)),  # constant
             # whitespace
@@ -78,13 +80,15 @@ class TypoScriptHtmlDataLexer(RegexLexer):
             # Language label or extension resource FILE:... or LLL:... or EXT:...
             (r'(EXT|FILE|LLL):[^}\n"]*', String),
             # marker: ###MARK###
-            (r'(.*)(###\w+###)(.*)', bygroups(String, Name.Constant, String)),
+            # the text before the marker is bounded, since the rule is tried
+            # again from each position of a long line
+            (r'(.{0,200})(###\w+###)(.*)', bygroups(String, Name.Constant, String)),
             # constant: {$some.constant}
             (r'(\{)(\$)((?:[\w\-]+\.)*)([\w\-]+)(\})',
              bygroups(String.Symbol, Operator, Name.Constant,
                       Name.Constant, String.Symbol)),  # constant
             # constant: {register:somevalue}
-            (r'(.*)(\{)([\w\-]+)(\s*:\s*)([\w\-]+)(\})(.*)',
+            (r'(.{0,200})(\{)([\w\-]+)(\s*:\s*)([\w\-]+)(\})(.*)',
              bygroups(String, String.Symbol, Name.Constant, Operator,
                       Name.Constant, String.Symbol, String)),  # constant
             # whitespace

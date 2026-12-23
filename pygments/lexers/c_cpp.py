@@ -28,6 +28,9 @@ class CFamilyLexer(RegexLexer):
     # The trailing ?, rather than *, avoids a geometric performance drop here.
     #: only one /* */ style comment
     _ws1 = r'\s*(?:/[*].*?[*]/\s*)?'
+    #: the same on one line, so that a run of blank lines is not scanned
+    #: again from each of its lines
+    _ws_line = r'[^\S\n]*(?:/[*].*?[*]/[^\S\n]*)?'
 
     # Hexadecimal part in an hexadecimal integer/floating-point literal.
     # This includes decimal separators matching.
@@ -59,9 +62,9 @@ class CFamilyLexer(RegexLexer):
             (r'^#if\s+0', Comment.Preproc, 'if0'),
             ('^#', Comment.Preproc, 'macro'),
             # or with whitespace
-            ('^(' + _ws1 + r')(#if\s+0)',
+            ('^(' + _ws_line + r')(#if\s+0)',
              bygroups(using(this), Comment.Preproc), 'if0'),
-            ('^(' + _ws1 + ')(#)',
+            ('^(' + _ws_line + ')(#)',
              bygroups(using(this), Comment.Preproc), 'macro'),
             # Labels:
             # Line start and possible indentation.
@@ -334,9 +337,9 @@ class CLexer(CFamilyLexer):
     }
 
     def analyse_text(text):
-        if re.search(r'^\s*#include [<"]', text, re.MULTILINE):
+        if re.search(r'^[^\S\n]*#include [<"]', text, re.MULTILINE):
             return 0.1
-        if re.search(r'^\s*#ifn?def ', text, re.MULTILINE):
+        if re.search(r'^[^\S\n]*#ifn?def ', text, re.MULTILINE):
             return 0.1
 
 

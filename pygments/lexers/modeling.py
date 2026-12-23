@@ -46,7 +46,7 @@ class ModelicaLexer(RegexLexer):
             (r'"', String.Double, 'string'),
             (r'[()\[\]{},;]+', Punctuation),
             (r'\.?[*^/+-]|\.|<>|[<>:=]=?', Operator),
-            (r'\d+(\.?\d*[eE][-+]?\d+|\.\d*)', Number.Float),
+            (r'\d+(\.\d*[eE][-+]?\d+|[eE][-+]?\d+|\.\d*)', Number.Float),
             (r'\d+', Number.Integer),
             (words(('abs', 'acos', 'actualStream', 'array', 'asin', 'assert',
                     'AssertionLevel', 'atan', 'atan2',
@@ -203,7 +203,7 @@ class BugsLexer(RegexLexer):
     }
 
     def analyse_text(text):
-        if re.search(r"^\s*model\s*{", text, re.M):
+        if re.search(r"^[^\S\n]*model\s*{", text, re.M):
             return 0.7
         else:
             return 0.0
@@ -286,10 +286,10 @@ class JagsLexer(RegexLexer):
     }
 
     def analyse_text(text):
-        if re.search(r'^\s*model\s*\{', text, re.M):
-            if re.search(r'^\s*data\s*\{', text, re.M):
+        if re.search(r'^[^\S\n]*model\s*\{', text, re.M):
+            if re.search(r'^[^\S\n]*data\s*\{', text, re.M):
                 return 0.9
-            elif re.search(r'^\s*var', text, re.M):
+            elif re.search(r'^[^\S\n]*var', text, re.M):
                 return 0.9
             else:
                 return 0.3
@@ -381,7 +381,7 @@ class StanLexer(RegexLexer):
     }
 
     def analyse_text(text):
-        if re.search(r'^\s*parameters\s*\{', text, re.M):
+        if re.search(r'^[^\S\n]*parameters\s*\{', text, re.M):
             return 1.0
         else:
             return 0.0

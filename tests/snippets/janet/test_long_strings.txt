@@ -1,0 +1,52 @@
+---input---
+(def a `short`)
+(def b ``with ` inside``)
+(def c @```buffer```)
+(def d ````````````````````````````````````````)
+(def e `unclosed
+
+---tokens---
+'('           Punctuation
+'def'         Keyword.Reserved
+' '           Text.Whitespace
+'a'           Name.Variable
+' '           Text.Whitespace
+'`short`'     Literal.String
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'('           Punctuation
+'def'         Keyword.Reserved
+' '           Text.Whitespace
+'b'           Name.Variable
+' '           Text.Whitespace
+'``with ` inside``' Literal.String
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'('           Punctuation
+'def'         Keyword.Reserved
+' '           Text.Whitespace
+'c'           Name.Variable
+' '           Text.Whitespace
+'@```buffer```' Literal.String
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'('           Punctuation
+'def'         Keyword.Reserved
+' '           Text.Whitespace
+'d'           Name.Variable
+' '           Text.Whitespace
+'````````````````````````````````````````' Error
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'('           Punctuation
+'def'         Keyword.Reserved
+' '           Text.Whitespace
+'e'           Name.Variable
+' '           Text.Whitespace
+'`'           Error
+'unclosed'    Name.Variable
+'\n'          Text.Whitespace

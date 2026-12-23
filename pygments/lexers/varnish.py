@@ -137,7 +137,7 @@ class VCLLexer(RegexLexer):
             (r'[^"\n]+', String),  # all other characters
         ],
         'multistring': [
-            (r'[^"}]', String),
+            (r'[^"}]+', String),
             (r'"\}', String, '#pop'),
             (r'["}]', String),
         ],

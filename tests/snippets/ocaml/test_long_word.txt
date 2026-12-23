@@ -1,0 +1,13 @@
+---input---
+let x = 1x5e3
+
+---tokens---
+'let'         Keyword
+' '           Text
+'x'           Name
+' '           Text
+'='           Operator
+' '           Text
+'1'           Literal.Number.Integer
+'x5e3'        Name
+'\n'          Text

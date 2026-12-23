@@ -181,8 +181,8 @@ class SmartyLexer(RegexLexer):
             (r'\$[a-zA-Z_]\w*(\.\w+)*', Name.Variable),
             (r'[~!%^&*()+=|\[\]:;,.<>/?@-]', Operator),
             (r'(true|false|null)\b', Keyword.Constant),
-            (r"[0-9](\.[0-9]*)?(eE[+-][0-9])?[flFLdD]?|"
-             r"0[xX][0-9a-fA-F]+[Ll]?", Number),
+            (r"0[xX][0-9a-fA-F]+[Ll]?|"
+             r"[0-9]+(?:\.[0-9]*)?(?:[eE][+-]?[0-9]+)?[flFLdD]?", Number),
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
             (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
             (r'[a-zA-Z_]\w*', Name.Attribute)
@@ -191,13 +191,13 @@ class SmartyLexer(RegexLexer):
 
     def analyse_text(text):
         rv = 0.0
-        if re.search(r'\{if\s+.*?\}.*?\{/if\}', text):
+        if re.search(r'\{if\s+[^{}]*\}', text) and '{/if}' in text:
             rv += 0.15
-        if re.search(r'\{include\s+file=.*?\}', text):
+        if re.search(r'\{include\s+file=[^{}]*\}', text):
             rv += 0.15
-        if re.search(r'\{foreach\s+.*?\}.*?\{/foreach\}', text):
+        if re.search(r'\{foreach\s+[^{}]*\}', text) and '{/foreach}' in text:
             rv += 0.15
-        if re.search(r'\{\$.*?\}', text):
+        if re.search(r'\{\$[^{}]*\}', text):
             rv += 0.01
         return rv
 
@@ -386,8 +386,10 @@ class DjangoLexer(RegexLexer):
             (r':?"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
             (r":?'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
             (r'([{}()\[\]+\-*/%,:~]|[><=]=?|!=)', Operator),
-            (r"[0-9](\.[0-9]*)?(eE[+-][0-9])?[flFLdD]?|"
-             r"0[xX][0-9a-fA-F]+[Ll]?", Number),
+            # Jinja allows single underscores between digits
+            (r"0[xX][0-9a-fA-F]+(?:_[0-9a-fA-F]+)*[Ll]?|"
+             r"[0-9]+(?:_[0-9]+)*(?:\.(?:[0-9]+(?:_[0-9]+)*)?)?"
+             r"(?:[eE][+-]?[0-9]+(?:_[0-9]+)*)?[flFLdD]?", Number),
         ],
         'var': [
             (r'\s+', Text),
@@ -429,11 +431,13 @@ class MyghtyLexer(RegexLexer):
     tokens = {
         'root': [
             (r'\s+', Text),
-            (r'(?s)(<%(?:def|method))(\s*)(.*?)(>)(.*?)(</%\2\s*>)',
-             bygroups(Name.Tag, Text, Name.Function, Name.Tag,
+            (r'(?s)(<%doc>)(.*?)(</%doc>)',
+             bygroups(Name.Tag, Comment.Multiline, Name.Tag)),
+            (r'(?s)(<%(def|method))(\s*)([^>]*)(>)(.*?)(</%\2\s*>)',
+             bygroups(Name.Tag, None, Text, Name.Function, Name.Tag,
                       using(this), Name.Tag)),
-            (r'(?s)(<%\w+)(.*?)(>)(.*?)(</%\2\s*>)',
-             bygroups(Name.Tag, Name.Function, Name.Tag,
+            (r'(?s)(<%(\w+))([^>]*)(>)(.*?)(</%\2\s*>)',
+             bygroups(Name.Tag, None, Name.Function, Name.Tag,
                       using(PythonLexer), Name.Tag)),
             (r'(<&[^|])(.*?)(,.*?)?(&>)',
              bygroups(Name.Tag, Name.Function, using(PythonLexer), Name.Tag)),
@@ -542,10 +546,10 @@ class MasonLexer(RegexLexer):
             (r'\s+', Whitespace),
             (r'(?s)(<%doc>)(.*?)(</%doc>)',
              bygroups(Name.Tag, Comment.Multiline, Name.Tag)),
-            (r'(?s)(<%(?:def|method))(\s*)(.*?)(>)(.*?)(</%\2\s*>)',
-             bygroups(Name.Tag, Whitespace, Name.Function, Name.Tag,
+            (r'(?s)(<%(def|method))(\s*)([^>]*)(>)(.*?)(</%\2\s*>)',
+             bygroups(Name.Tag, None, Whitespace, Name.Function, Name.Tag,
                       using(this), Name.Tag)),
-            (r'(?s)(<%(\w+)(.*?)(>))(.*?)(</%\2\s*>)',
+            (r'(?s)(<%(\w+)([^>]*)(>))(.*?)(</%\2\s*>)',
              bygroups(Name.Tag, None, None, None, using(PerlLexer), Name.Tag)),
             (r'(?s)(<&[^|])(.*?)(,.*?)?(&>)',
              bygroups(Name.Tag, Name.Function, using(PerlLexer), Name.Tag)),
@@ -839,8 +843,8 @@ class GenshiTextLexer(RegexLexer):
     tokens = {
         'root': [
             (r'[^#$\s]+', Other),
-            (r'^(\s*)(##.*)$', bygroups(Text, Comment)),
-            (r'^(\s*)(#)', bygroups(Text, Comment.Preproc), 'directive'),
+            (r'^([^\S\n]*)(##.*)$', bygroups(Text, Comment)),
+            (r'^([^\S\n]*)(#)', bygroups(Text, Comment.Preproc), 'directive'),
             include('variable'),
             (r'[#$\s]', Other),
         ],
@@ -1482,7 +1486,7 @@ class EvoqueLexer(RegexLexer):
             (r'#', Other),
         ],
         'comment': [
-            (r'[^\]#]', Comment.Multiline),
+            (r'[^\]#]+', Comment.Multiline),
             (r'#\[', Comment.Multiline, '#push'),
             (r'\]#', Comment.Multiline, '#pop'),
             (r'[\]#]', Comment.Multiline)
@@ -1801,7 +1805,7 @@ class LassoCssLexer(DelegatingLexer):
 
     def analyse_text(text):
         rv = LassoLexer.analyse_text(text) - 0.05
-        if re.search(r'\w+:[^;]+;', text):
+        if re.search(r'\w:[^;]{1,100};', text):
             rv += 0.1
         if 'padding:' in text:
             rv += 0.1
@@ -1902,8 +1906,8 @@ class HandlebarsLexer(RegexLexer):
             # borrowed from DjangoLexer
             (r':?"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
             (r":?'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
-            (r"[0-9](\.[0-9]*)?(eE[+-][0-9])?[flFLdD]?|"
-             r"0[xX][0-9a-fA-F]+[Ll]?", Number),
+            (r"0[xX][0-9a-fA-F]+[Ll]?|"
+             r"[0-9]+(?:\.[0-9]*)?(?:[eE][+-]?[0-9]+)?[flFLdD]?", Number),
         ]
     }
 
@@ -2136,6 +2140,7 @@ class LiquidLexer(RegexLexer):
             (r'(\{%)(\s*)(endcomment)(\s*)(%\})',
              bygroups(Punctuation, Whitespace, Name.Tag, Whitespace,
                       Punctuation), ('#pop', '#pop')),
+            (r'[^\n{]+', Comment),
             (r'.', Comment)
         ],
 
@@ -2215,8 +2220,8 @@ class TwigLexer(RegexLexer):
             (r':?"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
             (r":?'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
             (r'([{}()\[\]+\-*/,:~%]|\.\.|\?|:|\*\*|\/\/|!=|[><=]=?)', Operator),
-            (r"[0-9](\.[0-9]*)?(eE[+-][0-9])?[flFLdD]?|"
-             r"0[xX][0-9a-fA-F]+[Ll]?", Number),
+            (r"0[xX][0-9a-fA-F]+[Ll]?|"
+             r"[0-9]+(?:\.[0-9]*)?(?:[eE][+-]?[0-9]+)?[flFLdD]?", Number),
         ],
         'var': [
             (r'\s+', Text),
@@ -2292,8 +2297,8 @@ class Angular2Lexer(RegexLexer):
             (r':?(true|false)', String.Boolean),
             (r':?"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
             (r":?'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
-            (r"[0-9](\.[0-9]*)?(eE[+-][0-9])?[flFLdD]?|"
-             r"0[xX][0-9a-fA-F]+[Ll]?", Number),
+            (r"0[xX][0-9a-fA-F]+[Ll]?|"
+             r"[0-9]+(?:\.[0-9]*)?(?:[eE][+-]?[0-9]+)?[flFLdD]?", Number),
 
             # Variabletext
             (r'[a-zA-Z][\w-]*(\(.*\))?', Name.Variable),

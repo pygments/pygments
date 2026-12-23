@@ -92,7 +92,7 @@ class ArrowLexer(RegexLexer):
         'char': [
             (r"'", String.Char, '#pop'),
             include('escape'),
-            (r"[^'\\]", String.Char),
+            (r"[^'\\]+", String.Char),
         ],
         'string': [
             (r'"', String.Double, '#pop'),

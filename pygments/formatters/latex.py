@@ -236,11 +236,20 @@ class LatexFormatter(Formatter):
     `escapeinside`
         If set to a string of length 2, enables escaping to LaTeX. Text
         delimited by these 2 characters is read as LaTeX code and
-        typeset accordingly. It has no effect in string literals. It has
-        no effect in comments if `texcomments` or `mathescape` is
-        set. (default: ``''``).
+        typeset accordingly. It has no effect in string literals unless
+        `escapeinstr` is set. It has no effect in comments if `texcomments`
+        or `mathescape` is set. (default: ``''``).
 
         .. versionadded:: 2.0
+
+    `escapeinstr`
+        If set to ``True``, `escapeinside` also works in string literals. The
+        delimiters are searched in the whole text, not only inside one string,
+        so they should not otherwise occur in strings. Like `escapeinside` in
+        code, this is done by `LatexEmbeddedLexer`, which the command line
+        uses (default: ``False``).
+
+        .. versionadded:: 2.22
 
     `envname`
         Allows you to pick an alternative environment name replacing Verbatim.
@@ -266,6 +275,7 @@ class LatexFormatter(Formatter):
         self.commandprefix = options.get('commandprefix', 'PY')
         self.texcomments = get_bool_opt(options, 'texcomments', False)
         self.mathescape = get_bool_opt(options, 'mathescape', False)
+        self.escapeinstr = get_bool_opt(options, 'escapeinstr', False)
         self.escapeinside = options.get('escapeinside', '')
         if len(self.escapeinside) == 2:
             self.left = self.escapeinside[0]
@@ -392,7 +402,9 @@ class LatexFormatter(Formatter):
                             value += escape_tex(a, cp)
                 else:
                     value = escape_tex(value, cp)
-            elif ttype not in Token.Escape:
+            # Token.Escape means verbatim LaTeX, but only LatexEmbeddedLexer
+            # is meant to produce it, and that is used only with escapeinside.
+            elif not (self.escapeinside and ttype in Token.Escape):
                 value = escape_tex(value, cp)
             styles = []
             while ttype is not Token:
@@ -444,11 +456,14 @@ class LatexEmbeddedLexer(Lexer):
     the resulting text is scanned for escaped segments, which are given
     the Token.Escape type. Finally text that is not escaped is scanned
     again with the language lexer.
+
+    Escaped text in strings is only looked for if `escapeinstr` is true.
     """
-    def __init__(self, left, right, lang, **options):
+    def __init__(self, left, right, lang, escapeinstr=False, **options):
         self.left = left
         self.right = right
         self.lang = lang
+        self.escapeinstr = escapeinstr
         # Inherit the wrapped lexer's options so that wrapping is
         # transparent: input-preprocessing options such as ``stripnl``,
         # ``stripall``, ``ensurenl`` and ``tabsize`` are applied by
@@ -479,10 +494,12 @@ class LatexEmbeddedLexer(Lexer):
                              self.lang.get_tokens_unprocessed(buffered))
 
     def _find_safe_escape_tokens(self, text):
-        """ find escape tokens that are not in strings or comments """
+        """ find escape tokens that are not in comments, or in strings
+        unless `escapeinstr` is set """
         for i, t, v in self._filter_to(
             self.lang.get_tokens_unprocessed(text),
-            lambda t: t in Token.Comment or t in Token.String
+            lambda t: t in Token.Comment or (t in Token.String
+                                             and not self.escapeinstr)
         ):
             if t is None:
                 for i2, t2, v2 in self._find_escape_tokens(v):

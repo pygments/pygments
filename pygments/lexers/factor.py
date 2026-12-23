@@ -280,8 +280,8 @@ class FactorLexer(RegexLexer):
 
             # strings
             (r'"""\s[\s\S]*?\s"""', String),
-            (r'"(?:\\\\|\\"|[^"])*"', String),
-            (r'(\S+")(\s+)((?:\\\\|\\"|[^"])*")',
+            (r'"(?:\\[\s\S]|[^"\\])*"', String),
+            (r'(\S+")(\s+)((?:\\[\s\S]|[^"\\])*")',
                 bygroups(String, Whitespace, String)),
             (r'(CHAR:)(\s+)(\\[\\abfnrstv]|[^\\]\S*)(\s)',
                 bygroups(String.Char, Whitespace, String.Char, Whitespace)),

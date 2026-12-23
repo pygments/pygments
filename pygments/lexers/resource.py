@@ -12,7 +12,7 @@ import re
 
 from pygments.lexer import RegexLexer, bygroups, words
 from pygments.token import Comment, String, Number, Operator, Text, \
-    Keyword, Name
+    Keyword, Name, Error
 
 __all__ = ['ResourceLexer']
 
@@ -40,6 +40,9 @@ class ResourceLexer(RegexLexer):
              bygroups(Name, Text, Keyword)),
             (r'\s+', Text),
             (words(_types), Keyword),
+            # a word that no rule accepts: take all of it at once, since the
+            # type rule scans the whole word each time it fails
+            (r'[^\s{:]+', Error),
         ],
         'string': [
             (r'(\\x[0-9a-f]{2}|\\u[0-9a-f]{4}|\\U00[0-9a-f]{6}|'

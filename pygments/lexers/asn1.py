@@ -173,6 +173,6 @@ class Asn1Lexer(RegexLexer):
         'string': [
             (r'""', String),
             (r'"', String, "#pop"),
-            (r'[^"]', String),
+            (r'[^"]+', String),
         ]
     }

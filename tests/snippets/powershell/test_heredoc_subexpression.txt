@@ -1,0 +1,23 @@
+---input---
+$x = @"
+sum: $(1+2) and "] and a $ sign
+"@
+
+---tokens---
+'$x'          Name.Variable
+' '           Text
+'='           Punctuation
+' '           Text
+'@"\n'        Literal.String.Heredoc
+
+'sum: '       Literal.String.Heredoc
+'$('          Punctuation
+'1'           Name
+'+'           Punctuation
+'2'           Name
+')'           Punctuation
+' and "] and a ' Literal.String.Heredoc
+'$'           Literal.String.Heredoc
+' sign'       Literal.String.Heredoc
+'\n"@'        Literal.String.Heredoc
+'\n'          Text

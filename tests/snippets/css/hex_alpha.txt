@@ -1,0 +1,29 @@
+---input---
+.swatch { color: #33669980; background: linear-gradient(#fff0, #FfAa00cc); }
+
+---tokens---
+'.'           Punctuation
+'swatch'      Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'color'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'#33669980'   Literal.Number.Hex
+';'           Punctuation
+' '           Text.Whitespace
+'background'  Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'linear-gradient' Name.Builtin
+'('           Punctuation
+'#fff0'       Literal.Number.Hex
+','           Punctuation
+' '           Text.Whitespace
+'#FfAa00cc'   Literal.Number.Hex
+')'           Punctuation
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace

@@ -1,0 +1,54 @@
+---input---
+FROM --platform=$BUILDPLATFORM golang:1.22 AS builder
+FROM --platform=linux/arm64 alpine:3.20
+FROM builder as final
+FROM --platform=linux \
+  alpine AS q
+
+---tokens---
+'FROM'        Keyword
+' '           Text.Whitespace
+'--platform'  Text
+'='           Operator
+'$BUILDPLATFORM' Name.Variable
+' '           Text.Whitespace
+'golang:1.22' Literal.String
+' '           Text.Whitespace
+'AS'          Keyword
+' '           Text.Whitespace
+'builder'     Literal.String
+'\n'          Text.Whitespace
+
+'FROM'        Keyword
+' '           Text.Whitespace
+'--platform'  Text
+'='           Operator
+'linux/arm64' Text
+' '           Text.Whitespace
+'alpine:3.20' Literal.String
+'\n'          Text.Whitespace
+
+'FROM'        Keyword
+' '           Text.Whitespace
+'builder'     Literal.String
+' '           Text.Whitespace
+'as'          Keyword
+' '           Text.Whitespace
+'final'       Literal.String
+'\n'          Text.Whitespace
+
+'FROM'        Keyword
+' '           Text.Whitespace
+'--platform'  Text
+'='           Operator
+'linux'       Text
+' '           Text.Whitespace
+'\\\n'        Literal.String.Escape
+
+'  '          Text.Whitespace
+'alpine'      Literal.String
+' '           Text.Whitespace
+'AS'          Keyword
+' '           Text.Whitespace
+'q'           Literal.String
+'\n'          Text.Whitespace
