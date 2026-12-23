@@ -93,8 +93,9 @@ class JLexer(RegexLexer):
             # Copula
             (r'=[.:]', Operator),
 
-            # Builtins
-            (r'[-=+*#$%@!~`^&";:.,<>{}\[\]\\|/?]', Operator),
+            # Builtins, including the primitives that are an operator
+            # followed by "." or ":" (``+.``, ``/:``, ``?.``)
+            (r'[-=+*#$%@!~`^&";:.,<>{}\[\]\\|/?][.:]?', Operator),
 
             # Short Keywords
             (r'[abCdDeEfHiIjLMoprtT]\.',  Keyword.Reserved),

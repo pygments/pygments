@@ -113,8 +113,7 @@
 'do.'         Name.Label
 '\n  '        Text.Whitespace
 '<'           Operator
-';'           Operator
-'.'           Operator
+';.'          Operator
 '_2'          Literal.Number.Integer
 ' '           Text.Whitespace
 'IgnoreIOS'   Name.Variable
@@ -156,8 +155,7 @@
 'if.'         Name.Label
 ' '           Text.Whitespace
 'UNAME'       Name.Variable
-'-'           Operator
-':'           Operator
+'-:'          Operator
 "'"           Literal.String
 'Darwin'      Literal.String
 "'"           Literal.String
@@ -180,8 +178,7 @@
 "'"           Literal.String
 'Android'     Literal.String
 "'"           Literal.String
-'-'           Operator
-':'           Operator
+'-:'          Operator
 'UNAME'       Name.Variable
 ' '           Text.Whitespace
 'do.'         Name.Label
@@ -423,8 +420,7 @@
 '=:'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 '~'           Operator
 'i'           Name.Variable
 '.'           Operator
@@ -435,8 +431,7 @@
 ')'           Punctuation
 ' '           Text.Whitespace
 '9'           Literal.Number.Integer
-'!'           Operator
-':'           Operator
+'!:'          Operator
 '14'          Literal.Number.Integer
 "'"           Literal.String
 "'"           Literal.String
@@ -520,8 +515,7 @@
 '=:'          Operator
 ' '           Text.Whitespace
 '<'           Operator
-';'           Operator
-'.'           Operator
+';.'          Operator
 '_2'          Literal.Number.Integer
 ' '           Text.Whitespace
 '('           Punctuation
@@ -545,8 +539,7 @@
 '=:'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
-'['           Operator
-':'           Operator
+'[:'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
 '*'           Operator
@@ -570,8 +563,7 @@
 ')'           Punctuation
 ' '           Text.Whitespace
 '<'           Operator
-';'           Operator
-'.'           Operator
+';.'          Operator
 '_1'          Literal.Number.Integer
 ' '           Text.Whitespace
 ']'           Operator
@@ -581,8 +573,7 @@
 '=:'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
-'['           Operator
-':'           Operator
+'[:'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
 '*'           Operator
@@ -606,8 +597,7 @@
 ')'           Punctuation
 ' '           Text.Whitespace
 '<'           Operator
-';'           Operator
-'.'           Operator
+';.'          Operator
 '_1'          Literal.Number.Integer
 ' '           Text.Whitespace
 ']'           Operator
@@ -640,17 +630,13 @@
 '~'           Operator
 ' '           Text.Whitespace
 '('           Punctuation
-'['           Operator
-':'           Operator
+'[:'          Operator
 ' '           Text.Whitespace
-'*'           Operator
-'.'           Operator
+'*.'          Operator
 '/'           Operator
-'\\'          Operator
-'.'           Operator
+'\\.'         Operator
 ' '           Text.Whitespace
-'~'           Operator
-':'           Operator
+'~:'          Operator
 '&'           Operator
 "'"           Literal.String
 '/'           Literal.String
@@ -661,12 +647,10 @@
 'hostcmd'     Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'['           Operator
-':'           Operator
+'[:'          Operator
 ' '           Text.Whitespace
 '2'           Literal.Number.Integer
-'!'           Operator
-':'           Operator
+'!:'          Operator
 '0'           Literal.Number.Integer
 ' '           Text.Whitespace
 "'"           Literal.String
@@ -694,8 +678,7 @@
 '='           Operator
 ' '           Text.Whitespace
 '3'           Literal.Number.Integer
-'!'           Operator
-':'           Operator
+'!:'          Operator
 '0'           Literal.Number.Integer
 '\n'          Text.Whitespace
 
@@ -706,11 +689,9 @@
 ' '           Text.Whitespace
 '*'           Operator
 ' '           Text.Whitespace
-'['           Operator
-':'           Operator
+'[:'          Operator
 ' '           Text.Whitespace
-'<'           Operator
-'.'           Operator
+'<.'          Operator
 ' '           Text.Whitespace
 '0.'          Literal.Number.Float
 '5'           Literal.Number.Integer
@@ -764,11 +745,9 @@
 ' '           Text.Whitespace
 'LF'          Name.Variable
 ' '           Text.Whitespace
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 ' '           Text.Whitespace
-'{'           Operator
-':'           Operator
+'{:'          Operator
 '\n'          Text.Whitespace
 
 'todel'       Name.Variable
@@ -776,8 +755,7 @@
 ' '           Text.Whitespace
 ';'           Operator
 ' '           Text.Whitespace
-'@'           Operator
-':'           Operator
+'@:'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
 'DEL'         Name.Variable
@@ -805,15 +783,13 @@
 'tolist'      Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'}'           Operator
-'.'           Operator
+'}.'          Operator
 ' '           Text.Whitespace
 '@'           Operator
 ' '           Text.Whitespace
 ';'           Operator
 ' '           Text.Whitespace
-'@'           Operator
-':'           Operator
+'@:'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
 'LF'          Name.Variable
@@ -822,8 +798,7 @@
 '@'           Operator
 ','           Operator
 '@'           Operator
-'"'           Operator
-':'           Operator
+'":'          Operator
 'each'        Name.Variable
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -837,12 +812,10 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'{'           Operator
-':'           Operator
+'{:'          Operator
 ')'           Punctuation
 ' '           Text.Whitespace
-'*'           Operator
-'.'           Operator
+'*.'          Operator
 ' '           Text.Whitespace
 '2'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -853,8 +826,7 @@
 '@'           Operator
 '$'           Operator
 ' '           Text.Whitespace
-'*'           Operator
-'.'           Operator
+'*.'          Operator
 ' '           Text.Whitespace
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -881,13 +853,11 @@
 '@'           Operator
 '['           Operator
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 ' '           Text.Whitespace
 ']'           Operator
 ')'           Punctuation
-'^'           Operator
-':'           Operator
+'^:'          Operator
 '('           Punctuation
 '<'           Operator
 '#'           Operator
@@ -986,8 +956,7 @@
 'y'           Name.Decorator
 '=.'          Operator
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 '"'           Operator
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -1044,8 +1013,7 @@
 '#'           Operator
 '&'           Operator
 '>'           Operator
-'{'           Operator
-':'           Operator
+'{:'          Operator
 '"'           Operator
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -1060,8 +1028,7 @@
 '&'           Operator
 'getintro'    Name.Variable
 ' '           Text.Whitespace
-'&'           Operator
-'.'           Operator
+'&.'          Operator
 '>'           Operator
 ' '           Text.Whitespace
 'idx'         Name.Variable
@@ -1093,8 +1060,7 @@
 ' '           Text.Whitespace
 'ferase'      Name.Variable
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 '"'           Operator
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -1102,8 +1068,7 @@
 ' '           Text.Whitespace
 'y'           Name.Decorator
 '\n  '        Text.Whitespace
-'*'           Operator
-'.'           Operator
+'*.'          Operator
 '/'           Operator
 ' '           Text.Whitespace
 'res'         Name.Variable
@@ -1112,8 +1077,7 @@
 '<'           Operator
 'ferase'      Name.Variable
 ' '           Text.Whitespace
-'|'           Operator
-'.'           Operator
+'|.'          Operator
 'dirpath'     Name.Variable
 ' '           Text.Whitespace
 'y'           Name.Decorator
@@ -1162,8 +1126,7 @@
 ' '           Text.Whitespace
 '_2'          Literal.Number.Integer
 ' '           Text.Whitespace
-'|'           Operator
-'.'           Operator
+'|.'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
 'LF'          Name.Variable
@@ -1186,16 +1149,14 @@
 ' '           Text.Whitespace
 '_2'          Literal.Number.Integer
 ' '           Text.Whitespace
-'}'           Operator
-'.'           Operator
+'}.'          Operator
 ' '           Text.Whitespace
 'each'        Name.Variable
 ' '           Text.Whitespace
 'm'           Name.Decorator
 ' '           Text.Whitespace
 '<'           Operator
-';'           Operator
-'.'           Operator
+';.'          Operator
 '_2'          Literal.Number.Integer
 ' '           Text.Whitespace
 'y'           Name.Decorator
@@ -1223,8 +1184,7 @@
 '1'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
-'}'           Operator
-'.'           Operator
+'}.'          Operator
 'each'        Name.Variable
 ' '           Text.Whitespace
 'r'           Name.Variable
@@ -1235,8 +1195,7 @@
 ' '           Text.Whitespace
 'x'           Name.Decorator
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 'each'        Name.Variable
 ' '           Text.Whitespace
 'r'           Name.Variable
@@ -1247,8 +1206,7 @@
 ' '           Text.Whitespace
 '3'           Literal.Number.Integer
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 '"'           Operator
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -1285,8 +1243,7 @@
 ' '           Text.Whitespace
 'x'           Name.Decorator
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 'each'        Name.Variable
 ' '           Text.Whitespace
 'd'           Name.Variable
@@ -1301,19 +1258,16 @@
 '1'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
-'}'           Operator
-'.'           Operator
+'}.'          Operator
 'each'        Name.Variable
 ' '           Text.Whitespace
 'd'           Name.Variable
 '\n'          Text.Whitespace
 
 'r'           Name.Variable
-','           Operator
-'.'           Operator
+',.'          Operator
 'c'           Name.Variable
-','           Operator
-'.'           Operator
+',.'          Operator
 'd'           Name.Variable
 '\n'          Text.Whitespace
 
@@ -1361,8 +1315,7 @@
 'each'        Name.Variable
 ' '           Text.Whitespace
 '<'           Operator
-';'           Operator
-'.'           Operator
+';.'          Operator
 '_2'          Literal.Number.Integer
 ' '           Text.Whitespace
 'y'           Name.Decorator
@@ -1404,8 +1357,7 @@
 ' '           Text.Whitespace
 '_2'          Literal.Number.Integer
 ' '           Text.Whitespace
-'|'           Operator
-'.'           Operator
+'|.'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
 'LF'          Name.Variable
@@ -1428,16 +1380,14 @@
 ' '           Text.Whitespace
 '_2'          Literal.Number.Integer
 ' '           Text.Whitespace
-'}'           Operator
-'.'           Operator
+'}.'          Operator
 ' '           Text.Whitespace
 'each'        Name.Variable
 ' '           Text.Whitespace
 'm'           Name.Decorator
 ' '           Text.Whitespace
 '<'           Operator
-';'           Operator
-'.'           Operator
+';.'          Operator
 '_2'          Literal.Number.Integer
 ' '           Text.Whitespace
 'y'           Name.Decorator
@@ -1465,8 +1415,7 @@
 '1'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
-'}'           Operator
-'.'           Operator
+'}.'          Operator
 'each'        Name.Variable
 ' '           Text.Whitespace
 'r'           Name.Variable
@@ -1477,8 +1426,7 @@
 ' '           Text.Whitespace
 'x'           Name.Decorator
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 'each'        Name.Variable
 ' '           Text.Whitespace
 'r'           Name.Variable
@@ -1505,8 +1453,7 @@
 ' '           Text.Whitespace
 'r'           Name.Variable
 ')'           Punctuation
-','           Operator
-'.'           Operator
+',.'          Operator
 'd'           Name.Variable
 '\n'          Text.Whitespace
 
@@ -1540,8 +1487,7 @@
 
 'if.'         Name.Label
 ' '           Text.Whitespace
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 ' '           Text.Whitespace
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -1644,8 +1590,7 @@
 '=.'          Operator
 ' '           Text.Whitespace
 '<'           Operator
-';'           Operator
-'.'           Operator
+';.'          Operator
 '_2'          Literal.Number.Integer
 ' '           Text.Whitespace
 'y'           Name.Decorator
@@ -1675,8 +1620,7 @@
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
 ' '           Text.Whitespace
-'"'           Operator
-'.'           Operator
+'".'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
 'ndx'         Name.Variable
@@ -1684,8 +1628,7 @@
 '1'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
-'}'           Operator
-'.'           Operator
+'}.'          Operator
 '&'           Operator
 '>'           Operator
 ' '           Text.Whitespace
@@ -1697,8 +1640,7 @@
 ' '           Text.Whitespace
 'ndx'         Name.Variable
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 'each'        Name.Variable
 ' '           Text.Whitespace
 'fls'         Name.Variable
@@ -1708,8 +1650,7 @@
 '=.'          Operator
 ' '           Text.Whitespace
 '<'           Operator
-';'           Operator
-'.'           Operator
+';.'          Operator
 '_2'          Literal.Number.Integer
 ' '           Text.Whitespace
 '&'           Operator
@@ -1751,12 +1692,10 @@
 '('           Punctuation
 'uname'       Name.Variable
 ' '           Text.Whitespace
-'-'           Operator
-':'           Operator
+'-:'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 '~'           Operator
 ' '           Text.Whitespace
 'i'           Name.Variable
@@ -1778,8 +1717,7 @@
 ' '           Text.Whitespace
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
-'~'           Operator
-':'           Operator
+'~:'          Operator
 ' '           Text.Whitespace
 '+'           Operator
 '/'           Operator
@@ -1794,11 +1732,9 @@
 ','           Operator
 '~'           Operator
 ' '           Text.Whitespace
-'}'           Operator
-':'           Operator
+'}:'          Operator
 '0'           Literal.Number.Integer
-'*'           Operator
-'.'           Operator
+'*.'          Operator
 'msk'         Name.Variable
 ' '           Text.Whitespace
 'end.'        Name.Label
@@ -1809,11 +1745,9 @@
 '#'           Operator
 ' '           Text.Whitespace
 'zps'         Name.Variable
-','           Operator
-'.'           Operator
+',.'          Operator
 'fls'         Name.Variable
-','           Operator
-'.'           Operator
+',.'          Operator
 'siz'         Name.Variable
 '\n'          Text.Whitespace
 
@@ -1826,23 +1760,19 @@
 '3 : 0'       Name.Function
 '\n'          Text.Whitespace
 
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 ' '           Text.Whitespace
 '_1'          Literal.Number.Integer
 ' '           Text.Whitespace
-'"'           Operator
-'.'           Operator
+'".'          Operator
 ' '           Text.Whitespace
-':'           Operator
-':'           Operator
+'::'          Operator
 ' '           Text.Whitespace
 '_1:'         Keyword.Constant
 ' '           Text.Whitespace
 'y'           Name.Decorator
 ' '           Text.Whitespace
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 ' '           Text.Whitespace
 'CRLF'        Name.Variable
 '\n'          Text.Whitespace
@@ -1858,18 +1788,15 @@
 
 '_1'          Literal.Number.Integer
 ' '           Text.Whitespace
-'"'           Operator
-'.'           Operator
+'".'          Operator
 ' '           Text.Whitespace
-':'           Operator
-':'           Operator
+'::'          Operator
 ' '           Text.Whitespace
 '_1:'         Keyword.Constant
 ' '           Text.Whitespace
 'y'           Name.Decorator
 ' '           Text.Whitespace
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 ' '           Text.Whitespace
 'CRLF'        Name.Variable
 '\n'          Text.Whitespace
@@ -1896,8 +1823,7 @@
 ' '           Text.Whitespace
 'y'           Name.Decorator
 ' '           Text.Whitespace
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 ' '           Text.Whitespace
 'CRLF'        Name.Variable
 '\n  '        Text.Whitespace
@@ -1906,8 +1832,7 @@
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
 ' '           Text.Whitespace
-'"'           Operator
-'.'           Operator
+'".'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String
 ' '           Literal.String
@@ -1934,8 +1859,7 @@
 
 '3'           Literal.Number.Integer
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 ' '           Text.Whitespace
 'y'           Name.Decorator
 '\n'          Text.Whitespace
@@ -1965,8 +1889,7 @@
 
 '3'           Literal.Number.Integer
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 '"'           Operator
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -1974,8 +1897,7 @@
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
 ' '           Text.Whitespace
-'"'           Operator
-'.'           Operator
+'".'          Operator
 ' '           Text.Whitespace
 's'           Name.Variable
 ' '           Text.Whitespace
@@ -2038,8 +1960,7 @@
 '('           Punctuation
 '4'           Literal.Number.Integer
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 '"'           Operator
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -2080,8 +2001,7 @@
 'each'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'{'           Operator
-':'           Operator
+'{:'          Operator
 '"'           Operator
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -2132,8 +2052,7 @@
 '('           Punctuation
 '2'           Literal.Number.Integer
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 '"'           Operator
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -2162,8 +2081,7 @@
 '3 : 0'       Name.Function
 '\n'          Text.Whitespace
 
-'}'           Operator
-'.'           Operator
+'}.'          Operator
 ' '           Text.Whitespace
 ';'           Operator
 ' '           Text.Whitespace
@@ -2177,13 +2095,11 @@
 'a'           Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 '~'           Operator
 ' '           Text.Whitespace
 '<'           Operator
-';'           Operator
-'.'           Operator
+';.'          Operator
 '_2'          Literal.Number.Integer
 ' '           Text.Whitespace
 'y'           Name.Decorator
@@ -2223,8 +2139,7 @@
 '('           Punctuation
 '4'           Literal.Number.Integer
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 '"'           Operator
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -2265,8 +2180,7 @@
 'each'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'{'           Operator
-':'           Operator
+'{:'          Operator
 '"'           Operator
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -2300,8 +2214,7 @@
 "'"           Literal.String
 ' '           Text.Whitespace
 '8'           Literal.Number.Integer
-'!'           Operator
-':'           Operator
+'!:'          Operator
 '2'           Literal.Number.Integer
 ' '           Text.Whitespace
 'y'           Name.Decorator
@@ -2348,8 +2261,7 @@
 'end.'        Name.Label
 '\n'          Text.Whitespace
 
-'}'           Operator
-'.'           Operator
+'}.'          Operator
 ' '           Text.Whitespace
 ';'           Operator
 ' '           Text.Whitespace
@@ -2360,8 +2272,7 @@
 ','           Operator
 'each'        Name.Variable
 ' '           Text.Whitespace
-'"'           Operator
-':'           Operator
+'":'          Operator
 ' '           Text.Whitespace
 'each'        Name.Variable
 ' '           Text.Whitespace
@@ -2417,8 +2328,7 @@
 '=.'          Operator
 ' '           Text.Whitespace
 '<'           Operator
-';'           Operator
-'.'           Operator
+';.'          Operator
 '_2'          Literal.Number.Integer
 ' '           Text.Whitespace
 'y'           Name.Decorator
@@ -2444,8 +2354,7 @@
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
 ' '           Text.Whitespace
-'"'           Operator
-'.'           Operator
+'".'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
 'ndx'         Name.Variable
@@ -2453,8 +2362,7 @@
 '1'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
-'}'           Operator
-'.'           Operator
+'}.'          Operator
 '&'           Operator
 '>'           Operator
 ' '           Text.Whitespace
@@ -2466,8 +2374,7 @@
 ' '           Text.Whitespace
 'ndx'         Name.Variable
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 'each'        Name.Variable
 ' '           Text.Whitespace
 'fls'         Name.Variable
@@ -2477,8 +2384,7 @@
 '=.'          Operator
 ' '           Text.Whitespace
 '<'           Operator
-';'           Operator
-'.'           Operator
+';.'          Operator
 '_2'          Literal.Number.Integer
 ' '           Text.Whitespace
 '&'           Operator
@@ -2498,11 +2404,9 @@
 '=.'          Operator
 ' '           Text.Whitespace
 'zps'         Name.Variable
-','           Operator
-'.'           Operator
+',.'          Operator
 'fls'         Name.Variable
-','           Operator
-'.'           Operator
+',.'          Operator
 '<'           Operator
 '&'           Operator
 '>'           Operator
@@ -2698,8 +2602,7 @@
 ' '           Text.Whitespace
 'zps'         Name.Variable
 ' '           Text.Whitespace
-'/'           Operator
-':'           Operator
+'/:'          Operator
 ' '           Text.Whitespace
 '3'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -2713,13 +2616,11 @@
 '=.'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
-'~'           Operator
-':'           Operator
+'~:'          Operator
 ' '           Text.Whitespace
 '3'           Literal.Number.Integer
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 '"'           Operator
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -2788,8 +2689,7 @@
 ' '           Text.Whitespace
 'zps'         Name.Variable
 ' '           Text.Whitespace
-'\\'          Operator
-':'           Operator
+'\\:'         Operator
 ' '           Text.Whitespace
 'exc'         Name.Variable
 '\n'          Text.Whitespace
@@ -2798,13 +2698,11 @@
 '=.'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
-'~'           Operator
-':'           Operator
+'~:'          Operator
 ' '           Text.Whitespace
 '3'           Literal.Number.Integer
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 '"'           Operator
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -2922,8 +2820,7 @@
 "'"           Literal.String
 ')'           Punctuation
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 'each'        Name.Variable
 ' '           Text.Whitespace
 'pfm'         Name.Variable
@@ -2932,8 +2829,7 @@
 'ndx'         Name.Variable
 '=.'          Operator
 ' '           Text.Whitespace
-'\\'          Operator
-':'           Operator
+'\\:'         Operator
 ' '           Text.Whitespace
 '#'           Operator
 ' '           Text.Whitespace
@@ -2950,17 +2846,13 @@
 '{'           Operator
 ' '           Text.Whitespace
 'nms'         Name.Variable
-','           Operator
-'.'           Operator
+',.'          Operator
 'pfm'         Name.Variable
-','           Operator
-'.'           Operator
+',.'          Operator
 'ver'         Name.Variable
-','           Operator
-'.'           Operator
+',.'          Operator
 'fls'         Name.Variable
-','           Operator
-'.'           Operator
+',.'          Operator
 'siz'         Name.Variable
 '\n'          Text.Whitespace
 
@@ -2977,8 +2869,7 @@
 ' '           Text.Whitespace
 'x'           Name.Decorator
 ' '           Text.Whitespace
-'-'           Operator
-':'           Operator
+'-:'          Operator
 ' '           Text.Whitespace
 'fread'       Name.Variable
 ' '           Text.Whitespace
@@ -3016,8 +2907,7 @@
 ' '           Text.Whitespace
 '_2'          Literal.Number.Integer
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 ' '           Text.Whitespace
 'y'           Name.Decorator
 ')'           Punctuation
@@ -3038,8 +2928,7 @@
 ' '           Text.Whitespace
 '_2'          Literal.Number.Integer
 ' '           Text.Whitespace
-'}'           Operator
-'.'           Operator
+'}.'          Operator
 ' '           Text.Whitespace
 'y'           Name.Decorator
 '\n'          Text.Whitespace
@@ -3051,12 +2940,10 @@
 '=:'          Operator
 ' '           Text.Whitespace
 '1'           Literal.Number.Integer
-'!'           Operator
-':'           Operator
+'!:'          Operator
 '5'           Literal.Number.Integer
 ' '           Text.Whitespace
-':'           Operator
-':'           Operator
+'::'          Operator
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
 ':'           Operator
@@ -3101,8 +2988,7 @@
 ' '           Text.Whitespace
 'y'           Name.Decorator
 ' '           Text.Whitespace
-'>'           Operator
-':'           Operator
+'>:'          Operator
 ' '           Text.Whitespace
 '1e3'         Literal.Number
 ' '           Text.Whitespace
@@ -3122,8 +3008,7 @@
 'do.'         Name.Label
 '\n  '        Text.Whitespace
 '('           Punctuation
-'"'           Operator
-':'           Operator
+'":'          Operator
 ' '           Text.Whitespace
 'y'           Name.Decorator
 ')'           Punctuation
@@ -3135,8 +3020,7 @@
 ','           Operator
 '('           Punctuation
 'y'           Name.Decorator
-'~'           Operator
-':'           Operator
+'~:'          Operator
 '1'           Literal.Number.Integer
 ')'           Punctuation
 '#'           Operator
@@ -3152,8 +3036,7 @@
 'do.'         Name.Label
 '\n  '        Text.Whitespace
 '('           Punctuation
-'"'           Operator
-':'           Operator
+'":'          Operator
 ' '           Text.Whitespace
 '0.'          Literal.Number.Float
 '1'           Literal.Number.Integer
@@ -3177,8 +3060,7 @@
 'do.'         Name.Label
 '\n  '        Text.Whitespace
 '('           Punctuation
-'"'           Operator
-':'           Operator
+'":'          Operator
 ' '           Text.Whitespace
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -3201,8 +3083,7 @@
 'do.'         Name.Label
 '\n  '        Text.Whitespace
 '('           Punctuation
-'"'           Operator
-':'           Operator
+'":'          Operator
 ' '           Text.Whitespace
 '0.'          Literal.Number.Float
 '1'           Literal.Number.Integer
@@ -3226,8 +3107,7 @@
 'do.'         Name.Label
 '\n  '        Text.Whitespace
 '('           Punctuation
-'"'           Operator
-':'           Operator
+'":'          Operator
 ' '           Text.Whitespace
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -3248,8 +3128,7 @@
 'do.'         Name.Label
 '\n  '        Text.Whitespace
 '('           Punctuation
-'"'           Operator
-':'           Operator
+'":'          Operator
 ' '           Text.Whitespace
 '0.'          Literal.Number.Float
 '1'           Literal.Number.Integer
@@ -3329,8 +3208,7 @@
 '=.'          Operator
 ' '           Text.Whitespace
 '1'           Literal.Number.Integer
-'!'           Operator
-':'           Operator
+'!:'          Operator
 '0'           Literal.Number.Integer
 ' '           Text.Whitespace
 'y'           Name.Decorator
@@ -3369,8 +3247,7 @@
 '-d'          Literal.String
 "'"           Literal.String
 ' '           Text.Whitespace
-'-'           Operator
-':'           Operator
+'-:'          Operator
 '"'           Operator
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -3404,8 +3281,7 @@
 'each'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 '"'           Operator
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -3445,15 +3321,13 @@
 "'"           Literal.String
 ' '           Text.Whitespace
 '1'           Literal.Number.Integer
-'!'           Operator
-':'           Operator
+'!:'          Operator
 '2'           Literal.Number.Integer
 ' '           Text.Whitespace
 'f'           Name.Variable
 '\n  '        Text.Whitespace
 '1'           Literal.Number.Integer
-'!'           Operator
-':'           Operator
+'!:'          Operator
 '55'          Literal.Number.Integer
 ' '           Text.Whitespace
 'f'           Name.Variable
@@ -3498,16 +3372,14 @@
 '('           Punctuation
 'toupper'     Name.Variable
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 ' '           Text.Whitespace
 'y'           Name.Decorator
 ')'           Punctuation
 ','           Operator
 'tolower'     Name.Variable
 ' '           Text.Whitespace
-'}'           Operator
-'.'           Operator
+'}.'          Operator
 ' '           Text.Whitespace
 'y'           Name.Decorator
 '\n'          Text.Whitespace
@@ -3556,12 +3428,10 @@
 ' '           Text.Whitespace
 'IFIOS'       Name.Variable
 ' '           Text.Whitespace
-'+'           Operator
-'.'           Operator
+'+.'          Operator
 ' '           Text.Whitespace
 'UNAME'       Name.Variable
-'-'           Operator
-':'           Operator
+'-:'          Operator
 "'"           Literal.String
 'Android'     Literal.String
 "'"           Literal.String
@@ -3572,16 +3442,13 @@
 '=.'          Operator
 ' '           Text.Whitespace
 '_1'          Literal.Number.Integer
-'-'           Operator
-':'           Operator
+'-:'          Operator
 ' '           Text.Whitespace
 '2'           Literal.Number.Integer
-'!'           Operator
-':'           Operator
+'!:'          Operator
 '0'           Literal.Number.Integer
 ' '           Text.Whitespace
-':'           Operator
-':'           Operator
+'::'          Operator
 '_1:'         Keyword.Constant
 ' '           Text.Whitespace
 "'"           Literal.String
@@ -3592,8 +3459,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 'UNAME'       Name.Variable
-'-'           Operator
-':'           Operator
+'-:'          Operator
 "'"           Literal.String
 'Android'     Literal.String
 "'"           Literal.String
@@ -3604,11 +3470,9 @@
 "'"           Literal.String
 '/mnt/sdcard' Literal.String
 "'"           Literal.String
-'-'           Operator
-':'           Operator
+'-:'          Operator
 '2'           Literal.Number.Integer
-'!'           Operator
-':'           Operator
+'!:'          Operator
 '5'           Literal.Number.Integer
 "'"           Literal.String
 'EXTERNAL_STORAGE' Literal.String
@@ -3654,8 +3518,7 @@
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
-'-'           Operator
-':'           Operator
+'-:'          Operator
 ' '           Text.Whitespace
 'tar'         Name.Variable
 ' '           Text.Whitespace
@@ -3691,11 +3554,9 @@
 '('           Punctuation
 '('           Punctuation
 'IFIOS'       Name.Variable
-'+'           Operator
-':'           Operator
+'+:'          Operator
 'UNAME'       Name.Variable
-'-'           Operator
-':'           Operator
+'-:'          Operator
 "'"           Literal.String
 'Android'     Literal.String
 "'"           Literal.String
@@ -3706,12 +3567,10 @@
 "'"           Literal.String
 'Darwin'      Literal.String
 "'"           Literal.String
-'-'           Operator
-':'           Operator
+'-:'          Operator
 'UNAME'       Name.Variable
 ')'           Punctuation
-'{'           Operator
-':'           Operator
+'{:'          Operator
 ':'           Operator
 "'"           Literal.String
 '--no-same-owner --no-same-permissions' Literal.String
@@ -3741,37 +3600,31 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '0'           Literal.Number.Integer
-'~'           Operator
-':'           Operator
+'~:'          Operator
 'FHS'         Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
-'*'           Operator
-'.'           Operator
+'*.'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
 "'"           Literal.String
 'root'        Literal.String
 "'"           Literal.String
-'-'           Operator
-':'           Operator
+'-:'          Operator
 '2'           Literal.Number.Integer
-'!'           Operator
-':'           Operator
+'!:'          Operator
 '5'           Literal.Number.Integer
 "'"           Literal.String
 'USER'        Literal.String
 "'"           Literal.String
 ')'           Punctuation
 ' '           Text.Whitespace
-'+'           Operator
-'.'           Operator
+'+.'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
 '<'           Operator
 '2'           Literal.Number.Integer
-'!'           Operator
-':'           Operator
+'!:'          Operator
 '5'           Literal.Number.Integer
 "'"           Literal.String
 'HOME'        Literal.String
@@ -3803,8 +3656,7 @@
 '\n    '      Text.Whitespace
 'shellcmd'    Name.Variable
 ' '           Text.Whitespace
-':'           Operator
-':'           Operator
+'::'          Operator
 '0'           Literal.Number.Integer
 ':'           Operator
 ' '           Text.Whitespace
@@ -3820,8 +3672,7 @@
 '\n    '      Text.Whitespace
 'shellcmd'    Name.Variable
 ' '           Text.Whitespace
-':'           Operator
-':'           Operator
+'::'          Operator
 '0'           Literal.Number.Integer
 ':'           Operator
 ' '           Text.Whitespace
@@ -3846,8 +3697,7 @@
 '('           Punctuation
 '_2'          Literal.Number.Integer
 '&'           Operator
-'}'           Operator
-'.'           Operator
+'}.'          Operator
 ' '           Text.Whitespace
 ','           Operator
 ' '           Text.Whitespace
@@ -3855,14 +3705,12 @@
 '/'           Literal.String
 "'"           Literal.String
 ' '           Text.Whitespace
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 '~'           Operator
 ' '           Text.Whitespace
 '_2'          Literal.Number.Integer
 '&'           Operator
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 ')'           Punctuation
 ' '           Text.Whitespace
 'dir'         Name.Variable
@@ -4057,8 +3905,7 @@
 '#'           Operator
 ' '           Text.Whitespace
 '1'           Literal.Number.Integer
-'!'           Operator
-':'           Operator
+'!:'          Operator
 '0'           Literal.Number.Integer
 ' '           Text.Whitespace
 'd'           Name.Variable
@@ -4075,12 +3922,10 @@
 'if.'         Name.Label
 ' '           Text.Whitespace
 '1'           Literal.Number.Integer
-'!'           Operator
-':'           Operator
+'!:'          Operator
 '5'           Literal.Number.Integer
 ' '           Text.Whitespace
-':'           Operator
-':'           Operator
+'::'          Operator
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
 ':'           Operator
@@ -4244,8 +4089,7 @@
 ' '           Text.Whitespace
 'REV'         Name.Variable
 ' '           Text.Whitespace
-'>'           Operator
-':'           Operator
+'>:'          Operator
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -4313,8 +4157,7 @@
 ' '           Text.Whitespace
 'REV'         Name.Variable
 ' '           Text.Whitespace
-'>'           Operator
-':'           Operator
+'>:'          Operator
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -4479,8 +4322,7 @@
 ' '           Text.Whitespace
 'msk'         Name.Variable
 ' '           Text.Whitespace
-'*'           Operator
-'.'           Operator
+'*.'          Operator
 ' '           Text.Whitespace
 'ups'         Name.Variable
 '\n'          Text.Whitespace
@@ -4488,8 +4330,7 @@
 'msk'         Name.Variable
 '=.'          Operator
 ' '           Text.Whitespace
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 ' '           Text.Whitespace
 'msk'         Name.Variable
 '\n'          Text.Whitespace
@@ -4501,8 +4342,7 @@
 '/'           Operator
 'msk'         Name.Variable
 ' '           Text.Whitespace
-'*'           Operator
-'.'           Operator
+'*.'          Operator
 ' '           Text.Whitespace
 'pkgnew'      Name.Variable
 "'"           Literal.String
@@ -4516,8 +4356,7 @@
 '/'           Operator
 'msk'         Name.Variable
 ' '           Text.Whitespace
-'*'           Operator
-'.'           Operator
+'*.'          Operator
 ' '           Text.Whitespace
 'pkgups'      Name.Variable
 "'"           Literal.String
@@ -4599,8 +4438,7 @@
 "'"           Literal.String
 ','           Operator
 '('           Punctuation
-'"'           Operator
-':'           Operator
+'":'          Operator
 'addupm'      Name.Variable
 ')'           Punctuation
 ','           Operator
@@ -4624,8 +4462,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'<'           Operator
-':'           Operator
+'<:'          Operator
 '#'           Operator
 'PKGDATA'     Name.Variable
 ' '           Text.Whitespace
@@ -4670,8 +4507,7 @@
 "'"           Literal.String
 ','           Operator
 '('           Punctuation
-'"'           Operator
-':'           Operator
+'":'          Operator
 'addnim'      Name.Variable
 ')'           Punctuation
 ','           Operator
@@ -4692,8 +4528,7 @@
 '=.'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
-'"'           Operator
-':'           Operator
+'":'          Operator
 'addupm'      Name.Variable
 ')'           Punctuation
 ','           Operator
@@ -4722,8 +4557,7 @@
 'j'           Name.Variable
 ','           Operator
 '('           Punctuation
-'"'           Operator
-':'           Operator
+'":'          Operator
 'addnim'      Name.Variable
 ')'           Punctuation
 ','           Operator
@@ -4796,12 +4630,10 @@
 'txt'         Name.Variable
 '=.'          Operator
 ' '           Text.Whitespace
-'"'           Operator
-':'           Operator
+'":'          Operator
 ' '           Text.Whitespace
 '6'           Literal.Number.Integer
-'!'           Operator
-':'           Operator
+'!:'          Operator
 '0'           Literal.Number.Integer
 ' '           Text.Whitespace
 "'"           Literal.String
@@ -4832,8 +4664,7 @@
 ' '           Text.Whitespace
 '_1'          Literal.Number.Integer
 ' '           Text.Whitespace
-'-'           Operator
-':'           Operator
+'-:'          Operator
 ' '           Text.Whitespace
 'LASTUPD'     Name.Variable
 ' '           Text.Whitespace
@@ -4990,12 +4821,10 @@
 'res'         Name.Variable
 '=.'          Operator
 ' '           Text.Whitespace
-'~'           Operator
-'.'           Operator
+'~.'          Operator
 ' '           Text.Whitespace
 '<'           Operator
-';'           Operator
-'.'           Operator
+';.'          Operator
 '_1'          Literal.Number.Integer
 ' '           Text.Whitespace
 ';'           Operator
@@ -5023,12 +4852,10 @@
 
 'whilst.'     Name.Label
 ' '           Text.Whitespace
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 ' '           Text.Whitespace
 'res'         Name.Variable
-'-'           Operator
-':'           Operator
+'-:'          Operator
 'old'         Name.Variable
 ' '           Text.Whitespace
 'do.'         Name.Label
@@ -5041,15 +4868,13 @@
 'res'         Name.Variable
 '=.'          Operator
 ' '           Text.Whitespace
-'~'           Operator
-'.'           Operator
+'~.'          Operator
 ' '           Text.Whitespace
 'res'         Name.Variable
 ','           Operator
 ' '           Text.Whitespace
 '<'           Operator
-';'           Operator
-'.'           Operator
+';.'          Operator
 '_1'          Literal.Number.Integer
 ' '           Text.Whitespace
 ';'           Operator
@@ -5078,23 +4903,20 @@
 'end.'        Name.Label
 '\n'          Text.Whitespace
 
-'~'           Operator
-'.'           Operator
+'~.'          Operator
 ' '           Text.Whitespace
 'y'           Name.Decorator
 ','           Operator
 ' '           Text.Whitespace
 'res'         Name.Variable
 ' '           Text.Whitespace
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 ' '           Text.Whitespace
 'a'           Name.Variable
 ':'           Operator
 ','           Operator
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 '"'           Operator
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -5117,8 +4939,7 @@
 ' '           Text.Whitespace
 '2'           Literal.Number.Integer
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
 'boxxopen'    Name.Variable
@@ -5138,14 +4959,11 @@
 '#'           Operator
 '~'           Operator
 ' '           Text.Whitespace
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 ' '           Text.Whitespace
-'+'           Operator
-'.'           Operator
+'+.'          Operator
 '/'           Operator
-'\\'          Operator
-'.'           Operator
+'\\.'         Operator
 ' '           Text.Whitespace
 'f'           Name.Variable
 ' '           Text.Whitespace
@@ -5182,10 +5000,8 @@
 't'           Name.Variable
 '=.'          Operator
 ' '           Text.Whitespace
-'"'           Operator
-':'           Operator
-'{'           Operator
-'.'           Operator
+'":'          Operator
+'{.'          Operator
 't'           Name.Variable
 ','           Operator
 '3'           Literal.Number.Integer
@@ -5242,8 +5058,7 @@
 "'"           Literal.String
 ';'           Operator
 '('           Punctuation
-'"'           Operator
-':'           Operator
+'":'          Operator
 'TIMEOUT'     Name.Variable
 ')'           Punctuation
 ';'           Operator
@@ -5258,12 +5073,10 @@
 ' '           Text.Whitespace
 'IFIOS'       Name.Variable
 ' '           Text.Whitespace
-'+'           Operator
-'.'           Operator
+'+.'          Operator
 ' '           Text.Whitespace
 'UNAME'       Name.Variable
-'-'           Operator
-':'           Operator
+'-:'          Operator
 "'"           Literal.String
 'Android'     Literal.String
 "'"           Literal.String
@@ -5277,12 +5090,10 @@
 "'"           Literal.String
 '\n  '        Text.Whitespace
 '1'           Literal.Number.Integer
-'!'           Operator
-':'           Operator
+'!:'          Operator
 '55'          Literal.Number.Integer
 ' '           Text.Whitespace
-':'           Operator
-':'           Operator
+'::'          Operator
 '0'           Literal.Number.Integer
 ':'           Operator
 ' '           Text.Whitespace
@@ -5323,8 +5134,7 @@
 'if.'         Name.Label
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
-'~'           Operator
-':'           Operator
+'~:'          Operator
 'rc'          Name.Variable
 ' '           Text.Whitespace
 'do.'         Name.Label
@@ -5351,8 +5161,7 @@
 'if.'         Name.Label
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
-'~'           Operator
-':'           Operator
+'~:'          Operator
 'rc'          Name.Variable
 ' '           Text.Whitespace
 'do.'         Name.Label
@@ -5389,8 +5198,7 @@
 'if.'         Name.Label
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
-'~'           Operator
-':'           Operator
+'~:'          Operator
 'rc'          Name.Variable
 ' '           Text.Whitespace
 'do.'         Name.Label
@@ -5407,8 +5215,7 @@
 '='           Operator
 'rc'          Name.Variable
 ')'           Punctuation
-'*'           Operator
-'.'           Operator
+'*.'          Operator
 '('           Punctuation
 '*'           Operator
 '#'           Operator
@@ -5450,8 +5257,7 @@
 'if.'         Name.Label
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
-'~'           Operator
-':'           Operator
+'~:'          Operator
 'rc'          Name.Variable
 ' '           Text.Whitespace
 'do.'         Name.Label
@@ -5465,8 +5271,7 @@
 ' '           Text.Whitespace
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 '@'           Operator
 'e'           Name.Variable
 '.'           Operator
@@ -5480,8 +5285,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '20'          Literal.Number.Integer
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 'pp'          Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -5498,8 +5302,7 @@
 '=.'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 '~'           Operator
 ' '           Text.Whitespace
 'i'           Name.Variable
@@ -5529,8 +5332,7 @@
 '.'           Operator
 ' '           Text.Whitespace
 '500'         Literal.Number.Integer
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 'pp'          Name.Variable
 ' '           Text.Whitespace
 'do.'         Name.Label
@@ -5555,8 +5357,7 @@
 '.'           Operator
 ' '           Text.Whitespace
 '500'         Literal.Number.Integer
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 'pp'          Name.Variable
 ' '           Text.Whitespace
 'do.'         Name.Label
@@ -5589,18 +5390,15 @@
 '('           Punctuation
 'p2'          Name.Variable
 '+'           Operator
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 'p1'          Name.Variable
 ')'           Punctuation
-'}'           Operator
-'.'           Operator
+'}.'          Operator
 'pp'          Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
 '1'           Literal.Number.Integer
-'!'           Operator
-':'           Operator
+'!:'          Operator
 '2'           Literal.Number.Integer
 ' '           Text.Whitespace
 '<'           Operator
@@ -5611,8 +5409,7 @@
 'if.'         Name.Label
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
-'~'           Operator
-':'           Operator
+'~:'          Operator
 'rc'          Name.Variable
 ' '           Text.Whitespace
 'do.'         Name.Label
@@ -5659,13 +5456,11 @@
 ' '           Text.Whitespace
 'fail'        Name.Variable
 ' '           Text.Whitespace
-'+'           Operator
-'.'           Operator
+'+.'          Operator
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
 ' '           Text.Whitespace
-'>'           Operator
-':'           Operator
+'>:'          Operator
 ' '           Text.Whitespace
 'fsize'       Name.Variable
 ' '           Text.Whitespace
@@ -5676,8 +5471,7 @@
 'if.'         Name.Label
 ' '           Text.Whitespace
 '_1'          Literal.Number.Integer
-'-'           Operator
-':'           Operator
+'-:'          Operator
 'msg'         Name.Variable
 '=.'          Operator
 ' '           Text.Whitespace
@@ -5866,8 +5660,7 @@
 "'"           Literal.String
 ','           Operator
 '('           Punctuation
-'"'           Operator
-':'           Operator
+'":'          Operator
 'num'         Name.Variable
 ')'           Punctuation
 ','           Operator
@@ -5951,8 +5744,7 @@
 '\n  '        Text.Whitespace
 'if.'         Name.Label
 ' '           Text.Whitespace
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 ' '           Text.Whitespace
 'init_console' Name.Variable
 ' '           Text.Whitespace
@@ -5980,8 +5772,7 @@
 ' '           Text.Whitespace
 'pkgs'        Name.Variable
 ' '           Text.Whitespace
-'-'           Operator
-':'           Operator
+'-:'          Operator
 ' '           Text.Whitespace
 ','           Operator
 '<'           Operator
@@ -6018,8 +5809,7 @@
 '['           Operator
 ')'           Punctuation
 ' '           Text.Whitespace
-'~'           Operator
-'.'           Operator
+'~.'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
 '<'           Operator
@@ -6033,8 +5823,7 @@
 '('           Punctuation
 'pkgnew'      Name.Variable
 ' '           Text.Whitespace
-'+'           Operator
-'.'           Operator
+'+.'          Operator
 ' '           Text.Whitespace
 'pkgups'      Name.Variable
 ')'           Punctuation
@@ -6057,8 +5846,7 @@
 ' '           Text.Whitespace
 'pkgs'        Name.Variable
 ' '           Text.Whitespace
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 ' '           Text.Whitespace
 'Ignore'      Name.Variable
 '\n  '        Text.Whitespace
@@ -6107,8 +5895,7 @@
 "'"           Literal.String
 ','           Operator
 '('           Punctuation
-'"'           Operator
-':'           Operator
+'":'          Operator
 'num'         Name.Variable
 ')'           Punctuation
 ','           Operator
@@ -6160,8 +5947,7 @@
 '\n  '        Text.Whitespace
 'if.'         Name.Label
 ' '           Text.Whitespace
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 ' '           Text.Whitespace
 'init_console' Name.Variable
 ' '           Text.Whitespace
@@ -6194,13 +5980,11 @@
 'pkgs'        Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
-'+'           Operator
-'.'           Operator
+'+.'          Operator
 ' '           Text.Whitespace
 'pkgs'        Name.Variable
 ' '           Text.Whitespace
-'-'           Operator
-':'           Operator
+'-:'          Operator
 ' '           Text.Whitespace
 ','           Operator
 '<'           Operator
@@ -6268,8 +6052,7 @@
 'msk'         Name.Variable
 '=.'          Operator
 ' '           Text.Whitespace
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 ' '           Text.Whitespace
 'y'           Name.Decorator
 ' '           Text.Whitespace
@@ -6323,8 +6106,7 @@
 '=.'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 '"'           Operator
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -6444,8 +6226,7 @@
 'if.'         Name.Label
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
-'>'           Operator
-':'           Operator
+'>:'          Operator
 'fsize'       Name.Variable
 ' '           Text.Whitespace
 'jpath'       Name.Variable
@@ -6537,11 +6318,9 @@
 'y'           Name.Decorator
 ')'           Punctuation
 ' '           Text.Whitespace
-'~'           Operator
-':'           Operator
+'~:'          Operator
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 '"'           Operator
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -6552,8 +6331,7 @@
 '=.'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 '"'           Operator
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -6577,8 +6355,7 @@
 ' '           Text.Whitespace
 '2'           Literal.Number.Integer
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 ' '           Text.Whitespace
 'ndx'         Name.Variable
 ' '           Text.Whitespace
@@ -6615,12 +6392,10 @@
 '\n'          Text.Whitespace
 
 '0'           Literal.Number.Integer
-'!'           Operator
-':'           Operator
+'!:'          Operator
 '0'           Literal.Number.Integer
 ' '           Text.Whitespace
-':'           Operator
-':'           Operator
+'::'          Operator
 ' '           Text.Whitespace
 ']'           Operator
 ' '           Text.Whitespace
@@ -6698,12 +6473,10 @@
 'pfx'         Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
-'}'           Operator
-'.'           Operator
+'}.'          Operator
 'each'        Name.Variable
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 '"'           Operator
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -6718,12 +6491,10 @@
 '\n'          Text.Whitespace
 
 '0'           Literal.Number.Integer
-'!'           Operator
-':'           Operator
+'!:'          Operator
 '0'           Literal.Number.Integer
 ' '           Text.Whitespace
-':'           Operator
-':'           Operator
+'::'          Operator
 ']'           Operator
 ' '           Text.Whitespace
 '<'           Operator
@@ -6773,8 +6544,7 @@
 "'"           Literal.String
 ')'           Punctuation
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 ' '           Text.Whitespace
 'y'           Name.Decorator
 '\n'          Text.Whitespace
@@ -6803,14 +6573,12 @@
 ' '           Text.Whitespace
 'sort'        Name.Variable
 ' '           Text.Whitespace
-'~'           Operator
-'.'           Operator
+'~.'          Operator
 ' '           Text.Whitespace
 'new'         Name.Variable
 ','           Operator
 '<'           Operator
-';'           Operator
-'.'           Operator
+';.'          Operator
 '_2'          Literal.Number.Integer
 ' '           Text.Whitespace
 'ADDLABS'     Name.Variable
@@ -6862,8 +6630,7 @@
 ' '           Text.Whitespace
 'ndx'         Name.Variable
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 'each'        Name.Variable
 ' '           Text.Whitespace
 'txt'         Name.Variable
@@ -7028,8 +6795,7 @@
 '\n  '        Text.Whitespace
 'if.'         Name.Label
 ' '           Text.Whitespace
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 ' '           Text.Whitespace
 'init_console' Name.Variable
 ' '           Text.Whitespace
@@ -7116,8 +6882,7 @@
 ' '           Text.Whitespace
 'pkgs'        Name.Variable
 ' '           Text.Whitespace
-'-'           Operator
-':'           Operator
+'-:'          Operator
 ' '           Text.Whitespace
 ','           Operator
 '<'           Operator
@@ -7182,8 +6947,7 @@
 ')'           Punctuation
 ','           Operator
 ' '           Text.Whitespace
-'&'           Operator
-'.'           Operator
+'&.'          Operator
 '>'           Operator
 ' '           Text.Whitespace
 'msk'         Name.Variable
@@ -7199,8 +6963,7 @@
 'PKGDATA'     Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
-','           Operator
-'.'           Operator
+',.'          Operator
 ' '           Text.Whitespace
 'res'         Name.Variable
 '\n      '    Text.Whitespace
@@ -7220,8 +6983,7 @@
 '&'           Operator
 'foldtext'    Name.Variable
 ')'           Punctuation
-'&'           Operator
-'.'           Operator
+'&.'          Operator
 '>'           Operator
 ' '           Text.Whitespace
 'res'         Name.Variable
@@ -7245,8 +7007,7 @@
 'y'           Name.Decorator
 ')'           Punctuation
 ' '           Text.Whitespace
-'{'           Operator
-':'           Operator
+'{:'          Operator
 ':'           Operator
 ' '           Text.Whitespace
 '('           Punctuation
@@ -7272,8 +7033,7 @@
 '=.'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 '@'           Operator
 'pkgnew'      Name.Variable
 ' '           Text.Whitespace
@@ -7307,8 +7067,7 @@
 'y'           Name.Decorator
 ')'           Punctuation
 ' '           Text.Whitespace
-'{'           Operator
-':'           Operator
+'{:'          Operator
 ':'           Operator
 ' '           Text.Whitespace
 '('           Punctuation
@@ -7376,8 +7135,7 @@
 'y'           Name.Decorator
 ')'           Punctuation
 ' '           Text.Whitespace
-'{'           Operator
-':'           Operator
+'{:'          Operator
 ':'           Operator
 ' '           Text.Whitespace
 '('           Punctuation
@@ -7459,8 +7217,7 @@
 '\n  '        Text.Whitespace
 'if.'         Name.Label
 ' '           Text.Whitespace
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 ' '           Text.Whitespace
 'init_console' Name.Variable
 ' '           Text.Whitespace
@@ -7499,8 +7256,7 @@
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 '@'           Operator
 'pkgnew'      Name.Variable
 ' '           Text.Whitespace
@@ -7522,8 +7278,7 @@
 ' '           Text.Whitespace
 'pkgs'        Name.Variable
 ' '           Text.Whitespace
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 ' '           Text.Whitespace
 '<'           Operator
 'BASELIB'     Name.Variable
@@ -7555,8 +7310,7 @@
 ')'           Punctuation
 ' '           Text.Whitespace
 ','           Operator
-'&'           Operator
-'.'           Operator
+'&.'          Operator
 '>'           Operator
 ' '           Text.Whitespace
 '('           Punctuation
@@ -7564,8 +7318,7 @@
 ')'           Punctuation
 ' '           Text.Whitespace
 ','           Operator
-'&'           Operator
-'.'           Operator
+'&.'          Operator
 '>'           Operator
 ' '           Text.Whitespace
 '<'           Operator
@@ -7577,14 +7330,12 @@
 ','           Operator
 '('           Punctuation
 'x'           Name.Decorator
-'-'           Operator
-':'           Operator
+'-:'          Operator
 "'"           Literal.String
 'history'     Literal.String
 "'"           Literal.String
 ')'           Punctuation
-'{'           Operator
-':'           Operator
+'{:'          Operator
 ':'           Operator
 "'"           Literal.String
 '.ijs'        Literal.String
@@ -7610,8 +7361,7 @@
 '_1'          Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
-'~'           Operator
-':'           Operator
+'~:'          Operator
 ' '           Text.Whitespace
 'res'         Name.Variable
 '=.'          Operator
@@ -7620,8 +7370,7 @@
 '@'           Operator
 'jpath'       Name.Variable
 ' '           Text.Whitespace
-'&'           Operator
-'.'           Operator
+'&.'          Operator
 '>'           Operator
 ' '           Text.Whitespace
 'fn'          Name.Variable
@@ -7646,8 +7395,7 @@
 ')'           Punctuation
 ','           Operator
 ' '           Text.Whitespace
-'&'           Operator
-'.'           Operator
+'&.'          Operator
 '>'           Operator
 ' '           Text.Whitespace
 'msk'         Name.Variable
@@ -7655,8 +7403,7 @@
 'pkgs'        Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
-','           Operator
-'.'           Operator
+',.'          Operator
 ' '           Text.Whitespace
 'res'         Name.Variable
 '\n    '      Text.Whitespace
@@ -7686,8 +7433,7 @@
 '\n  '        Text.Whitespace
 'if.'         Name.Label
 ' '           Text.Whitespace
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 ' '           Text.Whitespace
 'init_console' Name.Variable
 ' '           Text.Whitespace
@@ -7715,8 +7461,7 @@
 ' '           Text.Whitespace
 'pkgs'        Name.Variable
 ' '           Text.Whitespace
-'-'           Operator
-':'           Operator
+'-:'          Operator
 ' '           Text.Whitespace
 ','           Operator
 '<'           Operator
@@ -7754,8 +7499,7 @@
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 '@'           Operator
 'pkgnew'      Name.Variable
 ' '           Text.Whitespace
@@ -7777,8 +7521,7 @@
 ' '           Text.Whitespace
 'pkgs'        Name.Variable
 ' '           Text.Whitespace
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 ' '           Text.Whitespace
 '<'           Operator
 'BASELIB'     Name.Variable
@@ -7821,8 +7564,7 @@
 "'"           Literal.String
 ','           Operator
 '('           Punctuation
-'"'           Operator
-':'           Operator
+'":'          Operator
 'num'         Name.Variable
 ')'           Punctuation
 ','           Operator
@@ -7910,11 +7652,9 @@
 'dirtree'     Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
-'*'           Operator
-'.'           Operator
+'*.'          Operator
 ' '           Text.Whitespace
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 '@'           Operator
 'deltree'     Name.Variable
 ')'           Punctuation
@@ -7934,8 +7674,7 @@
 'nd'          Name.Variable
 '=.'          Operator
 ' '           Text.Whitespace
-'<'           Operator
-':'           Operator
+'<:'          Operator
 ' '           Text.Whitespace
 '#'           Operator
 ' '           Text.Whitespace
@@ -7980,8 +7719,7 @@
 '=.'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
-'"'           Operator
-':'           Operator
+'":'          Operator
 'nd'          Name.Variable
 ')'           Punctuation
 ','           Operator
@@ -7990,8 +7728,7 @@
 "'"           Literal.String
 ','           Operator
 '('           Punctuation
-'"'           Operator
-':'           Operator
+'":'          Operator
 'nf'          Name.Variable
 ')'           Punctuation
 ','           Operator
@@ -8069,11 +7806,9 @@
 'y'           Name.Decorator
 ')'           Punctuation
 ' '           Text.Whitespace
-'~'           Operator
-':'           Operator
+'~:'          Operator
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 '"'           Operator
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -8105,12 +7840,10 @@
 "'"           Literal.String
 '\n  '        Text.Whitespace
 '0'           Literal.Number.Integer
-'!'           Operator
-':'           Operator
+'!:'          Operator
 '0'           Literal.Number.Integer
 ' '           Text.Whitespace
-':'           Operator
-':'           Operator
+'::'          Operator
 ' '           Text.Whitespace
 ']'           Operator
 ' '           Text.Whitespace
@@ -8139,8 +7872,7 @@
 '=.'          Operator
 ' '           Text.Whitespace
 '<'           Operator
-';'           Operator
-'.'           Operator
+';.'          Operator
 '_2'          Literal.Number.Integer
 ' '           Text.Whitespace
 'ADDLABS'     Name.Variable
@@ -8160,16 +7892,14 @@
 'y'           Name.Decorator
 ')'           Punctuation
 ' '           Text.Whitespace
-'~'           Operator
-':'           Operator
+'~:'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
 '#'           Operator
 'y'           Name.Decorator
 ')'           Punctuation
 '&'           Operator
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 ' '           Text.Whitespace
 'each'        Name.Variable
 ' '           Text.Whitespace
@@ -8259,8 +7989,7 @@
 ' '           Text.Whitespace
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
-'>'           Operator
-'.'           Operator
+'>.'          Operator
 ' '           Text.Whitespace
 'fixver'      Name.Variable
 ' '           Text.Whitespace
@@ -8402,8 +8131,7 @@
 ' '           Text.Whitespace
 'LF'          Name.Variable
 ' '           Text.Whitespace
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 '~'           Operator
 ' '           Text.Whitespace
 'freads'      Name.Variable
@@ -8413,8 +8141,7 @@
 
 'if.'         Name.Label
 ' '           Text.Whitespace
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
 '<'           Operator
@@ -8618,8 +8345,7 @@
 ' '           Text.Whitespace
 'mft'         Name.Variable
 ' '           Text.Whitespace
-'-'           Operator
-':'           Operator
+'-:'          Operator
 ' '           Text.Whitespace
 '_1'          Literal.Number.Integer
 ' '           Text.Whitespace
@@ -8636,8 +8362,7 @@
 "'"           Literal.String
 '\n  '        Text.Whitespace
 '0'           Literal.Number.Integer
-'!'           Operator
-':'           Operator
+'!:'          Operator
 '100'         Literal.Number.Integer
 ' '           Text.Whitespace
 'mft'         Name.Variable
@@ -8654,16 +8379,14 @@
 'n'           Name.Decorator
 '=.'          Operator
 ' '           Text.Whitespace
-'}'           Operator
-':'           Operator
+'}:'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
 '#'           Operator
 'p'           Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
-'}'           Operator
-'.'           Operator
+'}.'          Operator
 ' '           Text.Whitespace
 '>'           Operator
 'd'           Name.Variable
@@ -8730,12 +8453,10 @@
 'p'           Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
-'}'           Operator
-'.'           Operator
+'}.'          Operator
 'each'        Name.Variable
 ' '           Text.Whitespace
-'}'           Operator
-':'           Operator
+'}:'          Operator
 ' '           Text.Whitespace
 'each'        Name.Variable
 ' '           Text.Whitespace
@@ -8806,8 +8527,7 @@
 
 'if.'         Name.Label
 ' '           Text.Whitespace
-'*'           Operator
-'.'           Operator
+'*.'          Operator
 '/'           Operator
 ' '           Text.Whitespace
 'CFGFILES'    Name.Variable
@@ -8815,16 +8535,14 @@
 'e'           Name.Variable
 '.'           Operator
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 '"'           Operator
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
 '['           Operator
 ' '           Text.Whitespace
 '1'           Literal.Number.Integer
-'!'           Operator
-':'           Operator
+'!:'          Operator
 '0'           Literal.Number.Integer
 ' '           Text.Whitespace
 'ADDCFG'      Name.Variable
@@ -8879,8 +8597,7 @@
 '\n  '        Text.Whitespace
 'if.'         Name.Label
 ' '           Text.Whitespace
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 ' '           Text.Whitespace
 'init_console' Name.Variable
 ' '           Text.Whitespace
@@ -8997,8 +8714,7 @@
 'YY'          Literal.String
 "'"           Literal.String
 ')'           Punctuation
-','           Operator
-'.'           Operator
+',.'          Operator
 'old'         Name.Variable
 ';'           Operator
 'new'         Name.Variable
@@ -9123,8 +8839,7 @@
 ' '           Text.Whitespace
 'y'           Name.Decorator
 ')'           Punctuation
-'{'           Operator
-':'           Operator
+'{:'          Operator
 ':'           Operator
 ' '           Text.Whitespace
 'PKGDATA'     Name.Variable
@@ -9190,20 +8905,17 @@
 'dat'         Name.Variable
 '\n'          Text.Whitespace
 
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 '"'           Operator
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
-'/'           Operator
-':'           Operator
+'/:'          Operator
 '"'           Operator
 '2'           Literal.Number.Integer
 ' '           Text.Whitespace
 'srv'         Name.Variable
 ' '           Text.Whitespace
-','           Operator
-':'           Operator
+',:'          Operator
 '"'           Operator
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -9229,8 +8941,7 @@
 ' '           Text.Whitespace
 'y'           Name.Decorator
 ')'           Punctuation
-'{'           Operator
-':'           Operator
+'{:'          Operator
 ':'           Operator
 ' '           Text.Whitespace
 'PKGDATA'     Name.Variable
@@ -9296,14 +9007,12 @@
 ' '           Text.Whitespace
 '3 : 0'       Name.Function
 '\n  '        Text.Whitespace
-'+'           Operator
-'.'           Operator
+'+.'          Operator
 '/'           Operator
 '"'           Operator
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
-'+'           Operator
-'.'           Operator
+'+.'          Operator
 '/'           Operator
 ' '           Text.Whitespace
 'y'           Name.Decorator
@@ -9401,8 +9110,7 @@
 ' '           Text.Whitespace
 'DATAMASK'    Name.Variable
 ' '           Text.Whitespace
-'*'           Operator
-'.'           Operator
+'*.'          Operator
 ' '           Text.Whitespace
 'pkgnew'      Name.Variable
 "'"           Literal.String
@@ -9446,8 +9154,7 @@
 ' '           Text.Whitespace
 'DATAMASK'    Name.Variable
 ' '           Text.Whitespace
-'*'           Operator
-'.'           Operator
+'*.'          Operator
 ' '           Text.Whitespace
 'pkgups'      Name.Variable
 "'"           Literal.String
@@ -9523,8 +9230,7 @@
 ' '           Text.Whitespace
 '<'           Operator
 '('           Punctuation
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 'msk'         Name.Variable
 ')'           Punctuation
 '#'           Operator
@@ -9549,8 +9255,7 @@
 '~'           Operator
 ' '           Text.Whitespace
 '('           Punctuation
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 '"'           Operator
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -9560,8 +9265,7 @@
 'e'           Name.Variable
 '.'           Operator
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 '"'           Operator
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -9593,8 +9297,7 @@
 '=.'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 '"'           Operator
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -9604,8 +9307,7 @@
 'i'           Name.Variable
 '.'           Operator
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 '"'           Operator
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -9636,8 +9338,7 @@
 '=.'          Operator
 ' '           Text.Whitespace
 'dat'         Name.Variable
-','           Operator
-'.'           Operator
+',.'          Operator
 '<'           Operator
 "'"           Literal.String
 "'"           Literal.String
@@ -9730,8 +9431,7 @@
 '<'           Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
-','           Operator
-'.'           Operator
+',.'          Operator
 'dat'         Name.Variable
 '\n'          Text.Whitespace
 
@@ -9758,8 +9458,7 @@
 'nms'         Name.Variable
 '=.'          Operator
 ' '           Text.Whitespace
-'~'           Operator
-'.'           Operator
+'~.'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
 'nms'         Name.Variable
@@ -9774,8 +9473,7 @@
 "'"           Literal.String
 ')'           Punctuation
 ' '           Text.Whitespace
-'{'           Operator
-'.'           Operator
+'{.'          Operator
 'each'        Name.Variable
 ' '           Text.Whitespace
 'nms'         Name.Variable
@@ -9851,8 +9549,7 @@
 '\n    '      Text.Whitespace
 'if.'         Name.Label
 ' '           Text.Whitespace
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 ' '           Text.Whitespace
 'checkaccess' Name.Variable
 "'"           Literal.String
@@ -9876,8 +9573,7 @@
 '\n    '      Text.Whitespace
 'if.'         Name.Label
 ' '           Text.Whitespace
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 ' '           Text.Whitespace
 'checkaddonsdir' Name.Variable
 "'"           Literal.String
@@ -9924,8 +9620,7 @@
 ' '           Text.Whitespace
 'y'           Name.Decorator
 ' '           Text.Whitespace
-'-'           Operator
-':'           Operator
+'-:'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String
 'server'      Literal.String
@@ -10017,8 +9712,7 @@
 '\n  '        Text.Whitespace
 'case.'       Name.Label
 ' '           Text.Whitespace
-';'           Operator
-':'           Operator
+';:'          Operator
 "'"           Literal.String
 'show search showinstalled shownotinstalled showupgrade status' Literal.String
 "'"           Literal.String
@@ -10111,8 +9805,7 @@
 
 'if.'         Name.Label
 ' '           Text.Whitespace
-'-'           Operator
-'.'           Operator
+'-.'          Operator
 ' '           Text.Whitespace
 'checkaccess_jpacman_' Name.Variable
 ' '           Text.Whitespace
@@ -10167,14 +9860,12 @@
 ' '           Text.Whitespace
 '('           Punctuation
 'y'           Name.Decorator
-'-'           Operator
-':'           Operator
+'-:'          Operator
 "'"           Literal.String
 'angle'       Literal.String
 "'"           Literal.String
 ')'           Punctuation
-'{'           Operator
-':'           Operator
+'{:'          Operator
 ':'           Operator
 '0'           Literal.Number.Integer
 ';'           Operator
@@ -10200,8 +9891,7 @@
 "'"           Literal.String
 'Darwin'      Literal.String
 "'"           Literal.String
-'-'           Operator
-':'           Operator
+'-:'          Operator
 'UNAME'       Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -10275,8 +9965,7 @@
 "'"           Literal.String
 'Linux'       Literal.String
 "'"           Literal.String
-'-'           Operator
-':'           Operator
+'-:'          Operator
 'UNAME'       Name.Variable
 ' '           Text.Whitespace
 'do.'         Name.Label
@@ -10306,8 +9995,7 @@
 '('           Punctuation
 '('           Punctuation
 'y'           Name.Decorator
-'-'           Operator
-':'           Operator
+'-:'          Operator
 "'"           Literal.String
 'slim'        Literal.String
 "'"           Literal.String
@@ -10372,8 +10060,7 @@
 '('           Punctuation
 '('           Punctuation
 'y'           Name.Decorator
-'-'           Operator
-':'           Operator
+'-:'          Operator
 "'"           Literal.String
 'slim'        Literal.String
 "'"           Literal.String
@@ -10428,8 +10115,7 @@
 '('           Punctuation
 '('           Punctuation
 'y'           Name.Decorator
-'-'           Operator
-':'           Operator
+'-:'          Operator
 "'"           Literal.String
 'slim'        Literal.String
 "'"           Literal.String
@@ -10537,8 +10223,7 @@
 "'"           Literal.String
 'Linux'       Literal.String
 "'"           Literal.String
-'-'           Operator
-':'           Operator
+'-:'          Operator
 'UNAME'       Name.Variable
 ' '           Text.Whitespace
 'do.'         Name.Label
@@ -10547,8 +10232,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '0'           Literal.Number.Integer
-'~'           Operator
-':'           Operator
+'~:'          Operator
 'FHS'         Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -10675,28 +10359,23 @@
 ' '           Text.Whitespace
 '#'           Operator
 '1'           Literal.Number.Integer
-'!'           Operator
-':'           Operator
+'!:'          Operator
 '0'           Literal.Number.Integer
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
 '0'           Literal.Number.Integer
-'~'           Operator
-':'           Operator
+'~:'          Operator
 'FHS'         Name.Variable
 ')'           Punctuation
-'*'           Operator
-'.'           Operator
+'*.'          Operator
 "'"           Literal.String
 'Linux'       Literal.String
 "'"           Literal.String
-'-'           Operator
-':'           Operator
+'-:'          Operator
 'UNAME'       Name.Variable
 ')'           Punctuation
-'{'           Operator
-':'           Operator
+'{:'          Operator
 ':'           Operator
 '('           Punctuation
 'jpath'       Name.Variable
@@ -10747,21 +10426,17 @@
 '('           Punctuation
 '('           Punctuation
 '0'           Literal.Number.Integer
-'~'           Operator
-':'           Operator
+'~:'          Operator
 'FHS'         Name.Variable
 ')'           Punctuation
-'*'           Operator
-'.'           Operator
+'*.'          Operator
 "'"           Literal.String
 'Linux'       Literal.String
 "'"           Literal.String
-'-'           Operator
-':'           Operator
+'-:'          Operator
 'UNAME'       Name.Variable
 ')'           Punctuation
-'{'           Operator
-':'           Operator
+'{:'          Operator
 ':'           Operator
 '('           Punctuation
 'jpath'       Name.Variable
@@ -10789,8 +10464,7 @@
 "'"           Literal.String
 'Linux'       Literal.String
 "'"           Literal.String
-'-'           Operator
-':'           Operator
+'-:'          Operator
 'UNAME'       Name.Variable
 ' '           Text.Whitespace
 'do.'         Name.Label
@@ -10806,8 +10480,7 @@
 'jpath'       Name.Variable
 ' '           Text.Whitespace
 'IFWIN'       Name.Variable
-'{'           Operator
-':'           Operator
+'{:'          Operator
 ':'           Operator
 "'"           Literal.String
 '~install/Qt' Literal.String
@@ -10826,8 +10499,7 @@
 '#'           Operator
 'y'           Name.Decorator
 ')'           Punctuation
-'{'           Operator
-':'           Operator
+'{:'          Operator
 ':'           Operator
 '0'           Literal.Number.Integer
 ';'           Operator
@@ -10857,8 +10529,7 @@
 '('           Punctuation
 '('           Punctuation
 'y'           Name.Decorator
-'-'           Operator
-':'           Operator
+'-:'          Operator
 "'"           Literal.String
 'angle'       Literal.String
 "'"           Literal.String
@@ -10882,8 +10553,7 @@
 '('           Punctuation
 '('           Punctuation
 'y'           Name.Decorator
-'-'           Operator
-':'           Operator
+'-:'          Operator
 "'"           Literal.String
 'slim'        Literal.String
 "'"           Literal.String
@@ -10925,8 +10595,7 @@
 '('           Punctuation
 '('           Punctuation
 'y'           Name.Decorator
-'-'           Operator
-':'           Operator
+'-:'          Operator
 "'"           Literal.String
 'slim'        Literal.String
 "'"           Literal.String
@@ -10999,8 +10668,7 @@
 'jpath'       Name.Variable
 ' '           Text.Whitespace
 'IFWIN'       Name.Variable
-'{'           Operator
-':'           Operator
+'{:'          Operator
 ':'           Operator
 "'"           Literal.String
 '~install'    Literal.String
@@ -11059,8 +10727,7 @@
 ' '           Text.Whitespace
 '#'           Operator
 '1'           Literal.Number.Integer
-'!'           Operator
-':'           Operator
+'!:'          Operator
 '0'           Literal.Number.Integer
 ' '           Text.Whitespace
 'tgt'         Name.Variable
@@ -11098,8 +10765,7 @@
 'LF'          Name.Variable
 ','           Operator
 'IFWIN'       Name.Variable
-'{'           Operator
-':'           Operator
+'{:'          Operator
 ':'           Operator
 'tgt'         Name.Variable
 ';'           Operator
@@ -11168,21 +10834,17 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '<'           Operator
-'@'           Operator
-':'           Operator
+'@:'          Operator
 '>'           Operator
 '"'           Operator
 '1'           Literal.Number.Integer
 '@'           Operator
-'|'           Operator
-':'           Operator
-'^'           Operator
-':'           Operator
+'|:'          Operator
+'^:'          Operator
 '('           Punctuation
 '0'           Literal.Number.Integer
 ' '           Text.Whitespace
-'~'           Operator
-':'           Operator
+'~:'          Operator
 ' '           Text.Whitespace
 '#'           Operator
 ')'           Punctuation
