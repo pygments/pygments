@@ -332,7 +332,7 @@ class LuauLexer(RegexLexer):
             (r'else\b', Keyword.Reserved, '#pop'),
             (words((
                 'then', 'elseif',
-            ), suffix=r'\b'), Operator.Reserved, 'expression'),
+            ), suffix=r'\b'), Keyword.Reserved, 'expression'),
 
             default('#pop'),
         ],

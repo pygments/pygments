@@ -145,7 +145,7 @@ class CleanLexer(ExtendedRegexLexer):
             include('names'),
         ],
         'literals': [
-            (r'\'([^\'\\]|\\(x[\da-fA-F]+|\d+|.))\'', Literal.Char),
+            (r'\'([^\'\\]|\\(x[\da-fA-F]+|\d+|.))\'', String.Char),
             (r'[+~-]?0[0-7]+\b', Number.Oct),
             (r'[+~-]?\d+\.\d+(E[+-]?\d+)?', Number.Float),
             (r'[+~-]?\d+\b', Number.Integer),

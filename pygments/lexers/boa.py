@@ -84,7 +84,7 @@ class BoaLexer(RegexLexer):
             (reserved, Keyword.Reserved),
             (built_in_functions, Name.Function),
             (keywords, Keyword.Type),
-            (classes, Name.Classes),
+            (classes, Name.Class),
             (words(operators), Operator),
             (r'[][(),;{}\\.]', Punctuation),
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),

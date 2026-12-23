@@ -205,6 +205,9 @@ Version 2.22.0
 
 - Other fixed bugs:
 
+  * ASN.1, Boa, Clean, ColdFusion, Haxe, Janet, Luau, PostgreSQL EXPLAIN, Teal
+    and USD: Fix misspelled token types, such as ``Comment.Prepoc`` and
+    ``Keyword.Constants``, which were not highlighted as intended
   * RegexLexer: Make the lazy processing of the token definitions thread-safe,
     so that using a lexer class from several threads can no longer produce
     wrong token tables (#3346)

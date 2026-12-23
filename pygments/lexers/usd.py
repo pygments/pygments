@@ -57,7 +57,7 @@ class UsdLexer(RegexLexer):
                       Name.Keyword.Tokens, Whitespace, Operator)),
         ] +
         _keywords(KEYWORDS, Keyword.Tokens) +
-        _keywords(SPECIAL_NAMES, Name.Builtins) +
+        _keywords(SPECIAL_NAMES, Name.Builtin) +
         _keywords(COMMON_ATTRIBUTES, Name.Attribute) +
         [(r"\b\w+:[\w:]+\b", Name.Attribute)] +
         _keywords(OPERATORS, Operator) +  # more attributes

@@ -147,7 +147,7 @@ class Asn1Lexer(RegexLexer):
             (words(SINGLE_WORD_TYPES, suffix=r'\b'), Keyword.Type),
             # Other keywords:
             (r"EXPORTS\s+ALL\b", Keyword.Namespace),
-            (words(SINGLE_WORD_NAMESPACE_KEYWORDS, suffix=r'\b'), Operator.Namespace),
+            (words(SINGLE_WORD_NAMESPACE_KEYWORDS, suffix=r'\b'), Keyword.Namespace),
             (word_sequences(MULTI_WORDS_DECLARATIONS), Keyword.Declaration),
             (words(SINGLE_WORDS_DECLARATIONS, suffix=r'\b'), Keyword.Declaration),
             (words(OPERATOR_WORDS, suffix=r'\b'), Operator.Word),

@@ -559,7 +559,7 @@ class PostgresExplainLexer(RegexLexer):
         ],
         'sort': [
             (r':|kB', Punctuation),
-            (r'quicksort|top-N|heapsort|Average|Memory|Peak', Comment.Prepoc),
+            (r'quicksort|top-N|heapsort|Average|Memory|Peak', Comment.Preproc),
             (r'external|merge|Disk|sort', Name.Exception),
             (r'\d+', Number.Integer),
             (r' +', Whitespace),

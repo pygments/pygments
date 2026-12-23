@@ -3122,7 +3122,7 @@ class JanetLexer(RegexLexer):
             (r'@?[(\[{]|[)\]}]', Punctuation),
 
             # constants
-            (words(constants, suffix=_token_end), Keyword.Constants),
+            (words(constants, suffix=_token_end), Keyword.Constant),
 
             # keywords
             (rf'(:({_rest_char})+|:)', Name.Constant),
