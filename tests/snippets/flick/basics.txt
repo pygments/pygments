@@ -1,0 +1,259 @@
+---input---
+module Cathedral.Contract exposing (..)
+
+import Codec
+import Json
+
+/// A permission level for a Flick effect.
+untagged type PermissionLevel = Allow = "allow" | Ask = "ask" | Deny = "deny"
+ deriving Eq, Ord, Show, Schema
+
+type alias PolicyProfile = {
+ fs_read : PermissionLevel
+ shell : PermissionLevel
+ use_bwrap : Bool
+} deriving Schema
+
+default_policy : PolicyProfile
+let default_policy = {
+ fs_read = Allow
+ shell = Ask
+ use_bwrap = true
+}
+
+is_acp_provider : String -> Bool
+let is_acp_provider provider =
+ let trimmed = String.trim provider
+ String.length trimmed > 4 && String.ends_with "-acp" trimmed
+
+---tokens---
+'module'      Keyword
+' '           Text.Whitespace
+'Cathedral'   Keyword.Type
+'.'           Operator
+'Contract'    Keyword.Type
+' '           Text.Whitespace
+'exposing'    Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'..'          Operator
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'import'      Keyword
+' '           Text.Whitespace
+'Codec'       Keyword.Type
+'\n'          Text.Whitespace
+
+'import'      Keyword
+' '           Text.Whitespace
+'Json'        Keyword.Type
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'/// A permission level for a Flick effect.' Comment.Special
+'\n'          Text.Whitespace
+
+'untagged'    Keyword
+' '           Text.Whitespace
+'type'        Keyword
+' '           Text.Whitespace
+'PermissionLevel' Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'Allow'       Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"'           Literal.String
+'allow'       Literal.String
+'"'           Literal.String
+' '           Text.Whitespace
+'|'           Operator
+' '           Text.Whitespace
+'Ask'         Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"'           Literal.String
+'ask'         Literal.String
+'"'           Literal.String
+' '           Text.Whitespace
+'|'           Operator
+' '           Text.Whitespace
+'Deny'        Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"'           Literal.String
+'deny'        Literal.String
+'"'           Literal.String
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'deriving'    Keyword
+' '           Text.Whitespace
+'Eq'          Keyword.Type
+','           Operator
+' '           Text.Whitespace
+'Ord'         Keyword.Type
+','           Operator
+' '           Text.Whitespace
+'Show'        Keyword.Type
+','           Operator
+' '           Text.Whitespace
+'Schema'      Keyword.Type
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'type'        Keyword
+' '           Text.Whitespace
+'alias'       Name
+' '           Text.Whitespace
+'PolicyProfile' Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'fs_read'     Name
+' '           Text.Whitespace
+':'           Operator
+' '           Text.Whitespace
+'PermissionLevel' Keyword.Type
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'shell'       Name
+' '           Text.Whitespace
+':'           Operator
+' '           Text.Whitespace
+'PermissionLevel' Keyword.Type
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'use_bwrap'   Name
+' '           Text.Whitespace
+':'           Operator
+' '           Text.Whitespace
+'Bool'        Keyword.Type
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+' '           Text.Whitespace
+'deriving'    Keyword
+' '           Text.Whitespace
+'Schema'      Keyword.Type
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'default_policy' Name
+' '           Text.Whitespace
+':'           Operator
+' '           Text.Whitespace
+'PolicyProfile' Keyword.Type
+'\n'          Text.Whitespace
+
+'let'         Keyword
+' '           Text.Whitespace
+'default_policy' Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'fs_read'     Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'Allow'       Keyword.Type
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'shell'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'Ask'         Keyword.Type
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'use_bwrap'   Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'true'        Keyword.Constant
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'is_acp_provider' Name
+' '           Text.Whitespace
+':'           Operator
+' '           Text.Whitespace
+'String'      Keyword.Type
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'Bool'        Keyword.Type
+'\n'          Text.Whitespace
+
+'let'         Keyword
+' '           Text.Whitespace
+'is_acp_provider' Name
+' '           Text.Whitespace
+'provider'    Name
+' '           Text.Whitespace
+'='           Operator
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'let'         Keyword
+' '           Text.Whitespace
+'trimmed'     Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'String'      Keyword.Type
+'.'           Operator
+'trim'        Name.Attribute
+' '           Text.Whitespace
+'provider'    Name
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'String'      Keyword.Type
+'.'           Operator
+'length'      Name.Attribute
+' '           Text.Whitespace
+'trimmed'     Name
+' '           Text.Whitespace
+'>'           Operator
+' '           Text.Whitespace
+'4'           Literal.Number.Integer
+' '           Text.Whitespace
+'&&'          Operator
+' '           Text.Whitespace
+'String'      Keyword.Type
+'.'           Operator
+'ends_with'   Name.Attribute
+' '           Text.Whitespace
+'"'           Literal.String
+'-acp'        Literal.String
+'"'           Literal.String
+' '           Text.Whitespace
+'trimmed'     Name
+'\n'          Text.Whitespace
