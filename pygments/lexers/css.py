@@ -168,6 +168,14 @@ _all_units = _angle_units + _frequency_units + _length_units + \
     _resolution_units + _time_units
 
 
+# An escape is a backslash and up to six hex digits, which take one whitespace
+# character after them, or a backslash and any other character but a newline.
+# The alternatives must not overlap, otherwise a run of escapes backtracks.
+_escape = (r'\\(?:(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{1,5}(?![0-9a-fA-F]))\s?'
+           r'|[^\n0-9a-fA-F])')
+_ident_char = rf'(?:[\w-]|{_escape})'
+
+
 class CssLexer(RegexLexer):
     """
     For CSS (Cascading Style Sheets).
@@ -188,11 +196,11 @@ class CssLexer(RegexLexer):
             (r'\s+', Whitespace),
             (r'/\*[\s\S]*?\*/', Comment),
             (r'\{', Punctuation, 'content'),
-            (r'(\:{1,2})([\w-]+)', bygroups(Punctuation, Name.Decorator)),
-            (r'(\.)([\w-]+)', bygroups(Punctuation, Name.Class)),
-            (r'(\#)([\w-]+)', bygroups(Punctuation, Name.Namespace)),
-            (r'(@)([\w-]+)', bygroups(Punctuation, Keyword), 'atrule'),
-            (r'[\w-]+', Name.Tag),
+            (rf'(\:{{1,2}})({_ident_char}+)', bygroups(Punctuation, Name.Decorator)),
+            (rf'(\.)({_ident_char}+)', bygroups(Punctuation, Name.Class)),
+            (rf'(\#)({_ident_char}+)', bygroups(Punctuation, Name.Namespace)),
+            (rf'(@)({_ident_char}+)', bygroups(Punctuation, Keyword), 'atrule'),
+            (rf'{_ident_char}+', Name.Tag),
             (r'[~^*!%&$\[\]()<>|+=@:;,./?-]', Operator),
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
             (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
@@ -215,9 +223,9 @@ class CssLexer(RegexLexer):
             (words(_vendor_prefixes,), Keyword.Pseudo),
             (r'('+r'|'.join(_css_properties)+r')(\s*)(\:)',
              bygroups(Keyword, Whitespace, Punctuation), 'value-start'),
-            (r'([-]+[a-zA-Z_][\w-]*)(\s*)(\:)', bygroups(Name.Variable, Whitespace, Punctuation),
+            (rf'([-]+(?:[a-zA-Z_]|{_escape}){_ident_char}*)(\s*)(\:)', bygroups(Name.Variable, Whitespace, Punctuation),
              'value-start'),
-            (r'([a-zA-Z_][\w-]*)(\s*)(\:)', bygroups(Name, Whitespace, Punctuation),
+            (rf'((?:[a-zA-Z_]|{_escape}){_ident_char}*)(\s*)(\:)', bygroups(Name, Whitespace, Punctuation),
              'value-start'),
 
             (r'/\*[\s\S]*?\*/', Comment),
@@ -363,7 +371,7 @@ common_sass_tokens = {
         (r'\.', Name.Class, 'class'),
         (r'#\{', String.Interpol, 'interpolation'),
         (r'\#', Name.Namespace, 'id'),
-        (r'[\w-]+', Name.Tag),
+        (rf'{_ident_char}+', Name.Tag),
         (r'\$[\w-]+', Name.Variable),
         (r'&', Keyword),
         (r'[~^*!&\[\]()<>|+=@:;,./?-]', Operator),
@@ -390,19 +398,19 @@ common_sass_tokens = {
     ],
 
     'pseudo-class': [
-        (r'[\w-]+', Name.Decorator),
+        (rf'{_ident_char}+', Name.Decorator),
         (r'#\{', String.Interpol, 'interpolation'),
         default('#pop'),
     ],
 
     'class': [
-        (r'[\w-]+', Name.Class),
+        (rf'{_ident_char}+', Name.Class),
         (r'#\{', String.Interpol, 'interpolation'),
         default('#pop'),
     ],
 
     'id': [
-        (r'[\w-]+', Name.Namespace),
+        (rf'{_ident_char}+', Name.Namespace),
         (r'#\{', String.Interpol, 'interpolation'),
         default('#pop'),
     ],

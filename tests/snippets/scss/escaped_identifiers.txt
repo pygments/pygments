@@ -1,0 +1,101 @@
+---input---
+.a\.b { color: red; }
+.sm\:p-1:hover { color: red; }
+#id\.c { color: red; }
+.\31 0 { color: red; }
+.a\#{$i} { color: red; }
+.a#{$i}\.b { color: red; }
+
+---tokens---
+'.'           Name.Class
+'a\\.b'       Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'color'       Name.Tag
+':'           Name.Decorator
+' '           Text.Whitespace
+'red'         Name.Tag
+';'           Operator
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'.'           Name.Class
+'sm\\:p-1'    Name.Class
+':'           Name.Decorator
+'hover'       Name.Decorator
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'color'       Name.Tag
+':'           Name.Decorator
+' '           Text.Whitespace
+'red'         Name.Tag
+';'           Operator
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'#'           Name.Namespace
+'id\\.c'      Name.Namespace
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'color'       Name.Tag
+':'           Name.Decorator
+' '           Text.Whitespace
+'red'         Name.Tag
+';'           Operator
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'.'           Name.Class
+'\\31 0'      Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'color'       Name.Tag
+':'           Name.Decorator
+' '           Text.Whitespace
+'red'         Name.Tag
+';'           Operator
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'.'           Name.Class
+'a\\#'        Name.Class
+'{'           Punctuation
+'$i'          Name.Variable
+'}'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'color'       Name.Tag
+':'           Name.Decorator
+' '           Text.Whitespace
+'red'         Name.Tag
+';'           Operator
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'.'           Name.Class
+'a'           Name.Class
+'#{'          Literal.String.Interpol
+'$i'          Name.Variable
+'}'           Literal.String.Interpol
+'\\.b'        Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'color'       Name.Tag
+':'           Name.Decorator
+' '           Text.Whitespace
+'red'         Name.Tag
+';'           Operator
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace

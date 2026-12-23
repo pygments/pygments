@@ -127,6 +127,10 @@ Version 2.22.0
   * SystemVerilog: Fix lexing of DPI imports such as ``import "DPI-C"`` (#2765)
   * Tcl: Allow any character except ``}`` in ``${name}`` variables (#965,
     #3398)
+  * CSS: Allow backslash escapes in identifiers, so a custom property such as
+    ``--vscode-editorBracketHighlight-unexpectedBracket\.foreground`` is a
+    single token instead of an ``Error``. SCSS and Sass selectors accept them
+    too
   * TOML: Keep up to two quotes before the closing delimiter of a multiline
     string inside the string, so that a following comment or key is no longer
     swallowed (#3633)
