@@ -20,6 +20,7 @@ Version 2.22.0
 
 - New lexers:
 
+  * Magik (#2950)
   * Text with comments (#3113)
 
 - Use a module-level ``__getattr__`` for the lazy lexer and formatter modules,
