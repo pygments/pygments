@@ -97,7 +97,8 @@ class CSharpLexer(RegexLexer):
                 (r'[()\[\];:,.]', Punctuation),
                 (r'[{}]', Punctuation),
                 (r'\$*"{3,}.*?"{3,}', String),
-                (r'(?:\$@|@\$)"(""|[^"])*"', String),
+                (r'(\$@|@\$)(")', bygroups(String.Affix, String.Double), 'interp-verbatim'),
+                (r'(\$)(")', bygroups(String.Affix, String.Double), 'interp-string'),
                 (r'@"(""|[^"])*"', String),
                 (r'\$?"(\\\\|\\[^\\]|[^"\\\n])*["\n]', String),
                 (r"'\\.'|'[^\\]'", String.Char),
@@ -161,7 +162,32 @@ class CSharpLexer(RegexLexer):
             'namespace': [
                 (r'(?=\()', Text, '#pop'),  # using (resource)
                 ('(' + cs_ident + r'|\.)+', Name.Namespace, '#pop'),
-            ]
+            ],
+            'interp-string': [
+                (r'\{\{|\}\}', String.Double),
+                (r'\{', String.Interpol, 'interp-expr'),
+                (r'"', String.Double, '#pop'),
+                (r'\\.', String.Double),
+                (r'[^\\"{}]+', String.Double),
+                (r'\n', String.Double),
+            ],
+            'interp-verbatim': [
+                (r'\{\{|\}\}', String.Double),
+                (r'\{', String.Interpol, 'interp-expr'),
+                (r'""', String.Double),
+                (r'"', String.Double, '#pop'),
+                (r'[^"{}]+', String.Double),
+            ],
+            'interp-expr': [
+                (r'\}', String.Interpol, '#pop'),
+                (r'\{', Punctuation, 'interp-expr-brace'),
+                include('root'),
+            ],
+            'interp-expr-brace': [
+                (r'\}', Punctuation, '#pop'),
+                (r'\{', Punctuation, '#push'),
+                include('root'),
+            ],
         }
 
     def __init__(self, **options):
