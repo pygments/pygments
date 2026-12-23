@@ -155,69 +155,6 @@ def test_duplicates_removed_nonconsecutive():
     assert ['a', 'b'] == x
 
 
-def test_guess_decode():
-    # UTF-8 should be decoded as UTF-8
-    s = util.guess_decode('\xff'.encode())
-    assert s == ('\xff', 'utf-8')
-
-    # otherwise, it could be latin1 or the locale encoding...
-    import locale
-    s = util.guess_decode(b'\xff')
-    assert s[1] in ('latin1', locale.getpreferredencoding())
-
-
-def test_guess_decode_from_terminal():
-    class Term:
-        encoding = 'utf-7'
-
-    s = util.guess_decode_from_terminal('\xff'.encode('utf-7'), Term)
-    assert s == ('\xff', 'utf-7')
-
-    s = util.guess_decode_from_terminal('\xff'.encode(), Term)
-    assert s == ('\xff', 'utf-8')
-
-
-def test_console_ansiformat():
-    f = console.ansiformat
-    c = console.codes
-    all_attrs = f('+*_blue_*+', 'text')
-    assert c['blue'] in all_attrs and c['blink'] in all_attrs
-    assert c['bold'] in all_attrs and c['underline'] in all_attrs
-    assert c['reset'] in all_attrs
-    assert raises(KeyError, f, '*mauve*', 'text')
-
-
-def test_console_functions():
-    assert console.reset_color() == console.codes['reset']
-    assert console.colorize('blue', 'text') == \
-        console.codes['blue'] + 'text' + console.codes['reset']
-
-def test_html_escape():
-    assert util.html_escape('test') == 'test'
-    assert util.html_escape('<>&"\'') == '&lt;&gt;&amp;&quot;&#x27;'
-    assert util.html_escape('<>&"\'', quote=False) == '&lt;&gt;&amp;"\''
-    assert util.html_escape(None) == ''
-    assert util.html_escape(2) == '2'
-    assert util.html_escape(2.2) == '2.2'
-    assert util.html_escape(True) == 'True'
-
-def test_xml_redos_resistance():
-    """Regression test for GH#2931: Catastrophic backtracking in tag_re regex.
-
-    The attack string uses repeated angle brackets to trigger catastrophic
-    backtracking in the old regex. With the fix, this must complete
-    in under 2 seconds (previously took 70+ seconds).
-    """
-    import time
-    attack = '<' * 250 + ' ' * 250 + '>' * 250 + '<' * 250
-    t0 = time.time()
-    result = util.looks_like_xml(attack)
-    elapsed = time.time() - t0
-    assert result is False
-    assert elapsed < 2.0, f'Catastrophic backtracking: took {elapsed:.1f}s (should be < 2s)'
-
-
-
 def test_docstring_headline_no_blank_line():
     # Without a blank line, the whole docstring is joined.
     def f():
@@ -304,6 +241,69 @@ def test_unclosing_text_io_wrapper():
     wrapper.close()
     assert not buffer.closed
     assert buffer.getvalue() == b'text'
+
+
+def test_guess_decode():
+    # UTF-8 should be decoded as UTF-8
+    s = util.guess_decode('\xff'.encode())
+    assert s == ('\xff', 'utf-8')
+
+    # otherwise, it could be latin1 or the locale encoding...
+    import locale
+    s = util.guess_decode(b'\xff')
+    assert s[1] in ('latin1', locale.getpreferredencoding())
+
+
+def test_guess_decode_from_terminal():
+    class Term:
+        encoding = 'utf-7'
+
+    s = util.guess_decode_from_terminal('\xff'.encode('utf-7'), Term)
+    assert s == ('\xff', 'utf-7')
+
+    s = util.guess_decode_from_terminal('\xff'.encode(), Term)
+    assert s == ('\xff', 'utf-8')
+
+
+def test_console_ansiformat():
+    f = console.ansiformat
+    c = console.codes
+    all_attrs = f('+*_blue_*+', 'text')
+    assert c['blue'] in all_attrs and c['blink'] in all_attrs
+    assert c['bold'] in all_attrs and c['underline'] in all_attrs
+    assert c['reset'] in all_attrs
+    assert raises(KeyError, f, '*mauve*', 'text')
+
+
+def test_console_functions():
+    assert console.reset_color() == console.codes['reset']
+    assert console.colorize('blue', 'text') == \
+        console.codes['blue'] + 'text' + console.codes['reset']
+
+def test_html_escape():
+    assert util.html_escape('test') == 'test'
+    assert util.html_escape('<>&"\'') == '&lt;&gt;&amp;&quot;&#x27;'
+    assert util.html_escape('<>&"\'', quote=False) == '&lt;&gt;&amp;"\''
+    assert util.html_escape(None) == ''
+    assert util.html_escape(2) == '2'
+    assert util.html_escape(2.2) == '2.2'
+    assert util.html_escape(True) == 'True'
+
+def test_xml_redos_resistance():
+    """Regression test for GH#2931: Catastrophic backtracking in tag_re regex.
+
+    The attack string uses repeated angle brackets to trigger catastrophic
+    backtracking in the old regex. With the fix, this must complete
+    in under 2 seconds (previously took 70+ seconds).
+    """
+    import time
+    attack = '<' * 250 + ' ' * 250 + '>' * 250 + '<' * 250
+    t0 = time.time()
+    result = util.looks_like_xml(attack)
+    elapsed = time.time() - t0
+    assert result is False
+    assert elapsed < 2.0, f'Catastrophic backtracking: took {elapsed:.1f}s (should be < 2s)'
+
 
 def test_doctype_redos_resistance():
     """The DOCTYPE lookup must stay linear without a closing '>'."""
