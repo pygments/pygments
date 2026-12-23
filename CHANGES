@@ -55,6 +55,11 @@ Version 2.22.0
   so that for example the body of an HTTP response with
   ``Content-Type: Application/JSON`` is highlighted (#3555)
 
+- A UTF-8 byte order mark at the start of byte string input is now removed
+  with the default ``encoding='guess'``, instead of being lexed as an error
+  token, and ``guess_lexer`` ignores it, so that it does not hide a shebang
+  line or XML declaration (#3429)
+
 - Fixed and updated lexers:
 
   * AMPL, Elpi, Erlang, F#, Func, JSLT, Jsonnet, Mosel, Nit, Opa, Rocq, Scheme,
