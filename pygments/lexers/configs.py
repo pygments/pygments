@@ -706,8 +706,10 @@ class DockerLexer(RegexLexer):
     tokens = {
         'root': [
             (r'#.*', Comment),
-            (r'(FROM)([ \t]*)(\S*)([ \t]*)(?:(AS)([ \t]*)(\S*))?',
-             bygroups(Keyword, Whitespace, String, Whitespace, Keyword, Whitespace, String)),
+            (r'(FROM)([ \t]*)(?:(--platform=\S+)([ \t]+(?:\\\n[ \t]*)?))?'
+             r'(\S*)([ \t]*)(?:(AS)([ \t]*)(\S*))?',
+             bygroups(Keyword, Whitespace, using(BashLexer), using(BashLexer),
+                      String, Whitespace, Keyword, Whitespace, String)),
             (rf'(ONBUILD)(\s+)({_lb})', bygroups(Keyword, Whitespace, using(BashLexer))),
             (rf'(HEALTHCHECK)(\s+)(({_lb}--\w+=\w+{_lb})*)',
                 bygroups(Keyword, Whitespace, using(BashLexer))),
