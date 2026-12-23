@@ -1170,15 +1170,20 @@ class KotlinLexer(RegexLexer):
             # Operators
             (r'::|!!|\?[:.]', Operator),
             (r'[~^*!%&\[\]<>|+=/?-]', Operator),
-            # Punctuation
-            (r'[{}();:.,]', Punctuation),
             # Strings
             (r'"""', String, 'multiline_string'),
             (r'"', String, 'string'),
             (r"'\\.'|'[^\\]'", String.Char),
-            # Numbers
-            (r"[0-9](\.[0-9]*)?([eE][+-][0-9]+)?[flFL]?|"
-             r"0[xX][0-9a-fA-F]+[Ll]?", Number),
+            # Numbers, with ``_`` allowed between the digits. The lookbehind
+            # keeps the end of a range such as ``1..5`` from being a fraction.
+            (r'0[xX][0-9a-fA-F_]+[uU]?L?', Number.Hex),
+            (r'0[bB][01_]+[uU]?L?', Number.Bin),
+            (r'(?<!\.)([0-9][0-9_]*)?\.[0-9][0-9_]*([eE][+-]?[0-9][0-9_]*)?[fF]?',
+             Number.Float),
+            (r'[0-9][0-9_]*([eE][+-]?[0-9][0-9_]*[fF]?|[fF])', Number.Float),
+            (r'[0-9][0-9_]*[uU]?L?', Number.Integer),
+            # Punctuation
+            (r'[{}();:.,]', Punctuation),
             # Identifiers
             # A trailing ``?`` marks a nullable type (e.g. ``Foo?``); use a
             # negative lookahead so we don't consume the following character and
