@@ -104,6 +104,8 @@ Version 2.22.0
   * CSS: Lex numbers and units in at-rule conditions such as
     ``@media (min-width:40rem)``, the declarations inside ``@font-face``,
     ``@property`` and similar at-rules, and the percentages in ``@keyframes``
+  * CSS: Support nested parentheses inside functions such as ``calc()``
+    (#3267)
   * CSS, Sass, SCSS, Less: Lex eight-digit hex colors with an alpha channel as
     one token, and only hexadecimal digits after ``#`` as a hex color (#3609)
   * Debian Sourcelist: Lex the URI after an options block such as
