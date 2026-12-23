@@ -13,5 +13,7 @@ puts ${foo-bar}
 
 'puts'        Name.Builtin
 ' '           Text.Whitespace
-'${foo-bar}'  Name.Variable
+'${'          Name.Variable
+'foo-bar'     Name.Variable
+'}'           Name.Variable
 '\n'          Text
