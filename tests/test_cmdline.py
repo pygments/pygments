@@ -236,7 +236,9 @@ def test_S_opt_external_formatter(tmp_path, class_name, extra_options):
     output = check_success('-S', 'monokai', '-f', str(formatter_file) + class_name,
                            '-x', '-a', '.custom', *extra_options)
     # -S takes precedence over a style option, just as for built-in formatters.
-    assert output == 'monokai|.custom|' + ('a,b=c' if extra_options else '') + '\n'
+    # splitlines(): the captured output has "\r\n" line endings on Windows
+    assert output.splitlines() == [
+        'monokai|.custom|' + ('a,b=c' if extra_options else '')]
 
 
 def test_S_opt_external_formatter_requires_x(tmp_path):
