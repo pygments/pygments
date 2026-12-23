@@ -579,13 +579,13 @@ class HyLexer(RegexLexer):
             (valid_name, Name.Variable),
 
             # Hy accepts vector notation
-            (r'(\[|\])', Punctuation),
+            (r'[\[\]]', Punctuation),
 
             # Hy accepts map notation
-            (r'(\{|\})', Punctuation),
+            (r'[{}]', Punctuation),
 
             # the famous parentheses!
-            (r'(\(|\))', Punctuation),
+            (r'[()]', Punctuation),
 
         ],
         'py-keywords': PythonLexer.tokens['keywords'],
@@ -1644,7 +1644,7 @@ class NewLispLexer(RegexLexer):
             (valid_name, String.Symbol),
 
             # parentheses
-            (r'(\(|\))', Punctuation),
+            (r'[()]', Punctuation),
         ],
 
         # braced strings...
@@ -2246,7 +2246,7 @@ class EmacsLispLexer(RegexLexer):
              terminated, Number.Float),
 
             # vectors
-            (r'\[|\]', Punctuation),
+            (r'[\[\]]', Punctuation),
 
             # uninterned symbol
             (r'#:' + symbol, String.Symbol),
@@ -2383,7 +2383,7 @@ class ShenLexer(RegexLexer):
             (variable, Name.Variable),
             (r'(true|false|<>|\[\])', Keyword.Pseudo),
             (symbol_name, Literal),
-            (r'(\[|\]|\(|\))', Punctuation),
+            (r'[\[\]()]', Punctuation),
         ],
     }
 
@@ -2536,8 +2536,8 @@ class CPSALexer(RegexLexer):
             (valid_name, Name.Variable),
 
             # the famous parentheses!
-            (r'(\(|\))', Punctuation),
-            (r'(\[|\])', Punctuation),
+            (r'[()]', Punctuation),
+            (r'[\[\]]', Punctuation),
         ],
     }
 
@@ -2733,7 +2733,7 @@ class XtlangLexer(RegexLexer):
             (words(common_functions, prefix=r'(?<=\()'), Name.Function),
 
             # the famous parentheses!
-            (r'(\(|\))', Punctuation),
+            (r'[()]', Punctuation),
         ],
         'root': [
             # go into xtlang mode
@@ -2821,9 +2821,9 @@ class FennelLexer(RegexLexer):
             (valid_name, Name.Variable),
 
             # all your normal paired delimiters for your programming enjoyment
-            (r'(\(|\))', Punctuation),
-            (r'(\[|\])', Punctuation),
-            (r'(\{|\})', Punctuation),
+            (r'[()]', Punctuation),
+            (r'[\[\]]', Punctuation),
+            (r'[{}]', Punctuation),
 
             # the # symbol is shorthand for a lambda function
             (r'#', Punctuation),

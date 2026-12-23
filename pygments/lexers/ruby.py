@@ -260,9 +260,9 @@ class RubyLexer(ExtendedRegexLexer):
             (r'__END__', Comment.Preproc, 'end-part'),
             # multiline regex (after keywords or assignments)
             (r'(?:^|(?<=[=<>~!:])|'
-             r'(?<=(?:\s|;)when\s)|'
-             r'(?<=(?:\s|;)or\s)|'
-             r'(?<=(?:\s|;)and\s)|'
+             r'(?<=[\s;]when\s)|'
+             r'(?<=[\s;]or\s)|'
+             r'(?<=[\s;]and\s)|'
              r'(?<=\.index\s)|'
              r'(?<=\.scan\s)|'
              r'(?<=\.sub\s)|'
@@ -270,8 +270,8 @@ class RubyLexer(ExtendedRegexLexer):
              r'(?<=\.gsub\s)|'
              r'(?<=\.gsub!\s)|'
              r'(?<=\.match\s)|'
-             r'(?<=(?:\s|;)if\s)|'
-             r'(?<=(?:\s|;)elsif\s)|'
+             r'(?<=[\s;]if\s)|'
+             r'(?<=[\s;]elsif\s)|'
              r'(?<=^when\s)|'
              r'(?<=^index\s)|'
              r'(?<=^scan\s)|'

@@ -779,7 +779,7 @@ class Tads3Lexer(RegexLexer):
 
     def _make_string_state(triple, double, verbatim=None, _escape=_escape):
         if verbatim:
-            verbatim = ''.join([f'(?:{re.escape(c.lower())}|{re.escape(c.upper())})'
+            verbatim = ''.join([f'[{re.escape(c.lower())}{re.escape(c.upper())}]'
                                 for c in verbatim])
         char = r'"' if double else r"'"
         token = String.Double if double else String.Single

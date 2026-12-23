@@ -111,8 +111,8 @@ class TypstLexer(RegexLexer):
         'code': [
             include('comment'),
             (r'\[', Punctuation, 'markup'),
-            (r'\(|\{', Punctuation, 'code'),
-            (r'\)|\}', Punctuation, '#pop'),
+            (r'[({]', Punctuation, 'code'),
+            (r'[)}]', Punctuation, '#pop'),
             (r'"[^"]*"', String.Double),
             (r',|\.{1,2}', Punctuation),
             (words(('and', 'or', 'not'), suffix=r'\b'), Operator.Word),

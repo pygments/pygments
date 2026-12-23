@@ -73,8 +73,8 @@ class MatlabLexer(RegexLexer):
             (r'\b\d+\b', Number.Integer),
 
             # punctuation:
-            (r'\[|\]|\(|\)|\{|\}|:|@|\.|,', Punctuation),
-            (r'=|:|;', Punctuation),
+            (r'[\[\](){}:@.,]', Punctuation),
+            (r'[=:;]', Punctuation),
 
             # quote can be transpose, instead of string:
             # (not great, but handles common cases...)
@@ -3199,7 +3199,7 @@ class OctaveLexer(RegexLexer):
 
             # punctuation:
             (r'[\[\](){}:@.,]', Punctuation),
-            (r'=|:|;', Punctuation),
+            (r'[=:;]', Punctuation),
 
             (r'"[^"]*"', String),
 

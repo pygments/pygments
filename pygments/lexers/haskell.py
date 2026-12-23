@@ -327,7 +327,7 @@ class AgdaLexer(RegexLexer):
              'module'),
             (r'\b(Set|Prop)[\u2080-\u2089]*\b', Keyword.Type),
             #  Special Symbols
-            (r'(\(|\)|\{|\})', Operator),
+            (r'[(){}]', Operator),
             (r'(\.{1,3}|\||\u03BB|\u2200|\u2192|:|=|->)', Operator.Word),
             #  Numbers
             (r'\d+[eE][+-]?\d+', Number.Float),

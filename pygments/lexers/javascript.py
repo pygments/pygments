@@ -360,7 +360,7 @@ class LiveScriptLexer(RegexLexer):
             default('#pop'),
         ],
         'root': [
-            (r'\A(?=\s|/)', Text, 'slashstartsregex'),
+            (r'\A(?=[\s/])', Text, 'slashstartsregex'),
             include('commentsandwhitespace'),
             # the length of what precedes a backcall is bounded, since the rule
             # is tried at each position of a line
@@ -572,7 +572,7 @@ class LassoLexer(RegexLexer):
     tokens = {
         'root': [
             (r'^#![ \S]+lasso9\b', Comment.Preproc, 'lasso'),
-            (r'(?=\[|<)', Other, 'delimiters'),
+            (r'(?=[\[<])', Other, 'delimiters'),
             (r'\s+', Whitespace),
             default(('delimiters', 'lassofile')),
         ],
@@ -1074,7 +1074,7 @@ class CoffeeScriptLexer(RegexLexer):
         ],
         'root': [
             include('commentsandwhitespace'),
-            (r'\A(?=\s|/)', Text, 'slashstartsregex'),
+            (r'\A(?=[\s/])', Text, 'slashstartsregex'),
             (_operator_re, Operator, 'slashstartsregex'),
             (r'(?:\([^()]*\))?\s*[=-]>', Name.Function, 'slashstartsregex'),
             (r'[{(\[;,]', Punctuation, 'slashstartsregex'),
@@ -1376,7 +1376,7 @@ class EarlGreyLexer(RegexLexer):
             (r'''(?x)
                 (?<=[\w$\]})])(\.)
                 ([a-zA-Z$_](?:[\w$-]*[\w$])?)
-                (?=\s+with(?:\s|\n))''',
+                (?=\s+with\s)''',
              bygroups(Punctuation, Name.Function)),
             (r'''(?x)
                 (?<!\s)(\.)
@@ -1514,7 +1514,7 @@ class JuttleLexer(RegexLexer):
             (r'\n', Text, '#pop')
         ],
         'root': [
-            (r'^(?=\s|/)', Text, 'slashstartsregex'),
+            (r'^(?=[\s/])', Text, 'slashstartsregex'),
             include('commentsandwhitespace'),
             (r':\d{2}:\d{2}:\d{2}(\.\d*)?:', String.Moment),
             (r':(now|beginning|end|forever|yesterday|today|tomorrow|'

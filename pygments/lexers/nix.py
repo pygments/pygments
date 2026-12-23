@@ -81,7 +81,7 @@ class NixLexer(RegexLexer):
             (r'\{', Punctuation, 'block'),
 
             # punctuations
-            ('({})'.format('|'.join(re.escape(entry) for entry in punctuations)), Punctuation),
+            ('[{}]'.format(re.escape(''.join(punctuations))), Punctuation),
 
             # strings
             (r'"', String.Double, 'doublequote'),
@@ -114,7 +114,7 @@ class NixLexer(RegexLexer):
             (r"\$(?=')", String.Multiline),
         ],
         'doublequote': [
-            (r'\\(\\|"|\$|n)', String.Escape),
+            (r'\\[\\"$n]', String.Escape),
             (r'"', String.Double, '#pop'),
             (r'\$\{', String.Interpol, 'antiquote'),
             (r'[^"\\\$]+', String.Double),

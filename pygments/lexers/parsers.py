@@ -83,10 +83,10 @@ class RagelLexer(RegexLexer):
             (r'(>|\$|%|<|@|<>)(\^|lerr\b)', Operator),  # Local Error Actions
             (r'(>|\$|%|<|@|<>)(~|to\b)', Operator),     # To-State Actions
             (r'(>|\$|%|<|@|<>)(\*|from\b)', Operator),  # From-State Actions
-            (r'>|@|\$|%', Operator),                    # Transition Actions and Priorities
+            (r'[>@$%]', Operator),                    # Transition Actions and Priorities
             (r'\*|\?|\+|\{[0-9]*,[0-9]*\}', Operator),  # Repetition
-            (r'!|\^', Operator),                        # Negation
-            (r'\(|\)', Operator),                       # Grouping
+            (r'[!^]', Operator),                        # Negation
+            (r'[()]', Operator),                       # Grouping
         ],
         'root': [
             include('literals'),

@@ -135,7 +135,7 @@ class SLexer(RegexLexer):
             # calls:
             include('statements'),
             # blocks:
-            (r'\{|\}', Punctuation),
+            (r'[{}]', Punctuation),
             # (r'\{', Punctuation, 'block'),
             (r'.', Text),
         ],

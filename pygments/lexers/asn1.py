@@ -157,7 +157,7 @@ class Asn1Lexer(RegexLexer):
             # Operators:
             (r"(::=|\.\.\.|\.\.|\[\[|\]\]|\||\^|-)", Operator),
             # Punctuation:
-            (r"(\.|,|\{|\}|\(|\)|\[|\])", Punctuation),
+            (r"[.,{}()\[\]]", Punctuation),
             # String:
             (r'"', String, 'string'),
             # Binary string:

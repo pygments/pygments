@@ -47,7 +47,7 @@ class AwkLexer(RegexLexer):
             (r'\n', Text, '#pop')
         ],
         'root': [
-            (r'^(?=\s|/)', Text, 'slashstartsregex'),
+            (r'^(?=[\s/])', Text, 'slashstartsregex'),
             include('commentsandwhitespace'),
             (r'\+\+|--|\|\||&&|in\b|\$|!?~|\?|:|'
              r'(\*\*|[-<>+*%\^/!=|])=?', Operator, 'slashstartsregex'),

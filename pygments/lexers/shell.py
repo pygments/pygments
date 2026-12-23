@@ -872,7 +872,7 @@ class FishShellLexer(RegexLexer):
             (r"(?s)\$'(\\.|[^'\\])*'", String.Single),
             (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
             (r';', Punctuation),
-            (r'&|\||\^|<|>', Operator),
+            (r'[&|^<>]', Operator),
             (r'\s+', Text),
             (r'\d+(?= |\Z)', Number),
             (r'[^=\s\[\]{}()$"\'`\\<&|;]+', Text),

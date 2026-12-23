@@ -2048,7 +2048,7 @@ class LiquidLexer(RegexLexer):
         ],
 
         'operator': [
-            (r'(\s*)((=|!|>|<)=?)(\s*)',
+            (r'(\s*)(([=!><])=?)(\s*)',
              bygroups(Whitespace, Operator, None, Whitespace), '#pop'),
             (r'(\s*)(\bcontains\b)(\s*)',
              bygroups(Whitespace, Operator.Word, Whitespace), '#pop'),
@@ -2070,7 +2070,7 @@ class LiquidLexer(RegexLexer):
         'param-markup': [
             include('whitespace'),
             # params with colons or equals
-            (r'([^\s=:]+)(\s*)(=|:)',
+            (r'([^\s=:]+)(\s*)([=:])',
              bygroups(Name.Attribute, Whitespace, Operator)),
             # explicit variables
             (r'(\{\{)(\s*)([^\s}])(\s*)(\}\})',

@@ -942,13 +942,13 @@ class ClojureLexer(RegexLexer):
             (valid_name, Name.Variable),
 
             # Clojure accepts vector notation
-            (r'(\[|\])', Punctuation),
+            (r'[\[\]]', Punctuation),
 
             # Clojure accepts map notation
-            (r'(\{|\})', Punctuation),
+            (r'[{}]', Punctuation),
 
             # the famous parentheses!
-            (r'(\(|\))', Punctuation),
+            (r'[()]', Punctuation),
         ],
     }
 

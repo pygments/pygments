@@ -191,7 +191,7 @@ class BugsLexer(RegexLexer):
             # Number Literals
             (r'[-+]?[0-9]*\.?[0-9]+([eE][-+]?[0-9]+)?', Number),
             # Punctuation
-            (r'\[|\]|\(|\)|:|,|;', Punctuation),
+            (r'[\[\]():,;]', Punctuation),
             # Assignment operators
             # SLexer makes these tokens Operators.
             (r'<-|~', Operator),
@@ -276,7 +276,7 @@ class JagsLexer(RegexLexer):
             include('names'),
             # Number Literals
             (r'[-+]?[0-9]*\.?[0-9]+([eE][-+]?[0-9]+)?', Number),
-            (r'\[|\]|\(|\)|:|,|;', Punctuation),
+            (r'[\[\]():,;]', Punctuation),
             # Assignment operators
             (r'<-|~', Operator),
             # # JAGS includes many more than OpenBUGS

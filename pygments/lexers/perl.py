@@ -154,7 +154,7 @@ class PerlLexer(RegexLexer):
         'varname': [
             (r'\s+', Whitespace),
             (r'\{', Punctuation, '#pop'),    # hash syntax?
-            (r'\)|,', Punctuation, '#pop'),  # argument specifier
+            (r'[),]', Punctuation, '#pop'),  # argument specifier
             (r'\w+::', Name.Namespace),
             (r'[\w:]+', Name.Variable, '#pop'),
         ],

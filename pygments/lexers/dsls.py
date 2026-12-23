@@ -539,7 +539,7 @@ class MscgenLexer(RegexLexer):
             (_var, Name.Variable),
             # Other
             (r'\[', Punctuation, 'attrs'),
-            (r'\{|\}|,|;', Punctuation),
+            (r'[{},;]', Punctuation),
             include('comments')
         ],
         'attrs': [
@@ -867,7 +867,7 @@ class FlatlineLexer(RegexLexer):
             (valid_name, Name.Variable),
 
             # parentheses
-            (r'(\(|\))', Punctuation),
+            (r'[()]', Punctuation),
         ],
     }
 

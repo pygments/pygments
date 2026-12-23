@@ -113,7 +113,7 @@ class CddlLexer(RegexLexer):
                 rf"({_re_uint})?(\*)({_re_uint})?",
                 bygroups(Number, Operator, Number),
             ),
-            (r"\?|\+", Operator),  # occurrence
+            (r"[?+]", Operator),  # occurrence
             (r"\^", Operator),  # cuts
             (r"(\.\.\.|\.\.)", Operator),  # rangeop
             (words(_controls, suffix=r"\b"), Operator.Word),  # ctlops

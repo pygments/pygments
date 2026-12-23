@@ -112,8 +112,8 @@ class SMLLexer(RegexLexer):
             # the `|' is resolved - is it a case/handle expression, or function
             # definition by cases? (This is not how the Definition works, but
             # it's how MLton behaves, see http://mlton.org/SMLNJDeviations)
-            (r'\(|\[|\{', Punctuation, 'main'),
-            (r'\)|\]|\}', Punctuation, '#pop'),
+            (r'[(\[{]', Punctuation, 'main'),
+            (r'[)\]}]', Punctuation, '#pop'),
             (r'\b(let|if|local)\b(?!\')', Keyword.Reserved, ('main', 'main')),
             (r'\b(struct|sig|while)\b(?!\')', Keyword.Reserved, 'main'),
             (r'\b(do|else|end|in|then)\b(?!\')', Keyword.Reserved, '#pop'),

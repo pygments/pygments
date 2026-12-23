@@ -365,8 +365,8 @@ class XQueryLexer(ExtendedRegexLexer):
              bygroups(Keyword, Whitespace, Keyword, Whitespace, Keyword,
                       Whitespace, Name.Variable),
              'varname'),
-            # (r'\)|\?|\]', Punctuation, '#push'),
-            (r'\)|\?|\]', Punctuation),
+            # (r'[)?\]]', Punctuation, '#push'),
+            (r'[)?\]]', Punctuation),
             (r'(empty)(\s+)(greatest|least)',
              bygroups(Keyword, Whitespace, Keyword)),
             (r'ascending|descending|default', Keyword, '#push'),
@@ -606,7 +606,7 @@ class XQueryLexer(ExtendedRegexLexer):
         'occurrenceindicator': [
             include('whitespace'),
             (r'\(:', Comment, 'comment'),
-            (r'\*|\?|\+', Operator, 'operator'),
+            (r'[*?+]', Operator, 'operator'),
             (r':=', Operator, 'root'),
             default('operator'),
         ],
@@ -648,7 +648,7 @@ class XQueryLexer(ExtendedRegexLexer):
             (stringdouble, String.Double, 'operator'),
             (stringsingle, String.Single, 'operator'),
 
-            (r'(\}|\])', popstate_callback),
+            (r'([}\]])', popstate_callback),
 
             # NAMESPACE DECL
             (r'(declare)(\s+)(default)(\s+)(collation)',
@@ -740,7 +740,7 @@ class XQueryLexer(ExtendedRegexLexer):
             (r'(declare|define)(\s+)(function)',
              bygroups(Keyword.Declaration, Whitespace, Keyword.Declaration)),
 
-            (r'(\{|\[)', pushstate_operator_root_callback),
+            (r'([{\[])', pushstate_operator_root_callback),
 
             (r'(unordered|ordered)(\s*)(\{)',
              pushstate_operator_order_callback),

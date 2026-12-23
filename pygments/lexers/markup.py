@@ -887,7 +887,7 @@ class TiddlyWiki5Lexer(RegexLexer):
             # created or modified date
             (r'\d{17}', Number.Integer),
             # italics
-            (r'(\s)(//[^/]+//)((?=\W|\n))',
+            (r'(\s)(//[^/]+//)((?=\W))',
              bygroups(Text, Generic.Emph, Text)),
             # superscript
             (r'(\s)(\^\^[^\^]+\^\^)', bygroups(Text, Generic.Emph)),
@@ -896,10 +896,10 @@ class TiddlyWiki5Lexer(RegexLexer):
             # underscore
             (r'(\s)(__[^_]+__)', bygroups(Text, Generic.Strong)),
             # bold
-            (r"(\s)(''[^']+'')((?=\W|\n))",
+            (r"(\s)(''[^']+'')((?=\W))",
              bygroups(Text, Generic.Strong, Text)),
             # strikethrough
-            (r'(\s)(~~[^~]+~~)((?=\W|\n))',
+            (r'(\s)(~~[^~]+~~)((?=\W))',
              bygroups(Text, Generic.Deleted, Text)),
             # TiddlyWiki variables
             (r'<<[^>]+>>', Name.Tag),

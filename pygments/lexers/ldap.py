@@ -152,7 +152,7 @@ class LdaprcLexer(RegexLexer):
              bygroups(Keyword, Whitespace, Keyword.Constant)),
             (rf'({_integer_keywords})(\s+)(\d+)',
              bygroups(Keyword, Whitespace, Number.Integer)),
-            (r'(VERSION)(\s+)(2|3)', bygroups(Keyword, Whitespace, Number.Integer)),
+            (r'(VERSION)(\s+)([23])', bygroups(Keyword, Whitespace, Number.Integer)),
             # Constants
             (r'(DEREF)(\s+)(never|searching|finding|always)',
              bygroups(Keyword, Whitespace, Keyword.Constant)),

@@ -236,7 +236,7 @@ class PraatLexer(RegexLexer):
              bygroups(Name.Builtin, Name.Builtin),
              'object_reference'),
 
-            (r'\.?_?[a-z][\w.]*(\$|#)?', Text),
+            (r'\.?_?[a-z][\w.]*[$#]?', Text),
             (r'[\[\]]', Punctuation, 'comma_list'),
 
             include('string_interpolated'),

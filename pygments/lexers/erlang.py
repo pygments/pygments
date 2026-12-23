@@ -373,7 +373,7 @@ class ElixirLexer(RegexLexer):
             (r":'", String.Symbol, 'string_single_atom'),
 
             # [keywords: ...]
-            (rf'({special_atom_re}|{complex_name_re})(:)(?=\s|\n)',
+            (rf'({special_atom_re}|{complex_name_re})(:)(?=\s)',
                 bygroups(String.Symbol, Punctuation)),
 
             # @attributes

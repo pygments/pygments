@@ -53,7 +53,7 @@ class FantomLexer(RegexLexer):
         'literals': [
             (r'\b-?[\d_]+(ns|ms|sec|min|hr|day)', Number),   # Duration
             (r'\b-?[\d_]*\.[\d_]+(ns|ms|sec|min|hr|day)', Number),  # Duration with dot
-            (r'\b-?(\d+)?\.\d+(f|F|d|D)?', Number.Float),    # Float/Decimal
+            (r'\b-?(\d+)?\.\d+[fFdD]?', Number.Float),    # Float/Decimal
             (r'\b-?0x[0-9a-fA-F_]+', Number.Hex),            # Hex
             (r'\b-?[\d_]+', Number.Integer),                 # Int
             (r"'\\.'|'[^\\]'|'\\u[0-9a-f]{4}'", String.Char),  # Char
@@ -216,7 +216,7 @@ class FantomLexer(RegexLexer):
         ],
         'inheritance': [
             (r'\s+', Whitespace),                                      # Whitespace
-            (r':|,', Punctuation),
+            (r'[:,]', Punctuation),
             (r'(?:(\w+)(::))?(\w+)',
              bygroups(Name.Namespace, Punctuation, Name.Class)),
             (r'\{', Punctuation, '#pop')

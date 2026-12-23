@@ -193,7 +193,7 @@ class JuliaLexer(RegexLexer):
             (r'(")(' + allowed_variable + r'|\d+)?',
              bygroups(String, String.Affix), '#pop'),
             # FIXME: This escape pattern is not perfect.
-            (r'\\([\\"\'$nrbtfav]|(x|u|U)[a-fA-F0-9]+|\d+)', String.Escape),
+            (r'\\([\\"\'$nrbtfav]|[xuU][a-fA-F0-9]+|\d+)', String.Escape),
             include('interp'),
             # @printf and @sprintf formats
             (r'%[-#0 +]*([0-9]+|[*])?(\.([0-9]+|[*]))?[hlL]?[E-GXc-giorsux%]',
@@ -204,7 +204,7 @@ class JuliaLexer(RegexLexer):
         'tqstring': [
             (r'(""")(' + allowed_variable + r'|\d+)?',
              bygroups(String, String.Affix), '#pop'),
-            (r'\\([\\"\'$nrbtfav]|(x|u|U)[a-fA-F0-9]+|\d+)', String.Escape),
+            (r'\\([\\"\'$nrbtfav]|[xuU][a-fA-F0-9]+|\d+)', String.Escape),
             include('interp'),
             (r'[^"$%\\]+', String),
             (r'.', String),

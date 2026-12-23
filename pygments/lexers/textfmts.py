@@ -36,7 +36,7 @@ class IrcLogsLexer(RegexLexer):
     timestamp = r"""
         (
           # irssi / xchat and others
-          (?: \[|\()?                  # Opening bracket or paren for the timestamp
+          [\[(]?                       # Opening bracket or paren for the timestamp
             (?:                        # Timestamp
                 (?: (?:\d{1,4} [-/])*  # Date as - or /-separated groups of digits
                     (?:\d{1,4})
@@ -44,7 +44,7 @@ class IrcLogsLexer(RegexLexer):
                 (?: \d?\d [:.])*       # Time as :/.-separated groups of 1 or 2 digits
                     (?: \d?\d)
             )
-          (?: \]|\))?\s+               # Closing bracket or paren for the timestamp
+          [\])]?\s+                    # Closing bracket or paren for the timestamp
         |
           # weechat
           \d{4}\s\w{3}\s\d{2}\s        # Date

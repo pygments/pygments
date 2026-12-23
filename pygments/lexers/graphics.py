@@ -462,7 +462,7 @@ class AsymptoteLexer(RegexLexer):
         'root': [
             include('whitespace'),
             # functions
-            (r'((?:[\w*\s])+?(?:\s|\*))'  # return arguments
+            (r'((?:[\w*\s])+?[\s*])'  # return arguments
              r'([a-zA-Z_]\w*)'            # method name
              r'(\s*\([^;]*?\))'           # signature
              r'(' + _ws + r')(\{)',
@@ -470,7 +470,7 @@ class AsymptoteLexer(RegexLexer):
                       Punctuation),
              'function'),
             # function declarations
-            (r'((?:[\w*\s])+?(?:\s|\*))'  # return arguments
+            (r'((?:[\w*\s])+?[\s*])'  # return arguments
              r'([a-zA-Z_]\w*)'            # method name
              r'(\s*\([^;]*?\))'           # signature
              r'(' + _ws + r')(;)',
@@ -766,7 +766,7 @@ class PovrayLexer(RegexLexer):
                 'quadric', 'quartic', 'smooth_triangle', 'sor', 'sphere', 'superellipsoid',
                 'text', 'torus', 'triangle', 'union'), suffix=r'\b'),
              Name.Builtin),
-            (r'\b(x|y|z|u|v)\b', Name.Builtin.Pseudo),
+            (r'\b[xyzuv]\b', Name.Builtin.Pseudo),
             (r'[a-zA-Z_]\w*', Name),
             (r'[0-9]*\.[0-9]+', Number.Float),
             (r'[0-9]+', Number.Integer),

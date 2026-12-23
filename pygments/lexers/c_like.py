@@ -681,7 +681,7 @@ class PromelaLexer(CLexer):
 
     tokens = {
         'statements': [
-            (r'(\[\]|<>|/\\|\\/)|(U|W|V)\b', Operator), # LTL Operators
+            (r'(\[\]|<>|/\\|\\/)|[UWV]\b', Operator), # LTL Operators
             (r'@', Punctuation), #remoterefs
             (r'(\.)([a-zA-Z_]\w*)', bygroups(Operator, Name.Attribute)),
             inherit

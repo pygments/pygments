@@ -935,7 +935,7 @@ class AppleScriptLexer(RegexLexer):
                         'current column', 'current( field)?  editor',
                         'current( menu)? item', 'current row',
                         'current tab view item', 'data source',
-                        'default identifiers', 'delta (x|y|z)',
+                        'default identifiers', 'delta [xyz]',
                         'destination window', 'directory', 'display mode',
                         'displayed cell', 'document( (edited|rect|view))?',
                         'double value', 'dragged column', 'dragged distance',
