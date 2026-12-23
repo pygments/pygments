@@ -47,19 +47,10 @@ def antlr_grammar(target=None):
 def test_antlr_analyse_text(alias, target):
     expected = 0.9 if alias == 'antlr-java' else 1.0
     assert get_lexer_by_name(alias).analyse_text(antlr_grammar(target)) == expected
-
-
-@pytest.mark.parametrize('alias,target', [('antlr', None), *ANTLR_TARGETS])
-@pytest.mark.parametrize('text', ['plain text', 'options {\n language = Python;\n}\n'])
-def test_antlr_analyse_text_requires_grammar(alias, target, text):
-    assert get_lexer_by_name(alias).analyse_text(text) == 0.0
-
-
-@pytest.mark.parametrize('alias,target', [
-    case for case in ANTLR_TARGETS if case[0] != 'antlr-java'
-])
-def test_antlr_analyse_text_requires_matching_target(alias, target):
-    assert get_lexer_by_name(alias).analyse_text(antlr_grammar()) == 0.0
+    assert get_lexer_by_name(alias).analyse_text('plain text') == 0.0
+    assert get_lexer_by_name(alias).analyse_text('options {\n language = Python;\n}\n') == 0.0
+    if alias != 'antlr-java':
+        assert get_lexer_by_name(alias).analyse_text(antlr_grammar()) == 0.0
 
 
 @pytest.mark.parametrize('alias,target', ANTLR_TARGETS)
