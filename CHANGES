@@ -131,6 +131,8 @@ Version 2.22.0
   * RawTokenLexer: Reject token names that are not identifiers, since the
     formatters copy them unescaped into their output (HTML class attributes,
     the LaTeX ``\PY{...}`` argument) (#3590)
+  * Rust: Recognize a character literal after ``:`` or ``->``
+    (``Punct { char: '\'' }``) (#3273)
   * Rust: Highlight C string literals (``c"..."``) and raw C strings
     (``cr#"..."#``) (#3447)
   * Sass, SCSS: Lex interpolation (``#{...}``) after a selector part or in a
