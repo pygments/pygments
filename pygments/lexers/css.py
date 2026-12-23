@@ -13,7 +13,7 @@ import copy
 
 from pygments.lexer import ExtendedRegexLexer, RegexLexer, include, bygroups, \
     default, words, inherit
-from pygments.token import Comment, Error, Operator, Keyword, Name, String, \
+from pygments.token import Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Text, Whitespace
 from pygments.lexers._css_builtins import _css_properties
 
@@ -213,7 +213,7 @@ class CssLexer(RegexLexer):
             (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
         ],
         'atrule': [
-            (r'\{', Punctuation, 'atcontent'),
+            (r'\{', Punctuation, ('#pop', 'content')),
             (r';', Punctuation, '#pop'),
             # `(max-width:600px)`, not a pseudo-class
             (r':(?=\s*[+-]?\.?[0-9])', Operator),
@@ -233,10 +233,6 @@ class CssLexer(RegexLexer):
             include('numbers'),
             include('basics'),
         ],
-        'atcontent': [
-            include('basics'),
-            (r'\}', Punctuation, '#pop:2'),
-        ],
         'content': [
             (r'\s+', Whitespace),
             (r'\}', Punctuation, '#pop'),
@@ -252,10 +248,11 @@ class CssLexer(RegexLexer):
              'value-start'),
 
             (r'/\*[\s\S]*?\*/', Comment),
-            # Take a word that is not a declaration as a whole, so that the
-            # rules above do not look at it again at every one of its
-            # characters.
-            (r'[\w-]+', Error),
+
+            # nested rules; `basics` takes a word that is not a declaration
+            # as a whole, so that the rules above do not look at it again at
+            # every one of its characters
+            include('basics'),
         ],
         'value-start': [
             (r'\s+', Whitespace),
@@ -275,6 +272,7 @@ class CssLexer(RegexLexer):
 
             include('numeric-values'),
 
+            (r'-{1,2}[a-zA-Z_][\w-]*', Name.Variable),
             (r'[~^*!%&<>|+=@:./?-]+', Operator),
             (r'[\[\](),]+', Punctuation),
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
@@ -285,7 +283,7 @@ class CssLexer(RegexLexer):
         ],
         'function-start': [
             (r'\s+', Whitespace),
-            (r'-{1,2}([A-Za-z][\w+]*[-]*)+', Name.Variable),
+            (r'-{1,2}[a-zA-Z_][\w-]*', Name.Variable),
             include('urls'),
             (words(_vendor_prefixes,), Keyword.Pseudo),
             (words(_keyword_values, suffix=r'\b'), Keyword.Constant),
@@ -300,11 +298,11 @@ class CssLexer(RegexLexer):
 
             (r'/\*[\s\S]*?\*/', Comment),
             include('numeric-values'),
-            (r'[*+/-]', Operator),
+            (r'[*+/<>-]', Operator),
             (r',', Punctuation),
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
             (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
-            (r'[a-zA-Z_-]\w*', Name),
+            (r'[a-zA-Z_][\w-]*', Name),
             # a group, as in `calc((1px + 2px) * 3)`
             (r'\(', Punctuation, 'function-start'),
             (r'\)', Punctuation, '#pop'),
@@ -665,6 +663,7 @@ class LessCssLexer(CssLexer):
             inherit,
         ],
         'atrule': [
+            (r'@\w+', Name.Variable),
             (r'//.*\n', Comment.Single),
             (r'/\*[\s\S]*?\*/', Comment.Multiline),
             # like a rule, the block can hold declarations, nested rules and
