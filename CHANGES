@@ -143,6 +143,7 @@ Version 2.22.0
     (``&B101``), all with digit separators (#3446)
   * VHDL: Add the VHDL-2019 keywords ``view`` and ``private`` (#3104, #3235,
     reported by Paebbels)
+  * VimL: Add the aliases ``vimscript`` and ``viml`` (#3193)
   * Vue: Lex the ``#`` shorthand for ``v-slot`` (``#header``,
     ``#default="props"``, ``#[name]``) like ``:`` and ``@``, and fix quadratic
     running time on many unclosed dynamic arguments such as ``:[`` (#3079,
