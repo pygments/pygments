@@ -22,6 +22,7 @@ x << a
 /b/i.matches?(c)
 x << a /
 b / c
+x << /\/\/\/
 
 ---tokens---
 '/Hello\\,\\s\\w+!/' Literal.String.Regex
@@ -215,4 +216,11 @@ b / c
 '/'           Operator
 ' '           Text.Whitespace
 'c'           Name
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'<<'          Operator
+' '           Text.Whitespace
+'/\\/\\/\\/'  Literal.String.Regex
 '\n'          Text.Whitespace

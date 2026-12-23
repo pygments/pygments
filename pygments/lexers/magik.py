@@ -103,9 +103,10 @@ class MagikLexer(RegexLexer):
             (r"(?i)(_isnt\b|_is\b|_cf\b|=|~=|<>|>=|<=|<|>)", Operator),
             # Logical operators
             (r"(?i)\b(_and|_or|_xor|_andif|_orif)\b", Operator),
-            # Regex literal: has to end on the same line. A "/" that follows an
-            # operand is a division, and is handled in the "operand" state.
-            (r"/(?:[^/\\\n]|\\.)*/[qisdlmucx]*", String.Regex),
+            # Regex literal: has to end on the same line, an unterminated one
+            # takes the rest of the line. A "/" that follows an operand is a
+            # division, and is handled in the "operand" state.
+            (r"/(?:[^/\\\n]|\\.)*(?:/[qisdlmucx]*)?", String.Regex),
             # Arithmetic operators
             (r"(?i)(\*\*|\*|/|_mod\b|_div\b)", Operator),
             # Unary operators
