@@ -34,6 +34,7 @@ TIMEOUT = 10
 
 PAYLOADS = {
     'word': lambda n: 'a' * n,
+    'word and punctuation': lambda n: 'a' * n + ';',
     'words': lambda n: 'aa ' * (n // 3),
     'digits': lambda n: '1' * n,
     'dotted word': lambda n: 'a.' * (n // 2),

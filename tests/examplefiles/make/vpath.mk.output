@@ -25,6 +25,24 @@
 ')'           Keyword
 '\n'          Text.Whitespace
 
+'override'    Keyword
+' '           Text.Whitespace
+'CFLAGS'      Name.Variable
+' '           Text.Whitespace
+'+='          Operator
+' '           Text.Whitespace
+'-g'          Text
+'\n'          Text.Whitespace
+
+'override'    Keyword
+' '           Text.Whitespace
+'LDFLAGS'     Name.Variable
+' '           Text.Whitespace
+':='          Operator
+' '           Text.Whitespace
+'-static'     Text
+'\n'          Text.Whitespace
+
 '\n'          Text.Whitespace
 
 'all'         Name.Function

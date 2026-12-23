@@ -1,0 +1,58 @@
+---input---
+a << 1
+b ^<< 1
+c +<< 1
+d _orif<< a
+a /<< b
+a /^<< b
+a _MOD<< b
+
+---tokens---
+'a'           Name
+' '           Text.Whitespace
+'<<'          Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'b'           Name
+' '           Text.Whitespace
+'^<<'         Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'c'           Name
+' '           Text.Whitespace
+'+<<'         Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'d'           Name
+' '           Text.Whitespace
+'_orif<<'     Operator
+' '           Text.Whitespace
+'a'           Name
+'\n'          Text.Whitespace
+
+'a'           Name
+' '           Text.Whitespace
+'/<<'         Operator
+' '           Text.Whitespace
+'b'           Name
+'\n'          Text.Whitespace
+
+'a'           Name
+' '           Text.Whitespace
+'/^<<'        Operator
+' '           Text.Whitespace
+'b'           Name
+'\n'          Text.Whitespace
+
+'a'           Name
+' '           Text.Whitespace
+'_MOD<<'      Operator
+' '           Text.Whitespace
+'b'           Name
+'\n'          Text.Whitespace
