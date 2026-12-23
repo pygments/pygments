@@ -196,6 +196,8 @@ Version 2.22.0
     a tag name being read after whitespace or from a digit (``a < b``, ``a<5``)
   * Mason, Myghty: End ``<%args>``, ``<%def .foo>`` and other blocks at their
     closing tags, and fix cubic running time on many blocks (#3616)
+  * PostScript: Lex immediately evaluated names such as ``//name`` as one token
+    (#1487, #3264)
   * Python: Highlight ``type`` statements, with ``type`` as a keyword and the
     alias as a class name (#3117)
   * Python: Highlight comments inside multi-line f-string replacement fields,
