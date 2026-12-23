@@ -156,6 +156,8 @@ Version 2.22.0
     ``#default="props"``, ``#[name]``) like ``:`` and ``@``, and fix quadratic
     running time on many unclosed dynamic arguments such as ``:[`` (#3079,
     #3318)
+  * YAML: Highlight block plain scalars as strings; they used the style-less
+    ``Literal.Scalar.Plain`` (#2149, #3443)
 
 - Fixed superlinear regex blowup bugs and infinite loops:
 

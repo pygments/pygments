@@ -1,0 +1,39 @@
+---input---
+key: plain value
+multiline: first line
+  second line
+flow: [plain_flow, other]
+
+---tokens---
+'key'         Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'plain'       Literal.String
+' '           Literal.String
+'value'       Literal.String
+'\n'          Text.Whitespace
+
+'multiline'   Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'first'       Literal.String
+' '           Literal.String
+'line'        Literal.String
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'second'      Literal.String
+' '           Literal.String
+'line'        Literal.String
+'\n'          Text.Whitespace
+
+'flow'        Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'['           Punctuation.Indicator
+'plain_flow'  Name.Variable
+','           Punctuation.Indicator
+' '           Text.Whitespace
+'other'       Name.Variable
+']'           Punctuation.Indicator
+'\n'          Text.Whitespace
