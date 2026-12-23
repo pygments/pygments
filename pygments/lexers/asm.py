@@ -15,7 +15,7 @@ from pygments.lexer import RegexLexer, include, bygroups, using, words, \
 from pygments.lexers.c_cpp import CppLexer, CLexer
 from pygments.lexers.d import DLexer
 from pygments.token import Text, Name, Number, String, Comment, Punctuation, \
-    Other, Keyword, Operator, Whitespace
+    Other, Keyword, Operator, Whitespace, Error
 
 __all__ = ['GasLexer', 'ObjdumpLexer', 'DObjdumpLexer', 'CppObjdumpLexer',
            'CObjdumpLexer', 'HsailLexer', 'LlvmLexer', 'LlvmMirBodyLexer',
@@ -370,7 +370,9 @@ class LlvmLexer(RegexLexer):
     #: optional Comment or Whitespace
     string = r'"[^"]*?"'
     identifier = r'([-a-zA-Z$._][\w\-$.]*|' + string + ')'
-    block_label = r'(' + identifier + r'|(\d+))'
+    # the label is bounded, since its rule is tried again from each position of
+    # a long word
+    block_label = r'(([-a-zA-Z$._][\w\-$.]{0,100}|' + string + r')|(\d+))'
 
     tokens = {
         'root': [
@@ -393,7 +395,11 @@ class LlvmLexer(RegexLexer):
             (r'0[xX][KLMHR]?[a-fA-F0-9]+', Number),
             (r'-?\d+(?:[.]\d+)?(?:[eE][-+]?\d+(?:[.]\d+)?)?', Number),
 
-            (r'[=<>{}\[\]()*.,!]|x\b', Punctuation)
+            (r'[=<>{}\[\]()*.,!]|x\b', Punctuation),
+
+            # a word that no rule accepts: take all of it at once, since the
+            # label rule scans the whole word each time it fails
+            (r'[-a-zA-Z$._][\w\-$.]*', Error),
         ],
         'whitespace': [
             (r'\s+', Whitespace),
@@ -419,11 +425,11 @@ class LlvmLexer(RegexLexer):
                 'argmemonly', 'args', 'arm_aapcs_vfpcc', 'arm_aapcscc',
                 'arm_apcscc', 'ashr', 'asm', 'atomic', 'atomicrmw',
                 'attributes', 'available_externally', 'avr_intrcc',
-                'avr_signalcc', 'bit', 'bitcast', 'bitMask', 'blockaddress',
-                'blockcount', 'br', 'branchFunnel', 'builtin', 'byArg',
-                'byref', 'byte', 'byteArray', 'byval', 'c', 'call', 'callbr',
-                'callee', 'caller', 'calls', 'canAutoHide', 'catch',
-                'catchpad', 'catchret', 'catchswitch', 'cc', 'ccc',
+                'avr_signalcc', 'bit', 'bitcast', 'bitextract', 'bitinsert',
+                'bitMask', 'blockaddress', 'blockcount', 'br', 'branchFunnel',
+                'builtin', 'byArg', 'byref', 'byte', 'byteArray', 'byval', 'c',
+                'call', 'callbr', 'callee', 'caller', 'calls', 'canAutoHide',
+                'catch', 'catchpad', 'catchret', 'catchswitch', 'cc', 'ccc',
                 'cfguard_checkcc', 'cleanup', 'cleanuppad', 'cleanupret',
                 'cmpxchg', 'cold', 'coldcc', 'comdat', 'common', 'constant',
                 'contract', 'convergent', 'critical', 'cxx_fast_tlscc',
@@ -460,11 +466,11 @@ class LlvmLexer(RegexLexer):
                 'optnone', 'optsize', 'or', 'ord', 'param', 'params',
                 'partition', 'path', 'personality', 'phi', 'poison',
                 'preallocated', 'prefix', 'preserve_allcc', 'preserve_mostcc',
-                'private', 'prologue', 'protected', 'ptrtoint', 'ptx_device',
-                'ptx_kernel', 'readnone', 'readNone', 'readonly', 'readOnly',
-                'reassoc', 'refs', 'relbf', 'release', 'resByArg', 'resume',
-                'ret', 'returnDoesNotAlias', 'returned', 'returns_twice',
-                'safestack', 'samesize', 'sanitize_address',
+                'private', 'prologue', 'protected', 'ptrtoaddr', 'ptrtoint',
+                'ptx_device', 'ptx_kernel', 'readnone', 'readNone', 'readonly',
+                'readOnly', 'reassoc', 'refs', 'relbf', 'release', 'resByArg',
+                'resume', 'ret', 'returnDoesNotAlias', 'returned',
+                'returns_twice', 'safestack', 'samesize', 'sanitize_address',
                 'sanitize_hwaddress', 'sanitize_memory', 'sanitize_memtag',
                 'sanitize_thread', 'sdiv', 'section', 'select', 'seq_cst',
                 'sext', 'sge', 'sgt', 'shadowcallstack', 'shl',
@@ -502,7 +508,10 @@ class LlvmLexer(RegexLexer):
                    Keyword.Type),
 
             # Integer types
-            (r'i[1-9]\d*', Keyword.Type)
+            (r'i[1-9]\d*', Keyword.Type),
+
+            # Byte types
+            (r'b[1-9]\d*', Keyword.Type)
         ]
     }
 
@@ -931,7 +940,9 @@ class Ca65Lexer(RegexLexer):
         'root': [
             (r';.*', Comment.Single),
             (r'\s+', Whitespace),
-            (r'[a-z_.@$][\w.@$]*:', Name.Label),
+            # the label is bounded, since the rule is tried again from each
+            # position of a long word
+            (r'[a-z_.@$][\w.@$]{0,100}:', Name.Label),
             (r'((ld|st)[axy]|(in|de)[cxy]|asl|lsr|ro[lr]|adc|sbc|cmp|cp[xy]'
              r'|cl[cvdi]|se[cdi]|jmp|jsr|bne|beq|bpl|bmi|bvc|bvs|bcc|bcs'
              r'|p[lh][ap]|rt[is]|brk|nop|ta[xy]|t[xy]a|txs|tsx|and|ora|eor'
@@ -948,9 +959,13 @@ class Ca65Lexer(RegexLexer):
         ]
     }
 
-    def analyse_text(self, text):
-        # comments in GAS start with "#"
-        if re.search(r'^\s*;', text, re.MULTILINE):
+    def analyse_text(text):
+        # Look for directives that GAS does not have. The
+        # operands keep CSS selectors such as ".segment {" from matching.
+        if re.search(r'^[ \t]*\.(?:(?:segment|setcpu)[ \t]+"'
+                     r'|(?:(?:import|export|global)zp|macpack)[ \t]+\w'
+                     r'|(?:endproc|endscope|zeropage)[ \t]*(?:;|$))',
+                     text, re.MULTILINE | re.IGNORECASE):
             return 0.9
 
 
@@ -1009,7 +1024,10 @@ class Dasm16Lexer(RegexLexer):
             (identifier + ':', Name.Label),
             (instruction, Name.Function, 'instruction-args'),
             (r'\.' + identifier, Name.Function, 'data-args'),
-            (r'[\r\n]+', Whitespace)
+            (r'[\r\n]+', Whitespace),
+            # a word that no rule accepts: take all of it at once, since the
+            # label rules scan the whole word each time they fail
+            (char + '+', Error),
         ],
 
         'numeric' : [

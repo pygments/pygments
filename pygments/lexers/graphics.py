@@ -11,7 +11,7 @@
 from pygments.lexer import RegexLexer, words, include, bygroups, using, \
     this, default
 from pygments.token import Text, Comment, Operator, Keyword, Name, \
-    Number, Punctuation, String, Whitespace
+    Number, Punctuation, String, Whitespace, Error
 
 __all__ = ['GLShaderLexer', 'PostScriptLexer', 'AsymptoteLexer', 'GnuplotLexer',
            'PovrayLexer', 'HLSLShaderLexer']
@@ -564,6 +564,9 @@ class GnuplotLexer(RegexLexer):
                       Text, Punctuation, Whitespace, Operator), 'genericargs'),
             (r'@[a-zA-Z_]\w*', Name.Constant),  # macros
             (r';', Keyword),
+            # A word that no rule accepts: take all of it at once, since the
+            # assignment rules above scan the whole word each time they fail.
+            (r'[a-zA-Z_]\w*', Error),
         ],
         'comment': [
             (r'[^\\\n]+', Comment),

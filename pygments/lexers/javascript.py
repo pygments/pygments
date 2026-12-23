@@ -28,6 +28,7 @@ JS_IDENT_PART = ('(?:[$' + uni.combine('Lu', 'Ll', 'Lt', 'Lm', 'Lo', 'Nl',
                                        'Mn', 'Mc', 'Nd', 'Pc') +
                  '\u200c\u200d]|\\\\u[a-fA-F0-9]{4})')
 JS_IDENT = JS_IDENT_START + '(?:' + JS_IDENT_PART + ')*'
+JS_ESCAPE = r'\\(?:x[0-9a-fA-F]{2}|u(?:[0-9a-fA-F]{4}|\{[0-9a-fA-F]+\})|\r\n|.)'
 
 
 class JavascriptLexer(RegexLexer):
@@ -113,18 +114,33 @@ class JavascriptLexer(RegexLexer):
             (r'(super)(\s*)(\([\w,?.$\s]+\s*\))',
              bygroups(Keyword, Whitespace), 'slashstartsregex'),
             # Match stuff like: function() {...}
-            (r'([a-zA-Z_?.$][\w?.$]*)(?=\(\) \{)', Name.Other, 'slashstartsregex'),
+            # the length of the name is bounded, since the rule is tried again
+            # from each position of a long run of name characters
+            (r'([a-zA-Z_?.$][\w?.$]{0,100})(?=\(\) \{)', Name.Other, 'slashstartsregex'),
 
             (JS_IDENT, Name.Other),
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
-            (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
+            # only if the string is closed, so that a stray quote (like an
+            # apostrophe in JSX text) does not start one
+            (r'"(?=(?:[^"\\\n]|\\.)*")', String.Double, 'string-double'),
+            (r"'(?=(?:[^'\\\n]|\\.)*')", String.Single, 'string-single'),
             (r'`', String.Backtick, 'interp'),
             # private identifier
             (r'#[a-zA-Z_]\w*', Name),
         ],
+        # a string does not continue after an unescaped newline
+        'string-double': [
+            (r'"', String.Double, '#pop'),
+            (JS_ESCAPE, String.Escape),
+            (r'[^"\\\n]+', String.Double),
+        ],
+        'string-single': [
+            (r"'", String.Single, '#pop'),
+            (JS_ESCAPE, String.Escape),
+            (r"[^'\\\n]+", String.Single),
+        ],
         'interp': [
             (r'`', String.Backtick, '#pop'),
-            (r'\\.', String.Backtick),
+            (JS_ESCAPE, String.Escape),
             (r'\$\{', String.Interpol, ('interp-inside', 'slashstartsregex')),
             (r'\$', String.Backtick),
             (r'[^`\\$]+', String.Backtick),
@@ -172,7 +188,7 @@ class TypeScriptLexer(JavascriptLexer):
             (r'\b(module)(\s+)([\w?.$]+)(\s*)',
              bygroups(Keyword.Reserved, Whitespace, Name.Other, Whitespace), 'slashstartsregex'),
             # Match stuff like: (function: return type)
-            (r'([\w?.$]+)(\s*)(:)(\s*)([\w?.$]+)',
+            (r'([\w?.$]{1,100})(\s*)(:)(\s*)([\w?.$]+)',
              bygroups(Name.Other, Whitespace, Operator, Whitespace, Keyword.Type)),
             # Match stuff like: Decorators
             (r'@' + JS_IDENT, Keyword.Declaration),
@@ -350,8 +366,10 @@ class LiveScriptLexer(RegexLexer):
         'root': [
             (r'\A(?=\s|/)', Text, 'slashstartsregex'),
             include('commentsandwhitespace'),
+            # the length of what precedes a backcall is bounded, since the rule
+            # is tried at each position of a line
             (r'(?:\([^()]+\))?[ ]*[~-]{1,2}>|'
-             r'(?:\(?[^()\n]+\)?)?[ ]*<[~-]{1,2}', Name.Function),
+             r'(?:\(?[^()\n]{1,200}\)?)?[ ]*<[~-]{1,2}', Name.Function),
             (r'\+\+|&&|(?<![.$])\b(?:and|x?or|is|isnt|not)\b|\?|:|=|'
              r'\|\||\\(?=\n)|(<<|>>>?|==?|!=?|'
              r'~(?!\~?>)|-(?!\-?>)|<(?!\[)|(?<!\])>|'
@@ -372,7 +390,7 @@ class LiveScriptLexer(RegexLexer):
              r'decodeURIComponent|encodeURI|encodeURIComponent|'
              r'eval|isFinite|isNaN|parseFloat|parseInt|document|window|'
              r'globalThis|Symbol|Symbol|BigInt)\b', Name.Builtin),
-            (r'([$a-zA-Z_][\w.\-:$]*)(\s*)([:=])(\s+)',
+            (r'([$a-zA-Z_][\w.\-:$]{0,100})(\s*)([:=])(\s+)',
                 bygroups(Name.Variable, Whitespace, Operator, Whitespace),
                 'slashstartsregex'),
             (r'(@[$a-zA-Z_][\w.\-:$]*)(\s*)([:=])(\s+)',
@@ -580,7 +598,7 @@ class LassoLexer(RegexLexer):
         'noprocess': [
             (r'\[/noprocess\]', Comment.Preproc, '#pop'),
             (r'\[', Other),
-            (r'[^[]', Other),
+            (r'[^[]+', Other),
         ],
         'squarebrackets': [
             (r'\]', Comment.Preproc, '#pop'),
@@ -832,13 +850,13 @@ class ObjectiveJLexer(RegexLexer):
             (';', Punctuation),
         ],
         'whitespace': [
-            (r'(@import)(\s+)("(?:\\\\|\\"|[^"])*")',
+            (r'(@import)(\s+)("(?:\\[\s\S]|[^"\\])*")',
              bygroups(Comment.Preproc, Whitespace, String.Double)),
-            (r'(@import)(\s+)(<(?:\\\\|\\>|[^>])*>)',
+            (r'(@import)(\s+)(<(?:\\[\s\S]|[^>\\])*>)',
              bygroups(Comment.Preproc, Whitespace, String.Double)),
-            (r'(#(?:include|import))(\s+)("(?:\\\\|\\"|[^"])*")',
+            (r'(#(?:include|import))(\s+)("(?:\\[\s\S]|[^"\\])*")',
              bygroups(Comment.Preproc, Whitespace, String.Double)),
-            (r'(#(?:include|import))(\s+)(<(?:\\\\|\\>|[^>])*>)',
+            (r'(#(?:include|import))(\s+)(<(?:\\[\s\S]|[^>\\])*>)',
              bygroups(Comment.Preproc, Whitespace, String.Double)),
 
             (r'#if\s+0', Comment.Preproc, 'if0'),
@@ -1011,7 +1029,7 @@ class ObjectiveJLexer(RegexLexer):
     }
 
     def analyse_text(text):
-        if re.search(r'^\s*@import\s+[<"]', text, re.MULTILINE):
+        if re.search(r'^[^\S\n]*@import\s+[<"]', text, re.MULTILINE):
             # special directive found in most Objective-J files
             return True
         return False
@@ -1078,7 +1096,9 @@ class CoffeeScriptLexer(RegexLexer):
              r'decodeURIComponent|encodeURI|encodeURIComponent|'
              r'eval|isFinite|isNaN|parseFloat|parseInt|document|window|globalThis|Symbol)\b',
              Name.Builtin),
-            (r'([$a-zA-Z_][\w.:$]*)(\s*)([:=])(\s+)',
+            # the length of the name is bounded, since the rule is tried again
+            # from each position of a long run of name characters
+            (r'([$a-zA-Z_][\w.:$]{0,100})(\s*)([:=])(\s+)',
                 bygroups(Name.Variable, Whitespace, Operator, Whitespace),
                 'slashstartsregex'),
             (r'(@[$a-zA-Z_][\w.:$]*)(\s*)([:=])(\s+)',
@@ -1160,6 +1180,7 @@ class MaskLexer(RegexLexer):
         'string-base': [
             (r'\\.', String.Escape),
             (r'~\[', String.Interpol, 'interpolation'),
+            (r'[^\'"\\~]+', String.Single),
             (r'.', String.Single),
         ],
         'string-single': [
@@ -1252,8 +1273,6 @@ class MaskLexer(RegexLexer):
 class EarlGreyLexer(RegexLexer):
     """
     For Earl-Grey source code.
-
-    .. versionadded: 2.1
     """
 
     name = 'Earl Grey'
@@ -1261,7 +1280,7 @@ class EarlGreyLexer(RegexLexer):
     filenames = ['*.eg']
     mimetypes = ['text/x-earl-grey']
     url = 'https://github.com/breuleux/earl-grey'
-    version_added = ''
+    version_added = '2.1'
 
     tokens = {
         'root': [
@@ -1347,11 +1366,11 @@ class EarlGreyLexer(RegexLexer):
                     (?<=[=\-]>)|
                     (?<=with|each|with)|
                     (?<=each\*|where)
-                )(\s+)
+                )([^\S\n]+)
                 ([a-zA-Z$_](?:[\w$-]*[\w$])?)(:)''',
              bygroups(Whitespace, Keyword.Control, Punctuation)),
             (r'''(?x)
-                (?<![+\-*/~^<>%&|?!@#.])(\s+)
+                (?<![+\-*/~^<>%&|?!@#.])([^\S\n]+)
                 ([a-zA-Z$_](?:[\w$-]*[\w$])?)(:)''',
              bygroups(Whitespace, Keyword.Control, Punctuation)),
         ],
@@ -1421,8 +1440,8 @@ class EarlGreyLexer(RegexLexer):
              r'U[a-fA-F0-9]{8}|x[a-fA-F0-9]{2}|[0-7]{1,3})', String.Escape)
         ],
         'strings': [
-            (r'[^\\\'"]', String),
-            (r'[\'"\\]', String),
+            (r'[^\\\'"{]+', String),
+            (r'[\'"\\{]', String),
             (r'\n', String)  # All strings are multiline in EG
         ],
         'dqs': [
@@ -1548,14 +1567,12 @@ class NodeConsoleLexer(Lexer):
         '4'
         > b == a
         false
-
-    .. versionadded: 2.10
     """
     name = 'Node.js REPL console session'
     aliases = ['nodejsrepl', ]
     mimetypes = ['text/x-nodejsrepl', ]
     url = 'https://nodejs.org'
-    version_added = ''
+    version_added = '2.10'
 
     def get_tokens_unprocessed(self, text):
         jslexer = JavascriptLexer(**self.options)

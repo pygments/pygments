@@ -1,0 +1,16 @@
+---input---
+dn: cn=x
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-
+
+---tokens---
+'dn'          Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'cn'          Name.Attribute
+'='           Operator
+'x'           Literal.String
+'\n'          Text.Whitespace
+
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' Error
+'-'           Punctuation
+'\n'          Text.Whitespace

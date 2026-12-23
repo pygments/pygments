@@ -141,7 +141,7 @@ class RebolLexer(RegexLexer):
             (r'[+-]?\d+(\'\d+)?[.,]\d*', Number.Float),
             (r'[+-]?\d+(\'\d+)?', Number),
             (r'[\[\]()]', Generic.Strong),
-            (r'[a-z]+[^(^{"\s:)]*://[^(^{"\s)]*', Name.Decorator),  # url
+            (r'[a-z][^(^{"\s:)]*://[^(^{"\s)]*', Name.Decorator),  # url
             (r'mailto:[^(^{"@\s)]+@[^(^{"@\s)]+', Name.Decorator),  # url
             (r'[^(^{"@\s)]+@[^(^{"@\s)]+', Name.Decorator),         # email
             (r'comment\s"', Comment, 'commentString1'),
@@ -233,7 +233,7 @@ class RebolLexer(RegexLexer):
         if re.match(r'^\s*REBOL\s*\[', text, re.IGNORECASE):
             # The code starts with REBOL header
             return 1.0
-        elif re.search(r'\s*REBOL\s*\[', text, re.IGNORECASE):
+        elif re.search(r'REBOL\s*\[', text, re.IGNORECASE):
             # The code contains REBOL header but also some text before it
             return 0.5
 
@@ -333,7 +333,7 @@ class RedLexer(RegexLexer):
             (r'[+-]?\d+(\'\d+)?[.,]\d*', Number.Float),
             (r'[+-]?\d+(\'\d+)?', Number),
             (r'[\[\]()]', Generic.Strong),
-            (r'[a-z]+[^(^{"\s:)]*://[^(^{"\s)]*', Name.Decorator),  # url
+            (r'[a-z][^(^{"\s:)]*://[^(^{"\s)]*', Name.Decorator),  # url
             (r'mailto:[^(^{"@\s)]+@[^(^{"@\s)]+', Name.Decorator),  # url
             (r'[^(^{"@\s)]+@[^(^{"@\s)]+', Name.Decorator),         # email
             (r'comment\s"', Comment, 'commentString1'),

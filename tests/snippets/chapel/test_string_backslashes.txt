@@ -1,0 +1,122 @@
+---input---
+var s = "a\"b";
+var c = 'a\'b';
+var t = "\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+var u = '\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+---tokens---
+'var'         Keyword.Declaration
+' '           Text.Whitespace
+'s'           Name.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"a\\"b"'     Literal.String
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'var'         Keyword.Declaration
+' '           Text.Whitespace
+'c'           Name.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'a\\'b'"     Literal.String
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'var'         Keyword.Declaration
+' '           Text.Whitespace
+'t'           Name.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"'           Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\\n'        Text
+
+'var'         Keyword.Declaration
+' '           Text.Whitespace
+'u'           Name.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'"           Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\'          Error
+'\\\n'        Text

@@ -734,8 +734,7 @@
 
 '{{'          Comment.Preproc
 ' '           Text
-'2'           Literal.Number
-'0'           Literal.Number
+'20'          Literal.Number
 ' '           Text
 '/'           Operator
 '/'           Operator
@@ -1161,8 +1160,7 @@
 ' '           Text
 '..'          Operator
 ' '           Text
-'1'           Literal.Number
-'0'           Literal.Number
+'10'          Literal.Number
 ' '           Text
 '-'           Operator
 ' '           Text
@@ -1567,8 +1565,7 @@
 "'a'"         Literal.String.Single
 ','           Operator
 ' '           Text
-'4'           Literal.Number
-'3'           Literal.Number
+'43'          Literal.Number
 ')'           Operator
 ' '           Text
 '}}'          Comment.Preproc
@@ -4878,8 +4875,7 @@
 
 '{{'          Comment.Preproc
 ' '           Text
-'2'           Literal.Number
-'0'           Literal.Number
+'20'          Literal.Number
 '|'           Operator
 'number_format' Name.Function
 ' '           Text
@@ -4888,8 +4884,7 @@
 
 '{{'          Comment.Preproc
 ' '           Text
-'2'           Literal.Number
-'0.25'        Literal.Number
+'20.25'       Literal.Number
 '|'           Operator
 'number_format' Name.Function
 ' '           Text
@@ -4898,8 +4893,7 @@
 
 '{{'          Comment.Preproc
 ' '           Text
-'2'           Literal.Number
-'0.25'        Literal.Number
+'20.25'       Literal.Number
 '|'           Operator
 'number_format' Name.Function
 '('           Operator
@@ -4911,8 +4905,7 @@
 
 '{{'          Comment.Preproc
 ' '           Text
-'2'           Literal.Number
-'0.25'        Literal.Number
+'20.25'       Literal.Number
 '|'           Operator
 'number_format' Name.Function
 '('           Operator
@@ -4927,10 +4920,7 @@
 
 '{{'          Comment.Preproc
 ' '           Text
-'1'           Literal.Number
-'0'           Literal.Number
-'2'           Literal.Number
-'0.25'        Literal.Number
+'1020.25'     Literal.Number
 '|'           Operator
 'number_format' Name.Function
 ' '           Text
@@ -4939,10 +4929,7 @@
 
 '{{'          Comment.Preproc
 ' '           Text
-'1'           Literal.Number
-'0'           Literal.Number
-'2'           Literal.Number
-'0.25'        Literal.Number
+'1020.25'     Literal.Number
 '|'           Operator
 'number_format' Name.Function
 '('           Operator
@@ -4957,10 +4944,7 @@
 
 '{{'          Comment.Preproc
 ' '           Text
-'1'           Literal.Number
-'0'           Literal.Number
-'2'           Literal.Number
-'0.25'        Literal.Number
+'1020.25'     Literal.Number
 '|'           Operator
 'number_format' Name.Function
 '('           Operator
@@ -4978,8 +4962,7 @@
 
 '{{'          Comment.Preproc
 ' '           Text
-'2'           Literal.Number
-'0'           Literal.Number
+'20'          Literal.Number
 '|'           Operator
 'number_format' Name.Function
 ' '           Text
@@ -4988,8 +4971,7 @@
 
 '{{'          Comment.Preproc
 ' '           Text
-'2'           Literal.Number
-'0.25'        Literal.Number
+'20.25'       Literal.Number
 '|'           Operator
 'number_format' Name.Function
 ' '           Text
@@ -4998,8 +4980,7 @@
 
 '{{'          Comment.Preproc
 ' '           Text
-'2'           Literal.Number
-'0.25'        Literal.Number
+'20.25'       Literal.Number
 '|'           Operator
 'number_format' Name.Function
 '('           Operator
@@ -5011,8 +4992,7 @@
 
 '{{'          Comment.Preproc
 ' '           Text
-'2'           Literal.Number
-'0.25'        Literal.Number
+'20.25'       Literal.Number
 '|'           Operator
 'number_format' Name.Function
 '('           Operator
@@ -5027,10 +5007,7 @@
 
 '{{'          Comment.Preproc
 ' '           Text
-'1'           Literal.Number
-'0'           Literal.Number
-'2'           Literal.Number
-'0.25'        Literal.Number
+'1020.25'     Literal.Number
 '|'           Operator
 'number_format' Name.Function
 '('           Operator
@@ -5045,10 +5022,7 @@
 
 '{{'          Comment.Preproc
 ' '           Text
-'1'           Literal.Number
-'0'           Literal.Number
-'2'           Literal.Number
-'0.25'        Literal.Number
+'1020.25'     Literal.Number
 '|'           Operator
 'number_format' Name.Function
 '('           Operator
@@ -5276,8 +5250,7 @@
 
 '{{'          Comment.Preproc
 ' '           Text
-'2'           Literal.Number
-'1.3'         Literal.Number
+'21.3'        Literal.Number
 '|'           Operator
 'round'       Name.Function
 '('           Operator
@@ -5289,8 +5262,7 @@
 
 '{{'          Comment.Preproc
 ' '           Text
-'2'           Literal.Number
-'1.3'         Literal.Number
+'21.3'        Literal.Number
 '|'           Operator
 'round'       Name.Function
 '('           Operator
@@ -5305,8 +5277,7 @@
 
 '{{'          Comment.Preproc
 ' '           Text
-'2'           Literal.Number
-'1.3'         Literal.Number
+'21.3'        Literal.Number
 '|'           Operator
 'round'       Name.Function
 '('           Operator
@@ -7187,8 +7158,7 @@
 ' '           Text
 'high'        Name.Variable
 '='           Operator
-'1'           Literal.Number
-'0'           Literal.Number
+'10'          Literal.Number
 '+'           Operator
 '0'           Literal.Number
 ','           Operator
@@ -11136,8 +11106,7 @@
 ' '           Text
 '>'           Operator
 ' '           Text
-'1'           Literal.Number
-'0'           Literal.Number
+'10'          Literal.Number
 ' '           Text
 '%}'          Comment.Preproc
 '\n  A2\n'    Other
@@ -12884,8 +12853,7 @@
 '|'           Operator
 'default'     Name.Function
 '('           Operator
-'2'           Literal.Number
-'0'           Literal.Number
+'20'          Literal.Number
 ')'           Operator
 ' '           Text
 '}}'          Comment.Preproc
@@ -13067,8 +13035,7 @@
 '|'           Operator
 'default'     Name.Function
 '('           Operator
-'2'           Literal.Number
-'0'           Literal.Number
+'20'          Literal.Number
 ')'           Operator
 ' '           Text
 '}}'          Comment.Preproc
@@ -13354,8 +13321,7 @@
 '|'           Operator
 'default'     Name.Function
 '('           Operator
-'2'           Literal.Number
-'0'           Literal.Number
+'20'          Literal.Number
 ')'           Operator
 ' '           Text
 '}}'          Comment.Preproc
@@ -16530,9 +16496,7 @@
 ' '           Text
 'in'          Keyword
 ' '           Text
-'1'           Literal.Number
-'2'           Literal.Number
-'5'           Literal.Number
+'125'         Literal.Number
 ' '           Text
 '?'           Operator
 ' '           Text

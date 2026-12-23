@@ -1,0 +1,13 @@
+---input---
+a=b&aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&c=d
+
+---tokens---
+'a'           Name.Tag
+'='           Operator
+'b'           Literal.String
+'&'           Punctuation
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' Error
+'&'           Error
+'c'           Name.Tag
+'='           Operator
+'d\n'         Literal.String

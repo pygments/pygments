@@ -6,8 +6,7 @@
 '\n'          Text.Whitespace
 
 'define'      Keyword
-' '           Text
-'g'           Text
+' g'          Text
 'c'           Text
 'd'           Text
 '('           Punctuation
@@ -20,24 +19,16 @@
 '{'           Punctuation
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
-' '           Text
-' '           Text
+'    '        Text
 'auto'        Keyword
-' '           Text
-'t'           Text
-'m'           Text
+' tm'         Text
 'p'           Text
 ';'           Punctuation
 '\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
-' '           Text
-' '           Text
+'    '        Text
 '/*'          Comment.Multiline
 '\n     '     Comment.Multiline
 '*'           Comment.Multiline
@@ -45,10 +36,7 @@
 '*/'          Comment.Multiline
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
-' '           Text
-' '           Text
+'    '        Text
 'while'       Keyword
 ' '           Text
 '('           Punctuation
@@ -62,16 +50,7 @@
 '{'           Punctuation
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-'t'           Text
-'m'           Text
+'        tm'  Text
 'p'           Text
 ' '           Text
 '='           Operator
@@ -84,14 +63,7 @@
 ';'           Punctuation
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
+'        '    Text
 'a'           Text
 ' '           Text
 '='           Operator
@@ -100,35 +72,20 @@
 ';'           Punctuation
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
+'        '    Text
 'b'           Text
 ' '           Text
 '='           Operator
-' '           Text
-'t'           Text
-'m'           Text
+' tm'         Text
 'p'           Text
 ';'           Punctuation
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
-' '           Text
-' '           Text
+'    '        Text
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
-' '           Text
-' '           Text
+'    '        Text
 'return'      Keyword
 ' '           Text
 'a'           Text
@@ -141,8 +98,7 @@
 '"gcd(225, 150) = "' Literal.String
 ' '           Text
 ';'           Punctuation
-' '           Text
-'g'           Text
+' g'          Text
 'c'           Text
 'd'           Text
 '('           Punctuation
@@ -347,14 +303,7 @@
 '*'           Operator
 ' '           Text
 '2'           Literal.Number
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
+'        '    Text
 '/*'          Comment.Multiline
 ' == a '      Comment.Multiline
 '*'           Comment.Multiline
@@ -371,13 +320,7 @@
 '*/'          Comment.Multiline
 ' '           Text
 '1.5'         Literal.Number
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
+'       '     Text
 '/*'          Comment.Multiline
 ' == a '      Comment.Multiline
 '/'           Comment.Multiline
@@ -394,15 +337,7 @@
 '*'           Operator
 ' '           Text
 '3'           Literal.Number
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
+'         '   Text
 '/*'          Comment.Multiline
 ' == a '      Comment.Multiline
 '*'           Comment.Multiline
@@ -422,12 +357,7 @@
 '*'           Operator
 ' '           Text
 '4'           Literal.Number
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
+'      '      Text
 '/*'          Comment.Multiline
 ' == a '      Comment.Multiline
 '*'           Comment.Multiline
@@ -450,10 +380,7 @@
 '*/'          Comment.Multiline
 ' '           Text
 '.4'          Literal.Number
-' '           Text
-' '           Text
-' '           Text
-' '           Text
+'    '        Text
 '/*'          Comment.Multiline
 ' == a '      Comment.Multiline
 '/'           Comment.Multiline
@@ -476,9 +403,7 @@
 '*/'          Comment.Multiline
 ' '           Text
 '1.3'         Literal.Number
-' '           Text
-' '           Text
-' '           Text
+'   '         Text
 '/*'          Comment.Multiline
 ' == a '      Comment.Multiline
 '/'           Comment.Multiline
@@ -501,9 +426,7 @@
 '/'           Operator
 ' '           Text
 '1.3'         Literal.Number
-' '           Text
-' '           Text
-' '           Text
+'   '         Text
 '/*'          Comment.Multiline
 ' == a '      Comment.Multiline
 '/'           Comment.Multiline

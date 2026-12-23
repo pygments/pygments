@@ -1,0 +1,69 @@
+---input---
+echo foo `#` bar
+echo foo `# '` bar
+echo foo `# "` \
+  bar
+echo `# escaped \` backtick
+printf middle` right
+echo `printf word#suffix` right
+
+---tokens---
+'echo'        Name.Builtin
+' '           Text.Whitespace
+'foo'         Text
+' '           Text.Whitespace
+'`'           Literal.String.Backtick
+'#'           Comment.Single
+'`'           Literal.String.Backtick
+' '           Text.Whitespace
+'bar'         Text
+'\n'          Text.Whitespace
+
+'echo'        Name.Builtin
+' '           Text.Whitespace
+'foo'         Text
+' '           Text.Whitespace
+'`'           Literal.String.Backtick
+"# '"         Comment.Single
+'`'           Literal.String.Backtick
+' '           Text.Whitespace
+'bar'         Text
+'\n'          Text.Whitespace
+
+'echo'        Name.Builtin
+' '           Text.Whitespace
+'foo'         Text
+' '           Text.Whitespace
+'`'           Literal.String.Backtick
+'# "'         Comment.Single
+'`'           Literal.String.Backtick
+' '           Text.Whitespace
+'\\\n'        Literal.String.Escape
+
+'  '          Text.Whitespace
+'bar'         Text
+'\n'          Text.Whitespace
+
+'echo'        Name.Builtin
+' '           Text.Whitespace
+'`'           Literal.String.Backtick
+'# escaped \\` backtick\n' Comment.Single
+
+'printf'      Name.Builtin
+' '           Text.Whitespace
+'middle'      Text
+'`'           Literal.String.Backtick
+' '           Text.Whitespace
+'right'       Text
+'\n'          Text.Whitespace
+
+'echo'        Name.Builtin
+' '           Text.Whitespace
+'`'           Literal.String.Backtick
+'printf'      Name.Builtin
+' '           Text.Whitespace
+'word#suffix' Text
+'`'           Literal.String.Backtick
+' '           Text.Whitespace
+'right'       Text
+'\n'          Text.Whitespace

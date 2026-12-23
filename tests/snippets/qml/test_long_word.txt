@@ -1,0 +1,17 @@
+---input---
+Item {
+  aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: 1
+}
+
+---tokens---
+'Item'        Name.Other
+' '           Text
+'{'           Punctuation
+'\n  '        Text
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:' Keyword
+' '           Text
+'1'           Literal.Number.Integer
+'\n'          Text
+
+'}'           Punctuation
+'\n'          Text

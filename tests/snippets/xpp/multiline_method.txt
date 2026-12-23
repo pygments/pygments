@@ -1,0 +1,23 @@
+---input---
+public static
+    void main(Args args) {}
+
+---tokens---
+'public'      Keyword
+' '           Text.Whitespace
+'static'      Keyword
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'void'        Keyword
+' '           Text.Whitespace
+'main'        Name.Function
+'('           Punctuation
+'Args'        Name
+' '           Text.Whitespace
+'args'        Name
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace
