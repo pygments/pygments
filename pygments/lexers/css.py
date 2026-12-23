@@ -199,6 +199,13 @@ class CssLexer(RegexLexer):
             (r'(\:{1,2})([\w-]+)', bygroups(Punctuation, Name.Decorator)),
             (r'(\.)([\w-]+)', bygroups(Punctuation, Name.Class)),
             (r'(\#)([\w-]+)', bygroups(Punctuation, Name.Namespace)),
+            # at-rules whose block holds declarations, like a rule does
+            (r'(@)(font-face|property|counter-style|font-palette-values|'
+             r'position-try|view-transition)\b',
+             bygroups(Punctuation, Keyword), 'atrule-declarations'),
+            # the selectors of a keyframes block are percentages
+            (r'(@)((?:-[a-z]+-)?keyframes)\b',
+             bygroups(Punctuation, Keyword), 'keyframes'),
             (r'(@)([\w-]+)', bygroups(Punctuation, Keyword), 'atrule'),
             (r'[\w-]+', Name.Tag),
             (r'[~^*!%&$\[\]()<>|+=@:;,./?-]', Operator),
@@ -208,6 +215,22 @@ class CssLexer(RegexLexer):
         'atrule': [
             (r'\{', Punctuation, 'atcontent'),
             (r';', Punctuation, '#pop'),
+            # `(max-width:600px)`, not a pseudo-class
+            (r':(?=\s*[+-]?\.?[0-9])', Operator),
+            include('numbers'),
+            include('basics'),
+        ],
+        'atrule-declarations': [
+            (r'\{', Punctuation, ('#pop', 'content')),
+            include('basics'),
+        ],
+        'keyframes': [
+            (r'\{', Punctuation, ('#pop', 'keyframes-body')),
+            include('basics'),
+        ],
+        'keyframes-body': [
+            (r'\}', Punctuation, '#pop'),
+            include('numbers'),
             include('basics'),
         ],
         'atcontent': [
@@ -291,6 +314,9 @@ class CssLexer(RegexLexer):
         'numeric-values': [
             # 3, 4, 6 or 8 (with alpha) digits are valid, 1-8 are lexed
             (r'\#[a-fA-F0-9]{1,8}', Number.Hex),
+            include('numbers'),
+        ],
+        'numbers': [
             (r'[+\-]?[0-9]*[.][0-9]+', Number.Float, 'numeric-end'),
             (r'[+\-]?[0-9]+', Number.Integer, 'numeric-end'),
         ],
