@@ -161,13 +161,13 @@ _length_units = (
     'lvh', 'lvw', 'lvmin', 'lvmax', 'lvi', 'lvb',
     'dvh', 'dvw', 'dvmin', 'dvmax', 'dvi', 'dvb',
     'cqw', 'cqh', 'cqi', 'cqb', 'cqmin', 'cqmax',
-    'px', 'mm', 'cm', 'in', 'pt', 'pc', 'q',
+    'px', 'mm', 'cm', 'in', 'pt', 'pc', 'q', 'Q',
 )
 _flex_units = (
     'fr',
 )
 _resolution_units = (
-    'dpi', 'dpcm', 'dppx',
+    'dpi', 'dpcm', 'dppx', 'x',
 )
 _time_units = (
     's', 'ms',
