@@ -244,9 +244,11 @@ class BashSessionLexer(ShellSessionBaseLexer):
     _ps1rgx = re.compile(r'''
         ^(
             # Prompt may start with a bracketed/parenthesized prefix, e.g.
-            # "[venv]" or "(main)".  The bracket ends at its first "]", so that
-            # the alternatives below are not retried for every later "]".
-            (?:\[[^\]\n]*\]|\(\S+\)\s*)?
+            # "[venv]" or "(main)", optionally followed by one space.  The
+            # bracket ends at its first "]", so that the alternatives below are
+            # not retried for every later "]"; a single space cannot compete
+            # with the final "\s*" over a long run of blanks.
+            (?:(?:\[[^\]\n]*\]|\(\S+\))[ ]?)?
             (?:
                 # Shell name such as "sh-3.2"
                 |(?:ba|z)?sh\S*?

@@ -60,7 +60,11 @@
 '-a'          Text
 '\n'          Text.Whitespace
 
-'[main] user@host:~$ ls -a\n' Generic.Output
+'[main] user@host:~$ ' Generic.Prompt
+'ls'          Text
+' '           Text.Whitespace
+'-a'          Text
+'\n'          Text.Whitespace
 
 '/var/log # ' Generic.Prompt
 'pwd'         Name.Builtin
