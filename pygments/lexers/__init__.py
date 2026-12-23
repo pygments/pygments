@@ -319,6 +319,11 @@ def guess_lexer(_text, **options):
         else:
             _text, _ = guess_decode(_text)
 
+    # a byte order mark is not part of the text, and would hide a leading
+    # shebang line or XML declaration from the analysers
+    if _text.startswith('\ufeff'):
+        _text = _text[1:]
+
     # try to get a vim modeline first
     ft = get_filetype_from_buffer(_text)
 
