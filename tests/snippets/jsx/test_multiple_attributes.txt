@@ -8,13 +8,17 @@
 'name'        Name.Attribute
 '='           Operator
 '{'           Punctuation
-"'john'"      Literal.String.Single
+"'"           Literal.String.Single
+'john'        Literal.String.Single
+"'"           Literal.String.Single
 '}'           Punctuation
 ' '           Text.Whitespace
 'last'        Name.Attribute
 '='           Operator
 '{'           Punctuation
-"'doe'"       Literal.String.Single
+"'"           Literal.String.Single
+'doe'         Literal.String.Single
+"'"           Literal.String.Single
 '}'           Punctuation
 ' '           Text.Whitespace
 '/'           Punctuation

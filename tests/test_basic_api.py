@@ -15,8 +15,8 @@ import re
 
 import pytest
 
-from pygments import lexers, formatters, lex, format, __version__
-from pygments.token import _TokenType, Text
+from pygments import lexers, formatters, plugin, lex, format, __version__
+from pygments.token import _TokenType, Name, Text
 from pygments.lexer import RegexLexer
 from pygments.formatter import Formatter
 from pygments.formatters.img import FontNotFound
@@ -47,6 +47,9 @@ def test_lexer_classes(cls):
         assert hasattr(cls, attr)
         assert isinstance(getattr(cls, attr), list), \
             f"{cls}: {attr} attribute wrong"
+    # `get_lexer_for_mimetype` ignores the case of the requested MIME type
+    assert all(mime == mime.lower() for mime in cls.mimetypes), \
+        f"{cls}: mimetypes must be lowercase"
     assert isinstance(cls.url, str), \
         (f"Lexer class {cls.__name__} is missing the `url` attribute. "
          "Please add it to provide a link to the language's homepage "
@@ -190,6 +193,57 @@ def test_get_lexers():
         pass
     else:
         raise Exception
+
+
+@pytest.mark.parametrize('mimetype, lexer_class', [
+    ('application/json', lexers.JsonLexer),
+    ('Application/JSON', lexers.JsonLexer),
+    ('text/S', lexers.SLexer),
+    ('TEXT/X-R', lexers.SLexer),
+])
+def test_get_lexer_for_mimetype_case_insensitive(mimetype, lexer_class):
+    lexer = lexers.get_lexer_for_mimetype(mimetype, opt='val')
+    assert isinstance(lexer, lexer_class)
+    assert lexer.options['opt'] == 'val'
+
+
+@pytest.mark.parametrize('mimetype', [
+    'application/x-case-test', 'Application/X-CASE-Test',
+])
+def test_get_plugin_lexer_for_mimetype_case_insensitive(monkeypatch, mimetype):
+    class PluginLexer(RegexLexer):
+        mimetypes = ['application/x-case-test']
+        tokens = {'root': [(r'.+', Text)]}
+
+    class PluginEntryPoint:
+        def load(self):
+            return PluginLexer
+
+    monkeypatch.setattr(plugin, 'iter_entry_points', lambda group: [PluginEntryPoint()])
+    lexer = lexers.get_lexer_for_mimetype(mimetype, opt='val')
+    assert isinstance(lexer, PluginLexer)
+    assert lexer.options['opt'] == 'val'
+
+
+def test_get_lexer_for_mimetype_unknown():
+    # the error shows the MIME type as it was requested
+    with pytest.raises(ClassNotFound, match="'Application/X-Unknown'"):
+        lexers.get_lexer_for_mimetype('Application/X-Unknown')
+    for not_a_string in (None, 123):
+        with pytest.raises(ClassNotFound):
+            lexers.get_lexer_for_mimetype(not_a_string)
+
+
+@pytest.mark.parametrize('content_type', [
+    'application/json', 'Application/JSON',
+    'APPLICATION/JSON; charset=utf-8', 'Application/Problem+JSON',
+])
+def test_http_lexer_content_type_case_insensitive(content_type):
+    message = (f'HTTP/1.1 200 OK\r\nContent-Type: {content_type}\r\n'
+               '\r\n{"answer": 42}\r\n')
+    tokens = list(lexers.HttpLexer().get_tokens(message))
+    assert (Name.Tag, '"answer"') in tokens
+    assert (Text, '{"answer": 42}\n') not in tokens
 
 
 @pytest.mark.parametrize('cls', [getattr(formatters, name)

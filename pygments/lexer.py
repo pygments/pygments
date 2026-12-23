@@ -127,6 +127,8 @@ class Lexer(metaclass=LexerMeta):
     alias_filenames = []
 
     #: A list of MIME types for content that can be lexed with this lexer.
+    #: They must be lowercase, since the lookup ignores the case of the
+    #: requested MIME type.
     mimetypes = []
 
     #: Priority, should multiple lexers match and no content is provided
