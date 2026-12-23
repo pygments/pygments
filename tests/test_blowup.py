@@ -51,6 +51,7 @@ PAYLOADS = {
     'colons before a brace': lambda n: 'a { ' + 'x: ' * (n // 3) + '{',
     'unterminated here-documents': lambda n: 'cat <<EOF\n' * (n // 10),
     'word after a here-document operator': lambda n: '<<' + 'a' * n,
+    'block comments after a keyword': lambda n: 'type ' + '--[[ ]] ' * (n // 8),
 }
 
 

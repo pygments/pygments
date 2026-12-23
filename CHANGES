@@ -229,6 +229,8 @@ Version 2.22.0
     word without a line break
   * Perl6: Fix quadratic running time on many ``<`` without a closing ``>``;
     a ``<...>`` list of words can be at most 500 characters long
+  * Luau: Fix exponential running time on ``type`` or ``export`` followed by
+    many comments
 
 - Other fixed bugs:
 
