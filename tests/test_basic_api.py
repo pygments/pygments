@@ -26,6 +26,7 @@ from pygments.util import ClassNotFound
 
 TESTDIR = path.dirname(path.abspath(__file__))
 TESTFILE = path.join(TESTDIR, 'test_basic_api.py')
+BUILTIN_LEXER_CLASSES = tuple(lexers._iter_lexerclasses(plugins=False))
 
 test_content = [chr(i) for i in range(33, 128)] * 5
 random.shuffle(test_content)
@@ -40,7 +41,7 @@ def test_lexer_instantiate_all(name):
 
 major, minor, micro = (int(x) for x in __version__.split("."))
 
-@pytest.mark.parametrize('cls', lexers._iter_lexerclasses(plugins=False))
+@pytest.mark.parametrize('cls', BUILTIN_LEXER_CLASSES)
 def test_lexer_classes(cls):
     # test that every lexer class has the correct public API
     assert isinstance(cls.name, str)
@@ -122,7 +123,7 @@ def test_lexer_metadata_uniqueness():
             ), f"Mimetype {mimetype} is not unique: {mimetype_index[mimetype]}"
 
 
-@pytest.mark.parametrize("cls", lexers._iter_lexerclasses(plugins=False))
+@pytest.mark.parametrize('cls', BUILTIN_LEXER_CLASSES)
 def test_random_input(cls):
     inst = cls()
     try:
@@ -139,7 +140,7 @@ def test_random_input(cls):
     assert txt == test_content, f"{cls.name} lexer roundtrip failed: {test_content!r} != {txt!r}"
 
 
-@pytest.mark.parametrize('cls', lexers._iter_lexerclasses(plugins=False))
+@pytest.mark.parametrize('cls', BUILTIN_LEXER_CLASSES)
 def test_lexer_options(cls):
     if cls.__name__ == 'RawTokenLexer':
         # this one is special
