@@ -1,0 +1,25 @@
+---input---
+{{! first }}<p>{{name}}</p>{{~! second ~}}
+{{!-- a }} inside
+and a second line --}}{{name}}
+{{! two
+lines }}
+
+---tokens---
+'{{! first }}' Comment
+'<p>'         Other
+'{{'          Comment.Preproc
+'name'        Name.Variable
+'}}'          Comment.Preproc
+'</p>'        Other
+'{{~! second ~}}' Comment
+'\n'          Other
+
+'{{!-- a }} inside\nand a second line --}}' Comment
+'{{'          Comment.Preproc
+'name'        Name.Variable
+'}}'          Comment.Preproc
+'\n'          Other
+
+'{{! two\nlines }}' Comment
+'\n'          Other
