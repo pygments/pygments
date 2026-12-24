@@ -264,6 +264,9 @@ Version 2.22.0
   * Gherkin, LDIF, Zone: Fix quadratic running time on long runs of blanks
   * Java, Thrift: Fix quadratic running time of method detection on long runs
     of generic and array brackets without whitespace, such as ``<a<a<a``
+  * Earl Grey: Fix exponential regex backtracking on a long import path that
+    is not followed by whitespace, ``;`` or ``,``, and quadratic running time
+    on a long name in a line without ``%`` (#3673)
   * Fix quadratic running time of the ``analyse_text()`` heuristics of about
     25 lexers (C and its relatives, Antlr, VB.NET, Jasmin, Smali, Objective-J,
     Matlab, Bugs, Jags, Stan, Promela, Rebol, Easytrieve) on long runs of

@@ -1305,10 +1305,12 @@ class EarlGreyLexer(RegexLexer):
             include('keywords'),
             include('builtins'),
             include('assignment'),
+            # A name never contains a '%', so looking for one before the name
+            # finds the same lines and scans the rest of the line only once.
             (r'''(?x)
+                (?=.*%)
                 (?:()([a-zA-Z$_](?:[\w$\-]*[\w$])?)|
-                   (?<=[\s{\[(])(\.)([a-zA-Z$_](?:[\w$\-]*[\w$])?))
-                (?=.*%)''',
+                   (?<=[\s{\[(])(\.)([a-zA-Z$_](?:[\w$\-]*[\w$])?))''',
              bygroups(Punctuation, Name.Tag, Punctuation, Name.Class.Start), 'dbs'),
             (r'[rR]?`', String.Backtick, 'bt'),
             (r'[rR]?```', String.Backtick, 'tbt'),
@@ -1332,7 +1334,9 @@ class EarlGreyLexer(RegexLexer):
             (r'%', Operator.DBS, '#pop'),
         ],
         'import_paths': [
-            (r'(?<=[\s:;,])(\.{1,3}(?:[\w\-]*/)*)(\w(?:[\w\-]*\w)*)(?=[\s;,])',
+            # A '/' is not part of a path component, so the directories and
+            # the final component can be split in only one way.
+            (r'(?<=[\s:;,])(\.{1,3}(?:[\w\-]*/)*)(\w(?:[\w\-]*\w)?)(?=[\s;,])',
              bygroups(Text.Whitespace, Text)),
         ],
         'assignment': [
