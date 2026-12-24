@@ -223,6 +223,8 @@ Version 2.22.0
   * Rust: Recognize a character literal after ``:`` or ``->``
     (``Punct { char: '\'' }``) (#3273)
   * Rust: Support non-ASCII identifiers, lifetimes and labels (#3278)
+  * Sass: Lex a variable declaration whose name contains a hyphen, such as
+    ``$my-var: 1``, as a declaration
   * Sass, SCSS: Lex interpolation (``#{...}``) after a selector part or in a
     property name as interpolation, not as an ID selector (#957, #3630)
   * SCSS: Lex a declaration such as ``color: #000000`` as a property and
