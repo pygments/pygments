@@ -1215,7 +1215,12 @@ class KotlinLexer(RegexLexer):
             # Operators
             (r'::|!!|\?[:.]', Operator),
             (r'[~^*!%&\[\]<>|+=/?-]', Operator),
-            # Strings
+            # Strings.  Kotlin 2.2 multi-dollar strings (``$$"..."``,
+            # ``$$$"..."``) only interpolate on as many ``$`` as the prefix.
+            (r'\$\$\$"""', String, 'multiline_string_3'),
+            (r'\$\$"""', String, 'multiline_string_2'),
+            (r'\$\$\$"', String, 'string_3'),
+            (r'\$\$"', String, 'string_2'),
             (r'"""', String, 'multiline_string'),
             (r'"', String, 'string'),
             (r"'\\.'|'[^\\]'", String.Char),
@@ -1294,8 +1299,60 @@ class KotlinLexer(RegexLexer):
             (r'\$', String),
             (r'[^\\"$]+', String)
         ],
-        'interpolation': [
+        'string_2': [
+            (r'"', String, '#pop'),
+            include('string_common_2')
+        ],
+        'multiline_string_2': [
+            (r'"""', String, '#pop'),
             (r'"', String),
+            include('string_common_2')
+        ],
+        # In a ``$$`` string only ``$$`` starts a template; a single ``$``
+        # (or extra ``$`` beyond the pair) is literal text.
+        'string_common_2': [
+            (r'\\\\', String),
+            (r'\\"', String),
+            (r'\\', String),
+            (r'(\$+)(\$\$\{)', bygroups(String, String.Interpol),
+             'interpolation'),
+            (r'\$\$\{', String.Interpol, 'interpolation'),
+            (r'(\$+)(\$\$)((?!\d)\w+)',
+             bygroups(String, String.Interpol, Name)),
+            (r'(\$\$)((?!\d)\w+)', bygroups(String.Interpol, Name)),
+            (r'\$+', String),
+            (r'[^\\"$]+', String)
+        ],
+        'string_3': [
+            (r'"', String, '#pop'),
+            include('string_common_3')
+        ],
+        'multiline_string_3': [
+            (r'"""', String, '#pop'),
+            (r'"', String),
+            include('string_common_3')
+        ],
+        # Likewise, a ``$$$`` string only interpolates on ``$$$``.
+        'string_common_3': [
+            (r'\\\\', String),
+            (r'\\"', String),
+            (r'\\', String),
+            (r'(\$+)(\$\$\$\{)', bygroups(String, String.Interpol),
+             'interpolation'),
+            (r'\$\$\$\{', String.Interpol, 'interpolation'),
+            (r'(\$+)(\$\$\$)((?!\d)\w+)',
+             bygroups(String, String.Interpol, Name)),
+            (r'(\$\$\$)((?!\d)\w+)', bygroups(String.Interpol, Name)),
+            (r'\$+', String),
+            (r'[^\\"$]+', String)
+        ],
+        'interpolation': [
+            (r'\$\$\$"""', String, 'multiline_string_3'),
+            (r'\$\$"""', String, 'multiline_string_2'),
+            (r'\$\$\$"', String, 'string_3'),
+            (r'\$\$"', String, 'string_2'),
+            (r'"""', String, 'multiline_string'),
+            (r'"', String, 'string'),
             (r'\$\{', String.Interpol, 'interpolation'),
             (r'\{', Punctuation, 'scope'),
             (r'\}', String.Interpol, '#pop'),
