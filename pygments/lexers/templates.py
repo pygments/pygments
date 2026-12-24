@@ -1853,8 +1853,10 @@ class HandlebarsLexer(RegexLexer):
         'root': [
             (r'[^{]+', Other),
 
-            # Comment start {{!  }} or {{!--
-            (r'\{\{!.*\}\}', Comment),
+            # Comments {{! }} and {{!-- --}} with optional tilde ~
+            # Only the second form can contain }}
+            (r'(?s)\{\{~?!(?=--).*?--~?\}\}', Comment),
+            (r'(?s)\{\{~?!.*?\}\}', Comment),
 
             # HTML Escaping open {{{expression
             (r'(\{\{\{)(\s*)', bygroups(Comment.Special, Text), 'tag'),
