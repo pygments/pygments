@@ -169,6 +169,8 @@ Version 2.22.0
   * Gherkin: Highlight indented feature headings.
   * Gherkin: Highlight unquoted numbers in steps as numbers and not as strings
     (#1041, #3652, reported by bhreinb)
+  * Gnuplot: Lex nested parentheses in the condition of an ``if``, and blocks
+    in braces (#1552, #3676, reported by alexander-novo)
   * GraphQL: Lex type system definitions (schemas, types, interfaces, unions,
     enums, inputs, scalars and directive definitions) and block strings, and
     do not lex the start of a float such as ``123.5`` as an integer

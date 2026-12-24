@@ -564,6 +564,7 @@ class GnuplotLexer(RegexLexer):
                       Text, Punctuation, Whitespace, Operator), 'genericargs'),
             (r'@[a-zA-Z_]\w*', Name.Constant),  # macros
             (r';', Keyword),
+            (r'[{}]', Punctuation),  # blocks
             # A word that no rule accepts: take all of it at once, since the
             # assignment rules above scan the whole word each time they fail.
             (r'[a-zA-Z_]\w*', Error),
@@ -581,8 +582,8 @@ class GnuplotLexer(RegexLexer):
         ],
         'noargs': [
             include('whitespace'),
-            # semicolon and newline end the argument list
-            (r';', Punctuation, '#pop'),
+            # semicolon, newline and the end of a block end the argument list
+            (r'[;}]', Punctuation, '#pop'),
             (r'\n', Whitespace, '#pop'),
         ],
         'dqstring': [
@@ -609,7 +610,8 @@ class GnuplotLexer(RegexLexer):
             (r'\d+\.\d*|\.\d+', Number.Float),
             (r'-?\d+', Number.Integer),
             ('[,.~!%^&*+=|?:<>/-]', Operator),
-            (r'[{}()\[\]]', Punctuation),
+            (r'\{', Punctuation, 'complex'),
+            (r'[()\[\]]', Punctuation),
             (r'(eq|ne)\b', Operator.Word),
             (r'([a-zA-Z_]\w*)(\s*)(\()',
              bygroups(Name.Function, Text, Punctuation)),
@@ -664,6 +666,18 @@ class GnuplotLexer(RegexLexer):
         ],
         'if': [
             (r'\)', Punctuation, '#pop'),
+            (r'\(', Punctuation, 'parens'),
+            (r'([a-zA-Z_]\w*)(\s*)(\()',
+             bygroups(Name.Function, Text, Punctuation), 'parens'),
+            include('genericargs'),
+        ],
+        'parens': [
+            (r'(?=[;\n])', Text, '#pop'),  # not closed
+            include('if'),
+        ],
+        'complex': [  # a complex number such as {0,1}
+            (r'(?=[;\n])', Text, '#pop'),  # not closed
+            (r'\}', Punctuation, '#pop'),
             include('genericargs'),
         ],
         'pause': [
