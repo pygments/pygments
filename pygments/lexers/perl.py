@@ -113,8 +113,11 @@ class PerlLexer(RegexLexer):
             (r'(<<)([\'"]?)([a-zA-Z_]\w*)(\2;?\n.*?\n)(\3)(\n)',
              bygroups(String, String, String.Delimiter, String, String.Delimiter, Whitespace)),
             (r'__END__', Comment.Preproc, 'end-part'),
-            (r'\$\^[ADEFHILMOPSTWX]', Name.Variable.Global),
+            (r'[$@%](\^[A-Z\[\\\]^_?]|\{\^[A-Z]\w*\})', Name.Variable.Global),
+            (r'(@[-+]|%[-+!])(?=\s*[;,)}\]])', Name.Variable.Global),
             (r"\$[\\\"\[\]'&`+*.,;=%~?@$!<>(^|/-](?!\w)", Name.Variable.Global),
+            # modulus, not the sigil of a hash
+            (r'%=|%(?=\s)|(?<=[)\]}\d])%', Operator),
             (r'[$@%#]+', Name.Variable, 'varname'),
             (r'0_?[0-7]+(_[0-7]+)*', Number.Oct),
             (r'0x[0-9A-Fa-f]+(_[0-9A-Fa-f]+)*', Number.Hex),
@@ -156,6 +159,8 @@ class PerlLexer(RegexLexer):
             (r'\{', Punctuation, '#pop'),    # hash syntax?
             (r'[),]', Punctuation, '#pop'),  # argument specifier
             (r'\w+::', Name.Namespace),
+            (r'([\w:]+)(\s*)(%)(?=-?[$\d(])',
+             bygroups(Name.Variable, Whitespace, Operator), '#pop'),
             (r'[\w:]+', Name.Variable, '#pop'),
         ],
         'name': [
