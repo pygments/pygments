@@ -365,6 +365,9 @@ Version 2.22.0
     500 characters long
   * Inform 6: Fix exponential running time on a keyword or name followed by a
     long run of blanks before something unexpected
+  * YAML: Fix quadratic running time on a long line without a ``: ``; a key
+    can be at most 1024 characters long, as the YAML specification limits an
+    implicit key (#3688)
 
 - Other fixed bugs:
 
