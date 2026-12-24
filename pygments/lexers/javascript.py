@@ -79,7 +79,9 @@ class JavascriptLexer(RegexLexer):
             (r'(\.[0-9]+|[0-9]+\.[0-9]*|[0-9]+)([eE][-+]?[0-9]+)?', Number.Float),
 
             (r'\.\.\.|=>', Punctuation),
-            (r'\+\+|--|~|\?\?=?|\?|:|\\(?=\n)|'
+            # after x++ or x--, a slash is a division
+            (r'\+\+|--', Operator),
+            (r'~|\?\?=?|\?|:|\\(?=\n)|'
              r'(<<|>>>?|==?|!=?|(?:\*\*|\|\||&&|[-<>+*%&|^/]))=?', Operator, 'slashstartsregex'),
             (r'[{(\[;,]', Punctuation, 'slashstartsregex'),
             (r'[})\].]', Punctuation),
@@ -920,7 +922,9 @@ class ObjectiveJLexer(RegexLexer):
 
             (r'^(?=\s|/|<!--)', Text, 'slashstartsregex'),
 
-            (r'\+\+|--|~|&&|\?|:|\|\||\\(?=\n)|'
+            # after x++ or x--, a slash is a division
+            (r'\+\+|--', Operator),
+            (r'~|&&|\?|:|\|\||\\(?=\n)|'
              r'(<<|>>>?|==?|!=?|[-<>+*%&|^/])=?',
              Operator, 'slashstartsregex'),
             (r'[{(\[;,]', Punctuation, 'slashstartsregex'),

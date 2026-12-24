@@ -191,6 +191,9 @@ Version 2.22.0
     (``?.``, ``+.``, ``{:``, ``{::``, ``&.:``) as one operator (#1149, #3412)
   * JavaScript, TypeScript, JSX: Highlight escape sequences in strings and
     template literals as ``String.Escape`` (#1781, #3607)
+  * JavaScript, TypeScript, JSX, QML, Objective-J, Awk: Lex a ``/`` after ``++``
+    or ``--``, as in ``i++ / 2``, as the division operator, not as the start of
+    a regular expression
   * JSON5: Lex numbers such as ``3.14159``, ``1e+5`` and ``-NaN`` as one
     token, and recognize unquoted keys that start with ``$``
   * Kotlin: Support nested block comments (#3613)
