@@ -74,7 +74,7 @@ class Inform6Lexer(RegexLexer):
             (r'\(', Punctuation, ('expression', '_expression')),
             (r'\)', Punctuation, '#pop'),
             (r'\[', Punctuation, ('#pop', 'statements', 'locals')),
-            (rf'>(?=(\s|(![^{_newline}]*))*[>;])', Punctuation),
+            (rf'>(?=(\s|(![^{_newline}]*(?![^{_newline}])))*[>;])', Punctuation),
             (rf'\+\+|[{_dash}]{{2}}(?!>)', Operator),
             (r',', Punctuation, '_expression'),
             (rf'&&?|\|\|?|[=~><]?=|[{_dash}]{{1,2}}>?|\.\.?[&#]?|::|[<>+*/%]',
@@ -457,9 +457,9 @@ class Inform6Lexer(RegexLexer):
             (r'(bold|fixed|from|near|off|on|reverse|roman|to|underline)\b',
              Keyword, '#pop'),
             (r'(a|A|an|address|char|name|number|object|property|string|the|'
-             rf'The)\b(?=(\s|(![^{_newline}]*))*\))', Keyword.Pseudo,
+             rf'The)\b(?=(\s|(![^{_newline}]*(?![^{_newline}])))*\))', Keyword.Pseudo,
              '#pop'),
-            (rf'{_name}(?=(\s|(![^{_newline}]*))*\))', Name.Function,
+            (rf'{_name}(?=(\s|(![^{_newline}]*(?![^{_newline}])))*\))', Name.Function,
              '#pop'),
             default('#pop')
         ],
