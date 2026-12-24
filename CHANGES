@@ -215,6 +215,8 @@ Version 2.22.0
     of the class
   * PostScript: Lex immediately evaluated names such as ``//name`` as one token
     (#1487, #3264)
+  * Protocol Buffer: Lex strings with escaped quotes as one token, and a
+    string without an end up to the end of the line
   * Python: Highlight ``type`` statements, with ``type`` as a keyword and the
     alias as a class name (#3117)
   * Python: Highlight comments inside multi-line f-string replacement fields,
