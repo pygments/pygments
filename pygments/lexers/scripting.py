@@ -263,7 +263,7 @@ class LuauLexer(RegexLexer):
     # at its first closing bracket and a line comment cannot start a block
     # comment, so the text can only be split into these pieces in one way.
     _s = (r'(?:\s|--\[(?P<level>=*)\[(?:(?!\](?P=level)\])[\w\W])*\](?P=level)\]'
-          r'|--(?!\[=*\[)[^\n]*)')
+          r'|--(?!\[=*\[)[^\n]*(?![^\n]))')
     # Lookahead-safe version — avoids catastrophic backtracking from
     # [\w\W]*? inside _comment_multiline when combined with * quantifier.
     _s_la = r'\s'

@@ -777,7 +777,15 @@ class Tads3Lexer(RegexLexer):
     _ws = rf'(?:\\|\s|{_comment_single}|{_comment_multiline})'
     _ws_pp = rf'(?:\\\n|[^\S\n]|{_comment_single}|{_comment_multiline})'
 
-    def _make_string_state(triple, double, verbatim=None, _escape=_escape):
+    def _make_interpolation(char, triple):
+        # Every part must match in only one way, otherwise an unterminated
+        # interpolation backtracks exponentially.
+        quotes = (rf'\\{char}+(?!{char})|{char}(?!{char}{{2}})' if triple else
+                  rf'\\{char}')
+        return rf'\{{(?:[^}}<\\{char}]|<(?!<)|\\[^{char}]|{quotes})*\}}'
+
+    def _make_string_state(triple, double, verbatim=None, _escape=_escape,
+                           _make_interpolation=_make_interpolation):
         if verbatim:
             verbatim = ''.join([f'[{re.escape(c.lower())}{re.escape(c.upper())}]'
                                 for c in verbatim])
@@ -817,12 +825,13 @@ class Tads3Lexer(RegexLexer):
             ]
         state += [
             include('s/escape'),
-            (rf'\{{([^}}<\\{char}]|<(?!<)|\\{char}{escaped_quotes}|{_escape}|\\.)*\}}', String.Interpol),
+            (_make_interpolation(char, triple), String.Interpol),
             (r'[\\&{}<]', token)
         ]
         return state
 
-    def _make_tag_state(triple, double, _escape=_escape):
+    def _make_tag_state(triple, double, _escape=_escape,
+                        _make_interpolation=_make_interpolation):
         char = r'"' if double else r"'"
         quantifier = r'{3,}' if triple else r''
         state_name = '{}{}qt'.format('t' if triple else '', 'd' if double else 's')
@@ -837,7 +846,7 @@ class Tads3Lexer(RegexLexer):
              f'sqs/{state_name}'),
             (r'=', Punctuation, f'uqs/{state_name}'),
             (r'\\?>', Name.Tag, '#pop'),
-            (rf'\{{([^}}<\\{char}]|<(?!<)|\\{char}{escaped_quotes}|{_escape}|\\.)*\}}', String.Interpol),
+            (_make_interpolation(char, triple), String.Interpol),
             (rf'([^\s=><\\{char}]|<(?!<)|\\{char}{escaped_quotes}|{_escape}|\\.)+', Name.Attribute),
             include('s/escape'),
             include('s/verbatim'),
@@ -846,21 +855,19 @@ class Tads3Lexer(RegexLexer):
         ]
 
     def _make_attribute_value_state(terminator, host_triple, host_double,
-                                    _escape=_escape):
+                                    _make_interpolation=_make_interpolation):
         token = (String.Double if terminator == r'"' else
                  String.Single if terminator == r"'" else String.Other)
         host_char = r'"' if host_double else r"'"
         host_quantifier = r'{3,}' if host_triple else r''
         host_token = String.Double if host_double else String.Single
-        escaped_quotes = (rf'+|{host_char}(?!{host_char}{{2}})'
-                          if host_triple else r'')
         return [
             (rf'{host_char}{host_quantifier}', host_token, '#pop:3'),
             (r'{}{}'.format(r'' if token is String.Other else r'\\?', terminator),
              token, '#pop'),
             include('s/verbatim'),
             include('s/entity'),
-            (rf'\{{([^}}<\\{host_char}]|<(?!<)|\\{host_char}{escaped_quotes}|{_escape}|\\.)*\}}', String.Interpol),
+            (_make_interpolation(host_char, host_triple), String.Interpol),
             (r'([^\s"\'<%s{}\\&])+' % (r'>' if token is String.Other else r''),
              token),
             include('s/escape'),
