@@ -5,6 +5,8 @@ let n = 10L + 0xFFUL + 3N
 let r = @list.of([1])
 if x is Some(_) { defer () }
 let d = '\u0030' + b'\o102' + "\u5154"
+let f = 1.5F |> @moonbitlang/core.id
+$| line \{x + 1} end
 
 ---tokens---
 'let'         Keyword.Declaration
@@ -99,4 +101,31 @@ let d = '\u0030' + b'\o102' + "\u5154"
 '"'           Literal.String
 '\\u5154'     Literal.String.Escape
 '"'           Literal.String
+'\n'          Text.Whitespace
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'f'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1.5F'        Literal.Number.Float
+' '           Text.Whitespace
+'|>'          Operator
+' '           Text.Whitespace
+'@moonbitlang/core' Name.Namespace
+'.'           Punctuation
+'id'          Name
+'\n'          Text.Whitespace
+
+'$|'          Literal.String
+' line '      Literal.String
+'\\{'         Literal.String.Interpol
+'x'           Name
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'}'           Literal.String.Interpol
+' end'        Literal.String
 '\n'          Text.Whitespace

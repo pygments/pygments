@@ -26,7 +26,7 @@ fn main {
   let name = "MoonBit"
   println("hello, \{name}! total = \{total}, 0x1F = \{0x1F}")
   // single line comment
-  /* block comment */
+  // line comment
   let flag = true && !false
   let newline = b'\n'
   let chinese = '中'
@@ -268,9 +268,7 @@ fn main {
 '\n  '        Text.Whitespace
 '// single line comment' Comment.Single
 '\n  '        Text.Whitespace
-'/*'          Comment.Multiline
-' block comment ' Comment.Multiline
-'*/'          Comment.Multiline
+'// line comment' Comment.Single
 '\n  '        Text.Whitespace
 'let'         Keyword.Declaration
 ' '           Text.Whitespace

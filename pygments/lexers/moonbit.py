@@ -36,12 +36,13 @@ class MoonBitLexer(RegexLexer):
     version_added = '2.22'
 
     keywords = words((
-        'as', 'async', 'break', 'catch', 'const', 'continue', 'defer',
-        'derive', 'else', 'enum', 'errdefer', 'extern', 'fn', 'for', 'guard',
-        'if', 'impl', 'import', 'in', 'is', 'let', 'letrec', 'loop', 'match',
-        'mut', 'nobreak', 'noraise', 'package', 'priv', 'pub', 'raise',
-        'return', 'struct', 'test', 'trait', 'try', 'type', 'typealias',
-        'while', 'with',
+        'and', 'as', 'async', 'break', 'catch', 'const', 'continue', 'declare',
+        'defer', 'derive', 'else', 'enum', 'enumview', 'extend', 'extenum',
+        'extern', 'fn', 'for', 'guard', 'if', 'impl', 'import', 'in', 'is',
+        'let', 'letrec', 'lexmatch', 'lexscan', 'loop', 'match', 'mut',
+        'nobreak', 'nocancel', 'noraise', 'priv', 'proof_assert', 'proof_let',
+        'pub', 'raise', 'readonly', 'return', 'struct', 'suberror', 'test',
+        'throw', 'trait', 'try', 'type', 'using', 'where', 'while', 'with',
     ), suffix=r'\b')
 
     builtin_types = words((
@@ -58,9 +59,9 @@ class MoonBitLexer(RegexLexer):
             # comments
             (r'///[^\n]*', String.Doc),
             (r'//[^\n]*', Comment.Single),
-            (r'/\*', Comment.Multiline, 'comment'),
-            # attributes and raw multi line strings
+            # attributes and multi line strings, raw or with interpolation
             (r'#\|[^\n]*', String),
+            (r'\$\|', String, 'multiline-interpolated'),
             (r'#\w+', Name.Decorator),
             # declarations
             (r'\b(impl)(\s+)(\w+)(\s+)(for)(\s+)(\w+)',
@@ -68,7 +69,7 @@ class MoonBitLexer(RegexLexer):
                       Whitespace, Name.Class)),
             (r'\b(fn)(\s+)(\w+)',
              bygroups(Keyword.Declaration, Whitespace, Name.Function)),
-            (r'\b(struct|enum|trait|type|typealias)(\s+)(\w+)',
+            (r'\b(struct|enum|extenum|suberror|trait|type)(\s+)(\w+)',
              bygroups(Keyword.Declaration, Whitespace, Name.Class)),
             (r'\b(let)(\s+)(mut)(\s+)(\w+)',
              bygroups(Keyword.Declaration, Whitespace, Keyword, Whitespace,
@@ -88,26 +89,27 @@ class MoonBitLexer(RegexLexer):
             (r'0[xX][0-9a-fA-F_]+(?:UL|[ULN])?', Number.Hex),
             (r'0[oO][0-7_]+(?:UL|[ULN])?', Number.Oct),
             (r'0[bB][01_]+(?:UL|[ULN])?', Number.Bin),
-            (r'\d[\d_]*\.[\d_]+([eE][+-]?\d+)?', Number.Float),
-            (r'\d[\d_]*[eE][+-]?\d+', Number.Float),
+            (r'\d[\d_]*\.[\d_]+([eE][+-]?\d+)?F?', Number.Float),
+            (r'\d[\d_]*[eE][+-]?\d+F?', Number.Float),
             (r'\d[\d_]*(?:UL|[ULN])?', Number.Integer),
             # a name from another package
-            (r'@\w+', Name.Namespace),
+            (r'@[A-Za-z_][\w-]*(?:/[A-Za-z_][\w-]*)*', Name.Namespace),
             # operators and punctuation
-            (r'\.\.<|\.\.=|\.\.|->|=>|&&|\|\||[=!<>+\-*/%&|^~?]=?', Operator),
+            (r'\.\.<|\.\.=|\.\.|->|=>|&&|\|\||\|>|[=!<>+\-*/%&|^~?]=?', Operator),
             (r'[()\[\]{},;:.]', Punctuation),
             # identifiers
             (r'[A-Z][A-Za-z0-9_]*', Name.Class),
             (r'[a-z_]\w*', Name),
         ],
-        'comment': [
-            (r'[^*/]+', Comment.Multiline),
-            (r'\*/', Comment.Multiline, '#pop'),
-            (r'[*/]', Comment.Multiline),
+        'multiline-interpolated': [
+            (r'\\\{', String.Interpol, 'interpolation'),
+            (r'[^\\\n]+', String),
+            (r'\\', String),
+            (r'\n', Whitespace, '#pop'),
         ],
         'string': [
             (r'[^"\\]+', String),
-            (r'\\[nrtbfv0"\\]', String.Escape),
+            (r'\\[nrtbf"\'/\\]', String.Escape),
             (r'\\x[0-9a-fA-F]{2}', String.Escape),
             (r'\\u\{[0-9a-fA-F]+\}', String.Escape),
             (r'\\u[0-9a-fA-F]{4}', String.Escape),
