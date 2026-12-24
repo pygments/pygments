@@ -224,7 +224,8 @@ Version 2.22.0
     ``\x``/``\u`` escapes as escapes, and a lone ``$`` as text, and not as
     errors (#2686, #3378)
   * Tcl: Lex a ``#`` inside a command, as in ``upvar #0`` or ``#ffffff``, a
-    ``'``, and a ``;`` that follows no command, as in ``{ ;# comment``
+    ``'``, a plain ``=``, as in ``{VAR=1}``, and a ``;`` that follows no
+    command, as in ``{ ;# comment``, and not as errors (#1983, #3344, #3678)
   * TOML: Keep up to two quotes before the closing delimiter of a multiline
     string inside the string, so that a following comment or key is no longer
     swallowed (#3633)
