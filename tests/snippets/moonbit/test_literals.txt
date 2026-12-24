@@ -4,6 +4,7 @@ let c = '\u{41}'
 let n = 10L + 0xFFUL + 3N
 let r = @list.of([1])
 if x is Some(_) { defer () }
+let d = '\u0030' + b'\o102' + "\u5154"
 
 ---tokens---
 'let'         Keyword.Declaration
@@ -79,4 +80,23 @@ if x is Some(_) { defer () }
 ')'           Punctuation
 ' '           Text.Whitespace
 '}'           Punctuation
+'\n'          Text.Whitespace
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'d'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'\\u0030'"   Literal.String.Char
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+"b'\\o102'"   Literal.String.Char
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'"'           Literal.String
+'\\u5154'     Literal.String.Escape
+'"'           Literal.String
 '\n'          Text.Whitespace
