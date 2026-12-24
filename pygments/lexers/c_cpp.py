@@ -59,6 +59,12 @@ class CFamilyLexer(RegexLexer):
     # blanks can then be divided between the two in only one way.
     _comments_after_blanks = rf'(?:(?:(?:{_comment_single})|(?:{_comment_multiline}))\s*)*'
 
+    # Skip complete comments so their ')' cannot end the parameter list.
+    # Even when backtracking, a comment opener cannot be division and
+    # a // comment cannot end at an escaped newline.
+    _signature = (r'\((?:[^;/"\')]|/(?!/|(?:\\\n)?[*])|'
+                  rf'{_comment_single}(?<!\\\n)|{_comment_multiline})*\)')
+
     tokens = {
         'whitespace': [
             # preprocessor directives: without whitespace
@@ -145,7 +151,7 @@ class CFamilyLexer(RegexLexer):
              r'(' + _comments_after_blanks + r')'
              r'(' + _namespaced_ident + r')'             # method name
              r'(' + _possible_comments + r')'
-             r'(\([^;"\')]*?\))'                         # signature
+             r'(' + _signature + r')'
              r'(' + _possible_comments + r')'
              r'([^;{/"\']*)(\{)',
              bygroups(using(this), using(this, state='whitespace'),
@@ -158,7 +164,7 @@ class CFamilyLexer(RegexLexer):
              r'(' + _comments_after_blanks + r')'
              r'(' + _namespaced_ident + r')'             # method name
              r'(' + _possible_comments + r')'
-             r'(\([^;"\')]*?\))'                         # signature
+             r'(' + _signature + r')'
              r'(' + _possible_comments + r')'
              r'([^;/"\']*)(;)',
              bygroups(using(this), using(this, state='whitespace'),
