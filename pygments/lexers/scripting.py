@@ -108,7 +108,7 @@ class LuaLexer(RegexLexer):
             (words(all_lua_builtins(), suffix=r'\b'), Name.Builtin),
             (fr'[A-Za-z_]\w*(?={_s_la}*\()', Name.Function),
             (fr'[A-Za-z_]\w*(?={_s_la}*[.:])', Name.Variable, 'varname'),
-            (fr'[A-Za-z_]\w*(?={_s_la}*<.+?>)', Name.Variable, 'varname'),
+            (fr'[A-Za-z_]\w*(?={_s_la}*<[^<>\n]+>)', Name.Variable, 'varname'),
             (r'[A-Za-z_]\w*', Name.Variable),
 
             ("'", String.Single, combined('stringescape', 'sqs')),

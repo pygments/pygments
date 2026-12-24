@@ -744,7 +744,7 @@ class OrgLexer(RegexLexer):
             (_inline(r'_', r'_+'), Generic.EmphStrong),
 
             # Dates
-            (r'<.+?>', Literal.Date),
+            (r'<[^<>\n]+>', Literal.Date),
             # Macros
             (r'\{\{\{.+?\}\}\}', Comment.Preproc),
             # Footnotes

@@ -459,8 +459,9 @@
 '\n'          Text
 
 '- '          Keyword
-'<<target>'   Literal.Date
-'>'           Text
+'<<'          Punctuation
+'target'      Name.Attribute
+'>>'          Punctuation
 '\n'          Text
 
 '* Tables'    Generic.Heading

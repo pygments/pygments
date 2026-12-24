@@ -168,7 +168,7 @@ class TypoScriptLexer(RegexLexer):
             (r'\s+', Text),
         ],
         'html': [
-            (r'<\S[^\n>]*>', using(TypoScriptHtmlDataLexer)),
+            (r'<\S[^\n<>]*>', using(TypoScriptHtmlDataLexer)),
             (r'&[^;\n]*;', String),
             (r'(?s)(_CSS_DEFAULT_STYLE)(\s*)(\()(.*(?=\n\)))',
              bygroups(Name.Class, Text, String.Symbol, using(TypoScriptCssDataLexer))),

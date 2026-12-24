@@ -196,6 +196,7 @@ Version 2.22.0
     a tag name being read after whitespace or from a digit (``a < b``, ``a<5``)
   * Mason, Myghty: End ``<%args>``, ``<%def .foo>`` and other blocks at their
     closing tags, and fix cubic running time on many blocks (#3616)
+  * Org Mode: Lex a target such as ``<<target>>`` as a target and not as a date
   * PostScript: Lex immediately evaluated names such as ``//name`` as one token
     (#1487, #3264)
   * Python: Highlight ``type`` statements, with ``type`` as a keyword and the
@@ -267,6 +268,10 @@ Version 2.22.0
   * Earl Grey: Fix exponential regex backtracking on a long import path that
     is not followed by whitespace, ``;`` or ``,``, and quadratic running time
     on a long name in a line without ``%`` (#3673)
+  * Lua, NumbaIR, Org Mode, Perl, TypoScript: Fix quadratic running time on
+    many ``<`` without a closing ``>``
+  * REBOL, Red: Fix quadratic running time on a long word of letters and
+    brackets, in the rules for URLs and email addresses
   * Fix quadratic running time of the ``analyse_text()`` heuristics of about
     25 lexers (C and its relatives, Antlr, VB.NET, Jasmin, Smali, Objective-J,
     Matlab, Bugs, Jags, Stan, Promela, Rebol, Easytrieve) on long runs of

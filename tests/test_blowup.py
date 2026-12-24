@@ -43,6 +43,8 @@ PAYLOADS = {
     'dotted digits': lambda n: '1.' * (n // 2),
     'dotted number': lambda n: '1.1' * (n // 3),
     'colons': lambda n: 'a:' * (n // 2),
+    'angle brackets': lambda n: '<a' * (n // 2),
+    'square brackets': lambda n: 'a[]' * (n // 3),
     'blanks': lambda n: ' ' * n + 'a',
     'blank lines': lambda n: ' \n' * (n // 2),
     'blank tabbed lines': lambda n: ' \t\n' * (n // 3),
