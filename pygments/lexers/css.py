@@ -519,7 +519,7 @@ class SassLexer(ExtendedRegexLexer):
             (r'@[\w-]+', Keyword, 'selector'),
             (r'=[\w-]+', Name.Function, 'value'),
             (r'\+[\w-]+', Name.Decorator, 'value'),
-            (r'([!$][\w-]\w*)([ \t]*(?:(?:\|\|)?=|:))',
+            (r'([!$][\w-]+)([ \t]*(?:(?:\|\|)?=|:))',
              bygroups(Name.Variable, Operator), 'value'),
             (r':', Name.Attribute, 'old-style-attr'),
             (r'(?=.+?[=:]([^a-z]|$))', Name.Attribute, 'new-style-attr'),
