@@ -454,7 +454,7 @@ class VbNetLexer(RegexLexer):
              r'#ExternalSource.*?\n|#End\s+ExternalSource|'
              r'#Region.*?\n|#End\s+Region|#ExternalChecksum',
              Comment.Preproc),
-            (r'[(){}!#,.:]', Punctuation),
+            (r'[(){}!#,.:?]', Punctuation),
             (r'(Option)(\s+)(Strict|Explicit|Compare)(\s+)'
              r'(On|Off|Binary|Text)',
              bygroups(Keyword.Declaration, Whitespace, Keyword.Declaration,
@@ -498,6 +498,7 @@ class VbNetLexer(RegexLexer):
             (r'&=|[*]=|/=|\\=|\^=|\+=|-=|<<=|>>=|<<|>>|:=|'
              r'<=|>=|<>|[-&*/\\^+=<>\[\]]',
              Operator),
+            (r'(\$)(")', bygroups(String.Affix, String), 'interpolated-string'),
             ('"', String, 'string'),
             (r'(_)(\n)', bygroups(Text, Whitespace)),  # Line continuation  (must be before Name)
             (uni_name + '[%&@!#$]?', Name),
@@ -509,6 +510,25 @@ class VbNetLexer(RegexLexer):
             (r'""', String),
             (r'"C?', String, '#pop'),
             (r'[^"]+', String),
+        ],
+        'interpolated-string': [
+            (r'""', String),
+            (r'"', String, '#pop'),
+            (r'\{\{|\}\}', String.Escape),
+            (r'\{', String.Interpol, 'interpolation'),
+            (r'[^"{}]+', String),
+            (r'\}', String),
+        ],
+        'interpolation': [
+            (r'\}', String.Interpol, '#pop'),
+            (r':[^"{}]*', String.Interpol),
+            (r'[({]', Punctuation, 'interpolation-brackets'),
+            include('root'),
+        ],
+        'interpolation-brackets': [
+            (r'[)}]', Punctuation, '#pop'),
+            (r'[({]', Punctuation, '#push'),
+            include('root'),
         ],
         'dim': [
             (uni_name, Name.Variable, '#pop'),
