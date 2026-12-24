@@ -164,6 +164,9 @@ Version 2.22.0
   * Gherkin: Highlight indented feature headings.
   * Gherkin: Highlight unquoted numbers in steps as numbers and not as strings
     (#1041, #3652, reported by bhreinb)
+  * GraphQL: Lex type system definitions (schemas, types, interfaces, unions,
+    enums, inputs, scalars and directive definitions) and block strings, and
+    do not lex the start of a float such as ``123.5`` as an integer
   * Handlebars: Lex comments that start with ``{{~!``, span several lines or
     contain ``}}``, and end a ``{{! }}`` comment at the first ``}}`` instead of
     the last one on the line; a comment without an end runs to the end of the

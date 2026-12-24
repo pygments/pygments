@@ -1,0 +1,28 @@
+---input---
+{ a(x: 123.5, y: 1234, z: -12e3) }
+
+---tokens---
+'{'           Punctuation
+' '           Text.Whitespace
+'a'           Name
+'('           Punctuation
+'x'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'123.5'       Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'y'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'1234'        Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'z'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'-12e3'       Literal.Number.Float
+')'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
