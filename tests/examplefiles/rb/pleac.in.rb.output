@@ -2464,9 +2464,7 @@
 ' '           Text.Whitespace
 'week'        Name
 '/'           Operator
-'100'         Literal.Number.Integer
-'.'           Operator
-'0'           Literal.Number.Integer
+'100.0'       Literal.Number.Float
 ')'           Punctuation
 '\n\n\n'      Text.Whitespace
 
@@ -2484,9 +2482,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'0'           Literal.Number.Integer
-'.'           Operator
-'255'         Literal.Number.Integer
+'0.255'       Literal.Number.Float
 '\n'          Text.Whitespace
 
 'b'           Name
@@ -2556,27 +2552,19 @@
 ' '           Text.Whitespace
 '['           Operator
 ' '           Text.Whitespace
-'3'           Literal.Number.Integer
-'.'           Operator
-'3'           Literal.Number.Integer
+'3.3'         Literal.Number.Float
 ' '           Text.Whitespace
 ','           Punctuation
 ' '           Text.Whitespace
-'3'           Literal.Number.Integer
-'.'           Operator
-'5'           Literal.Number.Integer
+'3.5'         Literal.Number.Float
 ' '           Text.Whitespace
 ','           Punctuation
 ' '           Text.Whitespace
-'3'           Literal.Number.Integer
-'.'           Operator
-'7'           Literal.Number.Integer
+'3.7'         Literal.Number.Float
 ','           Punctuation
 ' '           Text.Whitespace
 '-'           Operator
-'3'           Literal.Number.Integer
-'.'           Operator
-'3'           Literal.Number.Integer
+'3.3'         Literal.Number.Float
 ' '           Text.Whitespace
 ']'           Operator
 '\n'          Text.Whitespace
@@ -3729,9 +3717,7 @@
 '('           Punctuation
 'd'           Name
 '/'           Operator
-'180'         Literal.Number.Integer
-'.'           Operator
-'0'           Literal.Number.Integer
+'180.0'       Literal.Number.Float
 ')'           Punctuation
 '*'           Operator
 'Math'        Name.Constant
@@ -3985,9 +3971,7 @@
 '.'           Operator
 'acos'        Name
 '('           Punctuation
-'3'           Literal.Number.Integer
-'.'           Operator
-'7'           Literal.Number.Integer
+'3.7'         Literal.Number.Float
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -5734,9 +5718,7 @@
 
 'sleep'       Name.Builtin
 '('           Punctuation
-'0'           Literal.Number.Integer
-'.'           Operator
-'005'         Literal.Number.Oct
+'0.005'       Literal.Number.Float
 ')'           Punctuation
 '                      ' Text.Whitespace
 '# Ruby is definitely not as broken as Perl :)' Comment.Single
@@ -8118,8 +8100,7 @@
 ' '           Text.Whitespace
 '>'           Operator
 ' '           Text.Whitespace
-'1'           Literal.Number.Integer
-'e7'          Name
+'1e7'         Literal.Number.Float
 ' '           Text.Whitespace
 '}'           Punctuation
 '\n\n'        Text.Whitespace
