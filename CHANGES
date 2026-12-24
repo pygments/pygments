@@ -218,6 +218,9 @@ Version 2.22.0
   * RawTokenLexer: Reject token names that are not identifiers, since the
     formatters copy them unescaped into their output (HTML class attributes,
     the LaTeX ``\PY{...}`` argument) (#3590)
+  * Ruby: Lex floats such as ``1.5`` and ``1e3`` as one number and not as
+    several, and rational and imaginary numbers such as ``3r``, ``2.5i`` and
+    ``1.5ri``, and accept uppercase prefixes and ``0o`` and ``0d``
   * Rust: Highlight C string literals (``c"..."``) and raw C strings
     (``cr#"..."#``) (#3447)
   * Rust: Recognize a character literal after ``:`` or ``->``
