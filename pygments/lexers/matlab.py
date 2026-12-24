@@ -26,7 +26,7 @@ __all__ = ['MatlabLexer', 'MatlabSessionLexer', 'OctaveLexer', 'ScilabLexer']
 # the signature, which is valid in all three languages.
 _deffunc = [
     (r'[ \t]+', Whitespace),
-    (r'\.\.\..*?\n', Comment),  # line continuation
+    (r'\.\.\.[^\n]*\n', Comment),  # line continuation
     # output argument(s): `[a, b] =` (may span continuations) or `y =`
     (r'(\[)([^\]]*)(\])([ \t]*)(=)',
      bygroups(Punctuation, Text, Punctuation, Whitespace, Punctuation)),
@@ -39,7 +39,7 @@ _deffunc = [
 ]
 
 _deffunc_args = [
-    (r'\.\.\..*?\n', Comment),  # line continuation
+    (r'\.\.\.[^\n]*\n', Comment),  # line continuation
     (r'\)', Punctuation, '#pop:2'),
     (r'[^)\n.]+', Text),
     (r'[.\n]', Text),
@@ -73,8 +73,8 @@ class MatlabLexer(RegexLexer):
             (r'\b\d+\b', Number.Integer),
 
             # punctuation:
-            (r'\[|\]|\(|\)|\{|\}|:|@|\.|,', Punctuation),
-            (r'=|:|;', Punctuation),
+            (r'[\[\](){}:@.,]', Punctuation),
+            (r'[=:;]', Punctuation),
 
             # quote can be transpose, instead of string:
             # (not great, but handles common cases...)
@@ -2754,7 +2754,7 @@ class MatlabLexer(RegexLexer):
             return 0.2
 
 
-line_re  = re.compile('.*?\n')
+line_re  = re.compile('[^\n]*\n')
 
 
 class MatlabSessionLexer(Lexer):
@@ -3192,14 +3192,14 @@ class OctaveLexer(RegexLexer):
             # operators:
             (r'-|==|~=|<|>|<=|>=|&&|&|~|\|\|?', Operator),
             # operators in Octave but not Matlab requiring escape for re:
-            (r'\*=|\+=|\^=|\/=|\\=|\*\*|\+\+|\.\*\*', Operator),
+            (r'\*=|\+=|\^=|/=|\\=|\*\*|\+\+|\.\*\*', Operator),
             # operators requiring escape for re:
-            (r'\.\*|\*|\+|\.\^|\^|\.\\|\.\/|\/|\\', Operator),
+            (r'\.\*|\*|\+|\.\^|\^|\.\\|\./|/|\\', Operator),
 
 
             # punctuation:
             (r'[\[\](){}:@.,]', Punctuation),
-            (r'=|:|;', Punctuation),
+            (r'[=:;]', Punctuation),
 
             (r'"[^"]*"', String),
 
@@ -3251,7 +3251,7 @@ class ScilabLexer(RegexLexer):
 
     tokens = {
         'root': [
-            (r'//.*?$', Comment.Single),
+            (r'//[^\n]*$', Comment.Single),
             (r'^\s*function\b', Keyword, 'deffunc'),
 
             (words((
@@ -3272,7 +3272,7 @@ class ScilabLexer(RegexLexer):
             # operators:
             (r'-|==|~=|<|>|<=|>=|&&|&|~|\|\|?', Operator),
             # operators requiring escape for re:
-            (r'\.\*|\*|\+|\.\^|\^|\.\\|\.\/|\/|\\', Operator),
+            (r'\.\*|\*|\+|\.\^|\^|\.\\|\./|/|\\', Operator),
 
             # punctuation:
             (r'[\[\](){}@.,=:;]+', Punctuation),

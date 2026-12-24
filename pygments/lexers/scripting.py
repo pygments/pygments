@@ -257,7 +257,11 @@ class LuauLexer(RegexLexer):
 
     _comment_multiline = r'(?:--\[(?P<level>=*)\[[\w\W]*?\](?P=level)\])'
     _comment_single = r'(?:--.*$)'
-    _s = r'(?:{}|{}|{})'.format(_comment_multiline, _comment_single, r'\s+')
+    # Whitespace and comments, for use under a quantifier: a block comment ends
+    # at its first closing bracket and a line comment cannot start a block
+    # comment, so the text can only be split into these pieces in one way.
+    _s = (r'(?:\s|--\[(?P<level>=*)\[(?:(?!\](?P=level)\])[\w\W])*\](?P=level)\]'
+          r'|--(?!\[=*\[)[^\n]*)')
     # Lookahead-safe version — avoids catastrophic backtracking from
     # [\w\W]*? inside _comment_multiline when combined with * quantifier.
     _s_la = r'\s'
@@ -283,7 +287,7 @@ class LuauLexer(RegexLexer):
             (rf'type\b(?={_s}+[a-zA-Z_])', Keyword.Reserved, 'type_declaration'),
             (rf'export\b(?={_s}+[a-zA-Z_])', Keyword.Reserved),
 
-            (r'(?:\.\.|//|[+\-*\/%^<>=])=?', Operator, 'expression'),
+            (r'(?:\.\.|//|[+\-*/%^<>=])=?', Operator, 'expression'),
             (r'~=', Operator, 'expression'),
 
             (words((
@@ -332,7 +336,7 @@ class LuauLexer(RegexLexer):
             (r'else\b', Keyword.Reserved, '#pop'),
             (words((
                 'then', 'elseif',
-            ), suffix=r'\b'), Operator.Reserved, 'expression'),
+            ), suffix=r'\b'), Keyword.Reserved, 'expression'),
 
             default('#pop'),
         ],
@@ -617,7 +621,7 @@ class ChaiscriptLexer(RegexLexer):
             (r'\s+', Text),
             (r'//.*?\n', Comment.Single),
             (r'/\*.*?\*/', Comment.Multiline),
-            (r'^\#.*?\n', Comment.Single)
+            (r'^#.*?\n', Comment.Single)
         ],
         'slashstartsregex': [
             include('commentsandwhitespace'),
@@ -931,7 +935,7 @@ class AppleScriptLexer(RegexLexer):
                         'current column', 'current( field)?  editor',
                         'current( menu)? item', 'current row',
                         'current tab view item', 'data source',
-                        'default identifiers', 'delta (x|y|z)',
+                        'default identifiers', 'delta [xyz]',
                         'destination window', 'directory', 'display mode',
                         'displayed cell', 'document( (edited|rect|view))?',
                         'double value', 'dragged column', 'dragged distance',
@@ -1036,7 +1040,7 @@ class AppleScriptLexer(RegexLexer):
              r'(application responses|case|diacriticals|hyphens|'
              r'numeric strings|punctuation|white space)',
              bygroups(Keyword, Name.Builtin)),
-            (r'(-|\*|\+|&|≠|>=?|<=?|=|≥|≤|/|÷|\^)', Operator),
+            (r'-|\*|\+|&|≠|>=?|<=?|=|≥|≤|/|÷|\^', Operator),
             (r"\b({})\b".format('|'.join(Operators)), Operator.Word),
             (r'^(\s*(?:on|end)\s+)'
              r'({})'.format('|'.join(StudioEvents[::-1])),
@@ -1197,11 +1201,11 @@ class MOOCodeLexer(RegexLexer):
     tokens = {
         'root': [
             # Numbers
-            (r'(0|[1-9][0-9_]*)', Number.Integer),
+            (r'0|[1-9][0-9_]*', Number.Integer),
             # Strings
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
             # exceptions
-            (r'(E_PERM|E_DIV)', Name.Exception),
+            (r'E_PERM|E_DIV', Name.Exception),
             # db-refs
             (r'((#[-0-9]+)|(\$\w+))', Name.Entity),
             # Keywords
@@ -1216,7 +1220,7 @@ class MOOCodeLexer(RegexLexer):
             (r'\s+', Text),
             (r'\n', Text),
             # other operators
-            (r'([!;=,{}&|:.\[\]@()<>?]+)', Operator),
+            (r'[!;=,{}&|:.\[\]@()<>?]+', Operator),
             # function call
             (r'(\w+)(\()', bygroups(Name.Function, Operator)),
             # variables

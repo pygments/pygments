@@ -15,9 +15,10 @@ import re
 
 import pytest
 
-from pygments import lexers, formatters, lex, format, __version__
-from pygments.token import _TokenType, Text
+from pygments import lexers, formatters, plugin, lex, format, __version__
+from pygments.token import _TokenType, Name, Text, Token
 from pygments.lexer import RegexLexer
+from pygments.style import Style
 from pygments.formatter import Formatter
 from pygments.formatters.img import FontNotFound
 from pygments.lexers import LEXERS
@@ -47,6 +48,9 @@ def test_lexer_classes(cls):
         assert hasattr(cls, attr)
         assert isinstance(getattr(cls, attr), list), \
             f"{cls}: {attr} attribute wrong"
+    # `get_lexer_for_mimetype` ignores the case of the requested MIME type
+    assert all(mime == mime.lower() for mime in cls.mimetypes), \
+        f"{cls}: mimetypes must be lowercase"
     assert isinstance(cls.url, str), \
         (f"Lexer class {cls.__name__} is missing the `url` attribute. "
          "Please add it to provide a link to the language's homepage "
@@ -163,6 +167,19 @@ def test_lexer_options(cls):
         ensure(inst.get_tokens('a\nb\n\n'), 'a\nb')
 
 
+def test_bom_removed_from_byte_string_input():
+    # A UTF-8 BOM is part of the encoding, not of the source code, so it must
+    # be removed for byte strings as well as for Unicode strings (the default
+    # "guess" encoding is documented as doing BOM handling).
+    text = 'x = 1\n'
+    expected = list(lexers.PythonLexer().get_tokens(text))
+    for options in ({}, {'encoding': 'guess'}, {'inencoding': 'guess'}):
+        lexer = lexers.PythonLexer(**options)
+        tokens = list(lexer.get_tokens(text.encode('utf-8-sig')))
+        assert tokens == expected, f'{options}: {tokens!r} != {expected!r}'
+        assert '\ufeff' not in ''.join(value for _, value in tokens)
+
+
 def test_get_lexers():
     # test that the lexers functions work
     for func, args in [(lexers.get_lexer_by_name, ("python",)),
@@ -190,6 +207,57 @@ def test_get_lexers():
         pass
     else:
         raise Exception
+
+
+@pytest.mark.parametrize('mimetype, lexer_class', [
+    ('application/json', lexers.JsonLexer),
+    ('Application/JSON', lexers.JsonLexer),
+    ('text/S', lexers.SLexer),
+    ('TEXT/X-R', lexers.SLexer),
+])
+def test_get_lexer_for_mimetype_case_insensitive(mimetype, lexer_class):
+    lexer = lexers.get_lexer_for_mimetype(mimetype, opt='val')
+    assert isinstance(lexer, lexer_class)
+    assert lexer.options['opt'] == 'val'
+
+
+@pytest.mark.parametrize('mimetype', [
+    'application/x-case-test', 'Application/X-CASE-Test',
+])
+def test_get_plugin_lexer_for_mimetype_case_insensitive(monkeypatch, mimetype):
+    class PluginLexer(RegexLexer):
+        mimetypes = ['application/x-case-test']
+        tokens = {'root': [(r'.+', Text)]}
+
+    class PluginEntryPoint:
+        def load(self):
+            return PluginLexer
+
+    monkeypatch.setattr(plugin, 'iter_entry_points', lambda group: [PluginEntryPoint()])
+    lexer = lexers.get_lexer_for_mimetype(mimetype, opt='val')
+    assert isinstance(lexer, PluginLexer)
+    assert lexer.options['opt'] == 'val'
+
+
+def test_get_lexer_for_mimetype_unknown():
+    # the error shows the MIME type as it was requested
+    with pytest.raises(ClassNotFound, match="'Application/X-Unknown'"):
+        lexers.get_lexer_for_mimetype('Application/X-Unknown')
+    for not_a_string in (None, 123):
+        with pytest.raises(ClassNotFound):
+            lexers.get_lexer_for_mimetype(not_a_string)
+
+
+@pytest.mark.parametrize('content_type', [
+    'application/json', 'Application/JSON',
+    'APPLICATION/JSON; charset=utf-8', 'Application/Problem+JSON',
+])
+def test_http_lexer_content_type_case_insensitive(content_type):
+    message = (f'HTTP/1.1 200 OK\r\nContent-Type: {content_type}\r\n'
+               '\r\n{"answer": 42}\r\n')
+    tokens = list(lexers.HttpLexer().get_tokens(message))
+    assert (Name.Tag, '"answer"') in tokens
+    assert (Text, '{"answer": 42}\n') not in tokens
 
 
 @pytest.mark.parametrize('cls', [getattr(formatters, name)
@@ -271,6 +339,38 @@ def test_formatter_unicode_handling(cls):
         inst = cls()
         out = format(tokens, inst)
         assert isinstance(out, bytes), f'{cls}: {out!r}'
+
+
+class NonRgbColorsStyle(Style):
+    background_color = 'transparent'
+    highlight_color = 'var(--highlight)'
+    line_number_color = 'ansired'
+    line_number_background_color = 'calc(1)'
+    line_number_special_color = '#abc'
+    line_number_special_background_color = 'inherit'
+    styles = {
+        Token: 'transparent bg:var(--bg) border:ansiblue',
+        Token.Keyword: 'calc(1) bg:transparent border:#0f0',
+        Token.String: '#f00 bg:#0f0 border:transparent',
+    }
+
+
+@pytest.mark.parametrize('cls', [getattr(formatters, name)
+                                 for name in formatters.FORMATTERS])
+def test_formatter_non_rgb_style_colors(cls):
+    # a style color can be a CSS value or an ANSI name; a formatter must cope
+    # with it, either by passing it on or by ignoring it
+    tokens = list(lexers.PythonLexer().get_tokens('def f():\n    return "x"\n'))
+    try:
+        inst = cls(style=NonRgbColorsStyle, linenos=True, hl_lines=[1])
+    except (ImportError, FontNotFound) as e:
+        pytest.skip(str(e))
+
+    out = format(tokens, inst)
+    if isinstance(out, str) and cls.__name__ not in ('HtmlFormatter',
+                                                     'SvgFormatter'):
+        assert 'var(' not in out
+        assert 'calc(' not in out
 
 
 def test_get_formatters():

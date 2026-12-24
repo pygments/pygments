@@ -1,0 +1,38 @@
+---input---
+{% if total > 125.50 %}{{ 42 + 1e-10 + 2E3 + 0xFF }}{% endif %}
+
+---tokens---
+'{%'          Comment.Preproc
+' '           Text
+'if'          Keyword
+' '           Text
+'total'       Name.Variable
+' '           Text
+'>'           Operator
+' '           Text
+'125.50'      Literal.Number
+' '           Text
+'%}'          Comment.Preproc
+'{{'          Comment.Preproc
+' '           Text
+'42'          Literal.Number
+' '           Text
+'+'           Operator
+' '           Text
+'1e-10'       Literal.Number
+' '           Text
+'+'           Operator
+' '           Text
+'2E3'         Literal.Number
+' '           Text
+'+'           Operator
+' '           Text
+'0xFF'        Literal.Number
+' '           Text
+'}}'          Comment.Preproc
+'{%'          Comment.Preproc
+' '           Text
+'endif'       Keyword
+' '           Text
+'%}'          Comment.Preproc
+'\n'          Other

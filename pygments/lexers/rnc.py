@@ -36,7 +36,7 @@ class RNCCompactLexer(RegexLexer):
             # TODO single quoted strings and escape sequences outside of
             # double-quoted strings
             (r'(?:element|attribute|mixed)\b', Keyword.Declaration, 'variable'),
-            (r'(text\b|xsd:[^ ]+)', Keyword.Type, 'maybe_xsdattributes'),
+            (r'text\b|xsd:[^ ]+', Keyword.Type, 'maybe_xsdattributes'),
             (r'[,?&*=|~]|>>', Operator),
             (r'[(){}]', Punctuation),
             (r'.', Text),

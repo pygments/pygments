@@ -50,7 +50,7 @@ class DylanLexer(RegexLexer):
 
     operators = {
         '~', '+', '-', '*', '|', '^', '=', '==', '~=', '~==', '<', '<=',
-        '>', '>=', '&', '|'}
+        '>', '>=', '&'}
 
     functions = {
         'abort', 'abs', 'add', 'add!', 'add-method', 'add-new', 'add-new!',
@@ -114,7 +114,7 @@ class DylanLexer(RegexLexer):
             (r'\s+', Whitespace),
 
             # single line comment
-            (r'//.*?\n', Comment.Single),
+            (r'//[^\n]*\n', Comment.Single),
 
             # lid header
             (r'([a-z0-9-]+)(:)([ \t]*)(.*(?:\n[ \t].+)*)',
@@ -160,7 +160,7 @@ class DylanLexer(RegexLexer):
             (r'\?' + valid_name, Name.Tag),
 
             # Punctuation
-            (r'(=>|::|#\(|#\[|##|\?\?|\?=|\?|[(){}\[\],.;])', Punctuation),
+            (r'=>|::|#\(|#\[|##|\?\?|\?=|\?|[(){}\[\],.;]', Punctuation),
 
             # Most operators are picked up as names and then re-flagged.
             # This one isn't valid in a name though, so we pick it up now.

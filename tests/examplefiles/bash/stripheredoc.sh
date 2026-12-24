@@ -1,3 +1,3 @@
 cat <<-EOF
-  Hello world $PATH
-  EOF
+	Hello world $PATH
+	EOF

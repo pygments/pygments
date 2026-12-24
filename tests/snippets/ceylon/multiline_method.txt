@@ -1,0 +1,21 @@
+---input---
+shared Integer
+    compute() => 1;
+
+---tokens---
+'shared'      Name.Decorator
+' '           Text.Whitespace
+'Integer'     Name
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'compute'     Name.Function
+'('           Operator
+')'           Operator
+' '           Text.Whitespace
+'='           Operator
+'>'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+';'           Operator
+'\n'          Text.Whitespace

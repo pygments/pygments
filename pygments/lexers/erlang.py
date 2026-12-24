@@ -334,7 +334,7 @@ class ElixirLexer(RegexLexer):
 
     op3_re = "|".join(re.escape(s) for s in OPERATORS3)
     op2_re = "|".join(re.escape(s) for s in OPERATORS2)
-    op1_re = "|".join(re.escape(s) for s in OPERATORS1)
+    op1_re = "[{}]".format(re.escape("".join(OPERATORS1)))
     ops_re = rf'(?:{op3_re}|{op2_re}|{op1_re})'
     punctuation_re = "|".join(re.escape(s) for s in PUNCTUATION)
     alnum = r'\w'
@@ -373,7 +373,7 @@ class ElixirLexer(RegexLexer):
             (r":'", String.Symbol, 'string_single_atom'),
 
             # [keywords: ...]
-            (rf'({special_atom_re}|{complex_name_re})(:)(?=\s|\n)',
+            (rf'({special_atom_re}|{complex_name_re})(:)(?=\s)',
                 bygroups(String.Symbol, Punctuation)),
 
             # @attributes

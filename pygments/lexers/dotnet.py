@@ -860,7 +860,7 @@ class XppLexer(RegexLexer):
             (r'(boolean|int|int64|str|real|guid|date)\b\??', Keyword.Type),
             (r'(class|struct|extends|implements)(\s+)', bygroups(Keyword, Whitespace), 'class'),
             (r'('+XPP_CHARS+')(::)', bygroups(Name.Variable.Class, Punctuation)),
-            (r'(\s*)(\w+)(\s+\w+(,|=)?[^\n]*;)', bygroups(Whitespace, Name.Variable.Class, using(this))), # declaration
+            (r'(\s*)(\w+)(\s+\w+([,=])?[^\n]*;)', bygroups(Whitespace, Name.Variable.Class, using(this))), # declaration
             # x++ specific function to get field should highlight the classname
             (r'(fieldNum\()('+XPP_CHARS+r')(\s*,\s*)('+XPP_CHARS+r')(\s*\))',
                 bygroups(using(this), Name.Variable.Class, using(this), Name.Property, using(this))),

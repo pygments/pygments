@@ -601,7 +601,7 @@ class SquidConfLexer(RegexLexer):
             (words(actions_log, prefix=r'log/', suffix=r'='), String),
             (words(acls, prefix=r'\b', suffix=r'\b'), Keyword),
             (ip, Number.Float),
-            (r'(?:\b\d+\b(?:-\b\d+|%)?)', Number),
+            (r'\b\d+\b(?:-\b\d+|%)?', Number),
             (r'\S+', Text),
         ],
         'comment': [
@@ -706,8 +706,10 @@ class DockerLexer(RegexLexer):
     tokens = {
         'root': [
             (r'#.*', Comment),
-            (r'(FROM)([ \t]*)(\S*)([ \t]*)(?:(AS)([ \t]*)(\S*))?',
-             bygroups(Keyword, Whitespace, String, Whitespace, Keyword, Whitespace, String)),
+            (r'(FROM)([ \t]*)(?:(--platform=\S+)([ \t]+(?:\\\n[ \t]*)?))?'
+             r'(\S*)([ \t]*)(?:(AS)([ \t]*)(\S*))?',
+             bygroups(Keyword, Whitespace, using(BashLexer), using(BashLexer),
+                      String, Whitespace, Keyword, Whitespace, String)),
             (rf'(ONBUILD)(\s+)({_lb})', bygroups(Keyword, Whitespace, using(BashLexer))),
             (rf'(HEALTHCHECK)(\s+)(({_lb}--\w+=\w+{_lb})*)',
                 bygroups(Keyword, Whitespace, using(BashLexer))),
@@ -785,18 +787,20 @@ class TerraformLexer(ExtendedRegexLexer):
 
     def heredoc_callback(self, match, ctx):
         # Parse a terraform heredoc
-        # match: 1 = <<[-]?, 2 = name 3 = rest of line
+        # match: 1 = <<[-]?, 2 = whitespace, 3 = name, 4 = rest of line
 
         start = match.start(1)
         yield start, Operator, match.group(1)        # <<[-]?
-        yield match.start(2), String.Delimiter, match.group(2)  # heredoc name
+        if match.group(2):
+            yield match.start(2), Whitespace, match.group(2)
+        yield match.start(3), String.Delimiter, match.group(3)  # heredoc name
 
-        ctx.pos = match.start(3)
-        ctx.end = match.end(3)
-        yield ctx.pos, String.Heredoc, match.group(3)
+        ctx.pos = match.start(4)
+        ctx.end = match.end(4)
+        yield ctx.pos, String.Heredoc, match.group(4)
         ctx.pos = match.end()
 
-        hdname = match.group(2)
+        hdname = match.group(3)
         tolerant = True  # leading whitespace is always accepted
 
         lines = []
@@ -818,6 +822,10 @@ class TerraformLexer(ExtendedRegexLexer):
             # end of heredoc not found -- error!
             for amatch in lines:
                 yield amatch.start(), Error, amatch.group()
+            # advance past the consumed lines so they are not
+            # re-lexed (and thus duplicated) once ctx.end is reset
+            if lines:
+                ctx.pos = lines[-1].end()
         ctx.end = len(ctx.text)
 
     tokens = {
@@ -872,7 +880,7 @@ class TerraformLexer(ExtendedRegexLexer):
              bygroups(Keyword.Reserved, Whitespace, Name.Class, Whitespace, Name.Variable, Whitespace, Punctuation)),
 
             # here-doc style delimited strings
-            (r'(<<-?)\s*([a-zA-Z_]\w*)(.*?\n)', heredoc_callback),
+            (r'(<<-?)(\s*)([a-zA-Z_]\w*)(.*?\n)', heredoc_callback),
         ],
         'identifier': [
             (r'\b(var\.[0-9a-zA-Z-_\.\[\]]+)\b', bygroups(Name.Variable)),
@@ -1097,8 +1105,10 @@ class PacmanConfLexer(RegexLexer):
                 ), suffix=r'\b'),
              Name.Variable),
 
-            # fallback
+            # fallback; a word is consumed as a whole, so that the assignment
+            # rule above does not rescan it from every character on
             (r'\s+', Whitespace),
+            (r'\w+', Text),
             (r'.', Text),
         ],
     }
@@ -1119,12 +1129,12 @@ class AugeasLexer(RegexLexer):
             (r'(module)(\s*)([^\s=]+)', bygroups(Keyword.Namespace, Whitespace, Name.Namespace)),
             (r'(let)(\s*)([^\s=]+)', bygroups(Keyword.Declaration, Whitespace, Name.Variable)),
             (r'(del|store|value|counter|seq|key|label|autoload|incl|excl|transform|test|get|put)(\s+)', bygroups(Name.Builtin, Whitespace)),
-            (r'(\()([^:]+)(\:)(unit|string|regexp|lens|tree|filter)(\))', bygroups(Punctuation, Name.Variable, Punctuation, Keyword.Type, Punctuation)),
+            (r'(\()([^:()]+)(:)(unit|string|regexp|lens|tree|filter)(\))', bygroups(Punctuation, Name.Variable, Punctuation, Keyword.Type, Punctuation)),
             (r'\(\*', Comment.Multiline, 'comment'),
             (r'[*+\-.;=?|]', Operator),
             (r'[()\[\]{}]', Operator),
             (r'"', String.Double, 'string'),
-            (r'\/', String.Regex, 'regex'),
+            (r'/', String.Regex, 'regex'),
             (r'([A-Z]\w*)(\.)(\w+)', bygroups(Name.Namespace, Punctuation, Name.Variable)),
             (r'.', Name.Variable),
             (r'\s+', Whitespace),
@@ -1137,7 +1147,7 @@ class AugeasLexer(RegexLexer):
         'regex': [
             (r'\\.', String.Escape),
             (r'[^/]', String.Regex),
-            (r'\/', String.Regex, '#pop'),
+            (r'/', String.Regex, '#pop'),
         ],
         'comment': [
             (r'[^*)]+', Comment.Multiline),
@@ -1463,7 +1473,7 @@ class UnixConfigLexer(RegexLexer):
             (r'\n', Whitespace),
             (r':', Punctuation),
             (r'[0-9]+', Number),
-            (r'((?!\n)[a-zA-Z0-9\_\-\s\(\),]){2,}', Text),
+            (r'((?!\n)[a-zA-Z0-9_\-\s\(\),]){2,}', Text),
             (r'[^:\n]+', String),
         ],
     }

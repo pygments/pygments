@@ -54,7 +54,7 @@ class SNBTLexer(RegexLexer):
         ],
 
         "literals": [
-            (r"(true|false)", Keyword.Constant),
+            (r"true|false", Keyword.Constant),
             (r"-?\d+[eE]-?\d+", Number.Float),
             (r"-?\d*\.\d+[fFdD]?", Number.Float),
             (r"-?\d+[bBsSlLfFdD]?", Number.Integer),
@@ -146,7 +146,10 @@ class MCFunctionLexer(RegexLexer):
             (r"#?[a-z_][a-z_.-]*:[a-z0-9_./-]+", Name.Function),
             # similar to above except optional `:``
             #  a `/` must be present "somewhere"
-            (r"#?[a-z0-9_\.\-]+\/[a-z0-9_\.\-\/]+", Name.Function),
+            # only at the start of a word, so that a long word without a
+            # `/` is not scanned again from each of its characters
+            (r"(?<![a-z0-9_.\-])#?[a-z0-9_\.\-]+/[a-z0-9_\.\-/]+",
+             Name.Function),
         ],
 
         "whitespace": [
@@ -192,7 +195,7 @@ class MCFunctionLexer(RegexLexer):
 
         "literals": [
             (r"\.\.", Literal),
-            (r"(true|false)", Keyword.Pseudo),
+            (r"true|false", Keyword.Pseudo),
 
             # these are like unquoted strings and appear in many places
             (r"[A-Za-z_]+", Name.Variable.Class),
@@ -270,7 +273,7 @@ class MCFunctionLexer(RegexLexer):
             # resource names (for advancements)
             #  can omit `:` to default `minecraft:`
             # must check if there is a future equals sign if `:` is in the name
-            (r"#?[a-z_][a-z_\.\-]*\:[a-z0-9_\.\-/]+(?=\s*\=)", Name.Attribute, "property.delimiter"),
+            (r"#?[a-z_][a-z_\.\-]*:[a-z0-9_\.\-/]+(?=\s*=)", Name.Attribute, "property.delimiter"),
             (r"#?[a-z_][a-z0-9_\.\-/]+", Name.Attribute, "property.delimiter"),
 
             # unquoted NBT key
@@ -307,7 +310,7 @@ class MCFunctionLexer(RegexLexer):
             include("whitespace"),
 
             # unquoted resource names are valid literals here
-            (r"#?[a-z_][a-z_\.\-]*\:[a-z0-9_\.\-/]+", Name.Tag),
+            (r"#?[a-z_][a-z_\.\-]*:[a-z0-9_\.\-/]+", Name.Tag),
             (r"#?[a-z_][a-z0-9_\.\-/]+", Name.Tag),
 
             include("literals"),
@@ -332,7 +335,7 @@ class MCSchemaLexer(RegexLexer):
     tokens = {
         'commentsandwhitespace': [
             (r'\s+', Whitespace),
-            (r'//.*?$', Comment.Single),
+            (r'//[^\n]*$', Comment.Single),
             (r'/\*.*?\*/', Comment.Multiline)
         ],
         'slashstartsregex': [
@@ -356,7 +359,7 @@ class MCSchemaLexer(RegexLexer):
             (r'[^\\"]+', String.Double),
         ],
         'root': [
-            (r'^(?=\s|/)', Text, 'slashstartsregex'),
+            (r'^(?=[\s/])', Text, 'slashstartsregex'),
             include('commentsandwhitespace'),
 
             # keywords for optional word and field types

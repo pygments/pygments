@@ -29,19 +29,21 @@ def hex2rgb(hexstr):
 
 
 def get_style_contrasts(style_cls):
+    # only RGB colors have a contrast; browsers default to a white background
+    background = style_cls.global_colors().background_color or "#ffffff"
     return [
         (
             round(
                 wcag_contrast_ratio.rgb(
-                    hex2rgb(style["bgcolor"] or style_cls.background_color),
-                    hex2rgb(style["color"] or "#000000")
+                    hex2rgb(style.bgcolor or background),
+                    hex2rgb(style.color or "#000000")
                     # we default to black because browsers also do
                 ),
                 1,
             ),
             ttype,
         )
-        for ttype, style in style_cls.list_styles()
+        for ttype, style in style_cls.iter_styles()
         if ttype != pygments.token.Whitespace
     ]
 

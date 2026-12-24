@@ -51,7 +51,7 @@ class RagelLexer(RegexLexer):
             (r'\s+', Whitespace)
         ],
         'comments': [
-            (r'\#.*$', Comment),
+            (r'#.*$', Comment),
         ],
         'keywords': [
             (r'(access|action|alphtype)\b', Keyword),
@@ -83,10 +83,10 @@ class RagelLexer(RegexLexer):
             (r'(>|\$|%|<|@|<>)(\^|lerr\b)', Operator),  # Local Error Actions
             (r'(>|\$|%|<|@|<>)(~|to\b)', Operator),     # To-State Actions
             (r'(>|\$|%|<|@|<>)(\*|from\b)', Operator),  # From-State Actions
-            (r'>|@|\$|%', Operator),                    # Transition Actions and Priorities
+            (r'[>@$%]', Operator),                    # Transition Actions and Priorities
             (r'\*|\?|\+|\{[0-9]*,[0-9]*\}', Operator),  # Repetition
-            (r'!|\^', Operator),                        # Negation
-            (r'\(|\)', Operator),                       # Grouping
+            (r'[!^]', Operator),                        # Negation
+            (r'[()]', Operator),                       # Grouping
         ],
         'root': [
             include('literals'),
@@ -110,7 +110,7 @@ class RagelLexer(RegexLexer):
                 r"'(\\\\|\\[^\\]|[^'\\])*'",
                 r'//.*$\n?',            # single line comment
                 r'/\*[\s\S]*?\*/',      # multi-line javadoc-style comment
-                r'\#.*$\n?',            # ruby comment
+                r'#.*$\n?',            # ruby comment
 
                 # regular expression: There's no reason for it to start
                 # with a * and this stops confusion with comments.
@@ -151,7 +151,7 @@ class RagelEmbeddedLexer(RegexLexer):
                 r"'(\\\\|\\[^\\]|[^'\\])*'",
                 r'/\*[\s\S]*?\*/',      # multi-line javadoc-style comment
                 r'//.*$\n?',  # single line comment
-                r'\#.*$\n?',  # ruby/ragel comment
+                r'#.*$\n?',  # ruby/ragel comment
                 r'/(?!\*)(\\\\|\\[^\\]|[^/\\])*/',  # regular expression
 
                 # / is safe now that we've handled regex and javadoc comments
@@ -198,7 +198,7 @@ class RagelEmbeddedLexer(RegexLexer):
                 r"\[(\\\\|\\[^\\]|[^\]\\])*\]",  # square bracket literal
                 r'/\*[\s\S]*?\*/',          # multi-line javadoc-style comment
                 r'//.*$\n?',                # single line comment
-                r'\#.*$\n?',                # ruby/ragel comment
+                r'#.*$\n?',                # ruby/ragel comment
             )) + r')+', using(RagelLexer)),
 
             (r'\}%%', Punctuation, '#pop'),
@@ -423,7 +423,7 @@ class AntlrLexer(RegexLexer):
             # Rules start with small letter.
             (r'\$?[a-z_]\w*', Name.Variable),
             # operators
-            (r'(\+|\||->|=>|=|\(|\)|\.\.|\.|\?|\*|\^|!|\#|~)', Operator),
+            (r'\+|\||->|=>|=|\(|\)|\.\.|\.|\?|\*|\^|!|#|~', Operator),
             (r',', Punctuation),
             (r'\[', Punctuation, 'nested-arg-action'),
             (r'\{', Punctuation, 'action'),
@@ -505,7 +505,7 @@ class AntlrLexer(RegexLexer):
     }
 
     def analyse_text(text):
-        return re.search(r'^[^\S\n]*grammar\s+[a-zA-Z0-9]+\s*;', text, re.M)
+        return re.search(r'^[^\S\n]*grammar\s+[a-zA-Z0-9]+\s*;', text, re.M) is not None
 
 
 # http://www.antlr.org/wiki/display/ANTLR3/Code+Generation+Targets
@@ -526,7 +526,7 @@ class AntlrCppLexer(DelegatingLexer):
 
     def analyse_text(text):
         return AntlrLexer.analyse_text(text) and \
-            re.search(r'^[^\S\n]*language\s*=\s*C\s*;', text, re.M)
+            re.search(r'^[^\S\n]*language\s*=\s*C\s*;', text, re.M) is not None
 
 
 class AntlrObjectiveCLexer(DelegatingLexer):
@@ -545,7 +545,7 @@ class AntlrObjectiveCLexer(DelegatingLexer):
 
     def analyse_text(text):
         return AntlrLexer.analyse_text(text) and \
-            re.search(r'^\s*language\s*=\s*ObjC\s*;', text)
+            re.search(r'^[^\S\n]*language\s*=\s*ObjC\s*;', text, re.M) is not None
 
 
 class AntlrCSharpLexer(DelegatingLexer):
@@ -564,7 +564,7 @@ class AntlrCSharpLexer(DelegatingLexer):
 
     def analyse_text(text):
         return AntlrLexer.analyse_text(text) and \
-            re.search(r'^[^\S\n]*language\s*=\s*CSharp2\s*;', text, re.M)
+            re.search(r'^[^\S\n]*language\s*=\s*CSharp2\s*;', text, re.M) is not None
 
 
 class AntlrPythonLexer(DelegatingLexer):
@@ -583,7 +583,7 @@ class AntlrPythonLexer(DelegatingLexer):
 
     def analyse_text(text):
         return AntlrLexer.analyse_text(text) and \
-            re.search(r'^[^\S\n]*language\s*=\s*Python\s*;', text, re.M)
+            re.search(r'^[^\S\n]*language\s*=\s*Python\s*;', text, re.M) is not None
 
 
 class AntlrJavaLexer(DelegatingLexer):
@@ -621,7 +621,7 @@ class AntlrRubyLexer(DelegatingLexer):
 
     def analyse_text(text):
         return AntlrLexer.analyse_text(text) and \
-            re.search(r'^[^\S\n]*language\s*=\s*Ruby\s*;', text, re.M)
+            re.search(r'^[^\S\n]*language\s*=\s*Ruby\s*;', text, re.M) is not None
 
 
 class AntlrPerlLexer(DelegatingLexer):
@@ -640,7 +640,7 @@ class AntlrPerlLexer(DelegatingLexer):
 
     def analyse_text(text):
         return AntlrLexer.analyse_text(text) and \
-            re.search(r'^[^\S\n]*language\s*=\s*Perl5\s*;', text, re.M)
+            re.search(r'^[^\S\n]*language\s*=\s*Perl5\s*;', text, re.M) is not None
 
 
 class AntlrActionScriptLexer(DelegatingLexer):
@@ -660,7 +660,7 @@ class AntlrActionScriptLexer(DelegatingLexer):
 
     def analyse_text(text):
         return AntlrLexer.analyse_text(text) and \
-            re.search(r'^[^\S\n]*language\s*=\s*ActionScript\s*;', text, re.M)
+            re.search(r'^[^\S\n]*language\s*=\s*ActionScript\s*;', text, re.M) is not None
 
 
 class TreetopBaseLexer(RegexLexer):
@@ -774,7 +774,7 @@ class EbnfLexer(RegexLexer):
             include('identifier'),
             (r'"[^"]*"', String.Double),
             (r"'[^']*'", String.Single),
-            (r'(\?[^?]*\?)', Name.Entity),
+            (r'\?[^?]*\?', Name.Entity),
             (r'[\[\]{}(),|]', Punctuation),
             (r'-', Operator),
             (r';', Punctuation, '#pop'),
@@ -793,6 +793,6 @@ class EbnfLexer(RegexLexer):
             (r'[*)]', Comment.Multiline),
         ],
         'identifier': [
-            (r'([a-zA-Z][\w \-]*)', Keyword),
+            (r'[a-zA-Z][\w \-]*', Keyword),
         ],
     }

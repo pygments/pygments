@@ -54,7 +54,7 @@ class TypoScriptCssDataLexer(RegexLexer):
             (r'\s+', Text),
             # comments
             (r'/\*(?:(?!\*/).)*\*/', Comment),
-            (r'(?<!(#|\'|"))(?:#(?!(?:[a-fA-F0-9]{6}|[a-fA-F0-9]{3}))[^\n#]+|//[^\n]*)',
+            (r'(?<![#\'"])(?:#(?!(?:[a-fA-F0-9]{6}|[a-fA-F0-9]{3}))[^\n#]+|//[^\n]*)',
              Comment),
             # other
             (r'[<>,:=.*%+|]', String),
@@ -76,7 +76,7 @@ class TypoScriptHtmlDataLexer(RegexLexer):
     tokens = {
         'root': [
             # INCLUDE_TYPOSCRIPT
-            (r'(INCLUDE_TYPOSCRIPT)', Name.Class),
+            (r'INCLUDE_TYPOSCRIPT', Name.Class),
             # Language label or extension resource FILE:... or LLL:... or EXT:...
             (r'(EXT|FILE|LLL):[^}\n"]*', String),
             # marker: ###MARK###
@@ -177,7 +177,7 @@ class TypoScriptLexer(RegexLexer):
             (r'0x[0-9A-Fa-f]+t?', Number.Hex),
             # (r'[0-9]*\.[0-9]+([eE][0-9]+)?[fd]?\s*(?:[^=])', Number.Float),
             (r'[0-9]+', Number.Integer),
-            (r'(###\w+###)', Name.Constant),
+            (r'###\w+###', Name.Constant),
         ],
         'label': [
             # Language label or extension resource FILE:... or LLL:... or EXT:...
@@ -206,13 +206,13 @@ class TypoScriptLexer(RegexLexer):
                 bygroups(String.Symbol, Name.Constant, Operator,
                          Name.Constant, String.Symbol)),  # constant
             # Hex color: #ff0077
-            (r'(#[a-fA-F0-9]{6}\b|#[a-fA-F0-9]{3}\b)', String.Char)
+            (r'#[a-fA-F0-9]{6}\b|#[a-fA-F0-9]{3}\b', String.Char)
         ],
         'comment': [
-            (r'(?<!(#|\'|"))(?:#(?!(?:[a-fA-F0-9]{6}|[a-fA-F0-9]{3}))[^\n#]+|//[^\n]*)',
+            (r'(?<![#\'"])(?:#(?!(?:[a-fA-F0-9]{6}|[a-fA-F0-9]{3}))[^\n#]+|//[^\n]*)',
              Comment),
             (r'/\*(?:(?!\*/).)*\*/', Comment),
-            (r'(\s*#\s*\n)', Comment),
+            (r'\s*#\s*\n', Comment),
         ],
         'other': [
             (r'[\w"\-!/&;]+', Text),

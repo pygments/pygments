@@ -163,7 +163,7 @@ class OdinLexer(AtomsLexer):
         ],
         'root': [
             include('whitespace'),
-            (r'([Tt]rue|[Ff]alse)', Literal),
+            (r'[Tt]rue|[Ff]alse', Literal),
             include('values'),
             # x-ref path
             (r'/', Punctuation, 'path'),
@@ -208,10 +208,9 @@ class CadlLexer(AtomsLexer):
             (r'(not)\W', Operator),
             (r'(matches|is_in)\W', Operator),
             # is_in / not is_in char
-            ('(\u2208|\u2209)', Operator),
+            ('[\u2208\u2209]', Operator),
             # there_exists / not there_exists / for_all / and / or
-            ('(\u2203|\u2204|\u2200|\u2227|\u2228|\u22BB|\223C)',
-             Operator),
+            ('[\u2203\u2204\u2200\u2227\u2228\u22BB\u223C]', Operator),
             # regex in slot or as string constraint
             (r'(\{)(\s*)(/[^}]+/)(\s*)(\})',
              bygroups(Punctuation, Whitespace, String.Regex, Whitespace, Punctuation)),
@@ -234,7 +233,7 @@ class CadlLexer(AtomsLexer):
             # attribute name
             (r'[a-z_]\w*', Name.Class),
             (r'\[', Punctuation, 'any_code'),
-            (r'(~|//|\\\\|\+|-|/|\*|\^|!=|=|<=|>=|<|>]?)', Operator),
+            (r'~|//|\\\\|\+|-|/|\*|\^|!=|=|<=|>=|<|>]?', Operator),
             (r'\(', Punctuation),
             (r'\)', Punctuation),
             # for lists of values
@@ -293,7 +292,7 @@ class AdlLexer(AtomsLexer):
         'metadata': [
             (r'\)', Punctuation, '#pop'),
             (r';', Punctuation),
-            (r'([Tt]rue|[Ff]alse)', Literal),
+            (r'[Tt]rue|[Ff]alse', Literal),
             # numbers and version ids
             (r'\d+(\.\d+)*', Literal),
             # Guids

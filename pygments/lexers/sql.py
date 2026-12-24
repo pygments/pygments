@@ -58,7 +58,7 @@ __all__ = ['GoogleSqlLexer', 'PostgresLexer', 'PlPgsqlLexer',
            'PostgresConsoleLexer', 'PostgresExplainLexer', 'SqlLexer',
            'TransactSqlLexer', 'MySqlLexer', 'SqliteConsoleLexer', 'RqlLexer']
 
-line_re  = re.compile('.*?\n')
+line_re  = re.compile('[^\n]*\n')
 sqlite_prompt_re = re.compile(r'^(?:sqlite|   ...)>(?= )')
 
 language_re = re.compile(r"\s+LANGUAGE\s+'?(\w+)'?", re.IGNORECASE)
@@ -237,10 +237,10 @@ class PlPgsqlLexer(PostgresBase, RegexLexer):
 
     # Add specific PL/pgSQL rules (before the SQL ones)
     tokens['root'][:0] = [
-        (r'\%[a-z]\w*\b', Name.Builtin),     # actually, a datatype
+        (r'%[a-z]\w*\b', Name.Builtin),     # actually, a datatype
         (r':=', Operator),
-        (r'\<\<[a-z]\w*\>\>', Name.Label),
-        (r'\#[a-z]\w*\b', Keyword.Pseudo),   # #variable_conflict
+        (r'<<[a-z]\w*>>', Name.Label),
+        (r'#[a-z]\w*\b', Keyword.Pseudo),   # #variable_conflict
     ]
 
 
@@ -278,7 +278,7 @@ re_psql_command = re.compile(r'([^\S\n]*)(\\.+?)(\s+)$')
 re_error = re.compile(r'(ERROR|FATAL):')
 re_message = re.compile(
     r'((?:DEBUG|INFO|NOTICE|WARNING|ERROR|'
-    r'FATAL|HINT|DETAIL|CONTEXT|LINE [0-9]+):)(.*?\n)')
+    r'FATAL|HINT|DETAIL|CONTEXT|LINE [0-9]+):)([^\n]*\n)')
 
 
 class lookahead:
@@ -390,7 +390,7 @@ class PostgresExplainLexer(RegexLexer):
 
     tokens = {
         'root': [
-            (r':|\(|\)|ms|kB|->|\.\.|\,|\/|=|%|text', Punctuation),
+            (r':|\(|\)|ms|kB|->|\.\.|,|/|=|%|text', Punctuation),
             (r'\s+', Whitespace),
 
             # This match estimated cost and effectively measured counters with ANALYZE
@@ -428,7 +428,7 @@ class PostgresExplainLexer(RegexLexer):
 
             # Special keyword to handle ON CONFLICT
             (r'Conflict(ing)? ', Comment.Preproc, 'conflict'),
-            (r'(Tuples Inserted: )', Comment.Preproc, 'predicate'),
+            (r'Tuples Inserted: ', Comment.Preproc, 'predicate'),
 
             # Special keyword for InitPlan or SubPlan
             (r'(InitPlan|SubPlan)( )(\d+)( )',
@@ -480,7 +480,7 @@ class PostgresExplainLexer(RegexLexer):
 
             # Handle JIT counters
             (r'(JIT|Functions|Options|Timing)(:)', bygroups(Comment.Preproc, Punctuation)),
-            (r'(Inlining|Optimization|Expressions|Deforming|Generation|Emission|Total)', Keyword.Pseudo),
+            (r'Inlining|Optimization|Expressions|Deforming|Generation|Emission|Total', Keyword.Pseudo),
 
             # Handle Triggers counters
             (r'(Trigger)( )(\S*)(:)( )',
@@ -550,7 +550,7 @@ class PostgresExplainLexer(RegexLexer):
         ],
         'setting': [
             (r'([a-z_]*?)(\s*)(=)(\s*)(\'.*?\')', bygroups(Name.Attribute, Whitespace, Operator, Whitespace, String)),
-            (r'\, ', Punctuation),
+            (r', ', Punctuation),
         ],
         'init_plan': [
             (r'\(', Punctuation),
@@ -559,7 +559,7 @@ class PostgresExplainLexer(RegexLexer):
         ],
         'sort': [
             (r':|kB', Punctuation),
-            (r'quicksort|top-N|heapsort|Average|Memory|Peak', Comment.Prepoc),
+            (r'quicksort|top-N|heapsort|Average|Memory|Peak', Comment.Preproc),
             (r'external|merge|Disk|sort', Name.Exception),
             (r'\d+', Number.Integer),
             (r' +', Whitespace),

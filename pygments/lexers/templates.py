@@ -181,8 +181,8 @@ class SmartyLexer(RegexLexer):
             (r'\$[a-zA-Z_]\w*(\.\w+)*', Name.Variable),
             (r'[~!%^&*()+=|\[\]:;,.<>/?@-]', Operator),
             (r'(true|false|null)\b', Keyword.Constant),
-            (r"[0-9](\.[0-9]*)?(eE[+-][0-9])?[flFLdD]?|"
-             r"0[xX][0-9a-fA-F]+[Ll]?", Number),
+            (r"0[xX][0-9a-fA-F]+[Ll]?|"
+             r"[0-9]+(?:\.[0-9]*)?(?:[eE][+-]?[0-9]+)?[flFLdD]?", Number),
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
             (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
             (r'[a-zA-Z_]\w*', Name.Attribute)
@@ -385,9 +385,11 @@ class DjangoLexer(RegexLexer):
             (r'\.\w+', Name.Variable),
             (r':?"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
             (r":?'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
-            (r'([{}()\[\]+\-*/%,:~]|[><=]=?|!=)', Operator),
-            (r"[0-9](\.[0-9]*)?(eE[+-][0-9])?[flFLdD]?|"
-             r"0[xX][0-9a-fA-F]+[Ll]?", Number),
+            (r'[{}()\[\]+\-*/%,:~]|[><=]=?|!=', Operator),
+            # Jinja allows single underscores between digits
+            (r"0[xX][0-9a-fA-F]+(?:_[0-9a-fA-F]+)*[Ll]?|"
+             r"[0-9]+(?:_[0-9]+)*(?:\.(?:[0-9]+(?:_[0-9]+)*)?)?"
+             r"(?:[eE][+-]?[0-9]+(?:_[0-9]+)*)?[flFLdD]?", Number),
         ],
         'var': [
             (r'\s+', Text),
@@ -1577,7 +1579,7 @@ class ColdfusionLexer(RegexLexer):
         ],
         'string': [
             (r'""', String.Double),
-            (r'#.+?#', String.Interp),
+            (r'#.+?#', String.Interpol),
             (r'[^"#]+', String.Double),
             (r'#', String.Double),
             (r'"', String.Double, '#pop'),
@@ -1896,7 +1898,7 @@ class HandlebarsLexer(RegexLexer):
         'variable': [
             (r'[()/@a-zA-Z][\w-]*', Name.Variable),
             (r'\.[\w-]+', Name.Variable),
-            (r'(this\/|\.\/|(\.\.\/)+)[\w-]+', Name.Variable),
+            (r'(this/|\./|(\.\./)+)[\w-]+', Name.Variable),
         ],
         'generic': [
             include('variable'),
@@ -1904,8 +1906,8 @@ class HandlebarsLexer(RegexLexer):
             # borrowed from DjangoLexer
             (r':?"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
             (r":?'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
-            (r"[0-9](\.[0-9]*)?(eE[+-][0-9])?[flFLdD]?|"
-             r"0[xX][0-9a-fA-F]+[Ll]?", Number),
+            (r"0[xX][0-9a-fA-F]+[Ll]?|"
+             r"[0-9]+(?:\.[0-9]*)?(?:[eE][+-]?[0-9]+)?[flFLdD]?", Number),
         ]
     }
 
@@ -2046,7 +2048,7 @@ class LiquidLexer(RegexLexer):
         ],
 
         'operator': [
-            (r'(\s*)((=|!|>|<)=?)(\s*)',
+            (r'(\s*)(([=!><])=?)(\s*)',
              bygroups(Whitespace, Operator, None, Whitespace), '#pop'),
             (r'(\s*)(\bcontains\b)(\s*)',
              bygroups(Whitespace, Operator.Word, Whitespace), '#pop'),
@@ -2068,7 +2070,7 @@ class LiquidLexer(RegexLexer):
         'param-markup': [
             include('whitespace'),
             # params with colons or equals
-            (r'([^\s=:]+)(\s*)(=|:)',
+            (r'([^\s=:]+)(\s*)([=:])',
              bygroups(Name.Attribute, Whitespace, Operator)),
             # explicit variables
             (r'(\{\{)(\s*)([^\s}])(\s*)(\}\})',
@@ -2180,7 +2182,7 @@ class TwigLexer(RegexLexer):
             (r'[^{]+', Other),
             (r'\{\{', Comment.Preproc, 'var'),
             # twig comments
-            (r'\{\#.*?\#\}', Comment),
+            (r'\{#.*?#\}', Comment),
             # raw twig blocks
             (r'(\{%)(-?\s*)(raw)(\s*-?)(%\})(.*?)'
              r'(\{%)(-?\s*)(endraw)(\s*-?)(%\})',
@@ -2217,9 +2219,9 @@ class TwigLexer(RegexLexer):
             (r'\.[0-9]+', Number),
             (r':?"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
             (r":?'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
-            (r'([{}()\[\]+\-*/,:~%]|\.\.|\?|:|\*\*|\/\/|!=|[><=]=?)', Operator),
-            (r"[0-9](\.[0-9]*)?(eE[+-][0-9])?[flFLdD]?|"
-             r"0[xX][0-9a-fA-F]+[Ll]?", Number),
+            (r'[{}()\[\]+\-*/,:~%]|\.\.|\?|:|\*\*|//|!=|[><=]=?', Operator),
+            (r"0[xX][0-9a-fA-F]+[Ll]?|"
+             r"[0-9]+(?:\.[0-9]*)?(?:[eE][+-]?[0-9]+)?[flFLdD]?", Number),
         ],
         'var': [
             (r'\s+', Text),
@@ -2295,8 +2297,8 @@ class Angular2Lexer(RegexLexer):
             (r':?(true|false)', String.Boolean),
             (r':?"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
             (r":?'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
-            (r"[0-9](\.[0-9]*)?(eE[+-][0-9])?[flFLdD]?|"
-             r"0[xX][0-9a-fA-F]+[Ll]?", Number),
+            (r"0[xX][0-9a-fA-F]+[Ll]?|"
+             r"[0-9]+(?:\.[0-9]*)?(?:[eE][+-]?[0-9]+)?[flFLdD]?", Number),
 
             # Variabletext
             (r'[a-zA-Z][\w-]*(\(.*\))?', Name.Variable),

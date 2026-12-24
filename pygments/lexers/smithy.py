@@ -44,8 +44,8 @@ class SmithyLexer(RegexLexer):
             (r'///.*$', Comment.Multiline),
             (r'//.*$', Comment),
             (r'@[0-9a-zA-Z\.#-]*', Name.Decorator),
-            (r'(:=)', Name.Decorator),  # inline structure / operation shape operator
-            (r'(=)', Name.Decorator),
+            (r':=', Name.Decorator),  # inline structure / operation shape operator
+            (r'=', Name.Decorator),
             (r'^(\$[A-Za-z_][A-Za-z0-9_]*)(:)(.+)',
                 bygroups(Keyword.Declaration, Name.Decorator, Name.Class)),
             (r'^(namespace)(\s+' + identifier + r')\b',
@@ -59,8 +59,8 @@ class SmithyLexer(RegexLexer):
             (r'^(metadata)(\s+)((?:\S+)|(?:\"[^"]+\"))(\s*)(=)',
                 bygroups(Keyword.Declaration, Whitespace, Name.Class,
                          Whitespace, Name.Decorator)),
-            (r"(true|false|null)", Keyword.Constant),
-            (r"(-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?)", Number),
+            (r"true|false|null", Keyword.Constant),
+            (r"-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?", Number),
             (r'\b(with|for)\b', Keyword.Declaration),  # mixin / resource binding keywords
             # Target elision: the leading "$" marks an elided member, e.g. "$id"
             (r'(\$)(' + identifier + r')', bygroups(Name.Decorator, Name.Variable.Class)),

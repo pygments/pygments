@@ -110,7 +110,7 @@ class DaxLexer(RegexLexer):
                 'table','true','var','year'),
                 prefix=r'(?i)', suffix=r'\b'), Name.Builtin), # Keyword
 
-            (r':=|[-+*\/=^]', Operator),
+            (r':=|[-+*/=^]', Operator),
             (r'\b(IN|NOT)\b', Operator.Word),
             (r'"', String, 'string'), #StringLiteral
             (r"'(?:[^']|'')*'(?!')(?:\[[ \w]+\])?|\w+\[[ \w]+\]",

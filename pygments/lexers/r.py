@@ -17,7 +17,7 @@ from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
 __all__ = ['RConsoleLexer', 'SLexer', 'RdLexer']
 
 
-line_re  = re.compile('.*?\n')
+line_re  = re.compile('[^\n]*\n')
 
 
 class RConsoleLexer(Lexer):
@@ -75,8 +75,8 @@ class SLexer(RegexLexer):
     name = 'S'
     aliases = ['splus', 's', 'r']
     filenames = ['*.S', '*.R', '.Rhistory', '.Rprofile', '.Renviron']
-    mimetypes = ['text/S-plus', 'text/S', 'text/x-r-source', 'text/x-r',
-                 'text/x-R', 'text/x-r-history', 'text/x-r-profile']
+    mimetypes = ['text/s-plus', 'text/s', 'text/x-r-source', 'text/x-r',
+                 'text/x-r-history', 'text/x-r-profile']
     url = 'https://www.r-project.org'
     version_added = '0.10'
 
@@ -135,7 +135,7 @@ class SLexer(RegexLexer):
             # calls:
             include('statements'),
             # blocks:
-            (r'\{|\}', Punctuation),
+            (r'[{}]', Punctuation),
             # (r'\{', Punctuation, 'block'),
             (r'.', Text),
         ],
@@ -186,7 +186,8 @@ class RdLexer(RegexLexer):
             # macros
             (r'\\[a-zA-Z]+\b', Keyword),
             # special preprocessor macros
-            (r'^\s*#(?:ifn?def|endif).*\b', Comment.Preproc),
+            # not `\s*`, which would run over all the blank lines that follow
+            (r'^[ \t]*#(?:ifn?def|endif).*\b', Comment.Preproc),
             # non-escaped brackets
             (r'[{}]', Name.Builtin),
             # everything else

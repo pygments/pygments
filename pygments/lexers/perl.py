@@ -47,8 +47,8 @@ class PerlLexer(RegexLexer):
             (r'\$(\\\\|\\[^\\]|[^\\$])*\$[egimosx]*', String.Regex, '#pop'),
         ],
         'root': [
-            (r'\A\#!.+?$', Comment.Hashbang),
-            (r'\#.*?$', Comment.Single),
+            (r'\A#!.+?$', Comment.Hashbang),
+            (r'#.*?$', Comment.Single),
             (r'^=[a-zA-Z0-9]+\s+.*?\n=cut', Comment.Multiline),
             (words((
                 'case', 'continue', 'do', 'else', 'elsif', 'for', 'foreach',
@@ -130,7 +130,7 @@ class PerlLexer(RegexLexer):
             (r'(q|qq|qw|qr|qx)\{', String.Other, 'cb-string'),
             (r'(q|qq|qw|qr|qx)\(', String.Other, 'rb-string'),
             (r'(q|qq|qw|qr|qx)\[', String.Other, 'sb-string'),
-            (r'(q|qq|qw|qr|qx)\<', String.Other, 'lt-string'),
+            (r'(q|qq|qw|qr|qx)<', String.Other, 'lt-string'),
             (r'(q|qq|qw|qr|qx)([\W_])[\s\S]*?\2', String.Other),
             (r'(package)(\s+)([a-zA-Z_]\w*(?:::[a-zA-Z_]\w*)*)',
              bygroups(Keyword, Whitespace, Name.Namespace)),
@@ -154,7 +154,7 @@ class PerlLexer(RegexLexer):
         'varname': [
             (r'\s+', Whitespace),
             (r'\{', Punctuation, '#pop'),    # hash syntax?
-            (r'\)|,', Punctuation, '#pop'),  # argument specifier
+            (r'[),]', Punctuation, '#pop'),  # argument specifier
             (r'\w+::', Name.Namespace),
             (r'[\w:]+', Name.Variable, '#pop'),
         ],
@@ -197,8 +197,8 @@ class PerlLexer(RegexLexer):
         'lt-string': [
             (r'\\[<>\\]', String.Other),
             (r'\\', String.Other),
-            (r'\<', String.Other, 'lt-string'),
-            (r'\>', String.Other, '#pop'),
+            (r'<', String.Other, 'lt-string'),
+            (r'>', String.Other, '#pop'),
             (r'[^<>]+', String.Other)
         ],
         'end-part': [
@@ -637,7 +637,7 @@ class Perl6Lexer(ExtendedRegexLexer):
              r'(?P=first_char)*)', brackets_callback(String.Regex)),
             (r'(?:s|ss|tr)\s*(?::[\w\s:]+)?\s*/(?:\\\\|\\/|.)*?/(?:\\\\|\\/|.)*?/',
              String.Regex),
-            (r'<[^\s=].*?\S>', String),
+            (r'<[^\s=].{0,500}?\S>', String),
             (_build_word_match(PERL6_OPERATORS), Operator),
             (r'\w' + PERL6_IDENTIFIER_RANGE + '*', Name),
             (r"'(\\\\|\\[^\\]|[^'\\])*'", String),

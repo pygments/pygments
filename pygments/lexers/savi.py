@@ -43,10 +43,10 @@ class SaviLexer(RegexLexer):
     tokens = {
       "root": [
         # Line Comment
-        (r'//.*?$', Comment.Single),
+        (r'//[^\n]*$', Comment.Single),
 
         # Doc Comment
-        (r'::.*?$', Comment.Single),
+        (r'::[^\n]*$', Comment.Single),
 
         # Capability Operator
         (r'(\')(\w+)(?=[^\'])', bygroups(Operator, Name)),
@@ -58,7 +58,7 @@ class SaviLexer(RegexLexer):
         (r"'", String.Char, "string.char"),
 
         # Type Name
-        (r'(_?[A-Z]\w*)', Name.Class),
+        (r'_?[A-Z]\w*', Name.Class),
 
         # Nested Type Name
         (r'(\.)(\s*)(_?[A-Z]\w*)', bygroups(Punctuation, Whitespace, Name.Class)),
@@ -69,7 +69,7 @@ class SaviLexer(RegexLexer):
           "decl"),
 
         # Error-Raising Calls/Names
-        (r'((\w+|\+|\-|\*)\!)', Generic.Deleted),
+        (r'(\w+|\+|\-|\*)!', Generic.Deleted),
 
         # Numeric Values
         (r'\b\d([\d_]*(\.[\d_]+)?)\b', Number),
@@ -99,29 +99,29 @@ class SaviLexer(RegexLexer):
 
         # Bracket
         (r'\[', Punctuation, "root"),
-        (r'(\])(\!)', bygroups(Punctuation, Generic.Deleted), "#pop"),
+        (r'(\])(!)', bygroups(Punctuation, Generic.Deleted), "#pop"),
         (r'\]', Punctuation, "#pop"),
 
         # Punctuation
         (r'[,;:\.@]', Punctuation),
 
         # Piping Operators
-        (r'(\|\>)', Operator),
+        (r'\|>', Operator),
 
         # Branching Operators
-        (r'(\&\&|\|\||\?\?|\&\?|\|\?|\.\?)', Operator),
+        (r'&&|\|\||\?\?|&\?|\|\?|\.\?', Operator),
 
         # Comparison Operators
-        (r'(\<\=\>|\=\~|\=\=|\<\=|\>\=|\<|\>)', Operator),
+        (r'<=>|=~|==|<=|>=|<|>', Operator),
 
         # Arithmetic Operators
-        (r'(\+|\-|\/|\*|\%)', Operator),
+        (r'[+\-/*%]', Operator),
 
         # Assignment Operators
-        (r'(\=)', Operator),
+        (r'=', Operator),
 
         # Other Operators
-        (r'(\!|\<\<|\<|\&|\|)', Operator),
+        (r'!|<<|<|&|\|', Operator),
 
         # Identifiers
         (r'\b\w+\b', Name),
@@ -132,7 +132,7 @@ class SaviLexer(RegexLexer):
 
       # Declare (nested rules)
       "decl": [
-        (r'\b[a-z_]\w*\b(?!\!)', Keyword.Declaration),
+        (r'\b[a-z_]\w*\b(?!!)', Keyword.Declaration),
         (r':', Punctuation, "#pop"),
         (r'\n', Whitespace, "#pop"),
         include("root"),

@@ -112,8 +112,8 @@ class SMLLexer(RegexLexer):
             # the `|' is resolved - is it a case/handle expression, or function
             # definition by cases? (This is not how the Definition works, but
             # it's how MLton behaves, see http://mlton.org/SMLNJDeviations)
-            (r'\(|\[|\{', Punctuation, 'main'),
-            (r'\)|\]|\}', Punctuation, '#pop'),
+            (r'[(\[{]', Punctuation, 'main'),
+            (r'[)\]}]', Punctuation, '#pop'),
             (r'\b(let|if|local)\b(?!\')', Keyword.Reserved, ('main', 'main')),
             (r'\b(struct|sig|while)\b(?!\')', Keyword.Reserved, 'main'),
             (r'\b(do|else|end|in|then)\b(?!\')', Keyword.Reserved, '#pop'),
@@ -484,7 +484,7 @@ class OpaLexer(RegexLexer):
         # factorizing these rules, because they are inserted many times
         'comments': [
             (r'/\*', Comment, 'nested-comment'),
-            (r'//.*?$', Comment),
+            (r'//[^\n]*$', Comment),
         ],
         'comments-and-spaces': [
             include('comments'),
@@ -811,8 +811,8 @@ class ReasonLexer(RegexLexer):
             (r'false|true|\(\)|\[\]', Name.Builtin.Pseudo),
             (r'\b([A-Z][\w\']*)(?=\s*\.)', Name.Namespace, 'dotted'),
             (r'\b([A-Z][\w\']*)', Name.Class),
-            (r'//.*?\n', Comment.Single),
-            (r'\/\*(?!/)', Comment.Multiline, 'comment'),
+            (r'//[^\n]*\n', Comment.Single),
+            (r'/\*(?!/)', Comment.Multiline, 'comment'),
             (r'\b({})\b'.format('|'.join(keywords)), Keyword),
             (r'({})'.format('|'.join(keyopts[::-1])), Operator.Word),
             (rf'({infix_syms}|{prefix_syms})?{operators}', Operator),
@@ -838,8 +838,8 @@ class ReasonLexer(RegexLexer):
         ],
         'comment': [
             (r'[^/*]+', Comment.Multiline),
-            (r'\/\*', Comment.Multiline, '#push'),
-            (r'\*\/', Comment.Multiline, '#pop'),
+            (r'/\*', Comment.Multiline, '#push'),
+            (r'\*/', Comment.Multiline, '#pop'),
             (r'\*', Comment.Multiline),
         ],
         'string': [
@@ -909,7 +909,7 @@ class FStarLexer(RegexLexer):
             (r'\b([A-Z][\w\']*)(?=\s*\.)', Name.Namespace, 'dotted'),
             (r'\b([A-Z][\w\']*)', Name.Class),
             (r'\(\*(?![)])', Comment, 'comment'),
-            (r'\/\/.+$', Comment),
+            (r'//.+$', Comment),
             (r'\b({})\b'.format('|'.join(keywords)), Keyword),
             (r'\b({})\b'.format('|'.join(assume_keywords)), Name.Exception),
             (r'\b({})\b'.format('|'.join(decl_keywords)), Keyword.Declaration),
@@ -929,8 +929,8 @@ class FStarLexer(RegexLexer):
              String.Char),
             (r"'.'", String.Char),
             (r"'", Keyword),  # a stray quote is another syntax element
-            (r"\`([\w\'.]+)\`", Operator.Word),  # for infix applications
-            (r"\`", Keyword),  # for quoting
+            (r"`([\w\'.]+)`", Operator.Word),  # for infix applications
+            (r"`", Keyword),  # for quoting
             (r'"', String.Double, 'string'),
 
             (r'[~?][a-z][\w\']*:', Name.Variable),

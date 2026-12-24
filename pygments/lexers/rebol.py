@@ -132,8 +132,8 @@ class RebolLexer(RegexLexer):
             (r'%"', Name.Decorator, 'stringFile'),
             (r'%[^(^{")\s\[\]]+', Name.Decorator),
             (r'[+-]?([a-z]{1,3})?\$\d+(\.\d+)?', Number.Float),  # money
-            (r'[+-]?\d+\:\d+(\:\d+)?(\.\d+)?', String.Other),    # time
-            (r'\d+[\-/][0-9a-z]+[\-/]\d+(\/\d+\:\d+((\:\d+)?'
+            (r'[+-]?\d+:\d+(:\d+)?(\.\d+)?', String.Other),    # time
+            (r'\d+[\-/][0-9a-z]+[\-/]\d+(/\d+:\d+((:\d+)?'
              r'([.\d+]?([+-]?\d+:\d+)?)?)?)?', String.Other),   # date
             (r'\d+(\.\d+)+\.\d+', Keyword.Constant),             # tuple
             (r'\d+X\d+', Keyword.Constant),                   # pair
@@ -152,7 +152,7 @@ class RebolLexer(RegexLexer):
             (r'([^(^{")\s/[\]]+)(?=[:({"\s/\[\]])', word_callback),
             (r'<[\w:.-]*>', Name.Tag),
             (r'<[^(<>\s")]+', Name.Tag, 'tag'),
-            (r'([^(^{")\s]+)', Text),
+            (r'[^(^{")\s]+', Text),
         ],
         'string': [
             (r'[^(^")]+', String),
@@ -324,7 +324,7 @@ class RedLexer(RegexLexer):
             (r'%"', Name.Decorator, 'stringFile'),
             (r'%[^(^{")\s\[\]]+', Name.Decorator),
             (r'[+-]?([a-z]{1,3})?\$\d+(\.\d+)?', Number.Float),  # money
-            (r'[+-]?\d+\:\d+(\:\d+)?(\.\d+)?', String.Other),    # time
+            (r'[+-]?\d+:\d+(:\d+)?(\.\d+)?', String.Other),    # time
             (r'\d+[\-/][0-9a-z]+[\-/]\d+(/\d+:\d+((:\d+)?'
              r'([\.\d+]?([+-]?\d+:\d+)?)?)?)?', String.Other),   # date
             (r'\d+(\.\d+)+\.\d+', Keyword.Constant),             # tuple
@@ -344,7 +344,7 @@ class RedLexer(RegexLexer):
             (r'([^(^{^")\s/[\]]+)(?=[:({"\s/\[\]])', word_callback),
             (r'<[\w:.-]*>', Name.Tag),
             (r'<[^(<>\s")]+', Name.Tag, 'tag'),
-            (r'([^(^{")\s]+)', Text),
+            (r'[^(^{")\s]+', Text),
         ],
         'string': [
             (r'[^(^")]+', String),

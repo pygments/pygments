@@ -96,7 +96,7 @@ class MoinWikiLexer(RegexLexer):
              bygroups(Generic.Heading, using(this), Generic.Heading, String)),
             # Literal code blocks, with optional shebang
             (r'(\{\{\{)(\n#!.+)?', bygroups(Name.Builtin, Name.Namespace), 'codeblock'),
-            (r'(\'\'\'?|\|\||`|__|~~|\^|,,|::)', Comment),  # Formatting
+            (r'\'\'\'?|\|\||`|__|~~|\^|,,|::', Comment),  # Formatting
             # Lists
             (r'^( +)([.*-])( )', bygroups(Text, Name.Builtin, Text)),
             (r'^( +)([a-z]{1,5}\.)( )', bygroups(Text, Name.Builtin, Text)),
@@ -302,7 +302,7 @@ class TexLexer(RegexLexer):
 
     tokens = {
         'general': [
-            (r'%.*?\n', Comment),
+            (r'%[^\n]*\n', Comment),
             (r'[{}]', Name.Builtin),
             (r'[&_^]', Name.Builtin),
         ],
@@ -887,7 +887,7 @@ class TiddlyWiki5Lexer(RegexLexer):
             # created or modified date
             (r'\d{17}', Number.Integer),
             # italics
-            (r'(\s)(//[^/]+//)((?=\W|\n))',
+            (r'(\s)(//[^/]+//)((?=\W))',
              bygroups(Text, Generic.Emph, Text)),
             # superscript
             (r'(\s)(\^\^[^\^]+\^\^)', bygroups(Text, Generic.Emph)),
@@ -896,10 +896,10 @@ class TiddlyWiki5Lexer(RegexLexer):
             # underscore
             (r'(\s)(__[^_]+__)', bygroups(Text, Generic.Strong)),
             # bold
-            (r"(\s)(''[^']+'')((?=\W|\n))",
+            (r"(\s)(''[^']+'')((?=\W))",
              bygroups(Text, Generic.Strong, Text)),
             # strikethrough
-            (r'(\s)(~~[^~]+~~)((?=\W|\n))',
+            (r'(\s)(~~[^~]+~~)((?=\W))',
              bygroups(Text, Generic.Deleted, Text)),
             # TiddlyWiki variables
             (r'<<[^>]+>>', Name.Tag),
@@ -1187,7 +1187,7 @@ class WikitextLexer(RegexLexer):
         ],
         'redirect-inner': [
             (r'(\]\])(\s*?\n)', bygroups(Punctuation, Whitespace), '#pop'),
-            (r'(\#)([^#]*?)', bygroups(Punctuation, Name.Label)),
+            (r'(#)([^#]*?)', bygroups(Punctuation, Name.Label)),
             (rf'(?i)[{title_char}]+', Name.Tag),
         ],
         'list': [

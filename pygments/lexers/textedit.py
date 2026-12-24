@@ -47,7 +47,7 @@ class AwkLexer(RegexLexer):
             (r'\n', Text, '#pop')
         ],
         'root': [
-            (r'^(?=\s|/)', Text, 'slashstartsregex'),
+            (r'^(?=[\s/])', Text, 'slashstartsregex'),
             include('commentsandwhitespace'),
             (r'\+\+|--|\|\||&&|in\b|\$|!?~|\?|:|'
              r'(\*\*|[-<>+*%\^/!=|])=?', Operator, 'slashstartsregex'),
@@ -115,7 +115,7 @@ class VimLexer(RegexLexer):
     Lexer for VimL script files.
     """
     name = 'VimL'
-    aliases = ['vim']
+    aliases = ['vim', 'vimscript', 'viml']
     filenames = ['*.vim', '.vimrc', '.exrc', '.gvimrc',
                  '_vimrc', '_exrc', '_gvimrc', 'vimrc', 'gvimrc']
     mimetypes = ['text/x-vim']
@@ -134,7 +134,8 @@ class VimLexer(RegexLexer):
             (r'^([ \t:]*)(' + _python + r')([ \t])(.*)',
              bygroups(using(this), Keyword, Text, using(PythonLexer))),
 
-            (r'^\s*".*', Comment),
+            # not `\s*`, which would run over all the blank lines that follow
+            (r'^[ \t]*".*', Comment),
 
             (r'[ \t]+', Text),
             # TODO: regexes can have other delims

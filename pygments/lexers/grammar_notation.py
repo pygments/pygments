@@ -117,7 +117,7 @@ class AbnfLexer(RegexLexer):
             (r'[a-zA-Z][a-zA-Z0-9-]*\b', Name.Class),
 
             # operators
-            (r'(=/|=|/)', Operator),
+            (r'=/|=|/', Operator),
 
             # punctuation
             (r'[\[\]()]', Punctuation),

@@ -17,10 +17,14 @@
 '\n'          Text
 
 '  '          Text.Whitespace
-"'key'"       Literal.String.Single
+"'"           Literal.String.Single
+'key'         Literal.String.Single
+"'"           Literal.String.Single
 ':'           Operator
 ' '           Text.Whitespace
-"'value'"     Literal.String.Single
+"'"           Literal.String.Single
+'value'       Literal.String.Single
+"'"           Literal.String.Single
 '\n'          Text.Whitespace
 
 '#'           Comment.Preproc

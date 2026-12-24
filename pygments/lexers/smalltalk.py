@@ -36,7 +36,7 @@ class SmalltalkLexer(RegexLexer):
             include('method definition'),
             (r'(\|)([\w\s]*)(\|)', bygroups(Operator, Name.Variable, Operator)),
             include('objects'),
-            (r'\^|\:=|\_', Operator),
+            (r'\^|:=|_', Operator),
             # temporaries
             (r'[\]({}.;!]', Text),
         ],
@@ -45,7 +45,7 @@ class SmalltalkLexer(RegexLexer):
             # without breaking everything
             (r'([a-zA-Z]\w{0,100}:)(\s*)(\w+)',
              bygroups(Name.Function, Text, Name.Variable)),
-            (r'^(\b[a-zA-Z]+\w*\b)(\s*)$', bygroups(Name.Function, Text)),
+            (r'^([a-zA-Z]\w*)(\s*)$', bygroups(Name.Function, Text)),
             (r'^([-+*/\\~<>=|&!?,@%]+)(\s*)(\w+)(\s*)$',
              bygroups(Name.Function, Text, Name.Variable, Text)),
         ],
@@ -104,7 +104,7 @@ class SmalltalkLexer(RegexLexer):
             (r'\b(ifTrue:|ifFalse:|whileTrue:|whileFalse:|timesRepeat:)',
              Name.Builtin, '#pop'),
             (r'\b(new\b(?!:))', Name.Builtin),
-            (r'\:=|\_', Operator, '#pop'),
+            (r':=|_', Operator, '#pop'),
             (r'\b[a-zA-Z]+\w*:', Name.Function, '#pop'),
             (r'\b[a-zA-Z]+\w*', Name.Function),
             (r'\w+:?|[-+*/\\~<>=|&!?,@%]+', Name.Function, '#pop'),
@@ -155,7 +155,7 @@ class NewspeakLexer(RegexLexer):
              bygroups(Keyword.Declaration, Text, Name.Class, Text)),
             (r'\b(mixin|self|super|private|public|protected|nil|true|false)\b',
              Keyword),
-            (r'(\w+\:)(\s*)([a-zA-Z_]\w+)',
+            (r'(\w+:)(\s*)([a-zA-Z_]\w+)',
              bygroups(Name.Function, Text, Name.Variable)),
             (r'(\w+)(\s*)(=)',
              bygroups(Name.Attribute, Text, Operator)),
@@ -171,12 +171,12 @@ class NewspeakLexer(RegexLexer):
             (r'(\w+)(::)', bygroups(Name.Variable, Operator)),
             (r'\w+:', Name.Function),
             (r'\w+', Name.Variable),
-            (r'\(|\)', Punctuation),
-            (r'\[|\]', Punctuation),
-            (r'\{|\}', Punctuation),
+            (r'[()]', Punctuation),
+            (r'[\[\]]', Punctuation),
+            (r'[{}]', Punctuation),
 
-            (r'(\^|\+|\/|~|\*|<|>|=|@|%|\||&|\?|!|,|-|:)', Operator),
-            (r'\.|;', Punctuation),
+            (r'\^|\+|/|~|\*|<|>|=|@|%|\||&|\?|!|,|-|:', Operator),
+            (r'[.;]', Punctuation),
             include('whitespace'),
             include('literals'),
         ],
@@ -185,7 +185,7 @@ class NewspeakLexer(RegexLexer):
             (r"'[^']*'", String),
             (r"#'[^']*'", String.Symbol),
             (r"#\w+:?", String.Symbol),
-            (r"#(\+|\/|~|\*|<|>|=|@|%|\||&|\?|!|,|-)+", String.Symbol)
+            (r"#(\+|/|~|\*|<|>|=|@|%|\||&|\?|!|,|-)+", String.Symbol)
         ],
         'whitespace': [
             (r'\s+', Text),

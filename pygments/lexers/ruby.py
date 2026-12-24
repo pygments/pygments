@@ -111,8 +111,8 @@ class RubyLexer(ExtendedRegexLexer):
         states = {}
         states['strings'] = [
             # easy ones
-            (r'\:@{0,2}[a-zA-Z_]\w*[!?]?', String.Symbol),
-            (words(RUBY_OPERATORS, prefix=r'\:@{0,2}'), String.Symbol),
+            (r':@{0,2}[a-zA-Z_]\w*[!?]?', String.Symbol),
+            (words(RUBY_OPERATORS, prefix=r':@{0,2}'), String.Symbol),
             (r":'(\\\\|\\[^\\]|[^'\\])*'", String.Symbol),
             (r':"', String.Symbol, 'simple-sym'),
             (r'([a-zA-Z_]\w*)(:)(?!:)',
@@ -256,13 +256,13 @@ class RubyLexer(ExtendedRegexLexer):
             (r'(?<![\w)\]}])(<<[-~]?)(["`\']?)([a-zA-Z_]\w*)(\2)(.*?\n)',
              heredoc_callback),
             # empty string heredocs
-            (r'(<<[-~]?)("|\')()(\2)(.*?\n)', heredoc_callback),
+            (r'(<<[-~]?)(["\'])()(\2)(.*?\n)', heredoc_callback),
             (r'__END__', Comment.Preproc, 'end-part'),
             # multiline regex (after keywords or assignments)
             (r'(?:^|(?<=[=<>~!:])|'
-             r'(?<=(?:\s|;)when\s)|'
-             r'(?<=(?:\s|;)or\s)|'
-             r'(?<=(?:\s|;)and\s)|'
+             r'(?<=[\s;]when\s)|'
+             r'(?<=[\s;]or\s)|'
+             r'(?<=[\s;]and\s)|'
              r'(?<=\.index\s)|'
              r'(?<=\.scan\s)|'
              r'(?<=\.sub\s)|'
@@ -270,8 +270,8 @@ class RubyLexer(ExtendedRegexLexer):
              r'(?<=\.gsub\s)|'
              r'(?<=\.gsub!\s)|'
              r'(?<=\.match\s)|'
-             r'(?<=(?:\s|;)if\s)|'
-             r'(?<=(?:\s|;)elsif\s)|'
+             r'(?<=[\s;]if\s)|'
+             r'(?<=[\s;]elsif\s)|'
              r'(?<=^when\s)|'
              r'(?<=^index\s)|'
              r'(?<=^scan\s)|'
@@ -498,7 +498,9 @@ class FancyLexer(RegexLexer):
                 'FancySpec', 'Method', 'Package', 'Range'), suffix=r'\b'),
              Name.Builtin),
             # functions
-            (r'[a-zA-Z](\w|[-+?!=*/^><%])*:', Name.Function),
+            # the bound keeps the attempt at a long word that does not end in
+            # a colon from scanning all of it again at each of its characters
+            (r'[a-zA-Z](?:\w|[-+?!=*/^><%]){0,99}:', Name.Function),
             # operators, must be below functions
             (r'[-+*/~,<>=&!?%^\[\].$]+', Operator),
             (r'[A-Z]\w*', Name.Constant),

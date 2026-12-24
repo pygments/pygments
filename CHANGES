@@ -10,7 +10,8 @@ Version 2.22.0
 - Preserve pending Julia and MATLAB console text before prompt/output
   transitions and at end of input (#3598).
 
-- HtmlFormatter, SvgFormatter: HTML-escape all string options that are put
+- **Potential breakage:**
+  HtmlFormatter, SvgFormatter: HTML-escape all string options that are put
   into the output (``title``, ``classprefix``, ``prestyles``, ``cssfile``,
   ``fontfamily`` and ``fontsize`` were missing), the token type names, and the
   links made with ``tagurlformat``, whose file names from the tags file are
@@ -23,33 +24,230 @@ Version 2.22.0
 
 - New lexers:
 
+  * Magik (#2950)
+  * MUMPS (#2089)
   * Text with comments (#3113)
 
-- Updated lexers:
+- New/updated styles:
 
-  * VHDL: Add the VHDL-2019 keywords ``view`` and ``private`` (#3104, #3235,
-    reported by Paebbels)
+  * Everforest dark and light (#2797)
+  * No Clown Fiesta (#2948)
+  * Srcery (#2761, #3670)
+  * Tomorrow, Tomorrow Night, Night Blue, Night Bright and Night Eighties
+    (#960, #3142, #3244)
+  * Coffee: Give built-ins their own color and darken the preprocessor
+    comments (#2830)
+
+- Optimizations:
+
+  * Python: Lex about 25% faster by trying the rules for whitespace, numbers,
+    operators and punctuation before those for string prefixes (#3614)
+  * Build the regular expressions of ``words()`` rules, which every lexer
+    uses, about a third faster, so that a lexer is ready sooner on its first
+    use (#3230)
+  * Many lexers: Match the rest of a line with ``[^\n]*`` instead of the lazy
+    ``.*?``, which makes text that is mostly long comments up to twice as fast
+    to lex (#3188)
+
+- Updated formatters:
+
+  * The Terminal, Terminal256, TerminalTrueColor and IRC formatters now escape
+    the C0 and C1 control characters and ``DEL`` in token text using caret
+    notation (``^[``, ``M-^[``), so that control sequences in the highlighted
+    input no longer reach the terminal. Tab and newline are unchanged. Input
+    that carries its own escape sequences, such as ANSI-colored text
+    highlighted with ``-l text``, now shows them instead of rendering them
+    (#3624)
+  * New LaTeX formatter option ``escapeinstr``: together with ``escapeinside``
+    it allows escaping to LaTeX in string literals on the command line (#1485,
+    #1486, suggested by cykerway)
+  * New LaTeX formatter option ``docclassoptions`` for the options of the
+    ``\documentclass`` of a full document (#2529, #3523)
+  * Image, LaTeX, RTF: No longer fail on a style color that has no RGB value,
+    such as ``transparent``, ``var(...)`` or ``calc(...)``, or on an ANSI
+    color name or a three-digit color in a border, the background, the
+    highlight or the line numbers. The color is ignored, or in the case of the
+    ANSI name converted to its RGB value (#3639, #3640, #3646, #3665)
+  * Terminal256: Ignore such a style color, which used to be black
+  * Groff, Pango markup, BBCode: Do not write such a style color into the
+    output
+  * SVG: Write such a style color as it is, instead of with a ``#`` in front
+  * HTML: Write every color in the CSS in the same short form, such as
+    ``#FFF`` instead of ``#ffffff``; only the colors of tokens used to be
+    written like this, and not the background and line number colors
+  * RTF: Look up the style of each token type only once
+
+- Styles: The new methods ``token_style()``, ``iter_styles()`` and
+  ``global_colors()`` return the style of a token, of all tokens and the colors
+  of the style as a whole as dataclasses, with RGB colors as ``#rrggbb``. A
+  color that is not RGB is ``None``, unless ``css_colors=True`` is passed,
+  which also allows CSS values such as ``transparent`` and writes RGB colors in
+  the shortest form. ``style_for_token()``, ``list_styles()`` and iterating
+  over a style object directly are deprecated.
+
+- ``get_lexer_for_mimetype`` now ignores the case of the requested MIME type,
+  so that for example the body of an HTTP response with
+  ``Content-Type: Application/JSON`` is highlighted (#3555)
+
+- A UTF-8 byte order mark at the start of byte string input is now removed
+  with the default ``encoding='guess'``, instead of being lexed as an error
+  token, and ``guess_lexer`` ignores it, so that it does not hide a shebang
+  line or XML declaration (#3429)
 
 - Use a module-level ``__getattr__`` for the lazy lexer and formatter modules,
   so that static type checkers understand them (#2962, #3260, reported by
   adamchainz)
 
-- Speed up the Python lexer by about 25% by trying the rules for whitespace,
-  numbers, operators and punctuation before those for string prefixes (#3614)
+- Fixed and updated lexers:
 
-- The Terminal, Terminal256, TerminalTrueColor and IRC formatters now escape
-  the C0 and C1 control characters and ``DEL`` in token text using caret
-  notation (``^[``, ``M-^[``), so that control sequences in the highlighted
-  input no longer reach the terminal. Tab and newline are unchanged. Input
-  that carries its own escape sequences, such as ANSI-colored text
-  highlighted with ``-l text``, now shows them instead of rendering them
-  (#3624)
-
-- The APDL and LDIF lexers no longer use ``Token.Escape``, which is reserved
-  for the verbatim LaTeX of ``LatexEmbeddedLexer``: ``%param%`` substitutions
-  are ``String.Interpol`` and escapes in DN values are ``String.Escape``, and
-  LDIF now also finds escapes in the middle of a DN value. The ``Escape``
-  shortcut was removed from ``pygments.token``; use ``Token.Escape`` (#3241)
+  * AMPL, Elpi, Erlang, F#, Func, JSLT, Jsonnet, Mosel, Nit, Opa, Rocq, Scheme,
+    WebAssembly, Zeek: Fix number literals. An unescaped ``.`` in the number
+    rules matched any character, and in several lexers the rule for floats
+    was never reached because the rule for integers came first. WebAssembly
+    hexadecimal integers and Zeek integers were lexed as floats
+  * Angular2, Django/Jinja, Handlebars, Smarty, Twig: Lex complete numeric
+    literals; multi-digit integers, hexadecimal numbers and exponents such as
+    ``1e-10`` were split into several tokens. Django/Jinja also accept ``_``
+    between digits (#3631)
+  * ANTLR: Fix ``analyse_text`` returning match objects instead of scores,
+    so that grammars were not detected by ``guess_lexer``, and the target
+    detection of the Objective-C variant (#3596, #3599)
+  * Archetype (cADL): Lex the tilde operator ``∼`` (U+223C); a typo in the
+    escape made the rule match a control character followed by ``C``
+  * Bash: End a comment inside backticks at the closing backtick (#983, #3518)
+  * Bash: Highlight history expansion (``!!``, ``!$``, ``!n``, ``!?string?``
+    and the other forms from the Bash manual) as interpolation (#2721)
+  * Bash, Fish, Tcsh: End a here-document at the line that contains only the
+    delimiter, and not at the first occurrence of the delimiter in its body;
+    with ``<<-`` the delimiter may be indented with tabs, and a here-document
+    without a delimiter line extends to the end of the text (#3591, #3606)
+  * Bash Session: Recognize BusyBox path prompts (``/var/log # ls``) and
+    prompts that follow a ``[...]`` prefix without a space, and lex the
+    prompt regex in a more readable layout (#3194)
+  * ca65: Fix detection of ca65 assembly in ``*.s`` files; the analyser took a
+    stray ``self`` argument and always scored 0 (#3595, #3605, reported by
+    eseifert)
+  * Crystal, Terraform: Don't duplicate the body of an unterminated heredoc;
+    Terraform: Keep the whitespace between ``<<`` and the heredoc delimiter
+    (#3316)
+  * CSS: Add the ``fr`` and ``x`` units, ``Q``, and the newer font-relative,
+    viewport and container-query length units (``lh``, ``dvh``, ``cqw``, ...)
+    (#3279)
+  * CSS: Recognize the ``inline-grid``, ``flow-root`` and ``contents``
+    display keywords (#3661)
+  * CSS: Keep a dashed identifier in a function argument, such as
+    ``attr(data-anchor)``, in one token, lex a ``--name`` value as a variable,
+    and allow ``<`` and ``>`` in a function, as in ``type(<custom-ident>)``
+    (#3294)
+  * CSS: Lex nested rules, and nested at-rules such as ``@media`` inside a
+    rule, instead of lexing them as errors; the block of an at-rule can hold
+    declarations as well as rules (#3294)
+  * CSS: Lex numbers and units in at-rule conditions such as
+    ``@media (min-width:40rem)``, the declarations inside ``@font-face``,
+    ``@property`` and similar at-rules, and the percentages in ``@keyframes``
+  * CSS: Refresh the list of known properties (#3294)
+  * CSS: Support nested parentheses inside functions such as ``calc()``
+    (#3267)
+  * CSS, Sass, SCSS, Less: Lex eight-digit hex colors with an alpha channel as
+    one token, and only hexadecimal digits after ``#`` as a hex color (#3609)
+  * Dart: Lex digit separators in number literals (``1_000_000``,
+    ``0xFF_00``, ``3.14_15``), and a ``.`` that no digit follows as
+    punctuation, so that ``1.toString()`` and ``1..toString()`` keep the dot
+    out of the number (#3669)
+  * Debian Sourcelist: Lex the URI after an options block such as
+    ``[trusted=yes]`` as a string instead of a component, and end a line
+    without a URI at the line end (#2695, #3431)
+  * Docker: Recognize the ``--platform`` option of ``FROM`` before the base
+    image (#3622)
+  * G-code: Recognize decimal command numbers such as ``G38.2`` and ``G90.1``
+    (#3657)
+  * Gherkin: Highlight indented feature headings.
+  * Gherkin: Highlight unquoted numbers in steps as numbers and not as strings
+    (#1041, #3652, reported by bhreinb)
+  * Hare: Don't highlight ``as`` and ``is`` at the start of an identifier such
+    as ``isfile`` (#3308, #3359)
+  * Hare: Lex ``=>`` as one operator and not as ``=`` and ``>``
+  * Hare: Lex the ``..`` of ranges such as ``1..3``, ``..3`` and ``f(x)..y``
+    as an operator, and not as part of a number or of the punctuation
+    before it
+  * IDL: Highlight comments that follow code (#1173, #3388)
+  * J: Lex primitives that are an operator followed by ``.`` or ``:``
+    (``?.``, ``+.``, ``{:``, ``{::``, ``&.:``) as one operator (#1149, #3412)
+  * JavaScript, TypeScript, JSX: Highlight escape sequences in strings and
+    template literals as ``String.Escape`` (#1781, #3607)
+  * Kotlin: Support nested block comments (#3613)
+  * Kotlin: Lex hexadecimal, binary, float and unsigned number literals with
+    ``_`` separators and suffixes as single tokens (#2961)
+  * Kotlin: Lex a ``$`` in a string that does not start a template, such as
+    a lone ``$`` or ``$1``, as literal text and not as an error (#3269)
+  * Kuin: Don't accept a colon before the exponent of a float literal
+    (``1.5:e+3``)
+  * Less: Lex the values of variable definitions and the variable references
+    in values; a hex color in a variable is no longer an ID selector
+  * Less: Lex the blocks of at-rules like ``@media``, and nested rules, mixin
+    calls, nested at-rules, detached ruleset calls and nested properties such
+    as ``font: { ... }`` inside a block, which were lexed as errors
+  * LilyPond: Lex bass figures and their modifiers, such as ``\\`` and ``/``,
+    inside angle brackets that start with a number (#2285, #3635)
+  * LLVM: Add the byte type ``bN`` and the ``bitinsert``, ``bitextract`` and
+    ``ptrtoaddr`` instructions (#3458)
+  * Magik: Lex a ``/`` after an operand as a division and not as the start
+    of a regex, and fix ``/^<<`` and upper-case ``_RETURN`` (#3666)
+  * Makefile: Highlight the GNU make ``override`` directive as a keyword
+    (#2683, #3306)
+  * HTML: Fix a ``<`` or ``&`` that is plain text being lexed as an error, and
+    a tag name being read after whitespace or from a digit (``a < b``, ``a<5``)
+  * Mason, Myghty: End ``<%args>``, ``<%def .foo>`` and other blocks at their
+    closing tags, and fix cubic running time on many blocks (#3616)
+  * PostScript: Lex immediately evaluated names such as ``//name`` as one token
+    (#1487, #3264)
+  * Python: Highlight ``type`` statements, with ``type`` as a keyword and the
+    alias as a class name (#3117)
+  * Python: Highlight comments inside multi-line f-string replacement fields,
+    as permitted since Python 3.12 (#2937, #3276)
+  * Python: Allow whitespace after an f-string conversion (``f"{x!r }"``),
+    as permitted since Python 3.12 (#3271)
+  * RawTokenLexer: Reject token names that are not identifiers, since the
+    formatters copy them unescaped into their output (HTML class attributes,
+    the LaTeX ``\PY{...}`` argument) (#3590)
+  * Rust: Highlight C string literals (``c"..."``) and raw C strings
+    (``cr#"..."#``) (#3447)
+  * Rust: Recognize a character literal after ``:`` or ``->``
+    (``Punct { char: '\'' }``) (#3273)
+  * Rust: Support non-ASCII identifiers, lifetimes and labels (#3278)
+  * Sass, SCSS: Lex interpolation (``#{...}``) after a selector part or in a
+    property name as interpolation, not as an ID selector (#957, #3630)
+  * SCSS: Lex a declaration such as ``color: #000000`` as a property and
+    its value, not as a selector, so a hex color is no longer an ID selector
+    (#1028, #3671)
+  * SystemVerilog: Fix lexing of DPI imports such as ``import "DPI-C"`` (#2765)
+  * Tcl: Allow any character except ``}`` in ``${name}`` variables (#965,
+    #3398)
+  * Tcl: Lex backslash substitutions such as ``\n``, ``\$``, ``\}``, octal and
+    ``\x``/``\u`` escapes as escapes, and a lone ``$`` as text, and not as
+    errors (#2686, #3378)
+  * TOML: Keep up to two quotes before the closing delimiter of a multiline
+    string inside the string, so that a following comment or key is no longer
+    swallowed (#3633)
+  * Typst: Lex chained inline code such as ``#datetime.today().display("foo")``,
+    end inline code at a ``;``, and lex ``==`` and ``=>`` as single operators
+    (#2874)
+  * VB.NET: Lex decimal literals with digit separators (``1_000_000L``,
+    ``1_234.56``) as one number (#3653)
+  * VB.NET: Recognize hexadecimal and octal literals (``&HFF``, ``&O77``)
+    instead of lexing the ``&`` as an operator, and add binary literals
+    (``&B101``), all with digit separators (#3446)
+  * VHDL: Add the VHDL-2019 keywords ``view`` and ``private`` (#3104, #3235,
+    reported by Paebbels)
+  * VimL: Add the aliases ``vimscript`` and ``viml`` (#3193)
+  * Vue: Lex the ``#`` shorthand for ``v-slot`` (``#header``,
+    ``#default="props"``, ``#[name]``) like ``:`` and ``@``, and fix quadratic
+    running time on many unclosed dynamic arguments such as ``:[`` (#3079,
+    #3318)
+  * X10: Highlight ``void`` as a type; the single letters ``v``, ``o``, ``i``
+    and ``d`` were highlighted as types instead
+  * YAML: Highlight block plain scalars as strings; they used the style-less
+    ``Literal.Scalar.Plain`` (#2149, #3443)
 
 - Fixed superlinear regex blowup bugs and infinite loops:
 
@@ -68,32 +266,25 @@ Version 2.22.0
     25 lexers (C and its relatives, Antlr, VB.NET, Jasmin, Smali, Objective-J,
     Matlab, Bugs, Jags, Stan, Promela, Rebol, Easytrieve) on long runs of
     blank lines, which made ``guess_lexer()`` very slow (#3425)
+  * PacmanConf, Smalltalk: Fix quadratic running time on a long word that is
+    followed by punctuation
+  * Bash, Fish, Pan, Tcsh: Fix cubic running time on ``<<`` followed by a long
+    word without a line break
+  * Perl6: Fix quadratic running time on many ``<`` without a closing ``>``;
+    a ``<...>`` list of words can be at most 500 characters long
+  * Luau: Fix exponential running time on ``type`` or ``export`` followed by
+    many comments
+  * Cypher: Fix quadratic running time on many ``-[`` without a closing
+    ``]-``; the part between the brackets of a relationship can be at most
+    500 characters long
+  * Inform 6: Fix exponential running time on a keyword or name followed by a
+    long run of blanks before something unexpected
 
-- Fixed bugs:
+- Other fixed bugs:
 
-  * ca65: Fix detection of ca65 assembly in ``*.s`` files; the analyser took a
-    stray ``self`` argument and always scored 0 (#3595, #3605, reported by
-    eseifert)
-  * AMPL, Elpi, Erlang, F#, Func, JSLT, Jsonnet, Mosel, Nit, Opa, Rocq, Scheme,
-    WebAssembly, Zeek: Fix number literals. An unescaped ``.`` in the number
-    rules matched any character, and in several lexers the rule for floats
-    was never reached because the rule for integers came first. WebAssembly
-    hexadecimal integers and Zeek integers were lexed as floats
-  * VB.NET: Lex decimal literals with digit separators (``1_000_000L``,
-    ``1_234.56``) as one number (#3653)
-  * VB.NET: Recognize hexadecimal and octal literals (``&HFF``, ``&O77``)
-    instead of lexing the ``&`` as an operator, and add binary literals
-    (``&B101``), all with digit separators (#3446)
-  * TOML: Keep up to two quotes before the closing delimiter of a multiline
-    string inside the string, so that a following comment or key is no longer
-    swallowed (#3633)
-  * Gherkin: Highlight unquoted numbers in steps as numbers and not as strings
-    (#1041, #3652, reported by bhreinb)
-  * Mason, Myghty: End ``<%args>``, ``<%def .foo>`` and other blocks at their
-    closing tags, and fix cubic running time on many blocks (#3616)
-  * RawTokenLexer: Reject token names that are not identifiers, since the
-    formatters copy them unescaped into their output (HTML class attributes,
-    the LaTeX ``\PY{...}`` argument) (#3590)
+  * ASN.1, Boa, Clean, ColdFusion, Haxe, Janet, Luau, PostgreSQL EXPLAIN, Teal
+    and USD: Fix misspelled token types, such as ``Comment.Prepoc`` and
+    ``Keyword.Constants``, which were not highlighted as intended
   * RegexLexer: Make the lazy processing of the token definitions thread-safe,
     so that using a lexer class from several threads can no longer produce
     wrong token tables (#3346)
@@ -101,6 +292,16 @@ Version 2.22.0
     ``escapeinside`` option is set, since lexers (APDL, LDIF) also use that
     token type for their own escape syntax and so could inject LaTeX into the
     output (#3241)
+  * Groff formatter: Write Unicode code points above U+FFFF with the four to
+    six hexadecimal digits groff accepts, instead of eight (#3291)
+  * pygmentize: Allow external formatters (``-x``) when generating style
+    definitions with ``-S`` (#1769, #3509)
+  * RTF formatter: Fix a ``KeyError`` for token types that the style does not
+    know, such as ``Token.Pitch`` in the LilyPond lexer (#3662, #3663)
+  * Man page: Document the ``-v``, ``-s``, ``-x`` and ``--json`` options of
+    ``pygmentize`` (#1004, #3472)
+  * Lexers no longer use ``Token.Escape``, which is reserved for the verbatim
+    LaTeX of ``LatexEmbeddedLexer`` (#3241)
 
 
 Version 2.21.1
@@ -172,6 +373,24 @@ Version 2.21.1
     aweiaaaaa)
   * Csound document: Fix quadratic running time on sections without a closing
     tag (reported by aweiaaaaa)
+  * CSS, Sass, SCSS, Less: Fix quadratic running time on a long word without
+    a colon inside a block, on long runs of hyphens in a function call and on
+    many unclosed ``url(``
+  * Arturo, Gnuplot: Fix quadratic running time on many unclosed ``(`` in a
+    line; parentheses can no longer be nested in the conditions of ``(...)?``
+    and in the parameters of a function definition
+  * Devicetree, Fancy, Zeek: Fix quadratic running time on long hyphenated
+    words; names of more than 100 characters and host name labels of more than
+    63 characters are no longer matched as one name
+  * PromQL: Fix quadratic running time on long words in label matchers; a
+    label without a matcher is now a ``Name.Label`` and not an error
+  * Augeas: Fix quadratic running time on many unclosed ``(``
+  * Earl Grey: Fix quadratic running time on long runs of operator characters
+  * MCFunction, Mathematica: Fix quadratic running time on long words
+    without a ``/`` or a backtick
+  * NASM, TASM, Rd, VimL: Fix quadratic running time on many blank lines; the
+    line break before a directive or comment is no longer part of its token
+  * USD: Fix quadratic running time on long runs of hyphens
   * HTML, XML, reStructuredText: Fix quadratic running time on many unclosed
     comments, CDATA sections, processing instructions and inline constructs;
     an unclosed comment now extends to the end of the text (reported by

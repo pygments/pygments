@@ -198,7 +198,10 @@ class ZeekLexer(RegexLexer):
 
     _hex = r'[0-9a-fA-F]'
     _float = r'(?:\d*\.\d+|\d+|\d+\.)(?:[eE][-+]?\d+)?'
-    _h = r'[A-Za-z0-9][-A-Za-z0-9]*'
+    # a label of a host name has at most 63 characters; the bound keeps the
+    # attempt at a long hyphenated word from scanning all of it again at
+    # every one of its characters
+    _h = r'[A-Za-z0-9][-A-Za-z0-9]{0,62}'
 
     tokens = {
         'root': [
@@ -317,7 +320,7 @@ class ZeekLexer(RegexLexer):
 
         'operators': [
             (r'[!%*/+<=>~|&^-]', Operator),
-            (r'([-+=&|]{2}|[+=!><-]=)', Operator),
+            (r'[-+=&|]{2}|[+=!><-]=', Operator),
             (r'(in|as|is|of)\b', Operator.Word),
             (r'\??\$', Operator),
         ],
@@ -385,7 +388,7 @@ class PuppetLexer(RegexLexer):
         ],
 
         'operators': [
-            (r'(=>|\?|<|>|=|\+|-|/|\*|~|!|\|)', Operator),
+            (r'=>|\?|<|>|=|\+|-|/|\*|~|!|\|', Operator),
             (r'(in|and|or|not)\b', Operator.Word),
         ],
 
@@ -536,7 +539,7 @@ class MscgenLexer(RegexLexer):
             (_var, Name.Variable),
             # Other
             (r'\[', Punctuation, 'attrs'),
-            (r'\{|\}|,|;', Punctuation),
+            (r'[{},;]', Punctuation),
             include('comments')
         ],
         'attrs': [
@@ -576,7 +579,7 @@ class VGLLexer(RegexLexer):
              r'|global|set|join|library|compile_option|file|exists|create|copy'
              r'|delete|enable|windows|name|notprotected)(?! *[=<>.,()])',
              Keyword),
-            (r'(true|false|null|empty|error|locked)', Keyword.Constant),
+            (r'true|false|null|empty|error|locked', Keyword.Constant),
             (r'[~^*#!%&\[\]()<>|+=:;,./?-]', Operator),
             (r'"[^"]*"', String),
             (r'(\.)([a-z_$][\w$]*)', bygroups(Operator, Name.Attribute)),
@@ -699,7 +702,7 @@ class PanLexer(RegexLexer):
             (r'\\[\w\W]', String.Escape),
             (r'(\b\w+)(\s*)(=)', bygroups(Name.Variable, Whitespace, Operator)),
             (r'[\[\]{}()=]+', Operator),
-            (r'<<\s*(\'?)\\?(\w+)[\w\W]+?\2', String),
+            (r'<<\s*(\'?)\\?(\w+)\b[\w\W]+?\2', String),
             (r';', Punctuation),
         ],
         'data': [
@@ -787,7 +790,7 @@ class CrmshLexer(RegexLexer):
             (rf'([\w#$-]+)(?:(:)({rsc_role_action}))?(?![\w#$-])',
              bygroups(Name, Punctuation, Operator.Word)),
             # punctuation
-            (r'(\\(?=\n)|[\[\](){}/:@])', Punctuation),
+            (r'\\(?=\n)|[\[\](){}/:@]', Punctuation),
             (r'\s+|\n', Whitespace),
         ],
     }
@@ -864,7 +867,7 @@ class FlatlineLexer(RegexLexer):
             (valid_name, Name.Variable),
 
             # parentheses
-            (r'(\(|\))', Punctuation),
+            (r'[()]', Punctuation),
         ],
     }
 

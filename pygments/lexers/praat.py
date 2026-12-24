@@ -117,8 +117,8 @@ class PraatLexer(RegexLexer):
 
     tokens = {
         'root': [
-            (r'(\s+)(#.*?$)',  bygroups(Whitespace, Comment.Single)),
-            (r'^#.*?$',        Comment.Single),
+            (r'(\s+)(#[^\n]*$)',  bygroups(Whitespace, Comment.Single)),
+            (r'^#[^\n]*$',        Comment.Single),
             (r';[^\n]*',       Comment.Single),
             (r'\s+',           Whitespace),
 
@@ -147,10 +147,10 @@ class PraatLexer(RegexLexer):
             (words((objects), suffix=r'(?=\s+\S+\n)'), Name.Class, 'string_unquoted'),
 
             (r'\b[A-Z]', Keyword, 'command'),
-            (r'(\.{3}|[)(,])', Punctuation),
+            (r'\.{3}|[)(,]', Punctuation),
         ],
         'command': [
-            (r'( ?[\w()-]+ ?)', Keyword),
+            (r' ?[\w()-]+ ?', Keyword),
 
             include('string_interpolated'),
 
@@ -163,7 +163,7 @@ class PraatLexer(RegexLexer):
             (r'([\w.]+)(?:(:)|(?:(\s*)(\()))',
              bygroups(Name.Function, Punctuation,
                       Text.Whitespace, Punctuation), '#pop'),
-            (r'([\w.]+)', Name.Function, ('#pop', 'old_arguments')),
+            (r'[\w.]+', Name.Function, ('#pop', 'old_arguments')),
         ],
         'procedure_definition': [
             (r'\s', Whitespace),
@@ -216,7 +216,7 @@ class PraatLexer(RegexLexer):
         ],
         'object_reference': [
             include('string_interpolated'),
-            (r'([a-z][a-zA-Z0-9_]*|\d+)', Name.Builtin),
+            (r'[a-z][a-zA-Z0-9_]*|\d+', Name.Builtin),
 
             (words(object_attributes, prefix=r'\.'), Name.Builtin, '#pop'),
 
@@ -236,13 +236,13 @@ class PraatLexer(RegexLexer):
              bygroups(Name.Builtin, Name.Builtin),
              'object_reference'),
 
-            (r'\.?_?[a-z][\w.]*(\$|#)?', Text),
+            (r'\.?_?[a-z][\w.]*[$#]?', Text),
             (r'[\[\]]', Punctuation, 'comma_list'),
 
             include('string_interpolated'),
         ],
         'operator': [
-            (r'([+\/*<>=!-]=?|[&*|][&*|]?|\^|<>)',       Operator),
+            (r'[+/*<>=!-]=?|[&*|][&*|]?|\^|<>', Operator),
             (r'(?<![\w.])(and|or|not|div|mod)(?![\w.])', Operator.Word),
         ],
         'string_interpolated': [
@@ -271,7 +271,7 @@ class PraatLexer(RegexLexer):
             (r'[^\'"\n]+',  String),
         ],
         'old_form': [
-            (r'(\s+)(#.*?$)',  bygroups(Whitespace, Comment.Single)),
+            (r'(\s+)(#[^\n]*$)',  bygroups(Whitespace, Comment.Single)),
             (r'\s+', Whitespace),
 
             (r'(optionmenu|choice)([ \t]+)(\S+)(:)([ \t]+)',

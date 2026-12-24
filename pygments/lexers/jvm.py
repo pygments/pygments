@@ -175,7 +175,7 @@ class ScalaLexer(RegexLexer):
 
     flags = re.MULTILINE | re.DOTALL
 
-    opchar = '[!#%&*\\-\\/:?@^' + uni.combine('Sm', 'So') + ']'
+    opchar = '[!#%&*\\-/:?@^' + uni.combine('Sm', 'So') + ']'
     letter = '[_\\$' + uni.combine('Ll', 'Lu', 'Lo', 'Nl', 'Lt') + ']'
     upperLetter = '[' + uni.combine('Lu', 'Lt') + ']'
     letterOrDigit = f'(?:{letter}|[0-9])'
@@ -719,7 +719,7 @@ class IokeLexer(RegexLexer):
 
             # Base
             (r'(cell\?|cellNames|cellOwner\?|cellOwner|cells|cell|'
-             r'documentation|hash|identity|mimic|removeCell\!|undefineCell\!)'
+             r'documentation|hash|identity|mimic|removeCell!|undefineCell!)'
              r'(?![\w!:?])', Keyword),
 
             # Ground
@@ -733,9 +733,9 @@ class IokeLexer(RegexLexer):
              r'case:otherwise|case:xor)(?![\w!:?])', Keyword.Reserved),
 
             # DefaultBehaviour Reflection
-            (r'(asText|become\!|derive|freeze\!|frozen\?|in\?|is\?|kind\?|'
-             r'mimic\!|mimics|mimics\?|prependMimic\!|removeAllMimics\!|'
-             r'removeMimic\!|same\?|send|thaw\!|uniqueHexId)'
+            (r'(asText|become!|derive|freeze!|frozen\?|in\?|is\?|kind\?|'
+             r'mimic!|mimics|mimics\?|prependMimic!|removeAllMimics!|'
+             r'removeMimic!|same\?|send|thaw!|uniqueHexId)'
              r'(?![\w!:?])', Keyword),
 
             # DefaultBehaviour Aspects
@@ -744,7 +744,7 @@ class IokeLexer(RegexLexer):
             # DefaultBehaviour
             (r'(kind|cellDescriptionDict|cellSummary|genSym|inspect|notice)'
              r'(?![\w!:?])', Keyword),
-            (r'(use|destructuring)', Keyword.Reserved),
+            (r'use|destructuring', Keyword.Reserved),
 
             # DefaultBehavior BaseBehavior
             (r'(cell\?|cellOwner\?|cellOwner|cellNames|cells|cell|'
@@ -758,8 +758,8 @@ class IokeLexer(RegexLexer):
              r'(?![\w!:?])', Keyword.Reserved),
 
             # DefaultBehaviour Conditions
-            (r'(availableRestarts|bind|error\!|findRestart|handle|'
-             r'invokeRestart|rescue|restart|signal\!|warn\!)'
+            (r'(availableRestarts|bind|error!|findRestart|handle|'
+             r'invokeRestart|rescue|restart|signal!|warn!)'
              r'(?![\w!:?])', Keyword.Reserved),
 
             # constants
@@ -793,15 +793,15 @@ class IokeLexer(RegexLexer):
             (r'(&&>>|\|\|>>|\*\*>>|:::|::|\.\.\.|===|\*\*>|\*\*=|&&>|&&=|'
              r'\|\|>|\|\|=|\->>|\+>>|!>>|<>>>|<>>|&>>|%>>|#>>|@>>|/>>|\*>>|'
              r'\?>>|\|>>|\^>>|~>>|\$>>|=>>|<<=|>>=|<=>|<\->|=~|!~|=>|\+\+|'
-             r'\-\-|<=|>=|==|!=|&&|\.\.|\+=|\-=|\*=|\/=|%=|&=|\^=|\|=|<\-|'
-             r'\+>|!>|<>|&>|%>|#>|\@>|\/>|\*>|\?>|\|>|\^>|~>|\$>|<\->|\->|'
-             r'<<|>>|\*\*|\?\||\?&|\|\||>|<|\*|\/|%|\+|\-|&|\^|\||=|\$|!|~|'
+             r'\-\-|<=|>=|==|!=|&&|\.\.|\+=|\-=|\*=|/=|%=|&=|\^=|\|=|<\-|'
+             r'\+>|!>|<>|&>|%>|#>|@>|/>|\*>|\?>|\|>|\^>|~>|\$>|<\->|\->|'
+             r'<<|>>|\*\*|\?\||\?&|\|\||>|<|\*|/|%|\+|\-|&|\^|\||=|\$|!|~|'
              r'\?|#|\u2260|\u2218|\u2208|\u2209)', Operator),
             (r'(and|nand|or|xor|nor|return|import)(?![\w!?])',
              Operator),
 
             # Punctuation
-            (r'(\`\`|\`|\'\'|\'|\.|\,|@@|@|\[|\]|\(|\)|\{|\})', Punctuation),
+            (r'``|`|\'\'|\'|\.|,|@@|@|\[|\]|\(|\)|\{|\}', Punctuation),
 
             # kinds
             (r'[A-Z][\w!:?]*', Name.Class),
@@ -942,13 +942,13 @@ class ClojureLexer(RegexLexer):
             (valid_name, Name.Variable),
 
             # Clojure accepts vector notation
-            (r'(\[|\])', Punctuation),
+            (r'[\[\]]', Punctuation),
 
             # Clojure accepts map notation
-            (r'(\{|\})', Punctuation),
+            (r'[{}]', Punctuation),
 
             # the famous parentheses!
-            (r'(\(|\))', Punctuation),
+            (r'[()]', Punctuation),
         ],
     }
 
@@ -1131,7 +1131,7 @@ class KotlinLexer(RegexLexer):
             # Comments
             (r'(//.*?)(\n)', bygroups(Comment.Single, Whitespace)),
             (r'^(#!/.+?)(\n)', bygroups(Comment.Single, Whitespace)),  # shebang for kotlin scripts
-            (r'/[*].*?[*]/', Comment.Multiline),
+            (r'/\*', Comment.Multiline, 'comment'),
             # Keywords
             (r'as\?', Keyword),
             (r'(as|break|by|catch|constructor|continue|do|dynamic|else|finally|'
@@ -1170,20 +1170,31 @@ class KotlinLexer(RegexLexer):
             # Operators
             (r'::|!!|\?[:.]', Operator),
             (r'[~^*!%&\[\]<>|+=/?-]', Operator),
-            # Punctuation
-            (r'[{}();:.,]', Punctuation),
             # Strings
             (r'"""', String, 'multiline_string'),
             (r'"', String, 'string'),
             (r"'\\.'|'[^\\]'", String.Char),
-            # Numbers
-            (r"[0-9](\.[0-9]*)?([eE][+-][0-9]+)?[flFL]?|"
-             r"0[xX][0-9a-fA-F]+[Ll]?", Number),
+            # Numbers, with ``_`` allowed between the digits. The lookbehind
+            # keeps the end of a range such as ``1..5`` from being a fraction.
+            (r'0[xX][0-9a-fA-F_]+[uU]?L?', Number.Hex),
+            (r'0[bB][01_]+[uU]?L?', Number.Bin),
+            (r'(?<!\.)([0-9][0-9_]*)?\.[0-9][0-9_]*([eE][+-]?[0-9][0-9_]*)?[fF]?',
+             Number.Float),
+            (r'[0-9][0-9_]*([eE][+-]?[0-9][0-9_]*[fF]?|[fF])', Number.Float),
+            (r'[0-9][0-9_]*[uU]?L?', Number.Integer),
+            # Punctuation
+            (r'[{}();:.,]', Punctuation),
             # Identifiers
             # A trailing ``?`` marks a nullable type (e.g. ``Foo?``); use a
             # negative lookahead so we don't consume the following character and
             # so ``?.`` (safe call) and ``?:`` (elvis) stay separate operators.
             (r'' + kt_id + r'(\?(?![.:]))?', Name)
+        ],
+        'comment': [
+            (r'[^*/]+', Comment.Multiline),
+            (r'/\*', Comment.Multiline, '#push'),
+            (r'\*/', Comment.Multiline, '#pop'),
+            (r'[*/]', Comment.Multiline),
         ],
         'class': [
             (r'\{', Punctuation, '#pop'),
@@ -1232,7 +1243,10 @@ class KotlinLexer(RegexLexer):
             (r'\\"', String),  # escaped quote
             (r'\\', String),  # bare backslash
             (r'\$\{', String.Interpol, 'interpolation'),
-            (r'(\$)(\w+)', bygroups(String.Interpol, Name)),
+            # a `$` starts a template only before an identifier, so `$1` and a
+            # lone `$` are literal text
+            (r'(\$)((?!\d)\w+)', bygroups(String.Interpol, Name)),
+            (r'\$', String),
             (r'[^\\"$]+', String)
         ],
         'interpolation': [
@@ -1289,8 +1303,8 @@ class XtendLexer(RegexLexer):
             (r'(class|interface)(\s+)', bygroups(Keyword.Declaration, Whitespace),
              'class'),
             (r'(import)(\s+)', bygroups(Keyword.Namespace, Whitespace), 'import'),
-            (r"(''')", String, 'template'),
-            (r'(\u00BB)', String, 'template'),
+            (r"'''", String, 'template'),
+            (r'\u00BB', String, 'template'),
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
             (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
             (r'[a-zA-Z_]\w*:', Name.Label),
@@ -1378,7 +1392,7 @@ class PigLexer(RegexLexer):
         'operators': [
             (r'[#=,./%+\-?]', Operator),
             (r'(eq|gt|lt|gte|lte|neq|matches)\b', Operator),
-            (r'(==|<=|<|>=|>|!=)', Operator),
+            (r'==|<=|<|>=|>|!=', Operator),
         ],
     }
 
@@ -1491,7 +1505,7 @@ class GoloLexer(RegexLexer):
         'operators': [
             (r'[#=,./%+\-?]', Operator),
             (r'(eq|gt|lt|gte|lte|neq|matches)\b', Operator),
-            (r'(==|<=|<|>=|>|!=)', Operator),
+            (r'==|<=|<|>=|>|!=', Operator),
         ],
     }
 

@@ -45,7 +45,7 @@ class HtmlLexer(RegexLexer):
             (r'&\S*?;', Name.Entity),
             # An unclosed construct extends to the end of the text, so the
             # search for its end is not repeated for each following opener.
-            (r'\<\!\[CDATA\[.*?(?:\]\]\>|\Z)', Comment.Preproc),
+            (r'<!\[CDATA\[.*?(?:\]\]>|\Z)', Comment.Preproc),
             (r'<!--.*?(?:-->|\Z)', Comment.Multiline),
             (r'<\?.*?(?:\?>|\Z)', Comment.Preproc),
             (r'<![^>]*(?:>|\Z)', Comment.Preproc),
@@ -57,11 +57,15 @@ class HtmlLexer(RegexLexer):
              ('style-content', 'tag')),
             # note: this allows tag names not used in HTML like <x:with-dash>,
             # this is to support yet-unknown template engines and the like
-            (r'(<)(\s*)([\w:.-]+)',
-             bygroups(Punctuation, Text, Name.Tag), 'tag'),
+            (r'(<)([a-z][\w:.-]*)',
+             bygroups(Punctuation, Name.Tag), 'tag'),
             (r'(<)(\s*)(/)(\s*)([\w:.-]+)(\s*)(>)',
              bygroups(Punctuation, Text, Punctuation, Text, Name.Tag, Text,
                       Punctuation)),
+            # a '<' that opens nothing is text, not an error
+            (r'<(?![!?/])', Text),
+            # and so is an '&' that starts no character reference
+            (r'&', Text),
         ],
         'tag': [
             (r'\s+', Text),
@@ -217,7 +221,7 @@ class XmlLexer(RegexLexer):
             (r'&\S*?;', Name.Entity),
             # An unclosed construct extends to the end of the text, so the
             # search for its end is not repeated for each following opener.
-            (r'\<\!\[CDATA\[.*?(?:\]\]\>|\Z)', Comment.Preproc),
+            (r'<!\[CDATA\[.*?(?:\]\]>|\Z)', Comment.Preproc),
             (r'<!--.*?(?:-->|\Z)', Comment.Multiline),
             (r'<\?.*?(?:\?>|\Z)', Comment.Preproc),
             (r'<![^>]*(?:>|\Z)', Comment.Preproc),
@@ -308,7 +312,7 @@ class HamlLexer(ExtendedRegexLexer):
 
         'css': [
             (r'\.[\w:-]+', Name.Class, 'tag'),
-            (r'\#[\w:-]+', Name.Function, 'tag'),
+            (r'#[\w:-]+', Name.Function, 'tag'),
         ],
 
         'eval-or-plain': [
@@ -417,7 +421,7 @@ class ScamlLexer(ExtendedRegexLexer):
 
         'css': [
             (r'\.[\w:-]+', Name.Class, 'tag'),
-            (r'\#[\w:-]+', Name.Function, 'tag'),
+            (r'#[\w:-]+', Name.Function, 'tag'),
         ],
 
         'eval-or-plain': [
@@ -527,7 +531,7 @@ class PugLexer(ExtendedRegexLexer):
 
         'css': [
             (r'\.[\w:-]+', Name.Class, 'tag'),
-            (r'\#[\w:-]+', Name.Function, 'tag'),
+            (r'#[\w:-]+', Name.Function, 'tag'),
         ],
 
         'eval-or-plain': [
@@ -655,9 +659,13 @@ class VueLexer(HtmlLexer):
         ],
         'tag': [
             (r'\s+', Text),
-            (r'((?:[@:]|v-)(?:[.\w:-]|\[[^\]]*?\])+\s*)(=)(\s*)',
+            # A dynamic argument ``[expr]`` stops at the next ``[``, so that an
+            # unclosed one does not make every later ``[`` scan to the end.
+            (r'((?:[@:#]|v-)(?:[.\w:-]|\[[^\][]*\])+\s*)(=)(\s*)',
              bygroups(using(this, state=['name']), Operator, Text),
              'attr-directive'),
+            (r'(?:[@:#]|v-)(?:[.\w:-]|\[[^\][]*\])+',
+             using(this, state=['name'])),
             (r'([\w:-]+\s*)(=)(\s*)', bygroups(Name.Attribute, Operator, Text),
              'attr'),
             (r'[\w:-]+', Name.Attribute),
@@ -665,8 +673,8 @@ class VueLexer(HtmlLexer):
         ],
         'name': [
             (r'[\w-]+', Name.Attribute),
-            (r'[:@.]', Punctuation),
-            (r'(\[)([^\]]*?)(\])', bygroups(Comment.Preproc,
+            (r'[:@.#]', Punctuation),
+            (r'(\[)([^\][]*)(\])', bygroups(Comment.Preproc,
              using(JavascriptLexer), Comment.Preproc)),
         ],
         'attr-directive': [
