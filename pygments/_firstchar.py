@@ -121,14 +121,14 @@ def _build(rules):
     # or explicitly starts with that character; keep the original rule order.
     # Characters with the same rules share one list.
     broad_idx = [i for i, (rule, chars) in enumerate(firsts) if chars is None]
-    lists = {}
+    rule_list_by_starters = {}
     buckets = {}
     for ch, idx in starting.items():
         key = tuple(idx)
-        rules_for_ch = lists.get(key)
+        rules_for_ch = rule_list_by_starters.get(key)
         if rules_for_ch is None:
-            rules_for_ch = lists[key] = [firsts[i][0]
-                                         for i in sorted(broad_idx + idx)]
+            rules_for_ch = rule_list_by_starters[key] = [
+                firsts[i][0] for i in sorted(broad_idx + idx)]
         buckets[ch] = rules_for_ch
     return buckets, broad
 
@@ -136,15 +136,17 @@ def _build(rules):
 class TokenDefs(dict):
     """The processed token definitions ``{state: [rule, ...]}`` of a lexer.
 
-    Besides the rules, it holds the first-character dispatch tables, which are
-    built for a state when the lexer first enters it.
+    Besides the rules, it holds the first-character dispatch tables.  The table
+    of a state is built the first time it is looked up, which happens when the
+    lexer starts to tokenize in that state (the root state, or a state that a
+    rule pushes onto the stack); states that the lexer never uses cost nothing.
     """
 
     __slots__ = ('_dispatch',)
 
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
-        self._dispatch = _Dispatch(self)
+        self._dispatch = _FirstCharDispatch(self)
 
     @property
     def dispatch(self):
@@ -152,8 +154,10 @@ class TokenDefs(dict):
         return self._dispatch
 
 
-class _Dispatch(dict):
-    """The dispatch tables of a :class:`TokenDefs`, built on first access."""
+class _FirstCharDispatch(dict):
+    """The first-character dispatch tables of a :class:`TokenDefs`, built on
+    first access.
+    """
 
     __slots__ = ('_tokendefs',)
 
@@ -175,4 +179,4 @@ def state_dispatch(tokendefs):
     """Return the lazily built ``{state: (buckets, broad)}`` of *tokendefs*."""
     if isinstance(tokendefs, TokenDefs):
         return tokendefs.dispatch
-    return _Dispatch(tokendefs)
+    return _FirstCharDispatch(tokendefs)
