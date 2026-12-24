@@ -207,6 +207,9 @@ Version 2.22.0
     later link
   * PEG: Lex an escaped bracket in a character class, as in ``[\]]``, as part
     of the class
+  * PHP: Lex binary numbers such as ``0b101``, which were read as an integer
+    and a name, octal numbers with the ``0o`` prefix, and numbers with ``_``
+    separators such as ``1_000`` and ``0x1F_FF``
   * PostScript: Lex immediately evaluated names such as ``//name`` as one token
     (#1487, #3264)
   * Python: Highlight ``type`` statements, with ``type`` as a keyword and the
