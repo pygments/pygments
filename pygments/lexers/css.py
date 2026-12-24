@@ -704,6 +704,13 @@ class LessCssLexer(CssLexer):
             # any other statement that does not start like a declaration
             (r'(?![\w-]+\s*:)(?=[\w*>~+\[:|-])', Text, 'less-selector'),
             inherit,
+            # LESS allows nested rules, so selectors (which CssLexer only
+            # recognizes in its 'basics' state, not 'content') need to be
+            # matched here too, once the declaration-style rules above have
+            # had a chance to claim `property: value` pairs.
+            (r'(\.)([\w-]+)', bygroups(Punctuation, Name.Class)),
+            (r'(\#)([\w-]+)', bygroups(Punctuation, Name.Namespace)),
+            (r'[\w-]+', Name.Tag),
         ],
         'less-selector': [
             (r'(?=[;}])', Text, '#pop'),
