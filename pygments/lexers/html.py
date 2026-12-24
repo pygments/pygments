@@ -42,7 +42,7 @@ class HtmlLexer(RegexLexer):
     tokens = {
         'root': [
             ('[^<&]+', Text),
-            (r'&\S*?;', Name.Entity),
+            (r'&[^\s&;]*;', Name.Entity),
             # An unclosed construct extends to the end of the text, so the
             # search for its end is not repeated for each following opener.
             (r'<!\[CDATA\[.*?(?:\]\]>|\Z)', Comment.Preproc),
@@ -218,7 +218,7 @@ class XmlLexer(RegexLexer):
         'root': [
             (r'[^<&\s]+', Text),
             (r'[^<&\S]+', Whitespace),
-            (r'&\S*?;', Name.Entity),
+            (r'&[^\s&;]*;', Name.Entity),
             # An unclosed construct extends to the end of the text, so the
             # search for its end is not repeated for each following opener.
             (r'<!\[CDATA\[.*?(?:\]\]>|\Z)', Comment.Preproc),

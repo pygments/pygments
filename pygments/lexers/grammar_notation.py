@@ -115,6 +115,9 @@ class AbnfLexer(RegexLexer):
 
             # nonterminals (ALPHA *(ALPHA / DIGIT / "-"))
             (r'[a-zA-Z][a-zA-Z0-9-]*\b', Name.Class),
+            # a name followed by an underscore: take all of it at once, since
+            # the rule above scans the whole name each time it fails
+            (r'[a-zA-Z][a-zA-Z0-9-]*_', Text),
 
             # operators
             (r'=/|=|/', Operator),

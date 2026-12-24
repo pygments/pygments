@@ -918,7 +918,7 @@ class TiddlyWiki5Lexer(RegexLexer):
             # inline code
             (r'`[^`]+`', String.Backtick),
             # HTML escaped symbols
-            (r'&\S*?;', String.Regex),
+            (r'&[^\s&;]*;', String.Regex),
             # Wiki links
             (r'(\[{2})([^\]\|]{1,256})(\]{2})', bygroups(Text, Name.Tag, Text)),
             # External links
@@ -1604,7 +1604,7 @@ class WikitextLexer(RegexLexer):
             *text_rules(Generic.Subheading),
         ],
         'entity': [
-            (r'&\S*?;', Name.Entity),
+            (r'&[^\s&;]*;', Name.Entity),
         ],
         'dt': [
             (r'\n', Text, '#pop'),

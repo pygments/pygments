@@ -11,7 +11,7 @@
 import re
 
 from pygments.token import  Comment, Operator, Keyword, Name, String, \
-    Number, Punctuation, Whitespace
+    Number, Punctuation, Whitespace, Error
 from pygments.lexer import RegexLexer, words, bygroups
 
 __all__ = ['Asn1Lexer']
@@ -140,6 +140,9 @@ class Asn1Lexer(RegexLexer):
             (r'\d+', Number.Integer),
             # Identifier:
             (r"&?[a-z][-a-zA-Z0-9]*[a-zA-Z0-9]\b", Name.Variable),
+            # a name followed by an underscore: take all of it at once, since
+            # the rule above scans the whole name each time it fails
+            (r"&?[a-z][-a-zA-Z0-9]*_", Error),
             # Constants:
             (words(("TRUE", "FALSE", "NULL", "MINUS-INFINITY", "PLUS-INFINITY", "MIN", "MAX"), suffix=r'\b'), Keyword.Constant),
             # Builtin types:

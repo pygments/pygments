@@ -547,6 +547,9 @@ class MscgenLexer(RegexLexer):
             (_var + r'(\s*)(=)(\s*)' + _var,
              bygroups(Name.Attribute, Whitespace, Operator, Whitespace,
                       String)),
+            # a name without a value: take all of it at once, since the rule
+            # above scans the whole word each time it fails
+            (r'\w+', Error),
             (r',', Punctuation),
             include('comments')
         ],

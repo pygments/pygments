@@ -15,7 +15,7 @@
 
 from pygments.lexer import RegexLexer, include, bygroups, using, default
 from pygments.token import Text, Comment, Name, Literal, Number, String, \
-    Punctuation, Keyword, Operator, Generic, Whitespace
+    Punctuation, Keyword, Operator, Generic, Whitespace, Error
 
 __all__ = ['OdinLexer', 'CadlLexer', 'AdlLexer']
 
@@ -155,6 +155,9 @@ class OdinLexer(AtomsLexer):
         ],
         'key': [
             include('values'),
+            # a word that is not a URI: take all of it at once, since the URI
+            # rule scans the whole word each time it fails
+            (r'[a-z][a-z0-9+.-]*', Error),
             (r'\]', Punctuation, '#pop'),
         ],
         'type_cast': [
