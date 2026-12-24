@@ -281,7 +281,9 @@ class FactorLexer(RegexLexer):
             # strings
             (r'"""\s[\s\S]*?\s"""', String),
             (r'"(?:\\[\s\S]|[^"\\])*"', String),
-            (r'(\S+")(\s+)((?:\\[\s\S]|[^"\\])*")',
+            # the string starts with a character that is not a blank, so that
+            # the blanks before it can only be divided in one way
+            (r'(\S+")(\s+)((?:(?:\\[\s\S]|[^"\\\s])(?:\\[\s\S]|[^"\\])*)?")',
                 bygroups(String, Whitespace, String)),
             (r'(CHAR:)(\s+)(\\[\\abfnrstv]|[^\\]\S*)(\s)',
                 bygroups(String.Char, Whitespace, String.Char, Whitespace)),

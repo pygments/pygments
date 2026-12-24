@@ -282,7 +282,11 @@ class KalLexer(RegexLexer):
                 'isFinite', 'isNaN', 'isSafeInteger', 'parseFloat', 'parseInt',
                 'document', 'window', 'globalThis', 'Symbol', 'print'),
                 suffix=r'\b'), Name.Builtin),
-            (r'([$a-zA-Z_][\w.$]*)(\s*)(:|[+\-*/]?=)?\b',
+            (r'([a-zA-Z_][\w.$]*)(\s*)(:|[+\-*/]?=)?\b',
+                bygroups(Name.Variable, Whitespace, Operator)),
+            # A name that starts with `$` and has no word character after it
+            # has no word boundary: it is tried once for a run of `$` and `.`.
+            (r'((?<!\$)(?<![$.]\.)\$[\w.$]*)(\s*)(:|[+\-*/]?=)?\b',
                 bygroups(Name.Variable, Whitespace, Operator)),
             (r'[0-9][0-9]*\.[0-9]+([eE][0-9]+)?[fd]?', Number.Float),
             (r'0x[0-9a-fA-F]+', Number.Hex),

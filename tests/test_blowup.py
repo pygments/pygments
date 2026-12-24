@@ -45,6 +45,11 @@ PAYLOADS = {
     'colons': lambda n: 'a:' * (n // 2),
     'angle brackets': lambda n: '<a' * (n // 2),
     'square brackets': lambda n: 'a[]' * (n // 3),
+    'letters and dollar signs': lambda n: 'a$' * (n // 2),
+    'closing braces': lambda n: '}' * n,
+    'at sign and word': lambda n: '@' + 'a' * n,
+    'assignment and blanks': lambda n: ':=' + ' ' * n,
+    'quoted word and blanks': lambda n: '="' + ' ' * n,
     'blanks': lambda n: ' ' * n + 'a',
     'blank lines': lambda n: ' \n' * (n // 2),
     'blank tabbed lines': lambda n: ' \t\n' * (n // 3),
@@ -104,7 +109,9 @@ def _require_blowup(request):
 
 
 def _is_slow(small, large):
-    return large > MIN_SECONDS and large / max(small, 1e-4) > MAX_SLOWDOWN
+    # A time at the limit is only a lower bound, which can hide the ratio.
+    return large >= TIMEOUT or (
+        large > MIN_SECONDS and large / max(small, 1e-4) > MAX_SLOWDOWN)
 
 
 def _slowness(lexer, make):

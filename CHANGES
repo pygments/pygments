@@ -109,6 +109,8 @@ Version 2.22.0
   * ANTLR: Fix ``analyse_text`` returning match objects instead of scores,
     so that grammars were not detected by ``guess_lexer``, and the target
     detection of the Objective-C variant (#3596, #3599)
+  * ANTLR: Lex the name of an action such as ``@header {`` as one name, and
+    not as two
   * Archetype (cADL): Lex the tilde operator ``∼`` (U+223C); a typo in the
     escape made the rule match a control character followed by ``C``
   * Bash: End a comment inside backticks at the closing backtick (#983, #3518)
@@ -196,7 +198,13 @@ Version 2.22.0
     a tag name being read after whitespace or from a digit (``a < b``, ``a<5``)
   * Mason, Myghty: End ``<%args>``, ``<%def .foo>`` and other blocks at their
     closing tags, and fix cubic running time on many blocks (#3616)
+  * Nit: Lex strings with lexer states: the expressions in a long string are
+    highlighted, the code between two long strings is no longer part of the
+    string, and an extern block can have backquotes in it; lex the operators
+    ``&``, ``|``, ``^`` and ``~``
   * Org Mode: Lex a target such as ``<<target>>`` as a target and not as a date
+  * Org Mode: End a link at the first closing brackets, and not at those of a
+    later link
   * PostScript: Lex immediately evaluated names such as ``//name`` as one token
     (#1487, #3264)
   * Python: Highlight ``type`` statements, with ``type`` as a keyword and the
@@ -272,6 +280,15 @@ Version 2.22.0
     many ``<`` without a closing ``>``
   * REBOL, Red: Fix quadratic running time on a long word of letters and
     brackets, in the rules for URLs and email addresses
+  * C, C++ and the other lexers of the C family: Fix quadratic running time
+    on a name followed by a long run of blanks
+  * Nit, Kal, Ragel, S, Smali: Fix quadratic running time on long runs of
+    ``}`` (Nit), ``$`` (Kal), ``[`` (Ragel), the rest of an unterminated
+    string (S) and words with ``$`` (Smali)
+  * TypoScript, Factor, ANTLR: Fix quadratic running time on ``=`` followed by
+    blanks, on a word ending in ``"`` followed by blanks, and on ``@`` followed
+    by a long name
+  * MoinWiki, Org Mode: Fix quadratic running time on many ``[``
   * Fix quadratic running time of the ``analyse_text()`` heuristics of about
     25 lexers (C and its relatives, Antlr, VB.NET, Jasmin, Smali, Objective-J,
     Matlab, Bugs, Jags, Stan, Promela, Rebol, Easytrieve) on long runs of

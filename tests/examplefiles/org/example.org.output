@@ -451,7 +451,31 @@
 
 'Check out code snippet ' Text
 '[['          Punctuation
-'code__decl_constants]].\n* Links                                                            :some_tag:\n:properties:\n:CUSTOM_ID: links\n:end:\n- [[file:post-yaml.org]]\n- [[file:post-yaml.org' Name.Attribute
+'code__decl_constants' Name.Attribute
+']]'          Punctuation
+'.'           Text
+'\n'          Text
+
+'* Links                                                           ' Generic.Heading
+' :some_tag:' Generic.Emph
+'\n'          Text
+
+':properties:\n' Name.Decorator
+
+':CUSTOM_ID: links\n' Comment.Special
+
+':end:'       Name.Decorator
+'\n'          Text
+
+'- '          Keyword
+'[['          Punctuation
+'file:post-yaml.org' Name.Attribute
+']]'          Punctuation
+'\n'          Text
+
+'- '          Keyword
+'[['          Punctuation
+'file:post-yaml.org' Name.Attribute
 ']['          Punctuation
 'Post exported with YAML front-matter' Name.Tag
 ']]'          Punctuation

@@ -55,6 +55,9 @@ class CFamilyLexer(RegexLexer):
 
     # Regex to match optional comments
     _possible_comments = rf'\s*(?:(?:(?:{_comment_single})|(?:{_comment_multiline}))\s*)*'
+    # The same, after a group that has taken all of the blanks already: the
+    # blanks can then be divided between the two in only one way.
+    _comments_after_blanks = rf'(?:(?:(?:{_comment_single})|(?:{_comment_multiline}))\s*)*'
 
     tokens = {
         'whitespace': [
@@ -139,7 +142,7 @@ class CFamilyLexer(RegexLexer):
             include('keywords'),
             # functions
             (r'(' + _namespaced_ident + r'(?:[&*\s])+)'  # return arguments
-             r'(' + _possible_comments + r')'
+             r'(' + _comments_after_blanks + r')'
              r'(' + _namespaced_ident + r')'             # method name
              r'(' + _possible_comments + r')'
              r'(\([^;"\')]*?\))'                         # signature
@@ -152,7 +155,7 @@ class CFamilyLexer(RegexLexer):
              'function'),
             # function declarations
             (r'(' + _namespaced_ident + r'(?:[&*\s])+)'  # return arguments
-             r'(' + _possible_comments + r')'
+             r'(' + _comments_after_blanks + r')'
              r'(' + _namespaced_ident + r')'             # method name
              r'(' + _possible_comments + r')'
              r'(\([^;"\')]*?\))'                         # signature

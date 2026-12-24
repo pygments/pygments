@@ -101,8 +101,10 @@ class MoinWikiLexer(RegexLexer):
             (r'^( +)([.*-])( )', bygroups(Text, Name.Builtin, Text)),
             (r'^( +)([a-z]{1,5}\.)( )', bygroups(Text, Name.Builtin, Text)),
             # Other Formatting
-            (r'\[\[\w+.*?\]\]', Keyword),  # Macro
-            (r'(\[[^\s\]]+)(\s+[^\]]+?)?(\])',
+            # the text of a macro and of a link has no `[[` or `[` in it, so
+            # that the closing brackets are looked for up to the next opening
+            (r'\[\[\w+(?:[^\]\[\n]|\](?!\])|\[(?!\[))*\]\]', Keyword),  # Macro
+            (r'(\[[^\s\[\]]+)(\s+[^\[\]]+?)?(\])',
              bygroups(Keyword, String, Keyword)),  # Link
             (r'^----+$', Keyword),  # Horizontal rules
             (r'[^\n\'\[{!_~^,|]+', Text),
@@ -750,9 +752,13 @@ class OrgLexer(RegexLexer):
             # Footnotes
             (r'(?<!\[)\[fn:.+?\]', Name.Tag),
             # Links
-            (r'(?s)(\[\[)(.*?)(\]\[)(.*?)(\]\])',
+            # the target of a link has no `[[` or `]]` in it, and the text no
+            # `[[`, so that the closing brackets are looked for up to the
+            # next link
+            (r'(\[\[)((?:[^\[\]]|\[(?!\[)|\](?!\]))*?)(\]\[)((?:[^\[]|\[(?!\[))*?)(\]\])',
              bygroups(Punctuation, Name.Attribute, Punctuation, Name.Tag, Punctuation)),
-            (r'(?s)(\[\[)(.+?)(\]\])', bygroups(Punctuation, Name.Attribute, Punctuation)),
+            (r'(\[\[)((?:[^\[]|\[(?!\[))+?)(\]\])',
+             bygroups(Punctuation, Name.Attribute, Punctuation)),
             (r'(<<)(.+?)(>>)', bygroups(Punctuation, Name.Attribute, Punctuation)),
 
             # Tables

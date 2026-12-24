@@ -8,7 +8,7 @@
     :license: BSD, see LICENSE for details.
 """
 
-from pygments.lexer import RegexLexer, words
+from pygments.lexer import RegexLexer, include, words
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation
 
@@ -39,25 +39,55 @@ class NitLexer(RegexLexer):
                 'null', 'as', 'isset', 'label', '__debug__'), suffix=r'(?=[\r\n\t( ])'),
              Keyword),
             (r'[A-Z]\w*', Name.Class),
-            (r'"""(([^\'\\]|\\.)|\\r|\\n)*((\{\{?)?(""?\{\{?)*""""*)', String),  # Simple long string
-            (r'\'\'\'(((\\.|[^\'\\])|\\r|\\n)|\'((\\.|[^\'\\])|\\r|\\n)|'
-             r'\'\'((\\.|[^\'\\])|\\r|\\n))*\'\'\'', String),  # Simple long string alt
-            (r'"""(([^\'\\]|\\.)|\\r|\\n)*((""?)?(\{\{?""?)*\{\{\{\{*)', String),  # Start long string
-            (r'\}\}\}(((\\.|[^\'\\])|\\r|\\n))*(""?)?(\{\{?""?)*\{\{\{\{*', String),  # Mid long string
-            (r'\}\}\}(((\\.|[^\'\\])|\\r|\\n))*(\{\{?)?(""?\{\{?)*""""*', String),  # End long string
-            (r'"(\\.|([^"}{\\]))*"', String),  # Simple String
-            (r'"(\\.|([^"}{\\]))*\{', String),  # Start string
-            (r'\}(\\.|([^"}{\\]))*\{', String),  # Mid String
-            (r'\}(\\.|([^"}{\\]))*"', String),  # End String
+            (r'"""', String, 'long-string'),
+            (r"'''", String, 'long-string-alt'),
+            (r'"', String, 'string'),
             (r'(\'[^\'\\]\')|(\'\\.\')', String.Char),
             (r'0[xX][0-9A-Fa-f]+', Number.Hex),
             (r'[0-9]*\.[0-9]+', Number.Float),
             (r'[0-9]+', Number.Integer),
             (r'[a-z]\w*', Name),
             (r'_\w+', Name.Variable.Instance),
-            (r'==|!=|<==>|>=|>>|>|<=|<<|<|\+|-|=|/|\*|%|\+=|-=|!|@', Operator),
+            (r'==|!=|<==>|>=|>>|>|<=|<<|<|\+|-|=|/|\*|%|\+=|-=|!|@|&|\||\^|~',
+             Operator),
             (r'\(|\)|\[|\]|,|\.\.\.|\.\.|\.|::|:', Punctuation),
-            (r'`\{[^`]*`\}', Text),  # Extern blocks won't be Lexed by Nit
+            (r'`\{', Text, 'extern'),  # Extern blocks won't be Lexed by Nit
             (r'[\r\n\t ]+', Text),
+        ],
+        # The code in an extern block can have backquotes in it.
+        'extern': [
+            (r'`\}', Text, '#pop'),
+            (r'[^`]+', Text),
+            (r'`', Text),
+        ],
+        # A string has `{expression}` in it, a long string `{{{expression}}}`.
+        'string': [
+            (r'"', String, '#pop'),
+            (r'\{', String, 'interpolation'),
+            (r'(?s)\\.', String),
+            (r'[^"{\\]+', String),
+        ],
+        'interpolation': [
+            (r'\}', String, '#pop'),
+            include('root'),
+        ],
+        'long-string': [
+            # more than three quotes end the string with the last three
+            (r'"""+', String, '#pop'),
+            (r'""?(?!")', String),
+            (r'\{\{\{+', String, 'long-interpolation'),
+            (r'\{\{?(?!\{)', String),
+            (r'(?s)\\.', String),
+            (r'[^"{\\]+', String),
+        ],
+        'long-interpolation': [
+            (r'\}\}\}', String, '#pop'),
+            include('root'),
+        ],
+        'long-string-alt': [
+            (r"'''", String, '#pop'),
+            (r"''?(?!')", String),
+            (r'(?s)\\.', String),
+            (r"[^'\\]+", String),
         ],
     }

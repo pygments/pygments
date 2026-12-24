@@ -692,13 +692,16 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'"{'          Literal.String
+'"'           Literal.String
+'{'           Literal.String
 'context'     Name
 '.'           Punctuation
 'current'     Name
 '.'           Punctuation
 'to_i'        Name
-'}."'         Literal.String
+'}'           Literal.String
+'.'           Literal.String
+'"'           Literal.String
 '\n\t\t\t'    Text
 'else'        Keyword
 '\n\t\t\t\t'  Text
@@ -995,7 +998,9 @@
 'GtkLabel'    Name.Class
 '('           Punctuation
 ' '           Text
-'"_"'         Literal.String
+'"'           Literal.String
+'_'           Literal.String
+'"'           Literal.String
 ' '           Text
 ')'           Punctuation
 '\n\t\t'      Text
@@ -1072,7 +1077,9 @@
 'signal_connect' Name
 '('           Punctuation
 ' '           Text
-'"clicked"'   Literal.String
+'"'           Literal.String
+'clicked'     Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
 'self'        Name
@@ -1220,7 +1227,9 @@
 'signal_connect' Name
 '('           Punctuation
 ' '           Text
-'"clicked"'   Literal.String
+'"'           Literal.String
+'clicked'     Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
 'self'        Name
@@ -1271,7 +1280,9 @@
 'with_label'  Name
 '('           Punctuation
 ' '           Text
-'"="'         Literal.String
+'"'           Literal.String
+'='           Literal.String
+'"'           Literal.String
 ' '           Text
 ')'           Punctuation
 '\n\t\t'      Text
@@ -1292,7 +1303,9 @@
 'signal_connect' Name
 '('           Punctuation
 ' '           Text
-'"clicked"'   Literal.String
+'"'           Literal.String
+'clicked'     Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
 'self'        Name
@@ -1336,7 +1349,9 @@
 'with_label'  Name
 '('           Punctuation
 ' '           Text
-'"."'         Literal.String
+'"'           Literal.String
+'.'           Literal.String
+'"'           Literal.String
 ' '           Text
 ')'           Punctuation
 '\n\t\t'      Text
@@ -1357,7 +1372,9 @@
 'signal_connect' Name
 '('           Punctuation
 ' '           Text
-'"clicked"'   Literal.String
+'"'           Literal.String
+'clicked'     Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
 'self'        Name
@@ -1403,7 +1420,9 @@
 'with_label'  Name
 '('           Punctuation
 ' '           Text
-'"C"'         Literal.String
+'"'           Literal.String
+'C'           Literal.String
+'"'           Literal.String
 ' '           Text
 ')'           Punctuation
 '\n\t\t'      Text
@@ -1423,7 +1442,9 @@
 '.'           Punctuation
 'signal_connect' Name
 '('           Punctuation
-'"clicked"'   Literal.String
+'"'           Literal.String
+'clicked'     Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
 'self'        Name
@@ -1571,7 +1592,9 @@
 ' '           Text
 '=='          Operator
 ' '           Text
-'"30.00"'     Literal.String
+'"'           Literal.String
+'30.00'       Literal.String
+'"'           Literal.String
 ' '           Text
 'else'        Keyword
 ' '           Text
@@ -1676,7 +1699,9 @@
 ' '           Text
 '=='          Operator
 ' '           Text
-'"42.30"'     Literal.String
+'"'           Literal.String
+'42.30'       Literal.String
+'"'           Literal.String
 ' '           Text
 'else'        Keyword
 ' '           Text
@@ -1747,7 +1772,9 @@
 ' '           Text
 '=='          Operator
 ' '           Text
-'"53.30"'     Literal.String
+'"'           Literal.String
+'53.30'       Literal.String
+'"'           Literal.String
 ' '           Text
 'else'        Keyword
 ' '           Text
@@ -1852,7 +1879,9 @@
 ' '           Text
 '=='          Operator
 ' '           Text
-'"14.10"'     Literal.String
+'"'           Literal.String
+'14.10'       Literal.String
+'"'           Literal.String
 ' '           Text
 'else'        Keyword
 ' '           Text
@@ -1980,7 +2009,9 @@
 ' '           Text
 '=='          Operator
 ' '           Text
-'"51.123"'    Literal.String
+'"'           Literal.String
+'51.123'      Literal.String
+'"'           Literal.String
 ' '           Text
 'else'        Keyword
 ' '           Text
@@ -2093,7 +2124,9 @@
 ' '           Text
 '=='          Operator
 ' '           Text
-'"0.0"'       Literal.String
+'"'           Literal.String
+'0.0'         Literal.String
+'"'           Literal.String
 ' '           Text
 'else'        Keyword
 ' '           Text
@@ -2107,13 +2140,17 @@
 
 'if'          Keyword
 ' '           Text
-'"NIT_TESTING"' Literal.String
+'"'           Literal.String
+'NIT_TESTING' Literal.String
+'"'           Literal.String
 '.'           Punctuation
 'environ'     Name
 ' '           Text
 '!='          Operator
 ' '           Text
-'"true"'      Literal.String
+'"'           Literal.String
+'true'        Literal.String
+'"'           Literal.String
 ' '           Text
 'then'        Keyword
 '\n\t'        Text
@@ -2220,7 +2257,9 @@
 '\n\t\t'      Text
 'print'       Name
 ' '           Text
-'"Hum, I\'m sleeping ..."' Literal.String
+'"'           Literal.String
+"Hum, I'm sleeping ..." Literal.String
+'"'           Literal.String
 '\n\t\t'      Text
 '# Invoking method which will take some time to compute, and ' Comment.Single
 '\n\t\t'      Text
@@ -2235,7 +2274,9 @@
 'self'        Name
 ','           Punctuation
 ' '           Text
-'"Hey, I\'m awake."' Literal.String
+'"'           Literal.String
+"Hey, I'm awake." Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t'        Text
 'end'         Keyword
@@ -2348,16 +2389,26 @@
 
 'in'          Keyword
 ' '           Text
-'"C header"'  Literal.String
+'"'           Literal.String
+'C header'    Literal.String
+'"'           Literal.String
 ' '           Text
-'`{\n\t#include <stdio.h>\n\t#include <stdlib.h>\n\n\ttypedef struct { \n\t\tint id;\n\t\tint age;\n\t} CMonkey;\n\n\ttypedef struct {\n\t\tMonkeyActionCallable toCall;\n\t\tObject message;\n\t} MonkeyAction;\n`}' Text
+'`{'          Text
+'\n\t#include <stdio.h>\n\t#include <stdlib.h>\n\n\ttypedef struct { \n\t\tint id;\n\t\tint age;\n\t} CMonkey;\n\n\ttypedef struct {\n\t\tMonkeyActionCallable toCall;\n\t\tObject message;\n\t} MonkeyAction;\n' Text
+
+'`}'          Text
 '\n\n'        Text
 
 'in'          Keyword
 ' '           Text
-'"C body"'    Literal.String
+'"'           Literal.String
+'C body'      Literal.String
+'"'           Literal.String
 ' '           Text
-'`{\n\t// Method which reproduce a callback answer\n\t// Please note that a function pointer is only used to reproduce the callback\n\tvoid cbMonkey(CMonkey *mkey, void callbackFunc(CMonkey*, MonkeyAction*), MonkeyAction *data)\n\t{\n\t\tsleep(2);\n\t\tcallbackFunc( mkey, data );\n\t}\n\n\t// Back of background treatment, will be redirected to callback function\n\tvoid nit_monkey_callback_func( CMonkey *mkey, MonkeyAction *data )\n\t{\n\t\t// To call a your method, the signature must be written like this :\n\t\t// <Interface Name>_<Method>...\n\t\tMonkeyActionCallable_wokeUp( data->toCall, mkey, data->message );\n\t}\n`}' Text
+'`{'          Text
+'\n\t// Method which reproduce a callback answer\n\t// Please note that a function pointer is only used to reproduce the callback\n\tvoid cbMonkey(CMonkey *mkey, void callbackFunc(CMonkey*, MonkeyAction*), MonkeyAction *data)\n\t{\n\t\tsleep(2);\n\t\tcallbackFunc( mkey, data );\n\t}\n\n\t// Back of background treatment, will be redirected to callback function\n\tvoid nit_monkey_callback_func( CMonkey *mkey, MonkeyAction *data )\n\t{\n\t\t// To call a your method, the signature must be written like this :\n\t\t// <Interface Name>_<Method>...\n\t\tMonkeyActionCallable_wokeUp( data->toCall, mkey, data->message );\n\t}\n' Text
+
+'`}'          Text
 '\n\n'        Text
 
 '# Implementable interface to get callback in defined methods' Comment.Single
@@ -2400,11 +2451,15 @@
 ' '           Text
 'Monkey'      Name.Class
 ' '           Text
-'`{ CMonkey * `}' Text
+'`{'          Text
+' CMonkey * ' Text
+'`}'          Text
 '\n\t\n\t'    Text
 'new'         Keyword
 ' '           Text
-'`{\n\t\tCMonkey *monkey = malloc( sizeof(CMonkey) );\n\t\tmonkey->age = 10;\n\t\tmonkey->id = 1;\n\t\treturn monkey;\n\t`}' Text
+'`{'          Text
+'\n\t\tCMonkey *monkey = malloc( sizeof(CMonkey) );\n\t\tmonkey->age = 10;\n\t\tmonkey->id = 1;\n\t\treturn monkey;\n\t' Text
+'`}'          Text
 '\n\t\n\t'    Text
 '# Object method which will get a callback in wokeUp method, defined in MonkeyActionCallable interface' Comment.Single
 '\n\t'        Text
@@ -2438,7 +2493,9 @@
 '.'           Punctuation
 'wokeUp'      Name
 ' '           Text
-'`{\n\n\t\t// Allocating memory to keep reference of received parameters :\n\t\t// - Object receiver\n\t\t// - Message \n\t\tMonkeyAction *data = malloc( sizeof(MonkeyAction) );\n\n\t\t// Incrementing reference counter to prevent from releasing\n\t\tMonkeyActionCallable_incr_ref( toCall );\n\t\tObject_incr_ref( message );\n\t\t\n\t\tdata->toCall = toCall;\n\t\tdata->message = message;\n\t\t\n\t\t// Calling method which reproduce a callback by passing :\n\t\t// - Receiver\n\t\t// - Function pointer to object return method\n\t\t// - Datas\n\t\tcbMonkey( recv, &nit_monkey_callback_func, data );\n\t`}' Text
+'`{'          Text
+'\n\n\t\t// Allocating memory to keep reference of received parameters :\n\t\t// - Object receiver\n\t\t// - Message \n\t\tMonkeyAction *data = malloc( sizeof(MonkeyAction) );\n\n\t\t// Incrementing reference counter to prevent from releasing\n\t\tMonkeyActionCallable_incr_ref( toCall );\n\t\tObject_incr_ref( message );\n\t\t\n\t\tdata->toCall = toCall;\n\t\tdata->message = message;\n\t\t\n\t\t// Calling method which reproduce a callback by passing :\n\t\t// - Receiver\n\t\t// - Function pointer to object return method\n\t\t// - Datas\n\t\tcbMonkey( recv, &nit_monkey_callback_func, data );\n\t' Text
+'`}'          Text
 '\n'          Text
 
 'end'         Keyword
@@ -3294,7 +3351,9 @@
 '.'           Punctuation
 'join'        Name
 '('           Punctuation
-'":"'         Literal.String
+'"'           Literal.String
+':'           Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\n'        Text
 
@@ -3334,7 +3393,9 @@
 '.'           Punctuation
 'join'        Name
 '('           Punctuation
-'":"'         Literal.String
+'"'           Literal.String
+':'           Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\n'        Text
 
@@ -3352,7 +3413,9 @@
 '.'           Punctuation
 'join'        Name
 '('           Punctuation
-'":"'         Literal.String
+'"'           Literal.String
+':'           Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n'          Text
 
@@ -3520,102 +3583,147 @@
 
 'print'       Name
 ' '           Text
-'"{'          Literal.String
+'"'           Literal.String
+'{'           Literal.String
 'c1'          Name
-'}<{'         Literal.String
+'}'           Literal.String
+'<'           Literal.String
+'{'           Literal.String
 'c2'          Name
-'}? {'        Literal.String
+'}'           Literal.String
+'? '          Literal.String
+'{'           Literal.String
 'c1'          Name
 '<'           Operator
 'c2'          Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
-'"{'          Literal.String
+'"'           Literal.String
+'{'           Literal.String
 'c1'          Name
-'}<={'        Literal.String
+'}'           Literal.String
+'<='          Literal.String
+'{'           Literal.String
 'c2'          Name
-'}? {'        Literal.String
+'}'           Literal.String
+'? '          Literal.String
+'{'           Literal.String
 'c1'          Name
 '<='          Operator
 'c2'          Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
-'"{'          Literal.String
+'"'           Literal.String
+'{'           Literal.String
 'c1'          Name
-'}>{'         Literal.String
+'}'           Literal.String
+'>'           Literal.String
+'{'           Literal.String
 'c2'          Name
-'}? {'        Literal.String
+'}'           Literal.String
+'? '          Literal.String
+'{'           Literal.String
 'c1'          Name
 '>'           Operator
 'c2'          Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
-'"{'          Literal.String
+'"'           Literal.String
+'{'           Literal.String
 'c1'          Name
-'}>={'        Literal.String
+'}'           Literal.String
+'>='          Literal.String
+'{'           Literal.String
 'c2'          Name
-'}? {'        Literal.String
+'}'           Literal.String
+'? '          Literal.String
+'{'           Literal.String
 'c1'          Name
 '>='          Operator
 'c2'          Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
-'"{'          Literal.String
+'"'           Literal.String
+'{'           Literal.String
 'c1'          Name
-'}<=>{'       Literal.String
+'}'           Literal.String
+'<=>'         Literal.String
+'{'           Literal.String
 'c2'          Name
-'}? {'        Literal.String
+'}'           Literal.String
+'? '          Literal.String
+'{'           Literal.String
 'c1'          Name
 '<='          Operator
 '>'           Operator
 'c2'          Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
-'"{'          Literal.String
+'"'           Literal.String
+'{'           Literal.String
 'c1'          Name
-'},{'         Literal.String
+'}'           Literal.String
+','           Literal.String
+'{'           Literal.String
 'c2'          Name
-'}? max={'    Literal.String
+'}'           Literal.String
+'? max='      Literal.String
+'{'           Literal.String
 'c1'          Name
 '.'           Punctuation
 'max'         Name
 '('           Punctuation
 'c2'          Name
 ')'           Punctuation
-'} min={'     Literal.String
+'}'           Literal.String
+' min='       Literal.String
+'{'           Literal.String
 'c1'          Name
 '.'           Punctuation
 'min'         Name
 '('           Punctuation
 'c2'          Name
 ')'           Punctuation
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
-'"{'          Literal.String
+'"'           Literal.String
+'{'           Literal.String
 'c1'          Name
-'}.is_between({' Literal.String
+'}'           Literal.String
+'.is_between(' Literal.String
+'{'           Literal.String
 'c2'          Name
-'}, {'        Literal.String
+'}'           Literal.String
+', '          Literal.String
+'{'           Literal.String
 'c3'          Name
-'})? {'       Literal.String
+'}'           Literal.String
+')? '         Literal.String
+'{'           Literal.String
 'c1'          Name
 '.'           Punctuation
 'is_between'  Name
@@ -3625,18 +3733,26 @@
 ' '           Text
 'c3'          Name
 ')'           Punctuation
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
-'"{'          Literal.String
+'"'           Literal.String
+'{'           Literal.String
 'c2'          Name
-'}.is_between({' Literal.String
+'}'           Literal.String
+'.is_between(' Literal.String
+'{'           Literal.String
 'c1'          Name
-'}, {'        Literal.String
+'}'           Literal.String
+', '          Literal.String
+'{'           Literal.String
 'c3'          Name
-'})? {'       Literal.String
+'}'           Literal.String
+')? '         Literal.String
+'{'           Literal.String
 'c2'          Name
 '.'           Punctuation
 'is_between'  Name
@@ -3646,12 +3762,15 @@
 ' '           Text
 'c3'          Name
 ')'           Punctuation
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\n'        Text
 
 'print'       Name
 ' '           Text
-'"-"'         Literal.String
+'"'           Literal.String
+'-'           Literal.String
+'"'           Literal.String
 '\n\n'        Text
 
 'c1'          Name
@@ -3666,102 +3785,147 @@
 
 'print'       Name
 ' '           Text
-'"{'          Literal.String
+'"'           Literal.String
+'{'           Literal.String
 'c1'          Name
-'}<{'         Literal.String
+'}'           Literal.String
+'<'           Literal.String
+'{'           Literal.String
 'c2'          Name
-'}? {'        Literal.String
+'}'           Literal.String
+'? '          Literal.String
+'{'           Literal.String
 'c1'          Name
 '<'           Operator
 'c2'          Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
-'"{'          Literal.String
+'"'           Literal.String
+'{'           Literal.String
 'c1'          Name
-'}<={'        Literal.String
+'}'           Literal.String
+'<='          Literal.String
+'{'           Literal.String
 'c2'          Name
-'}? {'        Literal.String
+'}'           Literal.String
+'? '          Literal.String
+'{'           Literal.String
 'c1'          Name
 '<='          Operator
 'c2'          Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
-'"{'          Literal.String
+'"'           Literal.String
+'{'           Literal.String
 'c1'          Name
-'}>{'         Literal.String
+'}'           Literal.String
+'>'           Literal.String
+'{'           Literal.String
 'c2'          Name
-'}? {'        Literal.String
+'}'           Literal.String
+'? '          Literal.String
+'{'           Literal.String
 'c1'          Name
 '>'           Operator
 'c2'          Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
-'"{'          Literal.String
+'"'           Literal.String
+'{'           Literal.String
 'c1'          Name
-'}>={'        Literal.String
+'}'           Literal.String
+'>='          Literal.String
+'{'           Literal.String
 'c2'          Name
-'}? {'        Literal.String
+'}'           Literal.String
+'? '          Literal.String
+'{'           Literal.String
 'c1'          Name
 '>='          Operator
 'c2'          Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
-'"{'          Literal.String
+'"'           Literal.String
+'{'           Literal.String
 'c1'          Name
-'}<=>{'       Literal.String
+'}'           Literal.String
+'<=>'         Literal.String
+'{'           Literal.String
 'c2'          Name
-'}? {'        Literal.String
+'}'           Literal.String
+'? '          Literal.String
+'{'           Literal.String
 'c1'          Name
 '<='          Operator
 '>'           Operator
 'c2'          Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
-'"{'          Literal.String
+'"'           Literal.String
+'{'           Literal.String
 'c1'          Name
-'},{'         Literal.String
+'}'           Literal.String
+','           Literal.String
+'{'           Literal.String
 'c2'          Name
-'}? max={'    Literal.String
+'}'           Literal.String
+'? max='      Literal.String
+'{'           Literal.String
 'c1'          Name
 '.'           Punctuation
 'max'         Name
 '('           Punctuation
 'c2'          Name
 ')'           Punctuation
-'} min={'     Literal.String
+'}'           Literal.String
+' min='       Literal.String
+'{'           Literal.String
 'c1'          Name
 '.'           Punctuation
 'min'         Name
 '('           Punctuation
 'c2'          Name
 ')'           Punctuation
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
-'"{'          Literal.String
+'"'           Literal.String
+'{'           Literal.String
 'c1'          Name
-'}.is_between({' Literal.String
+'}'           Literal.String
+'.is_between(' Literal.String
+'{'           Literal.String
 'c2'          Name
-'}, {'        Literal.String
+'}'           Literal.String
+', '          Literal.String
+'{'           Literal.String
 'c3'          Name
-'})? {'       Literal.String
+'}'           Literal.String
+')? '         Literal.String
+'{'           Literal.String
 'c1'          Name
 '.'           Punctuation
 'is_between'  Name
@@ -3771,18 +3935,26 @@
 ' '           Text
 'c3'          Name
 ')'           Punctuation
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
-'"{'          Literal.String
+'"'           Literal.String
+'{'           Literal.String
 'c2'          Name
-'}.is_between({' Literal.String
+'}'           Literal.String
+'.is_between(' Literal.String
+'{'           Literal.String
 'c1'          Name
-'}, {'        Literal.String
+'}'           Literal.String
+', '          Literal.String
+'{'           Literal.String
 'c3'          Name
-'})? {'       Literal.String
+'}'           Literal.String
+')? '         Literal.String
+'{'           Literal.String
 'c2'          Name
 '.'           Punctuation
 'is_between'  Name
@@ -3792,7 +3964,8 @@
 ' '           Text
 'c3'          Name
 ')'           Punctuation
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 '# This file is part of NIT ( http://www.nitlanguage.org ).' Comment.Single
@@ -4034,11 +4207,15 @@
 ' '           Text
 'return'      Keyword
 ' '           Text
-'"{'          Literal.String
+'"'           Literal.String
+'{'           Literal.String
 'hours'       Name
-'}:{'         Literal.String
+'}'           Literal.String
+':'           Literal.String
+'{'           Literal.String
 'minutes'     Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\n\t'      Text
 'fun'         Keyword
 ' '           Text
@@ -4153,9 +4330,13 @@
 
 'print'       Name
 ' '           Text
-'"It\'s {'    Literal.String
+'"'           Literal.String
+"It's "       Literal.String
+'{'           Literal.String
 'c'           Name
-'} o\'clock."' Literal.String
+'}'           Literal.String
+" o'clock."   Literal.String
+'"'           Literal.String
 '\n\n'        Text
 
 'c'           Name
@@ -4170,26 +4351,36 @@
 
 'print'       Name
 ' '           Text
-'"Now it\'s {' Literal.String
+'"'           Literal.String
+"Now it's "   Literal.String
+'{'           Literal.String
 'c'           Name
-'} o\'clock."' Literal.String
+'}'           Literal.String
+" o'clock."   Literal.String
+'"'           Literal.String
 '\n\n'        Text
 
 'print'       Name
 ' '           Text
-'"The short arrow in on the {' Literal.String
+'"'           Literal.String
+'The short arrow in on the ' Literal.String
+'{'           Literal.String
 'c'           Name
 '.'           Punctuation
 'hour_pos'    Name
 '/'           Operator
 '5'           Literal.Number.Integer
-'} and the long arrow in on the {' Literal.String
+'}'           Literal.String
+' and the long arrow in on the ' Literal.String
+'{'           Literal.String
 'c'           Name
 '.'           Punctuation
 'minutes'     Name
 '/'           Operator
 '5'           Literal.Number.Integer
-'}."'         Literal.String
+'}'           Literal.String
+'.'           Literal.String
+'"'           Literal.String
 '\n\n'        Text
 
 'c'           Name
@@ -4204,9 +4395,13 @@
 
 'print'       Name
 ' '           Text
-'"Now it\'s {' Literal.String
+'"'           Literal.String
+"Now it's "   Literal.String
+'{'           Literal.String
 'c'           Name
-'} o\'clock."' Literal.String
+'}'           Literal.String
+" o'clock."   Literal.String
+'"'           Literal.String
 '\n\n'        Text
 
 'var'         Keyword
@@ -4228,20 +4423,28 @@
 
 'print'       Name
 ' '           Text
-'"It\'s {'    Literal.String
+'"'           Literal.String
+"It's "       Literal.String
+'{'           Literal.String
 'c2'          Name
-'} on the second clock."' Literal.String
+'}'           Literal.String
+' on the second clock.' Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
-'"The two clocks are synchronized: {' Literal.String
+'"'           Literal.String
+'The two clocks are synchronized: ' Literal.String
+'{'           Literal.String
 'c'           Name
 ' '           Text
 '=='          Operator
 ' '           Text
 'c2'          Name
-'}."'         Literal.String
+'}'           Literal.String
+'.'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'c2'          Name
@@ -4256,20 +4459,28 @@
 
 'print'       Name
 ' '           Text
-'"It\'s now {' Literal.String
+'"'           Literal.String
+"It's now "   Literal.String
+'{'           Literal.String
 'c2'          Name
-'} on the second clock."' Literal.String
+'}'           Literal.String
+' on the second clock.' Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
-'"The two clocks are synchronized: {' Literal.String
+'"'           Literal.String
+'The two clocks are synchronized: ' Literal.String
+'{'           Literal.String
 'c'           Name
 ' '           Text
 '=='          Operator
 ' '           Text
 'c2'          Name
-'}."'         Literal.String
+'}'           Literal.String
+'.'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 '# This file is part of NIT ( http://www.nitlanguage.org ).' Comment.Single
@@ -4357,7 +4568,8 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'""'          Literal.String
+'"'           Literal.String
+'"'           Literal.String
 '\n\n\t'      Text
 'init'        Keyword
 '('           Punctuation
@@ -4435,13 +4647,16 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'"{'          Literal.String
+'"'           Literal.String
+'{'           Literal.String
 'self'        Name
 '.'           Punctuation
 'our_body'    Name
-'}{'          Literal.String
+'}'           Literal.String
+'{'           Literal.String
 'line'        Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\n\t'      Text
 '# Stream callback - Cf : No one is registered' Comment.Single
 '\n\t'        Text
@@ -4473,13 +4688,20 @@
 ' '           Text
 'print'       Name
 ' '           Text
-'"Stream_callback : {' Literal.String
+'"'           Literal.String
+'Stream_callback : ' Literal.String
+'{'           Literal.String
 'buffer'      Name
-'} - {'       Literal.String
+'}'           Literal.String
+' - '         Literal.String
+'{'           Literal.String
 'size'        Name
-'} - {'       Literal.String
+'}'           Literal.String
+' - '         Literal.String
+'{'           Literal.String
 'count'       Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'end'         Keyword
@@ -4502,7 +4724,9 @@
 '\n\t'        Text
 'print'       Name
 ' '           Text
-'"Usage: curl_http <method wished [POST, GET, GET_FILE]> <target url>"' Literal.String
+'"'           Literal.String
+'Usage: curl_http <method wished [POST, GET, GET_FILE]> <target url>' Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'else'        Keyword
@@ -4555,7 +4779,9 @@
 ' '           Text
 '=='          Operator
 ' '           Text
-'"GET"'       Literal.String
+'"'           Literal.String
+'GET'         Literal.String
+'"'           Literal.String
 ' '           Text
 'then'        Keyword
 '\n\t\t'      Text
@@ -4589,19 +4815,25 @@
 '\n\t\t\t'    Text
 'print'       Name
 ' '           Text
-'"Status code : {' Literal.String
+'"'           Literal.String
+'Status code : ' Literal.String
+'{'           Literal.String
 'getResponse' Name
 '.'           Punctuation
 'status_code' Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\t\t\t'    Text
 'print'       Name
 ' '           Text
-'"Body : {'   Literal.String
+'"'           Literal.String
+'Body : '     Literal.String
+'{'           Literal.String
 'getResponse' Name
 '.'           Punctuation
 'body_str'    Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\t\t'      Text
 'else'        Keyword
 ' '           Text
@@ -4617,19 +4849,25 @@
 '\n\t\t\t'    Text
 'print'       Name
 ' '           Text
-'"Error code : {' Literal.String
+'"'           Literal.String
+'Error code : ' Literal.String
+'{'           Literal.String
 'getResponse' Name
 '.'           Punctuation
 'error_code'  Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\t\t\t'    Text
 'print'       Name
 ' '           Text
-'"Error msg : {' Literal.String
+'"'           Literal.String
+'Error msg : ' Literal.String
+'{'           Literal.String
 'getResponse' Name
 '.'           Punctuation
 'error_msg'   Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\t\t'      Text
 'end'         Keyword
 '\n\n\t'      Text
@@ -4646,7 +4884,9 @@
 ' '           Text
 '=='          Operator
 ' '           Text
-'"POST"'      Literal.String
+'"'           Literal.String
+'POST'        Literal.String
+'"'           Literal.String
 ' '           Text
 'then'        Keyword
 '\n\t\t'      Text
@@ -4683,30 +4923,44 @@
 '\n\t\t'      Text
 'postDatas'   Name
 '['           Punctuation
-'"Bugs Bunny"' Literal.String
+'"'           Literal.String
+'Bugs Bunny'  Literal.String
+'"'           Literal.String
 ']'           Punctuation
 ' '           Text
 '='           Operator
 ' '           Text
-'"Daffy Duck"' Literal.String
+'"'           Literal.String
+'Daffy Duck'  Literal.String
+'"'           Literal.String
 '\n\t\t'      Text
 'postDatas'   Name
 '['           Punctuation
-'"Batman"'    Literal.String
+'"'           Literal.String
+'Batman'      Literal.String
+'"'           Literal.String
 ']'           Punctuation
 ' '           Text
 '='           Operator
 ' '           Text
-'"Robin likes special characters @#ùà!è§\'(\\"é&://,;<>∞~*"' Literal.String
+'"'           Literal.String
+"Robin likes special characters @#ùà!è§'(" Literal.String
+'\\"'         Literal.String
+'é&://,;<>∞~*' Literal.String
+'"'           Literal.String
 '\n\t\t'      Text
 'postDatas'   Name
 '['           Punctuation
-'"Batman"'    Literal.String
+'"'           Literal.String
+'Batman'      Literal.String
+'"'           Literal.String
 ']'           Punctuation
 ' '           Text
 '='           Operator
 ' '           Text
-'"Yes you can set multiple identical keys, but APACHE will consider only once, the last one"' Literal.String
+'"'           Literal.String
+'Yes you can set multiple identical keys, but APACHE will consider only once, the last one' Literal.String
+'"'           Literal.String
 '\n\t\t'      Text
 'request'     Name
 '.'           Punctuation
@@ -4736,11 +4990,14 @@
 '\n\n\t\t'    Text
 'print'       Name
 ' '           Text
-'"Our body from the callback : {' Literal.String
+'"'           Literal.String
+'Our body from the callback : ' Literal.String
+'{'           Literal.String
 'myHttpFetcher' Name
 '.'           Punctuation
 'our_body'    Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\n\t\t'    Text
 'if'          Keyword
 ' '           Text
@@ -4754,25 +5011,33 @@
 '\n\t\t\t'    Text
 'print'       Name
 ' '           Text
-'"*** Answer ***"' Literal.String
+'"'           Literal.String
+'*** Answer ***' Literal.String
+'"'           Literal.String
 '\n\t\t\t'    Text
 'print'       Name
 ' '           Text
-'"Status code : {' Literal.String
+'"'           Literal.String
+'Status code : ' Literal.String
+'{'           Literal.String
 'postResponse' Name
 '.'           Punctuation
 'status_code' Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\t\t\t'    Text
 'print'       Name
 ' '           Text
-'"Body should be empty, because we decided to manage callbacks : {' Literal.String
+'"'           Literal.String
+'Body should be empty, because we decided to manage callbacks : ' Literal.String
+'{'           Literal.String
 'postResponse' Name
 '.'           Punctuation
 'body_str'    Name
 '.'           Punctuation
 'length'      Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\t\t'      Text
 'else'        Keyword
 ' '           Text
@@ -4788,19 +5053,25 @@
 '\n\t\t\t'    Text
 'print'       Name
 ' '           Text
-'"Error code : {' Literal.String
+'"'           Literal.String
+'Error code : ' Literal.String
+'{'           Literal.String
 'postResponse' Name
 '.'           Punctuation
 'error_code'  Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\t\t\t'    Text
 'print'       Name
 ' '           Text
-'"Error msg : {' Literal.String
+'"'           Literal.String
+'Error msg : ' Literal.String
+'{'           Literal.String
 'postResponse' Name
 '.'           Punctuation
 'error_msg'   Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\t\t'      Text
 'end'         Keyword
 '\n\n\t'      Text
@@ -4817,7 +5088,9 @@
 ' '           Text
 '=='          Operator
 ' '           Text
-'"GET_FILE"'  Literal.String
+'"'           Literal.String
+'GET_FILE'    Literal.String
+'"'           Literal.String
 ' '           Text
 'then'        Keyword
 '\n\t\t'      Text
@@ -4833,12 +5106,16 @@
 '\n\t\t'      Text
 'headers'     Name
 '['           Punctuation
-'"Accept"'    Literal.String
+'"'           Literal.String
+'Accept'      Literal.String
+'"'           Literal.String
 ']'           Punctuation
 ' '           Text
 '='           Operator
 ' '           Text
-'"Moo"'       Literal.String
+'"'           Literal.String
+'Moo'         Literal.String
+'"'           Literal.String
 '\n\t\t'      Text
 'request'     Name
 '.'           Punctuation
@@ -4881,23 +5158,31 @@
 '\n\t\t\t'    Text
 'print'       Name
 ' '           Text
-'"*** Answer ***"' Literal.String
+'"'           Literal.String
+'*** Answer ***' Literal.String
+'"'           Literal.String
 '\n\t\t\t'    Text
 'print'       Name
 ' '           Text
-'"Status code : {' Literal.String
+'"'           Literal.String
+'Status code : ' Literal.String
+'{'           Literal.String
 'downloadResponse' Name
 '.'           Punctuation
 'status_code' Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\t\t\t'    Text
 'print'       Name
 ' '           Text
-'"Size downloaded : {' Literal.String
+'"'           Literal.String
+'Size downloaded : ' Literal.String
+'{'           Literal.String
 'downloadResponse' Name
 '.'           Punctuation
 'size_download' Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\t\t'      Text
 'else'        Keyword
 ' '           Text
@@ -4913,19 +5198,25 @@
 '\n\t\t\t'    Text
 'print'       Name
 ' '           Text
-'"Error code : {' Literal.String
+'"'           Literal.String
+'Error code : ' Literal.String
+'{'           Literal.String
 'downloadResponse' Name
 '.'           Punctuation
 'error_code'  Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\t\t\t'    Text
 'print'       Name
 ' '           Text
-'"Error msg : {' Literal.String
+'"'           Literal.String
+'Error msg : ' Literal.String
+'{'           Literal.String
 'downloadResponse' Name
 '.'           Punctuation
 'error_msg'   Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\t\t'      Text
 'end'         Keyword
 '\n\t'        Text
@@ -4935,7 +5226,9 @@
 '\n\t\t'      Text
 'print'       Name
 ' '           Text
-'"Usage : Method[POST, GET, GET_FILE]"' Literal.String
+'"'           Literal.String
+'Usage : Method[POST, GET, GET_FILE]' Literal.String
+'"'           Literal.String
 '\n\t'        Text
 'end'         Keyword
 '\n'          Text
@@ -5039,13 +5332,19 @@
 '.'           Punctuation
 'set_outgoing_server' Name
 '('           Punctuation
-'"smtps://smtp.example.org:465"' Literal.String
+'"'           Literal.String
+'smtps://smtp.example.org:465' Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
-'"user@example.org"' Literal.String
+'"'           Literal.String
+'user@example.org' Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
-'"mypassword"' Literal.String
+'"'           Literal.String
+'mypassword'  Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n'          Text
 
@@ -5061,19 +5360,25 @@
 '\n\t'        Text
 'print'       Name
 ' '           Text
-'"Error code : {' Literal.String
+'"'           Literal.String
+'Error code : ' Literal.String
+'{'           Literal.String
 'response'    Name
 '.'           Punctuation
 'error_code'  Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\t'        Text
 'print'       Name
 ' '           Text
-'"Error msg : {' Literal.String
+'"'           Literal.String
+'Error msg : ' Literal.String
+'{'           Literal.String
 'response'    Name
 '.'           Punctuation
 'error_msg'   Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'end'         Keyword
@@ -5088,7 +5393,9 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'"Billy Bob"' Literal.String
+'"'           Literal.String
+'Billy Bob'   Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'mail_request' Name
@@ -5098,7 +5405,9 @@
 '='           Operator
 ' '           Text
 '['           Punctuation
-'"user@example.org"' Literal.String
+'"'           Literal.String
+'user@example.org' Literal.String
+'"'           Literal.String
 ']'           Punctuation
 '\n'          Text
 
@@ -5109,7 +5418,9 @@
 '='           Operator
 ' '           Text
 '['           Punctuation
-'"bob@example.org"' Literal.String
+'"'           Literal.String
+'bob@example.org' Literal.String
+'"'           Literal.String
 ']'           Punctuation
 '\n'          Text
 
@@ -5135,22 +5446,33 @@
 
 'headers_body' Name
 '['           Punctuation
-'"Content-Type:"' Literal.String
+'"'           Literal.String
+'Content-Type:' Literal.String
+'"'           Literal.String
 ']'           Punctuation
 ' '           Text
 '='           Operator
 ' '           Text
-'"text/html; charset=\\"UTF-8\\""' Literal.String
+'"'           Literal.String
+'text/html; charset=' Literal.String
+'\\"'         Literal.String
+'UTF-8'       Literal.String
+'\\"'         Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'headers_body' Name
 '['           Punctuation
-'"Content-Transfer-Encoding:"' Literal.String
+'"'           Literal.String
+'Content-Transfer-Encoding:' Literal.String
+'"'           Literal.String
 ']'           Punctuation
 ' '           Text
 '='           Operator
 ' '           Text
-'"quoted-printable"' Literal.String
+'"'           Literal.String
+'quoted-printable' Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'mail_request' Name
@@ -5171,7 +5493,9 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'"<h1>Here you can write HTML stuff.</h1>"' Literal.String
+'"'           Literal.String
+'<h1>Here you can write HTML stuff.</h1>' Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'mail_request' Name
@@ -5180,7 +5504,9 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'"Hello From My Nit Program"' Literal.String
+'"'           Literal.String
+'Hello From My Nit Program' Literal.String
+'"'           Literal.String
 '\n\n'        Text
 
 '# Others'    Comment.Single
@@ -5219,19 +5545,25 @@
 '\n\t'        Text
 'print'       Name
 ' '           Text
-'"Error code : {' Literal.String
+'"'           Literal.String
+'Error code : ' Literal.String
+'{'           Literal.String
 'response'    Name
 '.'           Punctuation
 'error_code'  Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\t'        Text
 'print'       Name
 ' '           Text
-'"Error msg : {' Literal.String
+'"'           Literal.String
+'Error msg : ' Literal.String
+'{'           Literal.String
 'response'    Name
 '.'           Punctuation
 'error_msg'   Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'else'        Keyword
@@ -5248,14 +5580,18 @@
 '\n\t'        Text
 'print'       Name
 ' '           Text
-'"Mail Sent"' Literal.String
+'"'           Literal.String
+'Mail Sent'   Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'else'        Keyword
 '\n\t'        Text
 'print'       Name
 ' '           Text
-'"Unknown Curl Response type"' Literal.String
+'"'           Literal.String
+'Unknown Curl Response type' Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'end'         Keyword
@@ -5327,7 +5663,9 @@
 ' '           Text
 'Int'         Name.Class
 ' '           Text
-'`{\n\t\tint c;\n\t\tif ( abs(recv) >= 10 )\n\t\t\tc = 1+(int)log10f( (float)abs(recv) );\n\t\telse\n\t\t\tc = 1;\n\t\tif ( recv < 0 ) c ++;\n\t\treturn c;\n\t`}' Text
+'`{'          Text
+'\n\t\tint c;\n\t\tif ( abs(recv) >= 10 )\n\t\t\tc = 1+(int)log10f( (float)abs(recv) );\n\t\telse\n\t\t\tc = 1;\n\t\tif ( recv < 0 ) c ++;\n\t\treturn c;\n\t' Text
+'`}'          Text
 '\n'          Text
 
 'end'         Keyword
@@ -7326,13 +7664,20 @@
 ' '           Text
 'print'       Name
 ' '           Text
-'"setting {'  Literal.String
+'"'           Literal.String
+'setting '    Literal.String
+'{'           Literal.String
 'x'           Name
-'},{'         Literal.String
+'}'           Literal.String
+','           Literal.String
+'{'           Literal.String
 'y'           Name
-'} as {'      Literal.String
+'}'           Literal.String
+' as '        Literal.String
+'{'           Literal.String
 'local_dispc' Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\t\t\t\t\t' Text
 'map'         Name
 '['           Punctuation
@@ -7485,7 +7830,8 @@
 '\n\t\t\t'    Text
 'print'       Name
 ' '           Text
-'""'          Literal.String
+'"'           Literal.String
+'"'           Literal.String
 '\n\t\t'      Text
 'end'         Keyword
 '\n\t'        Text
@@ -7567,13 +7913,17 @@
 
 'if'          Keyword
 ' '           Text
-'"NIT_TESTING"' Literal.String
+'"'           Literal.String
+'NIT_TESTING' Literal.String
+'"'           Literal.String
 '.'           Punctuation
 'environ'     Name
 ' '           Text
 '=='          Operator
 ' '           Text
-'"true"'      Literal.String
+'"'           Literal.String
+'true'        Literal.String
+'"'           Literal.String
 ' '           Text
 'then'        Keyword
 '\n\t'        Text
@@ -7618,7 +7968,9 @@
 '\n\t'        Text
 'printn'      Name
 ' '           Text
-'"Left operand: "' Literal.String
+'"'           Literal.String
+'Left operand: ' Literal.String
+'"'           Literal.String
 '\n\t'        Text
 'a'           Name
 ' '           Text
@@ -7630,7 +7982,9 @@
 '\n\n\t'      Text
 'printn'      Name
 ' '           Text
-'"Right operand: "' Literal.String
+'"'           Literal.String
+'Right operand: ' Literal.String
+'"'           Literal.String
 '\n\t'        Text
 'b'           Name
 ' '           Text
@@ -7642,7 +7996,9 @@
 '\n\n\t'      Text
 'printn'      Name
 ' '           Text
-'"Operator (+, -, *, /, %): "' Literal.String
+'"'           Literal.String
+'Operator (+, -, *, /, %): ' Literal.String
+'"'           Literal.String
 '\n\t'        Text
 'op_char'     Name
 ' '           Text
@@ -7657,7 +8013,9 @@
 '\n\n\t'      Text
 'printn'      Name
 ' '           Text
-'"Char to display: "' Literal.String
+'"'           Literal.String
+'Char to display: ' Literal.String
+'"'           Literal.String
 '\n\t'        Text
 'disp_char'   Name
 ' '           Text
@@ -7672,7 +8030,9 @@
 '\n\n\t'      Text
 'printn'      Name
 ' '           Text
-'"Size of text: "' Literal.String
+'"'           Literal.String
+'Size of text: ' Literal.String
+'"'           Literal.String
 '\n\t'        Text
 'disp_size'   Name
 ' '           Text
@@ -7684,7 +8044,9 @@
 '\n\n\t'      Text
 'printn'      Name
 ' '           Text
-'"Space between digits: "' Literal.String
+'"'           Literal.String
+'Space between digits: ' Literal.String
+'"'           Literal.String
 '\n\t'        Text
 'disp_gap'    Name
 ' '           Text
@@ -7799,7 +8161,8 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'""'          Literal.String
+'"'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'for'         Keyword
@@ -7821,7 +8184,9 @@
 '+'           Operator
 '='           Operator
 ' '           Text
-'" "'         Literal.String
+'"'           Literal.String
+' '           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'line_a'      Name
@@ -7855,7 +8220,8 @@
 
 'print'       Name
 ' '           Text
-'""'          Literal.String
+'"'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 '# draw second line' Comment.Single
@@ -7904,7 +8270,9 @@
 '+'           Operator
 '='           Operator
 ' '           Text
-'" "'         Literal.String
+'"'           Literal.String
+' '           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'line_b'      Name
@@ -7941,7 +8309,8 @@
 
 'print'       Name
 ' '           Text
-'""'          Literal.String
+'"'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'for'         Keyword
@@ -7970,7 +8339,9 @@
 '\n\t'        Text
 'printn'      Name
 ' '           Text
-'"_"'         Literal.String
+'"'           Literal.String
+'_'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'end'         Keyword
@@ -7978,12 +8349,14 @@
 
 'print'       Name
 ' '           Text
-'""'          Literal.String
+'"'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
-'""'          Literal.String
+'"'           Literal.String
+'"'           Literal.String
 '\n\n'        Text
 
 '# draw result' Comment.Single
@@ -8006,7 +8379,8 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'""'          Literal.String
+'"'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'for'         Keyword
@@ -8028,7 +8402,9 @@
 '+'           Operator
 '='           Operator
 ' '           Text
-'" "'         Literal.String
+'"'           Literal.String
+' '           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'line_res'    Name
@@ -8193,7 +8569,9 @@
 '\n\t'        Text
 'print'       Name
 ' '           Text
-'"Usage: drop_privileges [options]"' Literal.String
+'"'           Literal.String
+'Usage: drop_privileges [options]' Literal.String
+'"'           Literal.String
 '\n\t'        Text
 'opts'        Name
 '.'           Punctuation
@@ -8212,15 +8590,20 @@
 
 'print'       Name
 ' '           Text
-'"before {'   Literal.String
+'"'           Literal.String
+'before '     Literal.String
+'{'           Literal.String
 'sys'         Name
 '.'           Punctuation
 'uid'         Name
-'}:{'         Literal.String
+'}'           Literal.String
+':'           Literal.String
+'{'           Literal.String
 'sys'         Name
 '.'           Punctuation
 'gid'         Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\n'        Text
 
 '# make the switch' Comment.Single
@@ -8256,15 +8639,20 @@
 
 'print'       Name
 ' '           Text
-'"after {'    Literal.String
+'"'           Literal.String
+'after '      Literal.String
+'{'           Literal.String
 'sys'         Name
 '.'           Punctuation
 'uid'         Name
-'}:{'         Literal.String
+'}'           Literal.String
+':'           Literal.String
+'{'           Literal.String
 'sys'         Name
 '.'           Punctuation
 'egid'        Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 '# This file is part of NIT ( http://www.nitlanguage.org ).' Comment.Single
@@ -8345,7 +8733,9 @@
 ' '           Text
 'fib'         Name
 ' '           Text
-'`{\n\t\tif ( recv < 2 )\n\t\t\treturn recv;\n\t\telse\n\t\t\treturn Int_fib( recv-1 ) + Int_fib( recv-2 );\n\t`}' Text
+'`{'          Text
+'\n\t\tif ( recv < 2 )\n\t\t\treturn recv;\n\t\telse\n\t\t\treturn Int_fib( recv-1 ) + Int_fib( recv-2 );\n\t' Text
+'`}'          Text
 '\n\n\t'      Text
 '# System call to sleep for "self" seconds' Comment.Single
 '\n\t'        Text
@@ -8353,7 +8743,9 @@
 ' '           Text
 'sleep'       Name
 ' '           Text
-'`{\n\t\tsleep( recv );\n\t`}' Text
+'`{'          Text
+'\n\t\tsleep( recv );\n\t' Text
+'`}'          Text
 '\n\n\t'      Text
 '# Return atan2l( self, x ) from libmath' Comment.Single
 '\n\t'        Text
@@ -8374,7 +8766,9 @@
 ' '           Text
 'Float'       Name.Class
 ' '           Text
-'`{\n\t\treturn atan2( recv, x );\n\t`}' Text
+'`{'          Text
+'\n\t\treturn atan2( recv, x );\n\t' Text
+'`}'          Text
 '\n\n\t'      Text
 '# This method callback to Nit methods from C code' Comment.Single
 '\n\t'        Text
@@ -8407,7 +8801,9 @@
 '.'           Punctuation
 'to_cstring'  Name
 ' '           Text
-'`{\n\t\tlong recv_fib = Int_fib( recv );\n\t\tlong recv_plus_fib = Int__plus( recv, recv_fib );\n\n\t\tString nit_string = Int_to_s( recv_plus_fib );\n\t\tchar *c_string = String_to_cstring( nit_string );\n\n\t\tprintf( "from C: self + fib(self) = %s\\n", c_string );\n\t`}' Text
+'`{'          Text
+'\n\t\tlong recv_fib = Int_fib( recv );\n\t\tlong recv_plus_fib = Int__plus( recv, recv_fib );\n\n\t\tString nit_string = Int_to_s( recv_plus_fib );\n\t\tchar *c_string = String_to_cstring( nit_string );\n\n\t\tprintf( "from C: self + fib(self) = %s\\n", c_string );\n\t' Text
+'`}'          Text
 '\n\n\t'      Text
 '# Equivalent to foo but written in pure Nit' Comment.Single
 '\n\t'        Text
@@ -8419,13 +8815,16 @@
 ' '           Text
 'print'       Name
 ' '           Text
-'"from Nit: self + fib(self) = {' Literal.String
+'"'           Literal.String
+'from Nit: self + fib(self) = ' Literal.String
+'{'           Literal.String
 'self'        Name
 '+'           Operator
 'self'        Name
 '.'           Punctuation
 'fib'         Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'end'         Keyword
@@ -8440,7 +8839,9 @@
 
 'print'       Name
 ' '           Text
-'"sleeping 1 second..."' Literal.String
+'"'           Literal.String
+'sleeping 1 second...' Literal.String
+'"'           Literal.String
 '\n'          Text
 
 '1'           Literal.Number.Integer
@@ -8596,7 +8997,9 @@
 '\n\t'        Text
 'print'       Name
 ' '           Text
-'"Usage: fibonnaci <integer>"' Literal.String
+'"'           Literal.String
+'Usage: fibonnaci <integer>' Literal.String
+'"'           Literal.String
 ' \n\t'       Text
 'exit'        Name
 ' '           Text
@@ -8640,7 +9043,9 @@
 
 'print'       Name
 ' '           Text
-'"hello world"' Literal.String
+'"'           Literal.String
+'hello world' Literal.String
+'"'           Literal.String
 '\n'          Text
 
 '# This file is part of NIT ( http://www.nitlanguage.org ).' Comment.Single
@@ -8705,112 +9110,164 @@
 '\n\t\t'      Text
 'add'         Name
 '('           Punctuation
-'"meta"'      Literal.String
+'"'           Literal.String
+'meta'        Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'attr'        Name
 '('           Punctuation
-'"charset"'   Literal.String
+'"'           Literal.String
+'charset'     Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
-'"utf-8"'     Literal.String
+'"'           Literal.String
+'utf-8'       Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t'      Text
 'add'         Name
 '('           Punctuation
-'"title"'     Literal.String
+'"'           Literal.String
+'title'       Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'text'        Name
 '('           Punctuation
-'"Nit"'       Literal.String
+'"'           Literal.String
+'Nit'         Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t'      Text
 'add'         Name
 '('           Punctuation
-'"link"'      Literal.String
+'"'           Literal.String
+'link'        Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'attr'        Name
 '('           Punctuation
-'"rel"'       Literal.String
+'"'           Literal.String
+'rel'         Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
-'"icon"'      Literal.String
+'"'           Literal.String
+'icon'        Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'attr'        Name
 '('           Punctuation
-'"href"'      Literal.String
+'"'           Literal.String
+'href'        Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
-'"http://nitlanguage.org/favicon.ico"' Literal.String
+'"'           Literal.String
+'http://nitlanguage.org/favicon.ico' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'attr'        Name
 '('           Punctuation
-'"type"'      Literal.String
+'"'           Literal.String
+'type'        Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
-'"image/x-icon"' Literal.String
+'"'           Literal.String
+'image/x-icon' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t'      Text
 'add'         Name
 '('           Punctuation
-'"link"'      Literal.String
+'"'           Literal.String
+'link'        Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'attr'        Name
 '('           Punctuation
-'"rel"'       Literal.String
+'"'           Literal.String
+'rel'         Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
-'"stylesheet"' Literal.String
+'"'           Literal.String
+'stylesheet'  Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'attr'        Name
 '('           Punctuation
-'"href"'      Literal.String
+'"'           Literal.String
+'href'        Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
-'"http://nitlanguage.org/style.css"' Literal.String
+'"'           Literal.String
+'http://nitlanguage.org/style.css' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'attr'        Name
 '('           Punctuation
-'"type"'      Literal.String
+'"'           Literal.String
+'type'        Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
-'"text/css"'  Literal.String
+'"'           Literal.String
+'text/css'    Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t'      Text
 'add'         Name
 '('           Punctuation
-'"link"'      Literal.String
+'"'           Literal.String
+'link'        Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'attr'        Name
 '('           Punctuation
-'"rel"'       Literal.String
+'"'           Literal.String
+'rel'         Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
-'"stylesheet"' Literal.String
+'"'           Literal.String
+'stylesheet'  Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'attr'        Name
 '('           Punctuation
-'"href"'      Literal.String
+'"'           Literal.String
+'href'        Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
-'"http://nitlanguage.org/local.css"' Literal.String
+'"'           Literal.String
+'http://nitlanguage.org/local.css' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'attr'        Name
 '('           Punctuation
-'"type"'      Literal.String
+'"'           Literal.String
+'type'        Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
-'"text/css"'  Literal.String
+'"'           Literal.String
+'text/css'    Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t'        Text
 'end'         Keyword
@@ -8825,513 +9282,724 @@
 '\n\t\t'      Text
 'open'        Name
 '('           Punctuation
-'"article"'   Literal.String
+'"'           Literal.String
+'article'     Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'add_class'   Name
 '('           Punctuation
-'"page"'      Literal.String
+'"'           Literal.String
+'page'        Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t'    Text
 'open'        Name
 '('           Punctuation
-'"section"'   Literal.String
+'"'           Literal.String
+'section'     Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'add_class'   Name
 '('           Punctuation
-'"pageheader"' Literal.String
+'"'           Literal.String
+'pageheader'  Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t'  Text
 'add_html'    Name
 '('           Punctuation
-'"<a id=\'toptitle_first\' class=\'toptitle\'>the</a><a id=\'toptitle_second\' class=\'toptitle\' href=\'\'>Nit</a><a id=\'toptitle_third\' class=\'toptitle\' href=\'\'>Programming Language</a>"' Literal.String
+'"'           Literal.String
+"<a id='toptitle_first' class='toptitle'>the</a><a id='toptitle_second' class='toptitle' href=''>Nit</a><a id='toptitle_third' class='toptitle' href=''>Programming Language</a>" Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t'  Text
 'open'        Name
 '('           Punctuation
-'"header"'    Literal.String
+'"'           Literal.String
+'header'      Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'add_class'   Name
 '('           Punctuation
-'"header"'    Literal.String
+'"'           Literal.String
+'header'      Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t' Text
 'open'        Name
 '('           Punctuation
-'"div"'       Literal.String
+'"'           Literal.String
+'div'         Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'add_class'   Name
 '('           Punctuation
-'"topsubtitle"' Literal.String
+'"'           Literal.String
+'topsubtitle' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t\t' Text
 'add'         Name
 '('           Punctuation
-'"p"'         Literal.String
+'"'           Literal.String
+'p'           Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'text'        Name
 '('           Punctuation
-'"A Fun Language for Serious Programming"' Literal.String
+'"'           Literal.String
+'A Fun Language for Serious Programming' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t' Text
 'close'       Name
 '('           Punctuation
-'"div"'       Literal.String
+'"'           Literal.String
+'div'         Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t'  Text
 'close'       Name
 '('           Punctuation
-'"header"'    Literal.String
+'"'           Literal.String
+'header'      Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t'    Text
 'close'       Name
 '('           Punctuation
-'"section"'   Literal.String
+'"'           Literal.String
+'section'     Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\n\t\t\t'  Text
 'open'        Name
 '('           Punctuation
-'"div"'       Literal.String
+'"'           Literal.String
+'div'         Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'attr'        Name
 '('           Punctuation
-'"id"'        Literal.String
+'"'           Literal.String
+'id'          Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
-'"pagebody"'  Literal.String
+'"'           Literal.String
+'pagebody'    Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t'  Text
 'open'        Name
 '('           Punctuation
-'"section"'   Literal.String
+'"'           Literal.String
+'section'     Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'attr'        Name
 '('           Punctuation
-'"id"'        Literal.String
+'"'           Literal.String
+'id'          Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
-'"content"'   Literal.String
+'"'           Literal.String
+'content'     Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t' Text
 'add'         Name
 '('           Punctuation
-'"h1"'        Literal.String
+'"'           Literal.String
+'h1'          Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'text'        Name
 '('           Punctuation
-'"# What is Nit?"' Literal.String
+'"'           Literal.String
+'# What is Nit?' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t' Text
 'add'         Name
 '('           Punctuation
-'"p"'         Literal.String
+'"'           Literal.String
+'p'           Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'text'        Name
 '('           Punctuation
-'"Nit is an object-oriented programming language. The goal of Nit is to propose a robust statically typed programming language where structure is not a pain."' Literal.String
+'"'           Literal.String
+'Nit is an object-oriented programming language. The goal of Nit is to propose a robust statically typed programming language where structure is not a pain.' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t' Text
 'add'         Name
 '('           Punctuation
-'"p"'         Literal.String
+'"'           Literal.String
+'p'           Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'text'        Name
 '('           Punctuation
-'"So, what does the famous hello world program look like, in Nit?"' Literal.String
+'"'           Literal.String
+'So, what does the famous hello world program look like, in Nit?' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t' Text
 'add_html'    Name
 '('           Punctuation
-'"<pre><tt><span class=\'normal\'>print </span><span class=\'string\'>\'Hello, World!\'</span></tt></pre>"' Literal.String
+'"'           Literal.String
+"<pre><tt><span class='normal'>print </span><span class='string'>'Hello, World!'</span></tt></pre>" Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\n\t\t\t\t\t' Text
 'add'         Name
 '('           Punctuation
-'"h1"'        Literal.String
+'"'           Literal.String
+'h1'          Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'text'        Name
 '('           Punctuation
-'"# Feature Highlights"' Literal.String
+'"'           Literal.String
+'# Feature Highlights' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t' Text
 'add'         Name
 '('           Punctuation
-'"h2"'        Literal.String
+'"'           Literal.String
+'h2'          Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'text'        Name
 '('           Punctuation
-'"Usability"' Literal.String
+'"'           Literal.String
+'Usability'   Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t' Text
 'add'         Name
 '('           Punctuation
-'"p"'         Literal.String
+'"'           Literal.String
+'p'           Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'text'        Name
 '('           Punctuation
-'"Nit\'s goal is to be usable by real programmers for real projects"' Literal.String
+'"'           Literal.String
+"Nit's goal is to be usable by real programmers for real projects" Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\n\t\t\t\t\t' Text
 'open'        Name
 '('           Punctuation
-'"ul"'        Literal.String
+'"'           Literal.String
+'ul'          Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t\t' Text
 'open'        Name
 '('           Punctuation
-'"li"'        Literal.String
+'"'           Literal.String
+'li'          Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t\t' Text
 'add'         Name
 '('           Punctuation
-'"a"'         Literal.String
+'"'           Literal.String
+'a'           Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'attr'        Name
 '('           Punctuation
-'"href"'      Literal.String
+'"'           Literal.String
+'href'        Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
-'"http://en.wikipedia.org/wiki/KISS_principle"' Literal.String
+'"'           Literal.String
+'http://en.wikipedia.org/wiki/KISS_principle' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'text'        Name
 '('           Punctuation
-'"KISS principle"' Literal.String
+'"'           Literal.String
+'KISS principle' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t\t' Text
 'close'       Name
 '('           Punctuation
-'"li"'        Literal.String
+'"'           Literal.String
+'li'          Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t\t' Text
 'add'         Name
 '('           Punctuation
-'"li"'        Literal.String
+'"'           Literal.String
+'li'          Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'text'        Name
 '('           Punctuation
-'"Script-like language without verbosity nor cryptic statements"' Literal.String
+'"'           Literal.String
+'Script-like language without verbosity nor cryptic statements' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t\t' Text
 'add'         Name
 '('           Punctuation
-'"li"'        Literal.String
+'"'           Literal.String
+'li'          Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'text'        Name
 '('           Punctuation
-'"Painless static types: static typing should help programmers"' Literal.String
+'"'           Literal.String
+'Painless static types: static typing should help programmers' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t\t' Text
 'add'         Name
 '('           Punctuation
-'"li"'        Literal.String
+'"'           Literal.String
+'li'          Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'text'        Name
 '('           Punctuation
-'"Efficient development, efficient execution, efficient evolution."' Literal.String
+'"'           Literal.String
+'Efficient development, efficient execution, efficient evolution.' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t' Text
 'close'       Name
 '('           Punctuation
-'"ul"'        Literal.String
+'"'           Literal.String
+'ul'          Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\n\t\t\t\t\t' Text
 'add'         Name
 '('           Punctuation
-'"h2"'        Literal.String
+'"'           Literal.String
+'h2'          Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'text'        Name
 '('           Punctuation
-'"Robustness"' Literal.String
+'"'           Literal.String
+'Robustness'  Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t' Text
 'add'         Name
 '('           Punctuation
-'"p"'         Literal.String
+'"'           Literal.String
+'p'           Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'text'        Name
 '('           Punctuation
-'"Nit will help you to write bug-free programs"' Literal.String
+'"'           Literal.String
+'Nit will help you to write bug-free programs' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\n\t\t\t\t\t' Text
 'open'        Name
 '('           Punctuation
-'"ul"'        Literal.String
+'"'           Literal.String
+'ul'          Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t\t' Text
 'add'         Name
 '('           Punctuation
-'"li"'        Literal.String
+'"'           Literal.String
+'li'          Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'text'        Name
 '('           Punctuation
-'"Strong static typing"' Literal.String
+'"'           Literal.String
+'Strong static typing' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t\t' Text
 'add'         Name
 '('           Punctuation
-'"li"'        Literal.String
+'"'           Literal.String
+'li'          Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'text'        Name
 '('           Punctuation
-'"No more NullPointerException"' Literal.String
+'"'           Literal.String
+'No more NullPointerException' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t' Text
 'close'       Name
 '('           Punctuation
-'"ul"'        Literal.String
+'"'           Literal.String
+'ul'          Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\n\t\t\t\t\t' Text
 'add'         Name
 '('           Punctuation
-'"h2"'        Literal.String
+'"'           Literal.String
+'h2'          Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'text'        Name
 '('           Punctuation
-'"Object-Oriented"' Literal.String
+'"'           Literal.String
+'Object-Oriented' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t' Text
 'add'         Name
 '('           Punctuation
-'"p"'         Literal.String
+'"'           Literal.String
+'p'           Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'text'        Name
 '('           Punctuation
-'"Nit\'s guideline is to follow the most powerful OO principles"' Literal.String
+'"'           Literal.String
+"Nit's guideline is to follow the most powerful OO principles" Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\n\t\t\t\t\t' Text
 'open'        Name
 '('           Punctuation
-'"ul"'        Literal.String
+'"'           Literal.String
+'ul'          Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t\t' Text
 'open'        Name
 '('           Punctuation
-'"li"'        Literal.String
+'"'           Literal.String
+'li'          Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t\t' Text
 'add'         Name
 '('           Punctuation
-'"a"'         Literal.String
+'"'           Literal.String
+'a'           Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'attr'        Name
 '('           Punctuation
-'"href"'      Literal.String
+'"'           Literal.String
+'href'        Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
-'"./everything_is_an_object/"' Literal.String
+'"'           Literal.String
+'./everything_is_an_object/' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'text'        Name
 '('           Punctuation
-'"Everything is an object"' Literal.String
+'"'           Literal.String
+'Everything is an object' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t\t' Text
 'close'       Name
 '('           Punctuation
-'"li"'        Literal.String
+'"'           Literal.String
+'li'          Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t\t' Text
 'open'        Name
 '('           Punctuation
-'"li"'        Literal.String
+'"'           Literal.String
+'li'          Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t\t' Text
 'add'         Name
 '('           Punctuation
-'"a"'         Literal.String
+'"'           Literal.String
+'a'           Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'attr'        Name
 '('           Punctuation
-'"href"'      Literal.String
+'"'           Literal.String
+'href'        Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
-'"./multiple_inheritance/"' Literal.String
+'"'           Literal.String
+'./multiple_inheritance/' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'text'        Name
 '('           Punctuation
-'"Multiple inheritance"' Literal.String
+'"'           Literal.String
+'Multiple inheritance' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t\t' Text
 'close'       Name
 '('           Punctuation
-'"li"'        Literal.String
+'"'           Literal.String
+'li'          Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t\t' Text
 'open'        Name
 '('           Punctuation
-'"li"'        Literal.String
+'"'           Literal.String
+'li'          Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t\t' Text
 'add'         Name
 '('           Punctuation
-'"a"'         Literal.String
+'"'           Literal.String
+'a'           Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'attr'        Name
 '('           Punctuation
-'"href"'      Literal.String
+'"'           Literal.String
+'href'        Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
-'"./refinement/"' Literal.String
+'"'           Literal.String
+'./refinement/' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'text'        Name
 '('           Punctuation
-'"Open classes"' Literal.String
+'"'           Literal.String
+'Open classes' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t\t' Text
 'close'       Name
 '('           Punctuation
-'"li"'        Literal.String
+'"'           Literal.String
+'li'          Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t\t' Text
 'open'        Name
 '('           Punctuation
-'"li"'        Literal.String
+'"'           Literal.String
+'li'          Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t\t' Text
 'add'         Name
 '('           Punctuation
-'"a"'         Literal.String
+'"'           Literal.String
+'a'           Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'attr'        Name
 '('           Punctuation
-'"href"'      Literal.String
+'"'           Literal.String
+'href'        Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
-'"./virtual_types/"' Literal.String
+'"'           Literal.String
+'./virtual_types/' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'text'        Name
 '('           Punctuation
-'"Virtual types"' Literal.String
+'"'           Literal.String
+'Virtual types' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t\t' Text
 'close'       Name
 '('           Punctuation
-'"li"'        Literal.String
+'"'           Literal.String
+'li'          Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t' Text
 'close'       Name
 '('           Punctuation
-'"ul"'        Literal.String
+'"'           Literal.String
+'ul'          Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\n\n\t\t\t\t\t' Text
 'add'         Name
 '('           Punctuation
-'"h1"'        Literal.String
+'"'           Literal.String
+'h1'          Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'text'        Name
 '('           Punctuation
-'"# Getting Started"' Literal.String
+'"'           Literal.String
+'# Getting Started' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t' Text
 'add'         Name
 '('           Punctuation
-'"p"'         Literal.String
+'"'           Literal.String
+'p'           Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'text'        Name
 '('           Punctuation
-'"Get Nit from its Git repository:"' Literal.String
+'"'           Literal.String
+'Get Nit from its Git repository:' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\n\t\t\t\t\t' Text
 'add_html'    Name
 '('           Punctuation
-'"<pre><code>$ git clone http://nitlanguage.org/nit.git</code></pre>"' Literal.String
+'"'           Literal.String
+'<pre><code>$ git clone http://nitlanguage.org/nit.git</code></pre>' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t' Text
 'add'         Name
 '('           Punctuation
-'"p"'         Literal.String
+'"'           Literal.String
+'p'           Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'text'        Name
 '('           Punctuation
-'"Build the compiler (may be long):"' Literal.String
+'"'           Literal.String
+'Build the compiler (may be long):' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t' Text
 'add_html'    Name
 '('           Punctuation
-'"<pre><code>$ cd nit\\n"' Literal.String
+'"'           Literal.String
+'<pre><code>$ cd nit' Literal.String
+'\\n'         Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t' Text
 'add_html'    Name
 '('           Punctuation
-'"$ make</code></pre>"' Literal.String
+'"'           Literal.String
+'$ make</code></pre>' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t' Text
 'add'         Name
 '('           Punctuation
-'"p"'         Literal.String
+'"'           Literal.String
+'p'           Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'text'        Name
 '('           Punctuation
-'"Compile a program:"' Literal.String
+'"'           Literal.String
+'Compile a program:' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t' Text
 'add_html'    Name
 '('           Punctuation
-'"<pre><code>$ bin/nitc examples/hello_world.nit</code></pre>"' Literal.String
+'"'           Literal.String
+'<pre><code>$ bin/nitc examples/hello_world.nit</code></pre>' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t' Text
 'add'         Name
 '('           Punctuation
-'"p"'         Literal.String
+'"'           Literal.String
+'p'           Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
 'text'        Name
 '('           Punctuation
-'"Execute the program:"' Literal.String
+'"'           Literal.String
+'Execute the program:' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t\t' Text
 'add_html'    Name
 '('           Punctuation
-'"<pre><code>$ ./hello_world</code></pre>"' Literal.String
+'"'           Literal.String
+'<pre><code>$ ./hello_world</code></pre>' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t\t'  Text
 'close'       Name
 '('           Punctuation
-'"section"'   Literal.String
+'"'           Literal.String
+'section'     Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t\t'    Text
 'close'       Name
 '('           Punctuation
-'"div"'       Literal.String
+'"'           Literal.String
+'div'         Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t'      Text
 'close'       Name
 '('           Punctuation
-'"article"'   Literal.String
+'"'           Literal.String
+'article'     Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t'        Text
 'end'         Keyword
@@ -9362,7 +10030,9 @@
 '.'           Punctuation
 'write_to_file' Name
 '('           Punctuation
-'"nit.html"'  Literal.String
+'"'           Literal.String
+'nit.html'    Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n'          Text
 
@@ -9885,13 +10555,17 @@
 
 'if'          Keyword
 ' '           Text
-'"NIT_TESTING"' Literal.String
+'"'           Literal.String
+'NIT_TESTING' Literal.String
+'"'           Literal.String
 '.'           Punctuation
 'environ'     Name
 ' '           Text
 '=='          Operator
 ' '           Text
-'"true"'      Literal.String
+'"'           Literal.String
+'true'        Literal.String
+'"'           Literal.String
 ' '           Text
 'then'        Keyword
 ' '           Text
@@ -9997,7 +10671,9 @@
 ' '           Text
 'print'       Name
 ' '           Text
-'"x11 fail"'  Literal.String
+'"'           Literal.String
+'x11 fail'    Literal.String
+'"'           Literal.String
 '\n\n'        Text
 
 '#'           Comment.Single
@@ -10033,7 +10709,9 @@
 ' '           Text
 'print'       Name
 ' '           Text
-'"EGL display is not valid"' Literal.String
+'"'           Literal.String
+'EGL display is not valid' Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'egl_display' Name
@@ -10043,48 +10721,64 @@
 
 'print'       Name
 ' '           Text
-'"EGL version: {' Literal.String
+'"'           Literal.String
+'EGL version: ' Literal.String
+'{'           Literal.String
 'egl_display' Name
 '.'           Punctuation
 'version'     Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
-'"EGL vendor: {' Literal.String
+'"'           Literal.String
+'EGL vendor: ' Literal.String
+'{'           Literal.String
 'egl_display' Name
 '.'           Punctuation
 'vendor'      Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
-'"EGL extensions: {' Literal.String
+'"'           Literal.String
+'EGL extensions: ' Literal.String
+'{'           Literal.String
 'egl_display' Name
 '.'           Punctuation
 'extensions'  Name
 '.'           Punctuation
 'join'        Name
 '('           Punctuation
-'", "'        Literal.String
+'"'           Literal.String
+', '          Literal.String
+'"'           Literal.String
 ')'           Punctuation
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
-'"EGL client APIs: {' Literal.String
+'"'           Literal.String
+'EGL client APIs: ' Literal.String
+'{'           Literal.String
 'egl_display' Name
 '.'           Punctuation
 'client_apis' Name
 '.'           Punctuation
 'join'        Name
 '('           Punctuation
-'", "'        Literal.String
+'"'           Literal.String
+', '          Literal.String
+'"'           Literal.String
 ')'           Punctuation
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\n'        Text
 
 'assert'      Keyword
@@ -10186,11 +10880,14 @@
 ' '           Text
 'print'       Name
 ' '           Text
-'"choosing config failed: {' Literal.String
+'"'           Literal.String
+'choosing config failed: ' Literal.String
+'{'           Literal.String
 'egl_display' Name
 '.'           Punctuation
 'error'       Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'assert'      Keyword
@@ -10205,16 +10902,21 @@
 ' '           Text
 'print'       Name
 ' '           Text
-'"no EGL config"' Literal.String
+'"'           Literal.String
+'no EGL config' Literal.String
+'"'           Literal.String
 '\n\n'        Text
 
 'print'       Name
 ' '           Text
-'"{'          Literal.String
+'"'           Literal.String
+'{'           Literal.String
 'configs'     Name
 '.'           Punctuation
 'length'      Name
-'} EGL configs available"' Literal.String
+'}'           Literal.String
+' EGL configs available' Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'for'         Keyword
@@ -10242,55 +10944,77 @@
 '\n\t'        Text
 'print'       Name
 ' '           Text
-'"* caveats: {' Literal.String
+'"'           Literal.String
+'* caveats: ' Literal.String
+'{'           Literal.String
 'attribs'     Name
 '.'           Punctuation
 'caveat'      Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\t'        Text
 'print'       Name
 ' '           Text
-'"  conformant to: {' Literal.String
+'"'           Literal.String
+'  conformant to: ' Literal.String
+'{'           Literal.String
 'attribs'     Name
 '.'           Punctuation
 'conformant'  Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\t'        Text
 'print'       Name
 ' '           Text
-'"  size of RGBA: {' Literal.String
+'"'           Literal.String
+'  size of RGBA: ' Literal.String
+'{'           Literal.String
 'attribs'     Name
 '.'           Punctuation
 'red_size'    Name
-'} {'         Literal.String
+'}'           Literal.String
+' '           Literal.String
+'{'           Literal.String
 'attribs'     Name
 '.'           Punctuation
 'green_size'  Name
-'} {'         Literal.String
+'}'           Literal.String
+' '           Literal.String
+'{'           Literal.String
 'attribs'     Name
 '.'           Punctuation
 'blue_size'   Name
-'} {'         Literal.String
+'}'           Literal.String
+' '           Literal.String
+'{'           Literal.String
 'attribs'     Name
 '.'           Punctuation
 'alpha_size'  Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\t'        Text
 'print'       Name
 ' '           Text
-'"  buffer, depth, stencil: {' Literal.String
+'"'           Literal.String
+'  buffer, depth, stencil: ' Literal.String
+'{'           Literal.String
 'attribs'     Name
 '.'           Punctuation
 'buffer_size' Name
-'} {'         Literal.String
+'}'           Literal.String
+' '           Literal.String
+'{'           Literal.String
 'attribs'     Name
 '.'           Punctuation
 'depth_size'  Name
-'} {'         Literal.String
+'}'           Literal.String
+' '           Literal.String
+'{'           Literal.String
 'attribs'     Name
 '.'           Punctuation
 'stencil_size' Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'end'         Keyword
@@ -10454,16 +11178,22 @@
 
 'print'       Name
 ' '           Text
-'"Width: {'   Literal.String
+'"'           Literal.String
+'Width: '     Literal.String
+'{'           Literal.String
 'width'       Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
-'"Height: {'  Literal.String
+'"'           Literal.String
+'Height: '    Literal.String
+'{'           Literal.String
 'height'      Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\n'        Text
 
 'assert'      Keyword
@@ -10474,11 +11204,14 @@
 ' '           Text
 'print'       Name
 ' '           Text
-'"eglBingAPI failed: {' Literal.String
+'"'           Literal.String
+'eglBingAPI failed: ' Literal.String
+'{'           Literal.String
 'egl_display' Name
 '.'           Punctuation
 'error'       Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\n'        Text
 
 '#'           Comment.Single
@@ -10492,9 +11225,12 @@
 
 'print'       Name
 ' '           Text
-'"Can compile shaders? {' Literal.String
+'"'           Literal.String
+'Can compile shaders? ' Literal.String
+'{'           Literal.String
 'gl_shader_compiler' Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'assert_no_gl_error' Name
@@ -10508,7 +11244,9 @@
 ' '           Text
 'print'       Name
 ' '           Text
-'"Cannot compile shaders"' Literal.String
+'"'           Literal.String
+'Cannot compile shaders' Literal.String
+'"'           Literal.String
 '\n\n'        Text
 
 '# gl program' Comment.Single
@@ -10544,11 +11282,16 @@
 '\n\t'        Text
 'print'       Name
 ' '           Text
-'"Program is not ok: {' Literal.String
+'"'           Literal.String
+'Program is not ok: ' Literal.String
+'{'           Literal.String
 'gl_error'    Name
 '.'           Punctuation
 'to_s'        Name
-'}\\nLog:"'   Literal.String
+'}'           Literal.String
+'\\n'         Literal.String
+'Log:'        Literal.String
+'"'           Literal.String
 '\n\t'        Text
 'print'       Name
 ' '           Text
@@ -10589,9 +11332,12 @@
 ' '           Text
 'print'       Name
 ' '           Text
-'"Vertex shader is not ok: {' Literal.String
+'"'           Literal.String
+'Vertex shader is not ok: ' Literal.String
+'{'           Literal.String
 'gl_error'    Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'vertex_shader' Name
@@ -10600,7 +11346,93 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'"""\nattribute vec4 vPosition;   \nvoid main()                 \n{                           \n  gl_Position = vPosition;  \n}                           """\nvertex_shader.compile\nassert vertex_shader.is_compiled else print "Vertex shader compilation failed with: {vertex_shader.info_log} {program.info_log}"\nassert_no_gl_error\n\n# fragment shader\nvar fragment_shader = new GLFragmentShader\nassert fragment_shader.is_ok else print "Fragment shader is not ok: {gl_error}"\nfragment_shader.source = """\nprecision mediump float;\nvoid main()\n{\n\tgl_FragColor = vec4(1.0, 0.0, 0.0, 1.0);\n}\n"""' Literal.String
+'"""'         Literal.String
+'\nattribute vec4 vPosition;   \nvoid main()                 \n' Literal.String
+
+'{'           Literal.String
+'                           \n  gl_Position = vPosition;  \n}                           ' Literal.String
+'"""'         Literal.String
+'\n'          Text
+
+'vertex_shader' Name
+'.'           Punctuation
+'compile'     Name
+'\n'          Text
+
+'assert'      Keyword
+' '           Text
+'vertex_shader' Name
+'.'           Punctuation
+'is_compiled' Name
+' '           Text
+'else'        Keyword
+' '           Text
+'print'       Name
+' '           Text
+'"'           Literal.String
+'Vertex shader compilation failed with: ' Literal.String
+'{'           Literal.String
+'vertex_shader' Name
+'.'           Punctuation
+'info_log'    Name
+'}'           Literal.String
+' '           Literal.String
+'{'           Literal.String
+'program'     Name
+'.'           Punctuation
+'info_log'    Name
+'}'           Literal.String
+'"'           Literal.String
+'\n'          Text
+
+'assert_no_gl_error' Name
+'\n\n'        Text
+
+'# fragment shader' Comment.Single
+'\n'          Text
+
+'var'         Keyword
+' '           Text
+'fragment_shader' Name
+' '           Text
+'='           Operator
+' '           Text
+'new'         Keyword
+' '           Text
+'GLFragmentShader' Name.Class
+'\n'          Text
+
+'assert'      Keyword
+' '           Text
+'fragment_shader' Name
+'.'           Punctuation
+'is_ok'       Name
+' '           Text
+'else'        Keyword
+' '           Text
+'print'       Name
+' '           Text
+'"'           Literal.String
+'Fragment shader is not ok: ' Literal.String
+'{'           Literal.String
+'gl_error'    Name
+'}'           Literal.String
+'"'           Literal.String
+'\n'          Text
+
+'fragment_shader' Name
+'.'           Punctuation
+'source'      Name
+' '           Text
+'='           Operator
+' '           Text
+'"""'         Literal.String
+'\nprecision mediump float;\nvoid main()\n' Literal.String
+
+'{'           Literal.String
+'\n\tgl_FragColor = vec4(1.0, 0.0, 0.0, 1.0);\n}\n' Literal.String
+
+'"""'         Literal.String
 '\n'          Text
 
 'fragment_shader' Name
@@ -10618,11 +11450,14 @@
 ' '           Text
 'print'       Name
 ' '           Text
-'"Fragment shader compilation failed with: {' Literal.String
+'"'           Literal.String
+'Fragment shader compilation failed with: ' Literal.String
+'{'           Literal.String
 'fragment_shader' Name
 '.'           Punctuation
 'info_log'    Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'assert_no_gl_error' Name
@@ -10649,7 +11484,9 @@
 '0'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text
-'"vPosition"' Literal.String
+'"'           Literal.String
+'vPosition'   Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n'          Text
 
@@ -10668,11 +11505,14 @@
 ' '           Text
 'print'       Name
 ' '           Text
-'"Linking failed: {' Literal.String
+'"'           Literal.String
+'Linking failed: ' Literal.String
+'{'           Literal.String
 'program'     Name
 '.'           Punctuation
 'info_log'    Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'assert_no_gl_error' Name
@@ -10775,7 +11615,9 @@
 '\n\t'        Text
 'printn'      Name
 ' '           Text
-'"."'         Literal.String
+'"'           Literal.String
+'.'           Literal.String
+'"'           Literal.String
 '\n\t'        Text
 'assert_no_gl_error' Name
 '\n\t'        Text
@@ -11296,7 +12138,9 @@
 '\n\t'        Text
 'print'       Name
 ' '           Text
-'"Usage : socket_client <host> <port>"' Literal.String
+'"'           Literal.String
+'Usage : socket_client <host> <port>' Literal.String
+'"'           Literal.String
 '\n\t'        Text
 'return'      Keyword
 '\n'          Text
@@ -11333,38 +12177,50 @@
 
 'print'       Name
 ' '           Text
-'"[HOST ADDRESS] : {' Literal.String
+'"'           Literal.String
+'[HOST ADDRESS] : ' Literal.String
+'{'           Literal.String
 's'           Name
 '.'           Punctuation
 'address'     Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
-'"[HOST] : {' Literal.String
+'"'           Literal.String
+'[HOST] : '   Literal.String
+'{'           Literal.String
 's'           Name
 '.'           Punctuation
 'host'        Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
-'"[PORT] : {' Literal.String
+'"'           Literal.String
+'[PORT] : '   Literal.String
+'{'           Literal.String
 's'           Name
 '.'           Punctuation
 'port'        Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'print'       Name
 ' '           Text
-'"Connecting ... {' Literal.String
+'"'           Literal.String
+'Connecting ... ' Literal.String
+'{'           Literal.String
 's'           Name
 '.'           Punctuation
 'connected'   Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n'          Text
 
 'if'          Keyword
@@ -11377,29 +12233,38 @@
 '\n\t'        Text
 'print'       Name
 ' '           Text
-'"Writing ... Hello server !"' Literal.String
+'"'           Literal.String
+'Writing ... Hello server !' Literal.String
+'"'           Literal.String
 '\n\t'        Text
 's'           Name
 '.'           Punctuation
 'write'       Name
 '('           Punctuation
-'"Hello server !"' Literal.String
+'"'           Literal.String
+'Hello server !' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t'        Text
 'print'       Name
 ' '           Text
-'"[Response from server] : {' Literal.String
+'"'           Literal.String
+'[Response from server] : ' Literal.String
+'{'           Literal.String
 's'           Name
 '.'           Punctuation
 'read'        Name
 '('           Punctuation
 '100'         Literal.Number.Integer
 ')'           Punctuation
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\t'        Text
 'print'       Name
 ' '           Text
-'"Closing ..."' Literal.String
+'"'           Literal.String
+'Closing ...' Literal.String
+'"'           Literal.String
 '\n\t'        Text
 's'           Name
 '.'           Punctuation
@@ -11477,7 +12342,9 @@
 '\n\t'        Text
 'print'       Name
 ' '           Text
-'"Usage : socket_server <port>"' Literal.String
+'"'           Literal.String
+'Usage : socket_server <port>' Literal.String
+'"'           Literal.String
 '\n\t'        Text
 'return'      Keyword
 '\n'          Text
@@ -11511,13 +12378,16 @@
 
 'print'       Name
 ' '           Text
-'"[PORT] : {' Literal.String
+'"'           Literal.String
+'[PORT] : '   Literal.String
+'{'           Literal.String
 'socket'      Name
 '.'           Punctuation
 'port'        Name
 '.'           Punctuation
 'to_s'        Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\n'        Text
 
 'var'         Keyword
@@ -11615,13 +12485,16 @@
 '\n\t\t'      Text
 'print'       Name
 ' '           Text
-'"Error occured in select {' Literal.String
+'"'           Literal.String
+'Error occured in select ' Literal.String
+'{'           Literal.String
 'sys'         Name
 '.'           Punctuation
 'errno'       Name
 '.'           Punctuation
 'strerror'    Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\t\t'      Text
 'break'       Keyword
 '\n\t'        Text
@@ -11652,41 +12525,56 @@
 '\n\t\t'      Text
 'print'       Name
 ' '           Text
-'"Accepting {' Literal.String
+'"'           Literal.String
+'Accepting '  Literal.String
+'{'           Literal.String
 'ns'          Name
 '.'           Punctuation
 'address'     Name
-'} ... "'     Literal.String
+'}'           Literal.String
+' ... '       Literal.String
+'"'           Literal.String
 '\n\t\t'      Text
 'print'       Name
 ' '           Text
-'"[Message from {' Literal.String
+'"'           Literal.String
+'[Message from ' Literal.String
+'{'           Literal.String
 'ns'          Name
 '.'           Punctuation
 'address'     Name
-'}] : {'      Literal.String
+'}'           Literal.String
+'] : '        Literal.String
+'{'           Literal.String
 'ns'          Name
 '.'           Punctuation
 'read'        Name
 '('           Punctuation
 '100'         Literal.Number.Integer
 ')'           Punctuation
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\t\t'      Text
 'ns'          Name
 '.'           Punctuation
 'write'       Name
 '('           Punctuation
-'"Goodbye client."' Literal.String
+'"'           Literal.String
+'Goodbye client.' Literal.String
+'"'           Literal.String
 ')'           Punctuation
 '\n\t\t'      Text
 'print'       Name
 ' '           Text
-'"Closing {'  Literal.String
+'"'           Literal.String
+'Closing '    Literal.String
+'{'           Literal.String
 'ns'          Name
 '.'           Punctuation
 'address'     Name
-'} ..."'      Literal.String
+'}'           Literal.String
+' ...'        Literal.String
+'"'           Literal.String
 '\n\t\t'      Text
 'ns'          Name
 '.'           Punctuation
@@ -11857,7 +12745,217 @@
 '\n\t\t'      Text
 'add'         Name
 ' '           Text
-'"""\nCOMPOSERS\n=========\n"""\n\t\tadd_all composers\n\t\tadd """\n\nDETAILS\n=======\n"""\n\t\tadd_all composer_details\n\tend\nend\n\n# A composer in the short list of composers\nclass TmplComposer\n\tsuper Template\n\n\t# Short name\n\tvar name: String\n\n\tinit(name: String) do self.name = name\n\n\tredef fun rendering do add "- {name}\\n"\nend\n\n# A composer in the detailled list of composers\nclass TmplComposerDetail\n\tsuper Template\n\n\tvar firstname: String\n\tvar lastname: String\n\tvar birth: Int\n\tvar death: Int\n\n\tinit(firstname, lastname: String, birth, death: Int) do\n\t\tself.firstname = firstname\n\t\tself.lastname = lastname\n\t\tself.birth = birth\n\t\tself.death = death\n\tend\n\n\tredef fun rendering do add """\n\nCOMPOSER: {{{firstname}}} {{{lastname}}}\nBIRTH...: {{{birth}}}\nDEATH...: {{{death}}}\n"""' Literal.String
+'"""'         Literal.String
+'\nCOMPOSERS\n=========\n' Literal.String
+
+'"""'         Literal.String
+'\n\t\t'      Text
+'add_all'     Name
+' '           Text
+'composers'   Name
+'\n\t\t'      Text
+'add'         Name
+' '           Text
+'"""'         Literal.String
+'\n\nDETAILS\n=======\n' Literal.String
+
+'"""'         Literal.String
+'\n\t\t'      Text
+'add_all'     Name
+' '           Text
+'composer_details' Name
+'\n\t'        Text
+'end'         Keyword
+'\n'          Text
+
+'end'         Keyword
+'\n\n'        Text
+
+'# A composer in the short list of composers' Comment.Single
+'\n'          Text
+
+'class'       Keyword
+' '           Text
+'TmplComposer' Name.Class
+'\n\t'        Text
+'super'       Keyword
+' '           Text
+'Template'    Name.Class
+'\n\n\t'      Text
+'# Short name' Comment.Single
+'\n\t'        Text
+'var'         Keyword
+' '           Text
+'name'        Name
+':'           Punctuation
+' '           Text
+'String'      Name.Class
+'\n\n\t'      Text
+'init'        Keyword
+'('           Punctuation
+'name'        Name
+':'           Punctuation
+' '           Text
+'String'      Name.Class
+')'           Punctuation
+' '           Text
+'do'          Keyword
+' '           Text
+'self'        Name
+'.'           Punctuation
+'name'        Name
+' '           Text
+'='           Operator
+' '           Text
+'name'        Name
+'\n\n\t'      Text
+'redef'       Keyword
+' '           Text
+'fun'         Keyword
+' '           Text
+'rendering'   Name
+' '           Text
+'do'          Keyword
+' '           Text
+'add'         Name
+' '           Text
+'"'           Literal.String
+'- '          Literal.String
+'{'           Literal.String
+'name'        Name
+'}'           Literal.String
+'\\n'         Literal.String
+'"'           Literal.String
+'\n'          Text
+
+'end'         Keyword
+'\n\n'        Text
+
+'# A composer in the detailled list of composers' Comment.Single
+'\n'          Text
+
+'class'       Keyword
+' '           Text
+'TmplComposerDetail' Name.Class
+'\n\t'        Text
+'super'       Keyword
+' '           Text
+'Template'    Name.Class
+'\n\n\t'      Text
+'var'         Keyword
+' '           Text
+'firstname'   Name
+':'           Punctuation
+' '           Text
+'String'      Name.Class
+'\n\t'        Text
+'var'         Keyword
+' '           Text
+'lastname'    Name
+':'           Punctuation
+' '           Text
+'String'      Name.Class
+'\n\t'        Text
+'var'         Keyword
+' '           Text
+'birth'       Name
+':'           Punctuation
+' '           Text
+'Int'         Name.Class
+'\n\t'        Text
+'var'         Keyword
+' '           Text
+'death'       Name
+':'           Punctuation
+' '           Text
+'Int'         Name.Class
+'\n\n\t'      Text
+'init'        Keyword
+'('           Punctuation
+'firstname'   Name
+','           Punctuation
+' '           Text
+'lastname'    Name
+':'           Punctuation
+' '           Text
+'String'      Name.Class
+','           Punctuation
+' '           Text
+'birth'       Name
+','           Punctuation
+' '           Text
+'death'       Name
+':'           Punctuation
+' '           Text
+'Int'         Name.Class
+')'           Punctuation
+' '           Text
+'do'          Keyword
+'\n\t\t'      Text
+'self'        Name
+'.'           Punctuation
+'firstname'   Name
+' '           Text
+'='           Operator
+' '           Text
+'firstname'   Name
+'\n\t\t'      Text
+'self'        Name
+'.'           Punctuation
+'lastname'    Name
+' '           Text
+'='           Operator
+' '           Text
+'lastname'    Name
+'\n\t\t'      Text
+'self'        Name
+'.'           Punctuation
+'birth'       Name
+' '           Text
+'='           Operator
+' '           Text
+'birth'       Name
+'\n\t\t'      Text
+'self'        Name
+'.'           Punctuation
+'death'       Name
+' '           Text
+'='           Operator
+' '           Text
+'death'       Name
+'\n\t'        Text
+'end'         Keyword
+'\n\n\t'      Text
+'redef'       Keyword
+' '           Text
+'fun'         Keyword
+' '           Text
+'rendering'   Name
+' '           Text
+'do'          Keyword
+' '           Text
+'add'         Name
+' '           Text
+'"""'         Literal.String
+'\n\nCOMPOSER: ' Literal.String
+'{{{'         Literal.String
+'firstname'   Name
+'}}}'         Literal.String
+' '           Literal.String
+'{{{'         Literal.String
+'lastname'    Name
+'}}}'         Literal.String
+'\nBIRTH...: ' Literal.String
+'{{{'         Literal.String
+'birth'       Name
+'}}}'         Literal.String
+'\nDEATH...: ' Literal.String
+'{{{'         Literal.String
+'death'       Name
+'}}}'         Literal.String
+'\n'          Literal.String
+
+'"""'         Literal.String
 '\n\n'        Text
 
 'end'         Keyword
@@ -11881,10 +12979,14 @@
 '.'           Punctuation
 'add_composer' Name
 '('           Punctuation
-'"Johann Sebastian"' Literal.String
+'"'           Literal.String
+'Johann Sebastian' Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
-'"Bach"'      Literal.String
+'"'           Literal.String
+'Bach'        Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
 '1685'        Literal.Number.Integer
@@ -11898,10 +13000,14 @@
 '.'           Punctuation
 'add_composer' Name
 '('           Punctuation
-'"George Frideric"' Literal.String
+'"'           Literal.String
+'George Frideric' Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
-'"Handel"'    Literal.String
+'"'           Literal.String
+'Handel'      Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
 '1685'        Literal.Number.Integer
@@ -11915,10 +13021,14 @@
 '.'           Punctuation
 'add_composer' Name
 '('           Punctuation
-'"Wolfgang Amadeus"' Literal.String
+'"'           Literal.String
+'Wolfgang Amadeus' Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
-'"Mozart"'    Literal.String
+'"'           Literal.String
+'Mozart'      Literal.String
+'"'           Literal.String
 ','           Punctuation
 ' '           Text
 '1756'        Literal.Number.Integer
@@ -12090,9 +13200,12 @@
 '\n\t\t'      Text
 'printn'      Name
 ' '           Text
-'"Received message : {' Literal.String
+'"'           Literal.String
+'Received message : ' Literal.String
+'{'           Literal.String
 'msg'         Name
-'}"'          Literal.String
+'}'           Literal.String
+'"'           Literal.String
 '\n\t\t'      Text
 'if'          Keyword
 ' '           Text
@@ -12100,7 +13213,9 @@
 ' '           Text
 '=='          Operator
 ' '           Text
-'"exit"'      Literal.String
+'"'           Literal.String
+'exit'        Literal.String
+'"'           Literal.String
 ' '           Text
 'then'        Keyword
 ' '           Text
@@ -12114,7 +13229,9 @@
 ' '           Text
 '=='          Operator
 ' '           Text
-'"disconnect"' Literal.String
+'"'           Literal.String
+'disconnect'  Literal.String
+'"'           Literal.String
 ' '           Text
 'then'        Keyword
 ' '           Text
@@ -12156,7 +13273,8 @@
 ' '           Text
 '!='          Operator
 ' '           Text
-'""'          Literal.String
+'"'           Literal.String
+'"'           Literal.String
 ' '           Text
 'then'        Keyword
 ' '           Text

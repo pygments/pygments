@@ -146,9 +146,12 @@ class SLexer(RegexLexer):
         # ],
         'string_squote': [
             (r'([^\'\\]|\\.)*\'', String, '#pop'),
+            # a string without its closing quote goes to the end of the text
+            (r'(?s)(?:[^\'\\]|\\(?:.|\Z))+', String),
         ],
         'string_dquote': [
             (r'([^"\\]|\\.)*"', String, '#pop'),
+            (r'(?s)(?:[^"\\]|\\(?:.|\Z))+', String),
         ],
     }
 
