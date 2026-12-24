@@ -194,16 +194,20 @@ class PhpLexer(RegexLexer):
                       Punctuation, Text, String)),
             (r'\s+', Text),
             (r'#\[', Punctuation, 'attribute'),
-            (r'#.*?\n', Comment.Single),
-            (r'//.*?\n', Comment.Single),
+            # a closing tag ends the comment as well
+            (r'(?:#|//)[^\n?]*(?:\?(?!>)[^\n?]*)*\n?', Comment.Single),
             # put the empty comment here, it is otherwise seen as
             # the start of a docstring
             (r'/\*\*/', Comment.Multiline),
-            (r'/\*\*.*?\*/', String.Doc),
-            (r'/\*.*?\*/', Comment.Multiline),
+            # a comment without an end extends to the end of the text
+            (r'/\*\*.*?(?:\*/|\Z)', String.Doc),
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
             (r'(->|::)(\s*)(' + _ident_nons + ')',
              bygroups(Operator, Text, Name.Attribute)),
-            (r'[~!%^&*+=|:.<>/@-]+', Operator),
+            # stop before a comment or a heredoc
+            (r'[~!%^&*+=|:.<>/@-]'
+             r'(?:(?!//|/\*|<<<[\'"]?(?:[_a-z]|[^\x00-\x7f]))[~!%^&*+=|:.<>/@-])*',
+             Operator),
             (r'\?', Operator),  # don't add to the charclass above!
             (r'[\[\]{}();,]+', Punctuation),
             (r'(new)(\s+)(class)\b', bygroups(Keyword, Text, Keyword)),
