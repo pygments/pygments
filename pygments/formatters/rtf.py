@@ -10,7 +10,7 @@
 
 from collections import OrderedDict
 from pygments.formatter import Formatter
-from pygments.style import _ansimap
+from pygments.style import hex_color
 from pygments.util import get_bool_opt, get_int_opt, get_list_opt, surrogatepair
 
 
@@ -125,9 +125,10 @@ class RtfFormatter(Formatter):
         self.linenostep = abs(get_int_opt(options, 'linenostep', 1))
         self.hl_linenostart = get_bool_opt(options, 'hl_linenostart', False)
 
-        self.hl_color = options.get('hl_color', '')
-        if not self.hl_color:
-            self.hl_color = self.style.highlight_color
+        # the RTF color table can only hold RGB colors
+        global_colors = self.style.global_colors()
+        self.hl_color = (hex_color(options.get('hl_color'))
+                         or global_colors.highlight_color or '#ffffcc')
 
         self.hl_lines = []
         for lineno in get_list_opt(options, 'hl_lines', []):
@@ -139,17 +140,14 @@ class RtfFormatter(Formatter):
             except ValueError:
                 pass
 
-        self.lineno_color = options.get('lineno_color', '')
-        if not self.lineno_color:
-            if  self.style.line_number_color == 'inherit':
-                # style color is the css value 'inherit'
-                # default to ansi bright-black
-                self.lineno_color = _ansimap['ansibrightblack']
-            else:
-                # style color is assumed to be a hex triplet as other
-                # colors in pygments/style.py
-                self.lineno_color = self.style.line_number_color
+        # the style color can be the css value 'inherit'; default to ansi
+        # bright-black
+        self.lineno_color = (hex_color(options.get('lineno_color'))
+                             or global_colors.line_number_color
+                             or hex_color('ansibrightblack'))
 
+        self.styles = dict(self.style.iter_styles())
+        self._start_cache = {}
         self.color_mapping = self._create_color_mapping()
 
     def _escape(self, text):
@@ -216,23 +214,45 @@ class RtfFormatter(Formatter):
         the RTF color table.
         """
         color_mapping = OrderedDict()
-        offset = 1
+
+        def add(color):
+            # a color that is used for several purposes has one entry
+            color_mapping.setdefault(color, len(color_mapping) + 1)
 
         if self.linenos:
-            color_mapping[self.lineno_color] = offset
-            offset += 1
+            add(self.lineno_color)
 
         if self.hl_lines:
-            color_mapping[self.hl_color] = offset
-            offset += 1
+            add(self.hl_color)
 
-        for _, style in self.style:
-            for color in style['color'], style['bgcolor'], style['border']:
-                if color and color not in color_mapping:
-                    color_mapping[color] = offset
-                    offset += 1
+        for style in self.styles.values():
+            for color in style.color, style.bgcolor, style.border:
+                if color:
+                    add(color)
 
         return color_mapping
+
+    def _token_start(self, ttype):
+        """
+        Return the control words that open the group for a token of the
+        given type.
+        """
+        style = self.style.token_style(ttype)
+        buf = []
+        if style.bgcolor:
+            buf.append('\\cb%d' % self.color_mapping[style.bgcolor])
+        if style.color:
+            buf.append('\\cf%d' % self.color_mapping[style.color])
+        if style.bold:
+            buf.append('\\b')
+        if style.italic:
+            buf.append('\\i')
+        if style.underline:
+            buf.append('\\ul')
+        if style.border:
+            buf.append('\\chbrdr\\chcfpat%d' %
+                       self.color_mapping[style.border])
+        return ''.join(buf)
 
     @property
     def _lineno_template(self):
@@ -310,24 +330,9 @@ class RtfFormatter(Formatter):
                     lineno_str = "".rjust(linenos_width)
                 outfile.write(self._lineno_template % lineno_str)
 
-            while not self.style.styles_token(ttype) and ttype.parent:
-                ttype = ttype.parent
-            style = self.style.style_for_token(ttype)
-            buf = []
-            if style['bgcolor']:
-                buf.append('\\cb%d' % self.color_mapping[style['bgcolor']])
-            if style['color']:
-                buf.append('\\cf%d' % self.color_mapping[style['color']])
-            if style['bold']:
-                buf.append('\\b')
-            if style['italic']:
-                buf.append('\\i')
-            if style['underline']:
-                buf.append('\\ul')
-            if style['border']:
-                buf.append('\\chbrdr\\chcfpat%d' %
-                           self.color_mapping[style['border']])
-            start = ''.join(buf)
+            start = self._start_cache.get(ttype)
+            if start is None:
+                start = self._start_cache[ttype] = self._token_start(ttype)
             if start:
                 outfile.write(f'{{{start} ')
             outfile.write(self._escape_text(value))

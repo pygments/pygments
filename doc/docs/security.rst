@@ -15,15 +15,20 @@ backtracking", but other bugs like incorrect matchers can also
 cause similar problems, and there is no way to find them in an automated fashion
 (short of solving the halting problem.) Pygments has extensive unit tests, 
 automated randomized testing, and is also tested by `OSS-Fuzz <https://github.com/google/oss-fuzz/tree/master/projects/pygments>`_, 
-but we will never be able to eliminate all bugs in this area.
+but we will never be able to eliminate all bugs in this area. In particular,
+quadratic time complexity when highlighting specially crafted inputs is hard
+to avoid because we try to provide good error recovery behavior for legitimate,
+but slightly incorrect, inputs.
 
 Our recommendations are:
 
 * Ensure that the Pygments process is *terminated* after a reasonably short
   timeout. In general Pygments should take seconds at most for reasonably-sized
   input.
-* *Limit* the number of concurrent Pygments processes to avoid oversubscription
+* Limit the number of concurrent Pygments processes to avoid oversubscription
   of resources.
+* Limit the size of the input, which also bounds the running time of the
+  cases that are super-linear in it.
 
 The Pygments authors will treat any bug resulting in long processing times with
 high priority -- it's one of those things that will be fixed in a patch release.
@@ -31,7 +36,7 @@ When reporting a bug where you suspect super-linear execution times, please make
 sure to attach an input to reproduce it.
 
 `pip-audit`, CVEs, and GitHub security advisories
-===============================================
+=================================================
 
 We've seen various CVEs and security advisories filed against Pygments ignoring
 the guideline above. Typically, they'll report a ReDoS (remote

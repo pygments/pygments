@@ -80,12 +80,13 @@ class WatLexer(RegexLexer):
             (words(builtins), Name.Builtin, 'arguments'),
             (words(['i32', 'i64', 'f32', 'f64']), Keyword.Type),
             (r'\$[A-Za-z0-9!#$%&\'*+./:<=>?@\\^_`|~-]+', Name.Variable), # yes, all of the are valid in identifiers
-            (r';;.*?$', Comment.Single),
+            (r';;[^\n]*$', Comment.Single),
             (r'\(;', Comment.Multiline, 'nesting_comment'),
-            (r'[+-]?0x[\dA-Fa-f](_?[\dA-Fa-f])*(.([\dA-Fa-f](_?[\dA-Fa-f])*)?)?([pP][+-]?[\dA-Fa-f](_?[\dA-Fa-f])*)?', Number.Float),
-            (r'[+-]?\d.\d(_?\d)*[eE][+-]?\d(_?\d)*', Number.Float),
-            (r'[+-]?\d.\d(_?\d)*', Number.Float),
-            (r'[+-]?\d.[eE][+-]?\d(_?\d)*', Number.Float),
+            # a hex float needs a fraction or an exponent, else it is a Hex integer
+            (r'[+-]?0x[\dA-Fa-f](_?[\dA-Fa-f])*(\.([\dA-Fa-f](_?[\dA-Fa-f])*)?([pP][+-]?[\dA-Fa-f](_?[\dA-Fa-f])*)?|[pP][+-]?[\dA-Fa-f](_?[\dA-Fa-f])*)', Number.Float),
+            (r'[+-]?\d(_?\d)*\.\d(_?\d)*[eE][+-]?\d(_?\d)*', Number.Float),
+            (r'[+-]?\d(_?\d)*\.\d(_?\d)*', Number.Float),
+            (r'[+-]?\d(_?\d)*\.[eE][+-]?\d(_?\d)*', Number.Float),
             (r'[+-]?(inf|nan:0x[\dA-Fa-f](_?[\dA-Fa-f])*|nan)', Number.Float),
             (r'[+-]?0x[\dA-Fa-f](_?[\dA-Fa-f])*', Number.Hex),
             (r'[+-]?\d(_?\d)*', Number.Integer),

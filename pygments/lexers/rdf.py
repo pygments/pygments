@@ -12,7 +12,7 @@ import re
 
 from pygments.lexer import RegexLexer, bygroups, default
 from pygments.token import Keyword, Punctuation, String, Number, Operator, \
-    Generic, Whitespace, Name, Literal, Comment, Text
+    Generic, Whitespace, Name, Literal, Comment, Text, Error
 
 __all__ = ['SparqlLexer', 'TurtleLexer', 'ShExCLexer']
 
@@ -110,7 +110,7 @@ class SparqlLexer(RegexLexer):
             #  # variables ::
             ('[?$]' + VARNAME, Name.Variable),
             # prefixed names ::
-            (r'(' + PN_PREFIX + r')?(\:)(' + PN_LOCAL + r')?',
+            (r'(' + PN_PREFIX + r')?(:)(' + PN_LOCAL + r')?',
              bygroups(Name.Namespace, Punctuation, Name.Tag)),
             # function names ::
             (r'(?i)(str|lang|langmatches|datatype|bound|iri|uri|bnode|rand|abs|'
@@ -122,7 +122,7 @@ class SparqlLexer(RegexLexer):
              r'count|sum|min|max|avg|sample|group_concat|separator)\b',
              Name.Function),
             # boolean literals ::
-            (r'(true|false)', Keyword.Constant),
+            (r'true|false', Keyword.Constant),
             # double literals ::
             (r'[+\-]?(\d+\.\d*' + EXPONENT + r'|\.?\d+' + EXPONENT + ')', Number.Float),
             # decimal literals ::
@@ -130,7 +130,7 @@ class SparqlLexer(RegexLexer):
             # integer literals ::
             (r'[+\-]?\d+', Number.Integer),
             # operators ::
-            (r'(\|\||&&|=|\*|\-|\+|/|!=|<=|>=|!|<|>)', Operator),
+            (r'\|\||&&|=|\*|\-|\+|/|!=|<=|>=|!|<|>', Operator),
             # punctuation characters ::
             (r'[(){}.;,:^\[\]]', Punctuation),
             # line comments ::
@@ -140,6 +140,10 @@ class SparqlLexer(RegexLexer):
             (r'"', String, 'single-double-quoted-string'),
             (r"'''", String, 'triple-single-quoted-string'),
             (r"'", String, 'single-single-quoted-string'),
+            # A name that the rules above did not accept: take all of it at
+            # once, since the prefixed name rule scans the whole run each time
+            # it fails.
+            (PN_PREFIX, Error),
         ],
         'triple-double-quoted-string': [
             (r'"""', String, 'end-of-string'),
@@ -234,7 +238,7 @@ class TurtleLexer(RegexLexer):
                 PN_CHARS_GRP + ':]|' + PLX + '))?')
 
     patterns = {
-        'PNAME_NS': r'((?:[a-zA-Z][\w-]*)?\:)',  # Simplified character range
+        'PNAME_NS': r'((?:[a-zA-Z][\w-]*)?:)',  # Simplified character range
         'IRIREF': r'(<[^<>"{}|^`\\\x00-\x20]*>)'
     }
 
@@ -257,7 +261,7 @@ class TurtleLexer(RegexLexer):
             (r'{IRIREF}'.format(**patterns), Name.Variable),
 
             # PrefixedName
-            (r'(' + PN_PREFIX + r')?(\:)(' + PN_LOCAL + r')?',
+            (r'(' + PN_PREFIX + r')?(:)(' + PN_LOCAL + r')?',
              bygroups(Name.Namespace, Punctuation, Name.Tag)),
 
             # BlankNodeLabel
@@ -277,6 +281,10 @@ class TurtleLexer(RegexLexer):
             (r'"', String, 'single-double-quoted-string'),
             (r"'''", String, 'triple-single-quoted-string'),
             (r"'", String, 'single-single-quoted-string'),
+            # A name that the rules above did not accept: take all of it at
+            # once, since the prefixed name rule scans the whole run each time
+            # it fails.
+            (PN_PREFIX, Error),
         ],
         'triple-double-quoted-string': [
             (r'"""', String, 'end-of-string'),
@@ -411,10 +419,10 @@ class ShExCLexer(RegexLexer):
             # blank nodes ::
             ('(' + BLANK_NODE_LABEL + ')', Name.Label),
             # prefixed names ::
-            (r'(' + PN_PREFIX + r')?(\:)(' + PN_LOCAL + ')?',
+            (r'(' + PN_PREFIX + r')?(:)(' + PN_LOCAL + ')?',
              bygroups(Name.Namespace, Punctuation, Name.Tag)),
             # boolean literals ::
-            (r'(true|false)', Keyword.Constant),
+            (r'true|false', Keyword.Constant),
             # double literals ::
             (r'[+\-]?(\d+\.\d*' + EXPONENT + r'|\.?\d+' + EXPONENT + ')', Number.Float),
             # decimal literals ::
@@ -434,6 +442,10 @@ class ShExCLexer(RegexLexer):
             (r'"', String, 'single-double-quoted-string'),
             (r"'''", String, 'triple-single-quoted-string'),
             (r"'", String, 'single-single-quoted-string'),
+            # A name that the rules above did not accept: take all of it at
+            # once, since the prefixed name rule scans the whole run each time
+            # it fails.
+            (PN_PREFIX, Error),
         ],
         'triple-double-quoted-string': [
             (r'"""', String, 'end-of-string'),

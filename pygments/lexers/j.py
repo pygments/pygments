@@ -93,13 +93,15 @@ class JLexer(RegexLexer):
             # Copula
             (r'=[.:]', Operator),
 
-            # Builtins
-            (r'[-=+*#$%@!~`^&";:.,<>{}\[\]\\|/?]', Operator),
+            # Builtins, including the primitives that are an operator
+            # followed by "." or ":" (``+.``, ``/:``, ``?.``) and the two
+            # three-character ones (``{::``, ``&.:``)
+            (r'\{::|&\.:|[-=+*#$%@!~`^&";:.,<>{}\[\]\\|/?][.:]?', Operator),
 
             # Short Keywords
             (r'[abCdDeEfHiIjLMoprtT]\.',  Keyword.Reserved),
-            (r'[aDiLpqsStux]\:', Keyword.Reserved),
-            (r'(_[0-9])\:', Keyword.Constant),
+            (r'[aDiLpqsStux]:', Keyword.Reserved),
+            (r'(_[0-9]):', Keyword.Constant),
 
             # Parens
             (r'\(', Punctuation, 'parentheses'),
@@ -109,7 +111,7 @@ class JLexer(RegexLexer):
         ],
 
         'comment': [
-            (r'[^)]', Comment.Multiline),
+            (r'[^)]+', Comment.Multiline),
             (r'^\)', Comment.Multiline, '#pop'),
             (r'[)]', Comment.Multiline),
         ],

@@ -14,9 +14,11 @@ from textwrap import dedent
 
 import pytest
 
+from pygments import highlight
+from pygments.cmdline import main
 from pygments.formatters import LatexFormatter
 from pygments.formatters.latex import LatexEmbeddedLexer
-from pygments.lexers import PythonLexer, PythonConsoleLexer
+from pygments.lexers import JavaLexer, PythonLexer, PythonConsoleLexer
 from pygments.token import Token
 
 TESTDIR = path.dirname(path.abspath(__file__))
@@ -107,6 +109,69 @@ def test_embedded_lexer():
     ]
 
 
+def test_embedded_lexer_escapeinstr():
+    # The Java lexer splits this string into several tokens, so the escape
+    # has to be found in the text and not per token.
+    src = r'x = "abc.|{\color{cyan}{cyan}}|.xyz";'
+
+    def escapes(**options):
+        lexer = LatexEmbeddedLexer('|', '|', JavaLexer(), **options)
+        tokens = list(lexer.get_tokens(src))
+        assert ''.join(v for _, v in tokens).replace('|', '') == src.replace('|', '') + '\n'
+        return [v for t, v in tokens if t is Token.Escape]
+
+    assert escapes() == []
+    assert escapes(escapeinstr=True) == [r'{\color{cyan}{cyan}}']
+
+
+@pytest.mark.parametrize('src, left, right, escapes, errors', [
+    # unmatched delimiters are kept, as errors
+    ('x = "a|b";', '|', '|', [], ['|']),
+    ('x = "a<b";', '<', '>', [], ['<']),
+    ('x = "a|b|c|d";', '|', '|', ['b'], ['|']),
+    # a closing delimiter alone is plain text, and a second opening one is
+    # part of the escape
+    ('x = "a>b";', '<', '>', [], []),
+    ('x = "a<b<c>d";', '<', '>', ['b<c'], []),
+    ('x = "a||b";', '|', '|', [''], []),
+    ('x = "|\\foo|";', '|', '|', ['\\foo'], []),
+    # delimiters pair up across strings, but not with those in comments
+    ('x = "a|b" + "c|d";', '|', '|', ['b" + "c'], []),
+    ('x = 1; // a|b\ny = "c|d|e";', '|', '|', ['d'], []),
+    ('x = """\nab|\\x|cd\nef\n""";', '|', '|', ['\\x'], []),
+])
+def test_embedded_lexer_escapeinstr_delimiters(src, left, right, escapes, errors):
+    tokens = list(LatexEmbeddedLexer(left, right, JavaLexer(), escapeinstr=True)
+                  .get_tokens(src))
+    assert [v for t, v in tokens if t is Token.Escape] == escapes
+    assert [v for t, v in tokens if t is Token.Error] == errors
+    # only the delimiters of the escapes are dropped
+    assert ''.join(left + v + right if t is Token.Escape else v
+                   for t, v in tokens) == src + '\n'
+
+    # without the option, nothing is touched
+    tokens = list(LatexEmbeddedLexer(left, right, JavaLexer()).get_tokens(src))
+    assert ''.join(v for _, v in tokens) == src + '\n'
+    assert all(t not in (Token.Escape, Token.Error) for t, _ in tokens)
+
+
+def test_escape_token_is_escaped_without_escapeinside():
+    # Token.Escape marks the verbatim LaTeX that LatexEmbeddedLexer produces.
+    # Without `escapeinside` it can only come from the highlighted file.
+    outfile = StringIO()
+    LatexFormatter(nowrap=True).format(
+        [(Token.Escape, '\\immediate\\write18{id}')], outfile)
+    assert '\\write18' not in outfile.getvalue()
+    assert r'\PYZbs{}write18' in outfile.getvalue()
+
+
+def test_escape_token_stays_verbatim_with_escapeinside():
+    outfile = StringIO()
+    LatexFormatter(nowrap=True, escapeinside='||').format(
+        [(Token.Escape, '$z^2$')], outfile)
+    assert '$z^2$' in outfile.getvalue()
+
+
 def test_embedded_lexer_inherits_options():
     # gh-2975: wrapping a lexer in LatexEmbeddedLexer (as the command line
     # does when `escapeinside` is set) must not override the wrapped lexer's
@@ -126,3 +191,23 @@ def test_embedded_lexer_inherits_options():
 
     # An option passed explicitly to the wrapper still takes precedence.
     assert LatexEmbeddedLexer('|', '|', inner, stripnl=True).stripnl is True
+
+
+def test_docclassoptions(tmp_path):
+    def highlight_py(**options):
+        return highlight('x = 1\n', PythonLexer(), LatexFormatter(**options))
+
+    assert r'\documentclass{article}' in highlight_py(full=True)
+    assert r'\documentclass[12pt,a4paper]{report}' in highlight_py(
+        full=True, docclass='report', docclassoptions='12pt,a4paper')
+    # only used for full documents
+    assert 'documentclass' not in highlight_py(docclassoptions='12pt')
+
+    # a comma-separated value needs -P, as -O splits on commas
+    source = tmp_path / 'example.py'
+    source.write_text('x = 1\n')
+    output = tmp_path / 'example.tex'
+    assert main(['pygmentize', '-l', 'python', '-f', 'latex', '-O', 'full=1',
+                 '-P', 'docclassoptions=12pt,a4paper', '-o', str(output),
+                 str(source)]) == 0
+    assert r'\documentclass[12pt,a4paper]{article}' in output.read_text()

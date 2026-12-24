@@ -1,0 +1,61 @@
+---input---
+\figures { <6\\ 5/ [_+]>4 <7! 3--> <6\+> }
+<< { c4 } \\ { e4 } >>
+
+---tokens---
+'\\figures'   Keyword
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'<'           Punctuation
+'6'           Literal.Number
+'\\\\'        Name.Builtin.Articulation
+' '           Text.Whitespace
+'5'           Literal.Number
+'/'           Name.Builtin.Articulation
+' '           Text.Whitespace
+'['           Punctuation
+'_'           Literal.Number
+'+'           Name.Builtin.Articulation
+']'           Punctuation
+'>'           Punctuation
+'4'           Literal.Number
+' '           Text.Whitespace
+'<'           Punctuation
+'7'           Literal.Number
+'!'           Name.Builtin.Articulation
+' '           Text.Whitespace
+'3'           Literal.Number
+'--'          Name.Builtin.Articulation
+'>'           Punctuation
+' '           Text.Whitespace
+'<'           Punctuation
+'6'           Literal.Number
+'\\+'         Name.Builtin.Articulation
+'>'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'<'           Punctuation
+'<'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'c'           Pitch
+'4'           Literal.Number
+' '           Text.Whitespace
+'}'           Punctuation
+' '           Text.Whitespace
+'\\\\'        Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'e'           Pitch
+'4'           Literal.Number
+' '           Text.Whitespace
+'}'           Punctuation
+' '           Text.Whitespace
+'>'           Punctuation
+'>'           Punctuation
+'\n'          Text.Whitespace

@@ -19,14 +19,12 @@ class CleanLexer(ExtendedRegexLexer):
     """
     Lexer for the general purpose, state-of-the-art, pure and lazy functional
     programming language Clean.
-
-    .. versionadded: 2.2
     """
     name = 'Clean'
     url = 'http://clean.cs.ru.nl/Clean'
     aliases = ['clean']
     filenames = ['*.icl', '*.dcl']
-    version_added = ''
+    version_added = '2.2'
 
     keywords = (
         'case', 'ccall', 'class', 'code', 'code inline', 'derive', 'export',
@@ -65,7 +63,7 @@ class CleanLexer(ExtendedRegexLexer):
             (r'/\*\*', Comment.Special, 'comments.in'),
         ],
         'comments.in': [
-            (r'\*\/', Comment.Multiline, '#pop'),
+            (r'\*/', Comment.Multiline, '#pop'),
             (r'/\*', Comment.Multiline, '#push'),
             (r'[^*/]+', Comment.Multiline),
             (r'\*(?!/)', Comment.Multiline),
@@ -147,7 +145,7 @@ class CleanLexer(ExtendedRegexLexer):
             include('names'),
         ],
         'literals': [
-            (r'\'([^\'\\]|\\(x[\da-fA-F]+|\d+|.))\'', Literal.Char),
+            (r'\'([^\'\\]|\\(x[\da-fA-F]+|\d+|.))\'', String.Char),
             (r'[+~-]?0[0-7]+\b', Number.Oct),
             (r'[+~-]?\d+\.\d+(E[+-]?\d+)?', Number.Float),
             (r'[+~-]?\d+\b', Number.Integer),

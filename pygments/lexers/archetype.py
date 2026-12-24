@@ -15,7 +15,7 @@
 
 from pygments.lexer import RegexLexer, include, bygroups, using, default
 from pygments.token import Text, Comment, Name, Literal, Number, String, \
-    Punctuation, Keyword, Operator, Generic, Whitespace
+    Punctuation, Keyword, Operator, Generic, Whitespace, Error
 
 __all__ = ['OdinLexer', 'CadlLexer', 'AdlLexer']
 
@@ -155,6 +155,9 @@ class OdinLexer(AtomsLexer):
         ],
         'key': [
             include('values'),
+            # a word that is not a URI: take all of it at once, since the URI
+            # rule scans the whole word each time it fails
+            (r'[a-z][a-z0-9+.-]*', Error),
             (r'\]', Punctuation, '#pop'),
         ],
         'type_cast': [
@@ -163,7 +166,7 @@ class OdinLexer(AtomsLexer):
         ],
         'root': [
             include('whitespace'),
-            (r'([Tt]rue|[Ff]alse)', Literal),
+            (r'[Tt]rue|[Ff]alse', Literal),
             include('values'),
             # x-ref path
             (r'/', Punctuation, 'path'),
@@ -208,10 +211,9 @@ class CadlLexer(AtomsLexer):
             (r'(not)\W', Operator),
             (r'(matches|is_in)\W', Operator),
             # is_in / not is_in char
-            ('(\u2208|\u2209)', Operator),
+            ('[\u2208\u2209]', Operator),
             # there_exists / not there_exists / for_all / and / or
-            ('(\u2203|\u2204|\u2200|\u2227|\u2228|\u22BB|\223C)',
-             Operator),
+            ('[\u2203\u2204\u2200\u2227\u2228\u22BB\u223C]', Operator),
             # regex in slot or as string constraint
             (r'(\{)(\s*)(/[^}]+/)(\s*)(\})',
              bygroups(Punctuation, Whitespace, String.Regex, Whitespace, Punctuation)),
@@ -234,7 +236,7 @@ class CadlLexer(AtomsLexer):
             # attribute name
             (r'[a-z_]\w*', Name.Class),
             (r'\[', Punctuation, 'any_code'),
-            (r'(~|//|\\\\|\+|-|/|\*|\^|!=|=|<=|>=|<|>]?)', Operator),
+            (r'~|//|\\\\|\+|-|/|\*|\^|!=|=|<=|>=|<|>]?', Operator),
             (r'\(', Punctuation),
             (r'\)', Punctuation),
             # for lists of values
@@ -259,10 +261,14 @@ class AdlLexer(AtomsLexer):
 
     tokens = {
         'whitespace': [
+            # comment-only line; this needs the indentation, so it comes
+            # before the rule that consumes it
+            (r'^([ \t]*)(--.*)$', bygroups(Whitespace, Comment)),
+            # Consume a run of blanks at once, so that the rules after this
+            # one do not retry their leading blanks at every position of it.
+            (r'[^\S\n]+', Whitespace),
             # blank line ends
             (r'\s*\n', Whitespace),
-            # comment-only line
-            (r'^([ \t]*)(--.*)$', bygroups(Whitespace, Comment)),
         ],
         'odin_section': [
             # repeating the following two rules from the root state enable multi-line
@@ -289,7 +295,7 @@ class AdlLexer(AtomsLexer):
         'metadata': [
             (r'\)', Punctuation, '#pop'),
             (r';', Punctuation),
-            (r'([Tt]rue|[Ff]alse)', Literal),
+            (r'[Tt]rue|[Ff]alse', Literal),
             # numbers and version ids
             (r'\d+(\.\d+)*', Literal),
             # Guids
@@ -308,8 +314,8 @@ class AdlLexer(AtomsLexer):
              Generic.Heading, 'odin_section'),
             (r'^(definition)[ \t]*\n', Generic.Heading, 'cadl_section'),
             (r'^(rules)[ \t]*\n', Generic.Heading, 'rules_section'),
-            include('archetype_id'),
-            (r'([ \t]*)(\()', bygroups(Whitespace, Punctuation), 'metadata'),
             include('whitespace'),
+            include('archetype_id'),
+            (r'\(', Punctuation, 'metadata'),
         ],
     }

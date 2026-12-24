@@ -14,10 +14,12 @@ import sys
 import os.path
 from io import StringIO
 from html import escape as _escape
+from urllib.parse import quote
 
 from pygments.formatter import Formatter
 from pygments.token import Token, Text, STANDARD_TYPES
-from pygments.util import get_bool_opt, get_int_opt, get_list_opt, html_escape
+from pygments.util import get_bool_opt, get_int_opt, get_list_opt, html_escape, \
+    escape_option
 
 try:
     import ctags
@@ -25,21 +27,6 @@ except ImportError:
     ctags = None
 
 __all__ = ['HtmlFormatter']
-
-
-def webify(color):
-    if color == 'transparent' or color.startswith('calc') or color.startswith('var'):
-        return color
-    else:
-        # Check if the color can be shortened from 6 to 3 characters
-        color = color.upper()
-        if (len(color) == 6 and
-            (    color[0] == color[1]
-             and color[2] == color[3]
-             and color[4] == color[5])):
-            return f'#{color[0]}{color[2]}{color[4]}'
-        else:
-            return f'#{color}'
 
 
 def _get_ttype_class(ttype):
@@ -292,7 +279,8 @@ class HtmlFormatter(Formatter):
     `lineseparator`
         This string is output between lines of code. It defaults to ``"\n"``,
         which is enough to break a line inside ``<pre>`` tags, but you can
-        e.g. set it to ``"<br>"`` to get HTML line breaks.
+        e.g. set it to ``"<br>"`` to get HTML line breaks (this needs the
+        `raw_options` option to be True).
 
         .. versionadded:: 0.7
 
@@ -329,6 +317,10 @@ class HtmlFormatter(Formatter):
 
         .. versionadded:: 1.6
 
+        .. versionchanged:: 2.22
+           The values of the variables are percent-encoded and the resulting
+           URL is HTML-escaped, independent of `raw_options`.
+
     `filename`
         A string used to generate a filename when rendering ``<pre>`` blocks,
         for example if displaying source code. If `linenos` is set to
@@ -348,6 +340,20 @@ class HtmlFormatter(Formatter):
         name of the token.
 
         .. versionadded:: 2.10
+
+    `raw_options`
+        The string options that are put into the output (`title`,
+        `classprefix`, `cssclass`, `cssstyles`, `prestyles`, `cssfile`,
+        `filename`, `lineseparator`, `lineanchors` and `linespans`) are
+        HTML-escaped by default, so that they can't inject markup.
+
+        If this option is ``True``, they are put into the output as given, for
+        example to use HTML in the `title` or in the `lineseparator`.  You are
+        then responsible for the escaping, so don't set it if any of these
+        values can come from an untrusted source.  Pygments up to version 2.20
+        behaved as if this option was always ``True``.  Defaults to ``False``.
+
+        .. versionadded:: 2.22
 
 
     **Subclassing the HTML formatter**
@@ -405,18 +411,22 @@ class HtmlFormatter(Formatter):
 
     def __init__(self, **options):
         Formatter.__init__(self, **options)
-        self.title = self._decodeifneeded(self.title)
+        self._global_colors = self.style.global_colors(css_colors=True)
+        self.raw_options = get_bool_opt(options, 'raw_options', False)
+        esc = self._escape_option
+        self.title = esc(self._decodeifneeded(self.title))
         self.nowrap = get_bool_opt(options, 'nowrap', False)
         self.noclasses = get_bool_opt(options, 'noclasses', False)
-        self.classprefix = options.get('classprefix', '')
-        self.cssclass = html_escape(self._decodeifneeded(options.get('cssclass', 'highlight')))
-        self.cssstyles = html_escape(self._decodeifneeded(options.get('cssstyles', '')))
-        self.prestyles = self._decodeifneeded(options.get('prestyles', ''))
+        self.classprefix = esc(options.get('classprefix', ''))
+        self.cssclass = esc(self._decodeifneeded(options.get('cssclass', 'highlight')))
+        self.cssstyles = esc(self._decodeifneeded(options.get('cssstyles', '')))
+        self.prestyles = esc(self._decodeifneeded(options.get('prestyles', '')))
+        # used as a file name, so it is escaped only where it is output
         self.cssfile = self._decodeifneeded(options.get('cssfile', ''))
         self.noclobber_cssfile = get_bool_opt(options, 'noclobber_cssfile', False)
         self.tagsfile = self._decodeifneeded(options.get('tagsfile', ''))
         self.tagurlformat = self._decodeifneeded(options.get('tagurlformat', ''))
-        self.filename = html_escape(self._decodeifneeded(options.get('filename', '')))
+        self.filename = esc(self._decodeifneeded(options.get('filename', '')))
         self.wrapcode = get_bool_opt(options, 'wrapcode', False)
         self.span_element_openers = {}
         self.debug_token_types = get_bool_opt(options, 'debug_token_types', False)
@@ -439,9 +449,9 @@ class HtmlFormatter(Formatter):
         self.linenostep = abs(get_int_opt(options, 'linenostep', 1))
         self.linenospecial = abs(get_int_opt(options, 'linenospecial', 0))
         self.nobackground = get_bool_opt(options, 'nobackground', False)
-        self.lineseparator = html_escape(options.get('lineseparator', '\n'))
-        self.lineanchors = html_escape(options.get('lineanchors', ''))
-        self.linespans = html_escape(options.get('linespans', ''))
+        self.lineseparator = esc(options.get('lineseparator', '\n'))
+        self.lineanchors = esc(options.get('lineanchors', ''))
+        self.linespans = esc(options.get('linespans', ''))
         self.anchorlinenos = get_bool_opt(options, 'anchorlinenos', False)
         self.hl_lines = set()
         for lineno in get_list_opt(options, 'hl_lines', []):
@@ -457,7 +467,8 @@ class HtmlFormatter(Formatter):
         the classprefix option."""
         ttypeclass = _get_ttype_class(ttype)
         if ttypeclass:
-            return self.classprefix + ttypeclass
+            # token type names are not options, so they are always escaped
+            return self.classprefix + html_escape(ttypeclass)
         return ''
 
     def _get_css_classes(self, ttype):
@@ -479,21 +490,21 @@ class HtmlFormatter(Formatter):
     def _create_stylesheet(self):
         t2c = self.ttype2class = {Token: ''}
         c2s = self.class2style = {}
-        for ttype, ndef in self.style:
+        for ttype, ndef in self.style.iter_styles(css_colors=True):
             name = self._get_css_class(ttype)
             style = ''
-            if ndef['color']:
-                style += 'color: {}; '.format(webify(ndef['color']))
-            if ndef['bold']:
+            if ndef.color:
+                style += f'color: {ndef.color}; '
+            if ndef.bold:
                 style += 'font-weight: bold; '
-            if ndef['italic']:
+            if ndef.italic:
                 style += 'font-style: italic; '
-            if ndef['underline']:
+            if ndef.underline:
                 style += 'text-decoration: underline; '
-            if ndef['bgcolor']:
-                style += 'background-color: {}; '.format(webify(ndef['bgcolor']))
-            if ndef['border']:
-                style += 'border: 1px solid {}; '.format(webify(ndef['border']))
+            if ndef.bgcolor:
+                style += f'background-color: {ndef.bgcolor}; '
+            if ndef.border:
+                style += f'border: 1px solid {ndef.border}; '
             if style:
                 t2c[ttype] = name
                 # save len(ttype) to enable ordering the styles by
@@ -533,8 +544,8 @@ class HtmlFormatter(Formatter):
 
     def get_background_style_defs(self, arg=None):
         prefix = self.get_css_prefix(arg)
-        bg_color = self.style.background_color
-        hl_color = self.style.highlight_color
+        bg_color = self._global_colors.background_color
+        hl_color = self._global_colors.highlight_color
 
         lines = []
 
@@ -589,15 +600,18 @@ class HtmlFormatter(Formatter):
 
     @property
     def _linenos_style(self):
-        color = self.style.line_number_color
-        background_color = self.style.line_number_background_color
+        color = self._global_colors.line_number_color
+        background_color = self._global_colors.line_number_background_color
         return f'color: {color}; background-color: {background_color}; padding-left: 5px; padding-right: 5px;'
 
     @property
     def _linenos_special_style(self):
-        color = self.style.line_number_special_color
-        background_color = self.style.line_number_special_background_color
+        color = self._global_colors.line_number_special_color
+        background_color = self._global_colors.line_number_special_background_color
         return f'color: {color}; background-color: {background_color}; padding-left: 5px; padding-right: 5px;'
+
+    def _escape_option(self, value):
+        return escape_option(value, self.raw_options)
 
     def _decodeifneeded(self, value):
         if isinstance(value, bytes):
@@ -636,7 +650,7 @@ class HtmlFormatter(Formatter):
 
             yield 0, (DOC_HEADER_EXTERNALCSS %
                       dict(title=self.title,
-                           cssfile=self.cssfile,
+                           cssfile=self._escape_option(self.cssfile),
                            encoding=self.encoding))
         else:
             yield 0, (DOC_HEADER %
@@ -783,8 +797,8 @@ class HtmlFormatter(Formatter):
     def _wrap_div(self, inner):
         style = []
         if (self.noclasses and not self.nobackground and
-                self.style.background_color is not None):
-            style.append(f'background: {self.style.background_color}')
+                self._global_colors.background_color is not None):
+            style.append(f'background: {self._global_colors.background_color}')
         if self.cssstyles:
             style.append(self.cssstyles)
         style = '; '.join(style)
@@ -844,7 +858,8 @@ class HtmlFormatter(Formatter):
             try:
                 cspan = span_openers[ttype]
             except KeyError:
-                title = ' title="{}"'.format('.'.join(ttype)) if self.debug_token_types else ''
+                title = ' title="{}"'.format(html_escape('.'.join(ttype))) \
+                    if self.debug_token_types else ''
                 if nocls:
                     css_style = self._get_css_inline_styles(ttype)
                     if css_style:
@@ -869,8 +884,14 @@ class HtmlFormatter(Formatter):
                     if base:
                         base += '/'
                     filename, extension = os.path.splitext(filename)
-                    url = self.tagurlformat % {'path': base, 'fname': filename,
-                                               'fext': extension}
+                    # The file name comes from the tags file: percent-encoding it
+                    # keeps it from starting a URL scheme (``javascript:``), and
+                    # the escaping from leaving the attribute.  Both are always
+                    # done, independent of ``raw_options``.
+                    url = html_escape(
+                        self.tagurlformat % {'path': quote(base),
+                                             'fname': quote(filename),
+                                             'fext': quote(extension)})
                     parts[0] = "<a href=\"%s#%s-%d\">%s" % \
                         (url, self.lineanchors, linenumber, parts[0])
                     parts[-1] = parts[-1] + "</a>"
@@ -932,8 +953,8 @@ class HtmlFormatter(Formatter):
             if i + 1 in hls:  # i + 1 because Python indexes start at 0
                 if self.noclasses:
                     style = ''
-                    if self.style.highlight_color is not None:
-                        style = (f' style="background-color: {self.style.highlight_color}"')
+                    if self._global_colors.highlight_color is not None:
+                        style = (f' style="background-color: {self._global_colors.highlight_color}"')
                     yield 1, f'<span{style}>{value}</span>'
                 else:
                     yield 1, f'<span class="hll">{value}</span>'

@@ -51,7 +51,7 @@ class LimboLexer(RegexLexer):
             (r'"', String, 'string'),
             (r"'(\\.|\\[0-7]{1,3}|\\x[a-fA-F0-9]{1,2}|[^\\\'\n])'", String.Char),
             (r'(\d+\.\d*|\.\d+|\d+)[eE][+-]?\d+', Number.Float),
-            (r'(\d+\.\d*|\.\d+|\d+[fF])', Number.Float),
+            (r'\d+\.\d*|\.\d+|\d+[fF]', Number.Float),
             (r'16r[0-9a-fA-F]+', Number.Hex),
             (r'8r[0-7]+', Number.Oct),
             (r'((([1-3]\d)|([2-9]))r)?(\d+)', Number.Integer),

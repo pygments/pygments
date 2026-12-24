@@ -23,6 +23,9 @@ jobs:
         # Run macOS CI only when pushing tags, not on every push/PR.
         # There seems not to be a prettier solution than this trick ...
         exclude:
+          # Python 3.9 is not available on the ubuntu-latest runners anymore.
+          - os: ubuntu-latest
+            python-version: "3.9"
           - os: ${{ !(github.event_name == 'push' && startsWith(github.event.ref, 'refs/tags/')) && 'macos-latest' || 'dummy' }}
 
     steps:

@@ -11,10 +11,11 @@ import re
 import tempfile
 from io import StringIO
 from os import path
+from types import SimpleNamespace
 
 import pytest
 
-from pygments.formatters import HtmlFormatter, NullFormatter
+from pygments.formatters import HtmlFormatter, NullFormatter, html as html_formatter
 from pygments.lexers import PythonLexer
 from pygments.style import Style
 from pygments.token import Generic, Name, Token
@@ -233,19 +234,19 @@ def test_get_style_defs_contains_style_specific_line_numbers_styles():
 
     assert style_defs[1] == (
         'td.linenos .normal '
-        '{ color: #ff0000; background-color: #0000ff; padding-left: 5px; padding-right: 5px; }'
+        '{ color: #F00; background-color: #00F; padding-left: 5px; padding-right: 5px; }'
     )
     assert style_defs[2] == (
         'span.linenos '
-        '{ color: #ff0000; background-color: #0000ff; padding-left: 5px; padding-right: 5px; }'
+        '{ color: #F00; background-color: #00F; padding-left: 5px; padding-right: 5px; }'
     )
     assert style_defs[3] == (
         'td.linenos .special '
-        '{ color: #00ff00; background-color: #ffffff; padding-left: 5px; padding-right: 5px; }'
+        '{ color: #0F0; background-color: #FFF; padding-left: 5px; padding-right: 5px; }'
     )
     assert style_defs[4] == (
         'span.linenos.special '
-        '{ color: #00ff00; background-color: #ffffff; padding-left: 5px; padding-right: 5px; }'
+        '{ color: #0F0; background-color: #FFF; padding-left: 5px; padding-right: 5px; }'
     )
 
 
@@ -255,10 +256,10 @@ def test_get_style_defs_allows_transparent_color():
             Name: 'transparent bg:transparent border:transparent',
         }
 
-    ndef = TransparentStyle.style_for_token(Name)
-    assert ndef['color'] == 'transparent'
-    assert ndef['bgcolor'] == 'transparent'
-    assert ndef['border'] == 'transparent'
+    ndef = TransparentStyle.token_style(Name, css_colors=True)
+    assert ndef.color == 'transparent'
+    assert ndef.bgcolor == 'transparent'
+    assert ndef.border == 'transparent'
 
     assert (
         '.n { color: transparent; background-color: transparent; '
@@ -388,3 +389,103 @@ def test_html_escape_attributes():
     assert fmt_none.lineseparator == ''
     assert fmt_none.lineanchors == ''
     assert fmt_none.linespans == ''
+
+
+INJECTION = '"><b x="'
+ESCAPED_INJECTION = '&quot;&gt;&lt;b x=&quot;'
+
+# the options that are put into the output, and what is needed to see them there
+OPTION_OUTPUTS = [
+    ('title', {'full': True}),
+    ('classprefix', {}),
+    ('cssclass', {}),
+    ('cssstyles', {}),
+    ('prestyles', {}),
+    ('filename', {}),
+    ('lineseparator', {}),
+    ('lineanchors', {}),
+    ('linespans', {}),
+]
+
+
+def _format(tokens=((Token.Keyword, 'def\nx\n'),), **options):
+    outfile = StringIO()
+    HtmlFormatter(**options).format(tokens, outfile)
+    return outfile.getvalue()
+
+
+@pytest.mark.parametrize('option, extra', OPTION_OUTPUTS)
+def test_options_are_escaped_by_default(option, extra):
+    html = _format(**{option: INJECTION}, **extra)
+    assert '<b x=' not in html
+    assert ESCAPED_INJECTION in html
+
+
+@pytest.mark.parametrize('option, extra', OPTION_OUTPUTS)
+def test_raw_options(option, extra):
+    html = _format(raw_options=True, **{option: INJECTION}, **extra)
+    assert INJECTION in html
+    assert ESCAPED_INJECTION not in html
+
+
+def test_raw_options_none_values():
+    with_none = {option: None for option, _ in OPTION_OUTPUTS}
+    with_empty = {option: '' for option, _ in OPTION_OUTPUTS}
+    assert (_format(raw_options=True, full=True, **with_none) ==
+            _format(raw_options=True, full=True, **with_empty))
+
+
+def test_cssfile_is_escaped_only_in_href():
+    with tempfile.TemporaryDirectory() as tmpdir:
+        cssfile = path.join(tmpdir, 'a&b.css')
+        html = _format(full=True, cssfile=cssfile)
+        assert path.exists(cssfile)
+        raw_html = _format(full=True, cssfile=cssfile, raw_options=True)
+    assert f'href="{cssfile.replace("&", "&amp;")}"' in html
+    assert f'href="{cssfile}"' in raw_html
+
+
+def _format_with_tag_file(monkeypatch, tag_file, **options):
+    """Format a name that the (stubbed) tags file puts into the file `tag_file`."""
+    class TagEntry(dict):
+        pass
+
+    class CTags:
+        def __init__(self, filename):
+            pass
+
+        def find(self, entry, name, flags):
+            entry['file'], entry['lineNumber'] = tag_file.encode(), 3
+            return True
+
+    monkeypatch.setattr(html_formatter, 'ctags',
+                        SimpleNamespace(CTags=CTags, TagEntry=TagEntry))
+    return _format([(Name, 'foo\n')], tagsfile='tags', **options)
+
+
+@pytest.mark.parametrize('options', [{}, {'raw_options': True}])
+def test_ctags_urls_are_always_escaped(monkeypatch, options):
+    html = _format_with_tag_file(monkeypatch, 'dir/a&b.py', **options,
+                                 tagurlformat='/%(path)s%(fname)s' + INJECTION)
+    assert '<b x=' not in html
+    assert f'href="/dir/a%26b{ESCAPED_INJECTION}#-3"' in html
+
+
+@pytest.mark.parametrize('tag_file, href', [
+    ('q"><img src=x onerror=alert(1)>.c', 'q%22%3E%3Cimg%20src%3Dx%20onerror%3Dalert%281%29%3E.c'),
+    ('javascript:alert(1)%2F%2F.c', 'javascript%3Aalert%281%29%252F%252F.c'),
+    ('a b/c.py', 'a%20b/c.py'),
+])
+def test_ctags_file_names_are_percent_encoded(monkeypatch, tag_file, href):
+    html = _format_with_tag_file(monkeypatch, tag_file,
+                                 tagurlformat='%(path)s%(fname)s%(fext)s')
+    assert f'<a href="{href}#-3">foo' in html
+
+
+@pytest.mark.parametrize('options', [{}, {'raw_options': True}])
+def test_token_type_names_are_always_escaped(options):
+    ttype = getattr(Name, 'Weird"><b y="')
+    html = _format([(ttype, 'x\n')], debug_token_types=True, **options)
+    assert '<b y=' not in html
+    assert 'class="n n-Weird&quot;&gt;&lt;b y=&quot;"' in html
+    assert 'title="Name.Weird&quot;&gt;&lt;b y=&quot;"' in html

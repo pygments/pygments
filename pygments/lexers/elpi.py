@@ -97,8 +97,10 @@ class ElpiLexer(RegexLexer):
             (r'\{\{', Punctuation, 'elpi-quote'),
             (r'\{[^\{]', Text, 'elpi-spill'),
             (r"\(", Punctuation, 'elpi-in-parens'),
+            # the digits after the dot are required: `1.` ends a clause
+            (r'\d[\d_]*(\.[\d_]+([eE][+\-]?\d[\d_]*)?|[eE][+\-]?\d[\d_]*)',
+             Number.Float),
             (r'\d[\d_]*', Number.Integer),
-            (r'-?\d[\d_]*(.[\d_]*)?([eE][+\-]?\d[\d_]*)', Number.Float),
             (r"[\+\*\-/\^\.]", Operator),
         ],
         '_elpi-comment': [
@@ -115,7 +117,7 @@ class ElpiLexer(RegexLexer):
             (r'->', Keyword.Type),
             (r'prop', Keyword.Mode),
             (constant_re, Keyword.Type),
-            (r"\(|\)", Keyword.Type),
+            (r"[()]", Keyword.Type),
             (r"\.", Text, '#pop'),
             include('_elpi-comment'),
         ],

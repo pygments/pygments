@@ -1,0 +1,71 @@
+---input---
+<CsoundSynthesizer>
+<CsInstruments>
+instr 1
+  out a1
+endin
+</CsInstruments>
+<CsScore>
+i1 0 1
+</CsScore>
+</CsoundSynthesizer>
+<CsInstruments>
+instr 2
+endin
+
+---tokens---
+'<CsoundSynthesizer' Name.Tag
+'>'           Name.Tag
+'\n'          Text
+
+'<CsInstruments' Name.Tag
+'>'           Name.Tag
+'\n'          Text.Whitespace
+
+'instr'       Keyword.Declaration
+' '           Text.Whitespace
+'1'           Name.Function
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'out'         Name.Builtin
+' '           Text.Whitespace
+'a'           Keyword.Type
+'1'           Name
+'\n'          Text.Whitespace
+
+'endin'       Keyword.Declaration
+'\n'          Text.Whitespace
+
+'</CsInstruments>' Name.Tag
+'\n'          Text
+
+'<CsScore'    Name.Tag
+'>'           Name.Tag
+'\n'          Text.Whitespace
+
+'i'           Keyword
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'</CsScore>'  Name.Tag
+'\n'          Text
+
+'</CsoundSynthesizer>' Name.Tag
+'\n'          Text
+
+'<CsInstruments' Name.Tag
+'>'           Name.Tag
+'\n'          Text.Whitespace
+
+'instr'       Keyword.Declaration
+' '           Text.Whitespace
+'2'           Name.Function
+'\n'          Text.Whitespace
+
+'endin'       Keyword.Declaration
+'\n'          Text.Whitespace

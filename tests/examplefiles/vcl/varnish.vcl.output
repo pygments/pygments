@@ -758,52 +758,7 @@
 '('           Punctuation
 ' '           Text.Whitespace
 '{"'          Literal.String
-'<'           Literal.String
-'!'           Literal.String
-'D'           Literal.String
-'O'           Literal.String
-'C'           Literal.String
-'T'           Literal.String
-'Y'           Literal.String
-'P'           Literal.String
-'E'           Literal.String
-' '           Literal.String
-'h'           Literal.String
-'t'           Literal.String
-'m'           Literal.String
-'l'           Literal.String
-'>'           Literal.String
-'\n'          Literal.String
-
-'<'           Literal.String
-'h'           Literal.String
-'t'           Literal.String
-'m'           Literal.String
-'l'           Literal.String
-'>'           Literal.String
-'\n'          Literal.String
-
-' '           Literal.String
-' '           Literal.String
-'<'           Literal.String
-'h'           Literal.String
-'e'           Literal.String
-'a'           Literal.String
-'d'           Literal.String
-'>'           Literal.String
-'\n'          Literal.String
-
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-'<'           Literal.String
-'t'           Literal.String
-'i'           Literal.String
-'t'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
-'>'           Literal.String
+'<!DOCTYPE html>\n<html>\n  <head>\n    <title>' Literal.String
 '"}'          Literal.String
 ' '           Text.Whitespace
 '+'           Operator
@@ -823,51 +778,7 @@
 '+'           Operator
 ' '           Text.Whitespace
 '{"'          Literal.String
-'<'           Literal.String
-'/'           Literal.String
-'t'           Literal.String
-'i'           Literal.String
-'t'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
-'>'           Literal.String
-'\n'          Literal.String
-
-' '           Literal.String
-' '           Literal.String
-'<'           Literal.String
-'/'           Literal.String
-'h'           Literal.String
-'e'           Literal.String
-'a'           Literal.String
-'d'           Literal.String
-'>'           Literal.String
-'\n'          Literal.String
-
-' '           Literal.String
-' '           Literal.String
-'<'           Literal.String
-'b'           Literal.String
-'o'           Literal.String
-'d'           Literal.String
-'y'           Literal.String
-'>'           Literal.String
-'\n'          Literal.String
-
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-'<'           Literal.String
-'h'           Literal.String
-'1'           Literal.String
-'>'           Literal.String
-'E'           Literal.String
-'r'           Literal.String
-'r'           Literal.String
-'o'           Literal.String
-'r'           Literal.String
-' '           Literal.String
+'</title>\n  </head>\n  <body>\n    <h1>Error ' Literal.String
 '"}'          Literal.String
 ' '           Text.Whitespace
 '+'           Operator
@@ -887,20 +798,7 @@
 '+'           Operator
 ' '           Text.Whitespace
 '{"'          Literal.String
-'<'           Literal.String
-'/'           Literal.String
-'h'           Literal.String
-'1'           Literal.String
-'>'           Literal.String
-'\n'          Literal.String
-
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-'<'           Literal.String
-'p'           Literal.String
-'>'           Literal.String
+'</h1>\n    <p>' Literal.String
 '"}'          Literal.String
 ' '           Text.Whitespace
 '+'           Operator
@@ -910,55 +808,7 @@
 '+'           Operator
 ' '           Text.Whitespace
 '{"'          Literal.String
-'<'           Literal.String
-'/'           Literal.String
-'p'           Literal.String
-'>'           Literal.String
-'\n'          Literal.String
-
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-'<'           Literal.String
-'h'           Literal.String
-'3'           Literal.String
-'>'           Literal.String
-'G'           Literal.String
-'u'           Literal.String
-'r'           Literal.String
-'u'           Literal.String
-' '           Literal.String
-'M'           Literal.String
-'e'           Literal.String
-'d'           Literal.String
-'i'           Literal.String
-'t'           Literal.String
-'a'           Literal.String
-'t'           Literal.String
-'i'           Literal.String
-'o'           Literal.String
-'n'           Literal.String
-':'           Literal.String
-'<'           Literal.String
-'/'           Literal.String
-'h'           Literal.String
-'3'           Literal.String
-'>'           Literal.String
-'\n'          Literal.String
-
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-'<'           Literal.String
-'p'           Literal.String
-'>'           Literal.String
-'X'           Literal.String
-'I'           Literal.String
-'D'           Literal.String
-':'           Literal.String
-' '           Literal.String
+'</p>\n    <h3>Guru Meditation:</h3>\n    <p>XID: ' Literal.String
 '"}'          Literal.String
 ' '           Text.Whitespace
 '+'           Operator
@@ -968,74 +818,7 @@
 '+'           Operator
 ' '           Text.Whitespace
 '{"'          Literal.String
-'<'           Literal.String
-'/'           Literal.String
-'p'           Literal.String
-'>'           Literal.String
-'\n'          Literal.String
-
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-'<'           Literal.String
-'h'           Literal.String
-'r'           Literal.String
-'>'           Literal.String
-'\n'          Literal.String
-
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-'<'           Literal.String
-'p'           Literal.String
-'>'           Literal.String
-'V'           Literal.String
-'a'           Literal.String
-'r'           Literal.String
-'n'           Literal.String
-'i'           Literal.String
-'s'           Literal.String
-'h'           Literal.String
-' '           Literal.String
-'c'           Literal.String
-'a'           Literal.String
-'c'           Literal.String
-'h'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'s'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'v'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'<'           Literal.String
-'/'           Literal.String
-'p'           Literal.String
-'>'           Literal.String
-'\n'          Literal.String
-
-' '           Literal.String
-' '           Literal.String
-'<'           Literal.String
-'/'           Literal.String
-'b'           Literal.String
-'o'           Literal.String
-'d'           Literal.String
-'y'           Literal.String
-'>'           Literal.String
-'\n'          Literal.String
-
-'<'           Literal.String
-'/'           Literal.String
-'h'           Literal.String
-'t'           Literal.String
-'m'           Literal.String
-'l'           Literal.String
-'>'           Literal.String
-'\n'          Literal.String
+'</p>\n    <hr>\n    <p>Varnish cache server</p>\n  </body>\n</html>\n' Literal.String
 
 '"}'          Literal.String
 ' '           Text.Whitespace
@@ -1238,52 +1021,7 @@
 '('           Punctuation
 ' '           Text.Whitespace
 '{"'          Literal.String
-'<'           Literal.String
-'!'           Literal.String
-'D'           Literal.String
-'O'           Literal.String
-'C'           Literal.String
-'T'           Literal.String
-'Y'           Literal.String
-'P'           Literal.String
-'E'           Literal.String
-' '           Literal.String
-'h'           Literal.String
-'t'           Literal.String
-'m'           Literal.String
-'l'           Literal.String
-'>'           Literal.String
-'\n'          Literal.String
-
-'<'           Literal.String
-'h'           Literal.String
-'t'           Literal.String
-'m'           Literal.String
-'l'           Literal.String
-'>'           Literal.String
-'\n'          Literal.String
-
-' '           Literal.String
-' '           Literal.String
-'<'           Literal.String
-'h'           Literal.String
-'e'           Literal.String
-'a'           Literal.String
-'d'           Literal.String
-'>'           Literal.String
-'\n'          Literal.String
-
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-'<'           Literal.String
-'t'           Literal.String
-'i'           Literal.String
-'t'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
-'>'           Literal.String
+'<!DOCTYPE html>\n<html>\n  <head>\n    <title>' Literal.String
 '"}'          Literal.String
 ' '           Text.Whitespace
 '+'           Operator
@@ -1303,51 +1041,7 @@
 '+'           Operator
 ' '           Text.Whitespace
 '{"'          Literal.String
-'<'           Literal.String
-'/'           Literal.String
-'t'           Literal.String
-'i'           Literal.String
-'t'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
-'>'           Literal.String
-'\n'          Literal.String
-
-' '           Literal.String
-' '           Literal.String
-'<'           Literal.String
-'/'           Literal.String
-'h'           Literal.String
-'e'           Literal.String
-'a'           Literal.String
-'d'           Literal.String
-'>'           Literal.String
-'\n'          Literal.String
-
-' '           Literal.String
-' '           Literal.String
-'<'           Literal.String
-'b'           Literal.String
-'o'           Literal.String
-'d'           Literal.String
-'y'           Literal.String
-'>'           Literal.String
-'\n'          Literal.String
-
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-'<'           Literal.String
-'h'           Literal.String
-'1'           Literal.String
-'>'           Literal.String
-'E'           Literal.String
-'r'           Literal.String
-'r'           Literal.String
-'o'           Literal.String
-'r'           Literal.String
-' '           Literal.String
+'</title>\n  </head>\n  <body>\n    <h1>Error ' Literal.String
 '"}'          Literal.String
 ' '           Text.Whitespace
 '+'           Operator
@@ -1367,20 +1061,7 @@
 '+'           Operator
 ' '           Text.Whitespace
 '{"'          Literal.String
-'<'           Literal.String
-'/'           Literal.String
-'h'           Literal.String
-'1'           Literal.String
-'>'           Literal.String
-'\n'          Literal.String
-
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-'<'           Literal.String
-'p'           Literal.String
-'>'           Literal.String
+'</h1>\n    <p>' Literal.String
 '"}'          Literal.String
 ' '           Text.Whitespace
 '+'           Operator
@@ -1390,55 +1071,7 @@
 '+'           Operator
 ' '           Text.Whitespace
 '{"'          Literal.String
-'<'           Literal.String
-'/'           Literal.String
-'p'           Literal.String
-'>'           Literal.String
-'\n'          Literal.String
-
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-'<'           Literal.String
-'h'           Literal.String
-'3'           Literal.String
-'>'           Literal.String
-'G'           Literal.String
-'u'           Literal.String
-'r'           Literal.String
-'u'           Literal.String
-' '           Literal.String
-'M'           Literal.String
-'e'           Literal.String
-'d'           Literal.String
-'i'           Literal.String
-'t'           Literal.String
-'a'           Literal.String
-'t'           Literal.String
-'i'           Literal.String
-'o'           Literal.String
-'n'           Literal.String
-':'           Literal.String
-'<'           Literal.String
-'/'           Literal.String
-'h'           Literal.String
-'3'           Literal.String
-'>'           Literal.String
-'\n'          Literal.String
-
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-'<'           Literal.String
-'p'           Literal.String
-'>'           Literal.String
-'X'           Literal.String
-'I'           Literal.String
-'D'           Literal.String
-':'           Literal.String
-' '           Literal.String
+'</p>\n    <h3>Guru Meditation:</h3>\n    <p>XID: ' Literal.String
 '"}'          Literal.String
 ' '           Text.Whitespace
 '+'           Operator
@@ -1448,74 +1081,7 @@
 '+'           Operator
 ' '           Text.Whitespace
 '{"'          Literal.String
-'<'           Literal.String
-'/'           Literal.String
-'p'           Literal.String
-'>'           Literal.String
-'\n'          Literal.String
-
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-'<'           Literal.String
-'h'           Literal.String
-'r'           Literal.String
-'>'           Literal.String
-'\n'          Literal.String
-
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-'<'           Literal.String
-'p'           Literal.String
-'>'           Literal.String
-'V'           Literal.String
-'a'           Literal.String
-'r'           Literal.String
-'n'           Literal.String
-'i'           Literal.String
-'s'           Literal.String
-'h'           Literal.String
-' '           Literal.String
-'c'           Literal.String
-'a'           Literal.String
-'c'           Literal.String
-'h'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'s'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'v'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'<'           Literal.String
-'/'           Literal.String
-'p'           Literal.String
-'>'           Literal.String
-'\n'          Literal.String
-
-' '           Literal.String
-' '           Literal.String
-'<'           Literal.String
-'/'           Literal.String
-'b'           Literal.String
-'o'           Literal.String
-'d'           Literal.String
-'y'           Literal.String
-'>'           Literal.String
-'\n'          Literal.String
-
-'<'           Literal.String
-'/'           Literal.String
-'h'           Literal.String
-'t'           Literal.String
-'m'           Literal.String
-'l'           Literal.String
-'>'           Literal.String
-'\n'          Literal.String
+'</p>\n    <hr>\n    <p>Varnish cache server</p>\n  </body>\n</html>\n' Literal.String
 
 '"}'          Literal.String
 ' '           Text.Whitespace

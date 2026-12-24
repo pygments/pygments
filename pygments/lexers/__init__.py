@@ -9,8 +9,6 @@
 """
 
 import re
-import sys
-import types
 import fnmatch
 from os.path import basename
 
@@ -232,17 +230,20 @@ def get_lexer_for_mimetype(_mime, **options):
     """
     Return a `Lexer` subclass instance that has `mime` in its mimetype
     list. The lexer is given the `options` at its instantiation.
+    MIME types are matched case-insensitively.
 
     Will raise :exc:`pygments.util.ClassNotFound` if not lexer for that mimetype
     is found.
     """
+    # the MIME types of lexers are lowercase
+    mime = _mime.lower() if isinstance(_mime, str) else _mime
     for modname, name, _, _, mimetypes in LEXERS.values():
-        if _mime in mimetypes:
+        if mime in mimetypes:
             if name not in _lexer_cache:
                 _load_lexers(modname)
             return _lexer_cache[name](**options)
     for cls in find_plugin_lexers():
-        if _mime in cls.mimetypes:
+        if mime in cls.mimetypes:
             return cls(**options)
     raise ClassNotFound(f'no lexer for mimetype {_mime!r} found')
 
@@ -319,6 +320,11 @@ def guess_lexer(_text, **options):
         else:
             _text, _ = guess_decode(_text)
 
+    # a byte order mark is not part of the text, and would hide a leading
+    # shebang line or XML declaration from the analysers
+    if _text.startswith('\ufeff'):
+        _text = _text[1:]
+
     # try to get a vim modeline first
     ft = get_filetype_from_buffer(_text)
 
@@ -340,23 +346,14 @@ def guess_lexer(_text, **options):
     return best_lexer[1](**options)
 
 
-class _automodule(types.ModuleType):
+def __getattr__(name):
     """Automatically import lexers."""
-
-    def __getattr__(self, name):
-        info = LEXERS.get(name)
-        if info:
-            _load_lexers(info[0])
-            cls = _lexer_cache[info[1]]
-            setattr(self, name, cls)
-            return cls
-        if name in COMPAT:
-            return getattr(self, COMPAT[name])
-        raise AttributeError(name)
-
-
-oldmod = sys.modules[__name__]
-newmod = _automodule(__name__)
-newmod.__dict__.update(oldmod.__dict__)
-sys.modules[__name__] = newmod
-del newmod.newmod, newmod.oldmod, newmod.sys, newmod.types
+    info = LEXERS.get(name)
+    if info:
+        _load_lexers(info[0])
+        cls = _lexer_cache[info[1]]
+        globals()[name] = cls
+        return cls
+    if name in COMPAT:
+        return __getattr__(COMPAT[name])
+    raise AttributeError(name)

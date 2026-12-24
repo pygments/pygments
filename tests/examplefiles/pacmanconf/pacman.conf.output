@@ -33,28 +33,13 @@
 '='           Operator
 ' '           Text.Whitespace
 '/'           Text
-'o'           Text
-'p'           Text
-'t'           Text
+'opt'         Text
 '/'           Text
-'l'           Text
-'o'           Text
-'c'           Text
-'a'           Text
-'l'           Text
+'local'       Text
 '/'           Text
-'s'           Text
-'i'           Text
-'t'           Text
-'e'           Text
+'site'        Text
 '-'           Text
-'p'           Text
-'r'           Text
-'i'           Text
-'v'           Text
-'a'           Text
-'t'           Text
-'e'           Text
+'private'     Text
 '\n'          Text.Whitespace
 
 '#DBPath      = /var/lib/pacman/' Comment.Single
@@ -68,47 +53,21 @@
 '='           Operator
 ' '           Text.Whitespace
 '/'           Text
-'o'           Text
-'p'           Text
-'t'           Text
+'opt'         Text
 '/'           Text
-'l'           Text
-'o'           Text
-'c'           Text
-'a'           Text
-'l'           Text
+'local'       Text
 '/'           Text
-'s'           Text
-'i'           Text
-'t'           Text
-'e'           Text
+'site'        Text
 '-'           Text
-'p'           Text
-'r'           Text
-'i'           Text
-'v'           Text
-'a'           Text
-'t'           Text
-'e'           Text
+'private'     Text
 '/'           Text
-'v'           Text
-'a'           Text
-'r'           Text
+'var'         Text
 '/'           Text
-'l'           Text
-'o'           Text
-'g'           Text
+'log'         Text
 '/'           Text
-'p'           Text
-'a'           Text
-'c'           Text
-'m'           Text
-'a'           Text
-'n'           Text
+'pacman'      Text
 '.'           Text
-'l'           Text
-'o'           Text
-'g'           Text
+'log'         Text
 '\n'          Text.Whitespace
 
 '#GPGDir      = /etc/pacman.d/gnupg/' Comment.Single
@@ -118,12 +77,7 @@
 '      '      Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'p'           Text
-'a'           Text
-'c'           Text
-'m'           Text
-'a'           Text
-'n'           Text
+'pacman'      Text
 '\n'          Text.Whitespace
 
 '#XferCommand = /usr/bin/curl -C - -f %u > %o' Comment.Single
@@ -134,38 +88,19 @@
 '='           Operator
 ' '           Text.Whitespace
 '/'           Text
-'u'           Text
-'s'           Text
-'r'           Text
+'usr'         Text
 '/'           Text
-'l'           Text
-'o'           Text
-'c'           Text
-'a'           Text
-'l'           Text
+'local'       Text
 '/'           Text
-'b'           Text
-'i'           Text
-'n'           Text
+'bin'         Text
 '/'           Text
-'w'           Text
-'g'           Text
-'e'           Text
-'t'           Text
+'wget'        Text
 ' '           Text.Whitespace
 '-'           Text
 '-'           Text
-'p'           Text
-'a'           Text
-'s'           Text
-'s'           Text
-'i'           Text
-'v'           Text
-'e'           Text
+'passive'     Text
 '-'           Text
-'f'           Text
-'t'           Text
-'p'           Text
+'ftp'         Text
 ' '           Text.Whitespace
 '-'           Text
 'c'           Text
@@ -188,10 +123,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'a'           Text
-'u'           Text
-'t'           Text
-'o'           Text
+'auto'        Text
 '\n\n'        Text.Whitespace
 
 '#IgnorePkg   =' Comment.Single
@@ -204,52 +136,26 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'e'           Text
-'t'           Text
-'c'           Text
+'etc'         Text
 '/'           Text
-'p'           Text
-'a'           Text
-'s'           Text
-'s'           Text
-'w'           Text
-'d'           Text
+'passwd'      Text
 ' '           Text.Whitespace
-'e'           Text
-'t'           Text
-'c'           Text
+'etc'         Text
 '/'           Text
-'g'           Text
-'r'           Text
-'o'           Text
-'u'           Text
-'p'           Text
+'group'       Text
 ' '           Text.Whitespace
-'e'           Text
-'t'           Text
-'c'           Text
+'etc'         Text
 '/'           Text
-'s'           Text
-'h'           Text
-'a'           Text
-'d'           Text
-'o'           Text
-'w'           Text
+'shadow'      Text
 '\n'          Text.Whitespace
 
 'NoUpgrade'   Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'e'           Text
-'t'           Text
-'c'           Text
+'etc'         Text
 '/'           Text
-'f'           Text
-'s'           Text
-'t'           Text
-'a'           Text
-'b'           Text
+'fstab'       Text
 '\n'          Text.Whitespace
 
 '#NoExtract   =' Comment.Single
@@ -277,101 +183,42 @@
 '    '        Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'R'           Text
-'e'           Text
-'q'           Text
-'u'           Text
-'i'           Text
-'r'           Text
-'e'           Text
-'d'           Text
+'Required'    Text
 ' '           Text.Whitespace
-'D'           Text
-'a'           Text
-'t'           Text
-'a'           Text
-'b'           Text
-'a'           Text
-'s'           Text
-'e'           Text
-'O'           Text
-'p'           Text
-'t'           Text
-'i'           Text
-'o'           Text
-'n'           Text
-'a'           Text
-'l'           Text
+'DatabaseOptional' Text
 '\n'          Text.Whitespace
 
 'LocalFileSigLevel' Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'O'           Text
-'p'           Text
-'t'           Text
-'i'           Text
-'o'           Text
-'n'           Text
-'a'           Text
-'l'           Text
+'Optional'    Text
 '\n'          Text.Whitespace
 
 'RemoteFileSigLevel' Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'R'           Text
-'e'           Text
-'q'           Text
-'u'           Text
-'i'           Text
-'r'           Text
-'e'           Text
-'d'           Text
+'Required'    Text
 '\n\n'        Text.Whitespace
 
 'Server'      Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'f'           Text
-'t'           Text
-'p'           Text
+'ftp'         Text
 ':'           Text
 '/'           Text
 '/'           Text
-'f'           Text
-'t'           Text
-'p'           Text
-'9'           Text
+'ftp9'        Text
 '.'           Text
-'y'           Text
-'a'           Text
-'p'           Text
-'h'           Text
-'a'           Text
-'t'           Text
-'c'           Text
-'h'           Text
-'p'           Text
-'o'           Text
-'t'           Text
-'c'           Text
-'h'           Text
-'g'           Text
-'e'           Text
-'n'           Text
+'yaphatchpotchgen' Text
 '.'           Text
-'n'           Text
-'e'           Text
-'t'           Text
+'net'         Text
 '/'           Text
 '$repo'       Name.Variable
 '/'           Text
-'o'           Text
-'s'           Text
+'os'          Text
 '/'           Text
 '$arch'       Name.Variable
 '\n\n'        Text.Whitespace
@@ -384,37 +231,15 @@
 '='           Operator
 ' '           Text.Whitespace
 '/'           Text
-'e'           Text
-'t'           Text
-'c'           Text
+'etc'         Text
 '/'           Text
-'p'           Text
-'a'           Text
-'c'           Text
-'m'           Text
-'a'           Text
-'n'           Text
+'pacman'      Text
 '.'           Text
 'd'           Text
 '/'           Text
-'m'           Text
-'i'           Text
-'r'           Text
-'r'           Text
-'o'           Text
-'r'           Text
-'l'           Text
-'i'           Text
-'s'           Text
-'t'           Text
+'mirrorlist'  Text
 '.'           Text
-'f'           Text
-'u'           Text
-'b'           Text
-'a'           Text
-'r'           Text
-'3'           Text
-'2'           Text
+'fubar32'     Text
 ' '           Text.Whitespace
 '# comment is allowed here' Comment.Single
 '\n\n'        Text.Whitespace

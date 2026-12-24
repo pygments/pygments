@@ -1,0 +1,23 @@
+---input---
+#{$tag} #main
+  color: #abc
+
+---tokens---
+''            Text.Whitespace
+'#{'          Literal.String.Interpol
+'$tag'        Name.Variable
+'}'           Literal.String.Interpol
+' '           Text.Whitespace
+'#'           Name.Namespace
+'main'        Name.Namespace
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+''            Name.Attribute
+'color'       Name.Attribute
+':'           Operator
+' '           Text.Whitespace
+'#abc'        Literal.Number.Hex
+'\n'          Text.Whitespace
+
+''            Text.Whitespace

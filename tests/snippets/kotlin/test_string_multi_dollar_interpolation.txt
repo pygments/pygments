@@ -1,0 +1,88 @@
+---input---
+val price = $$"literal $price, interpolated $$price and $${name}"
+val raw = $$"""raw $x, $$y and $${name}"""
+val three = $$$"literal $x and $$y, interpolated $$$y and $$${name}"
+val nested = $$"outer $${ "inner $x" } and $$name"
+
+---tokens---
+'val'         Keyword.Declaration
+' '           Text.Whitespace
+'price'       Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$$"'         Literal.String
+'literal '    Literal.String
+'$'           Literal.String
+'price, interpolated ' Literal.String
+'$$'          Literal.String.Interpol
+'price'       Name
+' and '       Literal.String
+'$${'         Literal.String.Interpol
+'name'        Name
+'}'           Literal.String.Interpol
+'"'           Literal.String
+'\n'          Text.Whitespace
+
+'val'         Keyword.Declaration
+' '           Text.Whitespace
+'raw'         Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$$"""'       Literal.String
+'raw '        Literal.String
+'$'           Literal.String
+'x, '         Literal.String
+'$$'          Literal.String.Interpol
+'y'           Name
+' and '       Literal.String
+'$${'         Literal.String.Interpol
+'name'        Name
+'}'           Literal.String.Interpol
+'"""'         Literal.String
+'\n'          Text.Whitespace
+
+'val'         Keyword.Declaration
+' '           Text.Whitespace
+'three'       Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$$$"'        Literal.String
+'literal '    Literal.String
+'$'           Literal.String
+'x and '      Literal.String
+'$$'          Literal.String
+'y, interpolated ' Literal.String
+'$$$'         Literal.String.Interpol
+'y'           Name
+' and '       Literal.String
+'$$${'        Literal.String.Interpol
+'name'        Name
+'}'           Literal.String.Interpol
+'"'           Literal.String
+'\n'          Text.Whitespace
+
+'val'         Keyword.Declaration
+' '           Text.Whitespace
+'nested'      Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$$"'         Literal.String
+'outer '      Literal.String
+'$${'         Literal.String.Interpol
+' '           Text.Whitespace
+'"'           Literal.String
+'inner '      Literal.String
+'$'           Literal.String.Interpol
+'x'           Name
+'"'           Literal.String
+' '           Text.Whitespace
+'}'           Literal.String.Interpol
+' and '       Literal.String
+'$$'          Literal.String.Interpol
+'name'        Name
+'"'           Literal.String
+'\n'          Text.Whitespace

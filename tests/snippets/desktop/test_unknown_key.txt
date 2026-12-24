@@ -1,0 +1,22 @@
+---input---
+[Desktop Entry]
+Name=App
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Exec=run --flag
+
+---tokens---
+'[Desktop Entry]' Keyword
+'\n'          Text.Whitespace
+
+'Name'        Name.Attribute
+'='           Operator
+'App'         Literal.String
+'\n'          Text.Whitespace
+
+'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' Error
+'\n'          Text.Whitespace
+
+'Exec'        Name.Attribute
+'='           Operator
+'run --flag'  Literal.String
+'\n'          Text.Whitespace

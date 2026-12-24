@@ -59,13 +59,13 @@ class KuinLexer(RegexLexer):
              bygroups(Keyword, using(this), Name.Other), 'try_'),
 
             # Line-statement
-            (r'\b(do)\b', Keyword, 'do'),
-            (r'(\+?[ \t]*\bvar)\b', Keyword, 'var'),
-            (r'\b(const)\b', Keyword, 'const'),
-            (r'\b(ret)\b', Keyword, 'ret'),
-            (r'\b(throw)\b', Keyword, 'throw'),
-            (r'\b(alias)\b', Keyword, 'alias'),
-            (r'\b(assert)\b', Keyword, 'assert'),
+            (r'\bdo\b', Keyword, 'do'),
+            (r'\+?[ \t]*\bvar\b', Keyword, 'var'),
+            (r'\bconst\b', Keyword, 'const'),
+            (r'\bret\b', Keyword, 'ret'),
+            (r'\bthrow\b', Keyword, 'throw'),
+            (r'\balias\b', Keyword, 'alias'),
+            (r'\bassert\b', Keyword, 'assert'),
             (r'\|', Text, 'continued_line'),
             (r'[ \t]*\n', Whitespace),
         ],
@@ -78,7 +78,7 @@ class KuinLexer(RegexLexer):
         ],
         'multiline_comment': [
             (r'\{', Comment.Multiline, 'multiline_comment'),
-            (r'(?:\s*;.*|[^{}\n]+)', Comment.Multiline),
+            (r'\s*;.*|[^{}\n]+', Comment.Multiline),
             (r'\n', Comment.Multiline),
             (r'\}', Comment.Multiline, '#pop'),
         ],
@@ -291,7 +291,7 @@ class KuinLexer(RegexLexer):
                 ), prefix=r'\b', suffix=r'\b'), Keyword.Type),
 
             # Number
-            (r'\b[0-9]\.[0-9]+(?!\.)(:?e[\+-][0-9]+)?\b', Number.Float),
+            (r'\b[0-9]\.[0-9]+(?!\.)(?:e[+-][0-9]+)?\b', Number.Float),
             (r'\b2#[01]+(?:b(?:8|16|32|64))?\b', Number.Bin),
             (r'\b8#[0-7]+(?:b(?:8|16|32|64))?\b', Number.Oct),
             (r'\b16#[0-9A-F]+(?:b(?:8|16|32|64))?\b', Number.Hex),
@@ -299,22 +299,16 @@ class KuinLexer(RegexLexer):
 
             # String / Char
             (r'"', String.Double, 'string'),
-            (r"'(?:\\.|.)+?'", String.Char),
+            (r"'(?:\\.|[^'\\\n])+?'", String.Char),
 
             # Operator
-            (r'(?:\.|\$[<>]?)', Operator),
-            (r'\^', Operator),
-            (r'(?:\+|-|!|##?)', Operator),
-            (r'(?:\*|/|%)', Operator),
-            (r'(?:~)', Operator),
-            (r'(?:(?:=|<>)(?:&|\$)?|<=?|>=?)', Operator),
-            (r'(?:&)', Operator),
-            (r'(?:\|)', Operator),
-            (r'(?:\?)', Operator),
-            (r'(?::(?::|\+|-|\*|/|%|\^|~)?)', Operator),
+            (r'[-+!*/%^~&|?]', Operator),
+            (r'\.|\$[<>]?|##?', Operator),
+            (r'(?:=|<>)[&$]?|<=?|>=?', Operator),
+            (r':(?::|[-+*/%^~])?', Operator),
 
             # Identifier
-            (r"\b([a-zA-Z_][0-9a-zA-Z_]*)(?=@)\b", Name),
+            (r"\b[a-zA-Z_][0-9a-zA-Z_]*(?=@)\b", Name),
             (r"(@)?\b([a-zA-Z_][0-9a-zA-Z_]*)\b",
              bygroups(Name.Other, Name.Variable)),
         ],

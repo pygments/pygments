@@ -1,0 +1,59 @@
+---input---
+return if $^C;
+print $^V if ${^GLOBAL_PHASE} eq 'RUN';
+delete @^H{ values(%^H) };
+keys %+; keys(%!); scalar @-;
+
+---tokens---
+'return'      Keyword
+' '           Text.Whitespace
+'if'          Keyword
+' '           Text.Whitespace
+'$^C'         Name.Variable.Global
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'print'       Keyword
+' '           Text.Whitespace
+'$^V'         Name.Variable.Global
+' '           Text.Whitespace
+'if'          Keyword
+' '           Text.Whitespace
+'${^GLOBAL_PHASE}' Name.Variable.Global
+' '           Text.Whitespace
+'eq'          Operator.Word
+' '           Text.Whitespace
+"'RUN'"       Literal.String
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'delete'      Name.Builtin
+' '           Text.Whitespace
+'@^H'         Name.Variable.Global
+'{'           Punctuation
+' '           Text.Whitespace
+'values'      Name.Builtin
+'('           Punctuation
+'%^H'         Name.Variable.Global
+')'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'keys'        Name.Builtin
+' '           Text.Whitespace
+'%+'          Name.Variable.Global
+';'           Punctuation
+' '           Text.Whitespace
+'keys'        Name.Builtin
+'('           Punctuation
+'%!'          Name.Variable.Global
+')'           Punctuation
+';'           Punctuation
+' '           Text.Whitespace
+'scalar'      Name.Builtin
+' '           Text.Whitespace
+'@-'          Name.Variable.Global
+';'           Punctuation
+'\n'          Text.Whitespace

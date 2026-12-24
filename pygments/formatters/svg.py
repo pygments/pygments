@@ -10,7 +10,7 @@
 
 from pygments.formatter import Formatter
 from pygments.token import Comment
-from pygments.util import get_bool_opt, get_int_opt, html_escape
+from pygments.util import get_bool_opt, get_int_opt, html_escape, escape_option
 
 __all__ = ['SvgFormatter']
 
@@ -34,6 +34,13 @@ class SvgFormatter(Formatter):
         Don't wrap the SVG ``<text>`` elements in ``<svg><g>`` elements and
         don't add a XML declaration and a doctype.  If true, the `fontfamily`
         and `fontsize` options are ignored.  Defaults to ``False``.
+
+    `raw_options`
+        The `fontfamily` and `fontsize` values are XML-escaped by default. If
+        this option is true, they are put into the output as they are, and
+        you are responsible for the escaping.  Defaults to ``False``.
+
+        .. versionadded:: 2.22
 
     `fontfamily`
         The value to give the wrapping ``<g>`` element's ``font-family``
@@ -84,10 +91,13 @@ class SvgFormatter(Formatter):
     def __init__(self, **options):
         Formatter.__init__(self, **options)
         self.nowrap = get_bool_opt(options, 'nowrap', False)
-        self.fontfamily = options.get('fontfamily', 'monospace')
-        self.fontsize = options.get('fontsize', '14px')
+        self.raw_options = get_bool_opt(options, 'raw_options', False)
+        self.fontfamily = escape_option(options.get('fontfamily', 'monospace'),
+                                        self.raw_options)
+        fontsize = options.get('fontsize', '14px')
+        self.fontsize = escape_option(fontsize, self.raw_options)
         self.xoffset = get_int_opt(options, 'xoffset', 0)
-        fs = self.fontsize.strip()
+        fs = fontsize.strip()
         if fs.endswith('px'):
             fs = fs[:-2].strip()
         try:
@@ -161,16 +171,14 @@ class SvgFormatter(Formatter):
     def _get_style(self, tokentype):
         if tokentype in self._stylecache:
             return self._stylecache[tokentype]
-        otokentype = tokentype
-        while not self.style.styles_token(tokentype):
-            tokentype = tokentype.parent
-        value = self.style.style_for_token(tokentype)
+        value = self.style.token_style(tokentype, css_colors=True)
         result = ''
-        if value['color']:
-            result = ' fill="#' + value['color'] + '"'
-        if value['bold']:
+        if value.color:
+            # a CSS value such as ``transparent`` or ``var(...)`` is valid here
+            result = f' fill="{value.color}"'
+        if value.bold:
             result += ' font-weight="bold"'
-        if value['italic']:
+        if value.italic:
             result += ' font-style="italic"'
-        self._stylecache[otokentype] = result
+        self._stylecache[tokentype] = result
         return result

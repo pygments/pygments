@@ -21,15 +21,13 @@ class PromQLLexer(RegexLexer):
 
     For details about the grammar see:
     https://github.com/prometheus/prometheus/tree/master/promql/parser
-
-    .. versionadded: 2.7
     """
 
     name = "PromQL"
     url = 'https://prometheus.io/docs/prometheus/latest/querying/basics/'
     aliases = ["promql"]
     filenames = ["*.promql"]
-    version_added = ''
+    version_added = '2.7'
 
     base_keywords = (
         words(
@@ -140,9 +138,9 @@ class PromQLLexer(RegexLexer):
             (r"-?[0-9]+\.[0-9]+", Number.Float),
             (r"-?[0-9]+", Number.Integer),
             # Comments
-            (r"#.*?$", Comment.Single),
+            (r"#[^\n]*$", Comment.Single),
             # Operators
-            (r"(\+|\-|\*|\/|\%|\^)", Operator),
+            (r"[+\-*/%^]", Operator),
             (r"==|!=|>=|<=|<|>", Operator),
             (r"and|or|unless", Operator.Word),
             # Metrics
@@ -160,9 +158,12 @@ class PromQLLexer(RegexLexer):
             (r"\n", Whitespace),
             (r"\s+", Whitespace),
             (r",", Punctuation),
-            (r'([_a-zA-Z][a-zA-Z0-9_]*?)(\s*?)(=~|!=|=|!~)(\s*?)("|\')(.*?)("|\')',
+            (r'([_a-zA-Z][a-zA-Z0-9_]*)(\s*)(=~|!=|=|!~)(\s*)(["\'])(.*?)(["\'])',
              bygroups(Name.Label, Whitespace, Operator, Whitespace,
                       Punctuation, String, Punctuation)),
+            # a label without a matcher; taking the whole word keeps the rule
+            # above from scanning it again at each of its characters
+            (r'[_a-zA-Z][a-zA-Z0-9_]*', Name.Label),
         ],
         "range": [
             (r"\]", Punctuation, "#pop"),

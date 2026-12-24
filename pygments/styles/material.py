@@ -11,7 +11,7 @@
 """
 
 from pygments.style import Style
-from pygments.token import Keyword, Name, Comment, String, Escape, \
+from pygments.token import Keyword, Name, Comment, String, \
     Error, Text, Number, Operator, Generic, Punctuation, Literal
 
 
@@ -50,7 +50,6 @@ class MaterialStyle(Style):
 
     styles = {
         Text:                          foreground,
-        Escape:                        cyan,
         Error:                         red,
 
         Keyword:                       violet,

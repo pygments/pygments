@@ -320,7 +320,7 @@ class TeraTermLexer(RegexLexer):
         ],
         'operators': [
             (r'and|not|or|xor', Operator.Word),
-            (r'[!%&*+<=>^~\|\/-]+', Operator),
+            (r'[!%&*+<=>^~\|/-]+', Operator),
             (r'[()]', String.Symbol),
         ],
         'all-whitespace': [

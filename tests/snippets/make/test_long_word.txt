@@ -1,0 +1,13 @@
+---input---
+all: x
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+---tokens---
+'all'         Name.Function
+':'           Operator
+' '           Text.Whitespace
+'x'           Name
+'\n'          Text.Whitespace
+
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' Error
+'\n'          Text.Whitespace

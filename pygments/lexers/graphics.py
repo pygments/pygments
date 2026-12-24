@@ -11,7 +11,7 @@
 from pygments.lexer import RegexLexer, words, include, bygroups, using, \
     this, default
 from pygments.token import Text, Comment, Operator, Keyword, Name, \
-    Number, Punctuation, String, Whitespace
+    Number, Punctuation, String, Whitespace, Error
 
 __all__ = ['GLShaderLexer', 'PostScriptLexer', 'AsymptoteLexer', 'GnuplotLexer',
            'PovrayLexer', 'HLSLShaderLexer']
@@ -335,14 +335,14 @@ class PostScriptLexer(RegexLexer):
             # Numbers
             (r'<[0-9A-Fa-f]+>' + delimiter_end, Number.Hex),
             # Slight abuse: use Oct to signify any explicit base system
-            (r'[0-9]+\#[+-]?([0-9]+\.?|[0-9]*\.[0-9]+|[0-9]+\.[0-9]*)'
+            (r'[0-9]+#[+-]?([0-9]+\.?|[0-9]*\.[0-9]+|[0-9]+\.[0-9]*)'
              r'([eE][0-9]+)?' + delimiter_end, Number.Oct),
             (r'[+-]?([0-9]+\.?|[0-9]*\.[0-9]+|[0-9]+\.[0-9]*)([eE][0-9]+)?'
              + delimiter_end, Number.Float),
             (r'[+-]?[0-9]+' + delimiter_end, Number.Integer),
 
             # References
-            (rf'\/{valid_name}', Name.Variable),
+            (rf'//?{valid_name}', Name.Variable),
 
             # Names
             (valid_name, Name.Function),      # Anything else is executed
@@ -408,7 +408,7 @@ class AsymptoteLexer(RegexLexer):
     version_added = '1.2'
 
     #: optional Comment or Whitespace
-    _ws = r'(?:\s|//.*?\n|/\*.*?\*/)+'
+    _ws = r'(?:\s|//[^\n]*\n|/\*.*?\*/)+'
 
     tokens = {
         'whitespace': [
@@ -462,7 +462,7 @@ class AsymptoteLexer(RegexLexer):
         'root': [
             include('whitespace'),
             # functions
-            (r'((?:[\w*\s])+?(?:\s|\*))'  # return arguments
+            (r'((?:[\w*\s])+?[\s*])'  # return arguments
              r'([a-zA-Z_]\w*)'            # method name
              r'(\s*\([^;]*?\))'           # signature
              r'(' + _ws + r')(\{)',
@@ -470,7 +470,7 @@ class AsymptoteLexer(RegexLexer):
                       Punctuation),
              'function'),
             # function declarations
-            (r'((?:[\w*\s])+?(?:\s|\*))'  # return arguments
+            (r'((?:[\w*\s])+?[\s*])'  # return arguments
              r'([a-zA-Z_]\w*)'            # method name
              r'(\s*\([^;]*?\))'           # signature
              r'(' + _ws + r')(;)',
@@ -559,11 +559,15 @@ class GnuplotLexer(RegexLexer):
              Keyword, 'noargs'),
             (r'([a-zA-Z_]\w*)(\s*)(=)',
              bygroups(Name.Variable, Whitespace, Operator), 'genericargs'),
-            (r'([a-zA-Z_]\w*)(\s*)(\()(.*?)(\))(\s*)(=)',
+            (r'([a-zA-Z_]\w*)(\s*)(\()([^()\n]*)(\))(\s*)(=)',
              bygroups(Name.Function, Whitespace, Punctuation,
                       Text, Punctuation, Whitespace, Operator), 'genericargs'),
             (r'@[a-zA-Z_]\w*', Name.Constant),  # macros
             (r';', Keyword),
+            (r'[{}]', Punctuation),  # blocks
+            # A word that no rule accepts: take all of it at once, since the
+            # assignment rules above scan the whole word each time they fail.
+            (r'[a-zA-Z_]\w*', Error),
         ],
         'comment': [
             (r'[^\\\n]+', Comment),
@@ -578,8 +582,8 @@ class GnuplotLexer(RegexLexer):
         ],
         'noargs': [
             include('whitespace'),
-            # semicolon and newline end the argument list
-            (r';', Punctuation, '#pop'),
+            # semicolon, newline and the end of a block end the argument list
+            (r'[;}]', Punctuation, '#pop'),
             (r'\n', Whitespace, '#pop'),
         ],
         'dqstring': [
@@ -603,10 +607,11 @@ class GnuplotLexer(RegexLexer):
             (r'"', String, 'dqstring'),
             (r"'", String, 'sqstring'),
             (r'(\d+\.\d*|\.\d+|\d+)[eE][+-]?\d+', Number.Float),
-            (r'(\d+\.\d*|\.\d+)', Number.Float),
+            (r'\d+\.\d*|\.\d+', Number.Float),
             (r'-?\d+', Number.Integer),
             ('[,.~!%^&*+=|?:<>/-]', Operator),
-            (r'[{}()\[\]]', Punctuation),
+            (r'\{', Punctuation, 'complex'),
+            (r'[()\[\]]', Punctuation),
             (r'(eq|ne)\b', Operator.Word),
             (r'([a-zA-Z_]\w*)(\s*)(\()',
              bygroups(Name.Function, Text, Punctuation)),
@@ -661,6 +666,18 @@ class GnuplotLexer(RegexLexer):
         ],
         'if': [
             (r'\)', Punctuation, '#pop'),
+            (r'\(', Punctuation, 'parens'),
+            (r'([a-zA-Z_]\w*)(\s*)(\()',
+             bygroups(Name.Function, Text, Punctuation), 'parens'),
+            include('genericargs'),
+        ],
+        'parens': [
+            (r'(?=[;\n])', Text, '#pop'),  # not closed
+            include('if'),
+        ],
+        'complex': [  # a complex number such as {0,1}
+            (r'(?=[;\n])', Text, '#pop'),  # not closed
+            (r'\}', Punctuation, '#pop'),
             include('genericargs'),
         ],
         'pause': [
@@ -763,7 +780,7 @@ class PovrayLexer(RegexLexer):
                 'quadric', 'quartic', 'smooth_triangle', 'sor', 'sphere', 'superellipsoid',
                 'text', 'torus', 'triangle', 'union'), suffix=r'\b'),
              Name.Builtin),
-            (r'\b(x|y|z|u|v)\b', Name.Builtin.Pseudo),
+            (r'\b[xyzuv]\b', Name.Builtin.Pseudo),
             (r'[a-zA-Z_]\w*', Name),
             (r'[0-9]*\.[0-9]+', Number.Float),
             (r'[0-9]+', Number.Integer),

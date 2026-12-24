@@ -108,7 +108,7 @@ class RawTokenLexer(Lexer):
                     ttype = Token
                     ttypes = ttypestr.split('.')[1:]
                     for ttype_ in ttypes:
-                        if not ttype_ or not ttype_[0].isupper():
+                        if not ttype_.isidentifier() or not ttype_[0].isupper():
                             raise ValueError('malformed token name')
                         ttype = getattr(ttype, ttype_)
                     _ttype_cache[ttypestr] = ttype

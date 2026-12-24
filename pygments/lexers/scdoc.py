@@ -36,10 +36,10 @@ class ScdocLexer(RegexLexer):
             (r'^(#)([^#].+\n)', bygroups(Generic.Heading, Text)),
             (r'^(#{2})(.+\n)', bygroups(Generic.Subheading, Text)),
             # bulleted lists
-            (r'^(\s*)([*-])(\s)(.+\n)',
+            (r'^([^\S\n]*)([*-])(\s)(.+\n)',
             bygroups(Text, Keyword, Text, using(this, state='inline'))),
             # numbered lists
-            (r'^(\s*)(\.+\.)( .+\n)',
+            (r'^([^\S\n]*)(\.+\.)( .+\n)',
             bygroups(Text, Keyword, using(this, state='inline'))),
             # quote
             (r'^(\s*>\s)(.+\n)', bygroups(Keyword, Generic.Emph)),
@@ -52,9 +52,9 @@ class ScdocLexer(RegexLexer):
             # escape
             (r'\\.', Text),
             # underlines
-            (r'(\s)(_[^_]+_)(\W|\n)', bygroups(Text, Generic.Emph, Text)),
+            (r'(\s)(_[^_]+_)(\W)', bygroups(Text, Generic.Emph, Text)),
             # bold
-            (r'(\s)(\*[^*]+\*)(\W|\n)', bygroups(Text, Generic.Strong, Text)),
+            (r'(\s)(\*[^*]+\*)(\W)', bygroups(Text, Generic.Strong, Text)),
             # inline code
             (r'`[^`]+`', String.Backtick),
 
