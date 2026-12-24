@@ -1,0 +1,122 @@
+---input---
+$pad = $tabstop - $offs % $tabstop;
+$g[0] %= 100;
+$x%$y; $x %3; $a[1]%$n; $h{a}%2; ($a + $b) % @c;
+my %h = (%a, %$b, %{$c});
+keys %h;
+
+---tokens---
+'$'           Name.Variable
+'pad'         Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$'           Name.Variable
+'tabstop'     Name.Variable
+' '           Text.Whitespace
+'-'           Operator
+' '           Text.Whitespace
+'$'           Name.Variable
+'offs'        Name.Variable
+' '           Text.Whitespace
+'%'           Operator
+' '           Text.Whitespace
+'$'           Name.Variable
+'tabstop'     Name.Variable
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'$'           Name.Variable
+'g'           Name.Variable
+'['           Punctuation
+'0'           Literal.Number.Integer
+']'           Punctuation
+' '           Text.Whitespace
+'%='          Operator
+' '           Text.Whitespace
+'100'         Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'$'           Name.Variable
+'x'           Name.Variable
+'%'           Operator
+'$'           Name.Variable
+'y'           Name.Variable
+';'           Punctuation
+' '           Text.Whitespace
+'$'           Name.Variable
+'x'           Name.Variable
+' '           Text.Whitespace
+'%'           Operator
+'3'           Literal.Number.Integer
+';'           Punctuation
+' '           Text.Whitespace
+'$'           Name.Variable
+'a'           Name.Variable
+'['           Punctuation
+'1'           Literal.Number.Integer
+']'           Punctuation
+'%'           Operator
+'$'           Name.Variable
+'n'           Name.Variable
+';'           Punctuation
+' '           Text.Whitespace
+'$'           Name.Variable
+'h'           Name.Variable
+'{'           Punctuation
+''            Name
+'a'           Name
+'}'           Punctuation
+'%'           Operator
+'2'           Literal.Number.Integer
+';'           Punctuation
+' '           Text.Whitespace
+'('           Punctuation
+'$'           Name.Variable
+'a'           Name.Variable
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'$'           Name.Variable
+'b'           Name.Variable
+')'           Punctuation
+' '           Text.Whitespace
+'%'           Operator
+' '           Text.Whitespace
+'@'           Name.Variable
+'c'           Name.Variable
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'my'          Keyword
+' '           Text.Whitespace
+'%'           Name.Variable
+'h'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'('           Punctuation
+'%'           Name.Variable
+'a'           Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'%$'          Name.Variable
+'b'           Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'%'           Name.Variable
+'{'           Punctuation
+'$'           Name.Variable
+'c'           Name.Variable
+'}'           Punctuation
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'keys'        Name.Builtin
+' '           Text.Whitespace
+'%'           Name.Variable
+'h'           Name.Variable
+';'           Punctuation
+'\n'          Text.Whitespace
