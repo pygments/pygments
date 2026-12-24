@@ -1,0 +1,66 @@
+---input---
+0xFF
+0XdeadBEEF
+0xFFuy
+0x7FF0_0000L
+0x7FF0000000000000LF
+0o17
+0O755s
+0b1010_0101
+0B11uy
+0
+42
+1_000
+3.14
+1e10
+[0x0..0xF]
+
+---tokens---
+'0xFF'        Literal.Number.Hex
+'\n'          Text.Whitespace
+
+'0XdeadBEEF'  Literal.Number.Hex
+'\n'          Text.Whitespace
+
+'0xFFuy'      Literal.Number.Hex
+'\n'          Text.Whitespace
+
+'0x7FF0_0000L' Literal.Number.Hex
+'\n'          Text.Whitespace
+
+'0x7FF0000000000000LF' Literal.Number.Hex
+'\n'          Text.Whitespace
+
+'0o17'        Literal.Number.Oct
+'\n'          Text.Whitespace
+
+'0O755s'      Literal.Number.Oct
+'\n'          Text.Whitespace
+
+'0b1010_0101' Literal.Number.Bin
+'\n'          Text.Whitespace
+
+'0B11uy'      Literal.Number.Bin
+'\n'          Text.Whitespace
+
+'0'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'42'          Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'1_000'       Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'3.14'        Literal.Number.Float
+'\n'          Text.Whitespace
+
+'1e10'        Literal.Number.Float
+'\n'          Text.Whitespace
+
+'['           Operator
+'0x0'         Literal.Number.Hex
+'..'          Operator
+'0xF'         Literal.Number.Hex
+']'           Operator
+'\n'          Text.Whitespace
