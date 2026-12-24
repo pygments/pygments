@@ -36,11 +36,12 @@ class MoonBitLexer(RegexLexer):
     version_added = '2.22'
 
     keywords = words((
-        'as', 'async', 'break', 'catch', 'const', 'continue', 'derive', 'else',
-        'enum', 'extern', 'fn', 'for', 'guard', 'if', 'impl', 'import', 'in',
-        'let', 'loop', 'match', 'mut', 'noraise', 'package', 'priv', 'pub',
-        'raise', 'return', 'struct', 'test', 'trait', 'try', 'type',
-        'typealias', 'while', 'with',
+        'as', 'async', 'await', 'break', 'catch', 'const', 'continue', 'defer',
+        'derive', 'else', 'enum', 'extern', 'fn', 'for', 'guard', 'if', 'impl',
+        'import', 'in', 'is', 'let', 'letrec', 'loop', 'match', 'mut',
+        'nobreak', 'noraise', 'package', 'priv', 'pub', 'raise', 'return',
+        'struct', 'suberror', 'test', 'trait', 'try', 'type', 'typealias',
+        'using', 'while', 'with',
     ), suffix=r'\b')
 
     builtin_types = words((
@@ -80,15 +81,18 @@ class MoonBitLexer(RegexLexer):
             (r'\b(true|false)\b', Keyword.Constant),
             (builtin_types, Keyword.Type),
             # strings
-            (r'"', String, 'string'),
-            (r"b?'(\\.|[^'\\])'", String.Char),
-            # numbers
-            (r'0[xX][0-9a-fA-F_]+', Number.Hex),
-            (r'0[oO][0-7_]+', Number.Oct),
-            (r'0[bB][01_]+', Number.Bin),
+            (r'b?"', String, 'string'),
+            (r"b?'(\\(?:u\{[0-9a-fA-F]+\}|x[0-9a-fA-F]{2}|.)|[^'\\])'",
+             String.Char),
+            # numbers, with the suffix of a 64-bit, unsigned or big integer
+            (r'0[xX][0-9a-fA-F_]+(?:UL|[ULN])?', Number.Hex),
+            (r'0[oO][0-7_]+(?:UL|[ULN])?', Number.Oct),
+            (r'0[bB][01_]+(?:UL|[ULN])?', Number.Bin),
             (r'\d[\d_]*\.[\d_]+([eE][+-]?\d+)?', Number.Float),
             (r'\d[\d_]*[eE][+-]?\d+', Number.Float),
-            (r'\d[\d_]*', Number.Integer),
+            (r'\d[\d_]*(?:UL|[ULN])?', Number.Integer),
+            # a name from another package
+            (r'@\w+', Name.Namespace),
             # operators and punctuation
             (r'\.\.<|\.\.=|\.\.|->|=>|&&|\|\||[=!<>+\-*/%&|^~?]=?', Operator),
             (r'[()\[\]{},;:.]', Punctuation),
