@@ -259,6 +259,8 @@ Version 2.22.0
   * ADL: Fix quadratic running time on a long run of blanks followed by an
     unexpected character (#3328, reported by BrianWillows)
   * Gherkin, LDIF, Zone: Fix quadratic running time on long runs of blanks
+  * Java, Thrift: Fix quadratic running time of method detection on long runs
+    of generic and array brackets without whitespace, such as ``<a<a<a``
   * Fix quadratic running time of the ``analyse_text()`` heuristics of about
     25 lexers (C and its relatives, Antlr, VB.NET, Jasmin, Smali, Objective-J,
     Matlab, Bugs, Jags, Stan, Promela, Rebol, Easytrieve) on long runs of
