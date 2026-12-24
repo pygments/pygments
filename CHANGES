@@ -201,6 +201,8 @@ Version 2.22.0
   * Kotlin: Support multi-dollar string interpolation (``$$"..."`` and
     ``$$$"..."``, including raw strings), where only as many ``$`` as the
     prefix start a template and fewer are literal text
+  * Kotlin: End a raw string at the last three quotes of a run, and don't treat
+    a backslash before a quote in a raw string as an escape
   * Kuin: Don't accept a colon before the exponent of a float literal
     (``1.5:e+3``)
   * Less: Lex the values of variable definitions and the variable references
