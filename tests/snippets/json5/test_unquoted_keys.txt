@@ -1,0 +1,38 @@
+---input---
+{
+  $schema: 'https://example.com/schema.json',
+  $: 1, a$b: 2, \u0061b: 3,
+}
+
+---tokens---
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'$schema'     Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+"'"           Literal.String
+'https://example.com/schema.json' Literal.String
+"'"           Literal.String
+','           Punctuation
+'\n  '        Text.Whitespace
+'$'           Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'a$b'         Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'2'           Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'\\u0061b'    Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'3'           Literal.Number.Float
+','           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
