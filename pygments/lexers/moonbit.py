@@ -1,0 +1,117 @@
+"""
+    pygments.lexers.moonbit
+    ~~~~~~~~~~~~~~~~~~~~~~~
+
+    Lexer for the MoonBit programming language.
+
+    :copyright: Copyright 2006-present by the Pygments team, see AUTHORS.
+    :license: BSD, see LICENSE for details.
+"""
+
+from pygments.lexer import RegexLexer, bygroups, include, words
+from pygments.token import (
+    Comment,
+    Keyword,
+    Name,
+    Number,
+    Operator,
+    Punctuation,
+    String,
+    Whitespace,
+)
+
+__all__ = ['MoonBitLexer']
+
+
+class MoonBitLexer(RegexLexer):
+    """
+    Lexer for the MoonBit programming language.
+    """
+
+    name = 'MoonBit'
+    url = 'https://www.moonbitlang.com/'
+    filenames = ['*.mbt']
+    aliases = ['moonbit', 'mbt']
+    mimetypes = ['text/x-moonbit']
+    version_added = '2.22'
+
+    keywords = words((
+        'as', 'async', 'break', 'catch', 'const', 'continue', 'derive', 'else',
+        'enum', 'extern', 'fn', 'for', 'guard', 'if', 'impl', 'import', 'in',
+        'let', 'loop', 'match', 'mut', 'noraise', 'package', 'priv', 'pub',
+        'raise', 'return', 'struct', 'test', 'trait', 'try', 'type',
+        'typealias', 'while', 'with',
+    ), suffix=r'\b')
+
+    builtin_types = words((
+        'Array', 'BigInt', 'Bool', 'Byte', 'Bytes', 'Char', 'Compare',
+        'Default', 'Double', 'Eq', 'Error', 'Failure', 'FixedArray', 'Float',
+        'FromJson', 'Hash', 'Int', 'Int16', 'Int32', 'Int64', 'Iter', 'Json',
+        'Logger', 'Option', 'Result', 'Show', 'String', 'ToJson', 'UInt',
+        'UInt16', 'UInt32', 'UInt64', 'Unit',
+    ), suffix=r'\b')
+
+    tokens = {
+        'root': [
+            (r'\s+', Whitespace),
+            # comments
+            (r'///[^\n]*', String.Doc),
+            (r'//[^\n]*', Comment.Single),
+            (r'/\*', Comment.Multiline, 'comment'),
+            # attributes and raw multi line strings
+            (r'#\|[^\n]*', String),
+            (r'#\w+', Name.Decorator),
+            # declarations
+            (r'\b(impl)(\s+)(\w+)(\s+)(for)(\s+)(\w+)',
+             bygroups(Keyword, Whitespace, Name.Class, Whitespace, Keyword,
+                      Whitespace, Name.Class)),
+            (r'\b(fn)(\s+)(\w+)',
+             bygroups(Keyword.Declaration, Whitespace, Name.Function)),
+            (r'\b(struct|enum|trait|type|typealias)(\s+)(\w+)',
+             bygroups(Keyword.Declaration, Whitespace, Name.Class)),
+            (r'\b(let)(\s+)(mut)(\s+)(\w+)',
+             bygroups(Keyword.Declaration, Whitespace, Keyword, Whitespace,
+                      Name.Variable)),
+            (r'\b(let|const)(\s+)(\w+)',
+             bygroups(Keyword.Declaration, Whitespace, Name.Variable)),
+            # keywords, literals and builtin types
+            (keywords, Keyword),
+            (r'\b(self|Self)\b', Name.Builtin.Pseudo),
+            (r'\b(true|false)\b', Keyword.Constant),
+            (builtin_types, Keyword.Type),
+            # strings
+            (r'"', String, 'string'),
+            (r"b?'(\\.|[^'\\])'", String.Char),
+            # numbers
+            (r'0[xX][0-9a-fA-F_]+', Number.Hex),
+            (r'0[oO][0-7_]+', Number.Oct),
+            (r'0[bB][01_]+', Number.Bin),
+            (r'\d[\d_]*\.[\d_]+([eE][+-]?\d+)?', Number.Float),
+            (r'\d[\d_]*[eE][+-]?\d+', Number.Float),
+            (r'\d[\d_]*', Number.Integer),
+            # operators and punctuation
+            (r'\.\.<|\.\.=|\.\.|->|=>|&&|\|\||[=!<>+\-*/%&|^~?]=?', Operator),
+            (r'[()\[\]{},;:.]', Punctuation),
+            # identifiers
+            (r'[A-Z][A-Za-z0-9_]*', Name.Class),
+            (r'[a-z_]\w*', Name),
+        ],
+        'comment': [
+            (r'[^*/]+', Comment.Multiline),
+            (r'\*/', Comment.Multiline, '#pop'),
+            (r'[*/]', Comment.Multiline),
+        ],
+        'string': [
+            (r'[^"\\]+', String),
+            (r'\\[nrtbfv0"\\]', String.Escape),
+            (r'\\x[0-9a-fA-F]{2}', String.Escape),
+            (r'\\u\{[0-9a-fA-F]+\}', String.Escape),
+            (r'\\\{', String.Interpol, 'interpolation'),
+            (r'"', String, '#pop'),
+        ],
+        'interpolation': [
+            (r'\{', String.Interpol, '#push'),
+            (r'\}', String.Interpol, '#pop'),
+            include('root'),
+        ],
+    }
