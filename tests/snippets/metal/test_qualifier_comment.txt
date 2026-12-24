@@ -1,0 +1,32 @@
+---input---
+kernel/*c*/ void f() {}
+kernel /*c*/ void g() {}
+
+
+---tokens---
+'kernel'      Keyword.Reserved
+'/*c*/'       Comment.Multiline
+' '           Text.Whitespace
+'void'        Keyword.Type
+' '           Text.Whitespace
+'f'           Name.Function
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'kernel'      Keyword.Reserved
+' '           Text.Whitespace
+'/*c*/'       Comment.Multiline
+' '           Text.Whitespace
+'void'        Keyword.Type
+' '           Text.Whitespace
+'g'           Name.Function
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace

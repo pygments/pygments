@@ -1,0 +1,34 @@
+---input---
+void f(int a [[buffer(0)
+float4 color;
+float position;
+
+
+---tokens---
+'void'        Keyword.Type
+' '           Text.Whitespace
+'f'           Name.Function
+'('           Punctuation
+'int'         Keyword.Type
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'['           Punctuation
+'['           Punctuation
+'buffer'      Name.Attribute
+'('           Punctuation
+'0'           Literal.Number.Integer
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'float4'      Keyword.Type
+' '           Text.Whitespace
+'color'       Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'float'       Keyword.Type
+' '           Text.Whitespace
+'position'    Name
+';'           Punctuation
+'\n'          Text.Whitespace

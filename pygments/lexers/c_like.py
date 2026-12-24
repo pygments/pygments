@@ -20,7 +20,7 @@ from pygments.lexers import _mql_builtins
 
 __all__ = ['PikeLexer', 'NesCLexer', 'ClayLexer', 'ECLexer', 'ValaLexer',
            'CudaLexer', 'SwigLexer', 'MqlLexer', 'ArduinoLexer', 'CharmciLexer',
-           'OmgIdlLexer', 'PromelaLexer']
+           'OmgIdlLexer', 'PromelaLexer', 'MetalLexer']
 
 
 class PikeLexer(CppLexer):
@@ -324,6 +324,217 @@ class CudaLexer(CppLexer):
                 elif value in self.functions:
                     token = Name.Function
             yield index, token, value
+
+
+class MetalLexer(CppLexer):
+    """
+    For Metal Shading Language (MSL) source.
+
+    MSL is based on C++14 (MSL 3.x) and C++17 (MSL 4.x); this lexer extends
+    the C++ lexer with Metal function qualifiers, address spaces, built-in
+    types and ``[[attribute]]`` names.
+    """
+    name = 'Metal'
+    url = 'https://developer.apple.com/metal/'
+    aliases = ['metal', 'msl']
+    filenames = ['*.metal']
+    mimetypes = ['text/x-metal']
+    version_added = '2.22'
+
+    function_qualifiers = {'kernel', 'vertex', 'fragment'}
+    address_spaces = {'device', 'constant', 'thread', 'threadgroup',
+                      'threadgroup_imageblock', 'ray_data', 'object_data'}
+    scalar_types = {'bool', 'char', 'uchar', 'short', 'ushort', 'int', 'uint',
+                    'long', 'ulong', 'half', 'float', 'bfloat', 'size_t',
+                    'ptrdiff_t'}
+    # Vectors of every scalar type and packed vectors of all but bool (the
+    # packed_boolN names are reserved); the short matrix aliases (halfCxR,
+    # floatCxR) exist only for half and float.
+    vector_types = {
+        prefix + t + n
+        for t in ('bool', 'char', 'uchar', 'short', 'ushort', 'int', 'uint',
+                  'long', 'ulong', 'half', 'float', 'bfloat')
+        for n in '234'
+        for prefix in ('', 'packed_')
+        if not (prefix and t == 'bool')
+    } | {
+        f'{t}{c}x{r}' for t in ('half', 'float') for c in '234' for r in '234'
+    }
+    resource_types = {
+        'texture1d', 'texture1d_array', 'texture2d', 'texture2d_array',
+        'texture3d', 'texturecube', 'texturecube_array', 'texture2d_ms',
+        'texture2d_ms_array', 'texture_buffer', 'depth2d', 'depth2d_array',
+        'depthcube', 'depthcube_array', 'depth2d_ms', 'depth2d_ms_array',
+        'sampler', 'imageblock', 'acceleration_structure',
+        'instance_acceleration_structure', 'primitive_acceleration_structure',
+        'intersection_function_table', 'visible_function_table', 'intersector',
+        'intersection_query', 'intersection_result', 'intersection_result_ref',
+        'ray', 'mesh', 'mesh_grid_properties',
+        'patch_control_point', 'render_pipeline_state',
+        'compute_pipeline_state', 'command_buffer', 'atomic', 'atomic_int',
+        'atomic_uint', 'atomic_bool', 'atomic_float', 'atomic_ulong',
+        'simdgroup_matrix', 'simdgroup_half8x8', 'simdgroup_float8x8',
+        'simdgroup_bfloat8x8',
+        'tensor', 'tensor_inline', 'tensor_handle', 'tensor_offset',
+        'tensor_blockwise', 'tensor_plane_data', 'tensor_plane_scales',
+        'cooperative_tensor', 'extents', 'dextents',
+    }
+
+    _dec = r"[0-9](?:'?[0-9])*"
+    _hex = r"[0-9a-fA-F](?:'?[0-9a-fA-F])*"
+
+    tokens = {
+        'root': [
+            # Consume the qualifier so the inherited function rule still
+            # recognizes "type name(" and yields Name.Function.
+            (r'(kernel|vertex|fragment)(\s+|(?=/[*/]))',
+             bygroups(Keyword.Reserved, Whitespace)),
+            inherit,
+        ],
+        'statements': [
+            # Half-precision literals need a '.', an exponent or both
+            # ("2h" is not valid MSL): 0x1.8p1h, 1.0h, 2.H, .5h, 1e-3h.
+            # The optional sign mirrors CppLexer's float rules.
+            (r'-?0[xX](?:' + _hex + r'(?:\.(?:' + _hex + r')?)?|\.' + _hex +
+             r')[pP][+-]?' + _dec + r'[hH]\b', Number.Float),
+            (r'-?(?:(?:' + _dec + r'\.(?:' + _dec + r')?|\.' + _dec +
+             r')(?:[eE][+-]?' + _dec + r')?|' + _dec + r'[eE][+-]?' + _dec +
+             r')[hH]\b', Number.Float),
+            inherit,
+        ],
+    }
+
+    def get_tokens_unprocessed(self, text, stack=('root',)):
+        # CppLexer emits '[[' / ']]' as single tokens when it recognizes an
+        # attribute, but falls back to separate brackets in some contexts,
+        # notably '[[buffer(0)]]' inside a parameter list.  In C++ two
+        # consecutive '[' can only start an attribute, so track brackets
+        # here and give names in attribute-name position (right after the
+        # opening brackets, a top-level ',' or '::') the same Name.Attribute
+        # token CppLexer uses.
+        #
+        # Stack entries: 'a' attribute, 'i' subscript, '(' parenthesis or
+        # '{' braced initializer opened inside one of them.  Only the top is
+        # ever inspected.
+        brackets = []
+        prev = prev2 = prev3 = None  # previous significant token values
+        half_closed = False    # first ']' of a separate ']' ']' pair seen
+        # For each open '(' the two significant values before it, and the
+        # same pair for the last ')' seen, to tell a trailing return type
+        # ('auto f() -> half', '[]() -> half') from member access
+        # ('get(p)->mesh').
+        parens = []
+        closed_paren = None
+
+        def close_bracket():
+            nonlocal half_closed
+            if brackets and brackets[-1] == 'i':
+                brackets.pop()
+            elif brackets and brackets[-1] == 'a':
+                if half_closed:
+                    brackets.pop()
+                    half_closed = False
+                    return
+                half_closed = True
+                return
+            half_closed = False
+
+        for index, token, value in CppLexer.get_tokens_unprocessed(
+                self, text, stack):
+            if token in Text or token in Comment:
+                yield index, token, value
+                continue
+            if (brackets and brackets[-1] == 'a' and prev == ')'
+                    and (token is Name or token in Keyword)):
+                # A name cannot follow a complete attribute argument list:
+                # the attribute was left unclosed.
+                brackets.pop()
+                half_closed = False
+            attribute_name = (brackets and brackets[-1] == 'a'
+                              and prev in ('[[', '[', ',', ':'))
+            arrow = prev == '>' and prev2 == '-'
+            member = prev == '.' or (
+                arrow and not self._is_trailing_return(prev3, closed_paren))
+            if token is Punctuation and value == '(':
+                parens.append((prev2, prev))
+            elif token is Punctuation and value == ')':
+                closed_paren = parens.pop() if parens else None
+            if token is Punctuation:
+                if value == '[[':
+                    brackets.append('a')
+                    half_closed = False
+                elif value == '[':
+                    if prev == '[' and brackets and brackets[-1] == 'i':
+                        brackets[-1] = 'a'
+                    else:
+                        brackets.append('i')
+                    half_closed = False
+                elif value == ']]':
+                    if brackets and brackets[-1] == 'a':
+                        brackets.pop()
+                        half_closed = False
+                    else:
+                        close_bracket()
+                        close_bracket()
+                elif value == ']':
+                    close_bracket()
+                elif value == '(' and brackets:
+                    brackets.append('(')
+                    half_closed = False
+                elif value == ')' and brackets:
+                    if brackets[-1] == '(':
+                        brackets.pop()
+                    else:
+                        brackets.clear()   # unbalanced: recover
+                    half_closed = False
+                elif value == '{' and brackets and brackets[-1] in '(i{':
+                    # Braced initializer inside an argument or subscript,
+                    # e.g. [[buffer(int{0})]].
+                    brackets.append('{')
+                    half_closed = False
+                elif value == '}' and brackets and brackets[-1] == '{':
+                    brackets.pop()
+                    half_closed = False
+                elif value in (';', '{', '}'):
+                    # Statement or block boundary: recover from unclosed
+                    # attributes.
+                    brackets.clear()
+                    half_closed = False
+                else:
+                    half_closed = False
+            else:
+                half_closed = False
+            prev3, prev2, prev = prev2, prev, value
+            if token is Name:
+                if attribute_name:
+                    token = Name.Attribute
+                elif member:
+                    pass
+                elif value in self.address_spaces:
+                    token = Keyword.Type
+                elif value in self.function_qualifiers:
+                    token = Keyword.Reserved
+                elif (value in self.scalar_types or value in self.vector_types
+                      or value in self.resource_types):
+                    token = Keyword.Type
+            elif token is Keyword.Reserved and value == 'thread':
+                # CppLexer reserves 'thread' (MSVC __declspec(thread)); in
+                # MSL it is an address space like the others.
+                token = Keyword.Type
+            yield index, token, value
+
+    @staticmethod
+    def _is_trailing_return(before_arrow, closed_paren):
+        """Whether a '->' preceded by `before_arrow` starts a return type."""
+        if before_arrow in ('const', 'volatile', 'mutable', 'noexcept', '&'):
+            return True    # auto f() const -> T, []() mutable -> T
+        if before_arrow != ')' or closed_paren is None:
+            return False
+        # The ')' closes the parameters of 'auto name(...)', of a lambda
+        # '[...](...)' or a 'noexcept(...)' specifier.
+        before_name, before_paren = closed_paren
+        return (before_name == 'auto' or before_paren == ']'
+                or before_paren == 'noexcept')
 
 
 class SwigLexer(CppLexer):

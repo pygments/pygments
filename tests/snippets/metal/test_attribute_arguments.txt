@@ -1,0 +1,56 @@
+---input---
+constant int color = 2;
+kernel void f(device int *p [[buffer(color)]],
+              uint i [[thread_position_in_grid]]) {}
+
+
+---tokens---
+'constant'    Keyword.Type
+' '           Text.Whitespace
+'int'         Keyword.Type
+' '           Text.Whitespace
+'color'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'kernel'      Keyword.Reserved
+' '           Text.Whitespace
+'void'        Keyword.Type
+' '           Text.Whitespace
+'f'           Name.Function
+'('           Punctuation
+'device'      Keyword.Type
+' '           Text.Whitespace
+'int'         Keyword.Type
+' '           Text.Whitespace
+'*'           Operator
+'p'           Name
+' '           Text.Whitespace
+'['           Punctuation
+'['           Punctuation
+'buffer'      Name.Attribute
+'('           Punctuation
+'color'       Name
+')'           Punctuation
+']'           Punctuation
+']'           Punctuation
+','           Punctuation
+'\n'          Text.Whitespace
+
+'              ' Text.Whitespace
+'uint'        Keyword.Type
+' '           Text.Whitespace
+'i'           Name
+' '           Text.Whitespace
+'[['          Punctuation
+'thread_position_in_grid' Name.Attribute
+']]'          Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace
