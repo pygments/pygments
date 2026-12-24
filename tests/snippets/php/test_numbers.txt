@@ -1,0 +1,82 @@
+---input---
+<?php
+[0b1010, 0B11, 0b1010_0101];
+[0o17, 0O17, 0o1_7, 017, 0_17];
+[0xFF, 0XFF_FF, 42, 1_000_000];
+[1.5, 1_000.50, 6., 1e3, 1.5E-3, 1_0e1_0];
+$a[0]+1;
+
+---tokens---
+'<?php'       Comment.Preproc
+'\n'          Text
+
+'['           Punctuation
+'0b1010'      Literal.Number.Bin
+','           Punctuation
+' '           Text
+'0B11'        Literal.Number.Bin
+','           Punctuation
+' '           Text
+'0b1010_0101' Literal.Number.Bin
+'];'          Punctuation
+'\n'          Text
+
+'['           Punctuation
+'0o17'        Literal.Number.Oct
+','           Punctuation
+' '           Text
+'0O17'        Literal.Number.Oct
+','           Punctuation
+' '           Text
+'0o1_7'       Literal.Number.Oct
+','           Punctuation
+' '           Text
+'017'         Literal.Number.Oct
+','           Punctuation
+' '           Text
+'0_17'        Literal.Number.Oct
+'];'          Punctuation
+'\n'          Text
+
+'['           Punctuation
+'0xFF'        Literal.Number.Hex
+','           Punctuation
+' '           Text
+'0XFF_FF'     Literal.Number.Hex
+','           Punctuation
+' '           Text
+'42'          Literal.Number.Integer
+','           Punctuation
+' '           Text
+'1_000_000'   Literal.Number.Integer
+'];'          Punctuation
+'\n'          Text
+
+'['           Punctuation
+'1.5'         Literal.Number.Float
+','           Punctuation
+' '           Text
+'1_000.50'    Literal.Number.Float
+','           Punctuation
+' '           Text
+'6.'          Literal.Number.Float
+','           Punctuation
+' '           Text
+'1e3'         Literal.Number.Float
+','           Punctuation
+' '           Text
+'1.5E-3'      Literal.Number.Float
+','           Punctuation
+' '           Text
+'1_0e1_0'     Literal.Number.Float
+'];'          Punctuation
+'\n'          Text
+
+'$a'          Name.Variable
+'['           Punctuation
+'0'           Literal.Number.Integer
+']'           Punctuation
+'+'           Operator
+'1'           Literal.Number.Integer
+';'           Punctuation
+'\n'          Text

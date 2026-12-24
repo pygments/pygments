@@ -220,6 +220,9 @@ Version 2.22.0
   * PHP: Recognize comments and heredocs right after an operator
     (``$a=<<<EOT``), end a single-line comment at ``?>``, and extend a comment
     without an end to the end of the text
+  * PHP: Lex binary numbers such as ``0b101``, which were read as an integer
+    and a name, octal numbers with the ``0o`` prefix, and numbers with ``_``
+    separators such as ``1_000`` and ``0x1F_FF``
   * PostScript: Lex immediately evaluated names such as ``//name`` as one token
     (#1487, #3264)
   * Protocol Buffer: Lex strings with escaped quotes as one token, and a
