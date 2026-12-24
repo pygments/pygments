@@ -1854,9 +1854,10 @@ class HandlebarsLexer(RegexLexer):
             (r'[^{]+', Other),
 
             # Comments {{! }} and {{!-- --}} with optional tilde ~
-            # Only the second form can contain }}
-            (r'(?s)\{\{~?!(?=--).*?--~?\}\}', Comment),
-            (r'(?s)\{\{~?!.*?\}\}', Comment),
+            # Only the second form can contain }}.  The end is optional so
+            # that a comment without one runs to the end of the text.
+            (r'\{\{~?!--(?:[^-]|-(?!-~?\}\}))*(?:--~?\}\})?', Comment),
+            (r'\{\{~?!(?:[^}]|\}(?!\}))*(?:\}\})?', Comment),
 
             # HTML Escaping open {{{expression
             (r'(\{\{\{)(\s*)', bygroups(Comment.Special, Text), 'tag'),

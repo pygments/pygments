@@ -4,6 +4,7 @@
 and a second line --}}{{name}}
 {{! two
 lines }}
+{{!-- no end {{name}}
 
 ---tokens---
 '{{! first }}' Comment
@@ -23,3 +24,5 @@ lines }}
 
 '{{! two\nlines }}' Comment
 '\n'          Other
+
+'{{!-- no end {{name}}\n' Comment

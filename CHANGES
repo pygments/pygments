@@ -165,7 +165,8 @@ Version 2.22.0
     (#1041, #3652, reported by bhreinb)
   * Handlebars: Lex comments that start with ``{{~!``, span several lines or
     contain ``}}``, and end a ``{{! }}`` comment at the first ``}}`` instead of
-    the last one on the line
+    the last one on the line; a comment without an end runs to the end of the
+    text and no longer takes quadratic time
   * Hare: Don't highlight ``as`` and ``is`` at the start of an identifier such
     as ``isfile`` (#3308, #3359)
   * Hare: Lex ``=>`` as one operator and not as ``=`` and ``>``
