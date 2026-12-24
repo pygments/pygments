@@ -1,0 +1,454 @@
+'"""'         Literal.String
+'\nThe schema of a ' Literal.String
+'"'           Literal.String
+'small'       Literal.String
+'"'           Literal.String
+' API.\nBlock strings can contain an escaped ' Literal.String
+'\\"""'       Literal.String.Escape
+' too.\n'     Literal.String
+
+'"""'         Literal.String
+'\n'          Text.Whitespace
+
+'schema'      Keyword
+' '           Text.Whitespace
+'@link'       Name.Decorator
+'('           Punctuation
+'url'         Name
+':'           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String
+'https://example.com' Literal.String
+'"'           Literal.String
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'query'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'Query'       Name.Class
+'\n  '        Text.Whitespace
+'mutation'    Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'Mutation'    Name.Class
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'"'           Literal.String
+'A point in time' Literal.String
+'"'           Literal.String
+'\n'          Text.Whitespace
+
+'scalar'      Keyword
+' '           Text.Whitespace
+'DateTime'    Name.Class
+' '           Text.Whitespace
+'@specifiedBy' Name.Decorator
+'('           Punctuation
+'url'         Name
+':'           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String
+'https://example.com/datetime' Literal.String
+'"'           Literal.String
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'scalar'      Keyword
+' '           Text.Whitespace
+'JSON'        Name.Class
+'\n\n'        Text.Whitespace
+
+'directive'   Keyword
+' '           Text.Whitespace
+'@auth'       Name.Decorator
+'('           Punctuation
+'\n  '        Text.Whitespace
+'"'           Literal.String
+'Who may see it' Literal.String
+'"'           Literal.String
+'\n  '        Text.Whitespace
+'role'        Name
+':'           Punctuation
+' '           Text.Whitespace
+'Role'        Name.Class
+'!'           Punctuation
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'ADMIN'       Name.Constant
+'\n'          Text.Whitespace
+
+')'           Punctuation
+' '           Text.Whitespace
+'repeatable'  Keyword
+' '           Text.Whitespace
+'on'          Keyword
+' '           Text.Whitespace
+'OBJECT'      Keyword
+' '           Text.Whitespace
+'|'           Punctuation
+' '           Text.Whitespace
+'FIELD_DEFINITION' Keyword
+'\n\n'        Text.Whitespace
+
+'directive'   Keyword
+' '           Text.Whitespace
+'@internal'   Name.Decorator
+' '           Text.Whitespace
+'on'          Keyword
+'\n  '        Text.Whitespace
+'|'           Punctuation
+' '           Text.Whitespace
+'FIELD'       Keyword
+'\n  '        Text.Whitespace
+'|'           Punctuation
+' '           Text.Whitespace
+'VARIABLE_DEFINITION' Keyword
+'\n\n'        Text.Whitespace
+
+'interface'   Keyword
+' '           Text.Whitespace
+'Node'        Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'id'          Name
+':'           Punctuation
+' '           Text.Whitespace
+'ID'          Name.Builtin
+'!'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'type'        Keyword
+' '           Text.Whitespace
+'Character'   Name.Class
+' '           Text.Whitespace
+'implements'  Keyword
+' '           Text.Whitespace
+'Node'        Name.Class
+' '           Text.Whitespace
+'&'           Punctuation
+' '           Text.Whitespace
+'Entity'      Name.Class
+' '           Text.Whitespace
+'@auth'       Name.Decorator
+'('           Punctuation
+'role'        Name
+':'           Punctuation
+' '           Text.Whitespace
+'USER'        Name.Constant
+')'           Punctuation
+' '           Text.Whitespace
+'@internal'   Name.Decorator
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'"'           Literal.String
+'The id'      Literal.String
+'"'           Literal.String
+'\n  '        Text.Whitespace
+'id'          Name
+':'           Punctuation
+' '           Text.Whitespace
+'ID'          Name.Builtin
+'!'           Punctuation
+'\n  '        Text.Whitespace
+'"""'         Literal.String
+'\n  Who they know\n  ' Literal.String
+'"""'         Literal.String
+'\n  '        Text.Whitespace
+'friends'     Name
+'('           Punctuation
+'first'       Name
+':'           Punctuation
+' '           Text.Whitespace
+'Int'         Name.Builtin
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'10'          Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'tags'        Name
+':'           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'String'      Name.Builtin
+'!'           Punctuation
+']'           Punctuation
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'"'           Literal.String
+'a'           Literal.String
+'"'           Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String
+'b'           Literal.String
+'"'           Literal.String
+']'           Punctuation
+')'           Punctuation
+':'           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'Character'   Name.Class
+'!'           Punctuation
+']'           Punctuation
+'!'           Punctuation
+'\n  '        Text.Whitespace
+'height'      Name
+'('           Punctuation
+'unit'        Name
+':'           Punctuation
+' '           Text.Whitespace
+'Unit'        Name.Class
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'METER'       Name.Constant
+')'           Punctuation
+':'           Punctuation
+' '           Text.Whitespace
+'Float'       Name.Builtin
+' '           Text.Whitespace
+'@deprecated' Name.Decorator
+'('           Punctuation
+'reason'      Name
+':'           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String
+'Use size'    Literal.String
+'"'           Literal.String
+')'           Punctuation
+'\n  '        Text.Whitespace
+'type'        Name
+':'           Punctuation
+' '           Text.Whitespace
+'String'      Name.Builtin
+' '           Text.Whitespace
+'# a field may be named like a keyword' Comment
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'type'        Keyword
+' '           Text.Whitespace
+'Empty'       Name.Class
+'\n'          Text.Whitespace
+
+'type'        Keyword
+' '           Text.Whitespace
+'Droid'       Name.Class
+' '           Text.Whitespace
+'implements'  Keyword
+' '           Text.Whitespace
+'&'           Punctuation
+' '           Text.Whitespace
+'Node'        Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'id'          Name
+':'           Punctuation
+' '           Text.Whitespace
+'ID'          Name.Builtin
+'!'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'union'       Keyword
+' '           Text.Whitespace
+'SearchResult' Name.Class
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'Character'   Name.Class
+' '           Text.Whitespace
+'|'           Punctuation
+' '           Text.Whitespace
+'Droid'       Name.Class
+'\n'          Text.Whitespace
+
+'union'       Keyword
+' '           Text.Whitespace
+'Other'       Name.Class
+' '           Text.Whitespace
+'@internal'   Name.Decorator
+' '           Text.Whitespace
+'='           Punctuation
+'\n  '        Text.Whitespace
+'|'           Punctuation
+' '           Text.Whitespace
+'Character'   Name.Class
+'\n  '        Text.Whitespace
+'|'           Punctuation
+' '           Text.Whitespace
+'Droid'       Name.Class
+'\n\n'        Text.Whitespace
+
+'enum'        Keyword
+' '           Text.Whitespace
+'Role'        Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'"'           Literal.String
+'Can do anything' Literal.String
+'"'           Literal.String
+'\n  '        Text.Whitespace
+'ADMIN'       Name.Constant
+'\n  '        Text.Whitespace
+'USER'        Name.Constant
+' '           Text.Whitespace
+'@deprecated' Name.Decorator
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'input'       Keyword
+' '           Text.Whitespace
+'ReviewInput' Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'stars'       Name
+':'           Punctuation
+' '           Text.Whitespace
+'Int'         Name.Builtin
+'!'           Punctuation
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'5'           Literal.Number.Integer
+'\n  '        Text.Whitespace
+'range'       Name
+':'           Punctuation
+' '           Text.Whitespace
+'Range'       Name.Class
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'min'         Name
+':'           Punctuation
+' '           Text.Whitespace
+'0.25'        Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'max'         Name
+':'           Punctuation
+' '           Text.Whitespace
+'12.75'       Literal.Number.Float
+'}'           Punctuation
+'\n  '        Text.Whitespace
+'note'        Name
+':'           Punctuation
+' '           Text.Whitespace
+'String'      Name.Builtin
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'"""'         Literal.String
+'none'        Literal.String
+'"""'         Literal.String
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'extend'      Keyword
+' '           Text.Whitespace
+'type'        Keyword
+' '           Text.Whitespace
+'Query'       Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'reviews'     Name
+'('           Punctuation
+'episode'     Name
+':'           Punctuation
+' '           Text.Whitespace
+'Episode'     Name.Class
+')'           Punctuation
+':'           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'Review'      Name.Class
+']'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'extend'      Keyword
+' '           Text.Whitespace
+'schema'      Keyword
+' '           Text.Whitespace
+'@internal'   Name.Decorator
+'\n\n'        Text.Whitespace
+
+'query'       Keyword
+' '           Text.Whitespace
+'Reviews'     Name.Function
+'('           Punctuation
+'$max'        Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'Float'       Name.Builtin
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'10.5'        Literal.Number.Float
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'reviews'     Name
+'('           Punctuation
+'min'         Name
+':'           Punctuation
+' '           Text.Whitespace
+'123'         Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'max'         Name
+':'           Punctuation
+' '           Text.Whitespace
+'$max'        Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'note'        Name
+':'           Punctuation
+' '           Text.Whitespace
+'"""'         Literal.String
+'a '          Literal.String
+'"'           Literal.String
+'quoted'      Literal.String
+'"'           Literal.String
+' note'       Literal.String
+'"""'         Literal.String
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'stars'       Name
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
