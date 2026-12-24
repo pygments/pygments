@@ -296,13 +296,17 @@ class RubyLexer(ExtendedRegexLexer):
             # there so that you can use the ternary operator.
             # stupid example:
             #   x>=0?n[x]:""
-            (r'(0_?[0-7]+(?:_[0-7]+)*)(\s*)([/?])?',
+            # Numbers can end with "r" (rational), "i" (imaginary) or both.
+            (r'(\d+(?:_\d+)*(?:\.\d+(?:_\d+)*(?:[eE][+-]?\d+(?:_\d+)*)?'
+             r'|[eE][+-]?\d+(?:_\d+)*)(?:ri?\b|i\b)?)(\s*)([/?])?',
+             bygroups(Number.Float, Whitespace, Operator)),
+            (r'(0[oO]?_?[0-7]+(?:_[0-7]+)*(?:ri?\b|i\b)?)(\s*)([/?])?',
              bygroups(Number.Oct, Whitespace, Operator)),
-            (r'(0x[0-9A-Fa-f]+(?:_[0-9A-Fa-f]+)*)(\s*)([/?])?',
+            (r'(0[xX][0-9A-Fa-f]+(?:_[0-9A-Fa-f]+)*(?:ri?\b|i\b)?)(\s*)([/?])?',
              bygroups(Number.Hex, Whitespace, Operator)),
-            (r'(0b[01]+(?:_[01]+)*)(\s*)([/?])?',
+            (r'(0[bB][01]+(?:_[01]+)*(?:ri?\b|i\b)?)(\s*)([/?])?',
              bygroups(Number.Bin, Whitespace, Operator)),
-            (r'([\d]+(?:_\d+)*)(\s*)([/?])?',
+            (r'((?:0[dD])?\d+(?:_\d+)*(?:ri?\b|i\b)?)(\s*)([/?])?',
              bygroups(Number.Integer, Whitespace, Operator)),
             # Names
             (r'@@[a-zA-Z_]\w*', Name.Variable.Class),
