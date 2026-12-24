@@ -375,14 +375,7 @@
 '\n'          Text.Whitespace
 
 "'"           Literal.String.Single
-'instance variables can be ' Literal.String.Single
-'#@included'  Literal.String.Interpol
-', '          Literal.String.Single
-'#@@class_variables' Literal.String.Interpol
-'\\n'         Literal.String.Escape
-' and '       Literal.String.Single
-'#$globals'   Literal.String.Interpol
-' as well.'   Literal.String.Single
+'instance variables can be #@included, #@@class_variables\\n and #$globals as well.' Literal.String.Single
 "'"           Literal.String.Single
 '\n'          Text.Whitespace
 

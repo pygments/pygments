@@ -124,7 +124,6 @@ class RubyLexer(ExtendedRegexLexer):
 
         # quoted string and symbol
         for name, ttype, end in ('string-double', String.Double, '"'), \
-                                ('string-single', String.Single, "'"),\
                                 ('sym', String.Symbol, '"'), \
                                 ('backtick', String.Backtick, '`'):
             states['simple-'+name] = [
@@ -133,6 +132,13 @@ class RubyLexer(ExtendedRegexLexer):
                 (r'[\\#]', ttype),
                 (end, ttype, '#pop'),
             ]
+
+        # no interpolation, and only the quote and the backslash can be escaped
+        states['simple-string-single'] = [
+            (r"\\[\\']", String.Escape),
+            (r"(?:[^\\']|\\(?![\\']))+", String.Single),
+            (r"'", String.Single, '#pop'),
+        ]
 
         # braced quoted strings
         for lbrace, rbrace, bracecc, name in \

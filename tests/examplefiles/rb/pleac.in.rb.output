@@ -33,7 +33,7 @@
 '='           Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
-'\\n'         Literal.String.Escape
+'\\n'         Literal.String.Single
 "'"           Literal.String.Single
 '                     ' Text.Whitespace
 '# two characters, \\ and an n' Comment.Single
@@ -1313,11 +1313,7 @@
 '\n'          Text.Whitespace
 
 "'"           Literal.String.Single
-'You owe '    Literal.String.Single
-'#{'          Literal.String.Interpol
-'debt'        Name
-'}'           Literal.String.Interpol
-' to me'      Literal.String.Single
+'You owe #{debt} to me' Literal.String.Single
 "'"           Literal.String.Single
 '.'           Operator
 'gsub'        Name
@@ -1754,10 +1750,7 @@
 ','           Punctuation
 ' '           Text.Whitespace
 "'"           Literal.String.Single
-'\\'          Literal.String.Single
-'&'           Literal.String.Single
-'\\'          Literal.String.Single
-'&'           Literal.String.Single
+'\\&\\&'      Literal.String.Single
 "'"           Literal.String.Single
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -2124,13 +2117,7 @@
 'new'         Name
 '('           Punctuation
 "'"           Literal.String.Single
-'('           Literal.String.Single
-'\\'          Literal.String.Single
-'w+)[^,]*'    Literal.String.Single
-'\\b'         Literal.String.Escape
-'('           Literal.String.Single
-'\\'          Literal.String.Single
-'w+)'         Literal.String.Single
+'(\\w+)[^,]*\\b(\\w+)' Literal.String.Single
 "'"           Literal.String.Single
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -4465,10 +4452,7 @@
 ','           Punctuation
 ' '           Text.Whitespace
 "'"           Literal.String.Single
-'\\1'         Literal.String.Escape
-'\\2'         Literal.String.Escape
-','           Literal.String.Single
-'\\3'         Literal.String.Escape
+'\\1\\2,\\3'  Literal.String.Single
 "'"           Literal.String.Single
 ')'           Punctuation
 '\n    '      Text.Whitespace
@@ -5934,8 +5918,7 @@
 '/'           Literal.String.Regex
 ','           Punctuation
 "'"           Literal.String.Single
-'; '          Literal.String.Single
-'\\1'         Literal.String.Escape
+'; \\1'       Literal.String.Single
 "'"           Literal.String.Single
 ')'           Punctuation
 '\n            ' Text.Whitespace
@@ -6450,7 +6433,7 @@
 ','           Punctuation
 ' '           Text.Whitespace
 "'"           Literal.String.Single
-'\\1'         Literal.String.Escape
+'\\1'         Literal.String.Single
 "'"           Literal.String.Single
 ')'           Punctuation
 '\n'          Text.Whitespace
