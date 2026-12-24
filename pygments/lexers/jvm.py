@@ -564,15 +564,58 @@ class GroovyLexer(RegexLexer):
             (r'#!(.*?)$', Comment.Preproc, 'base'),
             default('base'),
         ],
+        # A slash starts a slashy string only where an expression can
+        # start ('base'); after an operand it is the division operator
+        # ('after-operand').  The transitions in 'common' track which
+        # of the two positions the next token is in.
         'base': [
+            (r'\$/((?!/\$).)*/\$', String, ('#pop', 'after-operand')),
+            (r'/(?![/*])(\\\\|\\[^\\]|[^/\\])*/', String,
+             ('#pop', 'after-operand')),
+            include('common'),
+        ],
+        'after-operand': [
+            include('common'),
+        ],
+        # start of a statement (after ';' or '{'), where a command
+        # expression may follow
+        'statement': [
+            (r'(?!(?:assert|break|case|catch|continue|default|do|else|'
+             r'finally|for|if|goto|instanceof|new|return|switch|this|throw|'
+             r'try|while|in|as|def|boolean|byte|char|double|float|int|long|'
+             r'short|void|true|false|null|class|interface|import|package|'
+             r'abstract|const|enum|extends|final|implements|native|private|'
+             r'protected|public|static|strictfp|super|synchronized|throws|'
+             r'transient|volatile)\b)([a-zA-Z_]\w*)'
+             r'(?=[ \t]+/(?![/*\s])[^/\n]*/(?=[\s,)\]}.]|$))',
+             Name, ('#pop', 'base')),
+            (r'\$/((?!/\$).)*/\$', String, ('#pop', 'after-operand')),
+            (r'/(?![/*])(\\|\[^\\]|[^/\\])*/', String,
+             ('#pop', 'after-operand')),
+            include('common'),
+        ],
+        'common': [
+            # command expression: a method name at the start of a line
+            # followed by a slashy string argument, e.g. println /x/
+            (r'^([ \t]*)(?!(?:assert|break|case|catch|continue|default|do|'
+             r'else|finally|for|if|goto|instanceof|new|return|switch|this|'
+             r'throw|try|while|in|as|def|boolean|byte|char|double|float|int|'
+             r'long|short|void|true|false|null|class|interface|import|'
+             r'package|abstract|const|enum|extends|final|implements|native|'
+             r'private|protected|public|static|strictfp|super|synchronized|'
+             r'throws|transient|volatile)\b)([a-zA-Z_]\w*)'
+             r'(?=[ \t]+/(?![/*\s])[^/\n]*/(?=[\s,)\]}.]|$))',
+             bygroups(Whitespace, Name), ('#pop', 'base')),
             (r'[^\S\n]+', Whitespace),
             (r'(//.*?)(\n)', bygroups(Comment.Single, Whitespace)),
             (r'/\*.*?\*/', Comment.Multiline),
             # keywords: go before method names to avoid lexing "throw new XYZ"
             # as a method signature
+            (r'this\b', Keyword, ('#pop', 'after-operand')),
+            (r'super\b', Keyword.Declaration, ('#pop', 'after-operand')),
             (r'(assert|break|case|catch|continue|default|do|else|finally|for|'
-             r'if|goto|instanceof|new|return|switch|this|throw|try|while|in|as)\b',
-             Keyword),
+             r'if|goto|instanceof|new|return|switch|throw|try|while|in|as)\b',
+             Keyword, ('#pop', 'base')),
             # method names
             (r'^(\s{0,128}(?:[a-zA-Z_][\w.\[\]]*\s+){1,32}?)'  # return arguments
              r'('
@@ -581,32 +624,37 @@ class GroovyLexer(RegexLexer):
              r"|'(?:\\\\|\\[^\\]|[^'\\])*'"         # or single-quoted method name
              r')'
              r'(\s*)(\()',                          # signature start
-             bygroups(using(this), Name.Function, Whitespace, Operator)),
-            (r'@[a-zA-Z_][\w.]*', Name.Decorator),
+             bygroups(using(this), Name.Function, Whitespace, Operator),
+             ('#pop', 'base')),
+            (r'@[a-zA-Z_][\w.]*', Name.Decorator, ('#pop', 'base')),
             (r'(abstract|const|enum|extends|final|implements|native|private|'
-             r'protected|public|static|strictfp|super|synchronized|throws|'
-             r'transient|volatile)\b', Keyword.Declaration),
+             r'protected|public|static|strictfp|synchronized|throws|'
+             r'transient|volatile)\b', Keyword.Declaration, ('#pop', 'base')),
             (r'(def|boolean|byte|char|double|float|int|long|short|void)\b',
-             Keyword.Type),
+             Keyword.Type, ('#pop', 'base')),
             (r'(package)(\s+)', bygroups(Keyword.Namespace, Whitespace)),
-            (r'(true|false|null)\b', Keyword.Constant),
+            (r'(true|false|null)\b', Keyword.Constant, ('#pop', 'after-operand')),
             (r'(class|interface)(\s+)', bygroups(Keyword.Declaration, Whitespace),
              'class'),
             (r'(import)(\s+)', bygroups(Keyword.Namespace, Whitespace), 'import'),
-            (r'""".*?"""', String.Double),
-            (r"'''.*?'''", String.Single),
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
-            (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
-            (r'\$/((?!/\$).)*/\$', String),
-            (r'/(\\\\|\\[^\\]|[^/\\])*/', String),
-            (r"'\\.'|'[^\\]'|'\\u[0-9a-fA-F]{4}'", String.Char),
-            (r'(\.)([a-zA-Z_]\w*)', bygroups(Operator, Name.Attribute)),
-            (r'[a-zA-Z_]\w*:', Name.Label),
-            (r'[a-zA-Z_$]\w*', Name),
-            (r'[~^*!%&\[\](){}<>|+=:;,./?-]', Operator),
-            (r'[0-9][0-9]*\.[0-9]+([eE][0-9]+)?[fd]?', Number.Float),
-            (r'0x[0-9a-fA-F]+', Number.Hex),
-            (r'[0-9]+L?', Number.Integer),
+            (r'""".*?"""', String.Double, ('#pop', 'after-operand')),
+            (r"'''.*?'''", String.Single, ('#pop', 'after-operand')),
+            (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double, ('#pop', 'after-operand')),
+            (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single, ('#pop', 'after-operand')),
+            (r"'\\.'|'[^\\]'|'\\u[0-9a-fA-F]{4}'", String.Char,
+             ('#pop', 'after-operand')),
+            (r'(\.)([a-zA-Z_]\w*)', bygroups(Operator, Name.Attribute),
+             ('#pop', 'after-operand')),
+            (r'[a-zA-Z_]\w*:', Name.Label, ('#pop', 'base')),
+            (r'[a-zA-Z_$]\w*', Name, ('#pop', 'after-operand')),
+            (r'\+\+|--', Operator, ('#pop', 'after-operand')),
+            (r'[)\]}]', Operator, ('#pop', 'after-operand')),
+            (r'[;{]', Operator, ('#pop', 'statement')),
+            (r'[~^*!%&[(<>|+=:,./?-]', Operator, ('#pop', 'base')),
+            (r'[0-9][0-9]*\.[0-9]+([eE][0-9]+)?[fd]?', Number.Float,
+             ('#pop', 'after-operand')),
+            (r'0x[0-9a-fA-F]+', Number.Hex, ('#pop', 'after-operand')),
+            (r'[0-9]+L?', Number.Integer, ('#pop', 'after-operand')),
             (r'\n', Whitespace)
         ],
         'class': [
