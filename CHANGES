@@ -205,6 +205,8 @@ Version 2.22.0
   * Org Mode: Lex a target such as ``<<target>>`` as a target and not as a date
   * Org Mode: End a link at the first closing brackets, and not at those of a
     later link
+  * PEG: Lex an escaped bracket in a character class, as in ``[\]]``, as part
+    of the class
   * PostScript: Lex immediately evaluated names such as ``//name`` as one token
     (#1487, #3264)
   * Python: Highlight ``type`` statements, with ``type`` as a keyword and the
@@ -289,6 +291,15 @@ Version 2.22.0
     blanks, on a word ending in ``"`` followed by blanks, and on ``@`` followed
     by a long name
   * MoinWiki, Org Mode: Fix quadratic running time on many ``[``
+  * Angular2, Desktop file, Systemd, NewLisp, PEG, PowerShell, tiddler,
+    Transact-SQL: Fix quadratic running time on many ``[`` without a closing
+    ``]``
+  * Lua, MoonScript: Fix quadratic running time on many ``[[`` without a
+    closing ``]]``; the rest of the text after the last one is a string
+  * C#: Fix quadratic running time on many ``$`` and TOML on a ``'`` without a
+    closing quote
+  * Windows registry: Fix quadratic running time on a line of blanks and
+    colons without a ``=``
   * Fix quadratic running time of the ``analyse_text()`` heuristics of about
     25 lexers (C and its relatives, Antlr, VB.NET, Jasmin, Smali, Objective-J,
     Matlab, Bugs, Jags, Stan, Promela, Rebol, Easytrieve) on long runs of

@@ -246,7 +246,7 @@ class PegLexer(RegexLexer):
             (r'\.', Keyword),
 
             # Character classes
-            (r'(\[)([^\]]*(?:\\.[^\]\\]*)*)(\])',
+            (r'(\[)((?:[^\]\\]|\\.){0,200})(\])',
              bygroups(Punctuation, String, Punctuation)),
 
             # Single and double quoted strings (with optional modifiers)

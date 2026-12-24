@@ -96,7 +96,7 @@ class CSharpLexer(RegexLexer):
                 (r'=~|!=|==|<<|>>|[-+/*%=<>&^|]', Operator),
                 (r'[()\[\];:,.]', Punctuation),
                 (r'[{}]', Punctuation),
-                (r'\$*"{3,}.*?"{3,}', String),
+                (r'(?<!\$)\$*"{3,}.*?"{3,}', String),
                 (r'(?:\$@|@\$)"(""|[^"])*"', String),
                 (r'@"(""|[^"])*"', String),
                 (r'\$?"(\\\\|\\[^\\]|[^"\\\n])*["\n]', String),

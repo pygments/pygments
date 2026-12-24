@@ -920,9 +920,9 @@ class TiddlyWiki5Lexer(RegexLexer):
             # HTML escaped symbols
             (r'&\S*?;', String.Regex),
             # Wiki links
-            (r'(\[{2})([^]\|]+)(\]{2})', bygroups(Text, Name.Tag, Text)),
+            (r'(\[{2})([^\]\|]{1,256})(\]{2})', bygroups(Text, Name.Tag, Text)),
             # External links
-            (r'(\[{2})([^]\|]+)(\|)([^]\|]+)(\]{2})',
+            (r'(\[{2})([^\]\|]{1,256})(\|)([^\]\|]{1,256})(\]{2})',
             bygroups(Text, Name.Tag, Text, Name.Attribute, Text)),
             # Transclusion
             (r'(\{{2})([^}]+)(\}{2})', bygroups(Text, Name.Tag, Text)),

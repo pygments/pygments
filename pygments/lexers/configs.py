@@ -106,7 +106,7 @@ class DesktopLexer(RegexLexer):
         'root': [
             (r'^[ \t]*\n', Whitespace),
             (r'^(#.*)(\n)', bygroups(Comment.Single, Whitespace)),
-            (r'(\[[^\]\n]+\])(\n)', bygroups(Keyword, Whitespace)),
+            (r'(\[[^\[\]\n]+\])(\n)', bygroups(Keyword, Whitespace)),
             (r'([-A-Za-z0-9]+)(\[[^\] \t=]+\])?([ \t]*)(=)([ \t]*)([^\n]*)([ \t\n]*\n)',
              bygroups(Name.Attribute, Name.Namespace, Whitespace, Operator, Whitespace, String, Whitespace)),
             # A key that the rule above did not accept: take all of it at once,
@@ -141,7 +141,7 @@ class SystemdLexer(RegexLexer):
         'root': [
             (r'^[ \t]*\n', Whitespace),
             (r'^([;#].*)(\n)', bygroups(Comment.Single, Whitespace)),
-            (r'(\[[^\]\n]+\])(\n)', bygroups(Keyword, Whitespace)),
+            (r'(\[[^\[\]\n]+\])(\n)', bygroups(Keyword, Whitespace)),
             (r'[ \t]+', Whitespace),
             # A key has no whitespace, and a value does not start with any,
             # which is the preceding group's.
@@ -196,8 +196,9 @@ class RegeditLexer(RegexLexer):
             (r'("(?:\\[\s\S]|[^"\\])+")([ \t]*)(=)([ \t]*)',
              bygroups(Name.Attribute, Whitespace, Operator, Whitespace),
              'value'),
-            # Bare keys (includes @)
-            (r'(.*?)([ \t]*)(=)([ \t]*)',
+            # Bare keys (includes @): the text up to the first `=`, without
+            # the blanks before it
+            (r'((?:[^=\n]*[^ \t=\n])?)([ \t]*)(=)([ \t]*)',
              bygroups(Name.Attribute, Whitespace, Operator, Whitespace),
              'value'),
             # No '=' in the rest of the line: take it up to a comment at once,
@@ -1307,6 +1308,8 @@ class TOMLLexer(RegexLexer):
         ],
         'literal-string': [
             (r".*?'", String.Single, '#pop'),
+            # without the closing quote: the rest of the line at once
+            (r"[^\n]+", String.Single),
         ],
         'multiline-basic-string': [
             (r'"{3,5}', String.Double, '#pop'),

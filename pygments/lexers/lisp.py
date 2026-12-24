@@ -1607,7 +1607,7 @@ class NewLispLexer(RegexLexer):
     )
 
     # valid names
-    valid_name = r'([\w!$%&*+.,/<=>?@^~|-])+|(\[.*?\])+'
+    valid_name = r'([\w!$%&*+.,/<=>?@^~|-])+|(\[[^\]\n]{0,256}\])+'
 
     tokens = {
         'root': [

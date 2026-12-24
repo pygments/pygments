@@ -2276,10 +2276,11 @@ class Angular2Lexer(RegexLexer):
             (r'(\{\{)(\s*)', bygroups(Comment.Preproc, Text), 'ngExpression'),
 
             # (click)="deleteOrder()"; [value]="test"; [(twoWayTest)]="foo.bar"
-            (r'([([]+)([\w:.-]+)([\])]+)(\s*)(=)(\s*)',
+            # (a run of brackets is the start of one attribute only)
+            (r'(?<![([])([([]+)([\w:.-]+)([\])]+)(\s*)(=)(\s*)',
              bygroups(Punctuation, Name.Attribute, Punctuation, Text, Operator, Text),
              'attr'),
-            (r'([([]+)([\w:.-]+)([\])]+)(\s*)',
+            (r'(?<![([])([([]+)([\w:.-]+)([\])]+)(\s*)',
              bygroups(Punctuation, Name.Attribute, Punctuation, Text)),
 
             # *ngIf="..."; #f="ngForm"

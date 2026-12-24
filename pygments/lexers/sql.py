@@ -636,7 +636,8 @@ class TransactSqlLexer(RegexLexer):
             (words(_tsql_builtins.FUNCTIONS, suffix=r'\b'), Name.Function),
             (r'(goto)(\s+)(\w+\b)', bygroups(Keyword, Whitespace, Name.Label)),
             (words(_tsql_builtins.KEYWORDS, suffix=r'\b'), Keyword),
-            (r'(\[)([^]]+)(\])', bygroups(Operator, Name, Operator)),
+            # an identifier has at most 128 characters
+            (r'(\[)([^\]]{1,128})(\])', bygroups(Operator, Name, Operator)),
             (r'0x[0-9a-f]+', Number.Hex),
             # Float variant 1, for example: 1., 1.e2, 1.2e3
             (r'[0-9]+\.[0-9]*(e[+-]?[0-9]+)?', Number.Float),

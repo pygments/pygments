@@ -88,6 +88,8 @@ class LuaLexer(RegexLexer):
 
             # multiline strings
             (r'(?s)\[(=*)\[.*?\]\1\]', String),
+            # a long string without its end goes to the end of the text
+            (r'(?s)\[=*\[.*', String),
 
             (r'::', Punctuation, 'label'),
             (r'\.{3}', Punctuation),
@@ -546,6 +548,8 @@ class MoonScriptLexer(LuaLexer):
             (r'\n', Whitespace),
             (r'[^\S\n]+', Text),
             (r'(?s)\[(=*)\[.*?\]\1\]', String),
+            # a long string without its end goes to the end of the text
+            (r'(?s)\[=*\[.*', String),
             (r'(->|=>)', Name.Function),
             (r':[a-zA-Z_]\w*', Name.Variable),
             (r'(==|!=|~=|<=|>=|\.\.\.|\.\.|[=+\-*/%^<>#!.\\:])', Operator),

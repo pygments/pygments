@@ -772,7 +772,7 @@ class PowerShellLexer(RegexLexer):
             (r'-({})\b'.format('|'.join(operators)), Operator),
             (r'({})-[a-z_]\w*\b'.format('|'.join(verbs)), Name.Builtin),
             (r'({})\s'.format('|'.join(aliases_)), Name.Builtin),
-            (r'\[[a-z_\[][\w. `,\[\]]*\]', Name.Constant),  # .net [type]s
+            (r'\[[a-z_\[][\w. `,\[\]]{0,128}\]', Name.Constant),  # .net [type]s
             (r'-[a-z_]\w*', Name),
             (r'\w+', Name),
             (r'[.,;:@{}\[\]$()=+*/\\&%!~?^`|<>-]', Punctuation),
