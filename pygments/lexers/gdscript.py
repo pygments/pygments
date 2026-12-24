@@ -47,6 +47,8 @@ class GDScriptLexer(RegexLexer):
             # newlines are an error (use "nl" state)
         ]
 
+    digits = r"\d(?:_?\d)*"
+
     tokens = {
         "root": [
             (r"\n", Whitespace),
@@ -56,6 +58,9 @@ class GDScriptLexer(RegexLexer):
              bygroups(Whitespace, String.Affix, String.Doc)),
             (r"[^\S\n]+", Whitespace),
             (r"#.*$", Comment.Single),
+            (r"@[^\W\d]\w*", Name.Decorator),
+            # StringName and NodePath literals
+            (r"[&^](?=[\"'])", String.Affix),
             (r"[]{}:(),;[]", Punctuation),
             (r"(\\)(\n)", bygroups(Text, Whitespace)),
             (r"\\", Text),
@@ -99,7 +104,8 @@ class GDScriptLexer(RegexLexer):
                     "tool", "const", "enum", "export", "onready", "static",
                     "var", "break", "continue", "if", "elif", "else", "for",
                     "pass", "return", "match", "while", "remote", "master",
-                    "puppet", "remotesync", "mastersync", "puppetsync"),
+                    "puppet", "remotesync", "mastersync", "puppetsync",
+                    "await"),
                    suffix=r"\b"), Keyword),
         ],
         "builtins": [
@@ -117,7 +123,7 @@ class GDScriptLexer(RegexLexer):
                     "type_exist", "typeof", "var2bytes", "var2str", "weakref",
                     "yield"), prefix=r"(?<!\.)", suffix=r"\b"),
              Name.Builtin),
-            (r"((?<!\.)(self|false|true)|(PI|TAU|NAN|INF)" r")\b",
+            (r"((?<!\.)(self|super|false|true)|(PI|TAU|NAN|INF)" r")\b",
              Name.Builtin.Pseudo),
             (words(("bool", "int", "float", "String", "NodePath", "Vector2",
                     "Rect2", "Transform2D", "Vector3", "Rect3", "Plane", "Quat",
@@ -130,10 +136,12 @@ class GDScriptLexer(RegexLexer):
              Name.Builtin.Type),
         ],
         "numbers": [
-            (r"(\d+\.\d*|\d*\.\d+)([eE][+-]?[0-9]+)?j?", Number.Float),
-            (r"\d+[eE][+-]?[0-9]+j?", Number.Float),
-            (r"0[xX][a-fA-F0-9]+", Number.Hex),
-            (r"\d+j?", Number.Integer),
+            (rf"({digits}\.(?!\.)(?:{digits})?|\.{digits})([eE][+-]?{digits})?j?",
+             Number.Float),
+            (rf"{digits}[eE][+-]?{digits}j?", Number.Float),
+            (r"0[xX][a-fA-F0-9](?:_?[a-fA-F0-9])*", Number.Hex),
+            (r"0[bB][01](?:_?[01])*", Number.Bin),
+            (rf"{digits}j?", Number.Integer),
         ],
         "name": [(r"[a-zA-Z_]\w*", Name)],
         "funcname": [(r"[a-zA-Z_]\w*", Name.Function, "#pop"), default("#pop")],
