@@ -1,0 +1,73 @@
+---input---
+val s = "a\"b"
+val r = raw"a\"b"
+val t = "\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+val u = raw"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+---tokens---
+'val'         Keyword.Declaration
+' '           Text.Whitespace
+'s'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"a\\"b"'     Literal.String
+'\n'          Text.Whitespace
+
+'val'         Keyword.Declaration
+' '           Text.Whitespace
+'r'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'raw"a\\"b"'  Literal.String
+'\n'          Text.Whitespace
+
+'val'         Keyword.Declaration
+' '           Text.Whitespace
+'t'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\nval u = raw"' Literal.String
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\\'          Operator
+'\n'          Text.Whitespace

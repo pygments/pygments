@@ -101,8 +101,8 @@ class ChapelLexer(RegexLexer):
             (r'[0-9]+', Number.Integer),
 
             # strings
-            (r'"(\\\\|\\"|[^"])*"', String),
-            (r"'(\\\\|\\'|[^'])*'", String),
+            (r'"(?:\\[\s\S]|[^"\\])*"', String),
+            (r"'(?:\\[\s\S]|[^'\\])*'", String),
 
             # tokens
             (r'(=|\+=|-=|\*=|/=|\*\*=|%=|&=|\|=|\^=|&&=|\|\|=|<<=|>>=|'
@@ -120,7 +120,7 @@ class ChapelLexer(RegexLexer):
         ],
         'procname': [
             (r'([a-zA-Z_][.\w$]*|'  # regular function name, including secondary
-             r'\~[a-zA-Z_][.\w$]*|'  # support for legacy destructors
+             r'~[a-zA-Z_][.\w$]*|'  # support for legacy destructors
              r'[+*/!~%<>=&^|\-:]{1,2})',  # operators
              Name.Function, '#pop'),
 

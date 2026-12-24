@@ -54,8 +54,8 @@ class SophiaLexer(RegexLexer):
             (r'(true|false)\b', Keyword.Constant),
             (r'\b([A-Z][\w\']*)(?=\s*\.)', Name.Class, 'dotted'),
             (r'\b([A-Z][\w\']*)', Name.Function),
-            (r'//.*?\n', Comment.Single),
-            (r'\/\*(?!/)', Comment.Multiline, 'comment'),
+            (r'//[^\n]*\n', Comment.Single),
+            (r'/\*(?!/)', Comment.Multiline, 'comment'),
 
             (r'0[xX][\da-fA-F][\da-fA-F_]*', Number.Hex),
             (r'#[\da-fA-F][\da-fA-F_]*', Name.Label),
@@ -81,8 +81,8 @@ class SophiaLexer(RegexLexer):
         ],
         'comment': [
             (r'[^/*]+', Comment.Multiline),
-            (r'\/\*', Comment.Multiline, '#push'),
-            (r'\*\/', Comment.Multiline, '#pop'),
+            (r'/\*', Comment.Multiline, '#push'),
+            (r'\*/', Comment.Multiline, '#pop'),
             (r'\*', Comment.Multiline),
         ],
         'string': [

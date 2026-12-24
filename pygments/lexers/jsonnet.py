@@ -20,7 +20,7 @@ jsonnet_function_token = jsonnet_token + r'(?=\()'
 
 def string_rules(quote_mark):
     return [
-        (rf"[^{quote_mark}\\]", String),
+        (rf"[^{quote_mark}\\]+", String),
         (r"\\.", String.Escape),
         (quote_mark, String, '#pop'),
     ]
@@ -56,7 +56,7 @@ class JsonnetLexer(RegexLexer):
             (r'"', String, 'doublestring'),
             (r'\|\|\|([\s\S])*\|\|\|', String),
             # Jsonnet has no integers, only an IEEE754 64-bit float
-            (r'[+-]?[0-9]+(.[0-9])?', Number.Float),
+            (r'[+-]?[0-9]+(\.[0-9]+)?', Number.Float),
             (r'[!$~+\-&|^=<>*/%:]', Operator),
             (r'\{', Punctuation, 'object'),
             (r'\[', Punctuation, 'array'),

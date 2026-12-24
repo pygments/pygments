@@ -1,0 +1,22 @@
+---input---
+define void @f() {
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-
+}
+
+---tokens---
+'define'      Keyword
+' '           Text.Whitespace
+'void'        Keyword
+' '           Text.Whitespace
+'@f'          Name.Variable.Global
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-' Error
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

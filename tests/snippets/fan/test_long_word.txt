@@ -1,0 +1,33 @@
+---input---
+class Foo {
+  Int x := 1
+}
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+/*bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+---tokens---
+'class'       Keyword
+' '           Text.Whitespace
+'Foo'         Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'Int'         Name.Class
+' '           Text.Whitespace
+'x'           Name.Variable
+' '           Text.Whitespace
+':='          Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'}'           Text
+'\n'          Text.Whitespace
+
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' Text
+'\n'          Text.Whitespace
+
+'/'           Operator
+'*'           Operator
+'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb' Text
+'\n'          Text.Whitespace

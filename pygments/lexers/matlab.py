@@ -26,7 +26,7 @@ __all__ = ['MatlabLexer', 'MatlabSessionLexer', 'OctaveLexer', 'ScilabLexer']
 # the signature, which is valid in all three languages.
 _deffunc = [
     (r'[ \t]+', Whitespace),
-    (r'\.\.\..*?\n', Comment),  # line continuation
+    (r'\.\.\.[^\n]*\n', Comment),  # line continuation
     # output argument(s): `[a, b] =` (may span continuations) or `y =`
     (r'(\[)([^\]]*)(\])([ \t]*)(=)',
      bygroups(Punctuation, Text, Punctuation, Whitespace, Punctuation)),
@@ -39,7 +39,7 @@ _deffunc = [
 ]
 
 _deffunc_args = [
-    (r'\.\.\..*?\n', Comment),  # line continuation
+    (r'\.\.\.[^\n]*\n', Comment),  # line continuation
     (r'\)', Punctuation, '#pop:2'),
     (r'[^)\n.]+', Text),
     (r'[.\n]', Text),
@@ -64,10 +64,11 @@ class MatlabLexer(RegexLexer):
                  'global', 'if', 'methods', 'otherwise', 'parfor',
                  'persistent', 'return', 'spmd', 'switch',
                  'try', 'while')
-    _command = (r'([a-zA-Z_]\w*)([ \t]+)'
+    _command = (r'(?!(?:' + '|'.join(_keywords) + r')\b)'
+                r'([a-zA-Z_]\w*)([ \t]+)'
                 # Check the first argument on the logical line, including
                 # expressions such as "x ...\n  + 1".
-                r'(?=(?:\.\.\..*\n[ \t]*)*'
+                r'(?=(?:\.\.\.[^\n]*\n[ \t]*)*'
                 rf'(?!=|\(|%|,|;|\.\.\.|(?:{_operators})\s)\S)')
 
     tokens = {
@@ -84,8 +85,8 @@ class MatlabLexer(RegexLexer):
             (r'\b\d+\b', Number.Integer),
 
             # punctuation:
-            (r'\[|\]|\(|\)|\{|\}|:|@|\.|,', Punctuation),
-            (r'=|:|;', Punctuation),
+            (r'[\[\](){}:@.,]', Punctuation),
+            (r'[=:;]', Punctuation),
 
             # quote can be transpose, instead of string:
             # (not great, but handles common cases...)
@@ -104,18 +105,18 @@ class MatlabLexer(RegexLexer):
             (r'^!.*', String.Other),
             (r'%\{\s*\n', Comment.Multiline, 'blockcomment'),
             (r'%.*$', Comment),
-            (r'(\s*^\s*)(function)\b', bygroups(Whitespace, Keyword), 'deffunc'),
-            (r'(\s*^\s*)(properties)(\s+)(\()',
+            (r'(?:^|(?=\n))(\n?[^\S\n]*)(function)\b', bygroups(Whitespace, Keyword), 'deffunc'),
+            (r'(?:^|(?=\n))(\n?[^\S\n]*)(properties)(\s+)(\()',
              bygroups(Whitespace, Keyword, Whitespace, Punctuation),
              ('defprops', 'propattrs')),
-            (r'(\s*^\s*)(properties)\b',
+            (r'(?:^|(?=\n))(\n?[^\S\n]*)(properties)\b',
              bygroups(Whitespace, Keyword), 'defprops'),
 
             # from 'iskeyword' on version 9.4 (R2018a):
             # Check that there is no preceding dot, as keywords are valid field
             # names.
             (words(_keywords,
-                   prefix=r'(?<!\.)(\s*)(', suffix=r')\b'),
+                   prefix=r'(?<!\.)([^\S\n]*)(', suffix=r')\b'),
              bygroups(Whitespace, Keyword)),
 
             # command form (before builtins so their arguments are strings):
@@ -125,10 +126,10 @@ class MatlabLexer(RegexLexer):
             # `cd ./ foo`.).  Here, the regex checks that the first word in the
             # line is not followed by <spaces> and then
             # (equal | open-parenthesis | <operator><space> | <space>).
-            # Start at a preceding newline too, before expression whitespace
-            # consumes the indentation. Tokenize the name separately to keep
-            # builtin highlighting without processing its arguments as code.
-            (r'(?:^|(?<=;)|(?=\n))(\s*)' + _command,
+            # Include whitespace through the last newline so that blank lines
+            # and indentation are not consumed by the expression rules first.
+            # Tokenize the command name separately to keep builtin highlighting.
+            (r'((?:^|(?<=;)|\s*\n)[^\S\n]*)' + _command,
              bygroups(Whitespace, using(this), Whitespace), 'commandargs'),
 
             (
@@ -2744,11 +2745,11 @@ class MatlabLexer(RegexLexer):
             (rf'(?:{_operators})(?=\s)', Operator, '#pop'),
             (r"[ \t]+", Whitespace),
             ("'[^']*'", String),
-            (r'(\.\.\.)(.*)(\n[ \t]*)', bygroups(Keyword, Comment, Whitespace)),
+            (r'(\.\.\.)([^\n]*)(\n[ \t]*)', bygroups(Keyword, Comment, Whitespace)),
             (r"(?:[^',;%.\s]|\.(?!\.\.))+", String),
             # A comma can start another command here, but not in arbitrary
             # expressions such as f(a, b -1). Leave keywords to the root state.
-            (r'(,)([ \t]*)(?!(?:' + '|'.join(_keywords) + r')\b)' + _command,
+            (r'(,)([ \t]*)' + _command,
              bygroups(Punctuation, Whitespace, using(this), Whitespace)),
             (r"[,;]", Punctuation, '#pop'),
             default('#pop'),
@@ -2763,14 +2764,14 @@ class MatlabLexer(RegexLexer):
                 and '{' not in first_non_comment):
             return 1.
         # comment
-        elif re.search(r'^\s*%', text, re.M):
+        elif re.search(r'^[^\S\n]*%', text, re.M):
             return 0.2
         # system cmd
         elif re.search(r'^!\w+', text, re.M):
             return 0.2
 
 
-line_re  = re.compile('.*?\n')
+line_re  = re.compile('[^\n]*\n')
 
 
 class MatlabSessionLexer(Lexer):
@@ -3208,14 +3209,14 @@ class OctaveLexer(RegexLexer):
             # operators:
             (r'-|==|~=|<|>|<=|>=|&&|&|~|\|\|?', Operator),
             # operators in Octave but not Matlab requiring escape for re:
-            (r'\*=|\+=|\^=|\/=|\\=|\*\*|\+\+|\.\*\*', Operator),
+            (r'\*=|\+=|\^=|/=|\\=|\*\*|\+\+|\.\*\*', Operator),
             # operators requiring escape for re:
-            (r'\.\*|\*|\+|\.\^|\^|\.\\|\.\/|\/|\\', Operator),
+            (r'\.\*|\*|\+|\.\^|\^|\.\\|\./|/|\\', Operator),
 
 
             # punctuation:
             (r'[\[\](){}:@.,]', Punctuation),
-            (r'=|:|;', Punctuation),
+            (r'[=:;]', Punctuation),
 
             (r'"[^"]*"', String),
 
@@ -3267,7 +3268,7 @@ class ScilabLexer(RegexLexer):
 
     tokens = {
         'root': [
-            (r'//.*?$', Comment.Single),
+            (r'//[^\n]*$', Comment.Single),
             (r'^\s*function\b', Keyword, 'deffunc'),
 
             (words((
@@ -3288,7 +3289,7 @@ class ScilabLexer(RegexLexer):
             # operators:
             (r'-|==|~=|<|>|<=|>=|&&|&|~|\|\|?', Operator),
             # operators requiring escape for re:
-            (r'\.\*|\*|\+|\.\^|\^|\.\\|\.\/|\/|\\', Operator),
+            (r'\.\*|\*|\+|\.\^|\^|\.\\|\./|/|\\', Operator),
 
             # punctuation:
             (r'[\[\](){}@.,=:;]+', Punctuation),

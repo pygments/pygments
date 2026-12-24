@@ -1,0 +1,9 @@
+---input---
+cat <<EOF | grep x
+no end here
+echo still in the here-document
+
+---tokens---
+'cat'         Text
+' '           Text.Whitespace
+'<<EOF | grep x\nno end here\necho still in the here-document\n' Literal.String

@@ -21,6 +21,10 @@ __all__ = ['PythonLexer', 'PythonConsoleLexer', 'PythonTracebackLexer',
            'Python2Lexer', 'Python2TracebackLexer',
            'CythonLexer', 'DgLexer', 'NumPyLexer']
 
+_LOWERCASE_PYTHON_KEYWORDS = '|'.join(
+    k for k in keyword.kwlist if k[0].islower()
+)
+
 
 class PythonLexer(RegexLexer):
     """
@@ -72,8 +76,8 @@ class PythonLexer(RegexLexer):
             # the new style '{}'.format(...) string formatting
             (r'\{'
              r'((\w+)((\.\w+)|(\[[^\]]+\]))*)?'  # field name
-             r'(\![sra])?'                       # conversion
-             r'(\:(.?[<>=\^])?[-+ ]?#?0?(\d+)?,?(\.\d+)?[E-GXb-gnosx%]?)?'
+             r'(![sra])?'                       # conversion
+             r'(:(.?[<>=\^])?[-+ ]?#?0?(\d+)?,?(\.\d+)?[E-GXb-gnosx%]?)?'
              r'\}', String.Interpol),
 
             # backslashes, quotes and formatting signs must be parsed one at a time
@@ -101,9 +105,9 @@ class PythonLexer(RegexLexer):
     tokens = {
         'root': [
             (r'\n', Whitespace),
-            (r'^(\s*)([rRuUbB]{,2})("""[\s\S]*?""")',
+            (r'^([^\S\n]*)([rRuUbB]{,2})("""[\s\S]*?""")',
              bygroups(Whitespace, String.Affix, String.Doc)),
-            (r"^(\s*)([rRuUbB]{,2})('''[\s\S]*?''')",
+            (r"^([^\S\n]*)([rRuUbB]{,2})('''[\s\S]*?''')",
              bygroups(Whitespace, String.Affix, String.Doc)),
             (r'\A#!.+$', Comment.Hashbang),
             (r'#.*$', Comment.Single),
@@ -126,6 +130,11 @@ class PythonLexer(RegexLexer):
             include('expr'),
         ],
         'expr': [
+            (r'[^\S\n]+', Text),
+            include('numbers'),
+            (r'!=|==|<<|>>|:=|[-~+/*%=<>&^|.]', Operator),
+            (r'[]{}:(),;[]', Punctuation),
+            (r'(in|is|and|or|not)\b', Operator.Word),
             # raw f-strings and t-strings
             ('(?i)(r[ft]|[ft]r)(""")',
              bygroups(String.Affix, String.Double),
@@ -175,12 +184,6 @@ class PythonLexer(RegexLexer):
              combined('bytesescape', 'dqs')),
             ("([bB])(')", bygroups(String.Affix, String.Single),
              combined('bytesescape', 'sqs')),
-
-            (r'[^\S\n]+', Text),
-            include('numbers'),
-            (r'!=|==|<<|>>|:=|[-~+/*%=<>&^|.]', Operator),
-            (r'[]{}:(),;[]', Punctuation),
-            (r'(in|is|and|or|not)\b', Operator.Word),
             include('expr-keywords'),
             include('builtins'),
             include('magicfuncs'),
@@ -191,20 +194,22 @@ class PythonLexer(RegexLexer):
             (r'[{([]', Punctuation, 'expr-inside-fstring-inner'),
             # without format specifier
             (r'(=\s*)?'         # debug (https://bugs.python.org/issue36817)
-             r'(\![sraf])?'     # conversion
+             r'(![sraf]\s*)?'  # conversion (whitespace allowed since 3.12)
              r'\}', String.Interpol, '#pop'),
             # with format specifier
             # we'll catch the remaining '}' in the outer scope
             (r'(=\s*)?'         # debug (https://bugs.python.org/issue36817)
-             r'(\![sraf])?'     # conversion
+             r'(![sraf]\s*)?'  # conversion (whitespace allowed since 3.12)
              r':', String.Interpol, '#pop'),
             (r'\s+', Whitespace),  # allow new lines
+            (r'#.*$', Comment.Single),  # allowed since Python 3.12
             include('expr'),
         ],
         'expr-inside-fstring-inner': [
             (r'[{([]', Punctuation, 'expr-inside-fstring-inner'),
             (r'[])}]', Punctuation, '#pop'),
             (r'\s+', Whitespace),  # allow new lines
+            (r'#.*$', Comment.Single),  # allowed since Python 3.12
             include('expr'),
         ],
         'expr-keywords': [
@@ -231,8 +236,17 @@ class PythonLexer(RegexLexer):
              r'(?![ \t]*(?:'           # not followed by...
              r'[:,;=^&|@~)\]}]|(?:' +  # characters and keywords that mean this isn't
                                        # pattern matching (but None/True/False is ok)
-             r'|'.join(k for k in keyword.kwlist if k[0].islower()) + r')\b))',
+             _LOWERCASE_PYTHON_KEYWORDS + r')\b))',
              bygroups(Text, Keyword), 'soft-keywords-inner'),
+            # `type` soft keyword
+            (r'(^[ \t]*)'                     # beginning of line + indentation
+             r'(type)\b'                      # the keyword 'type' followed by
+             r'([ \t]+)'
+             r'(?!(?:' +                      # not a keyword, as in `type in x`
+             r'|'.join(k for k in keyword.kwlist if k[0].islower()) +
+             r')\b)'
+             r'(' + uni_name + r')',          # the type alias name
+             bygroups(Text, Keyword, Text, Name.Class)),
         ],
         'soft-keywords-inner': [
             # optional `_` keyword
@@ -415,8 +429,11 @@ class PythonLexer(RegexLexer):
     }
 
     def analyse_text(text):
-        return shebang_matches(text, r'pythonw?(3(\.\d)?)?') or \
-            'import ' in text[:1000]
+        if text.find('import ', 0, 1000) >= 0:
+            return 1.0
+        if shebang_matches(text, r'pythonw?(3(\.\d)?)?'):
+            return 1.0
+        return 0.0
 
 
 Python3Lexer = PythonLexer
@@ -455,9 +472,9 @@ class Python2Lexer(RegexLexer):
     tokens = {
         'root': [
             (r'\n', Whitespace),
-            (r'^(\s*)([rRuUbB]{,2})("""[\s\S]*?""")',
+            (r'^([^\S\n]*)([rRuUbB]{,2})("""[\s\S]*?""")',
              bygroups(Whitespace, String.Affix, String.Doc)),
-            (r"^(\s*)([rRuUbB]{,2})('''[\s\S]*?''')",
+            (r"^([^\S\n]*)([rRuUbB]{,2})('''[\s\S]*?''')",
              bygroups(Whitespace, String.Affix, String.Doc)),
             (r'[^\S\n]+', Text),
             (r'\A#!.+$', Comment.Hashbang),
@@ -851,8 +868,8 @@ class CythonLexer(RegexLexer):
     tokens = {
         'root': [
             (r'\n', Whitespace),
-            (r'^(\s*)("""[\s\S]*?""")', bygroups(Whitespace, String.Doc)),
-            (r"^(\s*)('''[\s\S]*?''')", bygroups(Whitespace, String.Doc)),
+            (r'^([^\S\n]*)("""[\s\S]*?""")', bygroups(Whitespace, String.Doc)),
+            (r"^([^\S\n]*)('''[\s\S]*?''')", bygroups(Whitespace, String.Doc)),
             (r'[^\S\n]+', Text),
             (r'#.*$', Comment),
             (r'[]{}:(),;[]', Punctuation),
@@ -1032,7 +1049,7 @@ class DgLexer(RegexLexer):
     tokens = {
         'root': [
             (r'\s+', Text),
-            (r'#.*?$', Comment.Single),
+            (r'#[^\n]*$', Comment.Single),
 
             (r'(?i)0b[01]+', Number.Bin),
             (r'(?i)0o[0-7]+', Number.Oct),
@@ -1206,6 +1223,4 @@ class NumPyLexer(PythonLexer):
 
     def analyse_text(text):
         ltext = text[:1000]
-        return (shebang_matches(text, r'pythonw?(3(\.\d)?)?') or
-                'import ' in ltext) \
-            and ('import numpy' in ltext or 'from numpy import' in ltext)
+        return 'import numpy' in ltext or 'from numpy import' in ltext

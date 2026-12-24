@@ -23,10 +23,21 @@ import pytest
 import pygments.lexers
 from pygments.token import Error
 
+_repo = Path(__file__).resolve().parent.parent
+if Path(pygments.__file__).resolve().parent.parent != _repo:
+    pytest.exit(
+        f'the tests would run against {pygments.__file__}, not against '
+        f'{_repo}.\nSince `pytest` uses Pygments internally, it is '
+        'imported early before pytest sets up its import path. Use '
+        '`python -m pytest` which puts the current directory on the '
+        'import path first.', 4)
+
 
 def pytest_addoption(parser):
     parser.addoption('--update-goldens', action='store_true',
                      help='reset golden master benchmarks')
+    parser.addoption('--blowup', action='store_true',
+                     help='also run the (slow) lexer running time tests')
 
 
 class LexerTestItem(pytest.Item):

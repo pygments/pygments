@@ -76,12 +76,12 @@ class SmaliLexer(RegexLexer):
             (r'[0-9]+L?', Number.Integer),
         ],
         'field': [
-            (r'(\$?\b)([\w$]*)(:)',
+            (r'(?<![\w$])(\$?\b)([\w$]*)(:)',
              bygroups(Punctuation, Name.Variable, Punctuation)),
         ],
         'method': [
             (r'<(?:cl)?init>', Name.Function),  # constructor
-            (r'(\$?\b)([\w$]*)(\()',
+            (r'(?<![\w$])(\$?\b)([\w$]*)(\()',
              bygroups(Punctuation, Name.Function, Punctuation)),
         ],
         'label': [
@@ -102,13 +102,13 @@ class SmaliLexer(RegexLexer):
             (r'[ZBSCIJFDV\[]+', Keyword.Type),
         ],
         'comment': [
-            (r'#.*?\n', Comment),
+            (r'#[^\n]*\n', Comment),
         ],
     }
 
     def analyse_text(text):
         score = 0
-        if re.search(r'^\s*\.class\s', text, re.MULTILINE):
+        if re.search(r'^[^\S\n]*\.class\s', text, re.MULTILINE):
             score += 0.5
             if re.search(r'\b((check-cast|instance-of|throw-verification-error'
                          r')\b|(-to|add|[ais]get|[ais]put|and|cmpl|const|div|'

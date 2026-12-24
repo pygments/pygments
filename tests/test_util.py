@@ -115,6 +115,10 @@ def test_doctype_matches():
         '<?xml ?> <DOCTYPE html PUBLIC "a"> <html>', 'html.*')
     assert util.html_doctype_matches(
         '<?xml ?><!DOCTYPE html PUBLIC  "-//W3C//DTD XHTML 1.0 Strict//EN">')
+    # a '>' inside the public identifier
+    assert util.doctype_matches('<!DOCTYPE html PUBLIC "a>b">', 'html.*')
+    # text without a '>' after the declaration
+    assert util.doctype_matches('<!DOCTYPE html>' + 'x' * 100, 'html.*')
 
 
 def test_xml():
@@ -211,3 +215,14 @@ def test_xml_redos_resistance():
     elapsed = time.time() - t0
     assert result is False
     assert elapsed < 2.0, f'Catastrophic backtracking: took {elapsed:.1f}s (should be < 2s)'
+
+
+def test_doctype_redos_resistance():
+    """The DOCTYPE lookup must stay linear without a closing '>'."""
+    import time
+    attack = '<!DOCTYPE a' * 20000
+    t0 = time.time()
+    result = util.html_doctype_matches(attack)
+    elapsed = time.time() - t0
+    assert result is False
+    assert elapsed < 2.0, f'took {elapsed:.1f}s'

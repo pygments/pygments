@@ -18,3 +18,11 @@ load first.mat, delete second.txt
 f(a, b -1)
 load first.mat, if ready
 end
+x = 1
+
+    load blank.mat
+if ready
+    for k = 1:2
+        load data.mat
+    end
+end

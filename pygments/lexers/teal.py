@@ -51,7 +51,7 @@ class TealLexer(RegexLexer):
         'AssetReserve', 'AssetFreeze', 'AssetClawback',
     }, suffix=r'\b')
 
-    identifier = r'[^ \t\n]+(?=\/\/)|[^ \t\n]+'
+    identifier = r'[^ \t\n]+(?=//)|[^ \t\n]+'
     newline = r'\r?\n'
     tokens = {
         'root': [
@@ -73,7 +73,7 @@ class TealLexer(RegexLexer):
             (r'0x[\da-fA-F]+', Number.Hex),
             (r'\d+', Number.Integer),
             (keywords, Keyword),
-            (identifier, Name.Attributes),  # branch targets
+            (identifier, Name.Label),  # branch targets
             (newline, Text, '#pop'),
         ],
         'string': [

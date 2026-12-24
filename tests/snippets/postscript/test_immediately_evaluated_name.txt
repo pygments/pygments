@@ -1,0 +1,16 @@
+---input---
+/ND
+//ND
+{//ND}
+
+---tokens---
+'/ND'         Name.Variable
+'\n'          Text.Whitespace
+
+'//ND'        Name.Variable
+'\n'          Text.Whitespace
+
+'{'           Punctuation
+'//ND'        Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace

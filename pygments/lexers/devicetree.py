@@ -58,14 +58,20 @@ class DevicetreeLexer(RegexLexer):
             (r'(L?)(")', bygroups(String.Affix, String), 'string'),
             (r'0x[0-9a-fA-F]+', Number.Hex),
             (r'\d+', Number.Integer),
-            (r'([^\s{}/*]*)(\s*)(:)', bygroups(Name.Label, Text, Punctuation), '#pop'),
+            # the label is bounded, since the rule is tried again from each
+            # position of a long word
+            (r'([^\s{}/*]{0,100})(\s*)(:)', bygroups(Name.Label, Text, Punctuation), '#pop'),
             (words(('compatible', 'model', 'phandle', 'status', '#address-cells',
                     '#size-cells', 'reg', 'virtual-reg', 'ranges', 'dma-ranges',
                     'device_type', 'name'), suffix=r'\b'), Keyword.Reserved),
-            (r'([~!%^&*+=|?:<>/#-])', Operator),
+            (r'[~!%^&*+=|?:<>/#-]', Operator),
             (r'[(){},.\]]', Punctuation),
             (r'\[', Punctuation, 'bytestring'),
-            (r'[a-zA-Z_][\w-]*(?=(?:\s*,' + _ws + r'[a-zA-Z_][\w-]*)*' + _ws + r'[=;])',
+            # the list is bounded, since the lookahead is repeated for each
+            # name of a long list
+            # and so is the length of the names
+            (r'[a-zA-Z_][\w-]{0,99}'
+             r'(?=(?:\s*,' + _ws + r'[a-zA-Z_][\w-]{0,99}){0,32}' + _ws + r'[=;])',
              Name),
             (r'[a-zA-Z_]\w*', Name.Attribute),
         ],
@@ -77,7 +83,7 @@ class DevicetreeLexer(RegexLexer):
              bygroups(Operator, Name.Function, Punctuation, Name.Namespace,
                       Punctuation, Comment.Multiline, Punctuation), 'node'),
             # Nodes
-            (r'([^/*@\s&]+|/)(@?)((?:0x)?[0-9a-fA-F,]*)(' + _ws + r')(\{)',
+            (r'([^/*@\s&]{1,100}|/)(?:(@)((?:0x)?[0-9a-fA-F,]*))?(' + _ws + r')(\{)',
              bygroups(Name.Function, Operator, Number.Integer,
                       Comment.Multiline, Punctuation), 'node'),
 
@@ -95,7 +101,7 @@ class DevicetreeLexer(RegexLexer):
             (r'(&)(?:([A-Za-z_]\w*)|(\{)([^}]+)(\}))(' + _ws + r')(\{)',
              bygroups(Operator, Name.Function, Punctuation, Name.Namespace,
                       Punctuation, Comment.Multiline, Punctuation), '#push'),
-            (r'([^/*@\s&]+|/)(@?)((?:0x)?[0-9a-fA-F,]*)(' + _ws + r')(\{)',
+            (r'([^/*@\s&]{1,100}|/)(?:(@)((?:0x)?[0-9a-fA-F,]*))?(' + _ws + r')(\{)',
              bygroups(Name.Function, Operator, Number.Integer,
                       Comment.Multiline, Punctuation), '#push'),
 

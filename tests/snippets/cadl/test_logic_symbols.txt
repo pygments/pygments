@@ -1,0 +1,42 @@
+---input---
+a ∈ b ∉ c ∃ d ∄ e ∀ f ∧ g ∨ h ⊻ i ∼ j
+
+---tokens---
+'a'           Name.Class
+' '           Text.Whitespace
+'∈'           Operator
+' '           Text.Whitespace
+'b'           Name.Class
+' '           Text.Whitespace
+'∉'           Operator
+' '           Text.Whitespace
+'c'           Name.Class
+' '           Text.Whitespace
+'∃'           Operator
+' '           Text.Whitespace
+'d'           Name.Class
+' '           Text.Whitespace
+'∄'           Operator
+' '           Text.Whitespace
+'e'           Name.Class
+' '           Text.Whitespace
+'∀'           Operator
+' '           Text.Whitespace
+'f'           Name.Class
+' '           Text.Whitespace
+'∧'           Operator
+' '           Text.Whitespace
+'g'           Name.Class
+' '           Text.Whitespace
+'∨'           Operator
+' '           Text.Whitespace
+'h'           Name.Class
+' '           Text.Whitespace
+'⊻'           Operator
+' '           Text.Whitespace
+'i'           Name.Class
+' '           Text.Whitespace
+'∼'           Operator
+' '           Text.Whitespace
+'j'           Name.Class
+'\n'          Text.Whitespace

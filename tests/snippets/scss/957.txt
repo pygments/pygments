@@ -1,0 +1,31 @@
+---input---
+@mixin prefix($name, $argument) {
+  -webkit-#{$name}: #{$argument};
+}
+
+---tokens---
+'@mixin'      Keyword
+' prefix'     Name.Function
+'('           Punctuation
+'$name'       Name.Variable
+','           Operator
+' '           Text.Whitespace
+'$argument'   Name.Variable
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'-webkit-'    Name.Tag
+'#{'          Literal.String.Interpol
+'$name'       Name.Variable
+'}'           Literal.String.Interpol
+':'           Name.Decorator
+' '           Text.Whitespace
+'#{'          Literal.String.Interpol
+'$argument'   Name.Variable
+'}'           Literal.String.Interpol
+';'           Operator
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

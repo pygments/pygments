@@ -34,11 +34,12 @@ class JSLTLexer(RegexLexer):
         'root': [
             (r'[\t\n\f\r ]+', Whitespace),
             (r'//.*(\n|\Z)', Comment.Single),
+            (r'-?(0|[1-9][0-9]*)(\.[0-9]+([Ee][+-]?[0-9]+)?|[Ee][+-]?[0-9]+)',
+             Number.Float),
             (r'-?(0|[1-9][0-9]*)', Number.Integer),
-            (r'-?(0|[1-9][0-9]*)(.[0-9]+a)?([Ee][+-]?[0-9]+)', Number.Float),
             (r'"([^"\\]|\\.)*"', String.Double),
             (r'[(),:\[\]{}]', Punctuation),
-            (r'(!=|[<=>]=?)', Operator),
+            (r'!=|[<=>]=?', Operator),
             (r'[*+/|-]', Operator),
             (r'\.', Operator),
             (words(('import',), suffix=_WORD_END), Keyword.Namespace, combined('import-path', 'whitespace')),
@@ -78,7 +79,7 @@ class JSLTLexer(RegexLexer):
             (r'[A-Z_a-z][0-9A-Z_a-z-]*', Name.Variable),
         ],
         'import-path': [
-            (r'"([^"]|\\.)*"', String.Symbol, 'root'),
+            (r'"(?:\\[\s\S]|[^"\\])*"', String.Symbol, 'root'),
         ],
         'import-alias': [
             (r'[A-Z_a-z][0-9A-Z_a-z-]*', Name.Namespace, 'root'),

@@ -1,0 +1,226 @@
+---input---
+/Hello\,\s\w+!/
+/Hello\,\s\w+!/i
+/[a-t]-[1-4]/
+/a\/b/i
+/abc\d{2,4}/i
+/Foo(bAr)?/i
+/[aB]*c,/im
+//
+x << /ab+/i
+s.matches?(/a.*/)
+x << a / b / c
+x << 6/3
+x << / b/i
+_return /b/
+x << a /b/ c
+x << a /b/i
+x << (a) /b/ c[1] /d/ 2
+x << "s" /b/ _self /c/ :d
+x << _block >> 1 _endblock /b/ c
+x << a
+/b/i.matches?(c)
+x << a /
+b / c
+x << /\/\/\/
+
+---tokens---
+'/Hello\\,\\s\\w+!/' Literal.String.Regex
+'\n'          Text.Whitespace
+
+'/Hello\\,\\s\\w+!/i' Literal.String.Regex
+'\n'          Text.Whitespace
+
+'/[a-t]-[1-4]/' Literal.String.Regex
+'\n'          Text.Whitespace
+
+'/a\\/b/i'    Literal.String.Regex
+'\n'          Text.Whitespace
+
+'/abc\\d{2,4}/i' Literal.String.Regex
+'\n'          Text.Whitespace
+
+'/Foo(bAr)?/i' Literal.String.Regex
+'\n'          Text.Whitespace
+
+'/[aB]*c,/im' Literal.String.Regex
+'\n'          Text.Whitespace
+
+'//'          Literal.String.Regex
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'<<'          Operator
+' '           Text.Whitespace
+'/ab+/i'      Literal.String.Regex
+'\n'          Text.Whitespace
+
+'s'           Name
+'.'           Punctuation
+'matches?'    Name
+'('           Punctuation
+'/a.*/'       Literal.String.Regex
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'<<'          Operator
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'/'           Operator
+' '           Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'/'           Operator
+' '           Text.Whitespace
+'c'           Name
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'<<'          Operator
+' '           Text.Whitespace
+'6'           Literal.Number.Integer
+'/'           Operator
+'3'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'<<'          Operator
+' '           Text.Whitespace
+'/ b/i'       Literal.String.Regex
+'\n'          Text.Whitespace
+
+'_return'     Operator
+' '           Text.Whitespace
+'/b/'         Literal.String.Regex
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'<<'          Operator
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'/'           Operator
+'b'           Name
+'/'           Operator
+' '           Text.Whitespace
+'c'           Name
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'<<'          Operator
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'/'           Operator
+'b'           Name
+'/'           Operator
+'i'           Name
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'<<'          Operator
+' '           Text.Whitespace
+'('           Punctuation
+'a'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'/'           Operator
+'b'           Name
+'/'           Operator
+' '           Text.Whitespace
+'c'           Name
+'['           Punctuation
+'1'           Literal.Number.Integer
+']'           Punctuation
+' '           Text.Whitespace
+'/'           Operator
+'d'           Name
+'/'           Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'<<'          Operator
+' '           Text.Whitespace
+'"s"'         Literal.String.Double
+' '           Text.Whitespace
+'/'           Operator
+'b'           Name
+'/'           Operator
+' '           Text.Whitespace
+'_self'       Name.Class
+' '           Text.Whitespace
+'/'           Operator
+'c'           Name
+'/'           Operator
+' '           Text.Whitespace
+':d'          Literal.String.Symbol
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'<<'          Operator
+' '           Text.Whitespace
+'_block'      Keyword
+' '           Text.Whitespace
+'>>'          Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'_endblock'   Keyword
+' '           Text.Whitespace
+'/'           Operator
+'b'           Name
+'/'           Operator
+' '           Text.Whitespace
+'c'           Name
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'<<'          Operator
+' '           Text.Whitespace
+'a'           Name
+'\n'          Text.Whitespace
+
+'/b/i'        Literal.String.Regex
+'.'           Punctuation
+'matches?'    Name
+'('           Punctuation
+'c'           Name
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'<<'          Operator
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'/'           Operator
+'\n'          Text.Whitespace
+
+'b'           Name
+' '           Text.Whitespace
+'/'           Operator
+' '           Text.Whitespace
+'c'           Name
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'<<'          Operator
+' '           Text.Whitespace
+'/\\/\\/\\/'  Literal.String.Regex
+'\n'          Text.Whitespace

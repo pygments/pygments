@@ -37,51 +37,7 @@
 '(*'          Comment.Multiline
 '(*'          Comment.Multiline
 '(*'          Comment.Multiline
-' '           Comment.Multiline
-'T'           Comment.Multiline
-'h'           Comment.Multiline
-'i'           Comment.Multiline
-'s'           Comment.Multiline
-' '           Comment.Multiline
-'f'           Comment.Multiline
-'i'           Comment.Multiline
-'l'           Comment.Multiline
-'e'           Comment.Multiline
-' '           Comment.Multiline
-'i'           Comment.Multiline
-'s'           Comment.Multiline
-' '           Comment.Multiline
-'a'           Comment.Multiline
-'l'           Comment.Multiline
-'l'           Comment.Multiline
-' '           Comment.Multiline
-'p'           Comment.Multiline
-'r'           Comment.Multiline
-'e'           Comment.Multiline
-'t'           Comment.Multiline
-'t'           Comment.Multiline
-'y'           Comment.Multiline
-' '           Comment.Multiline
-'s'           Comment.Multiline
-'t'           Comment.Multiline
-'r'           Comment.Multiline
-'a'           Comment.Multiline
-'n'           Comment.Multiline
-'g'           Comment.Multiline
-'e'           Comment.Multiline
-' '           Comment.Multiline
-'S'           Comment.Multiline
-'t'           Comment.Multiline
-'a'           Comment.Multiline
-'n'           Comment.Multiline
-'d'           Comment.Multiline
-'a'           Comment.Multiline
-'r'           Comment.Multiline
-'d'           Comment.Multiline
-' '           Comment.Multiline
-'M'           Comment.Multiline
-'L'           Comment.Multiline
-' '           Comment.Multiline
+' This file is all pretty strange Standard ML ' Comment.Multiline
 '*)'          Comment.Multiline
 '*)'          Comment.Multiline
 '*)'          Comment.Multiline
@@ -93,55 +49,14 @@
 '\n'          Text
 
 '(*'          Comment.Multiline
-' '           Comment.Multiline
-'R'           Comment.Multiline
-'o'           Comment.Multiline
-'b'           Comment.Multiline
-'e'           Comment.Multiline
-'r'           Comment.Multiline
-'t'           Comment.Multiline
-' '           Comment.Multiline
-'J'           Comment.Multiline
-'.'           Comment.Multiline
-' '           Comment.Multiline
-'S'           Comment.Multiline
-'i'           Comment.Multiline
-'m'           Comment.Multiline
-'m'           Comment.Multiline
-'o'           Comment.Multiline
-'n'           Comment.Multiline
-'s'           Comment.Multiline
-' '           Comment.Multiline
+' Robert J. Simmons ' Comment.Multiline
 '*)'          Comment.Multiline
 '\n\n'        Text
 
 '(*'          Comment.Multiline
-' '           Comment.Multiline
-'C'           Comment.Multiline
-'o'           Comment.Multiline
-'m'           Comment.Multiline
-'m'           Comment.Multiline
-'e'           Comment.Multiline
-'n'           Comment.Multiline
-'t'           Comment.Multiline
-'s'           Comment.Multiline
-' '           Comment.Multiline
+' Comments '  Comment.Multiline
 '(*'          Comment.Multiline
-' '           Comment.Multiline
-'c'           Comment.Multiline
-'a'           Comment.Multiline
-'n'           Comment.Multiline
-' '           Comment.Multiline
-'b'           Comment.Multiline
-'e'           Comment.Multiline
-' '           Comment.Multiline
-'n'           Comment.Multiline
-'e'           Comment.Multiline
-'s'           Comment.Multiline
-'t'           Comment.Multiline
-'e'           Comment.Multiline
-'d'           Comment.Multiline
-' '           Comment.Multiline
+' can be nested ' Comment.Multiline
 '*)'          Comment.Multiline
 ' '           Comment.Multiline
 '*)'          Comment.Multiline
@@ -169,11 +84,7 @@
 ','           Punctuation
 ' '           Text
 '"'           Literal.String.Double
-'t'           Literal.String.Double
-'h'           Literal.String.Double
-'r'           Literal.String.Double
-'e'           Literal.String.Double
-'e'           Literal.String.Double
+'three'       Literal.String.Double
 '"'           Literal.String.Double
 ')'           Punctuation
 '\n'          Text
@@ -190,23 +101,7 @@
 'struct'      Keyword.Reserved
 '\n  '        Text
 '(*'          Comment.Multiline
-' '           Comment.Multiline
-'T'           Comment.Multiline
-'h'           Comment.Multiline
-'e'           Comment.Multiline
-'s'           Comment.Multiline
-'e'           Comment.Multiline
-' '           Comment.Multiline
-'l'           Comment.Multiline
-'o'           Comment.Multiline
-'o'           Comment.Multiline
-'k'           Comment.Multiline
-' '           Comment.Multiline
-'g'           Comment.Multiline
-'o'           Comment.Multiline
-'o'           Comment.Multiline
-'d'           Comment.Multiline
-' '           Comment.Multiline
+' These look good ' Comment.Multiline
 '*)'          Comment.Multiline
 '\n  '        Text
 'val'         Keyword.Reserved
@@ -223,11 +118,7 @@
 ','           Punctuation
 ' '           Text
 '"'           Literal.String.Double
-'t'           Literal.String.Double
-'h'           Literal.String.Double
-'r'           Literal.String.Double
-'e'           Literal.String.Double
-'e'           Literal.String.Double
+'three'       Literal.String.Double
 '"'           Literal.String.Double
 ')'           Punctuation
 '\n  '        Text
@@ -242,149 +133,15 @@
 'x'           Name
 '\n\n  '      Text
 '(*'          Comment.Multiline
-' '           Comment.Multiline
-'A'           Comment.Multiline
-'l'           Comment.Multiline
-'t'           Comment.Multiline
-'h'           Comment.Multiline
-'o'           Comment.Multiline
-'u'           Comment.Multiline
-'g'           Comment.Multiline
-'h'           Comment.Multiline
-' '           Comment.Multiline
-'t'           Comment.Multiline
-'h'           Comment.Multiline
-'e'           Comment.Multiline
-'s'           Comment.Multiline
-'e'           Comment.Multiline
-' '           Comment.Multiline
-'l'           Comment.Multiline
-'o'           Comment.Multiline
-'o'           Comment.Multiline
-'k'           Comment.Multiline
-' '           Comment.Multiline
-'b'           Comment.Multiline
-'a'           Comment.Multiline
-'d'           Comment.Multiline
-' '           Comment.Multiline
+' Although these look bad ' Comment.Multiline
 '('           Comment.Multiline
-'n'           Comment.Multiline
-'o'           Comment.Multiline
-'t'           Comment.Multiline
-' '           Comment.Multiline
-'a'           Comment.Multiline
-'l'           Comment.Multiline
-'l'           Comment.Multiline
-' '           Comment.Multiline
-'t'           Comment.Multiline
-'h'           Comment.Multiline
-'e'           Comment.Multiline
-' '           Comment.Multiline
-'n'           Comment.Multiline
-'u'           Comment.Multiline
-'m'           Comment.Multiline
-'b'           Comment.Multiline
-'e'           Comment.Multiline
-'r'           Comment.Multiline
-'s'           Comment.Multiline
-' '           Comment.Multiline
-'a'           Comment.Multiline
-'r'           Comment.Multiline
-'e'           Comment.Multiline
-' '           Comment.Multiline
-'c'           Comment.Multiline
-'o'           Comment.Multiline
-'n'           Comment.Multiline
-'s'           Comment.Multiline
-'t'           Comment.Multiline
-'a'           Comment.Multiline
-'n'           Comment.Multiline
-'t'           Comment.Multiline
-'s'           Comment.Multiline
+'not all the numbers are constants' Comment.Multiline
 ')'           Comment.Multiline
-','           Comment.Multiline
-' '           Comment.Multiline
-' '           Comment.Multiline
-' '           Comment.Multiline
-' '           Comment.Multiline
-' '           Comment.Multiline
-' '           Comment.Multiline
-' '           Comment.Multiline
+',       '    Comment.Multiline
 '*'           Comment.Multiline
-'\n'          Comment.Multiline
-
-' '           Comment.Multiline
-' '           Comment.Multiline
-' '           Comment.Multiline
+'\n   '       Comment.Multiline
 '*'           Comment.Multiline
-' '           Comment.Multiline
-'t'           Comment.Multiline
-'h'           Comment.Multiline
-'e'           Comment.Multiline
-'y'           Comment.Multiline
-' '           Comment.Multiline
-'n'           Comment.Multiline
-'e'           Comment.Multiline
-'v'           Comment.Multiline
-'e'           Comment.Multiline
-'r'           Comment.Multiline
-' '           Comment.Multiline
-'o'           Comment.Multiline
-'c'           Comment.Multiline
-'c'           Comment.Multiline
-'u'           Comment.Multiline
-'r'           Comment.Multiline
-' '           Comment.Multiline
-'i'           Comment.Multiline
-'n'           Comment.Multiline
-' '           Comment.Multiline
-'p'           Comment.Multiline
-'r'           Comment.Multiline
-'a'           Comment.Multiline
-'c'           Comment.Multiline
-'t'           Comment.Multiline
-'i'           Comment.Multiline
-'c'           Comment.Multiline
-'e'           Comment.Multiline
-','           Comment.Multiline
-' '           Comment.Multiline
-'a'           Comment.Multiline
-'s'           Comment.Multiline
-' '           Comment.Multiline
-'t'           Comment.Multiline
-'h'           Comment.Multiline
-'e'           Comment.Multiline
-'y'           Comment.Multiline
-' '           Comment.Multiline
-'a'           Comment.Multiline
-'r'           Comment.Multiline
-'e'           Comment.Multiline
-' '           Comment.Multiline
-'e'           Comment.Multiline
-'q'           Comment.Multiline
-'u'           Comment.Multiline
-'i'           Comment.Multiline
-'v'           Comment.Multiline
-'a'           Comment.Multiline
-'l'           Comment.Multiline
-'e'           Comment.Multiline
-'n'           Comment.Multiline
-'t'           Comment.Multiline
-' '           Comment.Multiline
-'t'           Comment.Multiline
-'o'           Comment.Multiline
-' '           Comment.Multiline
-'t'           Comment.Multiline
-'h'           Comment.Multiline
-'e'           Comment.Multiline
-' '           Comment.Multiline
-'a'           Comment.Multiline
-'b'           Comment.Multiline
-'o'           Comment.Multiline
-'v'           Comment.Multiline
-'e'           Comment.Multiline
-'.'           Comment.Multiline
-' '           Comment.Multiline
+' they never occur in practice, as they are equivalent to the above. ' Comment.Multiline
 '*)'          Comment.Multiline
 '\n  '        Text
 'val'         Keyword.Reserved
@@ -406,11 +163,7 @@
 '='           Punctuation
 ' '           Text
 '"'           Literal.String.Double
-'t'           Literal.String.Double
-'h'           Literal.String.Double
-'r'           Literal.String.Double
-'e'           Literal.String.Double
-'e'           Literal.String.Double
+'three'       Literal.String.Double
 '"'           Literal.String.Double
 ','           Punctuation
 ' '           Text
@@ -476,11 +229,7 @@
 ','           Punctuation
 ' '           Text
 '"'           Literal.String.Double
-'t'           Literal.String.Double
-'h'           Literal.String.Double
-'r'           Literal.String.Double
-'e'           Literal.String.Double
-'e'           Literal.String.Double
+'three'       Literal.String.Double
 '"'           Literal.String.Double
 ')'           Punctuation
 '\n  '        Text
@@ -766,52 +515,19 @@
 'struct'      Keyword.Reserved
 ' '           Text
 '(*'          Comment.Multiline
-' '           Comment.Multiline
-'W'           Comment.Multiline
-'h'           Comment.Multiline
-'a'           Comment.Multiline
-'t'           Comment.Multiline
-' '           Comment.Multiline
+' What '      Comment.Multiline
 '(*'          Comment.Multiline
-' '           Comment.Multiline
-'A'           Comment.Multiline
-' '           Comment.Multiline
+' A '         Comment.Multiline
 '*'           Comment.Multiline
-' '           Comment.Multiline
-'s'           Comment.Multiline
-'t'           Comment.Multiline
-'r'           Comment.Multiline
-'a'           Comment.Multiline
-'n'           Comment.Multiline
-'g'           Comment.Multiline
-'e'           Comment.Multiline
-' '           Comment.Multiline
+' strange '   Comment.Multiline
 '*'           Comment.Multiline
-' '           Comment.Multiline
-'n'           Comment.Multiline
-'a'           Comment.Multiline
-'m'           Comment.Multiline
-'e'           Comment.Multiline
-' '           Comment.Multiline
+' name '      Comment.Multiline
 '*)'          Comment.Multiline
-' '           Comment.Multiline
-'f'           Comment.Multiline
-'o'           Comment.Multiline
-'r'           Comment.Multiline
-' '           Comment.Multiline
+' for '       Comment.Multiline
 ')'           Comment.Multiline
-' '           Comment.Multiline
-'a'           Comment.Multiline
-' '           Comment.Multiline
+' a '         Comment.Multiline
 '('           Comment.Multiline
-' '           Comment.Multiline
-'s'           Comment.Multiline
-'t'           Comment.Multiline
-'r'           Comment.Multiline
-'u'           Comment.Multiline
-'c'           Comment.Multiline
-'t'           Comment.Multiline
-' '           Comment.Multiline
+' struct '    Comment.Multiline
 '*)'          Comment.Multiline
 '\n\n'        Text
 
@@ -1155,17 +871,7 @@
 'print'       Name
 ' '           Text
 '"'           Literal.String.Double
-'W'           Literal.String.Double
-'e'           Literal.String.Double
-'i'           Literal.String.Double
-'r'           Literal.String.Double
-'d'           Literal.String.Double
-','           Literal.String.Double
-' '           Literal.String.Double
-'h'           Literal.String.Double
-'u'           Literal.String.Double
-'h'           Literal.String.Double
-'?'           Literal.String.Double
+'Weird, huh?' Literal.String.Double
 '\\n'         Literal.String.Escape
 '"'           Literal.String.Double
 '\n'          Text
@@ -1915,36 +1621,19 @@
 '='           Punctuation
 ' '           Text
 '"'           Literal.String.Double
-'f'           Literal.String.Double
-'o'           Literal.String.Double
-'o'           Literal.String.Double
-' '           Literal.String.Double
+'foo '        Literal.String.Double
 '\\\n \t \\'  Literal.String.Interpol
-' '           Literal.String.Double
-'b'           Literal.String.Double
-'a'           Literal.String.Double
-'r'           Literal.String.Double
+' bar'        Literal.String.Double
 '"'           Literal.String.Double
 ' '           Text
 '^'           Name
 ' '           Text
 '"'           Literal.String.Double
-'b'           Literal.String.Double
-'a'           Literal.String.Double
-'z'           Literal.String.Double
-' '           Literal.String.Double
+'baz '        Literal.String.Double
 '\\        \n  \t \\' Literal.String.Interpol
-' '           Literal.String.Double
-'a'           Literal.String.Double
-'n'           Literal.String.Double
-'d'           Literal.String.Double
-' '           Literal.String.Double
+' and '       Literal.String.Double
 '\\ \n   \t \\' Literal.String.Interpol
-' '           Literal.String.Double
-'s'           Literal.String.Double
-'u'           Literal.String.Double
-'c'           Literal.String.Double
-'h'           Literal.String.Double
+' such'       Literal.String.Double
 '\\n'         Literal.String.Escape
 '"'           Literal.String.Double
 '\n\n'        Text

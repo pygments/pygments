@@ -132,3 +132,38 @@
 
 'end'         Keyword
 '\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n\n    '    Text.Whitespace
+'load'        Name.Builtin
+' '           Text.Whitespace
+'blank.mat'   Literal.String
+'\n'          Text.Whitespace
+
+'if'          Keyword
+' '           Text.Whitespace
+'ready'       Name
+'\n    '      Text.Whitespace
+'for'         Keyword
+' '           Text.Whitespace
+'k'           Name
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+':'           Punctuation
+'2'           Literal.Number.Integer
+'\n        '  Text.Whitespace
+'load'        Name.Builtin
+' '           Text.Whitespace
+'data.mat'    Literal.String
+'\n    '      Text.Whitespace
+'end'         Keyword
+'\n'          Text.Whitespace
+
+'end'         Keyword
+'\n'          Text.Whitespace

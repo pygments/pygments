@@ -7,7 +7,7 @@
 'p'           Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'Project'     Name.Classes
+'Project'     Name.Class
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
@@ -50,7 +50,7 @@
 'n'           Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'CodeRepository' Name.Classes
+'CodeRepository' Name.Class
 ' '           Text.Whitespace
 '->'          Operator
 ' '           Text.Whitespace
@@ -101,7 +101,7 @@
 'node'        Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'Declaration' Name.Classes
+'Declaration' Name.Class
 ' '           Text.Whitespace
 '->'          Operator
 '\n\t\t'      Text.Whitespace
@@ -115,7 +115,7 @@
 '='           Operator
 '='           Operator
 ' '           Text.Whitespace
-'TypeKind'    Name.Classes
+'TypeKind'    Name.Class
 '.'           Punctuation
 'CLASS'       Name.Variable
 ')'           Punctuation

@@ -27,57 +27,21 @@
 '\n'          Text.Whitespace
 
 '"'           Literal.String
-'H'           Literal.String
-'e'           Literal.String
-'l'           Literal.String
-'l'           Literal.String
-'o'           Literal.String
-' '           Literal.String
-'W'           Literal.String
-'o'           Literal.String
-'r'           Literal.String
-'l'           Literal.String
-'d'           Literal.String
-'!'           Literal.String
+'Hello World!' Literal.String
 '"'           Literal.String
 '\n'          Text.Whitespace
 
 '"'           Literal.String
-'H'           Literal.String
-'e'           Literal.String
-'l'           Literal.String
-'l'           Literal.String
-'o'           Literal.String
-'!'           Literal.String
+'Hello!'      Literal.String
 '\\n'         Literal.String.Escape
-'W'           Literal.String
-'o'           Literal.String
-'r'           Literal.String
-'l'           Literal.String
-'d'           Literal.String
-'!'           Literal.String
+'World!'      Literal.String
 '"'           Literal.String
 '\n'          Text.Whitespace
 
 "'"           Literal.String
-'s'           Literal.String
-'a'           Literal.String
-'s'           Literal.String
-'a'           Literal.String
-'d'           Literal.String
-'a'           Literal.String
-'d'           Literal.String
-'s'           Literal.String
+'sasadads'    Literal.String
 '\\'          Literal.String
-'s'           Literal.String
-'s'           Literal.String
-'d'           Literal.String
-'a'           Literal.String
-'s'           Literal.String
-'d'           Literal.String
-'a'           Literal.String
-'s'           Literal.String
-'d'           Literal.String
+'ssdasdasd'   Literal.String
 '{'           Literal.String.Interpol
 ' '           Text
 '@method'     Name.Variable.Instance
@@ -121,14 +85,7 @@
 'print'       Keyword.Control
 ' '           Text.Whitespace
 '"'           Literal.String
-'S'           Literal.String
-'o'           Literal.String
-' '           Literal.String
-'c'           Literal.String
-'o'           Literal.String
-'o'           Literal.String
-'l'           Literal.String
-'!'           Literal.String
+'So cool!'    Literal.String
 '"'           Literal.String
 '\n'          Text.Whitespace
 
@@ -143,16 +100,7 @@
 '='           Operator.Word
 ' '           Text
 '"'           Literal.String
-'i'           Literal.String
-'s'           Literal.String
-' '           Literal.String
-'a'           Literal.String
-'w'           Literal.String
-'e'           Literal.String
-'s'           Literal.String
-'o'           Literal.String
-'m'           Literal.String
-'e'           Literal.String
+'is awesome'  Literal.String
 '"'           Literal.String
 ','           Punctuation
 ' '           Text
@@ -161,19 +109,7 @@
 '='           Operator.Word
 ' '           Text
 '"'           Literal.String
-'a'           Literal.String
-'r'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'h'           Literal.String
-'i'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'r'           Literal.String
-'i'           Literal.String
-'o'           Literal.String
-'u'           Literal.String
-'s'           Literal.String
+'are hilarious' Literal.String
 '"'           Literal.String
 '}'           Punctuation
 ' '           Text
@@ -292,17 +228,9 @@
 'print'       Keyword.Control
 ' '           Text.Whitespace
 '"'           Literal.String
-'Y'           Literal.String
-'o'           Literal.String
-'u'           Literal.String
+'You'         Literal.String
 "'"           Literal.String
-'v'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'w'           Literal.String
-'o'           Literal.String
-'n'           Literal.String
-'!'           Literal.String
+'ve won!'     Literal.String
 '"'           Literal.String
 '\n'          Text.Whitespace
 
@@ -322,18 +250,7 @@
 'print'       Keyword.Control
 ' '           Text.Whitespace
 '"'           Literal.String
-'K'           Literal.String
-'e'           Literal.String
-'e'           Literal.String
-'p'           Literal.String
-' '           Literal.String
-'t'           Literal.String
-'r'           Literal.String
-'y'           Literal.String
-'i'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-'!'           Literal.String
+'Keep trying!' Literal.String
 '"'           Literal.String
 '\n'          Text.Whitespace
 
@@ -353,13 +270,7 @@
 'needs-obj'   Name.Symbol
 '('           Punctuation
 "'"           Literal.String
-'a'           Literal.String
-'w'           Literal.String
-'e'           Literal.String
-'s'           Literal.String
-'o'           Literal.String
-'m'           Literal.String
-'e'           Literal.String
+'awesome'     Literal.String
 "'"           Literal.String
 ')'           Punctuation
 ' '           Text
@@ -367,22 +278,7 @@
 ' '           Text.Whitespace
 '{'           Punctuation
 '"'           Literal.String
-'g'           Literal.String
-'r'           Literal.String
-'e'           Literal.String
-'a'           Literal.String
-'t'           Literal.String
-'n'           Literal.String
-'e'           Literal.String
-'s'           Literal.String
-'s'           Literal.String
-' '           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'l'           Literal.String
-'u'           Literal.String
-'e'           Literal.String
-'s'           Literal.String
+'greatness values' Literal.String
 '"'           Literal.String
 '}'           Punctuation
 '\n'          Text.Whitespace
@@ -424,13 +320,7 @@
 '='           Operator.Word
 ' '           Text
 '"'           Literal.String
-'o'           Literal.String
-'h'           Literal.String
-' '           Literal.String
-'y'           Literal.String
-'e'           Literal.String
-'a'           Literal.String
-'h'           Literal.String
+'oh yeah'     Literal.String
 '"'           Literal.String
 '\n'          Text.Whitespace
 
@@ -440,18 +330,7 @@
 '='           Operator.Word
 ' '           Text
 '"'           Literal.String
-'s'           Literal.String
-'c'           Literal.String
-'h'           Literal.String
-'m'           Literal.String
-'o'           Literal.String
-'h'           Literal.String
-' '           Literal.String
-'c'           Literal.String
-'h'           Literal.String
-'e'           Literal.String
-'a'           Literal.String
-'h'           Literal.String
+'schmoh cheah' Literal.String
 '"'           Literal.String
 '\n'          Text.Whitespace
 
@@ -477,14 +356,7 @@
 ':'           Punctuation
 ' '           Text
 '"'           Literal.String
-'w'           Literal.String
-'o'           Literal.String
-'w'           Literal.String
-'z'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'s'           Literal.String
-'!'           Literal.String
+'wowzers!'    Literal.String
 '"'           Literal.String
 '\n'          Text.Whitespace
 
@@ -571,23 +443,7 @@
 'E.error'     Name.Exception
 '('           Punctuation
 '"'           Literal.String
-'T'           Literal.String
-'h'           Literal.String
-'i'           Literal.String
-'s'           Literal.String
-' '           Literal.String
-'i'           Literal.String
-'s'           Literal.String
-' '           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-' '           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'r'           Literal.String
-'o'           Literal.String
-'r'           Literal.String
-'!'           Literal.String
+'This is an error!' Literal.String
 '"'           Literal.String
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -678,34 +534,9 @@
 'print'       Keyword.Control
 ' '           Text.Whitespace
 '"'           Literal.String
-'Y'           Literal.String
-'o'           Literal.String
-'u'           Literal.String
+'You'         Literal.String
 "'"           Literal.String
-'v'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'g'           Literal.String
-'o'           Literal.String
-'t'           Literal.String
-' '           Literal.String
-'a'           Literal.String
-' '           Literal.String
-'l'           Literal.String
-'o'           Literal.String
-'t'           Literal.String
-' '           Literal.String
-'o'           Literal.String
-'f'           Literal.String
-' '           Literal.String
-'b'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'a'           Literal.String
-'s'           Literal.String
-'!'           Literal.String
+'ve got a lot of bananas!' Literal.String
 '"'           Literal.String
 '\n'          Text.Whitespace
 
@@ -724,53 +555,7 @@
 'print'       Keyword.Control
 ' '           Text.Whitespace
 '"'           Literal.String
-'Y'           Literal.String
-'o'           Literal.String
-'u'           Literal.String
-' '           Literal.String
-'m'           Literal.String
-'i'           Literal.String
-'g'           Literal.String
-'h'           Literal.String
-'t'           Literal.String
-' '           Literal.String
-'w'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'t'           Literal.String
-' '           Literal.String
-'t'           Literal.String
-'o'           Literal.String
-' '           Literal.String
-'c'           Literal.String
-'o'           Literal.String
-'n'           Literal.String
-'s'           Literal.String
-'i'           Literal.String
-'d'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-' '           Literal.String
-'g'           Literal.String
-'e'           Literal.String
-'t'           Literal.String
-'t'           Literal.String
-'i'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-' '           Literal.String
-'m'           Literal.String
-'o'           Literal.String
-'r'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'b'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'a'           Literal.String
-'s'           Literal.String
+'You might want to consider getting more bananas' Literal.String
 '"'           Literal.String
 '\n'          Text.Whitespace
 
@@ -783,30 +568,7 @@
 'print'       Keyword.Control
 ' '           Text.Whitespace
 '"'           Literal.String
-'G'           Literal.String
-'o'           Literal.String
-' '           Literal.String
-'g'           Literal.String
-'e'           Literal.String
-'t'           Literal.String
-' '           Literal.String
-'m'           Literal.String
-'o'           Literal.String
-'r'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'b'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'a'           Literal.String
-'s'           Literal.String
-' '           Literal.String
-'n'           Literal.String
-'o'           Literal.String
-'w'           Literal.String
-'!'           Literal.String
+'Go get more bananas now!' Literal.String
 '"'           Literal.String
 '\n'          Text.Whitespace
 
@@ -880,23 +642,7 @@
 'E.test.my-error' Name.Exception
 '('           Punctuation
 '"'           Literal.String
-'T'           Literal.String
-'h'           Literal.String
-'i'           Literal.String
-'s'           Literal.String
-' '           Literal.String
-'i'           Literal.String
-'s'           Literal.String
-' '           Literal.String
-'m'           Literal.String
-'y'           Literal.String
-' '           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'r'           Literal.String
-'o'           Literal.String
-'r'           Literal.String
-'.'           Literal.String
+'This is my error.' Literal.String
 '"'           Literal.String
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -913,29 +659,7 @@
 'print'       Keyword.Control
 ' '           Text.Whitespace
 '"'           Literal.String
-'T'           Literal.String
-'h'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'w'           Literal.String
-'a'           Literal.String
-'s'           Literal.String
-' '           Literal.String
-'a'           Literal.String
-' '           Literal.String
-'t'           Literal.String
-'y'           Literal.String
-'p'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'r'           Literal.String
-'o'           Literal.String
-'r'           Literal.String
-'.'           Literal.String
+'There was a type error.' Literal.String
 '"'           Literal.String
 '\n'          Text.Whitespace
 
@@ -951,15 +675,7 @@
 'print'       Keyword.Control
 ' '           Text.Whitespace
 '"'           Literal.String
-'M'           Literal.String
-'y'           Literal.String
-' '           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'r'           Literal.String
-'o'           Literal.String
-'r'           Literal.String
-'!'           Literal.String
+'My error!'   Literal.String
 '"'           Literal.String
 '\n'          Text.Whitespace
 
@@ -972,23 +688,7 @@
 'print'       Keyword.Control
 ' '           Text.Whitespace
 '"'           Literal.String
-'S'           Literal.String
-'o'           Literal.String
-'m'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'o'           Literal.String
-'t'           Literal.String
-'h'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-' '           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'r'           Literal.String
-'o'           Literal.String
-'r'           Literal.String
-'.'           Literal.String
+'Some other error.' Literal.String
 '"'           Literal.String
 '\n'          Text.Whitespace
 
@@ -1000,18 +700,7 @@
 'print'       Keyword.Control
 ' '           Text.Whitespace
 '"'           Literal.String
-'W'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'a'           Literal.String
-'r'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'d'           Literal.String
-'o'           Literal.String
-'n'           Literal.String
-'e'           Literal.String
-'.'           Literal.String
+'We are done.' Literal.String
 '"'           Literal.String
 '\n'          Text.Whitespace
 

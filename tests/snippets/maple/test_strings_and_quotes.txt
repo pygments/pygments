@@ -1,0 +1,47 @@
+---input---
+s := "a \"b  c";
+u := 'x + 1';
+v := ''y'';
+w := ''''''''''''''''''''z
+
+---tokens---
+'s'           Name
+' '           Text.Whitespace
+':='          Operator
+' '           Text.Whitespace
+'"a \\"b  c"' Literal.String
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'u'           Name
+' '           Text.Whitespace
+':='          Operator
+' '           Text.Whitespace
+"'"           Punctuation
+'x'           Name
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+"'"           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'v'           Name
+' '           Text.Whitespace
+':='          Operator
+' '           Text.Whitespace
+"''"          Punctuation
+'y'           Name
+"''"          Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'w'           Name
+' '           Text.Whitespace
+':='          Operator
+' '           Text.Whitespace
+"''''''''''"  Punctuation
+"''''''''''"  Punctuation
+'z'           Name
+'\n'          Text.Whitespace

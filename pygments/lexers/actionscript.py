@@ -215,8 +215,8 @@ class MxmlLexer(RegexLexer):
     tokens = {
         'root': [
             ('[^<&]+', Text),
-            (r'&\S*?;', Name.Entity),
-            (r'(\<\!\[CDATA\[)(.*?)(\]\]\>)',
+            (r'&[^\s&;]*;', Name.Entity),
+            (r'(<!\[CDATA\[)(.*?)(\]\]>)',
              bygroups(String, using(ActionScript3Lexer), String)),
             ('<!--', Comment, 'comment'),
             (r'<\?.*?\?>', Comment.Preproc),

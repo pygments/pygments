@@ -1,0 +1,24 @@
+---input---
+{{ 123_456 + 1_234.5e1_0 + 0xFF_FF }}{{ 1__2 }}
+
+---tokens---
+'{{'          Comment.Preproc
+' '           Text
+'123_456'     Literal.Number
+' '           Text
+'+'           Operator
+' '           Text
+'1_234.5e1_0' Literal.Number
+' '           Text
+'+'           Operator
+' '           Text
+'0xFF_FF'     Literal.Number
+' '           Text
+'}}'          Comment.Preproc
+'{{'          Comment.Preproc
+' '           Text
+'1'           Literal.Number
+'__2'         Name.Variable
+' '           Text
+'}}'          Comment.Preproc
+'\n'          Other

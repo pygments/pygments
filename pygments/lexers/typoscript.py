@@ -39,20 +39,22 @@ class TypoScriptCssDataLexer(RegexLexer):
     tokens = {
         'root': [
             # marker: ###MARK###
-            (r'(.*)(###\w+###)(.*)', bygroups(String, Name.Constant, String)),
+            # the text before the marker is bounded, since the rule is tried
+            # again from each position of a long line
+            (r'(.{0,200})(###\w+###)(.*)', bygroups(String, Name.Constant, String)),
             # constant: {$some.constant}
             (r'(\{)(\$)((?:[\w\-]+\.)*)([\w\-]+)(\})',
              bygroups(String.Symbol, Operator, Name.Constant,
                       Name.Constant, String.Symbol)),  # constant
             # constant: {register:somevalue}
-            (r'(.*)(\{)([\w\-]+)(\s*:\s*)([\w\-]+)(\})(.*)',
+            (r'(.{0,200})(\{)([\w\-]+)(\s*:\s*)([\w\-]+)(\})(.*)',
              bygroups(String, String.Symbol, Name.Constant, Operator,
                       Name.Constant, String.Symbol, String)),  # constant
             # whitespace
             (r'\s+', Text),
             # comments
             (r'/\*(?:(?!\*/).)*\*/', Comment),
-            (r'(?<!(#|\'|"))(?:#(?!(?:[a-fA-F0-9]{6}|[a-fA-F0-9]{3}))[^\n#]+|//[^\n]*)',
+            (r'(?<![#\'"])(?:#(?!(?:[a-fA-F0-9]{6}|[a-fA-F0-9]{3}))[^\n#]+|//[^\n]*)',
              Comment),
             # other
             (r'[<>,:=.*%+|]', String),
@@ -74,17 +76,19 @@ class TypoScriptHtmlDataLexer(RegexLexer):
     tokens = {
         'root': [
             # INCLUDE_TYPOSCRIPT
-            (r'(INCLUDE_TYPOSCRIPT)', Name.Class),
+            (r'INCLUDE_TYPOSCRIPT', Name.Class),
             # Language label or extension resource FILE:... or LLL:... or EXT:...
             (r'(EXT|FILE|LLL):[^}\n"]*', String),
             # marker: ###MARK###
-            (r'(.*)(###\w+###)(.*)', bygroups(String, Name.Constant, String)),
+            # the text before the marker is bounded, since the rule is tried
+            # again from each position of a long line
+            (r'(.{0,200})(###\w+###)(.*)', bygroups(String, Name.Constant, String)),
             # constant: {$some.constant}
             (r'(\{)(\$)((?:[\w\-]+\.)*)([\w\-]+)(\})',
              bygroups(String.Symbol, Operator, Name.Constant,
                       Name.Constant, String.Symbol)),  # constant
             # constant: {register:somevalue}
-            (r'(.*)(\{)([\w\-]+)(\s*:\s*)([\w\-]+)(\})(.*)',
+            (r'(.{0,200})(\{)([\w\-]+)(\s*:\s*)([\w\-]+)(\})(.*)',
              bygroups(String, String.Symbol, Name.Constant, Operator,
                       Name.Constant, String.Symbol, String)),  # constant
             # whitespace
@@ -138,7 +142,7 @@ class TypoScriptLexer(RegexLexer):
              r'parseFunc|replacement|round|select|split|stdWrap|strPad|tableStyle|'
              r'tags|textStyle|typolink)(?![\w\-])', Name.Function),
             # Toplevel objects and _*
-            (r'(?:(=?\s*<?\s+|^\s*))(cObj|field|config|content|constants|FEData|'
+            (r'(?:(=?(?:\s+|\s*<\s+)|^\s*))(cObj|field|config|content|constants|FEData|'
              r'file|frameset|includeLibs|lib|page|plugin|register|resources|sitemap|'
              r'sitetitle|styles|temp|tt_[^:.\s]*|types|xmlnews|INCLUDE_TYPOSCRIPT|'
              r'_CSS_DEFAULT_STYLE|_DEFAULT_PI_VARS|_LOCAL_LANG)(?![\w\-])',
@@ -164,7 +168,7 @@ class TypoScriptLexer(RegexLexer):
             (r'\s+', Text),
         ],
         'html': [
-            (r'<\S[^\n>]*>', using(TypoScriptHtmlDataLexer)),
+            (r'<\S[^\n<>]*>', using(TypoScriptHtmlDataLexer)),
             (r'&[^;\n]*;', String),
             (r'(?s)(_CSS_DEFAULT_STYLE)(\s*)(\()(.*(?=\n\)))',
              bygroups(Name.Class, Text, String.Symbol, using(TypoScriptCssDataLexer))),
@@ -173,7 +177,7 @@ class TypoScriptLexer(RegexLexer):
             (r'0x[0-9A-Fa-f]+t?', Number.Hex),
             # (r'[0-9]*\.[0-9]+([eE][0-9]+)?[fd]?\s*(?:[^=])', Number.Float),
             (r'[0-9]+', Number.Integer),
-            (r'(###\w+###)', Name.Constant),
+            (r'###\w+###', Name.Constant),
         ],
         'label': [
             # Language label or extension resource FILE:... or LLL:... or EXT:...
@@ -202,13 +206,13 @@ class TypoScriptLexer(RegexLexer):
                 bygroups(String.Symbol, Name.Constant, Operator,
                          Name.Constant, String.Symbol)),  # constant
             # Hex color: #ff0077
-            (r'(#[a-fA-F0-9]{6}\b|#[a-fA-F0-9]{3}\b)', String.Char)
+            (r'#[a-fA-F0-9]{6}\b|#[a-fA-F0-9]{3}\b', String.Char)
         ],
         'comment': [
-            (r'(?<!(#|\'|"))(?:#(?!(?:[a-fA-F0-9]{6}|[a-fA-F0-9]{3}))[^\n#]+|//[^\n]*)',
+            (r'(?<![#\'"])(?:#(?!(?:[a-fA-F0-9]{6}|[a-fA-F0-9]{3}))[^\n#]+|//[^\n]*)',
              Comment),
             (r'/\*(?:(?!\*/).)*\*/', Comment),
-            (r'(\s*#\s*\n)', Comment),
+            (r'\s*#\s*\n', Comment),
         ],
         'other': [
             (r'[\w"\-!/&;]+', Text),

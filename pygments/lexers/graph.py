@@ -84,9 +84,9 @@ class CypherLexer(RegexLexer):
                 'unwind', 'yield', 'where', 'when', 'with', 'collect'), suffix=r'\b'), Keyword),
         ],
         'relations': [
-            (r'(-\[)(.*?)(\]->)', bygroups(Operator, using(this), Operator)),
-            (r'(<-\[)(.*?)(\]-)', bygroups(Operator, using(this), Operator)),
-            (r'(-\[)(.*?)(\]-)', bygroups(Operator, using(this), Operator)),
+            (r'(-\[)(.{0,500}?)(\]->)', bygroups(Operator, using(this), Operator)),
+            (r'(<-\[)(.{0,500}?)(\]-)', bygroups(Operator, using(this), Operator)),
+            (r'(-\[)(.{0,500}?)(\]-)', bygroups(Operator, using(this), Operator)),
             (r'-->|<--|\[|\]', Operator),
             (r'<|>|<>|=|<=|=>|\(|\)|\||:|,|;', Punctuation),
             (r'[.*{}]', Punctuation),
