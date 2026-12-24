@@ -167,6 +167,8 @@ Version 2.22.0
   * GraphQL: Lex type system definitions (schemas, types, interfaces, unions,
     enums, inputs, scalars and directive definitions) and block strings, and
     do not lex the start of a float such as ``123.5`` as an integer
+  * Groovy: Lex a ``/`` after an operand, as in ``30 / 3``, as the division
+    operator and not as the start of a slashy string (#538, #3659)
   * Handlebars: Lex comments that start with ``{{~!``, span several lines or
     contain ``}}``, and end a ``{{! }}`` comment at the first ``}}`` instead of
     the last one on the line; a comment without an end runs to the end of the

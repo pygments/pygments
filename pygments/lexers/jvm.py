@@ -589,10 +589,7 @@ class GroovyLexer(RegexLexer):
              r'transient|volatile)\b)([a-zA-Z_]\w*)'
              r'(?=[ \t]+/(?![/*\s])[^/\n]*/(?=[\s,)\]}.]|$))',
              Name, ('#pop', 'base')),
-            (r'\$/((?!/\$).)*/\$', String, ('#pop', 'after-operand')),
-            (r'/(?![/*])(\\|\[^\\]|[^/\\])*/', String,
-             ('#pop', 'after-operand')),
-            include('common'),
+            include('base'),
         ],
         'common': [
             # command expression: a method name at the start of a line

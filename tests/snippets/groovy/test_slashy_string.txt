@@ -4,6 +4,7 @@ int num = 30 / 3
 num /= 10
 def str2 = /String two/
 println /slashy/
+foo(); /abc\/d/.matches(x)
 
 ---tokens---
 'def'         Keyword.Type
@@ -48,4 +49,17 @@ println /slashy/
 'println'     Name
 ' '           Text.Whitespace
 '/slashy/'    Literal.String
+'\n'          Text.Whitespace
+
+'foo'         Name
+'('           Operator
+')'           Operator
+';'           Operator
+' '           Text.Whitespace
+'/abc\\/d/'   Literal.String
+'.'           Operator
+'matches'     Name.Attribute
+'('           Operator
+'x'           Name
+')'           Operator
 '\n'          Text.Whitespace
