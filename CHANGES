@@ -161,6 +161,8 @@ Version 2.22.0
   * Gherkin: Highlight indented feature headings.
   * Gherkin: Highlight unquoted numbers in steps as numbers and not as strings
     (#1041, #3652, reported by bhreinb)
+  * Gnuplot: Lex nested parentheses in the condition of an ``if``, and blocks
+    in braces (#1552, reported by alexander-novo)
   * Hare: Don't highlight ``as`` and ``is`` at the start of an identifier such
     as ``isfile`` (#3308, #3359)
   * Hare: Lex ``=>`` as one operator and not as ``=`` and ``>``
