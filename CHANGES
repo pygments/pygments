@@ -229,6 +229,9 @@ Version 2.22.0
     later link
   * PEG: Lex an escaped bracket in a character class, as in ``[\]]``, as part
     of the class
+  * Perl: Lex the modulus operators ``%`` and ``%=`` as operators and not as the
+    sigil of a hash, and recognize all special variables such as ``$^V``,
+    ``%^H``, ``${^GLOBAL_PHASE}`` and ``%+``
   * PHP: Recognize comments and heredocs right after an operator
     (``$a=<<<EOT``), end a single-line comment at ``?>``, and extend a comment
     without an end to the end of the text
