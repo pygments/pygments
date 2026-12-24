@@ -53,8 +53,10 @@ class ProtoBufLexer(RegexLexer):
              bygroups(Keyword.Declaration, Whitespace), 'message'),
             (r'(enum|group|service)(\s+)',
              bygroups(Keyword.Declaration, Whitespace), 'type'),
-            (r'"(\\.|[^"\\\n])*"', String),
-            (r"'(\\.|[^'\\\n])*'", String),
+            # the closing quote is optional so that a string without one
+            # ends at the end of the line
+            (r'"(\\.|[^"\\\n])*"?', String),
+            (r"'(\\.|[^'\\\n])*'?", String),
             (r'(\d+\.\d*|\.\d+|\d+)[eE][+-]?\d+[LlUu]*', Number.Float),
             (r'(\d+\.\d*|\.\d+|\d+[fF])[fF]?', Number.Float),
             (r'(\-?(inf|nan))\b', Number.Float),

@@ -2,6 +2,7 @@
 option (doc) = "say \"hi\" now";
 optional string a = 1 [default = 'it\'s \\'];
 option (path) = "C:\\";
+string name = "no end\"
 
 ---tokens---
 'option'      Keyword
@@ -46,4 +47,13 @@ option (path) = "C:\\";
 ' '           Text.Whitespace
 '"C:\\\\"'    Literal.String
 ';'           Punctuation
+'\n'          Text.Whitespace
+
+'string'      Keyword.Type
+' '           Text.Whitespace
+'name'        Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"no end\\"'  Literal.String
 '\n'          Text.Whitespace
