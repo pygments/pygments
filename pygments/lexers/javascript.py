@@ -1305,9 +1305,12 @@ class EarlGreyLexer(RegexLexer):
             include('keywords'),
             include('builtins'),
             include('assignment'),
+            # The lookahead/backreference makes the name atomic: without
+            # it, a long name with no '%' on the line is shortened one
+            # character at a time, rescanning the line after each step.
             (r'''(?x)
-                (?:()([a-zA-Z$_](?:[\w$\-]*[\w$])?)|
-                   (?<=[\s{\[(])(\.)([a-zA-Z$_](?:[\w$\-]*[\w$])?))
+                (?:()(?=([a-zA-Z$_](?:[\w$\-]*[\w$])?))\2|
+                   (?<=[\s{\[(])(\.)(?=([a-zA-Z$_](?:[\w$\-]*[\w$])?))\4)
                 (?=.*%)''',
              bygroups(Punctuation, Name.Tag, Punctuation, Name.Class.Start), 'dbs'),
             (r'[rR]?`', String.Backtick, 'bt'),
@@ -1332,8 +1335,13 @@ class EarlGreyLexer(RegexLexer):
             (r'%', Operator.DBS, '#pop'),
         ],
         'import_paths': [
-            (r'(?<=[\s:;,])(\.{1,3}(?:[\w\-]*/)*)(\w(?:[\w\-]*\w)*)(?=[\s;,])',
-             bygroups(Text.Whitespace, Text)),
+            # The lookahead/backreference makes the directory part atomic:
+            # without it, a long final component that is not followed by
+            # whitespace, ';' or ',' is repartitioned between the two
+            # groups in exponentially many ways.
+            (r'(?<=[\s:;,])(\.{1,3}(?=((?:[\w\-]*/)*))\2)'
+             r'(\w(?:[\w\-]*\w)?)(?=[\s;,])',
+             bygroups(Text.Whitespace, None, Text)),
         ],
         'assignment': [
             (r'(\.)?([a-zA-Z$_](?:[\w$\-]*[\w$])?)'
