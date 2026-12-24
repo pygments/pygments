@@ -1,0 +1,49 @@
+---input---
+option (doc) = "say \"hi\" now";
+optional string a = 1 [default = 'it\'s \\'];
+option (path) = "C:\\";
+
+---tokens---
+'option'      Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'doc'         Name
+')'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"say \\"hi\\" now"' Literal.String
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'optional'    Keyword
+' '           Text.Whitespace
+'string'      Keyword.Type
+' '           Text.Whitespace
+'a'           Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'['           Punctuation
+'default'     Keyword
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'it\\'s \\\\'" Literal.String
+']'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'option'      Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'path'        Name
+')'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"C:\\\\"'    Literal.String
+';'           Punctuation
+'\n'          Text.Whitespace
