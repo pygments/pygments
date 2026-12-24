@@ -1,0 +1,61 @@
+---input---
+<?php
+$a=<<<EOT
+one's $b
+EOT;
+$a.=<<<'EOT'
+two's
+EOT;
+$c = 1<<3;
+$d=['k'=><<<"EOT"
+three's
+EOT];
+
+---tokens---
+'<?php'       Comment.Preproc
+'\n'          Text
+
+'$a'          Name.Variable
+'='           Operator
+'<<<'         Literal.String
+'EOT'         Literal.String.Delimiter
+"\none's $b\n" Literal.String
+
+'EOT'         Literal.String.Delimiter
+';'           Punctuation
+'\n'          Text
+
+'$a'          Name.Variable
+'.='          Operator
+'<<<'         Literal.String
+"'"           Literal.String
+'EOT'         Literal.String.Delimiter
+"'\ntwo's\n"  Literal.String
+
+'EOT'         Literal.String.Delimiter
+';'           Punctuation
+'\n'          Text
+
+'$c'          Name.Variable
+' '           Text
+'='           Operator
+' '           Text
+'1'           Literal.Number.Integer
+'<<'          Operator
+'3'           Literal.Number.Integer
+';'           Punctuation
+'\n'          Text
+
+'$d'          Name.Variable
+'='           Operator
+'['           Punctuation
+"'k'"         Literal.String.Single
+'=>'          Operator
+'<<<'         Literal.String
+'"'           Literal.String
+'EOT'         Literal.String.Delimiter
+'"\nthree\'s\n' Literal.String
+
+'EOT'         Literal.String.Delimiter
+'];'          Punctuation
+'\n'          Text

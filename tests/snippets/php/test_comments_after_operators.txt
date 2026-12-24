@@ -1,0 +1,45 @@
+---input---
+<?php
+$a=/* one */1+/** two */2-//three
+3;
+$b=$a#four
+/2;
+$c.=/**/$a*/* five */$b;
+
+---tokens---
+'<?php'       Comment.Preproc
+'\n'          Text
+
+'$a'          Name.Variable
+'='           Operator
+'/* one */'   Comment.Multiline
+'1'           Literal.Number.Integer
+'+'           Operator
+'/** two */'  Literal.String.Doc
+'2'           Literal.Number.Integer
+'-'           Operator
+'//three\n'   Comment.Single
+
+'3'           Literal.Number.Integer
+';'           Punctuation
+'\n'          Text
+
+'$b'          Name.Variable
+'='           Operator
+'$a'          Name.Variable
+'#four\n'     Comment.Single
+
+'/'           Operator
+'2'           Literal.Number.Integer
+';'           Punctuation
+'\n'          Text
+
+'$c'          Name.Variable
+'.='          Operator
+'/**/'        Comment.Multiline
+'$a'          Name.Variable
+'*'           Operator
+'/* five */'  Comment.Multiline
+'$b'          Name.Variable
+';'           Punctuation
+'\n'          Text
