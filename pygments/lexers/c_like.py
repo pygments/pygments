@@ -105,7 +105,7 @@ class ClayLexer(RegexLexer):
     tokens = {
         'root': [
             (r'\s+', Whitespace),
-            (r'//.*?$', Comment.Single),
+            (r'//[^\n]*$', Comment.Single),
             (r'/(\\\n)?[*][\s\S]*?[*](\\\n)?/', Comment.Multiline),
             (words(('public', 'private', 'import', 'as', 'record', 'variant',
                     'instance', 'define', 'overload', 'default',
@@ -268,7 +268,7 @@ class ValaLexer(RegexLexer):
             (r'^\s*#if.*?(?<!\\)\n', Comment.Preproc, '#push'),
             (r'^\s*#el(?:se|if).*\n', Comment.Preproc, '#pop'),
             (r'^\s*#endif.*?(?<!\\)\n', Comment.Preproc, '#pop'),
-            (r'.*?\n', Comment),
+            (r'[^\n]*\n', Comment),
         ],
         'class': [
             (r'[a-zA-Z_]\w*', Name.Class, '#pop')
@@ -551,14 +551,14 @@ class SwigLexer(CppLexer):
     tokens = {
         'root': [
             # Match it here so it won't be matched as a function in the rest of root
-            (r'\$\**\&?\w+', Name),
+            (r'\$\**&?\w+', Name),
             inherit
         ],
         'statements': [
             # SWIG directives
-            (r'(%[a-z_][a-z0-9_]*)', Name.Function),
+            (r'%[a-z_][a-z0-9_]*', Name.Function),
             # Special variables
-            (r'\$\**\&?\w+', Name),
+            (r'\$\**&?\w+', Name),
             # Stringification / additional preprocessor directives
             (r'##*[a-zA-Z_]\w*', Comment.Preproc),
             inherit,
@@ -592,7 +592,7 @@ class SwigLexer(CppLexer):
         # Search for SWIG directives, which are conventionally at the beginning of
         # a line. The probability of them being within a line is low, so let another
         # lexer win in this case.
-        matches = re.findall(r'^\s*(%[a-z_][a-z0-9_]*)', text, re.M)
+        matches = re.findall(r'^[^\S\n]*(%[a-z_][a-z0-9_]*)', text, re.M)
         for m in matches:
             if m in SwigLexer.swig_directives:
                 rv = 0.98
@@ -651,16 +651,14 @@ class ArduinoLexer(CppLexer):
         'DIGITAL_MESSAGE', 'FIRMATA_STRING', 'ANALOG_MESSAGE', 'REPORT_DIGITAL',
         'REPORT_ANALOG', 'INPUT_PULLUP', 'SET_PIN_MODE', 'INTERNAL2V56', 'SYSTEM_RESET',
         'LED_BUILTIN', 'INTERNAL1V1', 'SYSEX_START', 'INTERNAL', 'EXTERNAL', 'HIGH',
-        'LOW', 'INPUT', 'OUTPUT', 'INPUT_PULLUP', 'LED_BUILTIN', 'true', 'false',
+        'LOW', 'INPUT', 'OUTPUT', 'true', 'false',
         'void', 'boolean', 'char', 'unsigned char', 'byte', 'int', 'unsigned int',
         'word', 'long', 'unsigned long', 'short', 'float', 'double', 'string', 'String',
-        'array', 'static', 'volatile', 'const', 'boolean', 'byte', 'word', 'string',
-        'String', 'array', 'int', 'float', 'private', 'char', 'virtual', 'operator',
+        'array', 'static', 'volatile', 'const', 'private', 'virtual', 'operator',
         'sizeof', 'uint8_t', 'uint16_t', 'uint32_t', 'uint64_t', 'int8_t', 'int16_t',
-        'int32_t', 'int64_t', 'dynamic_cast', 'typedef', 'const_cast', 'const',
-        'struct', 'static_cast', 'union', 'unsigned', 'long', 'volatile', 'static',
-        'protected', 'bool', 'public', 'friend', 'auto', 'void', 'enum', 'extern',
-        'class', 'short', 'reinterpret_cast', 'double', 'register', 'explicit',
+        'int32_t', 'int64_t', 'dynamic_cast', 'typedef', 'const_cast', 'struct',
+        'static_cast', 'union', 'unsigned', 'protected', 'bool', 'public', 'friend',
+        'auto', 'enum', 'extern', 'class', 'reinterpret_cast', 'register', 'explicit',
         'signed', 'inline', 'delete', '_Bool', 'complex', '_Complex', '_Imaginary',
         'atomic_bool', 'atomic_char', 'atomic_schar', 'atomic_uchar', 'atomic_short',
         'atomic_ushort', 'atomic_int', 'atomic_uint', 'atomic_long', 'atomic_ulong',
@@ -708,7 +706,7 @@ class ArduinoLexer(CppLexer):
         'mouseMoved', 'background', 'getXChange', 'getYChange', 'answerCall',
         'getResult', 'voiceCall', 'endPacket', 'constrain', 'getSocket', 'writeJSON',
         'getButton', 'available', 'connected', 'findUntil', 'readBytes', 'exitValue',
-        'readGreen', 'writeBlue', 'startLoop', 'IPAddress', 'isPressed', 'sendSysex',
+        'readGreen', 'writeBlue', 'startLoop', 'isPressed', 'sendSysex',
         'pauseMode', 'gatewayIP', 'setCursor', 'getOemKey', 'tuneWrite', 'noDisplay',
         'loadImage', 'switchPIN', 'onRequest', 'onReceive', 'changePIN', 'playFile',
         'noBuffer', 'parseInt', 'overflow', 'checkPIN', 'knobRead', 'beginTFT',
@@ -810,7 +808,7 @@ class OmgIdlLexer(CLexer):
             (r'(?i)[+-]?0x[0-9a-f]+', Number.Hex),
             (r'[+-]?[1-9]\d*', Number.Integer),
             (r'[+-]?0[0-7]*', Number.Oct),
-            (r'[\+\-\*\/%^&\|~]', Operator),
+            (r'[\+\-\*/%^&\|~]', Operator),
             (words(('<<', '>>')), Operator),
             (scoped_name, Name),
             (r'[{};:,<>\[\]]', Punctuation),
@@ -894,7 +892,7 @@ class PromelaLexer(CLexer):
 
     tokens = {
         'statements': [
-            (r'(\[\]|<>|/\\|\\/)|(U|W|V)\b', Operator), # LTL Operators
+            (r'(\[\]|<>|/\\|\\/)|[UWV]\b', Operator), # LTL Operators
             (r'@', Punctuation), #remoterefs
             (r'(\.)([a-zA-Z_]\w*)', bygroups(Operator, Name.Attribute)),
             inherit

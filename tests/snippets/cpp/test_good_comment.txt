@@ -1,6 +1,33 @@
 ---input---
 /* foo */
 
+void scale(int width = 640 / 2  // Width (pixels)
+);
+
 ---tokens---
 '/* foo */'   Comment.Multiline
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'void'        Keyword.Type
+' '           Text.Whitespace
+'scale'       Name.Function
+'('           Punctuation
+'int'         Keyword.Type
+' '           Text.Whitespace
+'width'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'640'         Literal.Number.Integer
+' '           Text.Whitespace
+'/'           Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+'  '          Text.Whitespace
+'// Width (pixels)\n' Comment.Single
+
+')'           Punctuation
+';'           Punctuation
 '\n'          Text.Whitespace

@@ -1,0 +1,49 @@
+---input---
+echo $'a\11\\b' "c\11"
+echo $'\11\11\11\11\11\11\11\11\11\11\11\11\11\11\11\11
+
+---tokens---
+'echo'        Name.Builtin
+' '           Text.Whitespace
+"$'a\\11\\\\b'" Literal.String.Single
+' '           Text.Whitespace
+'"c\\11"'     Literal.String.Double
+'\n'          Text.Whitespace
+
+'echo'        Name.Builtin
+' '           Text.Whitespace
+'$'           Text
+"'"           Error
+'\\1'         Literal.String.Escape
+'1'           Literal.Number
+'\\1'         Literal.String.Escape
+'1'           Literal.Number
+'\\1'         Literal.String.Escape
+'1'           Literal.Number
+'\\1'         Literal.String.Escape
+'1'           Literal.Number
+'\\1'         Literal.String.Escape
+'1'           Literal.Number
+'\\1'         Literal.String.Escape
+'1'           Literal.Number
+'\\1'         Literal.String.Escape
+'1'           Literal.Number
+'\\1'         Literal.String.Escape
+'1'           Literal.Number
+'\\1'         Literal.String.Escape
+'1'           Literal.Number
+'\\1'         Literal.String.Escape
+'1'           Literal.Number
+'\\1'         Literal.String.Escape
+'1'           Literal.Number
+'\\1'         Literal.String.Escape
+'1'           Literal.Number
+'\\1'         Literal.String.Escape
+'1'           Literal.Number
+'\\1'         Literal.String.Escape
+'1'           Literal.Number
+'\\1'         Literal.String.Escape
+'1'           Literal.Number
+'\\1'         Literal.String.Escape
+'1'           Literal.Number
+'\n'          Text.Whitespace

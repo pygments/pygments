@@ -25,8 +25,7 @@
 'withFractionPart' Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'123.4'       Literal.Number.Float
-'56'          Literal.Number.Float
+'123.456'     Literal.Number.Float
 ','           Punctuation
 '\n    '      Text.Whitespace
 'onlyFractionPart' Name.Variable

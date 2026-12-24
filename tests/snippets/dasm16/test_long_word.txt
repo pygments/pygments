@@ -1,0 +1,15 @@
+---input---
+SET A, 1
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+---tokens---
+'SET'         Name.Function
+' '           Text.Whitespace
+'A'           Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' Error
+'\n'          Text.Whitespace

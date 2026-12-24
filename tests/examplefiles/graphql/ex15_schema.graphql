@@ -1,0 +1,66 @@
+"""
+The schema of a "small" API.
+Block strings can contain an escaped \""" too.
+"""
+schema @link(url: "https://example.com") {
+  query: Query
+  mutation: Mutation
+}
+
+"A point in time"
+scalar DateTime @specifiedBy(url: "https://example.com/datetime")
+scalar JSON
+
+directive @auth(
+  "Who may see it"
+  role: Role! = ADMIN
+) repeatable on OBJECT | FIELD_DEFINITION
+
+directive @internal on
+  | FIELD
+  | VARIABLE_DEFINITION
+
+interface Node {
+  id: ID!
+}
+
+type Character implements Node & Entity @auth(role: USER) @internal {
+  "The id"
+  id: ID!
+  """
+  Who they know
+  """
+  friends(first: Int = 10, tags: [String!] = ["a", "b"]): [Character!]!
+  height(unit: Unit = METER): Float @deprecated(reason: "Use size")
+  type: String # a field may be named like a keyword
+}
+
+type Empty
+type Droid implements & Node { id: ID! }
+
+union SearchResult = Character | Droid
+union Other @internal =
+  | Character
+  | Droid
+
+enum Role {
+  "Can do anything"
+  ADMIN
+  USER @deprecated
+}
+
+input ReviewInput {
+  stars: Int! = 5
+  range: Range = {min: 0.25, max: 12.75}
+  note: String = """none"""
+}
+
+extend type Query {
+  reviews(episode: Episode): [Review]
+}
+
+extend schema @internal
+
+query Reviews($max: Float = 10.5) {
+  reviews(min: 123, max: $max, note: """a "quoted" note""") { stars }
+}

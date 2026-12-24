@@ -127,7 +127,9 @@
 ' '           Text.Whitespace
 '['           Punctuation
 ' '           Text.Whitespace
-'"hello"'     Literal.String.Double
+'"'           Literal.String.Double
+'hello'       Literal.String.Double
+'"'           Literal.String.Double
 ','           Punctuation
 ' '           Text.Whitespace
 'true'        Keyword.Constant
@@ -186,7 +188,9 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'"foo"'       Literal.String.Double
+'"'           Literal.String.Double
+'foo'         Literal.String.Double
+'"'           Literal.String.Double
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -218,7 +222,9 @@
 'name'        Name.Other
 ':'           Operator
 ' '           Text.Whitespace
-'"Foo"'       Literal.String.Double
+'"'           Literal.String.Double
+'Foo'         Literal.String.Double
+'"'           Literal.String.Double
 ' '           Text.Whitespace
 '}'           Punctuation
 ';'           Punctuation
@@ -241,7 +247,9 @@
 'product'     Name.Other
 ':'           Operator
 ' '           Text.Whitespace
-'"Bar"'       Literal.String.Double
+'"'           Literal.String.Double
+'Bar'         Literal.String.Double
+'"'           Literal.String.Double
 ','           Punctuation
 ' '           Text.Whitespace
 'unitprice'   Name.Other
@@ -318,7 +326,9 @@
 ' '           Text.Whitespace
 'of'          Keyword
 ' '           Text.Whitespace
-'"𠮷"'         Literal.String.Double
+'"'           Literal.String.Double
+'𠮷'           Literal.String.Double
+'"'           Literal.String.Double
 ')'           Punctuation
 ' '           Text.Whitespace
 'console'     Name.Other

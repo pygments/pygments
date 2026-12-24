@@ -67,16 +67,23 @@ class BashLexer(RegexLexer):
             (r'\A#!.+\n', Comment.Hashbang),
             (r'#.*\n', Comment.Single),
             (r'\\[\w\W]', String.Escape),
+            # history expansion; not ``[!0-9]``, which negates a glob class
+            (r'(?<!\[)!(?:[!$*^%#]|-\d+|\d+|\?(?:[^?\\\n]|\\.)*\??)',
+             String.Interpol),
             (r'(\b\w+)(\s*)(\+?=)', bygroups(Name.Variable, Whitespace, Operator)),
             (r'[\[\]{}()=]', Operator),
             (r'<<<', Operator),  # here-string
-            (r'<<-?\s*(\'?)\\?(\w+)[\w\W]+?\2', String),
+            # a here-document without its delimiter line extends to the end
+            (r'<<-\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
+             r'(?:[\w\W]*?^\t*\2$|[\w\W]*)', String),
+            (r'<<\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
+             r'(?:[\w\W]*?^\2$|[\w\W]*)', String),
             (r'&&|\|\|', Operator),
         ],
         'data': [
             (r'(?s)\$?"(\\.|[^"\\$])*"', String.Double),
             (r'"', String.Double, 'string'),
-            (r"(?s)\$'(\\\\|\\[0-7]+|\\.|[^'\\])*'", String.Single),
+            (r"(?s)\$'(\\.|[^'\\])*'", String.Single),
             (r"(?s)'.*?'", String.Single),
             (r';', Punctuation),
             (r'&', Punctuation),
@@ -88,7 +95,7 @@ class BashLexer(RegexLexer):
         ],
         'string': [
             (r'"', String.Double, '#pop'),
-            (r'(?s)(\\\\|\\[0-7]+|\\.|[^"\\$])+', String.Double),
+            (r'(?s)(\\.|[^"\\$])+', String.Double),
             include('interp'),
         ],
         'curly': [
@@ -115,6 +122,9 @@ class BashLexer(RegexLexer):
         ],
         'backticks': [
             (r'`', String.Backtick, '#pop'),
+            # A backtick closes the substitution even within a comment.
+            (r'#(?:\\[^\n]|[^`\\\n])*(?:\\?\n|(?=`))',
+             Comment.Single),
             include('root'),
         ],
     }
@@ -235,9 +245,35 @@ class BashSessionLexer(ShellSessionBaseLexer):
     _example = "console/example.sh-session"
 
     _innerLexerCls = BashLexer
-    _ps1rgx = re.compile(
-        r'^((?:(?:\[.*?\])|(?:\(\S+\))?(?:| |sh\S*?|\w+\S+[@:]\S+(?:\s+\S+)' \
-        r'?|\[\S+[@:][^\n]+\].+))\s*[$#%❯]\s*)(.*\n?)')
+    # Prompt detection for interactive shell sessions.
+    # Group 1 captures the full prompt prefix and Group 2 captures
+    # the command text that follows on the same line.
+    _ps1rgx = re.compile(r'''
+        ^(
+            # Prompt may start with a bracketed/parenthesized prefix, e.g.
+            # "[venv]" or "(main)", optionally followed by one space.  The
+            # bracket ends at its first "]", so that the alternatives below are
+            # not retried for every later "]"; a single space cannot compete
+            # with the final "\s*" over a long run of blanks.
+            (?:(?:\[[^\]\n]*\]|\(\S+\))[ ]?)?
+            (?:
+                # Shell name such as "sh-3.2"
+                |(?:ba|z)?sh\S*?
+                # Common "user@host[:path]"-style prompt fragments.
+                |\w[^\s@:]*[@:]\S+(?:\s+\S+)?
+                # Busybox puts the path before the sigil, e.g. "/var/log #".
+                # Starting with "/" or "~" keeps output such as "100% done"
+                # from looking like a prompt.
+                |[~/][^\s$#%❯]*
+                # Bracketed host-style prompt fragments.
+                |\[\S+[@:][^\n]+\].+
+            )?
+            # Final prompt sigil and optional surrounding whitespace.
+            \s*[$#%❯]\s*
+        )
+        # Command entered at the prompt (optionally ending in a newline).
+        (.*\n?)
+    ''', re.VERBOSE)
     _ps2 = '> '
 
 
@@ -272,8 +308,22 @@ class BatchLexer(RegexLexer):
                  rf'\^[^%{_nl}])[^={_nl}]*=(?:[^%{_nl}^]|\^[^%{_nl}])*)?)?%))|'
                  rf'(?:\^?![^!:{_nl}]+(?::(?:~(?:-?\d+)?(?:,(?:-?\d+)?)?|(?:'
                  rf'[^!{_nl}^]|\^[^!{_nl}])[^={_nl}]*=(?:[^!{_nl}^]|\^[^!{_nl}])*)?)?\^?!))')
-    _core_token = rf'(?:(?:(?:\^[{_nl}]?)?[^"{_nlws}{_punct}])+)'
-    _core_token_compound = rf'(?:(?:(?:\^[{_nl}]?)?[^"{_nlws}{_punct})])+)'
+    # A token is a run of plain characters, where ``^`` escapes the next one
+    # (optionally across a line break).  Two details matter here:
+    #
+    # * a run stops where a variable expansion starts, so that a token like
+    #   ``abc%var:~0,1%`` or ``^%var:~0,1%`` is not cut off at the comma
+    #   inside the expansion;
+    # * each ``^`` is matched in exactly one way (as an escape if a token
+    #   character follows, as a plain character otherwise), so that a pattern
+    #   failing after the token (e.g. the check for ``/?``) cannot backtrack
+    #   exponentially through ``^a^a^a...``.
+    _core_token = (rf'(?:(?:\^[{_nl}]?(?!{_variable})[^"{_nlws}{_punct}]|'
+                   rf'\^(?![{_nl}]?(?!{_variable})[^"{_nlws}{_punct}])|'
+                   rf'(?!{_variable})[^"{_nlws}{_punct}^])+)')
+    _core_token_compound = (rf'(?:(?:\^[{_nl}]?(?!{_variable})[^"{_nlws}{_punct})]|'
+                            rf'\^(?![{_nl}]?(?!{_variable})[^"{_nlws}{_punct})])|'
+                            rf'(?!{_variable})[^"{_nlws}{_punct})^])+)')
     _token = rf'(?:[{_punct}]+|{_core_token})'
     _token_compound = rf'(?:[{_punct}]+|{_core_token_compound})'
     _stoken = (rf'(?:[{_punct}]+|(?:{_string}|{_variable}|{_core_token})+)')
@@ -441,7 +491,9 @@ class BatchLexer(RegexLexer):
         'redirect/compound': _make_redirect_state(True),
         'variable-or-escape': [
             (_variable, Name.Variable),
-            (rf'%%|\^[{_nl}]?(\^!|[\w\W])', String.Escape)
+            # ``%`` expansion happens before ``^`` is processed, so a caret
+            # cannot escape the ``%`` that starts a variable expansion.
+            (rf'%%|\^[{_nl}]?(\^!|(?!{_variable})[\w\W])', String.Escape)
         ],
         'string': [
             (r'"', String.Double, '#pop'),
@@ -588,12 +640,13 @@ class TcshLexer(RegexLexer):
             (r'\\[\w\W]', String.Escape),
             (r'(\b\w+)(\s*)(=)', bygroups(Name.Variable, Text, Operator)),
             (r'[\[\]{}()=]+', Operator),
-            (r'<<\s*(\'?)\\?(\w+)[\w\W]+?\2', String),
+            (r'<<\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
+             r'(?:[\w\W]*?^\2$|[\w\W]*)', String),
             (r';', Punctuation),
         ],
         'data': [
-            (r'(?s)"(\\\\|\\[0-7]+|\\.|[^"\\])*"', String.Double),
-            (r"(?s)'(\\\\|\\[0-7]+|\\.|[^'\\])*'", String.Single),
+            (r'(?s)"(\\.|[^"\\])*"', String.Double),
+            (r"(?s)'(\\.|[^'\\])*'", String.Single),
             (r'\s+', Text),
             (r'[^=\s\[\]{}()$"\'`\\;#]+', Text),
             (r'\d+(?= |\Z)', Number),
@@ -719,7 +772,7 @@ class PowerShellLexer(RegexLexer):
             (r'-({})\b'.format('|'.join(operators)), Operator),
             (r'({})-[a-z_]\w*\b'.format('|'.join(verbs)), Name.Builtin),
             (r'({})\s'.format('|'.join(aliases_)), Name.Builtin),
-            (r'\[[a-z_\[][\w. `,\[\]]*\]', Name.Constant),  # .net [type]s
+            (r'\[[a-z_\[][\w. `,\[\]]{0,128}\]', Name.Constant),  # .net [type]s
             (r'-[a-z_]\w*', Name),
             (r'\w+', Name),
             (r'[.,;:@{}\[\]$()=+*/\\&%!~?^`|<>-]', Punctuation),
@@ -745,7 +798,7 @@ class PowerShellLexer(RegexLexer):
         'heredoc-double': [
             (r'\n"@', String.Heredoc, '#pop'),
             (r'\$\(', Punctuation, 'child'),
-            (r'[^@\n]+"]', String.Heredoc),
+            (r'[^$\n]+', String.Heredoc),
             (r".", String.Heredoc),
         ]
     }
@@ -811,22 +864,25 @@ class FishShellLexer(RegexLexer):
             (r'\\[\w\W]', String.Escape),
             (r'(\b\w+)(\s*)(=)', bygroups(Name.Variable, Whitespace, Operator)),
             (r'[\[\]()=]', Operator),
-            (r'<<-?\s*(\'?)\\?(\w+)[\w\W]+?\2', String),
+            (r'<<-\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
+             r'(?:[\w\W]*?^\t*\2$|[\w\W]*)', String),
+            (r'<<\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
+             r'(?:[\w\W]*?^\2$|[\w\W]*)', String),
         ],
         'data': [
-            (r'(?s)\$?"(\\\\|\\[0-7]+|\\.|[^"\\$])*"', String.Double),
+            (r'(?s)\$?"(\\.|[^"\\$])*"', String.Double),
             (r'"', String.Double, 'string'),
-            (r"(?s)\$'(\\\\|\\[0-7]+|\\.|[^'\\])*'", String.Single),
+            (r"(?s)\$'(\\.|[^'\\])*'", String.Single),
             (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
             (r';', Punctuation),
-            (r'&|\||\^|<|>', Operator),
+            (r'[&|^<>]', Operator),
             (r'\s+', Text),
             (r'\d+(?= |\Z)', Number),
             (r'[^=\s\[\]{}()$"\'`\\<&|;]+', Text),
         ],
         'string': [
             (r'"', String.Double, '#pop'),
-            (r'(?s)(\\\\|\\[0-7]+|\\.|[^"\\$])+', String.Double),
+            (r'(?s)(\\.|[^"\\$])+', String.Double),
             include('interp'),
         ],
         'paren': [
@@ -886,7 +942,7 @@ class ExeclineLexer(RegexLexer):
         ],
         'string': [
             (r'"', String.Double, '#pop'),
-            (r'(?s)(\\\\|\\.|[^"\\$])+', String.Double),
+            (r'(?s)(\\.|[^"\\$])+', String.Double),
             include('interp'),
         ],
         'curly': [

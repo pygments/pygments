@@ -111,8 +111,8 @@ class RubyLexer(ExtendedRegexLexer):
         states = {}
         states['strings'] = [
             # easy ones
-            (r'\:@{0,2}[a-zA-Z_]\w*[!?]?', String.Symbol),
-            (words(RUBY_OPERATORS, prefix=r'\:@{0,2}'), String.Symbol),
+            (r':@{0,2}[a-zA-Z_]\w*[!?]?', String.Symbol),
+            (words(RUBY_OPERATORS, prefix=r':@{0,2}'), String.Symbol),
             (r":'(\\\\|\\[^\\]|[^'\\])*'", String.Symbol),
             (r':"', String.Symbol, 'simple-sym'),
             (r'([a-zA-Z_]\w*)(:)(?!:)',
@@ -256,13 +256,13 @@ class RubyLexer(ExtendedRegexLexer):
             (r'(?<![\w)\]}])(<<[-~]?)(["`\']?)([a-zA-Z_]\w*)(\2)(.*?\n)',
              heredoc_callback),
             # empty string heredocs
-            (r'(<<[-~]?)("|\')()(\2)(.*?\n)', heredoc_callback),
+            (r'(<<[-~]?)(["\'])()(\2)(.*?\n)', heredoc_callback),
             (r'__END__', Comment.Preproc, 'end-part'),
             # multiline regex (after keywords or assignments)
             (r'(?:^|(?<=[=<>~!:])|'
-             r'(?<=(?:\s|;)when\s)|'
-             r'(?<=(?:\s|;)or\s)|'
-             r'(?<=(?:\s|;)and\s)|'
+             r'(?<=[\s;]when\s)|'
+             r'(?<=[\s;]or\s)|'
+             r'(?<=[\s;]and\s)|'
              r'(?<=\.index\s)|'
              r'(?<=\.scan\s)|'
              r'(?<=\.sub\s)|'
@@ -270,8 +270,8 @@ class RubyLexer(ExtendedRegexLexer):
              r'(?<=\.gsub\s)|'
              r'(?<=\.gsub!\s)|'
              r'(?<=\.match\s)|'
-             r'(?<=(?:\s|;)if\s)|'
-             r'(?<=(?:\s|;)elsif\s)|'
+             r'(?<=[\s;]if\s)|'
+             r'(?<=[\s;]elsif\s)|'
              r'(?<=^when\s)|'
              r'(?<=^index\s)|'
              r'(?<=^scan\s)|'
@@ -296,13 +296,17 @@ class RubyLexer(ExtendedRegexLexer):
             # there so that you can use the ternary operator.
             # stupid example:
             #   x>=0?n[x]:""
-            (r'(0_?[0-7]+(?:_[0-7]+)*)(\s*)([/?])?',
+            # Numbers can end with "r" (rational), "i" (imaginary) or both.
+            (r'(\d+(?:_\d+)*(?:\.\d+(?:_\d+)*(?:[eE][+-]?\d+(?:_\d+)*)?'
+             r'|[eE][+-]?\d+(?:_\d+)*)(?:ri?\b|i\b)?)(\s*)([/?])?',
+             bygroups(Number.Float, Whitespace, Operator)),
+            (r'(0[oO]?_?[0-7]+(?:_[0-7]+)*(?:ri?\b|i\b)?)(\s*)([/?])?',
              bygroups(Number.Oct, Whitespace, Operator)),
-            (r'(0x[0-9A-Fa-f]+(?:_[0-9A-Fa-f]+)*)(\s*)([/?])?',
+            (r'(0[xX][0-9A-Fa-f]+(?:_[0-9A-Fa-f]+)*(?:ri?\b|i\b)?)(\s*)([/?])?',
              bygroups(Number.Hex, Whitespace, Operator)),
-            (r'(0b[01]+(?:_[01]+)*)(\s*)([/?])?',
+            (r'(0[bB][01]+(?:_[01]+)*(?:ri?\b|i\b)?)(\s*)([/?])?',
              bygroups(Number.Bin, Whitespace, Operator)),
-            (r'([\d]+(?:_\d+)*)(\s*)([/?])?',
+            (r'((?:0[dD])?\d+(?:_\d+)*(?:ri?\b|i\b)?)(\s*)([/?])?',
              bygroups(Number.Integer, Whitespace, Operator)),
             # Names
             (r'@@[a-zA-Z_]\w*', Name.Variable.Class),
@@ -473,7 +477,7 @@ class FancyLexer(RegexLexer):
             (r's<(\\\\|\\[^\\]|[^>\\])*>\s*', String.Regex, 'balanced-regex'),
             (r's\[(\\\\|\\[^\\]|[^\]\\])*\]\s*', String.Regex, 'balanced-regex'),
             (r's\((\\\\|\\[^\\]|[^)\\])*\)\s*', String.Regex, 'balanced-regex'),
-            (r'm?/(\\\\|\\[^\\]|[^///\n])*/[gcimosx]*', String.Regex),
+            (r'm?/(\\\\|\\[^\\]|[^/\\\n])*/[gcimosx]*', String.Regex),
             (r'm(?=[/!\\{<\[(@%$])', String.Regex, 'balanced-regex'),
 
             # Comments
@@ -498,7 +502,9 @@ class FancyLexer(RegexLexer):
                 'FancySpec', 'Method', 'Package', 'Range'), suffix=r'\b'),
              Name.Builtin),
             # functions
-            (r'[a-zA-Z](\w|[-+?!=*/^><%])*:', Name.Function),
+            # the bound keeps the attempt at a long word that does not end in
+            # a colon from scanning all of it again at each of its characters
+            (r'[a-zA-Z](?:\w|[-+?!=*/^><%]){0,99}:', Name.Function),
             # operators, must be below functions
             (r'[-+*/~,<>=&!?%^\[\].$]+', Operator),
             (r'[A-Z]\w*', Name.Constant),

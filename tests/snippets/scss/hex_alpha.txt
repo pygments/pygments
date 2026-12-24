@@ -1,0 +1,10 @@
+---input---
+$overlay: #Aa00FF80;
+
+---tokens---
+'$overlay'    Name.Variable
+':'           Operator
+' '           Text.Whitespace
+'#Aa00FF80'   Literal.Number.Hex
+';'           Punctuation
+'\n'          Text.Whitespace

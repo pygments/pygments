@@ -95,6 +95,13 @@ def test_ascii_characters():
     assert result.endswith(expected+foot), msg
 
 
+def test_unknown_token_type():
+    # token types that the style does not know fall back to the root type
+    buf = StringIO()
+    RtfFormatter().format([(Token.Custom.Deep, 'x'), (Token.Text, 'y')], buf)
+    assert buf.getvalue().endswith('xy}\n')
+
+
 def test_escape_characters():
     t = '\\ {{'
     result = format_rtf(t)
@@ -550,3 +557,33 @@ def test_all_options():
                    f"{input_text}\n")
 
             assert num_of_pars == num_input_lines, msg
+
+
+def test_one_color_table_entry_for_equal_colors():
+    class TestStyle(Style):
+        styles = {Token: '#aabbcc'}
+
+    # the same color, written differently, for line numbers, highlighted lines
+    # and the text
+    result = format_rtf('line1\n', {'style': TestStyle, 'linenos': True,
+                                    'hl_lines': [1], 'lineno_color': 'aabbcc',
+                                    'hl_color': '#aabbcc'})
+    assert extract_color_table(result) == [r'\red170\green187\blue204;']
+    assert r'\highlight1' in result
+    assert r'\cf1' in result
+    assert not re.search(r'\\(cf|cb|highlight)[2-9]', result)
+
+
+def test_colors_that_are_not_six_digit_hex():
+    class TestStyle(Style):
+        highlight_color = 'ansiyellow'
+        line_number_color = '#abc'
+        styles = {Token: 'var(--fg) bg:transparent border:ansired'}
+
+    result = format_rtf('line1\n', {'style': TestStyle, 'linenos': True,
+                                    'hl_lines': [1]})
+    assert r'\red170\green187\blue204;' in result  # line numbers
+    assert r'\red127\green127\blue0;' in result    # highlighted lines
+    assert r'\red127\green0\blue0;' in result      # border
+    assert 'var(' not in result
+    assert 'transparent' not in result

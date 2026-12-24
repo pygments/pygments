@@ -36,7 +36,7 @@ class DiffLexer(RegexLexer):
             (r'((?:< |-).*)(\n)', bygroups(Generic.Deleted, Whitespace)),
             (r'((?:> |\+).*)(\n)', bygroups(Generic.Inserted, Whitespace)),
             (
-                r'(@.*|\d(?:,\d+)?(?:a|c|d)\d+(?:,\d+)?)(\n)',
+                r'(@.*|\d(?:,\d+)?[acd]\d+(?:,\d+)?)(\n)',
                 bygroups(Generic.Subheading, Whitespace),
             ),
             (r'((?:[Ii]ndex|diff).*)(\n)', bygroups(Generic.Heading, Whitespace)),
@@ -85,7 +85,7 @@ class DarcsPatchLexer(RegexLexer):
             (r'New patches:', Generic.Heading),
             (r'Context:', Generic.Heading),
             (r'Patch bundle hash:', Generic.Heading),
-            (r'(\s*)({})(.*)(\n)'.format('|'.join(DPATCH_KEYWORDS)),
+            (r'^([^\S\n]*)({})(.*)(\n)'.format('|'.join(DPATCH_KEYWORDS)),
                 bygroups(Whitespace, Keyword, Text, Whitespace)),
             (r'\+', Generic.Inserted, "insert"),
             (r'-', Generic.Deleted, "delete"),

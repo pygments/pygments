@@ -47,7 +47,7 @@ class MaximaLexer(RegexLexer):
         'root': [
             (r'/\*', Comment.Multiline, 'comment'),
             (r'"(?:[^"\\]|\\.)*"', String),
-            (r'\(|\)|\[|\]|\{|\}', Punctuation),
+            (r'[()\[\]{}]', Punctuation),
             (r'[,;$]', Punctuation),
             (words (constants), Name.Constant),
             (words (keywords), Keyword),

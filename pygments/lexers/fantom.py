@@ -38,22 +38,22 @@ class FantomLexer(RegexLexer):
                 id=r'[a-zA-Z_]\w*',
                 # all chars which can be part of type definition. Starts with
                 # either letter, or [ (maps), or | (funcs)
-                type=r'(?:\[|[a-zA-Z_]|\|)[:\w\[\]|\->?]*?',
+                type=r'(?:\[|[a-zA-Z_]|\|)[:\w\[\]|\->?]{0,100}?',
             )
         )
 
     tokens = {
         'comments': [
             (r'(?s)/\*.*?\*/', Comment.Multiline),           # Multiline
-            (r'//.*?$', Comment.Single),                    # Single line
+            (r'//[^\n]*$', Comment.Single),                    # Single line
             # TODO: highlight references in fandocs
-            (r'\*\*.*?$', Comment.Special),                 # Fandoc
+            (r'\*\*[^\n]*$', Comment.Special),                 # Fandoc
             (r'#.*$', Comment.Single)                       # Shell-style
         ],
         'literals': [
             (r'\b-?[\d_]+(ns|ms|sec|min|hr|day)', Number),   # Duration
             (r'\b-?[\d_]*\.[\d_]+(ns|ms|sec|min|hr|day)', Number),  # Duration with dot
-            (r'\b-?(\d+)?\.\d+(f|F|d|D)?', Number.Float),    # Float/Decimal
+            (r'\b-?(\d+)?\.\d+[fFdD]?', Number.Float),    # Float/Decimal
             (r'\b-?0x[0-9a-fA-F_]+', Number.Hex),            # Hex
             (r'\b-?[\d_]+', Number.Integer),                 # Int
             (r"'\\.'|'[^\\]'|'\\u[0-9a-f]{4}'", String.Char),  # Char
@@ -80,6 +80,7 @@ class FantomLexer(RegexLexer):
             (r'\$\w+', String.Interpol),                     # Subst var
             (r'\$\{.*?\}', String.Interpol),                 # Subst expr
             (r'"', Punctuation, '#pop'),                     # Closing quot
+            (r'[^\n"$\\]+', String),
             (r'.', String)                                   # String content
         ],
         'insideUri': [  # TODO: remove copy/paste str/uri
@@ -89,6 +90,7 @@ class FantomLexer(RegexLexer):
             (r'\$\w+', String.Interpol),                     # Subst var
             (r'\$\{.*?\}', String.Interpol),                 # Subst expr
             (r'`', Punctuation, '#pop'),                     # Closing tick
+            (r'[^\n$\\`]+', String.Backtick),
             (r'.', String.Backtick)                          # URI content
         ],
         'protectionKeywords': [
@@ -193,7 +195,9 @@ class FantomLexer(RegexLexer):
             (r'\(', Punctuation, 'insideParen'),
             (r'\{', Punctuation, 'insideBrace'),
             (r'\s+', Whitespace),
-            (r'.', Text)
+            # A whole word at once, since every rule above is tried again,
+            # scanning the rest of the word, at each character.
+            (r'\w+|.', Text)
         ],
         'insideParen': [
             (r'\)', Punctuation, '#pop'),
@@ -212,7 +216,7 @@ class FantomLexer(RegexLexer):
         ],
         'inheritance': [
             (r'\s+', Whitespace),                                      # Whitespace
-            (r':|,', Punctuation),
+            (r'[:,]', Punctuation),
             (r'(?:(\w+)(::))?(\w+)',
              bygroups(Name.Namespace, Punctuation, Name.Class)),
             (r'\{', Punctuation, '#pop')

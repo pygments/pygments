@@ -36,6 +36,6 @@ class ProcfileLexer(RegexLexer):
             (r'[0-9]+', Number.Integer),
             (r'\$[a-zA-Z_][\w]*', Name.Variable),
             (r'(\w+)(=)(\w+)', bygroups(Name.Variable, Punctuation, String)),
-            (r'([\w\-\./]+)', Text),
+            (r'[\w\-\./]+', Text),
         ],
     }

@@ -28,6 +28,9 @@ class CFamilyLexer(RegexLexer):
     # The trailing ?, rather than *, avoids a geometric performance drop here.
     #: only one /* */ style comment
     _ws1 = r'\s*(?:/[*].*?[*]/\s*)?'
+    #: the same on one line, so that a run of blank lines is not scanned
+    #: again from each of its lines
+    _ws_line = r'[^\S\n]*(?:/[*].*?[*]/[^\S\n]*)?'
 
     # Hexadecimal part in an hexadecimal integer/floating-point literal.
     # This includes decimal separators matching.
@@ -52,6 +55,15 @@ class CFamilyLexer(RegexLexer):
 
     # Regex to match optional comments
     _possible_comments = rf'\s*(?:(?:(?:{_comment_single})|(?:{_comment_multiline}))\s*)*'
+    # The same, after a group that has taken all of the blanks already: the
+    # blanks can then be divided between the two in only one way.
+    _comments_after_blanks = rf'(?:(?:(?:{_comment_single})|(?:{_comment_multiline}))\s*)*'
+
+    # Skip complete comments so their ')' cannot end the parameter list.
+    # Even when backtracking, a comment opener cannot be division and
+    # a // comment cannot end at an escaped newline.
+    _signature = (r'\((?:[^;/"\')]|/(?!/|(?:\\\n)?[*])|'
+                  rf'{_comment_single}(?<!\\\n)|{_comment_multiline})*\)')
 
     tokens = {
         'whitespace': [
@@ -59,9 +71,9 @@ class CFamilyLexer(RegexLexer):
             (r'^#if\s+0', Comment.Preproc, 'if0'),
             ('^#', Comment.Preproc, 'macro'),
             # or with whitespace
-            ('^(' + _ws1 + r')(#if\s+0)',
+            ('^(' + _ws_line + r')(#if\s+0)',
              bygroups(using(this), Comment.Preproc), 'if0'),
-            ('^(' + _ws1 + ')(#)',
+            ('^(' + _ws_line + ')(#)',
              bygroups(using(this), Comment.Preproc), 'macro'),
             # Labels:
             # Line start and possible indentation.
@@ -136,10 +148,10 @@ class CFamilyLexer(RegexLexer):
             include('keywords'),
             # functions
             (r'(' + _namespaced_ident + r'(?:[&*\s])+)'  # return arguments
-             r'(' + _possible_comments + r')'
+             r'(' + _comments_after_blanks + r')'
              r'(' + _namespaced_ident + r')'             # method name
              r'(' + _possible_comments + r')'
-             r'(\([^;"\')]*?\))'                         # signature
+             r'(' + _signature + r')'
              r'(' + _possible_comments + r')'
              r'([^;{/"\']*)(\{)',
              bygroups(using(this), using(this, state='whitespace'),
@@ -149,10 +161,10 @@ class CFamilyLexer(RegexLexer):
              'function'),
             # function declarations
             (r'(' + _namespaced_ident + r'(?:[&*\s])+)'  # return arguments
-             r'(' + _possible_comments + r')'
+             r'(' + _comments_after_blanks + r')'
              r'(' + _namespaced_ident + r')'             # method name
              r'(' + _possible_comments + r')'
-             r'(\([^;"\')]*?\))'                         # signature
+             r'(' + _signature + r')'
              r'(' + _possible_comments + r')'
              r'([^;/"\']*)(;)',
              bygroups(using(this), using(this, state='whitespace'),
@@ -192,7 +204,7 @@ class CFamilyLexer(RegexLexer):
                          Comment.PreprocFile, using(this), Comment.Single)),
             (r'[^/\n]+', Comment.Preproc),
             (r'/[*][\s\S]*?[*]/', Comment.Multiline),
-            (r'//.*?\n', Comment.Single, '#pop'),
+            (r'//[^\n]*\n', Comment.Single, '#pop'),
             (r'/', Comment.Preproc),
             (r'(?<=\\)\n', Comment.Preproc),
             (r'\n', Comment.Preproc, '#pop'),
@@ -201,7 +213,7 @@ class CFamilyLexer(RegexLexer):
             (r'^\s*#if.*?(?<!\\)\n', Comment.Preproc, '#push'),
             (r'^\s*#el(?:se|if).*\n', Comment.Preproc, '#pop'),
             (r'^\s*#endif.*?(?<!\\)\n', Comment.Preproc, '#pop'),
-            (r'.*?\n', Comment),
+            (r'[^\n]*\n', Comment),
         ],
         'classname': [
             include('whitespace'),
@@ -266,20 +278,26 @@ class CFamilyLexer(RegexLexer):
         self.c99highlighting = get_bool_opt(options, 'c99highlighting', True)
         self.c11highlighting = get_bool_opt(options, 'c11highlighting', True)
         self.platformhighlighting = get_bool_opt(options, 'platformhighlighting', True)
+        # Precompute the union of enabled type sets so that each Name token
+        # only needs a single set membership test at tokenization time.
+        highlighted_types = set()
+        if self.stdlibhighlighting:
+            highlighted_types |= self.stdlib_types
+        if self.c99highlighting:
+            highlighted_types |= self.c99_types
+        if self.c11highlighting:
+            highlighted_types |= self.c11_atomic_types
+        if self.platformhighlighting:
+            highlighted_types |= self.linux_types
+        self._highlighted_types = highlighted_types
         RegexLexer.__init__(self, **options)
 
     def get_tokens_unprocessed(self, text, stack=('root',)):
+        highlighted_types = self._highlighted_types
         for index, token, value in \
                 RegexLexer.get_tokens_unprocessed(self, text, stack):
-            if token is Name:
-                if self.stdlibhighlighting and value in self.stdlib_types:
-                    token = Keyword.Type
-                elif self.c99highlighting and value in self.c99_types:
-                    token = Keyword.Type
-                elif self.c11highlighting and value in self.c11_atomic_types:
-                    token = Keyword.Type
-                elif self.platformhighlighting and value in self.linux_types:
-                    token = Keyword.Type
+            if token is Name and value in highlighted_types:
+                token = Keyword.Type
             yield index, token, value
 
 
@@ -334,9 +352,9 @@ class CLexer(CFamilyLexer):
     }
 
     def analyse_text(text):
-        if re.search(r'^\s*#include [<"]', text, re.MULTILINE):
+        if re.search(r'^[^\S\n]*#include [<"]', text, re.MULTILINE):
             return 0.1
-        if re.search(r'^\s*#ifn?def ', text, re.MULTILINE):
+        if re.search(r'^[^\S\n]*#ifn?def ', text, re.MULTILINE):
             return 0.1
 
 

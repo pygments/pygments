@@ -593,7 +593,7 @@
 'this:'       Text
 '\n'          Text.Whitespace
 
-'\n'          Text
+'\n'          Text.Whitespace
 
 '-'           Keyword
 ' '           Text
@@ -701,7 +701,7 @@
 '```'         Literal.String
 '\n'          Text.Whitespace
 
-'\n'          Text
+'\n'          Text.Whitespace
 
 '-'           Keyword
 ' '           Text

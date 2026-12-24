@@ -57,18 +57,18 @@ class BBCodeFormatter(Formatter):
         self._make_styles()
 
     def _make_styles(self):
-        for ttype, ndef in self.style:
+        for ttype, ndef in self.style.iter_styles():
             start = end = ''
-            if ndef['color']:
-                start += '[color=#{}]'.format(ndef['color'])
+            if ndef.color:
+                start += f'[color={ndef.color}]'
                 end = '[/color]' + end
-            if ndef['bold']:
+            if ndef.bold:
                 start += '[b]'
                 end = '[/b]' + end
-            if ndef['italic']:
+            if ndef.italic:
                 start += '[i]'
                 end = '[/i]' + end
-            if ndef['underline']:
+            if ndef.underline:
                 start += '[u]'
                 end = '[/u]' + end
             # there are no common BBcodes for background-color and border

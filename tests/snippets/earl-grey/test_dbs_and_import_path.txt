@@ -1,0 +1,14 @@
+---input---
+foo-bar %
+ ./variable/greatness/file
+
+---tokens---
+'foo-bar'     Name.Tag
+' '           Text.Whitespace
+'%'           Operator.DBS
+'\n'          Text.Whitespace
+
+' '           Text
+'./variable/greatness/' Text.Whitespace
+'file'        Text
+'\n'          Text.Whitespace

@@ -22,17 +22,7 @@ __all__ = ["GraphQLLexer"]
 OPERATION_TYPES = ("query", "mutation", "subscription")
 BUILTIN_TYPES = ("Int", "Float", "String", "Boolean", "ID")
 BOOLEAN_VALUES = ("true", "false", "null")
-KEYWORDS = (
-    "type",
-    "schema",
-    "extend",
-    "enum",
-    "scalar",
-    "implements",
-    "interface",
-    "union",
-    "input",
-    "directive",
+DIRECTIVE_LOCATIONS = (
     "QUERY",
     "MUTATION",
     "SUBSCRIPTION",
@@ -40,6 +30,7 @@ KEYWORDS = (
     "FRAGMENT_DEFINITION",
     "FRAGMENT_SPREAD",
     "INLINE_FRAGMENT",
+    "VARIABLE_DEFINITION",
     "SCHEMA",
     "SCALAR",
     "OBJECT",
@@ -72,12 +63,13 @@ class GraphQLLexer(RegexLexer):
         ],
         "value": [
             include("ignored_tokens"),
-            (r"-?\d+(?![.eE])", Number.Integer, "#pop"),
+            (r"-?\d+(?![\d.eE])", Number.Integer, "#pop"),
             (
                 r"-?\d+(\.\d+)?([eE][+-]?\d+)?",
                 Number.Float,
                 "#pop",
             ),
+            (r'"""', String, ("#pop", "block_string")),
             (r'"', String, ("#pop", "string")),
             (words(BOOLEAN_VALUES, suffix=r"\b"), Name.Builtin, "#pop"),
             (r"\$[a-zA-Z_]\w*", Name.Variable, "#pop"),
@@ -101,12 +93,26 @@ class GraphQLLexer(RegexLexer):
             (r'[^\\"\n]+', String),  # all other characters
             (r'"', String, "#pop"),
         ],
+        "block_string": [
+            (r'\\"""', String.Escape),
+            (r'"""', String, "#pop"),
+            (r'[^\\"]+', String),
+            (r'[\\"]', String),
+        ],
         "root": [
             include("ignored_tokens"),
+            include("description"),
             (words(OPERATION_TYPES, suffix=r"\b"), Keyword, "operation"),
-            (words(KEYWORDS, suffix=r"\b"), Keyword),
             (r"\{", Punctuation, "selection_set"),
             (r"fragment\b", Keyword, "fragment_definition"),
+            # Type system definitions
+            (r"(extend|implements)\b", Keyword),
+            (r"schema\b", Keyword, "schema_definition"),
+            (r"scalar\b", Keyword, ("scalar_definition", "type_name")),
+            (r"(type|interface|input)\b", Keyword, ("type_definition", "type_name")),
+            (r"union\b", Keyword, ("union_definition", "type_name")),
+            (r"enum\b", Keyword, ("enum_definition", "type_name")),
+            (r"directive\b", Keyword, "directive_definition"),
         ],
         "operation": [
             include("ignored_tokens"),
@@ -172,5 +178,110 @@ class GraphQLLexer(RegexLexer):
             (r"[a-zA-Z_]\w*", Name.Class),  # Type condition
             (r"@[a-zA-Z_]\w*", Name.Decorator, "directive"),
             (r"\{", Punctuation, ("#pop", "selection_set")),
+        ],
+        # Type system
+        "description": [
+            (r'"""', String, "block_string"),
+            (r'"', String, "string"),
+        ],
+        "type_system_directives": [
+            (
+                r"(@[a-zA-Z_]\w*)(\s*)(\()",
+                bygroups(Name.Decorator, Whitespace, Punctuation),
+                "arguments",
+            ),
+            (r"@[a-zA-Z_]\w*", Name.Decorator),
+        ],
+        "type_name": [
+            include("ignored_tokens"),
+            (r"[a-zA-Z_]\w*", Name.Class, "#pop"),
+            default("#pop"),
+        ],
+        "schema_definition": [
+            include("ignored_tokens"),
+            include("type_system_directives"),
+            (r"\{", Punctuation, ("#pop", "operation_types")),
+            default("#pop"),
+        ],
+        "operation_types": [
+            include("ignored_tokens"),
+            (words(OPERATION_TYPES, suffix=r"\b"), Keyword),
+            (r":", Punctuation, "type"),
+            (r"\}", Punctuation, "#pop"),
+        ],
+        "scalar_definition": [
+            include("ignored_tokens"),
+            include("type_system_directives"),
+            default("#pop"),
+        ],
+        "type_definition": [
+            include("ignored_tokens"),
+            include("type_system_directives"),
+            (r"implements\b", Keyword, "implemented_interface"),
+            (r"&", Punctuation, "implemented_interface"),
+            (r"\{", Punctuation, ("#pop", "fields_definition")),
+            default("#pop"),
+        ],
+        "implemented_interface": [
+            (r"&", Punctuation),  # Optional before the first interface
+            include("type_name"),
+        ],
+        "fields_definition": [
+            include("ignored_tokens"),
+            include("description"),
+            include("type_system_directives"),
+            (r"[a-zA-Z_]\w*", Name),
+            (r"\(", Punctuation, "arguments_definition"),
+            (r"[\]!]", Punctuation),
+            (r":", Punctuation, "type"),
+            (r"=", Punctuation, "value"),  # Default value of an input field
+            (r"\}", Punctuation, "#pop"),
+        ],
+        "arguments_definition": [
+            include("ignored_tokens"),
+            include("description"),
+            include("type_system_directives"),
+            (r"[a-zA-Z_]\w*", Name),
+            (r"[\]!]", Punctuation),
+            (r":", Punctuation, "type"),
+            (r"=", Punctuation, "value"),
+            (r"\)", Punctuation, "#pop"),
+        ],
+        "union_definition": [
+            include("ignored_tokens"),
+            include("type_system_directives"),
+            (r"[=|]", Punctuation, "union_member"),
+            default("#pop"),
+        ],
+        "union_member": [
+            (r"\|", Punctuation),  # Optional before the first member
+            include("type_name"),
+        ],
+        "enum_definition": [
+            include("ignored_tokens"),
+            include("type_system_directives"),
+            (r"\{", Punctuation, ("#pop", "enum_values")),
+            default("#pop"),
+        ],
+        "enum_values": [
+            include("ignored_tokens"),
+            include("description"),
+            include("type_system_directives"),
+            (r"[a-zA-Z_]\w*", Name.Constant),
+            (r"\}", Punctuation, "#pop"),
+        ],
+        "directive_definition": [
+            include("ignored_tokens"),
+            (r"@[a-zA-Z_]\w*", Name.Decorator),
+            (r"\(", Punctuation, "arguments_definition"),
+            (r"repeatable\b", Keyword),
+            (r"on\b", Keyword, ("#pop", "directive_locations")),
+            default("#pop"),
+        ],
+        "directive_locations": [
+            include("ignored_tokens"),
+            (r"\|", Punctuation),
+            (words(DIRECTIVE_LOCATIONS, suffix=r"\b"), Keyword),
+            default("#pop"),
         ],
     }

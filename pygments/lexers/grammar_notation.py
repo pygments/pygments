@@ -115,9 +115,12 @@ class AbnfLexer(RegexLexer):
 
             # nonterminals (ALPHA *(ALPHA / DIGIT / "-"))
             (r'[a-zA-Z][a-zA-Z0-9-]*\b', Name.Class),
+            # a name followed by an underscore: take all of it at once, since
+            # the rule above scans the whole name each time it fails
+            (r'[a-zA-Z][a-zA-Z0-9-]*_', Text),
 
             # operators
-            (r'(=/|=|/)', Operator),
+            (r'=/|=|/', Operator),
 
             # punctuation
             (r'[\[\]()]', Punctuation),
@@ -246,7 +249,7 @@ class PegLexer(RegexLexer):
             (r'\.', Keyword),
 
             # Character classes
-            (r'(\[)([^\]]*(?:\\.[^\]\\]*)*)(\])',
+            (r'(\[)((?:[^\]\\]|\\.){0,200})(\])',
              bygroups(Punctuation, String, Punctuation)),
 
             # Single and double quoted strings (with optional modifiers)

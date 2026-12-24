@@ -10,7 +10,7 @@
 
 from pygments.lexer import Lexer, ExtendedRegexLexer, LexerContext, \
     include, bygroups
-from pygments.token import Comment, Error, Keyword, Literal, Name, Number, \
+from pygments.token import Comment, Error, Keyword, Name, Number, \
     Punctuation, String, Whitespace
 
 __all__ = ['YamlLexer', 'JsonLexer', 'JsonBareObjectLexer', 'JsonLdLexer']
@@ -37,7 +37,7 @@ class YamlLexer(ExtendedRegexLexer):
     url = 'http://yaml.org/'
     aliases = ['yaml', 'yml']
     filenames = ['*.yaml', '*.yml']
-    mimetypes = ['text/x-yaml']
+    mimetypes = ['application/yaml', 'text/x-yaml']
     version_added = '0.11'
 
     def something(token_class):
@@ -229,8 +229,8 @@ class YamlLexer(ExtendedRegexLexer):
             (r'[ ]*(?=#|$)', something(Whitespace), '#pop'),
             # whitespaces separating tokens
             (r'[ ]+', Whitespace),
-            # key with colon
-            (r'''([^#,?\[\]{}"'\n]+)(:)(?=[ ]|$)''',
+            # key with colon (YAML limits implicit keys to 1024 characters)
+            (r'''([^#,?\[\]{}"'\n]{1,1024})(:)(?=[ ]|$)''',
              bygroups(Name.Tag, set_indent(Punctuation, implicit=True))),
             # tags, anchors and aliases,
             include('descriptors'),
@@ -403,9 +403,9 @@ class YamlLexer(ExtendedRegexLexer):
             # line breaks are ignored
             (r'\n+', Whitespace, 'plain-scalar-in-block-context-new-line'),
             # other whitespaces are a part of the value
-            (r'[ \xa0]+', Literal.Scalar.Plain),
+            (r'[ \xa0]+', String),
             # regular non-whitespace characters
-            (r'(?::(?!\s)|[^\s:])+', Literal.Scalar.Plain),
+            (r'(?::(?!\s)|[^\s:])+', String),
         ],
 
         # a plain scalar is the flow context

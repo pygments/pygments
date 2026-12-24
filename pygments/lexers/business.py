@@ -53,7 +53,7 @@ class CobolLexer(RegexLexer):
             (r'[ \t]+', Whitespace),
         ],
         'comment': [
-            (r'(^.{6}[*/].*\n|^.{6}|\*>.*\n)', Comment),
+            (r'^.{6}[*/].*\n|^.{6}|\*>.*\n', Comment),
         ],
         'core': [
             # Figurative constants
@@ -175,11 +175,11 @@ class CobolLexer(RegexLexer):
              r'BINARY)\s*($|(?=[^\w\-]))', Keyword.Type),
 
             # Operators
-            (r'(\*\*|\*|\+|-|/|<=|>=|<|>|==|/=|=)', Operator),
+            (r'\*\*|\*|\+|-|/|<=|>=|<|>|==|/=|=', Operator),
 
             # (r'(::)', Keyword.Declaration),
 
-            (r'([(),;:&%.])', Punctuation),
+            (r'[(),;:&%.]', Punctuation),
 
             # Intrinsics
             (r'(^|(?<=[^\w\-]))(ABS|ACOS|ANNUITY|ASIN|ATAN|BYTE-LENGTH|'
@@ -207,8 +207,8 @@ class CobolLexer(RegexLexer):
         'strings': [
             # apparently strings can be delimited by EOL if they are continued
             # in the next line
-            (r'"[^"\n]*("|\n)', String.Double),
-            (r"'[^'\n]*('|\n)", String.Single),
+            (r'"[^"\n]*(["\n])', String.Double),
+            (r"'[^'\n]*(['\n])", String.Single),
         ],
 
         'nums': [
@@ -234,7 +234,7 @@ class CobolFreeformatLexer(CobolLexer):
 
     tokens = {
         'comment': [
-            (r'(\*>.*\n|^\w*\*.*$)', Comment),
+            (r'\*>.*\n|^\w*\*.*$', Comment),
         ],
     }
 
@@ -256,7 +256,7 @@ class ABAPLexer(RegexLexer):
         'common': [
             (r'\s+', Whitespace),
             (r'^\*.*$', Comment.Single),
-            (r'\".*?\n', Comment.Single),
+            (r'\"[^\n]*\n', Comment.Single),
             (r'##\w+', Comment.Special),
         ],
         'variable-names': [
@@ -313,7 +313,7 @@ class ABAPLexer(RegexLexer):
              r')\b', Keyword),
 
             # keyword kombinations
-            (r'(?<![-\>])(CREATE\s+(PUBLIC|PRIVATE|DATA|OBJECT)|'
+            (r'(?<![->])(CREATE\s+(PUBLIC|PRIVATE|DATA|OBJECT)|'
              r'(PUBLIC|PRIVATE|PROTECTED)\s+SECTION|'
              r'(TYPE|LIKE)\s+((LINE\s+OF|REF\s+TO|'
              r'(SORTED|STANDARD|HASHED)\s+TABLE\s+OF))?|'
@@ -372,7 +372,7 @@ class ABAPLexer(RegexLexer):
              r'VALUE\s+CHECK|VISIBLE\s+LENGTH|HEADER\s+LINE|COMMON\s+PART)\b', Keyword),
 
             # single word keywords.
-            (r'(^|(?<=(\s|\.)))(ABBREVIATED|ABSTRACT|ADD|ALIASES|ALIGN|ALPHA|'
+            (r'(^|(?<=([\s.])))(ABBREVIATED|ABSTRACT|ADD|ALIASES|ALIGN|ALPHA|'
              r'ASSERT|AS|ASSIGN(ING)?|AT(\s+FIRST)?|'
              r'BACK|BLOCK|BREAK-POINT|'
              r'CASE|CAST|CATCH|CHANGING|CHECK|CLASS|CLEAR|COLLECT|COLOR|COMMIT|COND|CONV|'
@@ -488,13 +488,13 @@ class OpenEdgeLexer(RegexLexer):
             (r'.', Name.Variable),  # Lazy catch-all
         ],
         'comment': [
-            (r'[^*/]', Comment.Multiline),
+            (r'[^*/]+', Comment.Multiline),
             (r'/\*', Comment.Multiline, '#push'),
             (r'\*/', Comment.Multiline, '#pop'),
             (r'[*/]', Comment.Multiline)
         ],
         'preprocessor': [
-            (r'[^{}]', Comment.Preproc),
+            (r'[^{}]+', Comment.Preproc),
             (r'\{', Comment.Preproc, '#push'),
             (r'\}', Comment.Preproc, '#pop'),
         ],
@@ -587,10 +587,10 @@ class MaqlLexer(RegexLexer):
             # STRING
             (r'"', String, 'string-literal'),
             #  RELATION
-            (r'\<\>|\!\=', Operator),
-            (r'\=|\>\=|\>|\<\=|\<', Operator),
+            (r'<>|!=', Operator),
+            (r'=|>=|>|<=|<', Operator),
             # :=
-            (r'\:\=', Operator),
+            (r':=', Operator),
             # OBJECT
             (r'\[[^]]+\]', Name.Variable.Class),
             # keywords

@@ -176,7 +176,7 @@ class FelixLexer(RegexLexer):
             (r'/[*]', Comment.Multiline, 'comment2'),
         ],
         'comment2': [
-            (r'[^/*]', Comment.Multiline),
+            (r'[^/*]+', Comment.Multiline),
             (r'/[*]', Comment.Multiline, '#push'),
             (r'[*]/', Comment.Multiline, '#pop'),
             (r'[/*]', Comment.Multiline),
@@ -222,7 +222,7 @@ class FelixLexer(RegexLexer):
         ],
         'modulename2': [
             include('whitespace'),
-            (r'([a-zA-Z_]\w*)', Name.Namespace, '#pop:2'),
+            (r'[a-zA-Z_]\w*', Name.Namespace, '#pop:2'),
         ],
         'tvarlist': [
             include('whitespace'),

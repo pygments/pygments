@@ -47,7 +47,7 @@ class BlitzMaxLexer(RegexLexer):
             (r'\s+', Whitespace),
             (r'(\.\.)(\n)', bygroups(Text, Whitespace)),  # Line continuation
             # Comments
-            (r"'.*?\n", Comment.Single),
+            (r"'[^\n]*\n", Comment.Single),
             (r'([ \t]*)\bRem\n[\s\S]*?\s*\bEnd([ \t]*)Rem', Comment.Multiline),
             # Data types
             ('"', String.Double, 'string'),
@@ -56,12 +56,12 @@ class BlitzMaxLexer(RegexLexer):
             (r'\.[0-9]*(?!\.)', Number.Float),
             (r'[0-9]+', Number.Integer),
             (r'\$[0-9a-f]+', Number.Hex),
-            (r'\%[10]+', Number.Bin),
+            (r'%[10]+', Number.Bin),
             # Other
             (rf'(?:(?:(:)?([ \t]*)(:?{bmax_vopwords}|([+\-*/&|~]))|Or|And|Not|[=<>^]))', Operator),
             (r'[(),.:\[\]]', Punctuation),
-            (r'(?:#[\w \t]*)', Name.Label),
-            (r'(?:\?[\w \t]*)', Comment.Preproc),
+            (r'#[\w \t]*', Name.Label),
+            (r'\?[\w \t]*', Comment.Preproc),
             # Identifiers
             (rf'\b(New)\b([ \t]?)([(]?)({bmax_name})',
              bygroups(Keyword.Reserved, Whitespace, Punctuation, Name.Class)),
@@ -130,7 +130,7 @@ class BlitzBasicLexer(RegexLexer):
             # Text
             (r'\s+', Whitespace),
             # Comments
-            (r";.*?\n", Comment.Single),
+            (r";[^\n]*\n", Comment.Single),
             # Data types
             ('"', String.Double, 'string'),
             # Numbers
@@ -138,14 +138,14 @@ class BlitzBasicLexer(RegexLexer):
             (r'\.[0-9]+(?!\.)', Number.Float),
             (r'[0-9]+', Number.Integer),
             (r'\$[0-9a-f]+', Number.Hex),
-            (r'\%[10]+', Number.Bin),
+            (r'%[10]+', Number.Bin),
             # Other
             (words(('Shl', 'Shr', 'Sar', 'Mod', 'Or', 'And', 'Not',
                     'Abs', 'Sgn', 'Handle', 'Int', 'Float', 'Str',
                     'First', 'Last', 'Before', 'After'),
                    prefix=r'\b', suffix=r'\b'),
              Operator),
-            (r'([+\-*/~=<>^])', Operator),
+            (r'[+\-*/~=<>^]', Operator),
             (r'[(),:\[\]\\]', Punctuation),
             (rf'\.([ \t]*)({bb_name})', Name.Label),
             # Identifiers
@@ -228,7 +228,7 @@ class MonkeyLexer(RegexLexer):
             (r'\.[0-9]+(?!\.)', Number.Float),
             (r'[0-9]+', Number.Integer),
             (r'\$[0-9a-fA-Z]+', Number.Hex),
-            (r'\%[10]+', Number.Bin),
+            (r'%[10]+', Number.Bin),
             # Native data types
             (rf'\b{keyword_type}\b', Keyword.Type),
             # Exception handling
@@ -439,12 +439,12 @@ class QBasicLexer(RegexLexer):
                       Text.Whitespace, Name.Variable.Global)),
             (r'(DIM)(\s+)([^\s(]+)',
              bygroups(Keyword.Declaration, Text.Whitespace, Name.Variable.Global)),
-            (r'^(\s*)([a-zA-Z_]+)(\s*)(\=)',
+            (r'^(\s*)([a-zA-Z_]+)(\s*)(=)',
              bygroups(Text.Whitespace, Name.Variable.Global, Text.Whitespace,
                       Operator)),
-            (r'(GOTO|GOSUB)(\s+)(\w+\:?)',
+            (r'(GOTO|GOSUB)(\s+)(\w+:?)',
              bygroups(Keyword.Reserved, Text.Whitespace, Name.Label)),
-            (r'(SUB)(\s+)(\w+\:?)',
+            (r'(SUB)(\s+)(\w+:?)',
              bygroups(Keyword.Reserved, Text.Whitespace, Name.Label)),
             include('declarations'),
             include('functions'),
@@ -453,7 +453,7 @@ class QBasicLexer(RegexLexer):
             include('statements'),
             include('keywords'),
             (r'[a-zA-Z_]\w*[$@#&!]', Name.Variable.Global),
-            (r'[a-zA-Z_]\w*\:', Name.Label),
+            (r'[a-zA-Z_]\w*:', Name.Label),
             (r'\-?\d*\.\d+[@|#]?', Number.Float),
             (r'\-?\d+[@|#]', Number.Float),
             (r'\-?\d+#?', Number.Integer.Long),
@@ -623,7 +623,7 @@ class BBCBasicLexer(RegexLexer):
             (r'(GOTO|GOSUB|THEN|RESTORE)(\s*)(\d+)',
              bygroups(Keyword, Whitespace, Name.Label)),
 
-            (r'(TRUE|FALSE)', Keyword.Constant),
+            (r'TRUE|FALSE', Keyword.Constant),
             (r'(PAGE|LOMEM|HIMEM|TIME|WIDTH|ERL|ERR|REPORT\$|POS|VPOS|VOICES)',
              Keyword.Pseudo),
 
@@ -640,8 +640,8 @@ class BBCBasicLexer(RegexLexer):
             (r'[+-]?[0-9]+E[+-]?[0-9]+', Number.Float),
             (r'[+-]?\d+', Number.Integer),
 
-            (r'([A-Za-z_@][\w@]*[%$]?)', Name.Variable),
-            (r'([+\-]=|[$!|?+\-*/%^=><();]|>=|<=|<>|<<|>>|>>>|,)', Operator),
+            (r'[A-Za-z_@][\w@]*[%$]?', Name.Variable),
+            (r'[+\-]=|[$!|?+\-*/%^=><();]|>=|<=|<>|<<|>>|>>>|,', Operator),
         ],
         'string': [
             (r'[^"\n]+', String.Double),

@@ -262,8 +262,8 @@
 ')'           Punctuation
 '\n\n'        Text.Whitespace
 
-'1'           Literal.Number.Integer
-'E1E1'        Name.Constant
+'1E1'         Literal.Number.Float
+'E1'          Name.Constant
 '\n'          Text.Whitespace
 
 'puts'        Name.Builtin

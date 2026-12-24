@@ -1,0 +1,104 @@
+---input---
+match (x) {
+case 1 => y;
+};
+let a = b[x..y];
+fn f(xs: int...) void = void;
+let r = [b[1..3], b[..3], b[2..], f(x)..y, 1.5, .5];
+
+---tokens---
+'match'       Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'x'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'case'        Keyword
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'=>'          Operator
+' '           Text.Whitespace
+'y'           Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'};'          Punctuation
+'\n'          Text.Whitespace
+
+'let'         Keyword
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'b'           Name
+'['           Punctuation
+'x'           Name
+'..'          Operator
+'y'           Name
+'];'          Punctuation
+'\n'          Text.Whitespace
+
+'fn'          Keyword
+' '           Text.Whitespace
+'f'           Name
+'('           Punctuation
+'xs'          Name
+':'           Operator
+' '           Text.Whitespace
+'int'         Keyword.Type
+'...'         Operator
+')'           Punctuation
+' '           Text.Whitespace
+'void'        Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'void'        Keyword.Type
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'let'         Keyword
+' '           Text.Whitespace
+'r'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'['           Punctuation
+'b'           Name
+'['           Punctuation
+'1'           Literal.Number.Integer
+'..'          Operator
+'3'           Literal.Number.Integer
+'],'          Punctuation
+' '           Text.Whitespace
+'b'           Name
+'['           Punctuation
+'..'          Operator
+'3'           Literal.Number.Integer
+'],'          Punctuation
+' '           Text.Whitespace
+'b'           Name
+'['           Punctuation
+'2'           Literal.Number.Integer
+'..'          Operator
+'],'          Punctuation
+' '           Text.Whitespace
+'f'           Name
+'('           Punctuation
+'x'           Name
+')'           Punctuation
+'..'          Operator
+'y'           Name
+','           Punctuation
+' '           Text.Whitespace
+'1.5'         Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'.5'          Literal.Number.Float
+'];'          Punctuation
+'\n'          Text.Whitespace

@@ -27,7 +27,12 @@ if __name__ == "__main__":
     data_request = urllib.request.urlopen('https://www.w3.org/Style/CSS/all-properties.en.json')
     data = json.load(data_request)
     names = set([p['property'] for p in data if p['property'] != '--*'])
+    # `word-wrap` is the legacy name of `overflow-wrap`; browsers still
+    # support it and stylesheets still use it, but the W3C data lacks it
+    names.add('word-wrap')
 
     with open('../pygments/lexers/_css_builtins.py', 'w', encoding='utf-8') as builtin_file:
         builtin_file.write(HEADER)
+        builtin_file.write('\n')
         builtin_file.write(format_lines('_css_properties', sorted(names)))
+        builtin_file.write('\n')

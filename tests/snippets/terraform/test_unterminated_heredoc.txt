@@ -1,0 +1,19 @@
+The body of an unterminated heredoc must not be duplicated.
+
+---input---
+x = <<EOF
+alpha
+beta
+
+---tokens---
+'x'           Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'<<'          Operator
+'EOF'         Literal.String.Delimiter
+'\n'          Literal.String.Heredoc
+
+'alpha\n'     Error
+
+'beta\n'      Error

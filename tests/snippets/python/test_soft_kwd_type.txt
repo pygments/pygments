@@ -1,0 +1,114 @@
+---input---
+type alias = int | str
+
+type Pair[
+    L: int, R: (int, str)
+] = tuple[L, R]
+
+print(type(alias))
+
+type = 3
+
+type is None
+type not in valid
+type for_ = 1
+
+---tokens---
+'type'        Keyword
+' '           Text
+'alias'       Name.Class
+' '           Text
+'='           Operator
+' '           Text
+'int'         Name.Builtin
+' '           Text
+'|'           Operator
+' '           Text
+'str'         Name.Builtin
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'type'        Keyword
+' '           Text
+'Pair'        Name.Class
+'['           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text
+'L'           Name
+':'           Punctuation
+' '           Text
+'int'         Name.Builtin
+','           Punctuation
+' '           Text
+'R'           Name
+':'           Punctuation
+' '           Text
+'('           Punctuation
+'int'         Name.Builtin
+','           Punctuation
+' '           Text
+'str'         Name.Builtin
+')'           Punctuation
+'\n'          Text.Whitespace
+
+']'           Punctuation
+' '           Text
+'='           Operator
+' '           Text
+'tuple'       Name.Builtin
+'['           Punctuation
+'L'           Name
+','           Punctuation
+' '           Text
+'R'           Name
+']'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'print'       Name.Builtin
+'('           Punctuation
+'type'        Name.Builtin
+'('           Punctuation
+'alias'       Name
+')'           Punctuation
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'type'        Name.Builtin
+' '           Text
+'='           Operator
+' '           Text
+'3'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'type'        Name.Builtin
+' '           Text
+'is'          Operator.Word
+' '           Text
+'None'        Keyword.Constant
+'\n'          Text.Whitespace
+
+'type'        Name.Builtin
+' '           Text
+'not'         Operator.Word
+' '           Text
+'in'          Operator.Word
+' '           Text
+'valid'       Name
+'\n'          Text.Whitespace
+
+'type'        Keyword
+' '           Text
+'for_'        Name.Class
+' '           Text
+'='           Operator
+' '           Text
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace

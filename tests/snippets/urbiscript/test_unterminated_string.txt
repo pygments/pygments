@@ -1,0 +1,13 @@
+---input---
+var e = 'unterminated, no backslashes
+
+---tokens---
+'var'         Keyword.Declaration
+' '           Text
+'e'           Name.Other
+' '           Text
+'='           Operator
+' '           Text
+"'"           Literal.String.Single
+'unterminated, no backslashes' Error
+'\n'          Text

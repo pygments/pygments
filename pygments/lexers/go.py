@@ -71,7 +71,7 @@ class GoLexer(RegexLexer):
             # -- hex_lit
             (r'0[xX](_?[0-9a-fA-F])+', Number.Hex),
             # -- decimal_lit
-            (r'(0|[1-9](_?[0-9])*)', Number.Integer),
+            (r'0|[1-9](_?[0-9])*', Number.Integer),
             # char_lit
             (r"""'(\\['"\\abfnrtv]|\\x[0-9a-fA-F]{2}|\\[0-7]{1,3}"""
              r"""|\\u[0-9a-fA-F]{4}|\\U[0-9a-fA-F]{8}|[^\\])'""",
@@ -84,7 +84,7 @@ class GoLexer(RegexLexer):
             # Tokens
             (r'(<<=|>>=|<<|>>|<=|>=|&\^=|&\^|\+=|-=|\*=|/=|%=|&=|\|=|\^=|&&|\|\|'
              r'|<-|\+\+|--|==|!=|:=|[+\-*/%&!=<>|^])', Operator),
-            (r'(\.\.\.|[()\[\]{}.,;:~])', Punctuation),
+            (r'\.\.\.|[()\[\]{}.,;:~]', Punctuation),
             # identifier
             (r'[^\W\d]\w*', Name.Other),
         ]

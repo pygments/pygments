@@ -41,7 +41,9 @@
 ' '           Text.Whitespace
 '=='          Operator
 ' '           Text.Whitespace
-"'block'"     Literal.String.Single
+"'"           Literal.String.Single
+'block'       Literal.String.Single
+"'"           Literal.String.Single
 ')'           Punctuation
 ' '           Text.Whitespace
 '{'           Punctuation
@@ -54,7 +56,9 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-"'none'"      Literal.String.Single
+"'"           Literal.String.Single
+'none'        Literal.String.Single
+"'"           Literal.String.Single
 ';'           Punctuation
 '\n       '   Text.Whitespace
 '}'           Punctuation
@@ -71,7 +75,9 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-"'block'"     Literal.String.Single
+"'"           Literal.String.Single
+'block'       Literal.String.Single
+"'"           Literal.String.Single
 ';'           Punctuation
 '\n       '   Text.Whitespace
 '}'           Punctuation
