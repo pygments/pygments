@@ -272,6 +272,8 @@ Version 2.22.0
     its value, not as a selector, so a hex color is no longer an ID selector
     (#1028, #3671)
   * SystemVerilog: Fix lexing of DPI imports such as ``import "DPI-C"`` (#2765)
+  * Swift: Lex the backslash of a key path, such as ``\.name`` or
+    ``\Person.name``, as punctuation and not as an error
   * Tcl: Allow any character except ``}`` in ``${name}`` variables (#965,
     #3398)
   * Tcl: Lex backslash substitutions such as ``\n``, ``\$``, ``\}``, octal and

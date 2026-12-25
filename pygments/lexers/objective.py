@@ -407,7 +407,7 @@ class SwiftLexer(RegexLexer):
             (r'"', String, 'string'),
 
             # Operators and Punctuation
-            (r'[(){}\[\].,:;=@#`?]|->|[<&?](?=\w)|(?<=\w)[>!?]', Punctuation),
+            (r'[(){}\[\].,:;=@#`?\\]|->|[<&?](?=\w)|(?<=\w)[>!?]', Punctuation),
             (r'[/=\-+!*%<>&|^?~]+', Operator),
 
             # Identifier
