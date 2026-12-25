@@ -104,6 +104,14 @@ Version 2.22.0
   so that for example the body of an HTTP response with
   ``Content-Type: Application/JSON`` is highlighted (#3555)
 
+- ``get_lexer_for_filename`` and ``find_lexer_class_for_filename`` now take the
+  ``priority`` of the lexers into account when the code is given and the
+  ``analyse_text()`` of the lexers rate it the same, as
+  ``guess_lexer_for_filename`` does. The result for such a file is a lexer of a
+  higher priority and not the one that is last in the alphabet: ``*.sql`` is
+  SQL and not Transact-SQL, ``*.h`` is C and not Objective-C, ``*.hh`` is C++,
+  and ``*.asm`` is NASM and not TASM (#2405, #3621)
+
 - A UTF-8 byte order mark at the start of byte string input is now removed
   with the default ``encoding='guess'``, instead of being lexed as an error
   token, and ``guess_lexer`` ignores it, so that it does not hide a shebang

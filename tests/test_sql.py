@@ -8,9 +8,11 @@
 
 import pytest
 
+from pygments.lexers import get_lexer_for_filename, guess_lexer_for_filename
 from pygments.lexers.sql import name_between_bracket_re, \
     name_between_backtick_re, tsql_go_re, tsql_declare_re, \
-    tsql_variable_re, MySqlLexer, TransactSqlLexer
+    tsql_variable_re, MySqlLexer, SqlLexer, TransactSqlLexer
+from pygments.lexers.templates import SqlJinjaLexer
 
 from pygments.token import Comment, Name, Number, Punctuation, Whitespace
 
@@ -107,3 +109,18 @@ def test_can_analyze_text():
             f'lexer must be {expected_lexer.name} (rating {expected_rating:.2f}) instead of '
             f'{best_lexer_name} (rating {best_rating:.2f}) for analyse_text() on code:\n{code}')
         assert expected_lexer.name == best_lexer_name, message
+
+
+def test_sql_filename_defaults_to_sql_lexer():
+    ansi_sql = '-- comment\nSELECT * FROM users WHERE id = 1;\n'
+    assert isinstance(get_lexer_for_filename('demo.sql'), SqlLexer)
+    assert isinstance(get_lexer_for_filename('demo.sql', ansi_sql), SqlLexer)
+    assert isinstance(guess_lexer_for_filename('demo.sql', ansi_sql), SqlLexer)
+
+    tsql = 'DECLARE @x INT;\nSELECT [id] FROM [dbo].[users];\nGO\n'
+    assert isinstance(get_lexer_for_filename('demo.sql', tsql), TransactSqlLexer)
+    assert isinstance(guess_lexer_for_filename('demo.sql', tsql), TransactSqlLexer)
+
+    jinja_sql = "SELECT * FROM {{ ref('users') }}\n"
+    assert isinstance(get_lexer_for_filename('demo.sql', jinja_sql), SqlJinjaLexer)
+    assert isinstance(get_lexer_for_filename('demo.sql.j2', ansi_sql), SqlJinjaLexer)

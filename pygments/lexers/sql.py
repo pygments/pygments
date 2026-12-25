@@ -592,6 +592,7 @@ class SqlLexer(RegexLexer):
     mimetypes = ['text/x-sql', 'application/sql']
     url = 'https://en.wikipedia.org/wiki/SQL'
     version_added = ''
+    priority = 0.1
 
     flags = re.IGNORECASE
     tokens = {
