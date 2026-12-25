@@ -226,6 +226,8 @@ Version 2.22.0
     of a regex, and fix ``/^<<`` and upper-case ``_RETURN`` (#3666)
   * Makefile: Highlight the GNU make ``override`` directive as a keyword
     (#2683, #3306)
+  * Makefile: Recognize ``::=`` and ``:::=`` as variable assignment operators
+    (#3710)
   * HTML: Fix a ``<`` or ``&`` that is plain text being lexed as an error, and
     a tag name being read after whitespace or from a digit (``a < b``, ``a<5``)
   * Mason, Myghty: End ``<%args>``, ``<%def .foo>`` and other blocks at their
