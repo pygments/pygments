@@ -1,0 +1,232 @@
+---input---
+// Function calls, member calls, and parenthesized arguments
+main() {
+    let a = outer(inner(1, 2), [3, 4], (5 + 6))
+    let b = obj.method(arg1, compute()).next()
+    let c = maybe?.call(1)?["key"] ?? default()
+    let d = f(g(h())).property
+    println("${compute().toString()} tail")
+    println("${outer(inner(1), [2]).name}")
+    println("${items.map({ x => x * 2 }).join(", ")}")
+    quote(
+        let z = $(a)
+    )
+}
+
+---tokens---
+'// Function calls, member calls, and parenthesized arguments' Comment.Single
+'\n'          Text.Whitespace
+
+'main'        Keyword
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'a'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'outer'       Name.Function
+'('           Punctuation
+'inner'       Name.Function
+'('           Punctuation
+'1'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+')'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'3'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'4'           Literal.Number.Integer
+']'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'('           Punctuation
+'5'           Literal.Number.Integer
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'6'           Literal.Number.Integer
+')'           Punctuation
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'b'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'obj'         Name.Variable
+'.'           Operator
+'method'      Name.Attribute
+'('           Punctuation
+'arg1'        Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'compute'     Name.Function
+'('           Punctuation
+')'           Punctuation
+')'           Punctuation
+'.'           Operator
+'next'        Name.Function
+'('           Punctuation
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'c'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'maybe'       Name.Variable
+'?.'          Operator
+'call'        Name.Attribute
+'('           Punctuation
+'1'           Literal.Number.Integer
+')'           Punctuation
+'?['          Operator
+'"'           Literal.String
+'key'         Literal.String
+'"'           Literal.String
+']'           Punctuation
+' '           Text.Whitespace
+'??'          Operator
+' '           Text.Whitespace
+'default'     Name.Function
+'('           Punctuation
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'d'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'f'           Name.Function
+'('           Punctuation
+'g'           Name.Function
+'('           Punctuation
+'h'           Name.Function
+'('           Punctuation
+')'           Punctuation
+')'           Punctuation
+')'           Punctuation
+'.'           Operator
+'property'    Name.Variable
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'println'     Name.Builtin
+'('           Punctuation
+'"'           Literal.String
+'${'          Literal.String.Interpol
+'compute'     Name.Function
+'('           Punctuation
+')'           Punctuation
+'.'           Operator
+'toString'    Name.Builtin
+'('           Punctuation
+')'           Punctuation
+'}'           Literal.String.Interpol
+' tail'       Literal.String
+'"'           Literal.String
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'println'     Name.Builtin
+'('           Punctuation
+'"'           Literal.String
+'${'          Literal.String.Interpol
+'outer'       Name.Function
+'('           Punctuation
+'inner'       Name.Function
+'('           Punctuation
+'1'           Literal.Number.Integer
+')'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'2'           Literal.Number.Integer
+']'           Punctuation
+')'           Punctuation
+'.'           Operator
+'name'        Name.Variable
+'}'           Literal.String.Interpol
+'"'           Literal.String
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'println'     Name.Builtin
+'('           Punctuation
+'"'           Literal.String
+'${'          Literal.String.Interpol
+'items'       Name.Variable
+'.'           Operator
+'map'         Name.Attribute
+'('           Punctuation
+'{'           Punctuation
+' '           Text.Whitespace
+'x'           Name.Variable
+' '           Text.Whitespace
+'=>'          Operator
+' '           Text.Whitespace
+'x'           Name.Variable
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+' '           Text.Whitespace
+'}'           Punctuation
+')'           Punctuation
+'.'           Operator
+'join'        Name.Function
+'('           Punctuation
+'"'           Literal.String
+', '          Literal.String
+'"'           Literal.String
+')'           Punctuation
+'}'           Literal.String.Interpol
+'"'           Literal.String
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'quote'       Keyword
+'('           Punctuation
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'z'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$('          Name.Variable
+'a'           Name.Variable
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

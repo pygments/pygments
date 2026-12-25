@@ -1,0 +1,205 @@
+---input---
+// String and character literal coverage
+main() {
+    let simple = "Hello, World!"
+    let escaped = "Line1\nLine2\t\"quoted\"\\ \u{4E2D}"
+    let multiline = """
+first line
+second line
+"""
+    let tripleSingle = '''
+single triple
+'''
+    let raw = #"No escapes: \n \t ${name}"#
+    let rawQuotes = ##"Contains "# inside"##
+    let rawMulti = ###"Contains "## inside"###
+    let rune = 'A'
+    let runeUnicode = '\u{4E2D}'
+    let rawRune = r'\n'
+    let literalDollar = #"Price: \$100"#
+    println("${simple}${escaped}${multiline}${tripleSingle}${raw}${rawQuotes}${rawMulti}${rune}${runeUnicode}${rawRune}${literalDollar}")
+}
+
+---tokens---
+'// String and character literal coverage' Comment.Single
+'\n'          Text.Whitespace
+
+'main'        Keyword
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'simple'      Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"'           Literal.String
+'Hello, World!' Literal.String
+'"'           Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'escaped'     Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"'           Literal.String
+'Line1'       Literal.String
+'\\n'         Literal.String.Escape
+'Line2'       Literal.String
+'\\t'         Literal.String.Escape
+'\\"'         Literal.String.Escape
+'quoted'      Literal.String
+'\\"'         Literal.String.Escape
+'\\\\'        Literal.String.Escape
+' '           Literal.String
+'\\u{4E2D}'   Literal.String.Escape
+'"'           Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'multiline'   Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"""'         Literal.String
+'\nfirst line\nsecond line\n' Literal.String
+
+'"""'         Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'tripleSingle' Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'''"         Literal.String
+'\nsingle triple\n' Literal.String
+
+"'''"         Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'raw'         Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'#"No escapes: \\n \\t ${name}"#' Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'rawQuotes'   Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'##"Contains "# inside"##' Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'rawMulti'    Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'###"Contains "## inside"###' Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'rune'        Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'A'"         Literal.String.Char
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'runeUnicode' Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'\\u{4E2D}'" Literal.String.Char
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'rawRune'     Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"r'\\n'"      Literal.String.Char
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'literalDollar' Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'#"Price: \\$100"#' Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'println'     Name.Builtin
+'('           Punctuation
+'"'           Literal.String
+'${'          Literal.String.Interpol
+'simple'      Name.Variable
+'}'           Literal.String.Interpol
+'${'          Literal.String.Interpol
+'escaped'     Name.Variable
+'}'           Literal.String.Interpol
+'${'          Literal.String.Interpol
+'multiline'   Name.Variable
+'}'           Literal.String.Interpol
+'${'          Literal.String.Interpol
+'tripleSingle' Name.Variable
+'}'           Literal.String.Interpol
+'${'          Literal.String.Interpol
+'raw'         Name.Variable
+'}'           Literal.String.Interpol
+'${'          Literal.String.Interpol
+'rawQuotes'   Name.Variable
+'}'           Literal.String.Interpol
+'${'          Literal.String.Interpol
+'rawMulti'    Name.Variable
+'}'           Literal.String.Interpol
+'${'          Literal.String.Interpol
+'rune'        Name.Variable
+'}'           Literal.String.Interpol
+'${'          Literal.String.Interpol
+'runeUnicode' Name.Variable
+'}'           Literal.String.Interpol
+'${'          Literal.String.Interpol
+'rawRune'     Name.Variable
+'}'           Literal.String.Interpol
+'${'          Literal.String.Interpol
+'literalDollar' Name.Variable
+'}'           Literal.String.Interpol
+'"'           Literal.String
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

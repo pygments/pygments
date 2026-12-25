@@ -330,6 +330,72 @@ def test_filename_matching(example_file):
     assert matches, f"No {klass.filenames} patterns matches {example_file.name!r}"
 
 
+def test_cangjie_analyse_text():
+    lx = get_lexer_by_name('cangjie')
+    gates = [
+        'func add(a: Int64): Int64 {\n    a\n}\n',
+        'macro package demo\n',
+        'let x: IntNative = 1\n',
+        'let values: VArray<Int64, $3> = values\n',
+        'prop count: Int64\n',
+        'class Dog <: Animal {}\n',
+    ]
+    for gate in gates:
+        score = lx.analyse_text(gate)
+        assert 0.0 < score <= 1.0
+
+    assert lx.analyse_text('plain text') == 0.0
+    assert lx.analyse_text('x = 1\n') == 0.0
+
+    negatives = [
+        'fn main() { let x = 1; println!("{}", x); }\n',
+        'package main\n\nimport "fmt"\n\nfunc main() {\n\tx := 1\n\tfmt.Println(x)\n}\n',
+        'const count = 3;\nlet label = `count: ${count}`;\nconsole.log(label);\n',
+        'let x: Int = 1\nfunc greet(name: String) -> String {\n  return name\n}\n',
+        'fun main() {\n    val x = 1\n    println(x)\n}\n',
+    ]
+    for text in negatives:
+        assert lx.analyse_text(text) == 0.0
+        assert guess_lexer(text).__class__.__name__ != 'CangjieLexer'
+
+    previous_matches = [
+        ('swift', 'test.swift'),
+        ('scheme', 'boot-9.scm'),
+        ('nit', 'all.nit'),
+        ('freefem', 'freefem.edp'),
+        ('emacs', 'subr.el'),
+        ('cr', 'test.cr'),
+        ('scala', 'declarations.scala'),
+        ('gdscript', 'gdscript_example.gd'),
+    ]
+    for lexer_dir, filename in previous_matches:
+        text = get_input(lexer_dir, filename)
+        assert lx.analyse_text(text) == 0.0
+        assert guess_lexer(text).__class__.__name__ != 'CangjieLexer'
+
+    for path in Path(TESTDIR, 'examplefiles', 'cangjie').glob('*.cj'):
+        assert lx.analyse_text(path.read_text(encoding='utf-8')) > 0.0
+
+
+def test_cangjie_analyse_text_valid_syntax():
+    lx = get_lexer_by_name('cangjie')
+    snippets = [
+        'main() {\n    println("hello")\n}\n',
+        'main(args: Array<String>): Int64 {\n    return 0\n}\n',
+        'func identity<T>(value: T): T {\n    value\n}\n',
+        'func compare<T>(a: T, b: T): Int64 where T <: Comparable<T> {\n    0\n}\n',
+        'func 加法(左: Int64, 右: Int64): Int64 {\n    左 + 右\n}\n',
+        'prop 值: Int64\n',
+        'class 子类 <: 基类 {}\n',
+        'operator func +(a: Int64): Int64 {\n    a\n}\n',
+    ]
+    # An untyped declaration such as `func helper() {}` is valid Cangjie but
+    # indistinguishable from Go or Swift until another Cangjie-specific
+    # construct appears, so it intentionally remains gated out.
+    for snippet in snippets:
+        assert lx.analyse_text(snippet) > 0.0
+
+
 def test_objc_file():
     lx = guess_lexer(get_input('objective-c', 'objc_example.m'))
     assert lx.__class__.__name__ == 'ObjectiveCLexer'
