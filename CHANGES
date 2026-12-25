@@ -250,6 +250,9 @@ Version 2.22.0
   * PHP: Lex binary numbers such as ``0b101``, which were read as an integer
     and a name, octal numbers with the ``0o`` prefix, and numbers with ``_``
     separators such as ``1_000`` and ``0x1F_FF``
+  * PostgreSQL, psql, PL/pgSQL: Lex backslash escapes in ``E'...'`` strings,
+    so that ``E'it\'s'`` is one string, including strings that are continued on
+    the next line (#3706)
   * PostScript: Lex immediately evaluated names such as ``//name`` as one token
     (#1487, #3264)
   * Protocol Buffer: Lex strings with escaped quotes as one token, and a

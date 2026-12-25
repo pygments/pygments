@@ -78,7 +78,7 @@
 ' '           Text.Whitespace
 'E'           Literal.String.Affix
 "'"           Literal.String.Single
-'\\x'         Literal.String.Single
+'\\x'         Literal.String.Escape
 "'"           Literal.String.Single
 ';'           Punctuation
 '\n'          Text.Whitespace

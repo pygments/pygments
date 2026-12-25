@@ -179,7 +179,8 @@ class PostgresLexer(PostgresBase, RegexLexer):
             (r'\$\d+', Name.Variable),
             (r'([0-9]*\.[0-9]*|[0-9]+)(e[+-]?[0-9]+)?', Number.Float),
             (r'[0-9]+', Number.Integer),
-            (r"((?:E|U&)?)(')", bygroups(String.Affix, String.Single), 'string'),
+            (r"(E)(')", bygroups(String.Affix, String.Single), 'escape-string'),
+            (r"((?:U&)?)(')", bygroups(String.Affix, String.Single), 'string'),
             # quoted identifier
             (r'((?:U&)?)(")', bygroups(String.Affix, String.Name), 'quoted-ident'),
             (r'(?s)(\$)([^$]*)(\$)(.*?)(\$)(\2)(\$)', language_callback),
@@ -200,6 +201,18 @@ class PostgresLexer(PostgresBase, RegexLexer):
             (r"[^']+", String.Single),
             (r"''", String.Single),
             (r"'", String.Single, '#pop'),
+        ],
+        'escape-string': [
+            (r"[^'\\]+", String.Single),
+            (r"''", String.Single),
+            # a string continued on the next line keeps its escapes
+            (r"(')([^\S\n]*\n\s*)(')",
+             bygroups(String.Single, Whitespace, String.Single)),
+            (r"'", String.Single, '#pop'),
+            # the case of the "x" and the "u" matters
+            (r'\\(?:(?-i:x)[0-9a-f]{1,2}|(?-i:u)[0-9a-f]{4}|(?-i:U)[0-9a-f]{8}|'
+             r'[0-7]{1,3}|.)', String.Escape),
+            (r'\\', String.Single),
         ],
         'quoted-ident': [
             (r'[^"]+', String.Name),
