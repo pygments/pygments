@@ -258,3 +258,34 @@ def test_objective_j_superclass_reference():
     tokens = list(lex('@interface Child : Parent\n@end', get_lexer_by_name('objective-j')))
     assert (Name.Class, 'Child') in tokens
     assert (Name.Class.Ref, 'Parent') in tokens
+
+
+def test_graphql_type_definitions_and_references():
+    source = 'type Child implements Parent { field: Other }\nunion Result = Child | Other\n'
+    tokens = list(lex(source, get_lexer_by_name('graphql')))
+    for name in ('Child', 'Result'):
+        assert (Name.Class, name) in tokens
+    for name in ('Parent', 'Child', 'Other'):
+        assert (Name.Class.Ref, name) in tokens
+
+
+def test_blitzmax_class_definitions_and_references():
+    source = 'Type Child Extends Parent\nLocal x:Parent = New Parent\n'
+    tokens = list(lex(source, get_lexer_by_name('blitzmax')))
+    assert (Name.Class, 'Child') in tokens
+    assert (Name.Class.Ref, 'Parent') in tokens
+
+
+def test_ooc_method_call_and_attribute():
+    tokens = list(lex('thing.foo()\nthing.field\n', get_lexer_by_name('ooc')))
+    assert (Name.Function.Call, 'foo') in tokens
+    assert (Name.Attribute, 'field') in tokens
+
+
+def test_zeek_function_and_event_definitions_and_calls():
+    source = 'function foo(x: count) { bar(x); }\nevent event_name() { foo(1); }\n'
+    tokens = list(lex(source, get_lexer_by_name('zeek')))
+    assert (Name.Function, 'foo') in tokens
+    assert (Name.Function, 'event_name') in tokens
+    assert (Name.Function.Call, 'bar') in tokens
+    assert (Name.Function.Call, 'foo') in tokens

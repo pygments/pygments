@@ -56,7 +56,7 @@
 ' '           Text.Whitespace
 'ga'          Name.Variable
 ':'           Punctuation
-'String'      Name.Class
+'String'      Name.Class.Ref
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
@@ -118,7 +118,7 @@
 '('           Punctuation
 'zorp'        Name.Variable
 ':'           Punctuation
-'String'      Name.Class
+'String'      Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
 'll'          Name.Variable
@@ -157,7 +157,7 @@
 ' '           Text.Whitespace
 'TestString'  Name.Function
 ':'           Punctuation
-'String'      Name.Class
+'String'      Name.Class.Ref
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -187,7 +187,7 @@
 '('           Punctuation
 'blah'        Name.Variable
 ':'           Punctuation
-'String'      Name.Class
+'String'      Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
 '..'          Text
@@ -271,7 +271,7 @@
 'be'          Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'String'      Name.Class
+'String'      Name.Class.Ref
 ','           Punctuation
 'ff'          Name.Variable
 ':'           Punctuation
@@ -362,7 +362,7 @@
 
 'New'         Keyword.Reserved
 ' '           Text.Whitespace
-'MyClass'     Name.Class
+'MyClass'     Name.Class.Ref
 '.'           Literal.Number.Float
 'TestMethod'  Name.Function
 '('           Punctuation
@@ -371,7 +371,7 @@
 
 'New'         Keyword.Reserved
 '('           Punctuation
-'MyClass'     Name.Class
+'MyClass'     Name.Class.Ref
 ')'           Punctuation
 '.'           Literal.Number.Float
 'TestMethod'  Name.Function
@@ -383,13 +383,13 @@
 ' '           Text.Whitespace
 'myinst'      Name.Variable
 ':'           Punctuation
-'MyClass'     Name.Class
+'MyClass'     Name.Class.Ref
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
 'New'         Keyword.Reserved
 ' '           Text.Whitespace
-'MyClass'     Name.Class
+'MyClass'     Name.Class.Ref
 '\n'          Text.Whitespace
 
 'myinst'      Name.Variable
@@ -405,19 +405,19 @@
 ' '           Text.Whitespace
 'Extends'     Keyword.Reserved
 ' '           Text.Whitespace
-'TFooBar'     Name.Class
+'TFooBar'     Name.Class.Ref
 '\n\t\n\t'    Text.Whitespace
 'Field'       Keyword.Declaration
 ' '           Text.Whitespace
 'm_foo'       Name.Variable
 ':'           Punctuation
-'MyClass'     Name.Class
+'MyClass'     Name.Class.Ref
 '\n\t'        Text.Whitespace
 'Field'       Keyword.Declaration
 ' '           Text.Whitespace
 'm_bar'       Name.Variable
 ':'           Punctuation
-'MyClass'     Name.Class
+'MyClass'     Name.Class.Ref
 '\n\t\n\t'    Text.Whitespace
 'Rem\n\t\tabc\n\t\tdef\n\tEnd Rem' Comment.Multiline
 '\n\t'        Text.Whitespace
@@ -497,7 +497,7 @@
 '('           Punctuation
 'foo'         Name.Variable
 ':'           Punctuation
-'String'      Name.Class
+'String'      Name.Class.Ref
 ')'           Punctuation
 '\n\t\t'      Text.Whitespace
 'Return'      Keyword.Reserved
@@ -599,7 +599,7 @@
 ' '           Text.Whitespace
 'exception'   Name.Variable
 ':'           Punctuation
-'String'      Name.Class
+'String'      Name.Class.Ref
 '\n\t'        Text.Whitespace
 'Print'       Name.Function
 '('           Punctuation
@@ -657,7 +657,7 @@
 ' '           Text.Whitespace
 'array'       Name.Variable
 ':'           Punctuation
-'String'      Name.Class
+'String'      Name.Class.Ref
 '['           Punctuation
 ']'           Punctuation
 ' '           Text.Whitespace
@@ -696,7 +696,7 @@
 ' '           Text.Whitespace
 'value'       Name.Variable
 ':'           Punctuation
-'String'      Name.Class
+'String'      Name.Class.Ref
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace

@@ -38,7 +38,7 @@ class OocLexer(RegexLexer):
              Keyword),
             (r'include\b', Keyword, 'include'),
             (r'(cover)([ \t]+)(from)([ \t]+)(\w+[*@]?)',
-             bygroups(Keyword, Text, Keyword, Text, Name.Class)),
+             bygroups(Keyword, Text, Keyword, Text, Name.Class.Ref)),
             (r'(func)((?:[ \t]|\\\n)+)(~[a-z_]\w*)',
              bygroups(Keyword, Text, Name.Function)),
             (r'\bfunc\b', Keyword),
@@ -47,8 +47,10 @@ class OocLexer(RegexLexer):
             (r'(?s)/\*.*?\*/', Comment.Multiline),
             (r'(==?|\+=?|-[=>]?|\*=?|/=?|:=|!=?|%=?|\?|>{1,3}=?|<{1,3}=?|\.\.|'
              r'&&?|\|\|?|\^=?)', Operator),
+            (r'(\.)([ \t]*)([a-z]\w*)(?=[ \t]*\()',
+             bygroups(Operator, Text, Name.Function.Call)),
             (r'(\.)([ \t]*)([a-z]\w*)', bygroups(Operator, Text,
-                                                 Name.Function)),
+                                                 Name.Attribute)),
             (r'[A-Z][A-Z0-9_]+', Name.Constant),
             (r'[A-Z]\w*([@*]|\[[ \t]*\])?', Name.Class),
 

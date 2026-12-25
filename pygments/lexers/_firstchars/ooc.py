@@ -23,6 +23,7 @@ DATA = {
     'd916d04d66d2eae4': 'az',
     'dedae51f19855af8': '..',
     'e2ebc9bc3acd2e11': '09__',
+    'e30b5321ecb69c0a': '..',
     'e8e0bfa11a3a9670': '..',
     'f3acebd4d4486612': 'afiinprw',
     'f769d8e46a4fce76': '00',
