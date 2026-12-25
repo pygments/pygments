@@ -1464,7 +1464,7 @@ class PigLexer(RegexLexer):
             (r'[0-9]+L?', Number.Integer),
             (r'\n', Whitespace),
             (r'([a-z_]\w*)(\s*)(\()',
-             bygroups(Name.Function, Whitespace, Punctuation)),
+             bygroups(Name.Function.Call, Whitespace, Punctuation)),
             (r'[()#:]', Text),
             (r'[^(:#\'")\s]+', Text),
             (r'\S+\s+', Text)   # TODO: make tests pass without \s+

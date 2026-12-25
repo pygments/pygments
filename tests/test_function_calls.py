@@ -6,6 +6,7 @@ from pygments.lexers import get_lexer_by_name
 from pygments.styles import get_style_by_name
 from pygments.style import Style
 from pygments.token import Name
+import pytest
 
 
 def test_lua_definitions_and_calls():
@@ -63,3 +64,27 @@ def test_reference_styles_and_html():
 
     for parent in (Name.Class, Name.Namespace):
         assert CustomStyle.token_style(parent.Ref) == CustomStyle.token_style(parent)
+
+
+@pytest.mark.parametrize(('language', 'source', 'name'), [
+    ('jmespath', 'length(foo)', 'length'),
+    ('numbair', 'call(x)', 'call'),
+    ('mupad', 'foo(x)', 'foo'),
+    ('pig', 'foo(x)', 'foo'),
+    ('scss', 'a { width: foo(2); }', 'foo'),
+    ('less', 'a { width: foo(2); }', 'foo'),
+    ('blueprint', 'Button { label: handler(); }', 'handler'),
+])
+def test_call_tokens_in_other_lexers(language, source, name):
+    assert (Name.Function.Call, name) in list(lex(source, get_lexer_by_name(language)))
+
+
+def test_blueprint_object_type_is_reference():
+    tokens = list(lex('Button { label: handler(); }', get_lexer_by_name('blueprint')))
+    assert (Name.Class.Ref, 'Button') in tokens
+
+
+def test_python_imports_keep_namespace_token():
+    tokens = list(lex('import xyz\nfrom xyz import value\n', get_lexer_by_name('python')))
+    assert [(t, v) for t, v in tokens if v == 'xyz'] == [
+        (Name.Namespace, 'xyz'), (Name.Namespace, 'xyz')]

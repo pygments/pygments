@@ -1572,7 +1572,7 @@ class ColdfusionLexer(RegexLexer):
             (r'(application|session|client|cookie|super|this|variables|arguments)\b',
              Name.Constant),
             (r'([a-z_$][\w.]*)(\s*)(\()',
-             bygroups(Name.Function, Text, Punctuation)),
+             bygroups(Name.Function.Call, Text, Punctuation)),
             (r'[a-z_$][\w.]*', Name.Variable),
             (r'[()\[\]{};:,.\\]', Punctuation),
             (r'\s+', Text),

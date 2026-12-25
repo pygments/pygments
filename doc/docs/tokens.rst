@@ -180,11 +180,11 @@ Name Tokens
     Token type for label names (e.g. in languages that support ``goto``).
 
 `Name.Namespace`
-    Namespace names in definitions and declarations, such as names following
-    a ``module`` or ``namespace`` keyword.
+    Namespace names in definitions, declarations, and imports, such as names
+    following a ``module``, ``namespace`` or ``import`` keyword.
 
 `Name.Namespace.Ref`
-    Namespace names used as references, for example in imports.
+    Namespace qualifiers used in code, such as ``x`` and ``y`` in ``x::y::z``.
 
 `Name.Other`
     Other names. Normally unused.

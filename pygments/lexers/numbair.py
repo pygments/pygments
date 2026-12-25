@@ -39,7 +39,7 @@ class NumbaIRLexer(RegexLexer):
 
             (identifier, Name.Variable),
             (fun_or_var + r'(\()',
-                bygroups(Name.Function, Punctuation)),
+                bygroups(Name.Function.Call, Punctuation)),
             (fun_or_var + r'(=)',
                 bygroups(Name.Attribute, Punctuation)),
             (fun_or_var, Name.Constant),

@@ -31,9 +31,12 @@ Version 2.22.0
 
 - Add standard token types ``Name.Function.Call``, ``Name.Class.Ref`` and
   ``Name.Namespace.Ref`` for function calls and references to classes and
-  namespaces (as opposed to the definition site).  Use them in the lexers
-  where appropriate.  HTML output uses new classes, so existing stylesheets
-  should be regenerated.
+  namespaces (as opposed to the definition site).  The lexers now use them
+  where appropriate, and add subdued styling for them in existing styles.
+  HTML output uses new classes, so existing stylesheets should be regenerated.
+
+  Patches for existing lexers that add the new subdued token types instead
+  of plain `Name` are welcome.
 
 - New lexers:
 

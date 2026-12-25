@@ -88,12 +88,12 @@ class BlueprintLexer(RegexLexer):
             (r"(as)(\s*)(<)", bygroups(Keyword, Whitespace, Punctuation), "typeof"),
             # Closures
             (r"(\$?[a-z_][a-z0-9_\-]*)(\s*)(\()",
-             bygroups(Name.Function, Whitespace, Punctuation),
+             bygroups(Name.Function.Call, Whitespace, Punctuation),
              "paren-content"),
             # Objects
             (r"(?:(\$\s*[a-z_][a-z0-9_\-]+)|(?:([a-z_][a-z0-9_\-]*)(\s*)(\.)(\s*))?([a-z_][a-z0-9_\-]*))(?:(\s+)([a-z_][a-z0-9_\-]*))?(\s*)(\{)",
              bygroups(Name.Class, Name.Namespace, Whitespace, Punctuation, Whitespace,
-                      Name.Class, Whitespace, Name.Variable, Whitespace, Punctuation),
+                      Name.Class.Ref, Whitespace, Name.Variable, Whitespace, Punctuation),
              "brace-block"),
             # Misc
             include("value"),

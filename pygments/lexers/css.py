@@ -339,7 +339,7 @@ common_sass_tokens = {
         (r'[ \t]+', Whitespace),
         (r'[!$][\w-]+', Name.Variable),
         (r'url\(', String.Other, 'string-url'),
-        (r'[a-z_-][\w-]*(?=\()', Name.Function),
+        (r'[a-z_-][\w-]*(?=\()', Name.Function.Call),
         (words(_css_properties + (
             'above', 'absolute', 'always', 'armenian', 'aural', 'auto', 'avoid', 'baseline',
             'behind', 'below', 'bidi-override', 'blink', 'block', 'bold', 'bolder', 'both',
@@ -724,7 +724,7 @@ class LessCssLexer(CssLexer):
             (r'\(', Punctuation, 'function-start'),
             (r'!important', Comment.Preproc),
             (r'[&>:+~]', Operator),
-            (r'[\w-]+', Name.Function),
+            (r'[\w-]+', Name.Function.Call),
         ],
         # The value of a variable: like a property value, but it ends before
         # a brace, since it can also be a mixin parameter default.
