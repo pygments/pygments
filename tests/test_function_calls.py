@@ -125,3 +125,24 @@ def test_golo_import_and_qualifier():
 def test_tact_struct_initialization_is_reference():
     tokens = list(lex('fun foo() { let x = Thing{}; }', get_lexer_by_name('tact')))
     assert (Name.Class.Ref, 'Thing') in tokens
+
+
+@pytest.mark.parametrize(('language', 'source'), [
+    ('forth', ': foo bar ; foo'),
+    ('bbcbasic', '10 DEF FNfoo(x)\n20 A=FNfoo(1)\n'),
+    ('praat', 'procedure foo: x\nendproc\n@foo: 1\n'),
+])
+def test_more_definition_and_call_pairs(language, source):
+    tokens = list(lex(source, get_lexer_by_name(language)))
+    assert (Name.Function, 'foo') in tokens
+    assert (Name.Function.Call, 'foo') in tokens
+
+
+@pytest.mark.parametrize(('language', 'source', 'name'), [
+    ('r', 'foo(1)', 'foo'),
+    ('smalltalk', 'foo\n  self bar.\n', 'bar'),
+    ('liquid', '{{ value | downcase }}', 'downcase'),
+    ('robotframework', '*** Test Cases ***\nExample\n    Log    hello\n', 'Log'),
+])
+def test_more_call_only_rules(language, source, name):
+    assert (Name.Function.Call, name) in list(lex(source, get_lexer_by_name(language)))

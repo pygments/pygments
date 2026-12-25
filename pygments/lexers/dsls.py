@@ -866,7 +866,7 @@ class FlatlineLexer(RegexLexer):
             (words(builtins, suffix=' '), Name.Builtin),
 
             # the remaining functions
-            (r'(?<=\()' + valid_name, Name.Function),
+            (r'(?<=\()' + valid_name, Name.Function.Call),
 
             # find the remaining variables
             (valid_name, Name.Variable),

@@ -92,7 +92,7 @@ class SLexer(RegexLexer):
             (valid_name, Name),
         ],
         'function_name': [
-            (rf'({valid_name})\s*(?=\()', Name.Function),
+            (rf'({valid_name})\s*(?=\()', Name.Function.Call),
         ],
         'punctuation': [
             (r'\[{1,2}|\]{1,2}|\(|\)|;|,', Punctuation),

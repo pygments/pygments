@@ -258,7 +258,7 @@
 ' '           Text.Whitespace
 'EnhTooltip'  Name.Variable
 '.'           Punctuation
-'LinkType'    Name.Function
+'LinkType'    Name.Function.Call
 '('           Punctuation
 'hyperlink'   Name.Variable
 ')'           Punctuation
@@ -294,7 +294,7 @@
 'if'          Keyword.Reserved
 ' '           Text.Whitespace
 '('           Punctuation
-'getter'      Name.Function
+'getter'      Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'scandata.tooltip.display' Literal.String.Double
@@ -303,7 +303,7 @@
 ' '           Text.Whitespace
 'and'         Operator.Word
 ' '           Text.Whitespace
-'getter'      Name.Function
+'getter'      Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'scandata.force' Literal.String.Double
@@ -316,7 +316,7 @@
 '.'           Punctuation
 'Scan'        Name.Property
 '.'           Punctuation
-'GetImage'    Name.Function
+'GetImage'    Name.Function.Call
 '()'          Punctuation
 '\n\t'        Text.Whitespace
 'end'         Keyword.Reserved
@@ -367,7 +367,7 @@
 ' '           Text.Whitespace
 'engineLib'   Name.Variable
 '.'           Punctuation
-'Processor'   Name.Function
+'Processor'   Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'tooltip'     Literal.String.Double
@@ -412,7 +412,7 @@
 'HookAH'      Name.Function
 '()'          Punctuation
 '\n\t'        Text.Whitespace
-'hooksecurefunc' Name.Function
+'hooksecurefunc' Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'AuctionFrameBrowse_Update' Literal.String.Double
@@ -472,7 +472,7 @@
 '\n\t\t\t\t'  Text.Whitespace
 'engineLib'   Name.Variable
 '.'           Punctuation
-'Processor'   Name.Function
+'Processor'   Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'auctionui'   Literal.String.Double
@@ -504,7 +504,7 @@
 ' '           Text.Whitespace
 'addon'       Name.Variable
 ':'           Punctuation
-'lower'       Name.Function
+'lower'       Name.Function.Call
 '()'          Punctuation
 '\n\n\t'      Text.Whitespace
 '-- Check if the actual addon itself is loading' Comment.Single
@@ -525,7 +525,7 @@
 '\n\t\t'      Text.Whitespace
 'Stubby'      Name.Variable
 '.'           Punctuation
-'RegisterAddOnHook' Name.Function
+'RegisterAddOnHook' Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'Blizzard_AuctionUi' Literal.String.Double
@@ -544,7 +544,7 @@
 '\n\t\t'      Text.Whitespace
 'Stubby'      Name.Variable
 '.'           Punctuation
-'RegisterFunctionHook' Name.Function
+'RegisterFunctionHook' Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'EnhTooltip.AddTooltip' Literal.String.Double
@@ -581,7 +581,7 @@
 '\n\t\t\t'    Text.Whitespace
 'private'     Name.Variable
 '.'           Punctuation
-'OnLoad'      Name.Function
+'OnLoad'      Name.Function.Call
 '('           Punctuation
 'module'      Name.Variable
 ')'           Punctuation
@@ -604,7 +604,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'strsplit'    Name.Function
+'strsplit'    Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 '-'           Literal.String.Double
@@ -663,7 +663,7 @@
 ' '           Text.Whitespace
 'system'      Name.Variable
 ':'           Punctuation
-'lower'       Name.Function
+'lower'       Name.Function.Call
 '())'         Punctuation
 ' '           Text.Whitespace
 'then'        Keyword.Reserved
@@ -693,7 +693,7 @@
 ' '           Text.Whitespace
 'engine'      Name.Variable
 ':'           Punctuation
-'lower'       Name.Function
+'lower'       Name.Function.Call
 '()'          Punctuation
 ' '           Text.Whitespace
 'and'         Operator.Word
@@ -707,7 +707,7 @@
 '\n\t\t\t\t\t\t' Text.Whitespace
 'engineLib'   Name.Variable
 '.'           Punctuation
-'OnLoad'      Name.Function
+'OnLoad'      Name.Function.Call
 '('           Punctuation
 'addon'       Name.Variable
 ')'           Punctuation
@@ -788,7 +788,7 @@
 '\n\t\t\t\t\t' Text.Whitespace
 'engineLib'   Name.Variable
 '.'           Punctuation
-'OnLoad'      Name.Function
+'OnLoad'      Name.Function.Call
 '('           Punctuation
 'addon'       Name.Variable
 ')'           Punctuation
@@ -827,7 +827,7 @@
 '\n\t\t\t\t'  Text.Whitespace
 'engineLib'   Name.Variable
 '.'           Punctuation
-'Processor'   Name.Function
+'Processor'   Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'load'        Literal.String.Double
@@ -900,7 +900,7 @@
 '\n\t\t\t\t'  Text.Whitespace
 'engineLib'   Name.Variable
 '.'           Punctuation
-'OnUnload'    Name.Function
+'OnUnload'    Name.Function.Call
 '()'          Punctuation
 '\n\t\t\t'    Text.Whitespace
 'end'         Keyword.Reserved
@@ -976,7 +976,7 @@
 '('           Punctuation
 'addon'       Name.Variable
 ':'           Punctuation
-'sub'         Name.Function
+'sub'         Name.Function.Call
 '('           Punctuation
 '1'           Literal.Number.Integer
 ','           Punctuation
@@ -994,7 +994,7 @@
 '\n\t\t\t'    Text.Whitespace
 'private'     Name.Variable
 '.'           Punctuation
-'OnLoad'      Name.Function
+'OnLoad'      Name.Function.Call
 '('           Punctuation
 'addon'       Name.Variable
 ')'           Punctuation
@@ -1035,7 +1035,7 @@
 '.'           Punctuation
 'Scan'        Name.Property
 '.'           Punctuation
-'Interrupt'   Name.Function
+'Interrupt'   Name.Function.Call
 '()'          Punctuation
 '\n\t'        Text.Whitespace
 'elseif'      Keyword.Reserved
@@ -1056,14 +1056,14 @@
 '.'           Punctuation
 'Scan'        Name.Property
 '.'           Punctuation
-'Commit'      Name.Function
+'Commit'      Name.Function.Call
 '('           Punctuation
 'true'        Keyword.Constant
 ')'           Punctuation
 '\n\t\t'      Text.Whitespace
 'private'     Name.Variable
 '.'           Punctuation
-'OnUnload'    Name.Function
+'OnUnload'    Name.Function.Call
 '()'          Punctuation
 '\n\t'        Text.Whitespace
 'elseif'      Keyword.Reserved
@@ -1119,7 +1119,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'GetTime'     Name.Function
+'GetTime'     Name.Function.Call
 '()'          Punctuation
 ' '           Text.Whitespace
 '+'           Operator
@@ -1155,7 +1155,7 @@
 '.'           Punctuation
 'Post'        Name.Property
 '.'           Punctuation
-'AlertBagsChanged' Name.Function
+'AlertBagsChanged' Name.Function.Call
 '()'          Punctuation
 '\n\t'        Text.Whitespace
 'end'         Keyword.Reserved
@@ -1166,7 +1166,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'GetTime'     Name.Function
+'GetTime'     Name.Function.Call
 '()'          Punctuation
 '\n\t'        Text.Whitespace
 'for'         Keyword.Reserved
@@ -1241,7 +1241,7 @@
 '\n\t\t\t\t\t\t' Text.Whitespace
 'engineLib'   Name.Variable
 '.'           Punctuation
-'Processor'   Name.Function
+'Processor'   Name.Function.Call
 '('           Punctuation
 'event'       Name.Variable
 ','           Punctuation
@@ -1280,7 +1280,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'CreateFrame' Name.Function
+'CreateFrame' Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'Frame'       Literal.String.Double
@@ -1292,7 +1292,7 @@
 '.'           Punctuation
 'Frame'       Name.Property
 ':'           Punctuation
-'RegisterEvent' Name.Function
+'RegisterEvent' Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'ADDON_LOADED' Literal.String.Double
@@ -1304,7 +1304,7 @@
 '.'           Punctuation
 'Frame'       Name.Property
 ':'           Punctuation
-'RegisterEvent' Name.Function
+'RegisterEvent' Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'AUCTION_HOUSE_SHOW' Literal.String.Double
@@ -1316,7 +1316,7 @@
 '.'           Punctuation
 'Frame'       Name.Property
 ':'           Punctuation
-'RegisterEvent' Name.Function
+'RegisterEvent' Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'AUCTION_HOUSE_CLOSED' Literal.String.Double
@@ -1328,7 +1328,7 @@
 '.'           Punctuation
 'Frame'       Name.Property
 ':'           Punctuation
-'RegisterEvent' Name.Function
+'RegisterEvent' Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'UNIT_INVENTORY_CHANGED' Literal.String.Double
@@ -1340,7 +1340,7 @@
 '.'           Punctuation
 'Frame'       Name.Property
 ':'           Punctuation
-'RegisterEvent' Name.Function
+'RegisterEvent' Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'ITEM_LOCK_CHANGED' Literal.String.Double
@@ -1352,7 +1352,7 @@
 '.'           Punctuation
 'Frame'       Name.Property
 ':'           Punctuation
-'RegisterEvent' Name.Function
+'RegisterEvent' Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'CURSOR_UPDATE' Literal.String.Double
@@ -1364,7 +1364,7 @@
 '.'           Punctuation
 'Frame'       Name.Property
 ':'           Punctuation
-'RegisterEvent' Name.Function
+'RegisterEvent' Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'BAG_UPDATE'  Literal.String.Double
@@ -1376,7 +1376,7 @@
 '.'           Punctuation
 'Frame'       Name.Property
 ':'           Punctuation
-'RegisterEvent' Name.Function
+'RegisterEvent' Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'PLAYER_LOGOUT' Literal.String.Double
@@ -1388,7 +1388,7 @@
 '.'           Punctuation
 'Frame'       Name.Property
 ':'           Punctuation
-'SetScript'   Name.Function
+'SetScript'   Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'OnEvent'     Literal.String.Double
@@ -1405,7 +1405,7 @@
 '.'           Punctuation
 'Frame'       Name.Property
 ':'           Punctuation
-'SetScript'   Name.Function
+'SetScript'   Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'OnUpdate'    Literal.String.Double
@@ -1547,7 +1547,7 @@
 ' '           Text.Whitespace
 'DebugLib'    Name.Variable
 '.'           Punctuation
-'DebugPrint'  Name.Function
+'DebugPrint'  Name.Function.Call
 '('           Punctuation
 'addonName'   Name.Variable
 ','           Punctuation
@@ -1640,7 +1640,7 @@
 ' '           Text.Whitespace
 'DebugLib'    Name.Variable
 '.'           Punctuation
-'Assert'      Name.Function
+'Assert'      Name.Function.Call
 '('           Punctuation
 'addonName'   Name.Variable
 ','           Punctuation
@@ -1797,7 +1797,7 @@
 ' '           Text.Whitespace
 ':'           Punctuation
 ' '           Text.Whitespace
-'d'           Name.Function
+'d'           Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
 'file'        Name.Variable

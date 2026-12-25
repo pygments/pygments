@@ -10,7 +10,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'require'     Name.Function
+'require'     Name.Function.Call
 '('           Punctuation
 'script'      Name.Variable
 '.'           Punctuation
@@ -366,7 +366,7 @@
 ' '           Text.Whitespace
 'then'        Keyword.Reserved
 '\n\t\t\t\t'  Text.Whitespace
-'callback'    Name.Function
+'callback'    Name.Function.Call
 '('           Punctuation
 'value'       Name.Variable
 ')'           Punctuation
@@ -407,7 +407,7 @@
 '\n\t\t'      Text.Whitespace
 'table'       Name.Builtin
 '.'           Punctuation
-'clear'       Name.Function
+'clear'       Name.Function.Call
 '('           Punctuation
 'suspendedSubscriptions' Name.Variable
 ')'           Punctuation

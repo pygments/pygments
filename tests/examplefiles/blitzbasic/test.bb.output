@@ -202,7 +202,7 @@
 'Function'    Keyword.Reserved
 '\n\n'        Text.Whitespace
 
-'abc'         Name.Function
+'abc'         Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n\n'        Text.Whitespace
@@ -269,10 +269,10 @@
 ' '           Text.Whitespace
 'New'         Keyword.Reserved
 ' '           Text.Whitespace
-'MyClass'     Name.Class
+'MyClass'     Name.Class.Ref
 '\n'          Text.Whitespace
 
-'TestMethod'  Name.Function
+'TestMethod'  Name.Function.Call
 '('           Punctuation
 'myinst'      Name.Variable
 ')'           Punctuation
@@ -332,7 +332,7 @@
 ' '           Text.Whitespace
 'Object'      Operator
 '.'           Punctuation
-'MyClass'     Name.Class
+'MyClass'     Name.Class.Ref
 '('           Punctuation
 'Handle'      Operator
 ' '           Text.Whitespace
@@ -368,7 +368,7 @@
 'MyClass'     Name.Class
 ')'           Punctuation
 '\n\t'        Text.Whitespace
-'Print'       Name.Function
+'Print'       Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'huzzah!'     Literal.String.Double
@@ -406,7 +406,7 @@
 'Function'    Keyword.Reserved
 '\n\n\n'      Text.Whitespace
 
-'Print'       Name.Function
+'Print'       Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'blah '       Literal.String.Double
@@ -448,7 +448,7 @@
 ' '           Text.Whitespace
 '1'           Literal.Number.Integer
 '\n\t'        Text.Whitespace
-'Print'       Name.Function
+'Print'       Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'Index: '     Literal.String.Double
@@ -553,7 +553,7 @@
 'i'           Name.Variable
 ']'           Punctuation
 '\n\t'        Text.Whitespace
-'Print'       Name.Function
+'Print'       Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'Value: '     Literal.String.Double

@@ -33,13 +33,13 @@
 ' '           Text
 'isNil'       Name.Variable
 ' '           Text
-'ifTrue:'     Name.Function
+'ifTrue:'     Name.Function.Call
 ' '           Text
 '['           Punctuation
 '0'           Literal.Number.Integer
 ']'           Punctuation
 ' '           Text
-'ifFalse:'    Name.Function
+'ifFalse:'    Name.Function.Call
 ' '           Text
 '['           Punctuation
 '1'           Literal.Number.Integer

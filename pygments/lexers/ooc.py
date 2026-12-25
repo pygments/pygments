@@ -53,7 +53,7 @@ class OocLexer(RegexLexer):
             (r'[A-Z]\w*([@*]|\[[ \t]*\])?', Name.Class),
 
             (r'([a-z]\w*(?:~[a-z]\w*)?)((?:[ \t]|\\\n)*)(?=\()',
-             bygroups(Name.Function, Text)),
+             bygroups(Name.Function.Call, Text)),
             (r'[a-z]\w*', Name.Variable),
 
             # : introduces types

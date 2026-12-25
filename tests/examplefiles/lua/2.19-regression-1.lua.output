@@ -34,7 +34,7 @@
 ' '           Text.Whitespace
 'scriptmanager' Name.Variable
 '.'           Punctuation
-'getModStatePath' Name.Function
+'getModStatePath' Name.Function.Call
 '('           Punctuation
 "'"           Literal.String.Single
 'mymodname'   Literal.String.Single
@@ -52,7 +52,7 @@
 ' '           Text.Whitespace
 'json'        Name.Variable
 '.'           Punctuation
-'open'        Name.Function
+'open'        Name.Function.Call
 '('           Punctuation
 'path'        Name.Variable
 ' '           Text.Whitespace

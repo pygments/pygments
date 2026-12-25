@@ -118,7 +118,7 @@ class VCLLexer(RegexLexer):
              r'(\.)'
              r'([a-zA-Z_]\w*)'
              r'(\s*\(.*\))',
-             bygroups(Name.Function, Punctuation, Name.Function, using(this))),
+             bygroups(Name, Punctuation, Name.Function.Call, using(this))),
             (r'[a-zA-Z_]\w*', Name),
         ],
         'comment': [

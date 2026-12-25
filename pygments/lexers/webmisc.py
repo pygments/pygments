@@ -913,7 +913,7 @@ class CirruLexer(RegexLexer):
         ],
         'function': [
             (r',', Operator, '#pop'),
-            (r'[^\s"()]+', Name.Function, '#pop'),
+            (r'[^\s"()]+', Name.Function.Call, '#pop'),
             (r'\)', Operator, '#pop'),
             (r'(?=\n)', Text, '#pop'),
             (r'\(', Operator, '#push'),

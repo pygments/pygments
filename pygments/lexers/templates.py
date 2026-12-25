@@ -1894,7 +1894,7 @@ class HandlebarsLexer(RegexLexer):
                                                       Name.Variable, Text)),
             (r'(lookup)(\s+)(\S+)', bygroups(Keyword, Text,
                                              using(this, state='variable'))),
-            (r'[\w-]+', Name.Function),
+            (r'[\w-]+', Name.Function.Call),
 
             include('generic'),
         ],
@@ -2018,7 +2018,7 @@ class LiquidLexer(RegexLexer):
             (r'\}\}', Punctuation, ('#pop', '#pop')),  # end of filters and output
 
             (r'([^\s|:]+)(:?)(\s*)',
-             bygroups(Name.Function, Punctuation, Whitespace), 'filter-markup')
+             bygroups(Name.Function.Call, Punctuation, Whitespace), 'filter-markup')
         ],
 
         'filter-markup': [
