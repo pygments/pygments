@@ -142,7 +142,8 @@ def test_random_input(cls):
 # The lexers that split the text into lines themselves.
 @pytest.mark.parametrize('name', [
     'BashSessionLexer', 'DylanConsoleLexer', 'ElixirConsoleLexer',
-    'ErlangShellLexer', 'LiterateAgdaLexer', 'LiterateHaskellLexer',
+    'ErlangShellLexer', 'JuliaConsoleLexer', 'LiterateAgdaLexer',
+    'LiterateHaskellLexer',
     'MatlabSessionLexer', 'MSDOSSessionLexer', 'NodeConsoleLexer',
     'PostgresConsoleLexer', 'PowerShellSessionLexer', 'PsyshConsoleLexer',
     'PythonConsoleLexer', 'Python2TracebackLexer', 'PythonTracebackLexer',

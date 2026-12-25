@@ -267,6 +267,11 @@ class JuliaConsoleLexer(Lexer):
                 output = False
                 error = False
             elif line.startswith('help?>') or line.startswith('shell>'):
+                if curcode or insertions:
+                    yield from do_insertions(
+                        insertions, jllexer.get_tokens_unprocessed(curcode))
+                    curcode = ''
+                    insertions = []
                 yield start, Generic.Prompt, line[:6]
                 yield start + 6, Text, line[6:]
                 output = False
@@ -275,7 +280,7 @@ class JuliaConsoleLexer(Lexer):
                 insertions.append((len(curcode), [(0, Whitespace, line[:6])]))
                 curcode += line[6:]
             else:
-                if curcode:
+                if curcode or insertions:
                     yield from do_insertions(
                         insertions, jllexer.get_tokens_unprocessed(curcode))
                     curcode = ''
@@ -288,6 +293,6 @@ class JuliaConsoleLexer(Lexer):
                 output = True
             start += len(line)
 
-        if curcode:
+        if curcode or insertions:
             yield from do_insertions(
                 insertions, jllexer.get_tokens_unprocessed(curcode))

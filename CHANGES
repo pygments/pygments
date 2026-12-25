@@ -7,6 +7,9 @@ Version 2.22.0
 --------------
 (not released yet)
 
+- Preserve pending Julia and MATLAB console text before prompt/output
+  transitions and at end of input (#3598).
+
 - **Potential breakage:**
   HtmlFormatter, SvgFormatter: HTML-escape all string options that are put
   into the output (``title``, ``classprefix``, ``prestyles``, ``cssfile``,
@@ -265,6 +268,10 @@ Version 2.22.0
     a regular expression
   * JSON5: Lex numbers such as ``3.14159``, ``1e+5`` and ``-NaN`` as one
     token, and recognize unquoted keys that start with ``$``
+  * Julia console, MATLAB session: Keep the text in its order and do not lose
+    it: a ``help?>`` or ``shell>`` prompt of Julia came before the code of
+    the prompt before it, a ``???`` error line of MATLAB came after the output
+    that follows it, and a final ``julia>`` prompt was dropped (#3598, #3600)
   * Kotlin: Support nested block comments (#3613)
   * Kotlin: Lex hexadecimal, binary, float and unsigned number literals with
     ``_`` separators and suffixes as single tokens (#2961)
