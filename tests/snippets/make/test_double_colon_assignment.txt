@@ -1,0 +1,23 @@
+---input---
+GREETING ::= hello
+SHORT:=world
+target:: prereq
+
+---tokens---
+'GREETING'    Name.Variable
+' '           Text.Whitespace
+'::='         Operator
+' '           Text.Whitespace
+'hello'       Text
+'\n'          Text.Whitespace
+
+'SHORT'       Name.Variable
+':='          Operator
+'world'       Text
+'\n'          Text.Whitespace
+
+'target'      Name.Function
+'::'          Operator
+' '           Text.Whitespace
+'prereq'      Name
+'\n'          Text.Whitespace

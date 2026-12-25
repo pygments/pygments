@@ -93,7 +93,7 @@ class BaseMakefileLexer(RegexLexer):
             # not fall through to the error path (see #2683).
             (r'override(?=\s)', Keyword),
             # assignment
-            (r'([\w${}().-]+)(\s*)([!?:+]?=)([ \t]*)((?:.*\\\n)+|.*\n)',
+            (r'([\w${}().-]+)(\s*)(::=|[!?:+]?=)([ \t]*)((?:.*\\\n)+|.*\n)',
              bygroups(
                 Name.Variable, Whitespace, Operator, Whitespace,
                 using(BashLexer))),
