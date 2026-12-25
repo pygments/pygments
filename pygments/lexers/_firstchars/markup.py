@@ -155,6 +155,7 @@ DATA = {
     '791b7a1b5ba452c5': '::',
     '7a2085a2e3b27c37': '\\\\',
     '7a5e43964dcc2269': None,
+    '7c17757c53b82a49': '<<',
     '7c4ab3bfd94c46e0': '<<',
     '7d6b9fbf1edf21cf': None,
     '7e12624d8279394b': '\t\r\x1c \U0010ffff\U0010ffff',

@@ -372,6 +372,9 @@ Version 2.22.0
     ``#default="props"``, ``#[name]``) like ``:`` and ``@``, and fix quadratic
     running time on many unclosed dynamic arguments such as ``:[`` (#3079,
     #3318)
+  * Wikitext: Lex the content of a ``<graph>`` tag as plain text, as for the
+    other such tags; its rule matched ``<gallery>`` and never ``<graph>``
+    (#3292)
   * X10: Highlight ``void`` as a type; the single letters ``v``, ``o``, ``i``
     and ``d`` were highlighted as types instead
   * YAML: Highlight block plain scalars as strings; they used the style-less
