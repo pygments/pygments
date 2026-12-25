@@ -1,0 +1,54 @@
+Backslash line continuations must not end the import states
+
+---input---
+import operator \
+as op
+import os \
+    , sys, \
+    json as j
+from math \
+    import sqrt
+x = op
+
+---tokens---
+'import'      Keyword.Namespace
+' '           Text.Whitespace
+'operator'    Name.Namespace
+' \\\n'       Text.Whitespace
+
+'as'          Keyword
+' '           Text.Whitespace
+'op'          Name.Namespace
+'\n'          Text.Whitespace
+
+'import'      Keyword.Namespace
+' '           Text.Whitespace
+'os'          Name.Namespace
+' \\\n    '   Text.Whitespace
+','           Operator
+' '           Text.Whitespace
+'sys'         Name.Namespace
+','           Operator
+' \\\n    '   Text.Whitespace
+'json'        Name.Namespace
+' '           Text.Whitespace
+'as'          Keyword
+' '           Text.Whitespace
+'j'           Name.Namespace
+'\n'          Text.Whitespace
+
+'from'        Keyword.Namespace
+' '           Text.Whitespace
+'math'        Name.Namespace
+' \\\n    '   Text.Whitespace
+'import'      Keyword.Namespace
+' '           Text
+'sqrt'        Name
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text
+'='           Operator
+' '           Text
+'op'          Name
+'\n'          Text.Whitespace
