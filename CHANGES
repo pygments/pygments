@@ -74,6 +74,9 @@ Version 2.22.0
     ``#FFF`` instead of ``#ffffff``; only the colors of tokens used to be
     written like this, and not the background and line number colors
   * RTF: Look up the style of each token type only once
+  * Terminal, Terminal256, IRC and Groff: Restart line numbers at 1 when a
+    formatter instance is reused for another ``format()`` call, instead of
+    continuing from the previous output
 
 - Styles: The new methods ``token_style()``, ``iter_styles()`` and
   ``global_colors()`` return the style of a token, of all tokens and the colors
