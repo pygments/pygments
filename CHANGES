@@ -204,6 +204,11 @@ Version 2.22.0
     number and not as ``0`` and a name (#3699)
   * G-code: Recognize decimal command numbers such as ``G38.2`` and ``G90.1``
     (#3657)
+  * GDScript: Lex the annotations of Godot 4 (``@export``, ``@onready``) as
+    decorators, the prefixes of string names and node paths (``&"idle"``,
+    ``^"UI/Bar"``) as string affixes, numbers with underscores and binary
+    numbers (``1_000``, ``0b1010``) as one token, and ``await`` and ``super``
+    as keywords (#3689)
   * Gherkin: Highlight indented feature headings.
   * Gherkin: Highlight unquoted numbers in steps as numbers and not as strings
     (#1041, #3652, reported by bhreinb)
