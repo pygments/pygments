@@ -146,9 +146,6 @@ Version 2.22.0
   * Bash Session, Tcsh Session, MSDOS Session, PowerShell Session: Keep the
     last line of a session that does not end with a newline, which was lost
     with ``ensurenl=False`` (#3592, #3601)
-  * ca65: Fix detection of ca65 assembly in ``*.s`` files; the analyser took a
-    stray ``self`` argument and always scored 0 (#3595, #3605, reported by
-    eseifert)
   * C, C++: A comment in a function parameter list, such as ``// )``, no longer
     ends the parameter list, so that the text of the comment is not lexed as
     code (#1139, #3667)
@@ -157,6 +154,9 @@ Version 2.22.0
     (#2284, #3720)
   * C#: Lex the ``#nullable`` directive as a preprocessor directive, and not
     as an error (#3724)
+  * ca65: Fix detection of ca65 assembly in ``*.s`` files; the analyser took a
+    stray ``self`` argument and always scored 0 (#3595, #3605, reported by
+    eseifert)
   * Crystal, Terraform: Don't duplicate the body of an unterminated heredoc;
     Terraform: Keep the whitespace between ``<<`` and the heredoc delimiter
     (#3316)
@@ -232,6 +232,8 @@ Version 2.22.0
   * Hare: Lex the ``..`` of ranges such as ``1..3``, ``..3`` and ``f(x)..y``
     as an operator, and not as part of a number or of the punctuation
     before it
+  * HTML: Fix a ``<`` or ``&`` that is plain text being lexed as an error, and
+    a tag name being read after whitespace or from a digit (``a < b``, ``a<5``)
   * IDL: Highlight comments that follow code (#1173, #3388)
   * J: Lex primitives that are an operator followed by ``.`` or ``:``
     (``?.``, ``+.``, ``{:``, ``{::``, ``&.:``) as one operator (#1149, #3412)
@@ -275,8 +277,6 @@ Version 2.22.0
     (#3710)
   * Makefile: Highlight the GNU make ``sinclude`` directive, which is another
     spelling of ``-include`` (#3716)
-  * HTML: Fix a ``<`` or ``&`` that is plain text being lexed as an error, and
-    a tag name being read after whitespace or from a digit (``a < b``, ``a<5``)
   * Mason, Myghty: End ``<%args>``, ``<%def .foo>`` and other blocks at their
     closing tags, and fix cubic running time on many blocks (#3616)
   * Nit: Lex strings with lexer states: the expressions in a long string are
@@ -319,12 +319,12 @@ Version 2.22.0
     as permitted since Python 3.12 (#3271)
   * Python: Lex a replacement field as the width or the precision of a format
     field, as in ``"{:.{}f}"``, as part of the format field (#1690, #3655)
-  * R console: Report the offsets of the tokens of code blocks as offsets in
-    the whole text, and not relative to the start of the block, also after a
-    banner or output lines (#3707, #3709)
   * RawTokenLexer: Reject token names that are not identifiers, since the
     formatters copy them unescaped into their output (HTML class attributes,
     the LaTeX ``\PY{...}`` argument) (#3590)
+  * R console: Report the offsets of the tokens of code blocks as offsets in
+    the whole text, and not relative to the start of the block, also after a
+    banner or output lines (#3707, #3709)
   * Ruby: Lex floats such as ``1.5`` and ``1e3`` as one number and not as
     several, and rational and imaginary numbers such as ``3r``, ``2.5i`` and
     ``1.5ri``, and accept uppercase prefixes and ``0o`` and ``0d``
@@ -347,9 +347,9 @@ Version 2.22.0
   * SML, Wikitext: Make the patterns that are made from sets of names the same
     on every run (#3262)
   * SQL: Recognize the MIME type ``application/sql`` (#3603)
-  * SystemVerilog: Fix lexing of DPI imports such as ``import "DPI-C"`` (#2765)
   * Swift: Lex the backslash of a key path, such as ``\.name`` or
     ``\Person.name``, as punctuation and not as an error
+  * SystemVerilog: Fix lexing of DPI imports such as ``import "DPI-C"`` (#2765)
   * Tcl: Allow any character except ``}`` in ``${name}`` variables (#965,
     #3398)
   * Tcl: Lex backslash substitutions such as ``\n``, ``\$``, ``\}``, octal and
