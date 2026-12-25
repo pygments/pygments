@@ -239,6 +239,8 @@ Version 2.22.0
   * Hare: Lex the ``..`` of ranges such as ``1..3``, ``..3`` and ``f(x)..y``
     as an operator, and not as part of a number or of the punctuation
     before it
+  * Hare: Lex decimal floats with the ``f32`` or ``f64`` suffix, such as
+    ``1.5f32`` and ``3.5e-2f64``, as one number (#3582)
   * HTML: Fix a ``<`` or ``&`` that is plain text being lexed as an error, and
     a tag name being read after whitespace or from a digit (``a < b``, ``a<5``)
   * HTTP: Look up the lexer of the body by the content type regardless of its
