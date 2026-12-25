@@ -772,7 +772,9 @@ class PythonTracebackLexer(RegexLexer):
              r'exception occurred:\n\n', Generic.Traceback),
             (r'^The above exception was the direct cause of the '
              r'following exception:\n\n', Generic.Traceback),
-            (r'^(?=  File "[^"]+", line \d+)', Generic.Traceback, 'intb'),
+            # Only match lines that `intb` consumes, since `intb` returns here
+            # without consuming anything otherwise.
+            (r'^(?=  File "[^"]+", line \d+(, in .+)?$)', Generic.Traceback, 'intb'),
             (r'^.*\n', Other),
         ],
         'intb': [

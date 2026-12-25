@@ -372,6 +372,8 @@ Version 2.22.0
     that grows exponentially with the length of the input, or an endless loop
     in the case of Tact, on a short unterminated string, regex or
     interpolation (#3697)
+  * Python Traceback, Python console: Fix an endless loop on a ``File`` line
+    with other text after the line number than ``, in <name>`` (#3695)
 
 - Other fixed bugs:
 
