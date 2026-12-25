@@ -115,6 +115,9 @@ Version 2.22.0
 
 - Fixed and updated lexers:
 
+  * ABAP: End a field symbol at its own ``>``, so that ``<node>->get_name( )``
+    is a field symbol, the operator ``->`` and a method call, and lex ``->``
+    and ``=>`` as one operator each (#3587)
   * AMPL, Elpi, Erlang, F#, Func, JSLT, Jsonnet, Mosel, Nit, Opa, Rocq, Scheme,
     WebAssembly, Zeek: Fix number literals. An unescaped ``.`` in the number
     rules matched any character, and in several lexers the rule for floats
