@@ -33,19 +33,23 @@ class PrologLexer(RegexLexer):
             (r'/\*', Comment.Multiline, 'nested-comment'),
             (r'%.*', Comment.Single),
             # character literal
-            (r'0\'.', String.Char),
+            (r"0'(?:\\x[0-9a-fA-F]+\\?|\\[0-7]+\\?|\\.|''|.)", String.Char),
             (r'0b[01]+', Number.Bin),
             (r'0o[0-7]+', Number.Oct),
             (r'0x[0-9a-fA-F]+', Number.Hex),
             # literal with prepended base
             (r'\d\d?\'[a-zA-Z0-9]+', Number.Integer),
-            (r'(\d+\.\d*|\d*\.\d+)([eE][+-]?[0-9]+)?', Number.Float),
-            (r'\d+', Number.Integer),
+            # a dot that no digit follows ends the clause
+            (r'\d*\.\d+([eE][+-]?[0-9]+)?', Number.Float),
+            (r'\d+[eE][+-]?[0-9]+', Number.Float),
+            (r'\d+(?:_\d+)*', Number.Integer),
             (r'[\[\](){}|.,;!]', Punctuation),
             (r':-|-->', Punctuation),
-            (r'"(?:\\x[0-9a-fA-F]+\\|\\u[0-9a-fA-F]{4}|\\U[0-9a-fA-F]{8}|'
-             r'\\[0-7]+\\|\\["\\abcefnrstv]|[^\\"])*"', String.Double),
-            (r"'(?:''|[^'])*'", String.Atom),  # quoted atom
+            # The closing quote is optional, so that unterminated text is not
+            # scanned to the end again at every following quote.
+            (r'"(?:\\[\s\S]|[^\\"])*"?', String.Double),
+            (r'`(?:\\[\s\S]|[^\\`])*`?', String.Backtick),
+            (r"'(?:''|\\[\s\S]|[^'\\])*'?", String.Atom),  # quoted atom
             # Needs to not be followed by an atom.
             # (r'=(?=\s|[a-zA-Z\[])', Operator),
             (r'is\b', Operator),

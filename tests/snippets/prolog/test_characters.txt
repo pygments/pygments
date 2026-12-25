@@ -1,0 +1,56 @@
+---input---
+X = 0'a.
+X = 0' .
+X = 0'''.
+X = 0'\n.
+X = 0'\\.
+X = 0'\x41\.
+
+---tokens---
+'X'           Name.Variable
+' '           Text
+'='           Operator
+' '           Text
+"0'a"         Literal.String.Char
+'.'           Punctuation
+'\n'          Text
+
+'X'           Name.Variable
+' '           Text
+'='           Operator
+' '           Text
+"0' "         Literal.String.Char
+'.'           Punctuation
+'\n'          Text
+
+'X'           Name.Variable
+' '           Text
+'='           Operator
+' '           Text
+"0'''"        Literal.String.Char
+'.'           Punctuation
+'\n'          Text
+
+'X'           Name.Variable
+' '           Text
+'='           Operator
+' '           Text
+"0'\\n"       Literal.String.Char
+'.'           Punctuation
+'\n'          Text
+
+'X'           Name.Variable
+' '           Text
+'='           Operator
+' '           Text
+"0'\\\\"      Literal.String.Char
+'.'           Punctuation
+'\n'          Text
+
+'X'           Name.Variable
+' '           Text
+'='           Operator
+' '           Text
+"0'\\x41\\"   Literal.String.Char
+'.'           Punctuation
+'\n'          Text
