@@ -104,7 +104,7 @@ class CSharpLexer(RegexLexer):
                 (r"[0-9]+(\.[0-9]*)?([eE][+-][0-9]+)?"
                  r"[flFLdD]?|0[xX][0-9a-fA-F]+[Ll]?", Number),
                 (r'(#)([ \t]*)(if|endif|else|elif|define|undef|'
-                 r'line|error|warning|region|endregion|pragma)\b(.*?)(\n)',
+                 r'line|error|warning|region|endregion|pragma|nullable)\b(.*?)(\n)',
                  bygroups(Comment.Preproc, Whitespace, Comment.Preproc,
                           Comment.Preproc, Whitespace)),
                 (r'\b(extern)(\s+)(alias)\b', bygroups(Keyword, Whitespace,
