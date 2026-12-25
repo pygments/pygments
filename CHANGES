@@ -253,7 +253,8 @@ Version 2.22.0
     string, and an extern block can have backquotes in it; lex the operators
     ``&``, ``|``, ``^`` and ``~``
   * OCaml: Lex quoted strings (``{|...|}``, ``{id|...|id}``, ``{%ext|...|}``),
-    and the escape sequences ``\o101``, ``\u{1F600}`` and ``\ `` (#3691)
+    and the escape sequences ``\o101``, ``\u{1F600}`` and a backslash followed
+    by a space (#3691)
   * Org Mode: Lex a target such as ``<<target>>`` as a target and not as a date
   * Org Mode: End a link at the first closing brackets, and not at those of a
     later link
@@ -414,8 +415,8 @@ Version 2.22.0
     500 characters long
   * Inform 6: Fix exponential running time on a keyword or name followed by a
     long run of blanks before something unexpected
-  * YAML: Fix quadratic running time on a long line without a ``: ``; a key
-    can be at most 1024 characters long (#3688)
+  * YAML: Fix quadratic running time on a long line without a colon followed
+    by a space; a key can be at most 1024 characters long (#3688)
   * Inform 6, ooc, Racket, Raku, Rita, Tact, TADS 3: Fix running time
     that grows exponentially with the length of the input, or an endless loop
     in the case of Tact, on a short unterminated string, regex or
