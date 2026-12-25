@@ -39,6 +39,7 @@ class DefaultStyle(Style):
 
         Name.Builtin:              "#008000",
         Name.Function:             "#0000FF",
+        Name.Function.Call:        "#19177C",
         Name.Class:                "bold #0000FF",
         Name.Namespace:            "bold #0000FF",
         Name.Exception:            "bold #CB3F38",

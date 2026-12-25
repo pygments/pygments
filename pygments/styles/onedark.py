@@ -47,6 +47,7 @@ class OneDarkStyle(Style):
         Name.Builtin:           '#E5C07B',
         Name.Class:             '#E5C07B',
         Name.Function:          'bold #61AFEF',
+        Name.Function.Call:     'nobold',
         Name.Function.Magic:    'bold #56B6C2',
         Name.Other:             '#E06C75',
         Name.Tag:               '#E06C75',

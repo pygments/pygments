@@ -164,7 +164,10 @@ Name Tokens
     the name of that exception using this token then.
 
 `Name.Function`
-    Token type for function names.
+    Token type for function names in definitions and declarations.
+
+`Name.Function.Call`
+    Token type for function names used in calls.
 
 `Name.Function.Magic`
     same as `Name.Function` but for special function names that have an implicit use

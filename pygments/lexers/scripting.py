@@ -108,7 +108,7 @@ class LuaLexer(RegexLexer):
             (r'function\b', Keyword.Reserved, 'funcname'),
 
             (words(all_lua_builtins(), suffix=r'\b'), Name.Builtin),
-            (fr'[A-Za-z_]\w*(?={_s_la}*\()', Name.Function),
+            (fr'[A-Za-z_]\w*(?={_s_la}*\()', Name.Function.Call),
             (fr'[A-Za-z_]\w*(?={_s_la}*[.:])', Name.Variable, 'varname'),
             (fr'[A-Za-z_]\w*(?={_s_la}*<[^<>\n]+>)', Name.Variable, 'varname'),
             (r'[A-Za-z_]\w*', Name.Variable),
@@ -123,7 +123,7 @@ class LuaLexer(RegexLexer):
             (r'[.:]', Punctuation),
             (r'<', Punctuation, 'attribute'),
             (rf'{_name}(?={_s_la}*[.:])', Name.Property),
-            (rf'{_name}(?={_s_la}*\()', Name.Function, '#pop'),
+            (rf'{_name}(?={_s_la}*\()', Name.Function.Call, '#pop'),
             (_name, Name.Property, '#pop'),
         ],
 

@@ -1,0 +1,33 @@
+"""Tests for function definitions and calls."""
+
+from pygments import lex, format
+from pygments.formatters import HtmlFormatter
+from pygments.lexers import get_lexer_by_name
+from pygments.styles import get_style_by_name
+from pygments.token import Name
+
+
+def test_lua_definitions_and_calls():
+    source = 'function obj.method(x) return obj.other(x) end\nobj.method(1)\n'
+    names = [(token, value) for token, value in lex(source, get_lexer_by_name('lua'))
+             if value in ('method', 'other')]
+    assert names == [(Name.Function, 'method'), (Name.Function.Call, 'other'),
+                     (Name.Function.Call, 'method')]
+
+
+def test_css_function_calls_and_html_class():
+    tokens = list(lex('a { width: outer(inner(1px)); }', get_lexer_by_name('css')))
+    assert [(token, value) for token, value in tokens if value in ('outer', 'inner')] == [
+        (Name.Function.Call, 'outer'), (Name.Function.Call, 'inner')]
+    assert '<span class="fc">outer</span>' in format(tokens, HtmlFormatter())
+
+
+def test_styles_can_distinguish_calls():
+    default = get_style_by_name('default')
+    assert default.token_style(Name.Function.Call).color == default.token_style(Name.Variable).color
+    one_dark = get_style_by_name('one-dark')
+    assert one_dark.token_style(Name.Function).bold
+    assert not one_dark.token_style(Name.Function.Call).bold
+    assert one_dark.token_style(Name.Function.Call).color == one_dark.token_style(Name.Function).color
+    monokai = get_style_by_name('monokai')
+    assert monokai.token_style(Name.Function.Call) == monokai.token_style(Name.Function)

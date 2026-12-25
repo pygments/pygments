@@ -146,6 +146,7 @@ STANDARD_TYPES = {
     Name.Entity:                   'ni',
     Name.Exception:                'ne',
     Name.Function:                 'nf',
+    Name.Function.Call:            'fc',
     Name.Function.Magic:           'fm',
     Name.Property:                 'py',
     Name.Label:                    'nl',
