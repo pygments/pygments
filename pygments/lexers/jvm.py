@@ -1284,8 +1284,8 @@ class KotlinLexer(RegexLexer):
             include('string_common')
         ],
         'multiline_string': [
-            (r'"""', String, '#pop'),
-            (r'"', String),
+            (r'"""(?!")', String, '#pop'),
+            (r'["\\]', String),
             include('string_common')
         ],
         'string_common': [
@@ -1304,8 +1304,8 @@ class KotlinLexer(RegexLexer):
             include('string_common_2')
         ],
         'multiline_string_2': [
-            (r'"""', String, '#pop'),
-            (r'"', String),
+            (r'"""(?!")', String, '#pop'),
+            (r'["\\]', String),
             include('string_common_2')
         ],
         # In a ``$$`` string only ``$$`` starts a template; a single ``$``
@@ -1328,8 +1328,8 @@ class KotlinLexer(RegexLexer):
             include('string_common_3')
         ],
         'multiline_string_3': [
-            (r'"""', String, '#pop'),
-            (r'"', String),
+            (r'"""(?!")', String, '#pop'),
+            (r'["\\]', String),
             include('string_common_3')
         ],
         # Likewise, a ``$$$`` string only interpolates on ``$$$``.

@@ -1,0 +1,74 @@
+---input---
+val quoted = """say "hi""""
+val path = """C:\"""
+val price = $$"""{"price": "$5"}"""
+val empty = """"""
+val url = "https://kotlinlang.org"
+
+---tokens---
+'val'         Keyword.Declaration
+' '           Text.Whitespace
+'quoted'      Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"""'         Literal.String
+'say '        Literal.String
+'"'           Literal.String
+'hi'          Literal.String
+'"'           Literal.String
+'"""'         Literal.String
+'\n'          Text.Whitespace
+
+'val'         Keyword.Declaration
+' '           Text.Whitespace
+'path'        Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"""'         Literal.String
+'C:'          Literal.String
+'\\'          Literal.String
+'"""'         Literal.String
+'\n'          Text.Whitespace
+
+'val'         Keyword.Declaration
+' '           Text.Whitespace
+'price'       Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$$"""'       Literal.String
+'{'           Literal.String
+'"'           Literal.String
+'price'       Literal.String
+'"'           Literal.String
+': '          Literal.String
+'"'           Literal.String
+'$'           Literal.String
+'5'           Literal.String
+'"'           Literal.String
+'}'           Literal.String
+'"""'         Literal.String
+'\n'          Text.Whitespace
+
+'val'         Keyword.Declaration
+' '           Text.Whitespace
+'empty'       Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"""'         Literal.String
+'"""'         Literal.String
+'\n'          Text.Whitespace
+
+'val'         Keyword.Declaration
+' '           Text.Whitespace
+'url'         Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"'           Literal.String
+'https://kotlinlang.org' Literal.String
+'"'           Literal.String
+'\n'          Text.Whitespace
