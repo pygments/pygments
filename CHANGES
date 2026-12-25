@@ -7,9 +7,6 @@ Version 2.22.0
 --------------
 (not released yet)
 
-- Preserve pending Julia and MATLAB console text before prompt/output
-  transitions and at end of input (#3598).
-
 - **Potential breakage:**
   HtmlFormatter, SvgFormatter: HTML-escape all string options that are put
   into the output (``title``, ``classprefix``, ``prestyles``, ``cssfile``,
