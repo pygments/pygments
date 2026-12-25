@@ -192,6 +192,8 @@ Version 2.22.0
   * IDL: Highlight comments that follow code (#1173, #3388)
   * J: Lex primitives that are an operator followed by ``.`` or ``:``
     (``?.``, ``+.``, ``{:``, ``{::``, ``&.:``) as one operator (#1149, #3412)
+  * Java: Lex octal escapes such as ``'\123'`` in character literals, and
+    Unicode escapes with more than one ``u`` (``'\uuuu0041'``) (#3713)
   * JavaScript, TypeScript, JSX: Highlight escape sequences in strings and
     template literals as ``String.Escape`` (#1781, #3607)
   * JavaScript, TypeScript, JSX, QML, Objective-J, Awk: Lex a ``/`` after ``++``

@@ -73,7 +73,7 @@ class JavaLexer(RegexLexer):
              'import'),
             (r'"""\n', String, 'multiline_string'),
             (r'"', String, 'string'),
-            (r"'\\.'|'[^\\]'|'\\u[0-9a-fA-F]{4}'", String.Char),
+            (r"'\\[0-7]{1,3}'|'\\.'|'[^\\]'|'\\u+[0-9a-fA-F]{4}'", String.Char),
             (r'(\.)((?:[^\W\d]|\$)[\w$]*)', bygroups(Punctuation,
                                                      Name.Attribute)),
             (r'([^\W\d]|\$)[\w$]*', Name),
