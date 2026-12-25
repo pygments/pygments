@@ -1,0 +1,85 @@
+---input---
+let path = #/usr/lib/([^/]+)/vmlinuz/#
+let quoted = #/(?<word>\w+) "\d+"/#
+let nested = ##/a/#b/##
+let empty = #//#
+let multi = #/
+  (?<kind> \w+) \s+ # a "comment"
+  /vmlinuz
+/#
+let ratio = a / b / c
+let unterminated = #/abc
+
+---tokens---
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'path'        Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'#/usr/lib/([^/]+)/vmlinuz/#' Literal.String.Regex
+'\n'          Text
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'quoted'      Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'#/(?<word>\\w+) "\\d+"/#' Literal.String.Regex
+'\n'          Text
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'nested'      Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'##/a/#b/##'  Literal.String.Regex
+'\n'          Text
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'empty'       Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'#//#'        Literal.String.Regex
+'\n'          Text
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'multi'       Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'#/\n  (?<kind> \\w+) \\s+ # a "comment"\n  /vmlinuz\n/#' Literal.String.Regex
+'\n'          Text
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'ratio'       Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'/'           Operator
+' '           Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'/'           Operator
+' '           Text.Whitespace
+'c'           Name
+'\n'          Text
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'unterminated' Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'#'           Punctuation
+'/'           Operator
+'abc'         Name
+'\n'          Text

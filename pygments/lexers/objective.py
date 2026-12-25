@@ -405,6 +405,9 @@ class SwiftLexer(RegexLexer):
             # String Literal
             (r'"""', String, 'string-multi'),
             (r'"', String, 'string'),
+            # Regex Literal with extended delimiters, e.g. #/.../#
+            (r'(?ms)(?<!#)(#+)/[ \t]*\n.*?^[ \t]*/\1', String.Regex),
+            (r'(?<!#)(#+)/[^\n]*?/\1', String.Regex),
 
             # Operators and Punctuation
             (r'[(){}\[\].,:;=@#`?]|->|[<&?](?=\w)|(?<=\w)[>!?]', Punctuation),
