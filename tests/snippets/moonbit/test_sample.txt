@@ -72,17 +72,17 @@ fn main {
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n  '        Text.Whitespace
-'Circle'      Name.Class
+'Circle'      Name.Class.Ref
 '('           Punctuation
 'Double'      Keyword.Type
 ')'           Punctuation
 '\n  '        Text.Whitespace
-'Rect'        Name.Class
+'Rect'        Name.Class.Ref
 '('           Punctuation
-'Point'       Name.Class
+'Point'       Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
-'Point'       Name.Class
+'Point'       Name.Class.Ref
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -99,7 +99,7 @@ fn main {
 ' '           Text.Whitespace
 ':'           Punctuation
 ' '           Text.Whitespace
-'Shape'       Name.Class
+'Shape'       Name.Class.Ref
 ')'           Punctuation
 ' '           Text.Whitespace
 '->'          Operator
@@ -114,7 +114,7 @@ fn main {
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n    '      Text.Whitespace
-'Circle'      Name.Class
+'Circle'      Name.Class.Ref
 '('           Punctuation
 'r'           Name
 ')'           Punctuation
@@ -131,7 +131,7 @@ fn main {
 ' '           Text.Whitespace
 'r'           Name
 '\n    '      Text.Whitespace
-'Rect'        Name.Class
+'Rect'        Name.Class.Ref
 '('           Punctuation
 'p1'          Name
 ','           Punctuation
@@ -185,7 +185,7 @@ fn main {
 ' '           Text.Whitespace
 ':'           Punctuation
 ' '           Text.Whitespace
-'Point'       Name.Class
+'Point'       Name.Class.Ref
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace

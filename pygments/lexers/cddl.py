@@ -136,7 +136,8 @@ class CddlLexer(RegexLexer):
             (words(_prelude_types, prefix=r"(?![\-_$@])\b", suffix=r"\b(?![\-_$@])"),
              Name.Builtin),
             # user-defined groupnames, typenames
-            (_re_id, Name.Class),
+            (rf"{_re_id}(?=\s*(?:<[^<>\n]*>\s*)?(?://=|/=|=))", Name.Class),
+            (_re_id, Name.Class.Ref),
             # values
             (r"0b[01]+", Number.Bin),
             (r"0o[0-7]+", Number.Oct),

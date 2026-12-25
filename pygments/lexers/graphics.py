@@ -345,7 +345,7 @@ class PostScriptLexer(RegexLexer):
             (rf'//?{valid_name}', Name.Variable),
 
             # Names
-            (valid_name, Name.Function),      # Anything else is executed
+            (valid_name, Name.Function.Call),  # Anything else is executed
 
             # These keywords taken from
             # <http://www.math.ubc.ca/~cass/graphics/manual/pdf/a1.pdf>

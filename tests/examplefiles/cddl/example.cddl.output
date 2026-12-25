@@ -41,7 +41,7 @@
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n  '        Text.Whitespace
-'pii'         Name.Class
+'pii'         Name.Class.Ref
 '\n'          Text.Whitespace
 
 '}'           Punctuation
@@ -83,7 +83,7 @@
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n  '        Text.Whitespace
-'identity'    Name.Class
+'identity'    Name.Class.Ref
 ','           Punctuation
 '\n  '        Text.Whitespace
 'employer'    Literal.String
@@ -102,7 +102,7 @@
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n  '        Text.Whitespace
-'identity'    Name.Class
+'identity'    Name.Class.Ref
 ','           Punctuation
 '\n  '        Text.Whitespace
 'leash-length' Literal.String
@@ -143,7 +143,7 @@
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
-'delivery'    Name.Class
+'delivery'    Name.Class.Ref
 ' '           Text.Whitespace
 '}'           Punctuation
 '\n\n'        Text.Whitespace
@@ -169,7 +169,7 @@
 'uint'        Name.Builtin
 ','           Punctuation
 ' '           Text.Whitespace
-'city'        Name.Class
+'city'        Name.Class.Ref
 ' '           Text.Whitespace
 '//'          Operator
 '\n'          Text.Whitespace
@@ -180,7 +180,7 @@
 'uint'        Name.Builtin
 ','           Punctuation
 ' '           Text.Whitespace
-'city'        Name.Class
+'city'        Name.Class.Ref
 ' '           Text.Whitespace
 '//'          Operator
 '\n'          Text.Whitespace
@@ -256,7 +256,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'bytefloat'   Name.Class
+'bytefloat'   Name.Class.Ref
 '\n'          Text.Whitespace
 
 'max-byte'    Name.Class
@@ -315,7 +315,7 @@
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
 '..'          Operator
-'max-byte'    Name.Class
+'max-byte'    Name.Class.Ref
 ' '           Text.Whitespace
 '; inclusive range' Comment.Single
 '\n'          Text.Whitespace
@@ -333,7 +333,7 @@
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
 '...'         Operator
-'first-non-byte' Name.Class
+'first-non-byte' Name.Class.Ref
 ' '           Text.Whitespace
 '; byte1 is equivalent to byte' Comment.Single
 '\n\n'        Text.Whitespace
@@ -364,11 +364,11 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'int-range'   Name.Class
+'int-range'   Name.Class.Ref
 ' '           Text.Whitespace
 '/'           Operator
 ' '           Text.Whitespace
-'float-range' Name.Class
+'float-range' Name.Class.Ref
 '\n\n'        Text.Whitespace
 
 'terminal-color' Name.Class
@@ -376,7 +376,7 @@
 '='           Operator
 ' '           Text.Whitespace
 '&'           Operator
-'basecolors'  Name.Class
+'basecolors'  Name.Class.Ref
 '\n'          Text.Whitespace
 
 'basecolors'  Name.Class
@@ -444,7 +444,7 @@
 '&'           Operator
 '('           Punctuation
 '\n  '        Text.Whitespace
-'basecolors'  Name.Class
+'basecolors'  Name.Class.Ref
 ','           Punctuation
 '\n  '        Text.Whitespace
 'orange'      Literal.String
@@ -488,7 +488,7 @@
 ' '           Text.Whitespace
 '#6.55799'    Keyword.Type
 '('           Punctuation
-'breakfast'   Name.Class
+'breakfast'   Name.Class.Ref
 ')'           Punctuation
 '   '         Text.Whitespace
 '; cbor-any is too general!' Comment.Single
@@ -498,11 +498,11 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'cereal'      Name.Class
+'cereal'      Name.Class.Ref
 ' '           Text.Whitespace
 '/'           Operator
 ' '           Text.Whitespace
-'porridge'    Name.Class
+'porridge'    Name.Class.Ref
 '\n'          Text.Whitespace
 
 'cereal'      Name.Class
@@ -522,10 +522,10 @@
 '#6.999'      Keyword.Type
 '('           Punctuation
 '['           Punctuation
-'liquid'      Name.Class
+'liquid'      Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
-'solid'       Name.Class
+'solid'       Name.Class.Ref
 ']'           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -534,11 +534,11 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'milk'        Name.Class
+'milk'        Name.Class.Ref
 ' '           Text.Whitespace
 '/'           Operator
 ' '           Text.Whitespace
-'water'       Name.Class
+'water'       Name.Class.Ref
 '\n'          Text.Whitespace
 
 'milk'        Name.Class
@@ -571,7 +571,7 @@
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
-'g'           Name.Class
+'g'           Name.Class.Ref
 ' '           Text.Whitespace
 '}'           Punctuation
 '\n\n'        Text.Whitespace
@@ -609,7 +609,7 @@
 'kitchen'     Literal.String
 ':'           Punctuation
 ' '           Text.Whitespace
-'size'        Name.Class
+'size'        Name.Class.Ref
 ','           Punctuation
 '\n  '        Text.Whitespace
 '*'           Operator
@@ -617,7 +617,7 @@
 'bedroom'     Literal.String
 ':'           Punctuation
 ' '           Text.Whitespace
-'size'        Name.Class
+'size'        Name.Class.Ref
 ','           Punctuation
 '\n'          Text.Whitespace
 
@@ -640,7 +640,7 @@
 '['           Punctuation
 '*'           Operator
 ' '           Text.Whitespace
-'person'      Name.Class
+'person'      Name.Class.Ref
 ']'           Punctuation
 '\n'          Text.Whitespace
 
@@ -653,7 +653,7 @@
 '*'           Operator
 '2'           Literal.Number
 ' '           Text.Whitespace
-'person'      Name.Class
+'person'      Name.Class.Ref
 ']'           Punctuation
 '\n'          Text.Whitespace
 
@@ -665,7 +665,7 @@
 '2'           Literal.Number
 '*'           Operator
 ' '           Text.Whitespace
-'person'      Name.Class
+'person'      Name.Class.Ref
 ']'           Punctuation
 '\n'          Text.Whitespace
 
@@ -708,7 +708,7 @@
 ' '           Text.Whitespace
 ':'           Punctuation
 ' '           Text.Whitespace
-'GpsCoordinates' Name.Class
+'GpsCoordinates' Name.Class.Ref
 ','           Punctuation
 '\n'          Text.Whitespace
 
@@ -853,7 +853,7 @@
 ' '           Text.Whitespace
 '=>'          Operator
 ' '           Text.Whitespace
-'equipment-tolerances' Name.Class
+'equipment-tolerances' Name.Class.Ref
 ','           Punctuation
 '\n'          Text.Whitespace
 
@@ -908,7 +908,7 @@
 'tstr'        Name.Builtin
 ','           Punctuation
 '\n  '        Text.Whitespace
-'NameComponents' Name.Class
+'NameComponents' Name.Class.Ref
 ','           Punctuation
 '\n  '        Text.Whitespace
 '?'           Operator
@@ -968,7 +968,7 @@
 ' '           Text.Whitespace
 '=>'          Operator
 ' '           Text.Whitespace
-'y'           Name.Class
+'y'           Name.Class.Ref
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1130,7 +1130,7 @@
 '['           Punctuation
 '\n  '        Text.Whitespace
 '~'           Operator
-'basic-header' Name.Class
+'basic-header' Name.Class.Ref
 ','           Punctuation
 '\n  '        Text.Whitespace
 'field3'      Literal.String
@@ -1155,7 +1155,7 @@
 '='           Operator
 ' '           Text.Whitespace
 '0xcafe.badp-9' Literal.Number.Hex
-'sdf'         Name.Class
+'sdf'         Name.Class.Ref
 '\n'          Text.Whitespace
 
 'hexfloat'    Name.Class
@@ -1173,14 +1173,14 @@
 '['           Punctuation
 '+'           Operator
 ' '           Text.Whitespace
-'label'       Name.Class
+'label'       Name.Class.Ref
 ']'           Punctuation
 ','           Punctuation
 ' '           Text.Whitespace
-'ip4'         Name.Class
+'ip4'         Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
-'ip6'         Name.Class
+'ip6'         Name.Class.Ref
 ']'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1276,7 +1276,7 @@
 ' '           Text.Whitespace
 '.bits'       Operator.Word
 ' '           Text.Whitespace
-'flags'       Name.Class
+'flags'       Name.Class.Ref
 '\n'          Text.Whitespace
 
 'flags'       Name.Class
@@ -1362,7 +1362,7 @@
 ' '           Text.Whitespace
 '.bits'       Operator.Word
 ' '           Text.Whitespace
-'rwx'         Name.Class
+'rwx'         Name.Class.Ref
 '\n'          Text.Whitespace
 
 'rwx'         Name.Class
@@ -1405,11 +1405,11 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'$message'    Name.Class
+'$message'    Name.Class.Ref
 ' '           Text.Whitespace
 '.within'     Operator.Word
 ' '           Text.Whitespace
-'message-structure' Name.Class
+'message-structure' Name.Class.Ref
 '\n'          Text.Whitespace
 
 'message-structure' Name.Class
@@ -1417,11 +1417,11 @@
 '='           Operator
 ' '           Text.Whitespace
 '['           Punctuation
-'message_type' Name.Class
+'message_type' Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
 '*'           Operator
-'message_option' Name.Class
+'message_option' Name.Class.Ref
 ']'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1560,7 +1560,7 @@
 ' '           Text.Whitespace
 '*'           Operator
 ' '           Text.Whitespace
-'$$tcp-option' Name.Class
+'$$tcp-option' Name.Class.Ref
 '}'           Punctuation
 '\n\n'        Text.Whitespace
 
@@ -1632,7 +1632,7 @@
 'tstr'        Name.Builtin
 ','           Punctuation
 '\n  '        Text.Whitespace
-'NameComponents' Name.Class
+'NameComponents' Name.Class.Ref
 ','           Punctuation
 '\n  '        Text.Whitespace
 '?'           Operator
@@ -1645,7 +1645,7 @@
 '\n  '        Text.Whitespace
 '*'           Operator
 ' '           Text.Whitespace
-'$$personaldata-extensions' Name.Class
+'$$personaldata-extensions' Name.Class.Ref
 '\n'          Text.Whitespace
 
 '}'           Punctuation
@@ -1724,7 +1724,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'message'     Name.Class
+'message'     Name.Class.Ref
 '<'           Punctuation
 '"reboot"'    Literal.String.Double
 ','           Punctuation
@@ -1734,7 +1734,7 @@
 ' '           Text.Whitespace
 '/'           Operator
 ' '           Text.Whitespace
-'message'     Name.Class
+'message'     Name.Class.Ref
 '<'           Punctuation
 '"sleep"'     Literal.String.Double
 ','           Punctuation
@@ -1747,10 +1747,10 @@
 
 'message'     Name.Class
 '<'           Punctuation
-'t'           Name.Class
+'t'           Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
-'v'           Name.Class
+'v'           Name.Class.Ref
 '>'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -1759,13 +1759,13 @@
 'type'        Literal.String
 ':'           Punctuation
 ' '           Text.Whitespace
-'t'           Name.Class
+'t'           Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
 'value'       Literal.String
 ':'           Punctuation
 ' '           Text.Whitespace
-'v'           Name.Class
+'v'           Name.Class.Ref
 '}'           Punctuation
 '\n\n'        Text.Whitespace
 
@@ -1774,7 +1774,7 @@
 '='           Operator
 ' '           Text.Whitespace
 '['           Punctuation
-'group1'      Name.Class
+'group1'      Name.Class.Ref
 ']'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1783,19 +1783,19 @@
 '='           Operator
 ' '           Text.Whitespace
 '('           Punctuation
-'a'           Name.Class
+'a'           Name.Class.Ref
 ' '           Text.Whitespace
 '/'           Operator
 ' '           Text.Whitespace
-'b'           Name.Class
+'b'           Name.Class.Ref
 ' '           Text.Whitespace
 '//'          Operator
 ' '           Text.Whitespace
-'c'           Name.Class
+'c'           Name.Class.Ref
 ' '           Text.Whitespace
 '/'           Operator
 ' '           Text.Whitespace
-'d'           Name.Class
+'d'           Name.Class.Ref
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1829,7 +1829,7 @@
 '='           Operator
 ' '           Text.Whitespace
 '{'           Punctuation
-'group2'      Name.Class
+'group2'      Name.Class.Ref
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1843,22 +1843,22 @@
 'ab'          Literal.String
 ':'           Punctuation
 ' '           Text.Whitespace
-'a'           Name.Class
+'a'           Name.Class.Ref
 ' '           Text.Whitespace
 '/'           Operator
 ' '           Text.Whitespace
-'b'           Name.Class
+'b'           Name.Class.Ref
 ' '           Text.Whitespace
 '//'          Operator
 ' '           Text.Whitespace
 'cd'          Literal.String
 ':'           Punctuation
 ' '           Text.Whitespace
-'c'           Name.Class
+'c'           Name.Class.Ref
 ' '           Text.Whitespace
 '/'           Operator
 ' '           Text.Whitespace
-'d'           Name.Class
+'d'           Name.Class.Ref
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1892,7 +1892,7 @@
 '='           Operator
 ' '           Text.Whitespace
 '['           Punctuation
-'group3'      Name.Class
+'group3'      Name.Class.Ref
 ']'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1903,15 +1903,15 @@
 '('           Punctuation
 '+'           Operator
 ' '           Text.Whitespace
-'a'           Name.Class
+'a'           Name.Class.Ref
 ' '           Text.Whitespace
 '/'           Operator
 ' '           Text.Whitespace
-'b'           Name.Class
+'b'           Name.Class.Ref
 ' '           Text.Whitespace
 '/'           Operator
 ' '           Text.Whitespace
-'c'           Name.Class
+'c'           Name.Class.Ref
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1939,7 +1939,7 @@
 '='           Operator
 ' '           Text.Whitespace
 '['           Punctuation
-'group4'      Name.Class
+'group4'      Name.Class.Ref
 ']'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1950,15 +1950,15 @@
 '('           Punctuation
 '+'           Operator
 ' '           Text.Whitespace
-'a'           Name.Class
+'a'           Name.Class.Ref
 ' '           Text.Whitespace
 '//'          Operator
 ' '           Text.Whitespace
-'b'           Name.Class
+'b'           Name.Class.Ref
 ' '           Text.Whitespace
 '/'           Operator
 ' '           Text.Whitespace
-'c'           Name.Class
+'c'           Name.Class.Ref
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1986,7 +1986,7 @@
 '='           Operator
 ' '           Text.Whitespace
 '['           Punctuation
-'group4a'     Name.Class
+'group4a'     Name.Class.Ref
 ']'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1998,17 +1998,17 @@
 '('           Punctuation
 '+'           Operator
 ' '           Text.Whitespace
-'a'           Name.Class
+'a'           Name.Class.Ref
 ')'           Punctuation
 ' '           Text.Whitespace
 '//'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
-'b'           Name.Class
+'b'           Name.Class.Ref
 ' '           Text.Whitespace
 '/'           Operator
 ' '           Text.Whitespace
-'c'           Name.Class
+'c'           Name.Class.Ref
 ')'           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace

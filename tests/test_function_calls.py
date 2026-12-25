@@ -337,3 +337,76 @@ def test_luau_type_definitions_and_references():
     assert (Name.Class.Ref, 'Parent') in tokens
     assert (Name.Variable, 'obj') in tokens
     assert (Name.Function, 'foo') in tokens
+
+
+def test_sas_macro_call():
+    tokens = list(lex('%macro foo(x); %mend; %foo(1);', get_lexer_by_name('sas')))
+    assert (Name.Function.Call, '%foo') in tokens
+    assert (Name.Builtin, '%macro') in tokens
+
+
+def test_postscript_executable_name():
+    tokens = list(lex('/foo { bar } def foo\n', get_lexer_by_name('postscript')))
+    assert (Name.Variable, '/foo') in tokens
+    assert (Name.Function.Call, 'foo') in tokens
+    assert (Name.Function.Call, 'bar') in tokens
+
+
+def test_wikitext_magic_variable_and_parser_function():
+    tokens = list(lex('{{PAGENAME}} {{#if:x|yes|no}}', get_lexer_by_name('wikitext')))
+    assert (Name.Builtin, 'PAGENAME') in tokens
+    assert (Name.Function.Call, '#if') in tokens
+
+
+def test_vyper_event_and_import_references():
+    source = ('event Transfer:\n    value: uint256\nlog Transfer(value=1)\n'
+              'from vyper.interfaces import ERC20\n')
+    tokens = list(lex(source, get_lexer_by_name('vyper')))
+    assert (Name.Class, 'Transfer') in tokens
+    assert (Name.Class.Ref, 'Transfer') in tokens
+    assert (Name.Namespace, 'vyper.interfaces') in tokens
+    assert (Name.Class.Ref, 'ERC20') in tokens
+
+
+def test_fantom_type_and_member_references():
+    source = 'class Child : Parent { Void foo() { obj.bar(); obj.field } }'
+    tokens = list(lex(source, get_lexer_by_name('fan')))
+    assert (Name.Class, 'Child') in tokens
+    assert (Name.Class.Ref, 'Parent') in tokens
+    assert (Name.Function, 'foo') in tokens
+    assert (Name.Function.Call, 'bar') in tokens
+    assert (Name.Attribute, 'field') in tokens
+
+
+def test_moonbit_implementation_type_references():
+    source = 'struct Child {}\nimpl Show for Child\n'
+    tokens = list(lex(source, get_lexer_by_name('moonbit')))
+    assert (Name.Class, 'Child') in tokens
+    assert (Name.Class.Ref, 'Show') in tokens
+    assert (Name.Class.Ref, 'Child') in tokens
+
+
+@pytest.mark.parametrize(('language', 'source'), [
+    ('bnf', '<term> ::= <factor>\n'),
+    ('abnf', 'term = factor\n'),
+    ('peg', 'term <- factor\n'),
+    ('cddl', 'term = factor\n'),
+])
+def test_grammar_rule_definitions_and_references(language, source):
+    tokens = list(lex(source, get_lexer_by_name(language)))
+    assert (Name.Class, 'term') in tokens
+    assert (Name.Class.Ref, 'factor') in tokens
+
+
+def test_capnp_type_definitions_and_references():
+    tokens = list(lex('struct Person { friends @0 :List(Person); }',
+                      get_lexer_by_name('capnp')))
+    assert (Name.Class, 'Person') in tokens
+    assert (Name.Class.Ref, 'Person') in tokens
+    assert (Name.Class.Ref, 'List') in tokens
+
+
+def test_cddl_generic_rule_definition():
+    tokens = list(lex('container<T> = [T]', get_lexer_by_name('cddl')))
+    assert (Name.Class, 'container') in tokens
+    assert (Name.Class.Ref, 'T') in tokens

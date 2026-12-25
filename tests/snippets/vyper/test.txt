@@ -8,7 +8,7 @@ struct Tessst:
 ---tokens---
 'log'         Keyword
 ' '           Text.Whitespace
-'Transfer'    Name.Class
+'Transfer'    Name.Class.Ref
 '\n\n'        Text.Whitespace
 
 'event'       Keyword
