@@ -2,37 +2,37 @@
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<string.h>'  Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<stdlib.h>'  Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<stdio.h>'   Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"codegen.h"' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"symboltable.h"' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"stringbuffer.h"' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -2152,25 +2152,25 @@
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"ruby.h"'    Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"util.h"'    Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"st.h"'      Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"node.h"'    Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -2197,7 +2197,7 @@
 
 '#'           Comment.Preproc
 'define ARY_DEFAULT_SIZE 16' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -2355,7 +2355,7 @@
 
 '#'           Comment.Preproc
 'define ARY_TMPLOCK  FL_USER1' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -3127,35 +3127,35 @@
 
 '#'           Comment.Preproc
 'ifdef HAVE_STDARG_PROTOTYPES' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<stdarg.h>'  Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define va_init_list(a,b) va_start(a,b)' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'else'        Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<varargs.h>' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define va_init_list(a,b) va_start(a)' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -3164,7 +3164,7 @@
 
 '#'           Comment.Preproc
 'ifdef HAVE_STDARG_PROTOTYPES' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 'rb_ary_new3' Name
 '('           Punctuation
@@ -3181,7 +3181,7 @@
 
 '#'           Comment.Preproc
 'else'        Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 'rb_ary_new3' Name
 '('           Punctuation
@@ -3205,7 +3205,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '{'           Punctuation
 '\n'          Text.Whitespace
@@ -3478,7 +3478,7 @@
 
 '#'           Comment.Preproc
 'ifdef HAVE_STDARG_PROTOTYPES' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 'rb_values_new' Name
 '('           Punctuation
@@ -3495,7 +3495,7 @@
 
 '#'           Comment.Preproc
 'else'        Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 'rb_values_new' Name
 '('           Punctuation
@@ -3519,7 +3519,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '{'           Punctuation
 '\n'          Text.Whitespace

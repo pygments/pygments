@@ -181,7 +181,7 @@
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<vector>'    Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '%'           Operator
 '}'           Punctuation
@@ -512,7 +512,7 @@
 
 '#'           Comment.Preproc
 'ifdef %swig_vector_methods' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '    '        Text.Whitespace
 '// Add swig/language extra methods\n' Comment.Single
@@ -537,7 +537,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '  '          Text.Whitespace
 '\n'          Text.Whitespace
@@ -868,7 +868,7 @@
 
 '#'           Comment.Preproc
 'ifdef %swig_vector_methods_val' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '    '        Text.Whitespace
 '// Add swig/language extra methods\n' Comment.Single
@@ -894,7 +894,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -1233,7 +1233,7 @@
 
 '#'           Comment.Preproc
 'ifdef %swig_vector_methods_val' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '    '        Text.Whitespace
 '// Add swig/language extra methods\n' Comment.Single
@@ -1261,7 +1261,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -1570,7 +1570,7 @@
 
 '#'           Comment.Preproc
 'ifdef %swig_vector_methods_val' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '    '        Text.Whitespace
 '// Add swig/language extra methods\n' Comment.Single
@@ -1595,7 +1595,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -1611,7 +1611,7 @@
 
 '#'           Comment.Preproc
 'if defined(SWIG_STD_MODERN_STL) && !defined(SWIG_STD_NOMODERN_STL) ' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '    '        Text.Whitespace
 'void'        Keyword.Type
@@ -1624,7 +1624,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 

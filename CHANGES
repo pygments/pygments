@@ -133,6 +133,9 @@ Version 2.22.0
   * C, C++: A comment in a function parameter list, such as ``// )``, no longer
     ends the parameter list, so that the text of the comment is not lexed as
     code (#1139, #3667)
+  * C, C++ and the other lexers of the C family: Lex the newline that ends a
+    preprocessor directive as whitespace and not as part of the directive
+    (#2284, #3720)
   * Crystal, Terraform: Don't duplicate the body of an unterminated heredoc;
     Terraform: Keep the whitespace between ``<<`` and the heredoc delimiter
     (#3316)
