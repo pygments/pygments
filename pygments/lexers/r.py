@@ -37,10 +37,13 @@ class RConsoleLexer(Lexer):
 
         current_code_block = ''
         insertions = []
+        code_block_start = 0
 
         for match in line_re.finditer(text):
             line = match.group()
             if line.startswith('>') or line.startswith('+'):
+                if not insertions:
+                    code_block_start = match.start()
                 # Colorize the prompt as such,
                 # then put rest of line into current_code_block
                 insertions.append((len(current_code_block),
@@ -51,8 +54,9 @@ class RConsoleLexer(Lexer):
                 # If we have stored prompt lines, need to process them first.
                 if current_code_block:
                     # Weave together the prompts and highlight code.
-                    yield from do_insertions(
-                        insertions, slexer.get_tokens_unprocessed(current_code_block))
+                    for index, token, value in do_insertions(
+                            insertions, slexer.get_tokens_unprocessed(current_code_block)):
+                        yield code_block_start + index, token, value
                     # Reset vars for next code block.
                     current_code_block = ''
                     insertions = []
@@ -63,8 +67,9 @@ class RConsoleLexer(Lexer):
         # process the last code block. This is neither elegant nor DRY so
         # should be changed.
         if current_code_block:
-            yield from do_insertions(
-                insertions, slexer.get_tokens_unprocessed(current_code_block))
+            for index, token, value in do_insertions(
+                    insertions, slexer.get_tokens_unprocessed(current_code_block)):
+                yield code_block_start + index, token, value
 
 
 class SLexer(RegexLexer):
