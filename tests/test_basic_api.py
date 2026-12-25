@@ -40,7 +40,7 @@ def test_lexer_instantiate_all(name):
 
 major, minor, micro = (int(x) for x in __version__.split("."))
 
-@pytest.mark.parametrize('cls', lexers._iter_lexerclasses(plugins=False))
+@pytest.mark.parametrize('cls', tuple(lexers._iter_lexerclasses(plugins=False)))
 def test_lexer_classes(cls):
     # test that every lexer class has the correct public API
     assert isinstance(cls.name, str)
@@ -122,7 +122,7 @@ def test_lexer_metadata_uniqueness():
             ), f"Mimetype {mimetype} is not unique: {mimetype_index[mimetype]}"
 
 
-@pytest.mark.parametrize("cls", lexers._iter_lexerclasses(plugins=False))
+@pytest.mark.parametrize("cls", tuple(lexers._iter_lexerclasses(plugins=False)))
 def test_random_input(cls):
     inst = cls()
     try:
@@ -139,7 +139,7 @@ def test_random_input(cls):
     assert txt == test_content, f"{cls.name} lexer roundtrip failed: {test_content!r} != {txt!r}"
 
 
-@pytest.mark.parametrize('cls', lexers._iter_lexerclasses(plugins=False))
+@pytest.mark.parametrize('cls', tuple(lexers._iter_lexerclasses(plugins=False)))
 def test_lexer_options(cls):
     if cls.__name__ == 'RawTokenLexer':
         # this one is special
