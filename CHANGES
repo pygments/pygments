@@ -290,6 +290,9 @@ Version 2.22.0
   * VB.NET: Recognize hexadecimal and octal literals (``&HFF``, ``&O77``)
     instead of lexing the ``&`` as an operator, and add binary literals
     (``&B101``), all with digit separators (#3446)
+  * VB.NET: Lex interpolated strings (``$"... {x} ..."``) with the
+    expressions in them as code, and ``?`` of nullable types and of ``?.`` as
+    punctuation (#3690)
   * VHDL: Add the VHDL-2019 keywords ``view`` and ``private`` (#3104, #3235,
     reported by Paebbels)
   * VimL: Add the aliases ``vimscript`` and ``viml`` (#3193)
