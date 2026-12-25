@@ -18,7 +18,7 @@ from pygments import highlight
 from pygments.cmdline import main
 from pygments.formatters import LatexFormatter
 from pygments.formatters.latex import LatexEmbeddedLexer
-from pygments.lexers import JavaLexer, PythonLexer, PythonConsoleLexer
+from pygments.lexers import CppLexer, JavaLexer, PythonLexer, PythonConsoleLexer
 from pygments.token import Token
 
 TESTDIR = path.dirname(path.abspath(__file__))
@@ -191,6 +191,12 @@ def test_embedded_lexer_inherits_options():
 
     # An option passed explicitly to the wrapper still takes precedence.
     assert LatexEmbeddedLexer('|', '|', inner, stripnl=True).stripnl is True
+
+
+def test_texcomments_escapes_preprocessor_tokens():
+    out = highlight('#include <type_traits>\n', CppLexer(),
+                    LatexFormatter(texcomments=True))
+    assert r'\PYZlt{}type\PYZus{}traits\PYZgt{}' in out
 
 
 def test_docclassoptions(tmp_path):

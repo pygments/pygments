@@ -370,7 +370,14 @@ class LatexFormatter(Formatter):
             outfile.write(']\n')
 
         for ttype, value in tokensource:
-            if ttype in Token.Comment:
+            # Preprocessor directives and file names are not comments, so
+            # LaTeX special characters in them still need escaping.
+            is_comment = (
+                ttype in Token.Comment
+                and ttype not in Token.Comment.Preproc
+                and ttype not in Token.Comment.PreprocFile
+            )
+            if is_comment:
                 if self.texcomments:
                     # Try to guess comment starting lexeme and escape it ...
                     start = value[0:1]
