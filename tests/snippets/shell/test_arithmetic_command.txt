@@ -1,0 +1,319 @@
+---input---
+for ((i=1; i<1<<n; i++)); do
+  echo $i
+done
+while((n<<=1)); do break; done
+(( flags |= 1 << n ))
+if (( a << b )); then
+  ((x=1<<y))
+fi
+(( (a + (b)) << 2 ))
+(( $(nproc) << ${shift} ))
+((cd a; ls) | cat <<EOF
+text
+EOF
+)
+( (cat <<EOF
+text
+EOF
+) )
+diff <((cat <<EOF
+text
+EOF
+)) a
+[[ $a =~ b((c|d)) ]]
+[[ $a =~ ((b#c|d!?e)) ]]
+((echo "))"; echo a#b) | cat)
+echo $((ls) && ((a < 3)))
+[[ (( -n $a # don't (skip)
+  && -n $b )) ]]
+echo 1 # after
+
+---tokens---
+'for'         Keyword
+' '           Text.Whitespace
+'(('          Keyword
+'i'           Name.Variable
+'='           Operator
+'1'           Literal.Number
+';'           Punctuation
+' '           Text.Whitespace
+'i'           Name.Variable
+'<'           Operator
+'1'           Literal.Number
+'<<'          Operator
+'n'           Name.Variable
+';'           Punctuation
+' '           Text.Whitespace
+'i'           Name.Variable
+'+'           Operator
+'+'           Operator
+'))'          Keyword
+';'           Punctuation
+' '           Text.Whitespace
+'do'          Keyword
+'\n  '        Text.Whitespace
+'echo'        Name.Builtin
+' '           Text.Whitespace
+'$i'          Name.Variable
+'\n'          Text.Whitespace
+
+'done'        Keyword
+'\n'          Text.Whitespace
+
+'while'       Keyword
+'(('          Keyword
+'n'           Name.Variable
+'<<'          Operator
+'='           Operator
+'1'           Literal.Number
+'))'          Keyword
+';'           Punctuation
+' '           Text.Whitespace
+'do'          Keyword
+' '           Text.Whitespace
+'break'       Keyword
+';'           Punctuation
+' '           Text.Whitespace
+'done'        Keyword
+'\n'          Text.Whitespace
+
+'(('          Keyword
+' '           Text.Whitespace
+'flags'       Name.Variable
+' '           Text.Whitespace
+'|'           Operator
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number
+' '           Text.Whitespace
+'<<'          Operator
+' '           Text.Whitespace
+'n'           Name.Variable
+' '           Text.Whitespace
+'))'          Keyword
+'\n'          Text.Whitespace
+
+'if'          Keyword
+' '           Text.Whitespace
+'(('          Keyword
+' '           Text.Whitespace
+'a'           Name.Variable
+' '           Text.Whitespace
+'<<'          Operator
+' '           Text.Whitespace
+'b'           Name.Variable
+' '           Text.Whitespace
+'))'          Keyword
+';'           Punctuation
+' '           Text.Whitespace
+'then'        Keyword
+'\n  '        Text.Whitespace
+'(('          Keyword
+'x'           Name.Variable
+'='           Operator
+'1'           Literal.Number
+'<<'          Operator
+'y'           Name.Variable
+'))'          Keyword
+'\n'          Text.Whitespace
+
+'fi'          Keyword
+'\n'          Text.Whitespace
+
+'(('          Keyword
+' '           Text.Whitespace
+'('           Operator
+'a'           Name.Variable
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'('           Operator
+'b'           Name.Variable
+')'           Operator
+')'           Operator
+' '           Text.Whitespace
+'<<'          Operator
+' '           Text.Whitespace
+'2'           Literal.Number
+' '           Text.Whitespace
+'))'          Keyword
+'\n'          Text.Whitespace
+
+'(('          Keyword
+' '           Text.Whitespace
+'$('          Keyword
+'nproc'       Text
+')'           Keyword
+' '           Text.Whitespace
+'<<'          Operator
+' '           Text.Whitespace
+'${'          Literal.String.Interpol
+'shift'       Name.Variable
+'}'           Literal.String.Interpol
+' '           Text.Whitespace
+'))'          Keyword
+'\n'          Text.Whitespace
+
+'('           Operator
+'('           Operator
+'cd'          Name.Builtin
+' '           Text.Whitespace
+'a'           Text
+';'           Punctuation
+' '           Text.Whitespace
+'ls'          Text
+')'           Operator
+' '           Text.Whitespace
+'|'           Punctuation
+' '           Text.Whitespace
+'cat'         Text
+' '           Text.Whitespace
+'<<EOF\ntext\nEOF' Literal.String
+'\n'          Text.Whitespace
+
+')'           Operator
+'\n'          Text.Whitespace
+
+'('           Operator
+' '           Text.Whitespace
+'('           Operator
+'cat'         Text
+' '           Text.Whitespace
+'<<EOF\ntext\nEOF' Literal.String
+'\n'          Text.Whitespace
+
+')'           Operator
+' '           Text.Whitespace
+')'           Operator
+'\n'          Text.Whitespace
+
+'diff'        Text
+' '           Text.Whitespace
+'<'           Text
+'('           Operator
+'('           Operator
+'cat'         Text
+' '           Text.Whitespace
+'<<EOF\ntext\nEOF' Literal.String
+'\n'          Text.Whitespace
+
+')'           Operator
+')'           Operator
+' '           Text.Whitespace
+'a'           Text
+'\n'          Text.Whitespace
+
+'['           Operator
+'['           Operator
+' '           Text.Whitespace
+'$a'          Name.Variable
+' '           Text.Whitespace
+'='           Operator
+'~'           Text
+' '           Text.Whitespace
+'b'           Text
+'('           Operator
+'('           Operator
+'c'           Text
+'|'           Punctuation
+'d'           Text
+')'           Operator
+')'           Operator
+' '           Text.Whitespace
+']'           Operator
+']'           Operator
+'\n'          Text.Whitespace
+
+'['           Operator
+'['           Operator
+' '           Text.Whitespace
+'$a'          Name.Variable
+' '           Text.Whitespace
+'='           Operator
+'~'           Text
+' '           Text.Whitespace
+'(('          Keyword
+'b'           Name.Variable
+'#'           Operator
+'c'           Name.Variable
+'|'           Operator
+'d'           Name.Variable
+'!'           Operator
+'?e'          Text
+'))'          Keyword
+' '           Text.Whitespace
+']'           Operator
+']'           Operator
+'\n'          Text.Whitespace
+
+'(('          Keyword
+'echo'        Name.Variable
+' '           Text.Whitespace
+'"))"'        Literal.String.Double
+';'           Punctuation
+' '           Text.Whitespace
+'echo'        Name.Variable
+' '           Text.Whitespace
+'a'           Name.Variable
+'#'           Operator
+'b'           Name.Variable
+')'           Operator
+' '           Text.Whitespace
+'|'           Punctuation
+' '           Text.Whitespace
+'cat'         Text
+')'           Operator
+'\n'          Text.Whitespace
+
+'echo'        Name.Builtin
+' '           Text.Whitespace
+'$(('         Keyword
+'ls'          Name.Variable
+')'           Operator
+' '           Text.Whitespace
+'&'           Operator
+'&'           Operator
+' '           Text.Whitespace
+'('           Operator
+'('           Operator
+'a'           Name.Variable
+' '           Text.Whitespace
+'<'           Operator
+' '           Text.Whitespace
+'3'           Literal.Number
+'))'          Keyword
+')'           Operator
+'\n'          Text.Whitespace
+
+'['           Operator
+'['           Operator
+' '           Text.Whitespace
+'(('          Keyword
+' '           Text.Whitespace
+'-'           Operator
+'n'           Name.Variable
+' '           Text.Whitespace
+'$a'          Name.Variable
+' '           Text.Whitespace
+"# don't (skip)" Comment.Single
+'\n  '        Text.Whitespace
+'&'           Operator
+'&'           Operator
+' '           Text.Whitespace
+'-'           Operator
+'n'           Name.Variable
+' '           Text.Whitespace
+'$b'          Name.Variable
+' '           Text.Whitespace
+'))'          Keyword
+' '           Text.Whitespace
+']'           Operator
+']'           Operator
+'\n'          Text.Whitespace
+
+'echo'        Name.Builtin
+' '           Text.Whitespace
+'1'           Literal.Number
+' '           Text.Whitespace
+'# after\n'   Comment.Single
