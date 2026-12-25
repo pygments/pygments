@@ -127,7 +127,7 @@ class JavascriptLexer(RegexLexer):
             (r"'(?=(?:[^'\\\n]|\\.)*')", String.Single, 'string-single'),
             (r'`', String.Backtick, 'interp'),
             # private identifier
-            (r'#[a-zA-Z_]\w*', Name),
+            (r'#' + JS_IDENT, Name),
         ],
         # a string does not continue after an unescaped newline
         'string-double': [
@@ -199,8 +199,6 @@ class TypeScriptLexer(JavascriptLexer):
             # Match stuff like: Decorators
             (r'@' + JS_IDENT, Keyword.Declaration),
             inherit,
-            # private identifier
-            (r'#[a-zA-Z_]\w*', Name),
         ],
         'object-key': [
             include('commentsandwhitespace'),

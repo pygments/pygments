@@ -263,6 +263,9 @@ Version 2.22.0
     literal at its own ``}``, and not at the first one, so that an object such
     as ``${format({id: 1}).trim()}`` is part of the expression; a ``}`` in a
     string, a comment or a regex in it does not end it either (#3584)
+  * JavaScript, TypeScript, JSX: Lex private names with a ``$`` or with
+    non-ASCII letters, such as ``#$count``, ``#π`` and ``#total$``, as one
+    name; the ``#`` of the first two was an error (#3610)
   * JavaScript, TypeScript, JSX, QML, Objective-J, Awk: Lex a ``/`` after ``++``
     or ``--``, as in ``i++ / 2``, as the division operator, not as the start of
     a regular expression
