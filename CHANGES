@@ -374,6 +374,8 @@ Version 2.22.0
     interpolation (#3697)
   * Python Traceback, Python console: Fix an endless loop on a ``File`` line
     with other text after the line number than ``, in <name>`` (#3695)
+  * Batch: Fix exponential running time on an unterminated ``'`` or `` ` ``
+    string of ``for /f`` with many ``%%`` or variables (#3696)
 
 - Other fixed bugs:
 

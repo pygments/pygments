@@ -538,9 +538,14 @@ class BatchLexer(RegexLexer):
              bygroups(String.Double, using(this, state='string'), Text,
                       Punctuation)),
             (r'"', String.Double, ('#pop', 'for2', 'string')),
-            (rf"('(?:%%|{_variable}|[\w\W])*?')([{_nlws}]*)(\))",
+            # Every part of the string must match in only one way, otherwise an
+            # unterminated string backtracks exponentially. The second
+            # alternative is for strings with an unbalanced ``%``.
+            (rf"('(?:%%|{_variable}|(?!%%|{_variable})[\w\W])*?'|"
+             rf"'[\w\W]*?')([{_nlws}]*)(\))",
              bygroups(using(this, state='sqstring'), Text, Punctuation)),
-            (rf'(`(?:%%|{_variable}|[\w\W])*?`)([{_nlws}]*)(\))',
+            (rf'(`(?:%%|{_variable}|(?!%%|{_variable})[\w\W])*?`|'
+             rf'`[\w\W]*?`)([{_nlws}]*)(\))',
              bygroups(using(this, state='bqstring'), Text, Punctuation)),
             include('for2')
         ],
