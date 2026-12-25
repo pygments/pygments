@@ -1654,7 +1654,8 @@ class JasminLexer(RegexLexer):
              rf'synchronized|synthetic|transient|varargs|volatile){_break}',
              Keyword.Reserved),
             (rf'\.catch{_break}', Keyword.Reserved, 'caught-exception'),
-            (r'(\.class|\.implements|\.inner|\.super|inner|invisible|'
+            (rf'\.class{_break}', Keyword.Reserved, 'class/definition'),
+            (r'(\.implements|\.inner|\.super|inner|invisible|'
              rf'invisibleparam|outer|visible|visibleparam){_break}',
              Keyword.Reserved, 'class/convert-dots'),
             (rf'\.field{_break}', Keyword.Reserved,
@@ -1759,7 +1760,7 @@ class JasminLexer(RegexLexer):
             (rf'all{_break}', Keyword, '#pop'),
             include('exception')
         ],
-        'class/convert-dots': [
+        'class/definition': [
             include('default'),
             (rf'(L)((?:{_unqualified_name}[/.])*)({_name})(;)',
              bygroups(Keyword.Type, Name.Namespace, Name.Class, Punctuation),
@@ -1767,20 +1768,28 @@ class JasminLexer(RegexLexer):
             (rf'((?:{_unqualified_name}[/.])*)({_name})',
              bygroups(Name.Namespace, Name.Class), '#pop')
         ],
+        'class/convert-dots': [
+            include('default'),
+            (rf'(L)((?:{_unqualified_name}[/.])*)({_name})(;)',
+             bygroups(Keyword.Type, Name.Namespace.Ref, Name.Class.Ref, Punctuation),
+             '#pop'),
+            (rf'((?:{_unqualified_name}[/.])*)({_name})',
+             bygroups(Name.Namespace.Ref, Name.Class.Ref), '#pop')
+        ],
         'class/no-dots': [
             include('default'),
             (r'\[+', Punctuation, ('#pop', 'descriptor/no-dots')),
             (rf'(L)((?:{_unqualified_name}/)*)({_name})(;)',
-             bygroups(Keyword.Type, Name.Namespace, Name.Class, Punctuation),
+             bygroups(Keyword.Type, Name.Namespace.Ref, Name.Class.Ref, Punctuation),
              '#pop'),
             (rf'((?:{_unqualified_name}/)*)({_name})',
-             bygroups(Name.Namespace, Name.Class), '#pop')
+             bygroups(Name.Namespace.Ref, Name.Class.Ref), '#pop')
         ],
         'descriptor/convert-dots': [
             include('default'),
             (r'\[+', Punctuation),
             (rf'(L)((?:{_unqualified_name}[/.])*)({_name}?)(;)',
-             bygroups(Keyword.Type, Name.Namespace, Name.Class, Punctuation),
+             bygroups(Keyword.Type, Name.Namespace.Ref, Name.Class.Ref, Punctuation),
              '#pop'),
             (rf'[^{_separator}\[)L]+', Keyword.Type, '#pop'),
             # an 'L' that does not start a class name; 'descriptors/convert-dots'
@@ -1792,7 +1801,7 @@ class JasminLexer(RegexLexer):
             include('default'),
             (r'\[+', Punctuation),
             (rf'(L)((?:{_unqualified_name}/)*)({_name})(;)',
-             bygroups(Keyword.Type, Name.Namespace, Name.Class, Punctuation),
+             bygroups(Keyword.Type, Name.Namespace.Ref, Name.Class.Ref, Punctuation),
              '#pop'),
             (rf'[^{_separator}\[)L]+', Keyword.Type, '#pop'),
             default('#pop')
@@ -1817,13 +1826,13 @@ class JasminLexer(RegexLexer):
             (rf'static{_break}', Keyword.Reserved, ('#pop', 'static')),
             include('default'),
             (rf'((?:{_unqualified_name}[/.](?=[^{_separator}]*[/.]))*)({_unqualified_name}[/.])?({_name})',
-             bygroups(Name.Namespace, Name.Class, Name.Variable.Instance),
+             bygroups(Name.Namespace.Ref, Name.Class.Ref, Name.Variable.Instance),
              '#pop')
         ],
         'invocation': [
             include('default'),
             (rf'((?:{_unqualified_name}[/.](?=[^{_separator}(]*[/.]))*)({_unqualified_name}[/.])?({_name})(\()',
-             bygroups(Name.Namespace, Name.Class, Name.Function, Punctuation),
+             bygroups(Name.Namespace.Ref, Name.Class.Ref, Name.Function.Call, Punctuation),
              ('#pop', 'descriptor/convert-dots', 'descriptors/convert-dots',
               'descriptor/convert-dots'))
         ],
@@ -1844,7 +1853,7 @@ class JasminLexer(RegexLexer):
         'static': [
             include('default'),
             (rf'((?:{_unqualified_name}[/.](?=[^{_separator}]*[/.]))*)({_unqualified_name}[/.])?({_name})',
-             bygroups(Name.Namespace, Name.Class, Name.Variable.Class), '#pop')
+             bygroups(Name.Namespace.Ref, Name.Class.Ref, Name.Variable.Class), '#pop')
         ],
         'table': [
             (r'\n+', Whitespace),

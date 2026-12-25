@@ -5,7 +5,7 @@ from pygments.formatters import HtmlFormatter
 from pygments.lexers import get_lexer_by_name
 from pygments.styles import get_style_by_name
 from pygments.style import Style
-from pygments.token import Name
+from pygments.token import Keyword, Name
 import pytest
 
 
@@ -435,3 +435,44 @@ def test_swift_extension_refers_to_existing_type():
     tokens = list(lex('class Child {}\nextension Child {}\n', get_lexer_by_name('swift')))
     assert (Name.Class, 'Child') in tokens
     assert (Name.Class.Ref, 'Child') in tokens
+
+
+def test_mumps_function_calls_and_routine_reference():
+    tokens = list(lex('FOO(X) WRITE $LENGTH(X),$$BAR^ROUTINE(X)\n',
+                      get_lexer_by_name('mumps')))
+    assert (Name.Function, 'FOO') in tokens
+    assert (Name.Function.Call, '$LENGTH') in tokens
+    assert (Name.Function.Call, 'BAR') in tokens
+    assert (Name.Namespace.Ref, 'ROUTINE') in tokens
+
+
+def test_moonscript_class_definition_and_reference():
+    tokens = list(lex('class Child extends Parent\n  foo: => Parent()\n',
+                      get_lexer_by_name('moonscript')))
+    assert (Name.Class, 'Child') in tokens
+    assert (Name.Class.Ref, 'Parent') in tokens
+
+
+def test_jasmin_definitions_and_references():
+    source = ('.class public example/Child\n.super example/Parent\n'
+              '.method public foo()V\n invokestatic example/Helper/bar()V\n.end method\n')
+    tokens = list(lex(source, get_lexer_by_name('jasmin')))
+    assert (Name.Class, 'Child') in tokens
+    assert (Name.Class.Ref, 'Parent') in tokens
+    assert (Name.Function, 'foo') in tokens
+    assert (Name.Function.Call, 'bar') in tokens
+
+
+def test_lsl_state_definitions_and_transition():
+    source = 'state idle { state_entry() { llSay(0, "x"); state active; } }\nstate active {}'
+    tokens = list(lex(source, get_lexer_by_name('lsl')))
+    assert (Name.Class, 'idle') in tokens
+    assert (Name.Class, 'active') in tokens
+    assert (Name.Class.Ref, 'active') in tokens
+    assert (Name.Builtin, 'llSay') in tokens
+
+
+def test_tsql_builtin_types_and_functions():
+    tokens = list(lex('DECLARE @x INT; SELECT ABS(@x);', get_lexer_by_name('tsql')))
+    assert (Keyword.Type, 'INT') in tokens
+    assert (Name.Builtin, 'ABS') in tokens
