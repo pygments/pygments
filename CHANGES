@@ -220,6 +220,10 @@ Version 2.22.0
     (#1041, #3652, reported by bhreinb)
   * Gnuplot: Lex nested parentheses in the condition of an ``if``, and blocks
     in braces (#1552, #3676, reported by alexander-novo)
+  * Go: Lex hexadecimal floating-point literals such as ``0x1p-2`` and
+    ``0x1.8p1`` as one number, accept ``_`` between the digits of decimal
+    floats (``1_000.5``), and accept the ``i`` of imaginary literals after
+    every kind of number (``1e3i``, ``0b101i``, ``0o17i``, ``0xFFi``) (#3586)
   * GraphQL: Lex type system definitions (schemas, types, interfaces, unions,
     enums, inputs, scalars and directive definitions) and block strings, and
     do not lex the start of a float such as ``123.5`` as an integer
