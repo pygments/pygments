@@ -166,6 +166,8 @@ Version 2.22.0
   * C, C++ and the other lexers of the C family: Lex the newline that ends a
     preprocessor directive as whitespace and not as part of the directive
     (#2284, #3720)
+  * C++: Highlight the first method after an access specifier such as
+    ``public:`` as a function; it was a plain name (#791, #3632)
   * C#: Lex the ``#nullable`` directive as a preprocessor directive, and not
     as an error (#3724)
   * ca65: Fix detection of ca65 assembly in ``*.s`` files; the analyser took a
