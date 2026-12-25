@@ -13,7 +13,8 @@ import pytest
 
 from pygments.lexers.sql import PlPgsqlLexer
 from pygments.formatters import TerminalFormatter, Terminal256Formatter, \
-    TerminalTrueColorFormatter, HtmlFormatter, LatexFormatter
+    TerminalTrueColorFormatter, HtmlFormatter, LatexFormatter, \
+    IRCFormatter, GroffFormatter
 
 from pygments.style import Style
 from pygments.token import Token
@@ -127,3 +128,17 @@ def test_colors_without_rgb_value_are_ignored(formatter):
     assert '38;' not in out
     assert '48;' not in out
     assert '\x1b[01m' in out  # the bold of the keywords is kept
+
+
+@pytest.mark.parametrize('formatter', [TerminalFormatter,
+                                       Terminal256Formatter,
+                                       IRCFormatter,
+                                       GroffFormatter])
+def test_lineno_formatter_reuse(formatter):
+    """Reusing a formatter must restart line numbers at 1."""
+    fmt = formatter(linenos=True)
+    code = 'x = 1\ny = 2\n'
+    first = highlight(code, Python3Lexer(), fmt)
+    second = highlight(code, Python3Lexer(), fmt)
+    assert second == first
+    assert '0001' in second or '   1' in second
