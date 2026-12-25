@@ -89,6 +89,7 @@ class LightbulbStyle(Style):
         Name.Entity: COLORS['cyan_1'],
         Name.Exception: COLORS['blue_1'],
         Name.Function: COLORS['yellow_1'],
+        Name.Function.Call: 'noinherit #d4d2c8',
         Name.Function.Magic: COLORS['yellow_1'],
         Name.Other: COLORS['white'],
         Name.Property: COLORS['yellow_1'],

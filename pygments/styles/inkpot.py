@@ -47,6 +47,7 @@ class InkPotStyle(Style):
         Name.Decorator:            "#409090",
         Name.Exception:            "#ff0000",
         Name.Function:             "#c080d0",
+        Name.Function.Call: 'noinherit #cfbfad',
         Name.Label:                "#808bed",
         Name.Namespace:            "#ff0000",
         Name.Variable:             "#cfbfad",

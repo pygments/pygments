@@ -55,6 +55,7 @@ class SrceryStyle(Style):
         Name.Constant:      '#FF5C8F',         # bright_magenta (Constant)
         Name.Class:         'italic #68A8E4',  # bright_blue (Type)
         Name.Function:      '#FBB829',         # yellow (Function)
+        Name.Function.Call: 'noinherit #FCE8C3',
         Name.Namespace:     '#0AAEB3',         # cyan (Structure)
         Name.Exception:     '#EF2F27',         # red (Exception)
         Name.Tag:           '#68A8E4',         # bright_blue

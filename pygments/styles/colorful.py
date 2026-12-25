@@ -38,6 +38,7 @@ class ColorfulStyle(Style):
 
         Name.Builtin:              "#007020",
         Name.Function:             "bold #06B",
+        Name.Function.Call: 'nobold',
         Name.Class:                "bold #B06",
         Name.Namespace:            "bold #0e84b5",
         Name.Exception:            "bold #F00",

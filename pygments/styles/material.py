@@ -69,6 +69,7 @@ class MaterialStyle(Style):
         Name.Entity:                   cyan,
         Name.Exception:                yellow,
         Name.Function:                 blue,
+        Name.Function.Call: 'noinherit #EEFFFF',
         Name.Function.Magic:           blue,
         Name.Label:                    blue,
         Name.Property:                 yellow,

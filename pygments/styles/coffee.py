@@ -59,6 +59,7 @@ class CoffeeStyle(Style):
         Name.Entity: "#ddd0c0",
         Name.Exception: "#877575",
         Name.Function: "#fdd0c0",
+        Name.Function.Call: 'noinherit #ddd0c0',
         Name.Function.Magic: "#fdd0c0",
         Name.Other: "#ddd0c0",
         Name.Property: "#dfaf87",

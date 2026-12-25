@@ -41,6 +41,7 @@ class TracStyle(Style):
 
         Name.Builtin:           '#999999',
         Name.Function:          'bold #990000',
+        Name.Function.Call: 'nobold',
         Name.Class:             'bold #445588',
         Name.Exception:         'bold #990000',
         Name.Namespace:         '#555555',

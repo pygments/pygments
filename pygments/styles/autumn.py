@@ -36,6 +36,7 @@ class AutumnStyle(Style):
 
         Name.Builtin:               '#00aaaa',
         Name.Function:              '#00aa00',
+        Name.Function.Call: 'noinherit',
         Name.Class:                 'underline #00aa00',
         Name.Namespace:             'underline #00aaaa',
         Name.Variable:              '#aa0000',

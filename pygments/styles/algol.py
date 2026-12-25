@@ -54,6 +54,7 @@ class AlgolStyle(Style):
         Name.Namespace:            "bold italic #666",
         Name.Class:                "bold italic #666",
         Name.Function:             "bold italic #666",
+        Name.Function.Call: 'nobold noitalic',
         Name.Variable:             "bold italic #666",
         Name.Constant:             "bold italic #666",
 

@@ -63,6 +63,7 @@ class MonokaiStyle(Style):
         Name.Entity:               "",        # class: 'ni'
         Name.Exception:            "#a6e22e", # class: 'ne'
         Name.Function:             "#a6e22e", # class: 'nf'
+        Name.Function.Call: 'noinherit #f8f8f2',
         Name.Property:             "",        # class: 'py'
         Name.Label:                "",        # class: 'nl'
         Name.Namespace:            "",        # class: 'nn' - to be revised

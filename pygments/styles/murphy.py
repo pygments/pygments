@@ -37,6 +37,7 @@ class MurphyStyle(Style):
 
         Name.Builtin:              "#072",
         Name.Function:             "bold #5ed",
+        Name.Function.Call: 'nobold',
         Name.Class:                "bold #e9e",
         Name.Namespace:            "bold #0e84b5",
         Name.Exception:            "bold #F00",

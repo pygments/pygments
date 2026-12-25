@@ -49,6 +49,7 @@ class ZenburnStyle(Style):
         Name.Constant: '#dca3a3',
         Name.Class: '#efef8f',
         Name.Function: '#efef8f',
+        Name.Function.Call: 'noinherit #dcdccc',
         Name.Builtin: '#efef8f',
         Name.Builtin.Pseudo: '#dcdccc',
         Name.Attribute: '#efef8f',

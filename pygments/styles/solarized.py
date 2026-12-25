@@ -46,6 +46,7 @@ def make_style(colors):
         Name.Entity:         colors['blue'],
         Name.Exception:      colors['blue'],
         Name.Function:       colors['blue'],
+        Name.Function.Call:  colors['base0'],
         Name.Function.Magic: colors['blue'],
         Name.Label:          colors['blue'],
         Name.Namespace:      colors['blue'],

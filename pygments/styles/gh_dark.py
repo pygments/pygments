@@ -73,6 +73,7 @@ class GhDarkStyle(Style):
         Name.Entity:                ORANGE_2,
         Name.Exception:             "bold "+ORANGE_3,
         Name.Function:              'bold '+PURPLE_2,
+        Name.Function.Call: 'nobold',
         Name.Label:                 "bold "+BLUE_2,
         Name.Namespace:             RED_3,
         Name.Property:              BLUE_2,

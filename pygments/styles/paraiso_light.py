@@ -76,6 +76,7 @@ class ParaisoLightStyle(Style):
         Name.Entity:               "",          # class: 'ni'
         Name.Exception:            RED,         # class: 'ne'
         Name.Function:             BLUE,        # class: 'nf'
+        Name.Function.Call: 'noinherit #2f1e2e',
         Name.Property:             "",          # class: 'py'
         Name.Label:                "",          # class: 'nl'
         Name.Namespace:            YELLOW,      # class: 'nn' - to be revised

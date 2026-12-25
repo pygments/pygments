@@ -48,6 +48,7 @@ class NativeStyle(Style):
         Name.Constant:      '#40ffff',
         Name.Class:         'underline #71adff',
         Name.Function:      '#71adff',
+        Name.Function.Call: 'noinherit #d0d0d0',
         Name.Namespace:     'underline #71adff',
         Name.Exception:     '#bbbbbb',
         Name.Tag:           'bold #6ebf26',

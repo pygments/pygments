@@ -26,6 +26,7 @@ class IgorStyle(Style):
         Comment:                'italic #FF0000',
         Keyword:                '#0000FF',
         Name.Function:          '#C34E00',
+        Name.Function.Call: 'noinherit',
         Name.Decorator:         '#CC00A3',
         Name.Class:             '#007575',
         String:                 '#009C00'

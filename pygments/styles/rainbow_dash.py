@@ -76,6 +76,7 @@ class RainbowDashStyle(Style):
         Name.Entity: f'bold {PURPLE}',
         Name.Exception: f'bold {PURPLE}',
         Name.Function: f'bold {ORANGE}',
+        Name.Function.Call: 'nobold',
         Name.Tag: f'bold {BLUE}',
 
         Number: f'bold {PURPLE}',

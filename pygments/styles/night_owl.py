@@ -87,6 +87,7 @@ class NightOwlStyle(Style):
         Name.Entity:            orange,
         Name.Exception:         red,
         Name.Function:          blue,
+        Name.Function.Call: 'noinherit #d6deeb',
         Name.Function.Magic:    cyan,
         Name.Label:             foreground,
         Name.Namespace:         foreground,

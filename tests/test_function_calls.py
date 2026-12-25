@@ -4,6 +4,7 @@ from pygments import lex, format
 from pygments.formatters import HtmlFormatter
 from pygments.lexers import get_lexer_by_name
 from pygments.styles import get_style_by_name
+from pygments.style import Style
 from pygments.token import Name
 
 
@@ -29,8 +30,10 @@ def test_styles_can_distinguish_calls():
     assert one_dark.token_style(Name.Function).bold
     assert not one_dark.token_style(Name.Function.Call).bold
     assert one_dark.token_style(Name.Function.Call).color == one_dark.token_style(Name.Function).color
-    monokai = get_style_by_name('monokai')
-    assert monokai.token_style(Name.Function.Call) == monokai.token_style(Name.Function)
+    class CustomStyle(Style):
+        styles = {Name.Function: '#123456'}
+
+    assert CustomStyle.token_style(Name.Function.Call) == CustomStyle.token_style(Name.Function)
 
 
 def test_template_component_definitions_and_calls():

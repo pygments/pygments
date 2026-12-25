@@ -44,6 +44,7 @@ class FriendlyGrayscaleStyle(Style):
 
         Name.Builtin:              "#575757",
         Name.Function:             "#3F3F3F",
+        Name.Function.Call: 'noinherit',
         Name.Class:                "bold #7E7E7E",
         Name.Namespace:            "bold #7E7E7E",
         Name.Exception:            "#575757",
