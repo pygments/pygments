@@ -87,6 +87,9 @@ Version 2.22.0
   * HTML: Write every color in the CSS in the same short form, such as
     ``#FFF`` instead of ``#ffffff``; only the colors of tokens used to be
     written like this, and not the background and line number colors
+  * HTML: Put an empty ``<span></span>`` at the start of the line number
+    column in table layout, like the source column, so that HTML parsers do
+    not collapse a leading blank line (#1168, #3719)
   * RTF: Look up the style of each token type only once
 
 - Styles: The new methods ``token_style()``, ``iter_styles()`` and
