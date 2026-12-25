@@ -195,6 +195,8 @@ Version 2.22.0
   * Dart: Lex symbol literals such as ``#foo`` and ``#[]=`` as one token, and
     keep code with braces inside ``${...}`` in strings highlighted; a string
     with many ``${`` and no ``}`` no longer takes quadratic time (#3728)
+  * Dart: Lex conditional imports such as ``if (dart.library.io) 'io.dart'``
+    and comments inside ``import`` and ``export`` directives
   * Debian Sourcelist: Lex the URI after an options block such as
     ``[trusted=yes]`` as a string instead of a component, and end a line
     without a URI at the line end (#2695, #3431)

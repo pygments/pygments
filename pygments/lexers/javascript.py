@@ -532,9 +532,12 @@ class DartLexer(RegexLexer):
         'import_decl': [
             include('string_literal'),
             (r'\s+', Whitespace),
-            (r'\b(as|deferred|show|hide)\b', Keyword),
+            (r'(//.*?)(\n)', bygroups(Comment.Single, Whitespace)),
+            (r'/\*.*?\*/', Comment.Multiline),
+            (r'\b(as|deferred|if|show|hide)\b', Keyword),
             (r'[a-zA-Z_$]\w*', Name),
-            (r',', Punctuation),
+            (r'==', Operator),
+            (r'[(),.]', Punctuation),
             (r';', Punctuation, '#pop')
         ],
         'string_literal': [
