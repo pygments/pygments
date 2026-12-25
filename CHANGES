@@ -168,6 +168,8 @@ Version 2.22.0
     without a URI at the line end (#2695, #3431)
   * Docker: Recognize the ``--platform`` option of ``FROM`` before the base
     image (#3622)
+  * Elixir: Lex sigils with an uppercase name of several letters, such as
+    ``~HTML"""`` or ``~MAT[1 2 3]`` (#3723)
   * Erlang: Lex sigils on strings (``~"text"``, ``~b[text]``, ``~S/text/``)
     and triple-quoted strings (#3722)
   * F#: Lex hexadecimal, octal and binary literals such as ``0xFF`` as one

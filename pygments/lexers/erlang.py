@@ -345,7 +345,7 @@ class ElixirLexer(RegexLexer):
             states['sigils'] += [
                 (rf'(~[a-z])({term})', bygroups(token, String.Heredoc),
                     (name + '-end', name + '-intp')),
-                (rf'(~[A-Z])({term})', bygroups(token, String.Heredoc),
+                (rf'(~[A-Z][A-Z0-9]*)({term})', bygroups(token, String.Heredoc),
                     (name + '-end', name + '-no-intp')),
             ]
 
@@ -365,7 +365,7 @@ class ElixirLexer(RegexLexer):
         for lterm, rterm, rterm_class, name in terminators:
             states['sigils'] += [
                 (r'~[a-z]' + lterm, token, name + '-intp'),
-                (r'~[A-Z]' + lterm, token, name + '-no-intp'),
+                (r'~[A-Z][A-Z0-9]*' + lterm, token, name + '-no-intp'),
             ]
             states[name + '-intp'] = \
                 gen_elixir_sigstr_rules(rterm, rterm_class, token)
