@@ -262,6 +262,8 @@ Version 2.22.0
   * Ruby: Lex floats such as ``1.5`` and ``1e3`` as one number and not as
     several, and rational and imaginary numbers such as ``3r``, ``2.5i`` and
     ``1.5ri``, and accept uppercase prefixes and ``0o`` and ``0d``
+  * Ruby: Do not lex ``#{...}`` in single-quoted strings as interpolation, and
+    only ``\\`` and ``\'`` as escape sequences
   * Rust: Highlight C string literals (``c"..."``) and raw C strings
     (``cr#"..."#``) (#3447)
   * Rust: Recognize a character literal after ``:`` or ``->``
