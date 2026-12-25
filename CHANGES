@@ -287,6 +287,8 @@ Version 2.22.0
     ``$my-var: 1``, as a declaration
   * Sass, SCSS: Lex interpolation (``#{...}``) after a selector part or in a
     property name as interpolation, not as an ID selector (#957, #3630)
+  * Sass, SCSS: Lex a decimal number such as ``1.5rem`` as one float and not
+    as an integer followed by a float (#3718)
   * SCSS: Lex a declaration such as ``color: #000000`` as a property and
     its value, not as a selector, so a hex color is no longer an ID selector
     (#1028, #3671)
