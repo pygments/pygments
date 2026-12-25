@@ -78,7 +78,7 @@ Version 2.22.0
 
 - Styles: The new methods ``token_style()``, ``iter_styles()`` and
   ``global_colors()`` return the style of a token, of all tokens and the colors
-  of the style as a whole as dataclasses, with RGB colors as ``#rrggbb``. A
+  of the style as a whole as named tuples, with RGB colors as ``#rrggbb``. A
   color that is not RGB is ``None``, unless ``css_colors=True`` is passed,
   which also allows CSS values such as ``transparent`` and writes RGB colors in
   the shortest form. ``style_for_token()``, ``list_styles()`` and iterating

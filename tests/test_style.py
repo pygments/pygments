@@ -6,8 +6,6 @@
     :license: BSD, see LICENSE for details.
 """
 
-import dataclasses
-
 import pytest
 
 from pygments.style import Style, hex_color
@@ -85,7 +83,7 @@ def test_token_style_of_an_undefined_token():
 
 
 def test_token_style_is_immutable():
-    with pytest.raises(dataclasses.FrozenInstanceError):
+    with pytest.raises(AttributeError):
         ColorStyle.token_style(Token).color = '#000000'
 
 
