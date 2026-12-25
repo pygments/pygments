@@ -609,7 +609,11 @@ class RegexLexerMeta(LexerMeta):
     def process_tokendef(cls, name, tokendefs=None):
         """Preprocess a dictionary of token definitions."""
         with _tokendefs_lock:
-            processed = TokenDefs(module=cls.__module__)
+            # The pre-built first characters of a built-in lexer also work for the
+            # patterns that a lexer outside of Pygments inherits from it.
+            module = next((c.__module__ for c in cls.__mro__
+                           if c.__module__.startswith('pygments.lexers.')), None)
+            processed = TokenDefs(module=module)
             tokendefs = tokendefs or cls.tokens[name]
             for state in list(tokendefs):
                 cls._process_state(tokendefs, processed, state)

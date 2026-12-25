@@ -325,8 +325,9 @@ class TokenDefs(dict):
     __slots__ = ('_dispatch', 'module')
 
     def __init__(self, *args, module=None, **kwds):
-        """*module* is the name of the module of the lexer, which selects the
-        pre-built first characters of its patterns.
+        """*module* is the name of the module of the lexer, or of the built-in
+        lexer that it inherits from, which selects the pre-built first
+        characters of its patterns.
         """
         super().__init__(*args, **kwds)
         self.module = module

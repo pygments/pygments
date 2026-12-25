@@ -16,7 +16,7 @@ import pytest
 from pygments._firstchar import (
     NON_ASCII, _build, _decode_firsts, _load_data, _pattern_firsts,
     analyse_pattern, encode_firsts, pattern_key, state_dispatch)
-from pygments.lexer import RegexLexer
+from pygments.lexer import RegexLexer, inherit
 from pygments.lexers import CLexer, PythonLexer
 from pygments.token import Error, Name, Number, Text
 
@@ -242,6 +242,21 @@ def test_patterns_without_prebuilt_data_are_analysed():
         buckets, _ = state_dispatch(Lexer()._tokens)['root']
     assert analyse.call_count == 2
     assert set(buckets) == {'a'} | set('0123456789')
+
+
+def test_prebuilt_first_characters_are_used_for_inherited_patterns():
+    # Only the patterns that a lexer outside of Pygments adds to those of a
+    # built-in one have to be analysed.
+    class Lexer(PythonLexer):
+        tokens = {'numbers': [(r'0x', Number), inherit]}
+
+    assert Lexer.__module__ == __name__
+    tokendefs = Lexer()._tokens
+    with mock.patch('pygments._firstchar.analyse_pattern',
+                    wraps=analyse_pattern) as analyse:
+        for state in tokendefs:
+            state_dispatch(tokendefs)[state]
+    assert {call[0][0].pattern for call in analyse.call_args_list} == {'0x'}
 
 
 def test_changed_pattern_does_not_use_prebuilt_data():
