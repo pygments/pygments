@@ -589,7 +589,7 @@ class SqlLexer(RegexLexer):
     name = 'SQL'
     aliases = ['sql']
     filenames = ['*.sql']
-    mimetypes = ['text/x-sql']
+    mimetypes = ['text/x-sql', 'application/sql']
     url = 'https://en.wikipedia.org/wiki/SQL'
     version_added = ''
 
