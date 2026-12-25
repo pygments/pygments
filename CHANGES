@@ -167,6 +167,9 @@ Version 2.22.0
     ``0xFF_00``, ``3.14_15``), and a ``.`` that no digit follows as
     punctuation, so that ``1.toString()`` and ``1..toString()`` keep the dot
     out of the number (#3669)
+  * Dart: Lex symbol literals such as ``#foo`` and ``#[]=`` as one token, and
+    keep code with braces inside ``${...}`` in strings highlighted; a string
+    with many ``${`` and no ``}`` no longer takes quadratic time (#3728)
   * Debian Sourcelist: Lex the URI after an options block such as
     ``[trusted=yes]`` as a string instead of a component, and end a line
     without a URI at the line end (#2695, #3431)
