@@ -1,0 +1,311 @@
+'// Fid example: capability sandbox + f-strings' Comment.Single
+'\n'          Text.Whitespace
+
+'use'         Keyword
+' '           Text.Whitespace
+'net'         Name
+' '           Text.Whitespace
+'with'        Keyword
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'Net'         Name.Constant
+','           Punctuation
+' '           Text.Whitespace
+'TLS'         Name.Constant
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'struct'      Keyword
+' '           Text.Whitespace
+'Point'       Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'x'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'f64'         Keyword.Type
+','           Punctuation
+' '           Text.Whitespace
+'y'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'f64'         Keyword.Type
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'fn'          Keyword
+' '           Text.Whitespace
+'dist'        Name
+'('           Punctuation
+'a'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'&'           Operator
+'Point'       Name.Class
+','           Punctuation
+' '           Text.Whitespace
+'b'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'&'           Operator
+'Point'       Name.Class
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'f64'         Keyword.Type
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'val'         Keyword
+' '           Text.Whitespace
+'dx'          Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'a'           Name
+'.'           Punctuation
+'x'           Name
+' '           Text.Whitespace
+'-'           Operator
+' '           Text.Whitespace
+'b'           Name
+'.'           Punctuation
+'x'           Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'val'         Keyword
+' '           Text.Whitespace
+'dy'          Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'a'           Name
+'.'           Punctuation
+'y'           Name
+' '           Text.Whitespace
+'-'           Operator
+' '           Text.Whitespace
+'b'           Name
+'.'           Punctuation
+'y'           Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'('           Punctuation
+'dx'          Name
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'dx'          Name
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'dy'          Name
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'dy'          Name
+')'           Punctuation
+'.'           Punctuation
+'sqrt'        Name
+'('           Punctuation
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'fn'          Keyword
+' '           Text.Whitespace
+'main'        Name
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'val'         Keyword
+' '           Text.Whitespace
+'p'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'Point'       Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'x'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'1.5'         Literal.Number
+','           Punctuation
+' '           Text.Whitespace
+'y'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'-'           Operator
+'2.0'         Literal.Number
+' '           Text.Whitespace
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'val'         Keyword
+' '           Text.Whitespace
+'q'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'Point'       Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'x'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'4.0'         Literal.Number
+','           Punctuation
+' '           Text.Whitespace
+'y'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'6.0'         Literal.Number
+' '           Text.Whitespace
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'println'     Name.Builtin
+'('           Punctuation
+'f"'          Literal.String
+'distance: '  Literal.String
+'{'           Literal.String.Interpol
+'dist'        Name
+'('           Punctuation
+'&'           Operator
+'p'           Name
+','           Punctuation
+' '           Text.Whitespace
+'&'           Operator
+'q'           Name
+')'           Punctuation
+':'           Punctuation
+'.2'          Literal.Number
+'}'           Literal.String.Interpol
+'"'           Literal.String
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'/*'          Comment.Multiline
+' block\n       comment ' Comment.Multiline
+'*/'          Comment.Multiline
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'val'         Keyword
+' '           Text.Whitespace
+'s'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'r#"'         Literal.String
+'raw '        Literal.String
+'"'           Literal.String
+'quoted'      Literal.String
+'"'           Literal.String
+' text'       Literal.String
+'"#'          Literal.String
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'val'         Keyword
+' '           Text.Whitespace
+'c'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'x'"         Literal.String.Char
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'val'         Keyword
+' '           Text.Whitespace
+'v'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'Vec'         Name.Class
+'<'           Operator
+'i64'         Keyword.Type
+'>'           Operator
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'Vec::new'    Name.Class
+'('           Punctuation
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'if'          Keyword
+' '           Text.Whitespace
+'v'           Name
+'.'           Punctuation
+'len'         Name
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'=='          Operator
+' '           Text.Whitespace
+'0'           Literal.Number
+' '           Text.Whitespace
+'&&'          Operator
+' '           Text.Whitespace
+'c'           Name
+' '           Text.Whitespace
+'=='          Operator
+' '           Text.Whitespace
+"'x'"         Literal.String.Char
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'println'     Name.Builtin
+'('           Punctuation
+'"'           Literal.String
+'empty'       Literal.String
+'"'           Literal.String
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
