@@ -88,3 +88,40 @@ def test_python_imports_keep_namespace_token():
     tokens = list(lex('import xyz\nfrom xyz import value\n', get_lexer_by_name('python')))
     assert [(t, v) for t, v in tokens if v == 'xyz'] == [
         (Name.Namespace, 'xyz'), (Name.Namespace, 'xyz')]
+
+
+def test_erlang_qualified_call_and_definition():
+    tokens = list(lex('foo(X) -> mod:bar(X).\n', get_lexer_by_name('erlang')))
+    assert (Name.Function, 'foo') in tokens
+    assert (Name.Namespace.Ref, 'mod') in tokens
+    assert (Name.Function.Call, 'bar') in tokens
+
+
+@pytest.mark.parametrize('language', ['django', 'twig'])
+def test_template_filter_call(language):
+    tokens = list(lex('{{ value|lower }}', get_lexer_by_name(language)))
+    assert (Name.Function.Call, 'lower') in tokens
+
+
+@pytest.mark.parametrize(('language', 'source'), [
+    ('berry', 'def foo()\n foo()\n end\n'),
+    ('jsonnet', 'local foo(x) = x; foo(1)'),
+    ('tact', 'fun foo() { foo(); }'),
+    ('abap', 'FORM foo. PERFORM foo.'),
+    ('golo', 'function foo = |x| -> foo(x)'),
+])
+def test_definition_and_call_in_other_lexers(language, source):
+    tokens = list(lex(source, get_lexer_by_name(language)))
+    assert (Name.Function, 'foo') in tokens
+    assert (Name.Function.Call, 'foo') in tokens
+
+
+def test_golo_import_and_qualifier():
+    tokens = list(lex('import example.path\nexample::foo()\n', get_lexer_by_name('golo')))
+    assert (Name.Namespace, 'example.path') in tokens
+    assert (Name.Namespace.Ref, 'example') in tokens
+
+
+def test_tact_struct_initialization_is_reference():
+    tokens = list(lex('fun foo() { let x = Thing{}; }', get_lexer_by_name('tact')))
+    assert (Name.Class.Ref, 'Thing') in tokens

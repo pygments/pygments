@@ -271,8 +271,10 @@ class ABAPLexer(RegexLexer):
             (r'(CALL\s+(?:DIALOG|SCREEN|SUBSCREEN|SELECTION-SCREEN|'
              r'TRANSACTION|TRANSFORMATION))\b',
              Keyword),
-            (r'(FORM|PERFORM)(\s+)(\w+)',
+            (r'(FORM)(\s+)(\w+)',
              bygroups(Keyword, Whitespace, Name.Function)),
+            (r'(PERFORM)(\s+)(\w+)',
+             bygroups(Keyword, Whitespace, Name.Function.Call)),
             (r'(PERFORM)(\s+)(\()(\w+)(\))',
              bygroups(Keyword, Whitespace, Punctuation, Name.Variable, Punctuation)),
             (r'(MODULE)(\s+)(\S+)(\s+)(INPUT|OUTPUT)',
@@ -283,9 +285,9 @@ class ABAPLexer(RegexLexer):
              bygroups(Keyword, Whitespace, Name.Function)),
             # method calls
             (r'(\s+)([\w\-]+)([=\-]>)([\w\-~]+)',
-             bygroups(Whitespace, Name.Variable, Operator, Name.Function)),
+             bygroups(Whitespace, Name.Variable, Operator, Name.Function.Call)),
             # call methodnames returning style
-            (r'(?<=[=-]>)([\w\-~]+)(?=\()', Name.Function),
+            (r'(?<=[=-]>)([\w\-~]+)(?=\()', Name.Function.Call),
 
             # text elements
             (r'(TEXT)(-)(\d{3})',

@@ -365,7 +365,7 @@ class DjangoLexer(RegexLexer):
                       Comment.Preproc)),
             # filter blocks
             (r'(\{%)(-?\s*)(filter)(\s+)([a-zA-Z_]\w*)',
-             bygroups(Comment.Preproc, Text, Keyword, Text, Name.Function),
+             bygroups(Comment.Preproc, Text, Keyword, Text, Name.Function.Call),
              'block'),
             (r'(\{%)(-?\s*)([a-zA-Z_]\w*)',
              bygroups(Comment.Preproc, Text, Keyword), 'block'),
@@ -373,9 +373,9 @@ class DjangoLexer(RegexLexer):
         ],
         'varnames': [
             (r'(\|)(\s*)([a-zA-Z_]\w*)',
-             bygroups(Operator, Text, Name.Function)),
+             bygroups(Operator, Text, Name.Function.Call)),
             (r'(is)(\s+)(not)?(\s+)?([a-zA-Z_]\w*)',
-             bygroups(Keyword, Text, Keyword, Text, Name.Function)),
+             bygroups(Keyword, Text, Keyword, Text, Name.Function.Call)),
             (r'(_|true|false|none|True|False|None)\b', Keyword.Pseudo),
             (r'(in|as|reversed|recursive|not|and|or|is|if|else|import|'
              r'with(?:(?:out)?\s*context)?|scoped|ignore\s+missing)\b',
@@ -2199,7 +2199,7 @@ class TwigLexer(RegexLexer):
                       Comment.Preproc)),
             # filter blocks
             (rf'(\{{%)(-?\s*)(filter)(\s+)({_ident_inner})',
-             bygroups(Comment.Preproc, Text, Keyword, Text, Name.Function),
+             bygroups(Comment.Preproc, Text, Keyword, Text, Name.Function.Call),
              'tag'),
             (r'(\{%)(-?\s*)([a-zA-Z_]\w*)',
              bygroups(Comment.Preproc, Text, Keyword), 'tag'),
@@ -2207,9 +2207,9 @@ class TwigLexer(RegexLexer):
         ],
         'varnames': [
             (rf'(\|)(\s*)({_ident_inner})',
-             bygroups(Operator, Text, Name.Function)),
+             bygroups(Operator, Text, Name.Function.Call)),
             (rf'(is)(\s+)(not)?(\s*)({_ident_inner})',
-             bygroups(Keyword, Text, Keyword, Text, Name.Function)),
+             bygroups(Keyword, Text, Keyword, Text, Name.Function.Call)),
             (r'(?i)(true|false|none|null)\b', Keyword.Pseudo),
             (r'(in|not|and|b-and|or|b-or|b-xor|is'
              r'if|elseif|else|import'
