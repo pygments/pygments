@@ -101,6 +101,8 @@ class CSharpLexer(RegexLexer):
                 (r'(?:\$@|@\$)"(""|[^"])*"', String),
                 (r'@"(""|[^"])*"', String),
                 (r'\$?"(\\\\|\\[^\\]|[^"\\\n])*["\n]', String),
+                # UTF-8 string literal suffix (C# 11)
+                (r'(?<=")[uU]8\b', String.Affix),
                 (r"'\\.'|'[^\\]'", String.Char),
                 (r"[0-9]+(\.[0-9]*)?([eE][+-][0-9]+)?"
                  r"[flFLdD]?|0[xX][0-9a-fA-F]+[Ll]?", Number),
