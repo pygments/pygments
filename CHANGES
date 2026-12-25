@@ -300,6 +300,8 @@ Version 2.22.0
     as permitted since Python 3.12 (#2937, #3276)
   * Python: Allow whitespace after an f-string conversion (``f"{x!r }"``),
     as permitted since Python 3.12 (#3271)
+  * Python: Lex a replacement field as the width or the precision of a format
+    field, as in ``"{:.{}f}"``, as part of the format field (#1690, #3655)
   * R console: Report the offsets of the tokens of code blocks as offsets in
     the whole text, and not relative to the start of the block, also after a
     banner or output lines (#3707, #3709)

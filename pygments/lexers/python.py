@@ -69,16 +69,17 @@ class PythonLexer(RegexLexer):
     uni_name = f"[{uni.xid_start}][{uni.xid_continue}]*"
 
     def innerstring_rules(ttype):
+        # Width and precision can themselves be replacement fields.
+        field = r'(?:\w+(?:\.\w+|\[[^\]]+\])*)?(?:![sra])?'
+        number = r'(?:\d+|\{' + field + r'\})'
         return [
             # the old style '%s' % (...) string formatting (still valid in Py3)
             (r'%(\(\w+\))?[-#0 +]*([0-9]+|[*])?(\.([0-9]+|[*]))?'
              '[hlL]?[E-GXc-giorsaux%]', String.Interpol),
             # the new style '{}'.format(...) string formatting
-            (r'\{'
-             r'((\w+)((\.\w+)|(\[[^\]]+\]))*)?'  # field name
-             r'(![sra])?'                       # conversion
-             r'(:(.?[<>=\^])?[-+ ]?#?0?(\d+)?,?(\.\d+)?[E-GXb-gnosx%]?)?'
-             r'\}', String.Interpol),
+            (r'\{' + field +
+             r'(?::(.?[<>=\^])?[-+ ]?#?0?' + number + r'?,?'
+             r'(?:\.' + number + r')?[E-GXb-gnosx%]?)?\}', String.Interpol),
 
             # backslashes, quotes and formatting signs must be parsed one at a time
             (r'[^\\\'"%{\n]+', ttype),
