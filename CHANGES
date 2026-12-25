@@ -256,6 +256,10 @@ Version 2.22.0
     Unicode escapes with more than one ``u`` (``'\uuuu0041'``) (#3713)
   * JavaScript, TypeScript, JSX: Highlight escape sequences in strings and
     template literals as ``String.Escape`` (#1781, #3607)
+  * JavaScript, TypeScript, JSX: End the expression ``${...}`` of a template
+    literal at its own ``}``, and not at the first one, so that an object such
+    as ``${format({id: 1}).trim()}`` is part of the expression; a ``}`` in a
+    string, a comment or a regex in it does not end it either (#3584)
   * JavaScript, TypeScript, JSX, QML, Objective-J, Awk: Lex a ``/`` after ``++``
     or ``--``, as in ``i++ / 2``, as the division operator, not as the start of
     a regular expression
