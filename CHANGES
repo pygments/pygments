@@ -70,7 +70,6 @@ Version 2.22.0
   * Groff, Pango markup, BBCode: Do not write such a style color into the
     output
   * SVG: Write such a style color as it is, instead of with a ``#`` in front
-  * HTML: Preserve token styles on blank lines (#1892, #3542)
   * HTML: Write every color in the CSS in the same short form, such as
     ``#FFF`` instead of ``#ffffff``; only the colors of tokens used to be
     written like this, and not the background and line number colors
