@@ -241,6 +241,9 @@ Version 2.22.0
     before it
   * HTML: Fix a ``<`` or ``&`` that is plain text being lexed as an error, and
     a tag name being read after whitespace or from a digit (``a < b``, ``a<5``)
+  * HTTP: Look up the lexer of the body by the content type regardless of its
+    case, such as ``Application/JSON``, as media types are case-insensitive
+    (#3585)
   * IDL: Highlight comments that follow code (#1173, #3388)
   * J: Lex primitives that are an operator followed by ``.`` or ``:``
     (``?.``, ``+.``, ``{:``, ``{::``, ``&.:``) as one operator (#1149, #3412)
