@@ -11,7 +11,7 @@
 import re
 
 from pygments.lexer import Lexer, RegexLexer, bygroups, words, do_insertions, \
-    include, default, line_re
+    include, default, all_lines_re
 from pygments.token import Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Generic, Whitespace
 
@@ -206,7 +206,7 @@ class ErlangShellLexer(Lexer):
 
         curcode = ''
         insertions = []
-        for match in line_re.finditer(text):
+        for match in all_lines_re.finditer(text):
             line = match.group()
             m = self._prompt_re.match(line)
             if m is not None:
@@ -224,7 +224,7 @@ class ErlangShellLexer(Lexer):
                     yield match.start(), Generic.Traceback, line
                 else:
                     yield match.start(), Generic.Output, line
-        if curcode:
+        if curcode or insertions:
             yield from do_insertions(insertions,
                                      erlexer.get_tokens_unprocessed(curcode))
 
@@ -540,13 +540,15 @@ class ElixirConsoleLexer(Lexer):
         curcode = ''
         in_error = False
         insertions = []
-        for match in line_re.finditer(text):
+        for match in all_lines_re.finditer(text):
             line = match.group()
             if line.startswith('** '):
                 in_error = True
+                # the newline, if there is one, is lexed as code
+                message = line.rstrip('\n')
                 insertions.append((len(curcode),
-                                   [(0, Generic.Error, line[:-1])]))
-                curcode += line[-1:]
+                                   [(0, Generic.Error, message)]))
+                curcode += line[len(message):]
             else:
                 m = self._prompt_re.match(line)
                 if m is not None:
@@ -563,6 +565,6 @@ class ElixirConsoleLexer(Lexer):
                         insertions = []
                     token = Generic.Error if in_error else Generic.Output
                     yield match.start(), token, line
-        if curcode:
+        if curcode or insertions:
             yield from do_insertions(
                 insertions, exlexer.get_tokens_unprocessed(curcode))

@@ -11,7 +11,7 @@
 import re
 
 from pygments.lexer import Lexer, RegexLexer, bygroups, default, words, \
-    do_insertions, include
+    do_insertions, include, all_lines_re
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Generic, Whitespace
 
@@ -2754,9 +2754,6 @@ class MatlabLexer(RegexLexer):
             return 0.2
 
 
-line_re  = re.compile('[^\n]*\n')
-
-
 class MatlabSessionLexer(Lexer):
     """
     For Matlab sessions.  Modeled after PythonConsoleLexer.
@@ -2775,7 +2772,7 @@ class MatlabSessionLexer(Lexer):
         insertions = []
         continuation = False
 
-        for match in line_re.finditer(text):
+        for match in all_lines_re.finditer(text):
             line = match.group()
 
             if line.startswith('>> '):
@@ -2823,7 +2820,7 @@ class MatlabSessionLexer(Lexer):
             else:
                 continuation = False
 
-        if curcode:  # or item:
+        if curcode or insertions:
             yield from do_insertions(
                 insertions, mlexer.get_tokens_unprocessed(curcode))
 

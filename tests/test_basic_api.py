@@ -139,6 +139,37 @@ def test_random_input(cls):
     assert txt == test_content, f"{cls.name} lexer roundtrip failed: {test_content!r} != {txt!r}"
 
 
+# The lexers that split the text into lines themselves.
+@pytest.mark.parametrize('name', [
+    'BashSessionLexer', 'DylanConsoleLexer', 'ElixirConsoleLexer',
+    'ErlangShellLexer', 'LiterateAgdaLexer', 'LiterateHaskellLexer',
+    'MatlabSessionLexer', 'MSDOSSessionLexer', 'NodeConsoleLexer',
+    'PostgresConsoleLexer', 'PowerShellSessionLexer', 'PsyshConsoleLexer',
+    'RConsoleLexer', 'RubyConsoleLexer', 'SqliteConsoleLexer',
+    'TcshSessionLexer',
+])
+def test_last_line_without_newline(name):
+    cls = getattr(lexers, name)
+    examples = pathlib.Path(TESTDIR, 'examplefiles')
+    if cls._example:
+        files = [examples / cls._example]
+    else:
+        files = [f for alias in cls.aliases
+                 for f in sorted((examples / alias).glob('*'))
+                 if f.suffix != '.output']
+    assert files
+    for file in files:
+        text = file.read_text(encoding='utf-8').rstrip('\n')
+        tokens = cls(ensurenl=False).get_tokens_unprocessed(text)
+        assert ''.join(v for _, _, v in tokens) == text, file.name
+
+
+def test_raw_token_lexer_last_line_without_newline():
+    tokens = list(lexers.RawTokenLexer().get_tokens_unprocessed(
+        "Token.Name\t'a'\nToken.Text\t'b'"))
+    assert [(t, v) for _, t, v in tokens] == [(Name, 'a'), (Text, 'b')]
+
+
 @pytest.mark.parametrize('cls', tuple(lexers._iter_lexerclasses(plugins=False)))
 def test_lexer_options(cls):
     if cls.__name__ == 'RawTokenLexer':

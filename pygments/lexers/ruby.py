@@ -11,7 +11,8 @@
 import re
 
 from pygments.lexer import Lexer, RegexLexer, ExtendedRegexLexer, include, \
-    bygroups, default, LexerContext, do_insertions, words, line_re
+    bygroups, default, LexerContext, do_insertions, words, line_re, \
+    all_lines_re
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Error, Generic, Whitespace
 from pygments.util import shebang_matches
@@ -426,7 +427,7 @@ class RubyConsoleLexer(Lexer):
 
         curcode = ''
         insertions = []
-        for match in line_re.finditer(text):
+        for match in all_lines_re.finditer(text):
             line = match.group()
             m = self._prompt_re.match(line)
             if m is not None:
@@ -441,7 +442,7 @@ class RubyConsoleLexer(Lexer):
                     curcode = ''
                     insertions = []
                 yield match.start(), Generic.Output, line
-        if curcode:
+        if curcode or insertions:
             yield from do_insertions(
                 insertions, rblexer.get_tokens_unprocessed(curcode))
 

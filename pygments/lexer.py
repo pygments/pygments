@@ -23,9 +23,12 @@ from pygments._firstchar import TokenDefs, state_dispatch
 
 __all__ = ['Lexer', 'RegexLexer', 'ExtendedRegexLexer', 'DelegatingLexer',
            'LexerContext', 'include', 'inherit', 'bygroups', 'using', 'this',
-           'default', 'words', 'line_re']
+           'default', 'words', 'line_re', 'all_lines_re']
 
 line_re = re.compile('.*?\n')
+# The lines of a text, including a last line that does not end with a newline,
+# which `line_re` does not match.
+all_lines_re = re.compile(r'.*\n|.+\Z')
 
 _encoding_map = [(b'\xef\xbb\xbf', 'utf-8'),
                  (b'\xff\xfe\0\0', 'utf-32'),

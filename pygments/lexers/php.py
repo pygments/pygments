@@ -11,7 +11,7 @@
 import re
 
 from pygments.lexer import Lexer, RegexLexer, include, bygroups, default, \
-    using, this, words, do_insertions, line_re
+    using, this, words, do_insertions, all_lines_re
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Other, Generic
 from pygments.util import get_bool_opt, get_list_opt, shebang_matches
@@ -110,7 +110,7 @@ class PsyshConsoleLexer(Lexer):
         phplexer = PhpLexer(**self.options)
         curcode = ''
         insertions = []
-        for match in line_re.finditer(text):
+        for match in all_lines_re.finditer(text):
             line = match.group()
             if line.startswith('>>> ') or line.startswith('... '):
                 insertions.append((len(curcode),
@@ -127,7 +127,7 @@ class PsyshConsoleLexer(Lexer):
                     curcode = ''
                     insertions = []
                 yield match.start(), Generic.Output, line
-        if curcode:
+        if curcode or insertions:
             yield from do_insertions(insertions,
                                      phplexer.get_tokens_unprocessed(curcode))
 

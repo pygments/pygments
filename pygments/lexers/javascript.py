@@ -11,7 +11,7 @@
 import re
 
 from pygments.lexer import bygroups, combined, default, do_insertions, include, \
-    inherit, Lexer, RegexLexer, this, using, words, line_re
+    inherit, Lexer, RegexLexer, this, using, words, all_lines_re
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Other, Generic, Whitespace
 from pygments.util import get_bool_opt
@@ -1631,7 +1631,7 @@ class NodeConsoleLexer(Lexer):
         curcode = ''
         insertions = []
 
-        for match in line_re.finditer(text):
+        for match in all_lines_re.finditer(text):
             line = match.group()
             if line.startswith('> '):
                 insertions.append((len(curcode),
@@ -1659,6 +1659,6 @@ class NodeConsoleLexer(Lexer):
                 yield from do_insertions([],
                     jslexer.get_tokens_unprocessed(line))
 
-        if curcode:
+        if curcode or insertions:
             yield from do_insertions(insertions,
                 jslexer.get_tokens_unprocessed(curcode))

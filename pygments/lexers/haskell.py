@@ -11,7 +11,7 @@
 import re
 
 from pygments.lexer import Lexer, RegexLexer, bygroups, do_insertions, \
-    default, include, inherit, line_re
+    default, include, inherit, all_lines_re
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Generic, Whitespace
 from pygments import unistring as uni
@@ -524,7 +524,7 @@ class LiterateLexer(Lexer):
         insertions = []
         if style == 'bird':
             # bird-style
-            for match in line_re.finditer(text):
+            for match in all_lines_re.finditer(text):
                 line = match.group()
                 m = self.bird_re.match(line)
                 if m:
@@ -539,7 +539,7 @@ class LiterateLexer(Lexer):
             lxlexer = TexLexer(**self.options)
             codelines = 0
             latex = ''
-            for match in line_re.finditer(text):
+            for match in all_lines_re.finditer(text):
                 line = match.group()
                 if codelines:
                     if line.lstrip().startswith('\\end{code}'):

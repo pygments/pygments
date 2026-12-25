@@ -43,7 +43,8 @@
 import collections
 import re
 
-from pygments.lexer import Lexer, RegexLexer, do_insertions, bygroups, words
+from pygments.lexer import Lexer, RegexLexer, do_insertions, bygroups, words, \
+    all_lines_re
 from pygments.lexers import _googlesql_builtins
 from pygments.lexers import _mysql_builtins
 from pygments.lexers import _postgres_builtins
@@ -58,7 +59,6 @@ __all__ = ['GoogleSqlLexer', 'PostgresLexer', 'PlPgsqlLexer',
            'PostgresConsoleLexer', 'PostgresExplainLexer', 'SqlLexer',
            'TransactSqlLexer', 'MySqlLexer', 'SqliteConsoleLexer', 'RqlLexer']
 
-line_re  = re.compile('[^\n]*\n')
 sqlite_prompt_re = re.compile(r'^(?:sqlite|   ...)>(?= )')
 
 language_re = re.compile(r"\s+LANGUAGE\s+'?(\w+)'?", re.IGNORECASE)
@@ -331,7 +331,7 @@ class PostgresConsoleLexer(Lexer):
     def get_tokens_unprocessed(self, data):
         sql = PsqlRegexLexer(**self.options)
 
-        lines = lookahead(line_re.findall(data))
+        lines = lookahead(all_lines_re.findall(data))
 
         # prompt-output cycle
         while 1:
@@ -1075,7 +1075,7 @@ class SqliteConsoleLexer(Lexer):
 
         curcode = ''
         insertions = []
-        for match in line_re.finditer(data):
+        for match in all_lines_re.finditer(data):
             line = match.group()
             prompt_match = sqlite_prompt_re.match(line)
             if prompt_match is not None:
@@ -1094,7 +1094,7 @@ class SqliteConsoleLexer(Lexer):
                     yield (match.start(), Generic.Traceback, line)
                 else:
                     yield (match.start(), Generic.Output, line)
-        if curcode:
+        if curcode or insertions:
             yield from do_insertions(insertions,
                                      sql.get_tokens_unprocessed(curcode))
 

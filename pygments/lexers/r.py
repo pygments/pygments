@@ -10,14 +10,12 @@
 
 import re
 
-from pygments.lexer import Lexer, RegexLexer, include, do_insertions
+from pygments.lexer import Lexer, RegexLexer, include, do_insertions, \
+    all_lines_re
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Generic, Whitespace
 
 __all__ = ['RConsoleLexer', 'SLexer', 'RdLexer']
-
-
-line_re  = re.compile('[^\n]*\n')
 
 
 class RConsoleLexer(Lexer):
@@ -39,7 +37,7 @@ class RConsoleLexer(Lexer):
         insertions = []
         code_block_start = 0
 
-        for match in line_re.finditer(text):
+        for match in all_lines_re.finditer(text):
             line = match.group()
             if line.startswith('>') or line.startswith('+'):
                 if not insertions:
@@ -66,7 +64,7 @@ class RConsoleLexer(Lexer):
         # If we happen to end on a code block with nothing after it, need to
         # process the last code block. This is neither elegant nor DRY so
         # should be changed.
-        if current_code_block:
+        if current_code_block or insertions:
             for index, token, value in do_insertions(
                     insertions, slexer.get_tokens_unprocessed(current_code_block)):
                 yield code_block_start + index, token, value
