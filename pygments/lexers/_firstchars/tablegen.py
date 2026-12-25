@@ -10,7 +10,7 @@ DATA = {
     '57cbcf2265f6613f': '00',
     '60abfad9e61ee2f4': '**',
     '68a61f36aa0c83ba': '}}',
-    '7e12624d8279394b': None,
+    '7e12624d8279394b': '\t\r\x1c \U0010ffff\U0010ffff',
     '8e53c4cc03f6067e': 'aacfiilmtt',
     '91e30f34cf8bb328': '$$',
     '9a872c3bda2a656c': '//',

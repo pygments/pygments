@@ -8,8 +8,8 @@ DATA = {
     '805242ac3e5116fb': '\\\\',
     '93b41520f30e8fc8': None,
     '949d5890f5e64550': '##',
-    'c4fd2a33f67e9b36': None,
-    'd7de41b74d2f8734': None,
-    'f28fa907e38ed7bb': None,
+    'c4fd2a33f67e9b36': '\t\r\x1c \U0010ffff\U0010ffff',
+    'd7de41b74d2f8734': '\t\r\x1c >>\U0010ffff\U0010ffff',
+    'f28fa907e38ed7bb': '\t\r\x1c \U0010ffff\U0010ffff',
     'fd95f0c7d4ee7e06': ';;',
 }

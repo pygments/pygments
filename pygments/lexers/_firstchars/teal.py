@@ -1,7 +1,7 @@
 DATA = {
     '1b003f3f12fd4e0b': 'bb',
     '356ebad9f2d3adf0': '\n\n\r\r',
-    '3e27dc81337c12bc': None,
+    '3e27dc81337c12bc': '09\U0010ffff\U0010ffff',
     '446912a1ae562559': '##',
     '67bc145961575511': None,
     '682c6e0364917afb': None,

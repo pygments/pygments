@@ -33,6 +33,13 @@ def firsts(pattern, flags=re.MULTILINE):
     (r'a*b', {'a', 'b'}),
     (r'^#', {'#'}),
     (r'\b(?:if|else)\b', {'i', 'e'}),
+    # a lookbehind or a negative lookahead does not tell
+    (r'(?<!x)a', {'a'}),
+    (r'(?!b)a', {'a'}),
+    # a lookahead does, if it cannot match the empty string
+    (r'(?=\[\[)', {'['}),
+    (r'(?=[ab])\w+', {'a', 'b'}),
+    (r'x?(?=a)', {'x', 'a'}),
 ])
 def test_known_first_characters(pattern, expected):
     assert firsts(pattern) == expected
@@ -42,17 +49,29 @@ def test_known_first_characters(pattern, expected):
     r'',               # matches the empty string
     r'a*',             # nullable
     r'(?:abc)?',       # nullable
-    r'\w+',            # category
+    r'\W+',            # negated category
     r'[^"]',           # negated set
+    r'[^\S\n]+',       # negated category in a set
     r'.',              # any character
-    r'(?<!x)a',        # lookbehind
-    r'(?=a)a',         # lookahead
+    r'(?=a*)',         # lookahead that can be empty
     r'(?i:a)b',        # inline flags
     r'(a?)\1b',        # group reference after a nullable group
     r'[\u0100-\u1fff]',  # large range
 ])
 def test_unknown_first_characters(pattern):
     assert firsts(pattern) is None
+
+
+@pytest.mark.parametrize('flags', [0, re.ASCII])
+@pytest.mark.parametrize('category', [r'\d', r'\s', r'\w'])
+def test_first_characters_of_a_category(category, flags):
+    chars = firsts(category + 'z', flags)
+    ascii = {chr(i) for i in range(128)
+             if re.match(category, chr(i), flags)}
+    assert chars - {NON_ASCII} == ascii
+    # without re.ASCII, they match characters that are not ASCII as well
+    assert (NON_ASCII in chars) == (not flags)
+    assert firsts('[' + category + '_]z', flags) == chars | {'_'}
 
 
 def test_large_sets_keep_only_their_ascii_characters():
@@ -64,18 +83,46 @@ def test_large_sets_keep_only_their_ascii_characters():
     assert firsts(r'[\u0100-\u0300\u0400-\u0600]') == {NON_ASCII}
 
 
-def test_ignorecase_is_not_bucketed():
-    # re folds characters beyond str.lower(), e.g. "ſ" matches "s"
-    assert firsts(r'sa', re.IGNORECASE) is None
+def test_ignorecase():
+    assert firsts(r'abc', re.IGNORECASE) == {'a', 'A'}
+    assert firsts(r'[a-c]x1', re.IGNORECASE) == set('abcABC')
+    assert firsts(r'(?:<|\[)tag', re.IGNORECASE) == {'<', '['}
+    assert firsts(r'(?i)<tag', 0) == {'<'}
+    # re folds characters beyond str.lower(), e.g. "ſ" matches "s", so a
+    # character that is not ASCII can start the pattern
     assert re.match(r'sa', '\u017fa', re.IGNORECASE)
+    assert firsts(r'sa', re.IGNORECASE) == {'s', 'S', NON_ASCII}
+    assert firsts(r'sa', re.IGNORECASE | re.ASCII) == {'s', 'S'}
+    # how it folds characters that are not ASCII is not known
+    assert firsts('\xe9a', re.IGNORECASE) is None
+    assert firsts('[a-z\xe9]a', re.IGNORECASE) is None
+
+
+_CASED = [char for char in map(chr, range(0x80, 0x110000))
+          if char.lower() != char or char.upper() != char
+          or char.casefold() != char]
+
+
+@pytest.mark.parametrize('flags', [re.IGNORECASE,
+                                   re.IGNORECASE | re.ASCII])
+def test_ignorecase_has_all_the_characters_that_re_matches(flags):
+    for code in range(128):
+        char = chr(code)
+        chars = firsts(re.escape(char) + 'z', flags)
+        probe = re.compile(re.escape(char), flags)
+        for other in map(chr, range(128)):
+            assert (other in chars) == bool(probe.match(other))
+        for other in _CASED:
+            if probe.match(other):
+                assert NON_ASCII in chars, (char, other)
 
 
 def test_buckets_keep_rule_order():
     rules = [(re.compile(p).match, t, None) for p, t in (
-        (r'\d+', Number),
+        (r'[^ab]\d*', Number),
         (r'a+', Name),
         (r'[ab]c', Name),
-        (r'\s+', Text),
+        (r'\S+', Text),
     )]
     buckets, broad = _build(rules)
     assert broad == [rules[0], rules[3]]

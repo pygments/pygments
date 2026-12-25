@@ -6,7 +6,7 @@ DATA = {
     '2a71fd97a87e7405': '//',
     '3c9341272a7d6084': 'AZ__az',
     '763a71e49e7416e9': 'afiioorsvw',
-    '7e12624d8279394b': None,
+    '7e12624d8279394b': '\t\r\x1c \U0010ffff\U0010ffff',
     '9000ddb5c2e9b812': '(),,..;;[]{{}}',
     'a3be2dad393903db': 'aiknpprvyy',
     'd1f08fda75aa3435': '09',

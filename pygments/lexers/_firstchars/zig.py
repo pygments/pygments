@@ -17,7 +17,7 @@ DATA = {
     '770bb976cc8d91bc': 'fftu',
     '7930c3ca77d08753': '00',
     '7b8a9c0d70fca97e': 'aacceeiillnnppstvv',
-    '7e12624d8279394b': None,
+    '7e12624d8279394b': '\t\r\x1c \U0010ffff\U0010ffff',
     'a4f3808182f8d559': '""cc',
     'a648ac62914fa34b': '!!%&*+--//::<?^^||~~',
     'b0aa334935fa90b0': '\\\\',

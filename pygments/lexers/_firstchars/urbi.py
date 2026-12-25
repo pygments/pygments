@@ -19,7 +19,7 @@ DATA = {
     'a53d6bf59336d18d': None,
     'a64a4f6cddc21e7d': '00',
     'ad08dfaa349a0521': '**',
-    'b51561aac1ea542c': None,
+    'b51561aac1ea542c': '\t\r\x1c \U0010ffff\U0010ffff',
     'c3e2dcf236309080': 'ffnnttvv',
     'd0b82a9d25c9307a': 'cdffvv',
     'd1bc655ed2edc1ca': 'pp',

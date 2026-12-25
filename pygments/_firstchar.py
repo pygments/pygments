@@ -29,15 +29,63 @@ except ImportError:  # Python < 3.11
     import sre_constants as sre
 
 
-def _firsts(seq):
+#: Stands for every character that is not ASCII in a set of first characters.
+#: It is not a character that a pattern starts with in practice, and if one
+#: does, it is not ASCII either.
+NON_ASCII = '\U0010ffff'
+
+_ASCII_CHARS = [chr(i) for i in range(128)]
+
+
+def _category(category, unicode):
+    """The characters of a ``\\d``, ``\\s`` or ``\\w`` set, or None for any
+    other category (the negated ones).
+    """
+    if category is sre.CATEGORY_DIGIT:
+        chars = set('0123456789')
+    elif category is sre.CATEGORY_SPACE:
+        # with Unicode, \s also matches the separators \x1c to \x1f
+        chars = {c for c in _ASCII_CHARS
+                 if (c.isspace() if unicode else c in ' \t\n\r\x0b\x0c')}
+    elif category is sre.CATEGORY_WORD:
+        chars = {c for c in _ASCII_CHARS if c.isalnum() or c == '_'}
+    else:
+        return None
+    if unicode:  # all three also match characters that are not ASCII
+        chars.add(NON_ASCII)
+    return chars
+
+
+def _fold(chars, unicode):
+    """The characters that match *chars* when case is ignored, or None if not
+    all of them are ASCII.
+    """
+    folded = set()
+    for char in chars:
+        if char == NON_ASCII:
+            folded.add(char)
+        elif char >= '\x80':
+            return None  # the case folding of re is beyond str.lower/upper
+        else:
+            folded.add(char.lower())
+            folded.add(char.upper())
+            # Four non-ASCII letters match an ASCII letter, with Unicode:
+            # U+0130 and U+0131 (i), U+017F (s) and U+212A (k).
+            if unicode and char in 'iIsSkK':
+                folded.add(NON_ASCII)
+    return folded
+
+
+def _firsts(seq, flags):
     """Return ``(chars, nullable)`` for a parsed pattern sequence.
 
     ``chars`` is the set of possible first characters, or ``None`` if it
     cannot be bounded.  ``nullable`` is True if the sequence can match empty.
+    *flags* are those of the pattern.
     """
     chars = set()
     for op, av in seq:
-        c, nullable = _node(op, av)
+        c, nullable = _node(op, av, flags)
         if c is None:
             return None, True
         chars |= c
@@ -46,10 +94,15 @@ def _firsts(seq):
     return chars, True
 
 
-def _node(op, av):
+def _node(op, av, flags):
     """Return ``(chars, nullable)`` for a single syntax-tree node."""
+    ignorecase = flags & re.IGNORECASE
+    unicode = not flags & re.ASCII
     if op is sre.LITERAL:
-        return {chr(av)}, False
+        chars = {chr(av)}
+        if ignorecase:
+            chars = _fold(chars, unicode)
+        return chars, False
     elif op is sre.IN:
         chars = set()
         for sop, sav in av:
@@ -59,13 +112,20 @@ def _node(op, av):
             # the bucket table for no real dispatch benefit, so treat as broad.
             elif sop is sre.RANGE and sav[1] - sav[0] <= 512:
                 chars.update(map(chr, range(sav[0], sav[1] + 1)))
-            else:  # NEGATE, CATEGORY, huge range, … give up
+            elif sop is sre.CATEGORY:
+                category = _category(sav, unicode)
+                if category is None:
+                    return None, False
+                chars |= category
+            else:  # NEGATE, huge range, … give up
                 return None, False
+        if ignorecase:
+            chars = _fold(chars, unicode)
         return chars, False
     elif op is sre.BRANCH:
         chars, nullable = set(), False
         for branch in av[1]:
-            c, n = _firsts(branch)
+            c, n = _firsts(branch, flags)
             if c is None:
                 return None, True
             chars |= c
@@ -74,19 +134,24 @@ def _node(op, av):
     elif op is sre.SUBPATTERN:
         if av[1] or av[2]:  # inline flags, e.g. (?i:...)
             return None, True
-        return _firsts(av[3])
+        return _firsts(av[3], flags)
     elif op is sre.MAX_REPEAT or op is sre.MIN_REPEAT:
-        c, n = _firsts(av[2])
+        c, n = _firsts(av[2], flags)
         return (None, True) if c is None else (c, n or av[0] == 0)
     elif op is sre.AT:  # ^ $ \b: zero-width, keep looking at the next node
         return set(), True
-    return None, True  # ANY, NOT_LITERAL, ASSERT, group references, ...
-
-
-#: Stands for every character that is not ASCII in a set of first characters.
-#: It is not a character that a pattern starts with in practice, and if one
-#: does, it is not ASCII either.
-NON_ASCII = '\U0010ffff'
+    elif op is sre.ASSERT:
+        direction, pattern = av
+        if direction == 1:
+            # The text at the position has to start like a lookahead does,
+            # if that cannot be empty.
+            c, n = _firsts(pattern, flags)
+            if c is not None and not n:
+                return c, False
+        return set(), True
+    elif op is sre.ASSERT_NOT:  # zero-width as well
+        return set(), True
+    return None, True  # ANY, NOT_LITERAL, group references, ...
 
 #: A set of first characters with more members than this is made of the
 #: letters of the Unicode categories for the most part, such as the start of an
@@ -111,10 +176,8 @@ def analyse_pattern(pattern):
     result from the data that ``scripts/gen_firstchars.py`` has made ahead of
     time.
     """
-    if pattern.flags & re.IGNORECASE:
-        # re case-folds beyond str.lower/upper (dotless i, long s, ...).
-        return None
-    chars, nullable = _firsts(sre_parse.parse(pattern.pattern, pattern.flags))
+    chars, nullable = _firsts(sre_parse.parse(pattern.pattern, pattern.flags),
+                              pattern.flags)
     return None if nullable or not chars else _limited(chars)
 
 

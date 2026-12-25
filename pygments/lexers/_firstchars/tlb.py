@@ -4,7 +4,7 @@ DATA = {
     '60abfad9e61ee2f4': '**',
     '6ce563f278a4fe2a': None,
     '79588f0b5b054efe': '##',
-    '7e12624d8279394b': None,
+    '7e12624d8279394b': '\t\r\x1c \U0010ffff\U0010ffff',
     '88281c5b2e0a5941': '//',
     '9a872c3bda2a656c': '//',
     'b24c9ba1557de37c': '##',

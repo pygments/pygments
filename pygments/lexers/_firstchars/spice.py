@@ -11,7 +11,7 @@ DATA = {
     '68b9b3405106e67a': 'cchippssuu',
     '751734db1f111737': 'ffnntt',
     '7c305928bbf09c72': '!!(),,..:?[[]]{}',
-    '7e12624d8279394b': None,
+    '7e12624d8279394b': '\t\r\x1c \U0010ffff\U0010ffff',
     '8ab8a60c9fc56ccc': 'aaefiiopst',
     '95cff3ddfb501179': 'bdiillss',
     'a3995b503bdee4bb': 'ccnnppssyy',

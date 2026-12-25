@@ -3,7 +3,7 @@ DATA = {
     '24c6639f02e04c1b': '[[',
     '262988e1dbb4a679': '[[',
     '54c6784fead4aed9': '[[',
-    '7e12624d8279394b': None,
+    '7e12624d8279394b': '\t\r\x1c \U0010ffff\U0010ffff',
     '829b4dc00e1a896a': '[[',
     'bcb100133bfc0eaf': 'AIKPRW',
     'c733001eeadbdd23': '[[',

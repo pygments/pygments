@@ -32,7 +32,7 @@ DATA = {
     '78bbdea81d68331d': 'rr',
     '78e7caa61011c2bc': 'qq',
     '7cb98e0e056cc71a': '""',
-    '7e12624d8279394b': None,
+    '7e12624d8279394b': '\t\r\x1c \U0010ffff\U0010ffff',
     '88dcf1fdd7c2a908': None,
     '8a9fbe862f2a75e2': 'ddppssww',
     '8b03fe7786391eb9': '++',

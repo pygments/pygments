@@ -25,7 +25,7 @@ DATA = {
     '74f0ff65e9603e29': 'iimmss',
     '761d5974d7060be0': '--19',
     '7833f744eb13b2ea': 'oo',
-    '7e12624d8279394b': None,
+    '7e12624d8279394b': '\t\r\x1c \U0010ffff\U0010ffff',
     '86ea89a2f083908f': 'aagg',
     '86ff6b338eaeed29': 'cdggijllss',
     '88281c5b2e0a5941': '//',

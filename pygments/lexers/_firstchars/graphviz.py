@@ -1,10 +1,10 @@
 DATA = {
     '0d85224700cd7a4d': '-.09',
-    '5b8f99e8446a7384': None,
+    '5b8f99e8446a7384': 'DEGGNNSSdeggnnss\U0010ffff\U0010ffff',
     '5c9949805d0218b2': '>>',
     '643f31d03850ad51': '__cceennssww',
     '7af63ffeb1f17a7d': '""',
-    '7e12624d8279394b': None,
+    '7e12624d8279394b': '\t\r\x1c \U0010ffff\U0010ffff',
     '818e06d69378baf2': None,
     '937e967ce203e865': '##//',
     '9ab921f945ee03d6': ',,:;[[]]{{}}',

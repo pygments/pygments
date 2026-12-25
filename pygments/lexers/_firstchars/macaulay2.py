@@ -10,7 +10,7 @@ DATA = {
     '5d60e6139c3acb2b': None,
     '6508aab975ac85cb': 'STagiillnprtwx',
     '756269698c7e1bd2': 'AXailtvv',
-    '7e12624d8279394b': None,
+    '7e12624d8279394b': '\t\r\x1c \U0010ffff\U0010ffff',
     '8827e48e3a3af52b': '--',
     'b544aeb645b35d34': 'BBDHLNPQSSZZawyz',
     'e0cdd125a38e39e8': '--',

@@ -1,7 +1,7 @@
 DATA = {
-    '0cd9bb8820fa64ed': None,
+    '0cd9bb8820fa64ed': '09\U0010ffff\U0010ffff',
     '2af67c6c84637862': 'AZaz',
-    '342c4197b56691e9': None,
+    '342c4197b56691e9': '09\U0010ffff\U0010ffff',
     '3d87b324bcc4d8ed': '$$',
     '5fad3fc55fa67868': '\\\\',
     '6de10bc0255b1574': None,

@@ -4,7 +4,7 @@ DATA = {
     '1ffeedbde8b16146': '$$',
     '2c94cad90da920fc': 'll',
     '6e04d018cfc231d2': 'AZ__az',
-    '7e12624d8279394b': None,
+    '7e12624d8279394b': '\t\r\x1c \U0010ffff\U0010ffff',
     '9b357c1cbecf03c8': '<<',
     'd1f08fda75aa3435': '09',
     'd72d0d4ac83b86cb': "!!'*,,..::<>[[]]xx{{}}",

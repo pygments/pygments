@@ -8,7 +8,7 @@ DATA = {
     '60abfad9e61ee2f4': '**',
     '64bbc0676eec680b': '""',
     '66c9a2370e187f3d': 'afiimosuwx',
-    '7e12624d8279394b': None,
+    '7e12624d8279394b': '\t\r\x1c \U0010ffff\U0010ffff',
     '9574e32ad79440c1': '{{',
     '9a872c3bda2a656c': '//',
     'a38d78e6a63e39cc': '__az',

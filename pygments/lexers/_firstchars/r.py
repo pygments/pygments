@@ -11,7 +11,7 @@ DATA = {
     '4ee3442ff589aa73': '(),,;;[[]]',
     '5d60e6139c3acb2b': None,
     '7230b012e7e35e61': 'bbefiinnrsww',
-    '7e12624d8279394b': None,
+    '7e12624d8279394b': '\t\r\x1c \U0010ffff\U0010ffff',
     '8298764941665356': '..FFIILLNNTTllpp',
     '9151d9c4826c3b38': '++-.09',
     '930286878ca7b359': None,

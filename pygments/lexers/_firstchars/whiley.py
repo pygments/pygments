@@ -11,7 +11,7 @@ DATA = {
     '5daf11b4a1b7ec5a': 'AZ__az',
     '612bea2528ccead1': 'iinntu',
     '75f376f2681d342c': 'ii',
-    '7e12624d8279394b': None,
+    '7e12624d8279394b': '\t\r\x1c \U0010ffff\U0010ffff',
     '805242ac3e5116fb': '\\\\',
     '88281c5b2e0a5941': '//',
     '89fd2d7af5465701': 'abiirrvv',
