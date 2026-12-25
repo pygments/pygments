@@ -461,7 +461,10 @@ Version 2.22.0
     in the case of Tact, on a short unterminated string, regex or
     interpolation (#3697)
   * Python Traceback, Python console: Fix an endless loop on a ``File`` line
-    with other text after the line number than ``, in <name>`` (#3695)
+    with other text after the line number than ``, in <name>``, and on one at
+    the end of a text that has no line end. The last line of such a text is
+    now lexed like the others in Python Traceback and Python 2 Traceback, and
+    not as an error (#3695, #3618)
   * Batch: Fix exponential running time on an unterminated ``'`` or `` ` ``
     string of ``for /f`` with many ``%%`` or variables (#3696)
 

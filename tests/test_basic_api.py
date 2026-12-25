@@ -16,7 +16,7 @@ import re
 import pytest
 
 from pygments import lexers, formatters, plugin, lex, format, __version__
-from pygments.token import _TokenType, Name, Text, Token
+from pygments.token import _TokenType, Error, Name, Text, Token
 from pygments.lexer import RegexLexer
 from pygments.style import Style
 from pygments.formatter import Formatter
@@ -145,6 +145,7 @@ def test_random_input(cls):
     'ErlangShellLexer', 'LiterateAgdaLexer', 'LiterateHaskellLexer',
     'MatlabSessionLexer', 'MSDOSSessionLexer', 'NodeConsoleLexer',
     'PostgresConsoleLexer', 'PowerShellSessionLexer', 'PsyshConsoleLexer',
+    'PythonConsoleLexer', 'Python2TracebackLexer', 'PythonTracebackLexer',
     'RConsoleLexer', 'RubyConsoleLexer', 'SqliteConsoleLexer',
     'TcshSessionLexer',
 ])
@@ -162,6 +163,42 @@ def test_last_line_without_newline(name):
         text = file.read_text(encoding='utf-8').rstrip('\n')
         tokens = cls(ensurenl=False).get_tokens_unprocessed(text)
         assert ''.join(v for _, _, v in tokens) == text, file.name
+
+
+@pytest.mark.parametrize('name', ['PythonTracebackLexer',
+                                  'Python2TracebackLexer'])
+@pytest.mark.parametrize('text', [
+    # a "File" line at the end of the text made the Python 3 lexer loop
+    '  File "x.py", line 3',
+    'Traceback (most recent call last):\n  File "x.py", line 3, in f',
+    'Traceback (most recent call last):\n  File "x.py", line 3, in f\n    code',
+    'Traceback (most recent call last):\n  File "x.py", line 3, in f\n    code'
+    '\nValueError',
+    'Traceback (most recent call last):\n  File "x.py", line 3, in f\n    code'
+    '\nValueError: bad value',
+    'Traceback (most recent call last):',
+])
+def test_traceback_at_the_end_of_the_text(name, text):
+    tokens = list(getattr(lexers, name)(ensurenl=False)
+                  .get_tokens_unprocessed(text))
+    assert ''.join(v for _, _, v in tokens) == text
+    assert Error not in [t for _, t, _ in tokens]
+
+
+def test_error_location_at_the_end_of_the_text():
+    text = ('Traceback (most recent call last):\n  File "x.py", line 3, in f'
+            '\n    code\n    ^^^^')
+    tokens = list(lexers.PythonTracebackLexer(ensurenl=False)
+                  .get_tokens_unprocessed(text))
+    assert ''.join(v for _, _, v in tokens) == text
+    assert tokens[-1][1:] == (Token.Punctuation.Marker, '^^^^')
+
+
+def test_python_console_traceback_at_the_end_of_the_text():
+    text = '>>> :\n  File "<stdin>", line 1'
+    tokens = list(lexers.PythonConsoleLexer(ensurenl=False)
+                  .get_tokens_unprocessed(text))
+    assert ''.join(v for _, _, v in tokens) == text
 
 
 def test_raw_token_lexer_last_line_without_newline():

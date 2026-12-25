@@ -777,19 +777,23 @@ class PythonTracebackLexer(RegexLexer):
             # without consuming anything otherwise.
             (r'^(?=  File "[^"]+", line \d+(, in .+)?$)', Generic.Traceback, 'intb'),
             (r'^.*\n', Other),
+            # the last line of a text without a line end
+            (r'^.+', Other),
         ],
         'intb': [
-            (r'^(  File )("[^"]+")(, line )(\d+)(, in )(.+)(\n)',
+            # also at the end of the text, where 'root' would push this
+            # state again for the same line, forever
+            (r'^(  File )("[^"]+")(, line )(\d+)(, in )(.+)(\n|\Z)',
              bygroups(Text, Name.Builtin, Text, Number, Text, Name, Whitespace)),
-            (r'^(  File )("[^"]+")(, line )(\d+)(\n)',
+            (r'^(  File )("[^"]+")(, line )(\d+)(\n|\Z)',
              bygroups(Text, Name.Builtin, Text, Number, Whitespace)),
-            (r'^(    )(.+)(\n)',
+            (r'^(    )(.+)(\n|\Z)',
              bygroups(Whitespace, using(PythonLexer), Whitespace), 'markers'),
-            (r'^([ \t]*)(\.\.\.)(\n)',
+            (r'^([ \t]*)(\.\.\.)(\n|\Z)',
              bygroups(Whitespace, Comment, Whitespace)),  # for doctests...
-            (r'^([^:]+)(: )(.+)(\n)',
+            (r'^([^:]+)(: )(.+)(\n|\Z)',
              bygroups(Generic.Error, Text, Name, Whitespace), '#pop'),
-            (r'^([a-zA-Z_][\w.]*)(:?\n)',
+            (r'^([a-zA-Z_][\w.]*)(:?(?:\n|\Z))',
              bygroups(Generic.Error, Whitespace), '#pop'),
             default('#pop'),
         ],
@@ -797,7 +801,7 @@ class PythonTracebackLexer(RegexLexer):
             # Either `PEP 657 <https://www.python.org/dev/peps/pep-0657/>`
             # error locations in Python 3.11+, or single-caret markers
             # for syntax errors before that.
-            (r'^( {4,})([~^]+)(\n)',
+            (r'^( {4,})([~^]+)(\n|\Z)',
              bygroups(Whitespace, Punctuation.Marker, Whitespace),
              '#pop'),
             default('#pop'),
@@ -828,24 +832,26 @@ class Python2TracebackLexer(RegexLexer):
         'root': [
             # Cover both (most recent call last) and (innermost last)
             # The optional ^C allows us to catch keyboard interrupt signals.
-            (r'^(\^C)?(Traceback.*\n)',
+            (r'^(\^C)?(Traceback.*(?:\n|\Z))',
              bygroups(Text, Generic.Traceback), 'intb'),
             # SyntaxError starts with this.
             (r'^(?=  File "[^"]+", line \d+)', Generic.Traceback, 'intb'),
             (r'^.*\n', Other),
+            # the last line of a text without a line end
+            (r'^.+', Other),
         ],
         'intb': [
-            (r'^(  File )("[^"]+")(, line )(\d+)(, in )(.+)(\n)',
+            (r'^(  File )("[^"]+")(, line )(\d+)(, in )(.+)(\n|\Z)',
              bygroups(Text, Name.Builtin, Text, Number, Text, Name, Whitespace)),
-            (r'^(  File )("[^"]+")(, line )(\d+)(\n)',
+            (r'^(  File )("[^"]+")(, line )(\d+)(\n|\Z)',
              bygroups(Text, Name.Builtin, Text, Number, Whitespace)),
-            (r'^(    )(.+)(\n)',
+            (r'^(    )(.+)(\n|\Z)',
              bygroups(Text, using(Python2Lexer), Whitespace), 'marker'),
-            (r'^([ \t]*)(\.\.\.)(\n)',
+            (r'^([ \t]*)(\.\.\.)(\n|\Z)',
              bygroups(Text, Comment, Whitespace)),  # for doctests...
-            (r'^([^:]+)(: )(.+)(\n)',
+            (r'^([^:]+)(: )(.+)(\n|\Z)',
              bygroups(Generic.Error, Text, Name, Whitespace), '#pop'),
-            (r'^([a-zA-Z_]\w*)(:?\n)',
+            (r'^([a-zA-Z_]\w*)(:?(?:\n|\Z))',
              bygroups(Generic.Error, Whitespace), '#pop')
         ],
         'marker': [
