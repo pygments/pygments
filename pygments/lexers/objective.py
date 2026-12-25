@@ -87,10 +87,10 @@ def objective(baselexer):
             'oc_classname': [
                 # interface definition that inherits
                 (r'([a-zA-Z$_][\w$]*)(\s*:\s*)([a-zA-Z$_][\w$]*)?(\s*)(\{)',
-                 bygroups(Name.Class, Text, Name.Class, Text, Punctuation),
+                 bygroups(Name.Class, Text, Name.Class.Ref, Text, Punctuation),
                  ('#pop', 'oc_ivars')),
                 (r'([a-zA-Z$_][\w$]*)(\s*:\s*)([a-zA-Z$_][\w$]*)?',
-                 bygroups(Name.Class, Text, Name.Class), '#pop'),
+                 bygroups(Name.Class, Text, Name.Class.Ref), '#pop'),
                 # interface definition for a category
                 (r'([a-zA-Z$_][\w$]*)(\s*)(\([a-zA-Z$_][\w$]*\))(\s*)(\{)',
                  bygroups(Name.Class, Text, Name.Label, Text, Punctuation),
@@ -181,7 +181,7 @@ def objective(baselexer):
 
             for index, token, value in \
                     baselexer.get_tokens_unprocessed(self, text, stack):
-                if token is Name or token is Name.Class:
+                if token in (Name, Name.Class, Name.Class.Ref):
                     if value in COCOA_INTERFACES or value in COCOA_PROTOCOLS \
                        or value in COCOA_PRIMITIVES:
                         token = Name.Builtin.Pseudo
@@ -442,7 +442,9 @@ class SwiftLexer(RegexLexer):
             (r'(class)(\s+)(var)(\s+)([a-zA-Z_]\w*)',
              bygroups(Keyword.Declaration, Whitespace, Keyword.Declaration,
                       Whitespace, Name.Variable)),
-            (r'(class|enum|extension|struct|protocol)(\s+)([a-zA-Z_]\w*)',
+            (r'(extension)(\s+)([a-zA-Z_]\w*)',
+             bygroups(Keyword.Declaration, Whitespace, Name.Class.Ref)),
+            (r'(class|enum|struct|protocol)(\s+)([a-zA-Z_]\w*)',
              bygroups(Keyword.Declaration, Whitespace, Name.Class)),
             (r'(func)(\s+)([a-zA-Z_]\w*)',
              bygroups(Keyword.Declaration, Whitespace, Name.Function)),
@@ -474,7 +476,7 @@ class SwiftLexer(RegexLexer):
         ],
         'module': [
             (r'\n', Whitespace, '#pop'),
-            (r'[a-zA-Z_]\w*', Name.Class),
+            (r'[a-zA-Z_]\w*', Name.Namespace),
             include('root')
         ],
         'preproc': [
@@ -511,7 +513,7 @@ class SwiftLexer(RegexLexer):
 
         for index, token, value in \
                 RegexLexer.get_tokens_unprocessed(self, text):
-            if token is Name or token is Name.Class:
+            if token in (Name, Name.Class, Name.Class.Ref):
                 if value in COCOA_INTERFACES or value in COCOA_PROTOCOLS \
                    or value in COCOA_PRIMITIVES:
                     token = Name.Builtin.Pseudo

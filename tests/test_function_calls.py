@@ -410,3 +410,28 @@ def test_cddl_generic_rule_definition():
     tokens = list(lex('container<T> = [T]', get_lexer_by_name('cddl')))
     assert (Name.Class, 'container') in tokens
     assert (Name.Class.Ref, 'T') in tokens
+
+
+@pytest.mark.parametrize(('language', 'source'), [
+    ('wren', 'class Child is Parent {}'),
+    ('objective-c', '@interface Child : Parent\n@end'),
+    ('objective-c++', '@interface Child : Parent\n@end'),
+])
+def test_wren_and_objective_c_inheritance(language, source):
+    tokens = list(lex(source, get_lexer_by_name(language)))
+    assert (Name.Class, 'Child') in tokens
+    assert (Name.Class.Ref, 'Parent') in tokens
+
+
+@pytest.mark.parametrize(('language', 'source', 'name'), [
+    ('swift', 'import SomeModule\n', 'SomeModule'),
+    ('elm', 'import Other.Module\n', 'Other.Module'),
+])
+def test_module_imports_use_namespace(language, source, name):
+    assert (Name.Namespace, name) in list(lex(source, get_lexer_by_name(language)))
+
+
+def test_swift_extension_refers_to_existing_type():
+    tokens = list(lex('class Child {}\nextension Child {}\n', get_lexer_by_name('swift')))
+    assert (Name.Class, 'Child') in tokens
+    assert (Name.Class.Ref, 'Child') in tokens

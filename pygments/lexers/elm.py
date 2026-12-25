@@ -9,7 +9,7 @@
 """
 
 from pygments.lexer import RegexLexer, words, include, bygroups
-from pygments.token import Comment, Keyword, Name, Number, Punctuation, \
+from pygments.token import Comment, Keyword, Name, Number, Operator, Punctuation, \
     String, Whitespace
 
 __all__ = ['ElmLexer']
@@ -76,10 +76,10 @@ class ElmLexer(RegexLexer):
             (specialName, Keyword.Reserved),
 
             # Prefix Operators
-            (words((builtinOps), prefix=r'\(', suffix=r'\)'), Name.Function),
+            (words((builtinOps), prefix=r'\(', suffix=r'\)'), Operator),
 
             # Infix Operators
-            (words(builtinOps), Name.Function),
+            (words(builtinOps), Operator),
 
             # Numbers
             include('numbers'),
@@ -107,7 +107,7 @@ class ElmLexer(RegexLexer):
         ],
 
         'imports': [
-            (r'\w+(\.\w+)*', Name.Class, '#pop'),
+            (r'\w+(\.\w+)*', Name.Namespace, '#pop'),
         ],
 
         'numbers': [
