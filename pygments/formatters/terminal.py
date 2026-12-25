@@ -106,6 +106,7 @@ class TerminalFormatter(Formatter):
         return colors[self.darkbg]
 
     def format_unencoded(self, tokensource, outfile):
+        self._lineno = 0
         if self.linenos:
             self._write_lineno(outfile)
 
