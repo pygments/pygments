@@ -38,6 +38,13 @@ Version 2.22.0
 
 - Optimizations:
 
+  * All ``RegexLexer`` based lexers: At each position, try only the rules that
+    can match the character there, instead of every rule of the state in turn.
+    The rules that qualify are found by analyzing their regular expressions,
+    and the order of the rules, and so the tokens, stay the same. Lexing is up
+    to about twice as fast. The tables are built the first time a lexer enters
+    a state, which makes the first use of a lexer a little slower (#3262,
+    suggested by jvoisin)
   * Python: Lex about 25% faster by trying the rules for whitespace, numbers,
     operators and punctuation before those for string prefixes (#3614)
   * Build the regular expressions of ``words()`` rules, which every lexer
