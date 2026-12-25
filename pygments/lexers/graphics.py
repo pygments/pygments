@@ -8,6 +8,8 @@
     :license: BSD, see LICENSE for details.
 """
 
+import re
+
 from pygments.lexer import RegexLexer, words, include, bygroups, using, \
     this, default
 from pygments.token import Text, Comment, Operator, Keyword, Name, \
@@ -158,6 +160,17 @@ class HLSLShaderLexer(RegexLexer):
     mimetypes = ['text/x-hlsl']
     url = 'https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl'
     version_added = '2.3'
+
+    def analyse_text(text):
+        # Match the attribute and system-value semantic on one compute entry point.
+        if re.search(
+            r'^[ \t]*\[\s*(?i:numthreads)\s*\([^\[\]]*\)\s*\]\s*'
+            r'void\s+[A-Za-z_]\w*\s*\([^(){};/"]*:\s*'
+            r'(?i:SV_(?:DispatchThreadID|GroupID|GroupIndex|GroupThreadID))\s*[,)]',
+            text, re.MULTILINE,
+        ):
+            return 0.9
+        return 0
 
     tokens = {
         'root': [
