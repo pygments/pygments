@@ -9,7 +9,8 @@
 """
 
 from pygments.lexer import RegexLexer, words
-from pygments.token import Name, Text, Keyword, Whitespace, Number, Comment
+from pygments.token import Name, Text, Keyword, Whitespace, Number, Comment, \
+    Error
 
 import re
 
@@ -32,23 +33,26 @@ class AMDGPULexer(RegexLexer):
         'root': [
             (r'\s+', Whitespace),
             (r'[\r\n]+', Text),
-            (r'(([a-z_0-9])*:([a-z_0-9])*)', Name.Attribute),
-            (r'(\[|\]|\(|\)|,|\:|\&)', Text),
-            (r'([;#]|//).*?\n', Comment.Single),
-            (r'((s_)?(scratch|ds|buffer|flat|image)_[a-z0-9_]+)', Keyword.Reserved),
-            (r'(_lo|_hi)', Name.Variable),
-            (r'(vmcnt|lgkmcnt|expcnt)', Name.Attribute),
-            (r'(attr[0-9].[a-z])', Name.Attribute),
+            (r'([a-z_0-9])*:([a-z_0-9])*', Name.Attribute),
+            (r'[\[\](),:&]', Text),
+            (r'([;#]|//)[^\n]*\n', Comment.Single),
+            (r'(s_)?(scratch|ds|buffer|flat|image)_[a-z0-9_]+', Keyword.Reserved),
+            (r'_lo|_hi', Name.Variable),
+            (r'vmcnt|lgkmcnt|expcnt', Name.Attribute),
+            (r'attr[0-9].[a-z]', Name.Attribute),
             (words((
                 'op', 'vaddr', 'vdata', 'off', 'soffset', 'srsrc', 'format',
                 'offset', 'offen', 'idxen', 'glc', 'dlc', 'slc', 'tfe', 'lds',
                 'lit', 'unorm'), suffix=r'\b'), Name.Attribute),
-            (r'(label_[a-z0-9]+)', Keyword),
-            (r'(_L[0-9]*)', Name.Variable),
+            (r'label_[a-z0-9]+', Keyword),
+            (r'_L[0-9]*', Name.Variable),
             (r'[sv]_[a-z0-9_]+', Keyword),
-            (r'(v[0-9.]+|vcc|exec|v)', Name.Variable),
+            (r'v[0-9.]+|vcc|exec|v', Name.Variable),
             (r's[0-9.]+|s', Name.Variable),
             (r'[0-9]+\.[^0-9]+', Number.Float),
-            (r'(0[xX][a-z0-9]+)|([0-9]+)', Number.Integer)
+            (r'(0[xX][a-z0-9]+)|([0-9]+)', Number.Integer),
+            # a word that no rule accepts: take all of it at once, since the
+            # label rule scans the whole word each time it fails
+            (r'[a-z_0-9]+', Error),
         ]
     }

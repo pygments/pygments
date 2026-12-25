@@ -1,0 +1,26 @@
+---input---
+>> _false
+_return _false
+_RETURN a
+_Return a
+
+---tokens---
+'>>'          Operator
+' '           Text.Whitespace
+'_false'      Literal
+'\n'          Text.Whitespace
+
+'_return'     Operator
+' '           Text.Whitespace
+'_false'      Literal
+'\n'          Text.Whitespace
+
+'_RETURN'     Operator
+' '           Text.Whitespace
+'a'           Name
+'\n'          Text.Whitespace
+
+'_Return'     Operator
+' '           Text.Whitespace
+'a'           Name
+'\n'          Text.Whitespace

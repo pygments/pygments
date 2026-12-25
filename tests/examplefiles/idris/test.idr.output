@@ -267,7 +267,9 @@
 't'           Text
 '\n'          Text.Whitespace
 
-'\n  '        Text.Whitespace
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
 'lookup'      Name.Function
 ' '           Text.Whitespace
 ':'           Operator.Word
@@ -745,7 +747,9 @@
 'a'           Text
 '\n'          Text.Whitespace
 
-'\n  '        Text.Whitespace
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
 'pure'        Name.Function
 ' '           Text.Whitespace
 ':'           Operator.Word
@@ -1023,7 +1027,12 @@
 '.'           Operator.Word
 ' '           Text.Whitespace
 'fromInteger' Text
-'\n\n  '      Text.Whitespace
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+' '           Text.Whitespace
 '||| Evaluates an expression in the given context.' Comment.Single
 '\n'          Text.Whitespace
 
@@ -1291,7 +1300,9 @@
 '))'          Operator.Word
 '\n'          Text.Whitespace
 
-'\n  '        Text.Whitespace
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
 'eId'         Name.Function
 ' '           Text.Whitespace
 ':'           Operator.Word
@@ -1326,7 +1337,9 @@
 ')'           Operator.Word
 '\n'          Text.Whitespace
 
-'\n  '        Text.Whitespace
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
 'eTEST'       Name.Function
 ' '           Text.Whitespace
 ':'           Operator.Word
@@ -1369,7 +1382,9 @@
 ')'           Operator.Word
 '\n'          Text.Whitespace
 
-'\n  '        Text.Whitespace
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
 'eAdd'        Name.Function
 ' '           Text.Whitespace
 ':'           Operator.Word
@@ -1418,7 +1433,9 @@
 ')'           Operator.Word
 '\n'          Text.Whitespace
 
-'\n  '        Text.Whitespace
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
 'eDouble'     Name.Function
 ' '           Text.Whitespace
 ':'           Operator.Word
@@ -1466,7 +1483,9 @@
 '))'          Operator.Word
 '\n'          Text.Whitespace
 
-'\n  '        Text.Whitespace
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
 'eFac'        Name.Function
 ' '           Text.Whitespace
 ':'           Operator.Word
@@ -1552,13 +1571,19 @@
 'eFac'        Text
 ' '           Text.Whitespace
 '4'           Literal.Number.Integer
-'\n\n'        Text.Whitespace
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
 
 '--testFacTooBig : Int' Comment.Single
 '\n'          Text.Whitespace
 
 '--testFacTooBig = interp [] eFac 100000' Comment.Single
-'\n\n '       Text.Whitespace
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
 '{-'          Comment.Multiline
 'testFacTooBig2 : Int\ntestFacTooBig2 = interp [] eFac 1000\n' Comment.Multiline
 

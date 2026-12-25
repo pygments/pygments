@@ -68,6 +68,18 @@ def test_invalid_raw_token():
     )
 
 
+def test_raw_token_non_identifier_token_name():
+    # A token name component is copied verbatim into the formatter output (the
+    # HTML class attribute, the \PY{...} argument in LaTeX), so a component
+    # that is not an identifier must not be turned into a token type.
+    line = 'Token.A" onmouseover="x\t\'v\''
+    assert (
+        highlight(line, RawTokenLexer(), RawTokenFormatter())
+        == b'Token.Error\t\'Token.A" onmouseover="x\\t\\\'v\\\'\\n\'\n'
+    )
+    assert '<span class="err">' in highlight(line, RawTokenLexer(), HtmlFormatter())
+
+
 def test_raw_token_error_color():
     # ``error_color`` wraps Error tokens in an ANSI color. The output stream is
     # binary, so the colorized line must stay bytes (regression test for the

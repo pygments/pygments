@@ -1,6 +1,6 @@
 '#'           Comment.Preproc
 'pike __REAL_VERSION__' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -2510,7 +2510,7 @@
 
 '#'           Comment.Preproc
 'define NOPE(X) mixed X (mixed ... args) { error("This is a FakeFile. %s is not available.\\n", #X); }' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 'NOPE'        Name
 '('           Punctuation

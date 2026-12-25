@@ -1,0 +1,66 @@
+---input---
+<syntaxhighlight. lang="foobar" <!--note --> print --x</syntaxhighlight>
+<score. lang="abc" <!--note --> x --y</score>
+<syntaxhighlight a--></syntaxhighlight>
+<score a--></score>
+
+---tokens---
+'<'           Punctuation
+'syntaxhighlight' Name.Tag
+'.'           Error
+' '           Text.Whitespace
+'lang'        Name.Attribute
+'='           Operator
+'"'           Literal.String.Double
+'foobar'      Literal.String.Double
+'"'           Literal.String.Double
+' '           Text.Whitespace
+'<!--note -->' Comment.Multiline
+' '           Text.Whitespace
+'print'       Name.Attribute
+' '           Text.Whitespace
+'--x'         Name.Attribute
+'</'          Punctuation
+'syntaxhighlight' Name.Tag
+'>'           Punctuation
+'\n'          Text
+
+'<'           Punctuation
+'score'       Name.Tag
+'.'           Error
+' '           Text.Whitespace
+'lang'        Name.Attribute
+'='           Operator
+'"'           Literal.String.Double
+'abc'         Literal.String.Double
+'"'           Literal.String.Double
+' '           Text.Whitespace
+'<!--note -->' Comment.Multiline
+' '           Text.Whitespace
+'x'           Name.Attribute
+' '           Text.Whitespace
+'--y'         Name.Attribute
+'</'          Punctuation
+'score'       Name.Tag
+'>'           Punctuation
+'\n'          Text
+
+'<'           Punctuation
+'syntaxhighlight' Name.Tag
+' '           Text.Whitespace
+'a--'         Name.Attribute
+'>'           Error
+'</'          Punctuation
+'syntaxhighlight' Name.Tag
+'>'           Punctuation
+'\n'          Text
+
+'<'           Punctuation
+'score'       Name.Tag
+' '           Text.Whitespace
+'a--'         Name.Attribute
+'>'           Error
+'</'          Punctuation
+'score'       Name.Tag
+'>'           Punctuation
+'\n'          Text

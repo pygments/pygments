@@ -33,19 +33,23 @@ class PrologLexer(RegexLexer):
             (r'/\*', Comment.Multiline, 'nested-comment'),
             (r'%.*', Comment.Single),
             # character literal
-            (r'0\'.', String.Char),
+            (r"0'(?:\\x[0-9a-fA-F]+\\?|\\[0-7]+\\?|\\.|''|.)", String.Char),
             (r'0b[01]+', Number.Bin),
             (r'0o[0-7]+', Number.Oct),
             (r'0x[0-9a-fA-F]+', Number.Hex),
             # literal with prepended base
             (r'\d\d?\'[a-zA-Z0-9]+', Number.Integer),
-            (r'(\d+\.\d*|\d*\.\d+)([eE][+-]?[0-9]+)?', Number.Float),
-            (r'\d+', Number.Integer),
+            # a dot that no digit follows ends the clause
+            (r'\d*\.\d+([eE][+-]?[0-9]+)?', Number.Float),
+            (r'\d+[eE][+-]?[0-9]+', Number.Float),
+            (r'\d+(?:_\d+)*', Number.Integer),
             (r'[\[\](){}|.,;!]', Punctuation),
             (r':-|-->', Punctuation),
-            (r'"(?:\\x[0-9a-fA-F]+\\|\\u[0-9a-fA-F]{4}|\\U[0-9a-fA-F]{8}|'
-             r'\\[0-7]+\\|\\["\\abcefnrstv]|[^\\"])*"', String.Double),
-            (r"'(?:''|[^'])*'", String.Atom),  # quoted atom
+            # The closing quote is optional, so that unterminated text is not
+            # scanned to the end again at every following quote.
+            (r'"(?:\\[\s\S]|[^\\"])*"?', String.Double),
+            (r'`(?:\\[\s\S]|[^\\`])*`?', String.Backtick),
+            (r"'(?:''|\\[\s\S]|[^'\\])*'?", String.Atom),  # quoted atom
             # Needs to not be followed by an atom.
             # (r'=(?=\s|[a-zA-Z\[])', Operator),
             (r'is\b', Operator),
@@ -105,7 +109,7 @@ class LogtalkLexer(RegexLexer):
             # Directives
             (r'^\s*:-\s', Punctuation, 'directive'),
             # Comments
-            (r'%.*?\n', Comment),
+            (r'%[^\n]*\n', Comment),
             (r'/\*[\s\S]*?\*/', Comment),
             # Whitespace
             (r'\n', Text),
@@ -117,7 +121,7 @@ class LogtalkLexer(RegexLexer):
             (r'0x[0-9a-fA-F]+', Number.Hex),
             (r'\d+\.?\d*(?:[eE][+-]?\d+)?', Number),
             # Variables
-            (r'([A-Z_][a-zA-Z0-9_]*)', Name.Variable),
+            (r'[A-Z_][a-zA-Z0-9_]*', Name.Variable),
             # Event handlers
             (r'(after|before)(?=[(])', Keyword),
             # Message forwarding handler
@@ -193,7 +197,7 @@ class LogtalkLexer(RegexLexer):
             (r'\bhalt\b', Keyword),
             (r'halt(?=[(])', Keyword),
             # Message sending operators
-            (r'(::|:|\^\^)', Operator),
+            (r'::|:|\^\^', Operator),
             # External call
             (r'[{}]', Keyword),
             # Logic and control
@@ -202,28 +206,28 @@ class LogtalkLexer(RegexLexer):
             # Sorting
             (r'(key)?sort(?=[(])', Keyword),
             # Bitwise functors
-            (r'(>>|<<|/\\|\\\\|\\)', Operator),
+            (r'>>|<<|/\\|\\\\|\\', Operator),
             # Predicate aliases
             (r'\bas\b', Operator),
             # Arithmetic evaluation
             (r'\bis\b', Keyword),
             # Arithmetic comparison
-            (r'(=:=|=\\=|<|=<|>=|>)', Operator),
+            (r'=:=|=\\=|<|=<|>=|>', Operator),
             # Term creation and decomposition
             (r'=\.\.', Operator),
             # Term unification
-            (r'(=|\\=)', Operator),
+            (r'=|\\=', Operator),
             # Term comparison
-            (r'(==|\\==|@=<|@<|@>=|@>)', Operator),
+            (r'==|\\==|@=<|@<|@>=|@>', Operator),
             # Evaluable functors
-            (r'(//|[-+*/])', Operator),
+            (r'//|[-+*/]', Operator),
             (r'\b(e|pi|div|mod|rem)\b', Operator),
             # Other arithmetic functors
             (r'\b\*\*\b', Operator),
             # DCG rules
             (r'-->', Operator),
             # Control constructs
-            (r'([!;]|->)', Operator),
+            (r'[!;]|->', Operator),
             # Logic and control
             (r'\\+', Operator),
             # Mode operators
@@ -284,20 +288,20 @@ class LogtalkLexer(RegexLexer):
             (r'0x[0-9a-fA-F]+', Number.Hex),
             (r'\d+\.?\d*(?:[eE][+-]?\d+)?', Number),
             # Variables
-            (r'([A-Z_][a-zA-Z0-9_]*)', Name.Variable),
+            (r'[A-Z_][a-zA-Z0-9_]*', Name.Variable),
             # Atoms
             (r"[a-z][a-zA-Z0-9_]*", Text),
             (r"'", String, 'quoted_atom'),
             # Double-quoted terms
             (r'"', String, 'double_quoted_term'),
             # End of entity-opening directive
-            (r'([)]\.)', Text, 'root'),
+            (r'[)]\.', Text, 'root'),
             # Scope operator
-            (r'(::)', Operator),
+            (r'::', Operator),
             # Punctuation
             (r'[()\[\],.|]', Text),
             # Comments
-            (r'%.*?\n', Comment),
+            (r'%[^\n]*\n', Comment),
             (r'/\*[\s\S]*?\*/', Comment),
             # Whitespace
             (r'\n', Text),

@@ -11,7 +11,7 @@
 import re
 
 from pygments.lexer import Lexer, RegexLexer, include, bygroups, default, \
-    using, this, words, do_insertions, line_re
+    using, this, words, do_insertions, all_lines_re
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Other, Generic
 from pygments.util import get_bool_opt, get_list_opt, shebang_matches
@@ -55,7 +55,7 @@ class ZephirLexer(RegexLexer):
             (r'\n', Text, '#pop')
         ],
         'root': [
-            (r'^(?=\s|/)', Text, 'slashstartsregex'),
+            (r'^(?=[\s/])', Text, 'slashstartsregex'),
             include('commentsandwhitespace'),
             (r'\+\+|--|~|&&|\?|:|\|\||\\(?=\n)|'
              r'(<<|>>>?|==?|!=?|->|[-<>+*%&|^/])=?', Operator, 'slashstartsregex'),
@@ -110,7 +110,7 @@ class PsyshConsoleLexer(Lexer):
         phplexer = PhpLexer(**self.options)
         curcode = ''
         insertions = []
-        for match in line_re.finditer(text):
+        for match in all_lines_re.finditer(text):
             line = match.group()
             if line.startswith('>>> ') or line.startswith('... '):
                 insertions.append((len(curcode),
@@ -127,7 +127,7 @@ class PsyshConsoleLexer(Lexer):
                     curcode = ''
                     insertions = []
                 yield match.start(), Generic.Output, line
-        if curcode:
+        if curcode or insertions:
             yield from do_insertions(insertions,
                                      phplexer.get_tokens_unprocessed(curcode))
 
@@ -187,21 +187,27 @@ class PhpLexer(RegexLexer):
         ],
         'php': [
             (r'\?>', Comment.Preproc, '#pop'),
-            (r'(<<<)([\'"]?)(' + _ident_nons + r')(\2\n.*?\n\s*)(\3)(;?)(\n)',
+            # a heredoc without a terminator extends to the end of the text
+            (r'(<<<)([\'"]?)(' + _ident_nons + r')'
+             r'(?:(\2\n.*?\n[^\S\n]*)(\3)(?!\w|[^\x00-\x7f])(;?)(\n?)|(\2\n.*\Z))',
              bygroups(String, String, String.Delimiter, String, String.Delimiter,
-                      Punctuation, Text)),
+                      Punctuation, Text, String)),
             (r'\s+', Text),
             (r'#\[', Punctuation, 'attribute'),
-            (r'#.*?\n', Comment.Single),
-            (r'//.*?\n', Comment.Single),
+            # a closing tag ends the comment as well
+            (r'(?:#|//)[^\n?]*(?:\?(?!>)[^\n?]*)*\n?', Comment.Single),
             # put the empty comment here, it is otherwise seen as
             # the start of a docstring
             (r'/\*\*/', Comment.Multiline),
-            (r'/\*\*.*?\*/', String.Doc),
-            (r'/\*.*?\*/', Comment.Multiline),
+            # a comment without an end extends to the end of the text
+            (r'/\*\*.*?(?:\*/|\Z)', String.Doc),
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
             (r'(->|::)(\s*)(' + _ident_nons + ')',
              bygroups(Operator, Text, Name.Attribute)),
-            (r'[~!%^&*+=|:.<>/@-]+', Operator),
+            # stop before a comment or a heredoc
+            (r'[~!%^&*+=|:.<>/@-]'
+             r'(?:(?!//|/\*|<<<[\'"]?(?:[_a-z]|[^\x00-\x7f]))[~!%^&*+=|:.<>/@-])*',
+             Operator),
             (r'\?', Operator),  # don't add to the charclass above!
             (r'[\[\]{}();,]+', Punctuation),
             (r'(new)(\s+)(class)\b', bygroups(Keyword, Text, Keyword)),
@@ -228,12 +234,13 @@ class PhpLexer(RegexLexer):
             (r'\$\{', Name.Variable, 'variablevariable'),
             (r'\$+' + _ident_inner, Name.Variable),
             (_ident_inner, Name.Other),
-            (r'(\d+\.\d*|\d*\.\d+)(e[+-]?[0-9]+)?', Number.Float),
-            (r'\d+e[+-]?[0-9]+', Number.Float),
-            (r'0[0-7]+', Number.Oct),
-            (r'0x[a-f0-9]+', Number.Hex),
-            (r'\d+', Number.Integer),
-            (r'0b[01]+', Number.Bin),
+            (r'(\d+(?:_\d+)*\.(?:\d+(?:_\d+)*)?|\.\d+(?:_\d+)*)'
+             r'(e[+-]?\d+(?:_\d+)*)?', Number.Float),
+            (r'\d+(?:_\d+)*e[+-]?\d+(?:_\d+)*', Number.Float),
+            (r'0[o_]?[0-7]+(?:_[0-7]+)*', Number.Oct),
+            (r'0x[a-f0-9]+(?:_[a-f0-9]+)*', Number.Hex),
+            (r'0b[01]+(?:_[01]+)*', Number.Bin),
+            (r'\d+(?:_\d+)*', Number.Integer),
             (r"'([^'\\]*(?:\\.[^'\\]*)*)'", String.Single),
             (r'`([^`\\]*(?:\\.[^`\\]*)*)`', String.Backtick),
             (r'"', String.Double, 'string'),

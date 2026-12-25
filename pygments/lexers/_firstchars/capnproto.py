@@ -1,0 +1,18 @@
+DATA = {
+    '041cf2dd9f164f99': '))]]',
+    '09d9e89ee9bfc2c6': '##',
+    '0fb8b304e3d508f8': '==',
+    '21debc8716a24702': '::',
+    '2b72edfbc2f84354': None,
+    '5172c0d2def30926': '..09AZ__az\U0010ffff\U0010ffff',
+    '5f1f4fe0a879201c': '$$',
+    '67fccf4b2a06e9fc': None,
+    '7e12624d8279394b': '\t\r\x1c \U0010ffff\U0010ffff',
+    '81002bc2ff33b7c4': None,
+    '8619c0fe3b961c10': '(([[',
+    'a3fd9d0365ed4737': None,
+    'd08081987efb91c6': None,
+    'e8819912664abf53': '@@',
+    'f8d6021b36a0560f': None,
+    'ffe37d4acbab9bfb': 'aaccefiioossuuww',
+}

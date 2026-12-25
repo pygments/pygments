@@ -23,6 +23,9 @@ jobs:
         # Run macOS CI only when pushing tags, not on every push/PR.
         # There seems not to be a prettier solution than this trick ...
         exclude:
+          # Python 3.9 is not available on the ubuntu-latest runners anymore.
+          - os: ubuntu-latest
+            python-version: "3.9"
           - os: ${{ !(github.event_name == 'push' && startsWith(github.event.ref, 'refs/tags/')) && 'macos-latest' || 'dummy' }}
 
     steps:
@@ -69,6 +72,26 @@ jobs:
       run: |
         if git ls-files -m | grep mapping; then
           echo 'Please run "tox -e mapfiles" and add the changes to a commit.'
+          exit 1
+        fi
+
+  check-firstchars:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v6
+    - uses: actions/setup-python@v6
+      with:
+        python-version: "3.x"
+    - name: Install tox
+      run: pip install -r requirements.txt
+    - name: Regenerate the first characters of the lexer patterns
+      run: tox -e firstchars
+    - name: Fail if the first characters changed
+      run: |
+        if [ -n "$(git status --porcelain pygments/lexers/_firstchars)" ]; then
+          git status --short pygments/lexers/_firstchars
+          echo 'Please run "tox -e firstchars" and add the changes to a commit.'
           exit 1
         fi
 

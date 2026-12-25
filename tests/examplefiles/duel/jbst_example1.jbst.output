@@ -5,11 +5,15 @@
 ' '           Text.Whitespace
 'Name'        Name.Other
 '='           Operator
-'"MyApp.MyJbstControl"' Literal.String.Double
+'"'           Literal.String.Double
+'MyApp.MyJbstControl' Literal.String.Double
+'"'           Literal.String.Double
 ' '           Text.Whitespace
 'Language'    Name.Other
 '='           Operator
-'"JavaScript"' Literal.String.Double
+'"'           Literal.String.Double
+'JavaScript'  Literal.String.Double
+'"'           Literal.String.Double
 ' '           Text.Whitespace
 '%>'          Name.Tag
 '\n\n'        Text

@@ -1,0 +1,32 @@
+---input---
+HTTP/1.1 200 OK
+Content-Type: Application/Problem+JSON; charset=UTF-8
+
+{"value": 42}
+
+---tokens---
+'HTTP'        Keyword.Reserved
+'/'           Operator
+'1.1'         Literal.Number
+' '           Text
+'200'         Literal.Number
+' '           Text
+'OK'          Name.Exception
+'\n'          Text
+
+'Content-Type' Name.Attribute
+''            Text
+':'           Operator
+' '           Text
+'Application/Problem+JSON; charset=UTF-8' Literal
+'\n'          Text
+
+'\n'          Text
+
+'{'           Punctuation
+'"value"'     Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'42'          Literal.Number.Integer
+'}'           Punctuation
+'\n'          Text.Whitespace

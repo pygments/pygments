@@ -106,22 +106,9 @@
 ' '           Text.Whitespace
 '$'           Literal.String
 '"'           Literal.String
-'s'           Literal.String
-'i'           Literal.String
-'m'           Literal.String
-'p'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
-' '           Literal.String
+'simple '     Literal.String
 '$splice'     Name
-' '           Literal.String
-'s'           Literal.String
-'t'           Literal.String
-'r'           Literal.String
-'i'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-' '           Literal.String
+' string '    Literal.String
 '$'           Name
 '('           Punctuation
 'spliceMethod' Name
@@ -144,51 +131,11 @@
 '='           Punctuation
 ' '           Text.Whitespace
 '<#'          Literal.String
-'\n'          Literal.String
-
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-'r'           Literal.String
-'e'           Literal.String
-'c'           Literal.String
-'u'           Literal.String
-'r'           Literal.String
-'s'           Literal.String
-'i'           Literal.String
-'v'           Literal.String
-'e'           Literal.String
-' '           Literal.String
+'\n        recursive ' Literal.String
 '<#'          Literal.String
-' '           Literal.String
-'s'           Literal.String
-'t'           Literal.String
-'r'           Literal.String
-'i'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-' '           Literal.String
+' string '    Literal.String
 '#>'          Literal.String
-' '           Literal.String
-'s'           Literal.String
-'a'           Literal.String
-'m'           Literal.String
-'p'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
-'\n'          Literal.String
-
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
+' sample\n      ' Literal.String
 '#>'          Literal.String
 ';'           Punctuation
 '\n'          Text.Whitespace
@@ -202,57 +149,13 @@
 ' '           Text.Whitespace
 '$'           Literal.String
 '<#'          Literal.String
-'\n'          Literal.String
-
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-'r'           Literal.String
-'e'           Literal.String
-'c'           Literal.String
-'u'           Literal.String
-'r'           Literal.String
-'s'           Literal.String
-'i'           Literal.String
-'v'           Literal.String
-'e'           Literal.String
-' '           Literal.String
+'\n        recursive ' Literal.String
 '$splice'     Name
 ' '           Literal.String
 '<#'          Literal.String
-' '           Literal.String
-'s'           Literal.String
-'t'           Literal.String
-'r'           Literal.String
-'i'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-' '           Literal.String
+' string '    Literal.String
 '#>'          Literal.String
-' '           Literal.String
-'s'           Literal.String
-'a'           Literal.String
-'m'           Literal.String
-'p'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
-'\n'          Literal.String
-
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-'.'           Literal.String
-'.'           Literal.String
+' sample\n        ..' Literal.String
 '$'           Name
 '('           Punctuation
 'lst'         Name
@@ -289,18 +192,7 @@
 ')'           Punctuation
 '"'           Punctuation
 ')'           Punctuation
-' '           Literal.String
-'s'           Literal.String
-'t'           Literal.String
-'r'           Literal.String
-'\n'          Literal.String
-
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
-' '           Literal.String
+' str\n      ' Literal.String
 '#>'          Literal.String
 ';'           Punctuation
 '\n'          Text.Whitespace

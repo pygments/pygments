@@ -11,7 +11,7 @@
 import re
 
 from pygments.lexer import Lexer, RegexLexer, bygroups, words, do_insertions, \
-    include, default, line_re
+    include, default, all_lines_re
 from pygments.token import Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Generic, Whitespace
 
@@ -86,6 +86,42 @@ class ErlangLexer(RegexLexer):
 
     base_re = r'(?:[2-9]|[12][0-9]|3[0-6])'
 
+    def gen_erlang_sigil_rules(escape_re):
+        # EEP 66: Sigils on string literals
+        # https://www.erlang.org/eeps/eep-0066.html
+        delimiters = [
+            (r'\(', r'\)', 'pa'),
+            (r'\[', r'\]', 'sb'),
+            (r'\{', r'\}', 'cb'),
+            ('<', '>', 'ab'),
+            ('/', '/', 'slas'),
+            (r'\|', r'\|', 'pipe'),
+            ("'", "'", 'apos'),
+            ('"', '"', 'quot'),
+            ('`', '`', 'grave'),
+            ('#', '#', 'hash'),
+        ]
+        states = {'sigils': []}
+        for start, end, name in delimiters:
+            state = 'sigil-' + name
+            states['sigils'] += [
+                # ~B and ~S are verbatim
+                (rf'(~[BS])({start})', bygroups(String.Affix, String),
+                 state + '-verbatim'),
+                (rf'(~[bs]?)({start})', bygroups(String.Affix, String), state),
+            ]
+            states[state] = [
+                (escape_re, String.Escape),
+                (end, String, '#pop'),
+                (rf'[^{end}\\]+', String),
+                (r'\\', String),
+            ]
+            states[state + '-verbatim'] = [
+                (rf'[^{end}]+', String),
+                (end, String, '#pop'),
+            ]
+        return states
+
     tokens = {
         'root': [
             (r'\s+', Whitespace),
@@ -95,6 +131,11 @@ class ErlangLexer(RegexLexer):
             (words(word_operators, suffix=r'\b'), Operator.Word),
             (r'^-', Punctuation, 'directive'),
             (operators, Operator),
+            # EEP 64: Triple-quoted strings
+            # https://www.erlang.org/eeps/eep-0064.html
+            (r'(~[bBsS]?)?(?<!")(("{3,})[^\S\n]*\n(?:[^\n]*\n)*?[^\S\n]*\3)(?!")',
+             bygroups(String.Affix, String, None)),
+            include('sigils'),
             (r'"', String, 'string'),
             (r'<<', Name.Label),
             (r'>>', Name.Label),
@@ -102,8 +143,8 @@ class ErlangLexer(RegexLexer):
             ('(?:^|(?<=:))(' + atom_re + r')(\s*)(\()',
              bygroups(Name.Function, Whitespace, Punctuation)),
             (r'[+-]?' + base_re + r'#[0-9a-zA-Z]+', Number.Integer),
+            (r'[+-]?\d+\.\d+([eE][+-]?\d+)?', Number.Float),
             (r'[+-]?\d+', Number.Integer),
-            (r'[+-]?\d+.\d+', Number.Float),
             (r'[]\[:_@\".{}()|;,]', Punctuation),
             (variable_re, Name.Variable),
             (atom_re, Name),
@@ -144,6 +185,7 @@ class ErlangLexer(RegexLexer):
             (r'(?=\})', Punctuation, '#pop'),
         ],
     }
+    tokens.update(gen_erlang_sigil_rules(escape_re))
 
 
 class ErlangShellLexer(Lexer):
@@ -164,7 +206,7 @@ class ErlangShellLexer(Lexer):
 
         curcode = ''
         insertions = []
-        for match in line_re.finditer(text):
+        for match in all_lines_re.finditer(text):
             line = match.group()
             m = self._prompt_re.match(line)
             if m is not None:
@@ -182,7 +224,7 @@ class ErlangShellLexer(Lexer):
                     yield match.start(), Generic.Traceback, line
                 else:
                     yield match.start(), Generic.Output, line
-        if curcode:
+        if curcode or insertions:
             yield from do_insertions(insertions,
                                      erlexer.get_tokens_unprocessed(curcode))
 
@@ -303,7 +345,7 @@ class ElixirLexer(RegexLexer):
             states['sigils'] += [
                 (rf'(~[a-z])({term})', bygroups(token, String.Heredoc),
                     (name + '-end', name + '-intp')),
-                (rf'(~[A-Z])({term})', bygroups(token, String.Heredoc),
+                (rf'(~[A-Z][A-Z0-9]*)({term})', bygroups(token, String.Heredoc),
                     (name + '-end', name + '-no-intp')),
             ]
 
@@ -323,7 +365,7 @@ class ElixirLexer(RegexLexer):
         for lterm, rterm, rterm_class, name in terminators:
             states['sigils'] += [
                 (r'~[a-z]' + lterm, token, name + '-intp'),
-                (r'~[A-Z]' + lterm, token, name + '-no-intp'),
+                (r'~[A-Z][A-Z0-9]*' + lterm, token, name + '-no-intp'),
             ]
             states[name + '-intp'] = \
                 gen_elixir_sigstr_rules(rterm, rterm_class, token)
@@ -334,7 +376,7 @@ class ElixirLexer(RegexLexer):
 
     op3_re = "|".join(re.escape(s) for s in OPERATORS3)
     op2_re = "|".join(re.escape(s) for s in OPERATORS2)
-    op1_re = "|".join(re.escape(s) for s in OPERATORS1)
+    op1_re = "[{}]".format(re.escape("".join(OPERATORS1)))
     ops_re = rf'(?:{op3_re}|{op2_re}|{op1_re})'
     punctuation_re = "|".join(re.escape(s) for s in PUNCTUATION)
     alnum = r'\w'
@@ -373,7 +415,7 @@ class ElixirLexer(RegexLexer):
             (r":'", String.Symbol, 'string_single_atom'),
 
             # [keywords: ...]
-            (rf'({special_atom_re}|{complex_name_re})(:)(?=\s|\n)',
+            (rf'({special_atom_re}|{complex_name_re})(:)(?=\s)',
                 bygroups(String.Symbol, Punctuation)),
 
             # @attributes
@@ -498,13 +540,15 @@ class ElixirConsoleLexer(Lexer):
         curcode = ''
         in_error = False
         insertions = []
-        for match in line_re.finditer(text):
+        for match in all_lines_re.finditer(text):
             line = match.group()
             if line.startswith('** '):
                 in_error = True
+                # the newline, if there is one, is lexed as code
+                message = line.rstrip('\n')
                 insertions.append((len(curcode),
-                                   [(0, Generic.Error, line[:-1])]))
-                curcode += line[-1:]
+                                   [(0, Generic.Error, message)]))
+                curcode += line[len(message):]
             else:
                 m = self._prompt_re.match(line)
                 if m is not None:
@@ -521,6 +565,6 @@ class ElixirConsoleLexer(Lexer):
                         insertions = []
                     token = Generic.Error if in_error else Generic.Output
                     yield match.start(), token, line
-        if curcode:
+        if curcode or insertions:
             yield from do_insertions(
                 insertions, exlexer.get_tokens_unprocessed(curcode))

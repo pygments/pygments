@@ -6,10 +6,14 @@
     :license: BSD, see LICENSE for details.
 """
 
+import io
+import re
+
 from pygments import highlight
 from pygments.lexer import RegexLexer
 from pygments.lexers import PythonLexer
 from pygments.style import Style
+from pygments.styles import get_all_styles
 from pygments.token import Token
 from pygments.formatters import GroffFormatter
 
@@ -91,3 +95,65 @@ def test_wrap_does_not_duplicate_characters():
     # A piece that does end in a newline still keeps that trailing newline.
     fmt = GroffFormatter(wrap=4)
     assert fmt._wrap_line("123456\n") == "1234\n56\n"
+
+
+def test_escape_chars_astral_code_points():
+    # groff_char(7): a Unicode code point "can be accessed with four to six
+    # hexadecimal digits, with hexadecimal letters accepted in uppercase form
+    # only".  Code points above U+FFFF used to be written with eight digits,
+    # which groff rejects ("special character 'u0001F600' not defined") and
+    # drops the character from the output.
+    fmt = GroffFormatter()
+    assert fmt._escape_chars('\u00e9') == r'\[u00E9]'
+    assert fmt._escape_chars('\u20ac') == r'\[u20AC]'
+    assert fmt._escape_chars('\U0001f600') == r'\[u1F600]'
+    assert fmt._escape_chars('\U00020b9f') == r'\[u20B9F]'
+
+    for char in '\u00a0\u00e9\u0100\u20ac\U0001f600\U00020b9f\U0010fffd':
+        digits = fmt._escape_chars(char)[3:-1]
+        assert 4 <= len(digits) <= 6, (char, digits)
+        assert digits == digits.upper()
+        assert int(digits, 16) == ord(char)
+
+
+def test_define_background_colors():
+    class BgStyle(Style):
+        styles = {
+            Token.Name: 'bg:#112233',
+            Token.Error: '#FF0000 bg:#FAA',
+            Token.Comment: 'bg:ansigreen',
+            Token.String: '#112233 bg:#112233',
+            Token.Keyword: 'bg:transparent',
+        }
+
+    out = highlight('a$', ToyLexer(), GroffFormatter(style=BgStyle))
+    defcolors = [line for line in out.splitlines() if line.startswith('.defcolor ')]
+    assert defcolors == [
+        '.defcolor 007f00 rgb #007f00',
+        '.defcolor 112233 rgb #112233',
+        '.defcolor FF0000 rgb #FF0000',
+        '.defcolor FFAAAA rgb #FFAAAA',
+    ]
+    assert r'\M[112233]a\M[]' in out
+
+
+def test_all_builtin_styles_define_referenced_colors():
+    color_ref_re = re.compile(r'\\[mM]\[([^\]]+)\]')
+    for style_name in get_all_styles():
+        fmt = GroffFormatter(style=style_name)
+        buf = io.StringIO()
+        fmt._define_colors(buf)
+        defined = {
+            line.split()[1]
+            for line in buf.getvalue().splitlines()
+            if line.startswith('.defcolor ')
+        }
+        referenced = {
+            match.group(1)
+            for start, _ in fmt.styles.values()
+            for match in color_ref_re.finditer(start)
+        }
+        assert referenced <= defined, (
+            f'Style {style_name!r} references undefined groff colors: '
+            f'{sorted(referenced - defined)}'
+        )

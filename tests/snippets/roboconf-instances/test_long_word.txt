@@ -1,0 +1,17 @@
+---input---
+instance of x {
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+}
+
+---tokens---
+'instance of ' Keyword
+'x'           Text
+' '           Text
+'{'           Text
+'\n'          Text
+
+'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' Text
+'\n'          Text
+
+'}'           Text
+'\n'          Text

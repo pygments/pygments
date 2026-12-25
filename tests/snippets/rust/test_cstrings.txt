@@ -1,0 +1,29 @@
+---input---
+c"hello" c"\xC3\xA6" c"\u{00E6}" cr"C:\path" cr#""hello""# cr##""hello"#"##
+cstring cr_string
+
+---tokens---
+'c"'          Literal.String
+'hello'       Literal.String
+'"'           Literal.String
+' '           Text.Whitespace
+'c"'          Literal.String
+'\\xC3'       Literal.String.Escape
+'\\xA6'       Literal.String.Escape
+'"'           Literal.String
+' '           Text.Whitespace
+'c"'          Literal.String
+'\\u{00E6}'   Literal.String.Escape
+'"'           Literal.String
+' '           Text.Whitespace
+'cr"C:\\path"' Literal.String
+' '           Text.Whitespace
+'cr#""hello""#' Literal.String
+' '           Text.Whitespace
+'cr##""hello"#"##' Literal.String
+'\n'          Text.Whitespace
+
+'cstring'     Name
+' '           Text.Whitespace
+'cr_string'   Name
+'\n'          Text.Whitespace

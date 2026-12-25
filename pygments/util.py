@@ -9,6 +9,7 @@
 """
 
 import re
+import functools
 from io import TextIOWrapper
 import html
 
@@ -122,6 +123,7 @@ def docstring_headline(obj):
 
 def make_analysator(f):
     """Return a static text analyser function that returns float values."""
+    @functools.wraps(f)
     def text_analyse(text):
         try:
             rv = f(text)
@@ -133,7 +135,6 @@ def make_analysator(f):
             return min(1.0, max(0.0, float(rv)))
         except (ValueError, TypeError):
             return 0.0
-    text_analyse.__doc__ = f.__doc__
     return staticmethod(text_analyse)
 
 
@@ -182,13 +183,25 @@ def shebang_matches(text, regex):
     return False
 
 
+def _search_doctype(text):
+    """Search `text` for a DOCTYPE declaration.
+
+    The search stops at the last ``>``, so that the ``[^>]*`` in the regex
+    does not rescan the buffer from every ``<!DOCTYPE``.
+    """
+    end = text.rfind('>')
+    if end < 0:
+        return None
+    return doctype_lookup_re.search(text, 0, end + 1)
+
+
 def doctype_matches(text, regex):
     """Check if the doctype matches a regular expression (if present).
 
     Note that this method only checks the first part of a DOCTYPE.
     eg: 'html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"'
     """
-    m = doctype_lookup_re.search(text)
+    m = _search_doctype(text)
     if m is None:
         return False
     doctype = m.group(1)
@@ -211,7 +224,7 @@ def looks_like_xml(text):
     try:
         return _looks_like_xml_cache[key]
     except KeyError:
-        m = doctype_lookup_re.search(text)
+        m = _search_doctype(text)
         if m is not None:
             return True
         rv = tag_re.search(text[:1000]) is not None
@@ -325,6 +338,31 @@ class UnclosingTextIOWrapper(TextIOWrapper):
         self.flush()
 
 
+#: Caret notation for the C0 control characters and ``DEL``, plus ``cat -v``'s
+#: ``M-`` notation for the C1 controls, as used by ``cat -v`` and pagers.
+#: Tab and newline are left alone.
+_control_escape_table = {i: '^' + chr(i + 0x40) for i in range(0x20)}
+del _control_escape_table[0x09], _control_escape_table[0x0a]
+_control_escape_table[0x7f] = '^?'
+_control_escape_table.update({i: 'M-^' + chr(i - 0x40)
+                              for i in range(0x80, 0xa0)})
+
+
+def escape_control_chars(string) -> str:
+    """Return a version of `string` in which the C0 control characters,
+    ``DEL`` and the C1 control characters are replaced by their caret
+    notation, so ``ESC`` becomes ``^[`` and 8-bit ``CSI`` (``U+009B``)
+    becomes ``M-^[``.
+
+    Tab and newline are kept as they are. Formatters whose output is read as
+    control sequences need this for the same reason the markup formatters need
+    `html_escape`.
+    """
+    if string.isprintable():
+        return string  # nothing to escape, and much faster than translate()
+    return string.translate(_control_escape_table)
+
+
 def html_escape(string, quote=True) -> str:
     """Return a safe version of the passed `string`,
     and an empty string if `None`.
@@ -342,3 +380,14 @@ def html_escape(string, quote=True) -> str:
         #       warning or error here.
         return html.escape(str(string), quote=quote)
     return ''
+
+
+def escape_option(string, raw=False) -> str:
+    """Return the string option value `string` in the form that is put into
+    markup output: escaped, or as it is if `raw` is true (the
+    ``raw_options`` option of the HTML and SVG formatters).  `None` gives an
+    empty string either way.
+    """
+    if raw:
+        return '' if string is None else string
+    return html_escape(string)

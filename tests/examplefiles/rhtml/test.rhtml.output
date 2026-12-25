@@ -283,7 +283,9 @@
 ' '           Text.Whitespace
 'SiteMap'     Name.Other
 '('           Punctuation
-"'site-map'"  Literal.String.Single
+"'"           Literal.String.Single
+'site-map'    Literal.String.Single
+"'"           Literal.String.Single
 ')'           Punctuation
 ';'           Punctuation
 '\n'          Text.Whitespace

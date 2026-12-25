@@ -77,15 +77,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'C'           Text
-'l'           Text
-'a'           Text
-'s'           Text
-'s'           Text
-'P'           Text
-'a'           Text
-'t'           Text
-'h'           Text
+'ClassPath'   Text
 '.'           Operator
 'makeForCurrent' Name.Function
 ')'           Punctuation
@@ -105,8 +97,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'c'           Text
-'p'           Text
+'cp'          Text
 '\n  '        Text.Whitespace
 '}'           Punctuation
 '\n\n'        Text.Whitespace
@@ -149,10 +140,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'n'           Text
-'a'           Text
-'m'           Text
-'e'           Text
+'name'        Text
 ' '           Text.Whitespace
 '='           Operator
 '='           Operator
@@ -163,16 +151,7 @@
 ' '           Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'p'           Text
-'r'           Text
-'i'           Text
-'m'           Text
-'i'           Text
-'t'           Text
-'i'           Text
-'v'           Text
-'e'           Text
-'s'           Text
+'primitives'  Text
 '\n\n    '    Text.Whitespace
 '// look for package name in classpatch' Comment.Single
 '\n    '      Text.Whitespace
@@ -180,27 +159,17 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'c'           Text
-'p'           Text
+'cp'          Text
 '.'           Operator
 'classes'     Name.Function
 '['           Operator
-'n'           Text
-'a'           Text
-'m'           Text
-'e'           Text
+'name'        Text
 ']'           Operator
 '\n    '      Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'c'           Text
-'l'           Text
-'a'           Text
-'s'           Text
-'s'           Text
-'e'           Text
-'s'           Text
+'classes'     Text
 ' '           Text.Whitespace
 '='           Operator
 '='           Operator
@@ -210,81 +179,31 @@
 '\n      '    Text.Whitespace
 'throw'       Keyword
 ' '           Text.Whitespace
-'C'           Text
-'o'           Text
-'m'           Text
-'p'           Text
-'i'           Text
-'l'           Text
-'e'           Text
-'r'           Text
-'E'           Text
-'r'           Text
-'r'           Text
+'CompilerErr' Text
 '('           Punctuation
 '"'           Punctuation
-'J'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-' '           Literal.String
-'p'           Literal.String
-'a'           Literal.String
-'c'           Literal.String
-'k'           Literal.String
-'a'           Literal.String
-'g'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-"'"           Literal.String
+"Java package '" Literal.String
 '$name'       Literal.String.Interpol
-"'"           Literal.String
-' '           Literal.String
-'n'           Literal.String
-'o'           Literal.String
-'t'           Literal.String
-' '           Literal.String
-'f'           Literal.String
-'o'           Literal.String
-'u'           Literal.String
-'n'           Literal.String
-'d'           Literal.String
+"' not found" Literal.String
 '"'           Punctuation
 ','           Text
 ' '           Text.Whitespace
-'l'           Text
-'o'           Text
-'c'           Text
+'loc'         Text
 ')'           Punctuation
 '\n\n    '    Text.Whitespace
 '// map package to JavaPod' Comment.Single
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'J'           Text
-'a'           Text
-'v'           Text
-'a'           Text
-'P'           Text
-'o'           Text
-'d'           Text
+'JavaPod'     Text
 '('           Punctuation
 'this'        Name.Builtin.Pseudo
 ','           Text
 ' '           Text.Whitespace
-'n'           Text
-'a'           Text
-'m'           Text
-'e'           Text
+'name'        Text
 ','           Text
 ' '           Text.Whitespace
-'c'           Text
-'l'           Text
-'a'           Text
-'s'           Text
-'s'           Text
-'e'           Text
-'s'           Text
+'classes'     Text
 ')'           Punctuation
 '\n  '        Text.Whitespace
 '}'           Punctuation
@@ -317,31 +236,14 @@
 '\n  '        Text.Whitespace
 '{'           Punctuation
 '\n    '      Text.Whitespace
-'J'           Text
-'a'           Text
-'v'           Text
-'a'           Text
-'R'           Text
-'e'           Text
-'f'           Text
-'l'           Text
-'e'           Text
-'c'           Text
-'t'           Text
+'JavaReflect' Text
 '.'           Operator
 'loadType'    Name.Function
 '('           Punctuation
-'t'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'type'        Text
 ','           Text
 ' '           Text.Whitespace
-'s'           Text
-'l'           Text
-'o'           Text
-'t'           Text
-'s'           Text
+'slots'       Text
 ')'           Punctuation
 '\n  '        Text.Whitespace
 '}'           Punctuation
@@ -384,10 +286,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 '.'           Operator
 'args'        Name.Function
 '.'           Operator
@@ -395,28 +294,12 @@
 ' '           Text.Whitespace
 'as'          Keyword
 ' '           Text.Whitespace
-'C'           Text
-'l'           Text
-'o'           Text
-'s'           Text
-'u'           Text
-'r'           Text
-'e'           Text
-'E'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'ClosureExpr' Text
 '\n    '      Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'i'           Text
-'t'           Text
-'B'           Text
-'l'           Text
-'o'           Text
-'c'           Text
-'k'           Text
+'itBlock'     Text
 ' '           Text.Whitespace
 '!'           Operator
 '='           Operator
@@ -425,21 +308,12 @@
 ' '           Text.Whitespace
 '&&'          Operator
 ' '           Text.Whitespace
-'i'           Text
-'t'           Text
-'B'           Text
-'l'           Text
-'o'           Text
-'c'           Text
-'k'           Text
+'itBlock'     Text
 '.'           Operator
 'isItBlock'   Name.Function
 ')'           Punctuation
 '\n      '    Text.Whitespace
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 '.'           Operator
 'args'        Name.Function
 '.'           Operator
@@ -451,13 +325,7 @@
 '\n    '      Text.Whitespace
 'else'        Keyword
 '\n      '    Text.Whitespace
-'i'           Text
-'t'           Text
-'B'           Text
-'l'           Text
-'o'           Text
-'c'           Text
-'k'           Text
+'itBlock'     Text
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
@@ -473,10 +341,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 '.'           Operator
 'target'      Name.Function
 '.'           Operator
@@ -485,91 +350,52 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'b'           Text
-'a'           Text
-'s'           Text
-'e'           Text
+'base'        Text
 '.'           Operator
 'isInteropArray' Name.Function
 ')'           Punctuation
 '\n      '    Text.Whitespace
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 '.'           Operator
 'method'      Name.Function
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'b'           Text
-'a'           Text
-'s'           Text
-'e'           Text
+'base'        Text
 '.'           Operator
 'method'      Name.Function
 '('           Punctuation
 '"'           Punctuation
-'m'           Literal.String
-'a'           Literal.String
-'k'           Literal.String
-'e'           Literal.String
+'make'        Literal.String
 '"'           Punctuation
 ')'           Punctuation
 '\n    '      Text.Whitespace
 'else'        Keyword
 '\n      '    Text.Whitespace
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 '.'           Operator
 'method'      Name.Function
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'b'           Text
-'a'           Text
-'s'           Text
-'e'           Text
+'base'        Text
 '.'           Operator
 'method'      Name.Function
 '('           Punctuation
 '"'           Punctuation
-'<'           Literal.String
-'i'           Literal.String
-'n'           Literal.String
-'i'           Literal.String
-'t'           Literal.String
-'>'           Literal.String
+'<init>'      Literal.String
 '"'           Punctuation
 ')'           Punctuation
 '\n\n    '    Text.Whitespace
 '// call resolution to deal with overloading' Comment.Single
 '\n    '      Text.Whitespace
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'r'           Text
-'e'           Text
-'s'           Text
-'o'           Text
-'l'           Text
-'v'           Text
-'e'           Text
-'C'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'resolveCall' Text
 '('           Punctuation
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 ')'           Punctuation
 '\n\n    '    Text.Whitespace
 '// we need to create an implicit target for the Java runtime' Comment.Single
@@ -582,10 +408,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '!'           Operator
-'b'           Text
-'a'           Text
-'s'           Text
-'e'           Text
+'base'        Text
 '.'           Operator
 'isInteropArray' Name.Function
 ')'           Punctuation
@@ -596,60 +419,34 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 '.'           Operator
 'loc'         Name.Function
 '\n      '    Text.Whitespace
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 '.'           Operator
 'target'      Name.Function
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'C'           Text
-'a'           Text
-'l'           Text
-'l'           Text
-'E'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'CallExpr'    Text
 '.'           Operator
 'makeWithMethod' Name.Function
 '('           Punctuation
-'l'           Text
-'o'           Text
-'c'           Text
+'loc'         Text
 ','           Text
 ' '           Text.Whitespace
 'null'        Keyword.Constant
 ','           Text
 ' '           Text.Whitespace
-'b'           Text
-'a'           Text
-'s'           Text
-'e'           Text
+'base'        Text
 '.'           Operator
 'newMethod'   Name.Function
 ')'           Punctuation
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
-'s'           Text
-'y'           Text
-'n'           Text
-'t'           Text
-'h'           Text
-'e'           Text
-'t'           Text
-'i'           Text
-'c'           Text
+'synthetic'   Text
 '='           Operator
 'true'        Keyword.Constant
 ' '           Text.Whitespace
@@ -664,13 +461,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'i'           Text
-'t'           Text
-'B'           Text
-'l'           Text
-'o'           Text
-'c'           Text
-'k'           Text
+'itBlock'     Text
 ' '           Text.Whitespace
 '!'           Operator
 '='           Operator
@@ -680,28 +471,16 @@
 ' '           Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'i'           Text
-'t'           Text
-'B'           Text
-'l'           Text
-'o'           Text
-'c'           Text
-'k'           Text
+'itBlock'     Text
 '.'           Operator
 'toWith'      Name.Function
 '('           Punctuation
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 ')'           Punctuation
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 '\n  '        Text.Whitespace
 '}'           Punctuation
 '\n\n  '      Text.Whitespace
@@ -733,10 +512,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 '.'           Operator
 'target'      Name.Function
 '.'           Operator
@@ -746,73 +522,21 @@
 '='           Operator
 '='           Operator
 ' '           Text.Whitespace
-'E'           Text
-'x'           Text
-'p'           Text
-'r'           Text
-'I'           Text
-'d'           Text
+'ExprId'      Text
 '.'           Operator
 'superExpr'   Name.Function
 ')'           Punctuation
 '\n      '    Text.Whitespace
 'throw'       Keyword
 ' '           Text.Whitespace
-'e'           Text
-'r'           Text
-'r'           Text
+'err'         Text
 '('           Punctuation
 '"'           Punctuation
-'M'           Literal.String
-'u'           Literal.String
-'s'           Literal.String
-'t'           Literal.String
-' '           Literal.String
-'u'           Literal.String
-'s'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'s'           Literal.String
-'u'           Literal.String
-'p'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-' '           Literal.String
-'c'           Literal.String
-'o'           Literal.String
-'n'           Literal.String
-'s'           Literal.String
-'t'           Literal.String
-'r'           Literal.String
-'u'           Literal.String
-'c'           Literal.String
-'t'           Literal.String
-'o'           Literal.String
-'r'           Literal.String
-' '           Literal.String
-'c'           Literal.String
-'a'           Literal.String
-'l'           Literal.String
-'l'           Literal.String
-' '           Literal.String
-'i'           Literal.String
-'n'           Literal.String
-' '           Literal.String
-'J'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-' '           Literal.String
-'F'           Literal.String
-'F'           Literal.String
-'I'           Literal.String
+'Must use super constructor call in Java FFI' Literal.String
 '"'           Punctuation
 ','           Text
 ' '           Text.Whitespace
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 '.'           Operator
 'loc'         Name.Function
 ')'           Punctuation
@@ -825,10 +549,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 '.'           Operator
 'target'      Name.Function
 '.'           Operator
@@ -836,29 +557,18 @@
 '.'           Operator
 'deref'       Name.Function
 '\n    '      Text.Whitespace
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 '.'           Operator
 'method'      Name.Function
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'b'           Text
-'a'           Text
-'s'           Text
-'e'           Text
+'base'        Text
 '.'           Operator
 'method'      Name.Function
 '('           Punctuation
 '"'           Punctuation
-'<'           Literal.String
-'i'           Literal.String
-'n'           Literal.String
-'i'           Literal.String
-'t'           Literal.String
-'>'           Literal.String
+'<init>'      Literal.String
 '"'           Punctuation
 ')'           Punctuation
 '\n\n    '    Text.Whitespace
@@ -866,22 +576,9 @@
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'r'           Text
-'e'           Text
-'s'           Text
-'o'           Text
-'l'           Text
-'v'           Text
-'e'           Text
-'C'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'resolveCall' Text
 '('           Punctuation
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 ')'           Punctuation
 '\n  '        Text.Whitespace
 '}'           Punctuation
@@ -942,27 +639,17 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'b'           Text
-'a'           Text
-'s'           Text
-'e'           Text
+'base'        Text
 '.'           Operator
 'field'       Name.Function
 '('           Punctuation
-'n'           Text
-'a'           Text
-'m'           Text
-'e'           Text
+'name'        Text
 ')'           Punctuation
 '\n    '      Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'f'           Text
-'i'           Text
-'e'           Text
-'l'           Text
-'d'           Text
+'field'       Text
 ' '           Text.Whitespace
 '!'           Operator
 '='           Operator
@@ -977,33 +664,19 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'n'           Text
-'o'           Text
-'P'           Text
-'a'           Text
-'r'           Text
-'e'           Text
-'n'           Text
-'s'           Text
+'noParens'    Text
 ' '           Text.Whitespace
 '&&'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
-'f'           Text
-'i'           Text
-'e'           Text
-'l'           Text
-'d'           Text
+'field'       Text
 '.'           Operator
 'isStatic'    Name.Function
 ' '           Text.Whitespace
 '||'          Operator
 ' '           Text.Whitespace
 '!'           Operator
-'b'           Text
-'a'           Text
-'s'           Text
-'e'           Text
+'base'        Text
 '.'           Operator
 'isMixin'     Name.Function
 ')'           Punctuation
@@ -1011,11 +684,7 @@
 '\n        '  Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'f'           Text
-'i'           Text
-'e'           Text
-'l'           Text
-'d'           Text
+'field'       Text
 '\n\n      '  Text.Whitespace
 '// if we did find a field, then make sure we use that' Comment.Single
 '\n      '    Text.Whitespace
@@ -1027,20 +696,13 @@
 '\n      '    Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'f'           Text
-'i'           Text
-'e'           Text
-'l'           Text
-'d'           Text
+'field'       Text
 '.'           Operator
 'parent'      Name.Function
 '.'           Operator
 'method'      Name.Function
 '('           Punctuation
-'n'           Text
-'a'           Text
-'m'           Text
-'e'           Text
+'name'        Text
 ')'           Punctuation
 '\n    '      Text.Whitespace
 '}'           Punctuation
@@ -1049,17 +711,11 @@
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'b'           Text
-'a'           Text
-'s'           Text
-'e'           Text
+'base'        Text
 '.'           Operator
 'method'      Name.Function
 '('           Punctuation
-'n'           Text
-'a'           Text
-'m'           Text
-'e'           Text
+'name'        Text
 ')'           Punctuation
 '\n  '        Text.Whitespace
 '}'           Punctuation
@@ -1101,10 +757,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 '.'           Operator
 'method'      Name.Function
 '\n    '      Text.Whitespace
@@ -1125,20 +778,9 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'m'           Text
-'a'           Text
-'t'           Text
-'c'           Text
-'h'           Text
-'C'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'matchCall'   Text
 '('           Punctuation
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 ','           Text
 ' '           Text.Whitespace
 'm'           Text
@@ -1147,11 +789,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'m'           Text
-'a'           Text
-'t'           Text
-'c'           Text
-'h'           Text
+'match'       Text
 ' '           Text.Whitespace
 '!'           Operator
 '='           Operator
@@ -1159,21 +797,11 @@
 'null'        Keyword.Constant
 ')'           Punctuation
 ' '           Text.Whitespace
-'m'           Text
-'a'           Text
-'t'           Text
-'c'           Text
-'h'           Text
-'e'           Text
-'s'           Text
+'matches'     Text
 '.'           Operator
 'add'         Name.Function
 '('           Punctuation
-'m'           Text
-'a'           Text
-'t'           Text
-'c'           Text
-'h'           Text
+'match'       Text
 ')'           Punctuation
 '\n      '    Text.Whitespace
 'm'           Text
@@ -1184,31 +812,13 @@
 ' '           Text.Whitespace
 'is'          Name.Variable
 ' '           Text.Whitespace
-'J'           Text
-'a'           Text
-'v'           Text
-'a'           Text
-'M'           Text
-'e'           Text
-'t'           Text
-'h'           Text
-'o'           Text
-'d'           Text
+'JavaMethod'  Text
 ' '           Text.Whitespace
 '?'           Text
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'J'           Text
-'a'           Text
-'v'           Text
-'a'           Text
-'M'           Text
-'e'           Text
-'t'           Text
-'h'           Text
-'o'           Text
-'d'           Text
+'JavaMethod'  Text
 ')'           Punctuation
 'm'           Text
 ')'           Punctuation
@@ -1226,13 +836,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'m'           Text
-'a'           Text
-'t'           Text
-'c'           Text
-'h'           Text
-'e'           Text
-'s'           Text
+'matches'     Text
 '.'           Operator
 'size'        Name.Function
 ' '           Text.Whitespace
@@ -1244,23 +848,14 @@
 ' '           Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'m'           Text
-'a'           Text
-'t'           Text
-'c'           Text
-'h'           Text
-'e'           Text
-'s'           Text
+'matches'     Text
 '['           Operator
 '0'           Literal.Number.Integer
 ']'           Operator
 '.'           Operator
 'apply'       Name.Function
 '('           Punctuation
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 ')'           Punctuation
 '\n\n    '    Text.Whitespace
 '// if we have multiple matches; resolve to' Comment.Single
@@ -1272,13 +867,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'m'           Text
-'a'           Text
-'t'           Text
-'c'           Text
-'h'           Text
-'e'           Text
-'s'           Text
+'matches'     Text
 '.'           Operator
 'size'        Name.Function
 ' '           Text.Whitespace
@@ -1293,42 +882,15 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'r'           Text
-'e'           Text
-'s'           Text
-'o'           Text
-'l'           Text
-'v'           Text
-'e'           Text
-'M'           Text
-'o'           Text
-'s'           Text
-'t'           Text
-'S'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'i'           Text
-'f'           Text
-'i'           Text
-'c'           Text
+'resolveMostSpecific' Text
 '('           Punctuation
-'m'           Text
-'a'           Text
-'t'           Text
-'c'           Text
-'h'           Text
-'e'           Text
-'s'           Text
+'matches'     Text
 ')'           Punctuation
 '\n      '    Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'b'           Text
-'e'           Text
-'s'           Text
-'t'           Text
+'best'        Text
 ' '           Text.Whitespace
 '!'           Operator
 '='           Operator
@@ -1338,17 +900,11 @@
 ' '           Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'b'           Text
-'e'           Text
-'s'           Text
-'t'           Text
+'best'        Text
 '.'           Operator
 'apply'       Name.Function
 '('           Punctuation
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 ')'           Punctuation
 '\n    '      Text.Whitespace
 '}'           Punctuation
@@ -1359,12 +915,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'S'           Text
-'t'           Text
-'r'           Text
-'B'           Text
-'u'           Text
-'f'           Text
+'StrBuf'      Text
 '('           Punctuation
 ')'           Punctuation
 '\n    '      Text.Whitespace
@@ -1372,52 +923,20 @@
 '.'           Operator
 'add'         Name.Function
 '('           Punctuation
-'m'           Text
-'a'           Text
-'t'           Text
-'c'           Text
-'h'           Text
-'e'           Text
-'s'           Text
+'matches'     Text
 '.'           Operator
 'isEmpty'     Name.Function
 ' '           Text.Whitespace
 '?'           Text
 ' '           Text.Whitespace
 '"'           Punctuation
-'I'           Literal.String
-'n'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'l'           Literal.String
-'i'           Literal.String
-'d'           Literal.String
-' '           Literal.String
-'a'           Literal.String
-'r'           Literal.String
-'g'           Literal.String
-'s'           Literal.String
-' '           Literal.String
+'Invalid args ' Literal.String
 '"'           Punctuation
 ' '           Text.Whitespace
 ':'           Text
 ' '           Text.Whitespace
 '"'           Punctuation
-'A'           Literal.String
-'m'           Literal.String
-'b'           Literal.String
-'i'           Literal.String
-'g'           Literal.String
-'u'           Literal.String
-'o'           Literal.String
-'u'           Literal.String
-'s'           Literal.String
-' '           Literal.String
-'c'           Literal.String
-'a'           Literal.String
-'l'           Literal.String
-'l'           Literal.String
-' '           Literal.String
+'Ambiguous call ' Literal.String
 '"'           Punctuation
 ')'           Punctuation
 '\n    '      Text.Whitespace
@@ -1425,10 +944,7 @@
 '.'           Operator
 'add'         Name.Function
 '('           Punctuation
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 '.'           Operator
 'name'        Name.Function
 ')'           Punctuation
@@ -1444,18 +960,14 @@
 '.'           Operator
 'add'         Name.Function
 '('           Punctuation
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 '.'           Operator
 'args'        Name.Function
 '.'           Operator
 'join'        Name.Function
 '('           Punctuation
 '"'           Punctuation
-','           Literal.String
-' '           Literal.String
+', '          Literal.String
 '"'           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -1471,9 +983,7 @@
 ' '           Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'a'           Text
-'r'           Text
-'g'           Text
+'arg'         Text
 '.'           Operator
 'toTypeStr'   Name.Function
 ' '           Text.Whitespace
@@ -1491,19 +1001,14 @@
 '\n    '      Text.Whitespace
 'throw'       Keyword
 ' '           Text.Whitespace
-'e'           Text
-'r'           Text
-'r'           Text
+'err'         Text
 '('           Punctuation
 's'           Text
 '.'           Operator
 'toStr'       Name.Function
 ','           Text
 ' '           Text.Whitespace
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 '.'           Operator
 'loc'         Name.Function
 ')'           Punctuation
@@ -1543,10 +1048,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 '.'           Operator
 'args'        Name.Function
 '\n    '      Text.Whitespace
@@ -1561,10 +1063,7 @@
 ' '           Text.Whitespace
 '<'           Operator
 ' '           Text.Whitespace
-'a'           Text
-'r'           Text
-'g'           Text
-'s'           Text
+'args'        Text
 '.'           Operator
 'size'        Name.Function
 ')'           Punctuation
@@ -1585,10 +1084,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'a'           Text
-'r'           Text
-'g'           Text
-'s'           Text
+'args'        Text
 '.'           Operator
 'dup'         Name.Function
 '\n    '      Text.Whitespace
@@ -1618,10 +1114,7 @@
 ' '           Text.Whitespace
 '>='          Operator
 ' '           Text.Whitespace
-'a'           Text
-'r'           Text
-'g'           Text
-'s'           Text
+'args'        Text
 '.'           Operator
 'size'        Name.Function
 ')'           Punctuation
@@ -1639,11 +1132,7 @@
 'hasDefault'  Name.Function
 ')'           Punctuation
 ' '           Text.Whitespace
-'i'           Text
-'s'           Text
-'E'           Text
-'r'           Text
-'r'           Text
+'isErr'       Text
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
@@ -1657,30 +1146,16 @@
 '\n        '  Text.Whitespace
 '// ensure arg fits parameter type (or auto-cast)' Comment.Single
 '\n        '  Text.Whitespace
-'n'           Text
-'e'           Text
-'w'           Text
-'A'           Text
-'r'           Text
-'g'           Text
-'s'           Text
+'newArgs'     Text
 '['           Operator
 'i'           Text
 ']'           Operator
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'c'           Text
-'o'           Text
-'e'           Text
-'r'           Text
-'c'           Text
-'e'           Text
+'coerce'      Text
 '('           Punctuation
-'a'           Text
-'r'           Text
-'g'           Text
-'s'           Text
+'args'        Text
 '['           Operator
 'i'           Text
 ']'           Operator
@@ -1698,11 +1173,7 @@
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
-'i'           Text
-'s'           Text
-'E'           Text
-'r'           Text
-'r'           Text
+'isErr'       Text
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
@@ -1717,11 +1188,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'i'           Text
-'s'           Text
-'E'           Text
-'r'           Text
-'r'           Text
+'isErr'       Text
 ')'           Punctuation
 ' '           Text.Whitespace
 'return'      Keyword
@@ -1730,15 +1197,7 @@
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'C'           Text
-'a'           Text
-'l'           Text
-'l'           Text
-'M'           Text
-'a'           Text
-'t'           Text
-'c'           Text
-'h'           Text
+'CallMatch'   Text
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -1757,13 +1216,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'n'           Text
-'e'           Text
-'w'           Text
-'A'           Text
-'r'           Text
-'g'           Text
-'s'           Text
+'newArgs'     Text
 ' '           Text.Whitespace
 '}'           Punctuation
 '\n  '        Text.Whitespace
@@ -1806,13 +1259,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'m'           Text
-'a'           Text
-'t'           Text
-'c'           Text
-'h'           Text
-'e'           Text
-'s'           Text
+'matches'     Text
 '['           Operator
 '0'           Literal.Number.Integer
 ']'           Operator
@@ -1827,13 +1274,7 @@
 ' '           Text.Whitespace
 'i'           Text
 '<'           Operator
-'m'           Text
-'a'           Text
-'t'           Text
-'c'           Text
-'h'           Text
-'e'           Text
-'s'           Text
+'matches'     Text
 '.'           Operator
 'size'        Name.Function
 ';'           Text
@@ -1848,13 +1289,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'m'           Text
-'a'           Text
-'t'           Text
-'c'           Text
-'h'           Text
-'e'           Text
-'s'           Text
+'matches'     Text
 '['           Operator
 'i'           Text
 ']'           Operator
@@ -1862,25 +1297,9 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'i'           Text
-'s'           Text
-'M'           Text
-'o'           Text
-'r'           Text
-'e'           Text
-'S'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'i'           Text
-'f'           Text
-'i'           Text
-'c'           Text
+'isMoreSpecific' Text
 '('           Punctuation
-'b'           Text
-'e'           Text
-'s'           Text
-'t'           Text
+'best'        Text
 ','           Text
 ' '           Text.Whitespace
 'x'           Text
@@ -1896,37 +1315,18 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'i'           Text
-'s'           Text
-'M'           Text
-'o'           Text
-'r'           Text
-'e'           Text
-'S'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'i'           Text
-'f'           Text
-'i'           Text
-'c'           Text
+'isMoreSpecific' Text
 '('           Punctuation
 'x'           Text
 ','           Text
 ' '           Text.Whitespace
-'b'           Text
-'e'           Text
-'s'           Text
-'t'           Text
+'best'        Text
 ')'           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
-'b'           Text
-'e'           Text
-'s'           Text
-'t'           Text
+'best'        Text
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
@@ -1945,10 +1345,7 @@
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'b'           Text
-'e'           Text
-'s'           Text
-'t'           Text
+'best'        Text
 '\n  '        Text.Whitespace
 '}'           Punctuation
 '\n\n  '      Text.Whitespace
@@ -2020,15 +1417,13 @@
 '\n      '    Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'a'           Text
-'p'           Text
+'ap'          Text
 '.'           Operator
 'paramType'   Name.Function
 '.'           Operator
 'fits'        Name.Function
 '('           Punctuation
-'b'           Text
-'p'           Text
+'bp'          Text
 '.'           Operator
 'paramType'   Name.Function
 ')'           Punctuation
@@ -2091,23 +1486,12 @@
 ' '           Text.Whitespace
 'as'          Name.Variable
 ' '           Text.Whitespace
-'J'           Text
-'a'           Text
-'v'           Text
-'a'           Text
-'S'           Text
-'l'           Text
-'o'           Text
-'t'           Text
+'JavaSlot'    Text
 '\n    '      Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'j'           Text
-'s'           Text
-'l'           Text
-'o'           Text
-'t'           Text
+'jslot'       Text
 '?'           Text
 '.'           Operator
 'next'        Name.Function
@@ -2120,65 +1504,16 @@
 '\n      '    Text.Whitespace
 'throw'       Keyword
 ' '           Text.Whitespace
-'e'           Text
-'r'           Text
-'r'           Text
+'err'         Text
 '('           Punctuation
 '"'           Punctuation
-'C'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'n'           Literal.String
-'o'           Literal.String
-'t'           Literal.String
-' '           Literal.String
-'o'           Literal.String
-'v'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'r'           Literal.String
-'i'           Literal.String
-'d'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'J'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-' '           Literal.String
-'o'           Literal.String
-'v'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'l'           Literal.String
-'o'           Literal.String
-'a'           Literal.String
-'d'           Literal.String
-'e'           Literal.String
-'d'           Literal.String
-' '           Literal.String
-'m'           Literal.String
-'e'           Literal.String
-'t'           Literal.String
-'h'           Literal.String
-'o'           Literal.String
-'d'           Literal.String
-':'           Literal.String
-' '           Literal.String
-"'"           Literal.String
+"Cannot override Java overloaded method: '" Literal.String
 '$jslot'      Literal.String.Interpol
-'.'           Literal.String
-'n'           Literal.String
-'a'           Literal.String
-'m'           Literal.String
-'e'           Literal.String
-"'"           Literal.String
+".name'"      Literal.String
 '"'           Punctuation
 ','           Text
 ' '           Text.Whitespace
-'d'           Text
-'e'           Text
-'f'           Text
+'def'         Text
 '.'           Operator
 'loc'         Name.Function
 ')'           Punctuation
@@ -2192,16 +1527,7 @@
 ' '           Text.Whitespace
 'is'          Name.Variable
 ' '           Text.Whitespace
-'J'           Text
-'a'           Text
-'v'           Text
-'a'           Text
-'M'           Text
-'e'           Text
-'t'           Text
-'h'           Text
-'o'           Text
-'d'           Text
+'JavaMethod'  Text
 ' '           Text.Whitespace
 '&&'          Operator
 ' '           Text.Whitespace
@@ -2209,49 +1535,18 @@
 ' '           Text.Whitespace
 'is'          Name.Variable
 ' '           Text.Whitespace
-'M'           Text
-'e'           Text
-'t'           Text
-'h'           Text
-'o'           Text
-'d'           Text
-'D'           Text
-'e'           Text
-'f'           Text
+'MethodDef'   Text
 ')'           Punctuation
 '\n      '    Text.Whitespace
-'c'           Text
-'h'           Text
-'e'           Text
-'c'           Text
-'k'           Text
-'M'           Text
-'e'           Text
-'t'           Text
-'h'           Text
-'o'           Text
-'d'           Text
-'O'           Text
-'v'           Text
-'e'           Text
-'r'           Text
-'r'           Text
-'i'           Text
-'d'           Text
-'e'           Text
+'checkMethodOverride' Text
 '('           Punctuation
 't'           Text
 ','           Text
 ' '           Text.Whitespace
-'b'           Text
-'a'           Text
-'s'           Text
-'e'           Text
+'base'        Text
 ','           Text
 ' '           Text.Whitespace
-'d'           Text
-'e'           Text
-'f'           Text
+'def'         Text
 ')'           Punctuation
 '\n  '        Text.Whitespace
 '}'           Punctuation
@@ -2290,10 +1585,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'b'           Text
-'a'           Text
-'s'           Text
-'e'           Text
+'base'        Text
 '.'           Operator
 'params'      Name.Function
 '.'           Operator
@@ -2302,9 +1594,7 @@
 '!'           Operator
 '='           Operator
 ' '           Text.Whitespace
-'d'           Text
-'e'           Text
-'f'           Text
+'def'         Text
 '.'           Operator
 'params'      Name.Function
 '.'           Operator
@@ -2324,40 +1614,14 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'i'           Text
-'s'           Text
-'O'           Text
-'v'           Text
-'e'           Text
-'r'           Text
-'r'           Text
-'i'           Text
-'d'           Text
-'e'           Text
-'I'           Text
-'n'           Text
-'f'           Text
-'e'           Text
-'r'           Text
-'r'           Text
-'e'           Text
-'d'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'isOverrideInferredType' Text
 '('           Punctuation
-'b'           Text
-'a'           Text
-'s'           Text
-'e'           Text
+'base'        Text
 '.'           Operator
 'returnType'  Name.Function
 ','           Text
 ' '           Text.Whitespace
-'d'           Text
-'e'           Text
-'f'           Text
+'def'         Text
 '.'           Operator
 'returnType'  Name.Function
 ')'           Punctuation
@@ -2365,26 +1629,19 @@
 '\n    '      Text.Whitespace
 '{'           Punctuation
 '\n      '    Text.Whitespace
-'d'           Text
-'e'           Text
-'f'           Text
+'def'         Text
 '.'           Operator
 'ret'         Name.Function
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'d'           Text
-'e'           Text
-'f'           Text
+'def'         Text
 '.'           Operator
 'inheritedRet' Name.Function
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'b'           Text
-'a'           Text
-'s'           Text
-'e'           Text
+'base'        Text
 '.'           Operator
 'returnType'  Name.Function
 '\n    '      Text.Whitespace
@@ -2408,10 +1665,7 @@
 '\n    '      Text.Whitespace
 '//'          Comment.Single
 '\n    '      Text.Whitespace
-'b'           Text
-'a'           Text
-'s'           Text
-'e'           Text
+'base'        Text
 '.'           Operator
 'params'      Name.Function
 '.'           Operator
@@ -2434,9 +1688,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'d'           Text
-'e'           Text
-'f'           Text
+'def'         Text
 '.'           Operator
 'paramDefs'   Name.Function
 '['           Operator
@@ -2447,37 +1699,14 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '!'           Operator
-'i'           Text
-'s'           Text
-'O'           Text
-'v'           Text
-'e'           Text
-'r'           Text
-'r'           Text
-'i'           Text
-'d'           Text
-'e'           Text
-'I'           Text
-'n'           Text
-'f'           Text
-'e'           Text
-'r'           Text
-'r'           Text
-'e'           Text
-'d'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'isOverrideInferredType' Text
 '('           Punctuation
-'b'           Text
-'p'           Text
+'bp'          Text
 '.'           Operator
 'paramType'   Name.Function
 ','           Text
 ' '           Text.Whitespace
-'d'           Text
-'p'           Text
+'dp'          Text
 '.'           Operator
 'paramType'   Name.Function
 ')'           Punctuation
@@ -2491,84 +1720,42 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'L'           Text
-'o'           Text
-'c'           Text
-'a'           Text
-'l'           Text
-'D'           Text
-'e'           Text
-'f'           Text
-'S'           Text
-'t'           Text
-'m'           Text
-'t'           Text
+'LocalDefStmt' Text
 '('           Punctuation
-'d'           Text
-'e'           Text
-'f'           Text
+'def'         Text
 '.'           Operator
 'loc'         Name.Function
 ')'           Punctuation
 '\n      '    Text.Whitespace
-'l'           Text
-'o'           Text
-'c'           Text
-'a'           Text
-'l'           Text
+'local'       Text
 '.'           Operator
 'ctype'       Name.Function
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'d'           Text
-'p'           Text
+'dp'          Text
 '.'           Operator
 'paramType'   Name.Function
 '\n      '    Text.Whitespace
-'l'           Text
-'o'           Text
-'c'           Text
-'a'           Text
-'l'           Text
+'local'       Text
 '.'           Operator
 'name'        Name.Function
 '  '          Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'d'           Text
-'p'           Text
+'dp'          Text
 '.'           Operator
 'name'        Name.Function
 '\n      '    Text.Whitespace
-'l'           Text
-'o'           Text
-'c'           Text
-'a'           Text
-'l'           Text
+'local'       Text
 '.'           Operator
 'init'        Name.Function
 '  '          Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'U'           Text
-'n'           Text
-'k'           Text
-'n'           Text
-'o'           Text
-'w'           Text
-'n'           Text
-'V'           Text
-'a'           Text
-'r'           Text
-'E'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'UnknownVarExpr' Text
 '('           Punctuation
-'d'           Text
-'e'           Text
-'f'           Text
+'def'         Text
 '.'           Operator
 'loc'         Name.Function
 ','           Text
@@ -2576,8 +1763,7 @@
 'null'        Keyword.Constant
 ','           Text
 ' '           Text.Whitespace
-'d'           Text
-'p'           Text
+'dp'          Text
 '.'           Operator
 'name'        Name.Function
 ' '           Text.Whitespace
@@ -2590,9 +1776,7 @@
 '"'           Punctuation
 ')'           Punctuation
 '\n      '    Text.Whitespace
-'d'           Text
-'e'           Text
-'f'           Text
+'def'         Text
 '.'           Operator
 'code'        Name.Function
 '.'           Operator
@@ -2603,24 +1787,18 @@
 '0'           Literal.Number.Integer
 ','           Text
 ' '           Text.Whitespace
-'l'           Text
-'o'           Text
-'c'           Text
-'a'           Text
-'l'           Text
+'local'       Text
 ')'           Punctuation
 '\n\n      '  Text.Whitespace
 '// rename parameter Int bar -> int bar_$J' Comment.Single
 '\n      '    Text.Whitespace
-'d'           Text
-'p'           Text
+'dp'          Text
 '.'           Operator
 'name'        Name.Function
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'d'           Text
-'p'           Text
+'dp'          Text
 '.'           Operator
 'name'        Name.Function
 ' '           Text.Whitespace
@@ -2632,15 +1810,13 @@
 '$J'          Literal.String.Interpol
 '"'           Punctuation
 '\n      '    Text.Whitespace
-'d'           Text
-'p'           Text
+'dp'          Text
 '.'           Operator
 'paramType'   Name.Function
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'b'           Text
-'p'           Text
+'bp'          Text
 '.'           Operator
 'paramType'   Name.Function
 '\n    '      Text.Whitespace
@@ -2688,31 +1864,18 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'b'           Text
-'a'           Text
-'s'           Text
-'e'           Text
+'base'        Text
 '.'           Operator
 'toNonNullable' Name.Function
 ' '           Text.Whitespace
 'as'          Keyword
 ' '           Text.Whitespace
-'J'           Text
-'a'           Text
-'v'           Text
-'a'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'JavaType'    Text
 '\n    '      Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'j'           Text
-'a'           Text
-'v'           Text
-'a'           Text
+'java'        Text
 ' '           Text.Whitespace
 '!'           Operator
 '='           Operator
@@ -2727,66 +1890,48 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'j'           Text
-'a'           Text
-'v'           Text
-'a'           Text
+'java'        Text
 '.'           Operator
 'isPrimitive' Name.Function
 ')'           Punctuation
 ' '           Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'j'           Text
-'a'           Text
-'v'           Text
-'a'           Text
+'java'        Text
 '.'           Operator
 'inferredAs'  Name.Function
 ' '           Text.Whitespace
 '='           Operator
 '='           Operator
 ' '           Text.Whitespace
-'d'           Text
-'e'           Text
-'f'           Text
+'def'         Text
 '\n\n      '  Text.Whitespace
 '// allow arrays if mapped as Foo[] -> Foo?[]?' Comment.Single
 '\n      '    Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'j'           Text
-'a'           Text
-'v'           Text
-'a'           Text
+'java'        Text
 '.'           Operator
 'isArray'     Name.Function
 ')'           Punctuation
 ' '           Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'j'           Text
-'a'           Text
-'v'           Text
-'a'           Text
+'java'        Text
 '.'           Operator
 'inferredAs'  Name.Function
 ' '           Text.Whitespace
 '='           Operator
 '='           Operator
 ' '           Text.Whitespace
-'d'           Text
-'e'           Text
-'f'           Text
+'def'         Text
 '.'           Operator
 'toNonNullable' Name.Function
 ' '           Text.Whitespace
 '&&'          Operator
 ' '           Text.Whitespace
-'d'           Text
-'e'           Text
-'f'           Text
+'def'         Text
 '.'           Operator
 'isNullable'  Name.Function
 '\n    '      Text.Whitespace
@@ -2833,9 +1978,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'d'           Text
-'e'           Text
-'f'           Text
+'def'         Text
 '.'           Operator
 'base'        Name.Function
 '.'           Operator
@@ -2843,102 +1986,32 @@
 ' '           Text.Whitespace
 'is'          Keyword
 ' '           Text.Whitespace
-'J'           Text
-'a'           Text
-'v'           Text
-'a'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'JavaType'    Text
 ' '           Text.Whitespace
 '&&'          Operator
 ' '           Text.Whitespace
-'d'           Text
-'e'           Text
-'f'           Text
+'def'         Text
 '.'           Operator
 'base'        Name.Function
 '.'           Operator
 'deref'       Name.Function
 '-'           Operator
 '>'           Operator
-'i'           Text
-'s'           Text
-'I'           Text
-'n'           Text
-'t'           Text
-'e'           Text
-'r'           Text
-'o'           Text
-'p'           Text
-'A'           Text
-'r'           Text
-'r'           Text
-'a'           Text
-'y'           Text
+'isInteropArray' Text
 ')'           Punctuation
 '\n    '      Text.Whitespace
 '{'           Punctuation
 '\n      '    Text.Whitespace
-'e'           Text
-'r'           Text
-'r'           Text
+'err'         Text
 '('           Punctuation
 '"'           Punctuation
-'C'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'n'           Literal.String
-'o'           Literal.String
-'t'           Literal.String
-' '           Literal.String
-'s'           Literal.String
-'u'           Literal.String
-'b'           Literal.String
-'c'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'s'           Literal.String
-'s'           Literal.String
-' '           Literal.String
-'f'           Literal.String
-'r'           Literal.String
-'o'           Literal.String
-'m'           Literal.String
-' '           Literal.String
-'J'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-' '           Literal.String
-'i'           Literal.String
-'n'           Literal.String
-'t'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'o'           Literal.String
-'p'           Literal.String
-' '           Literal.String
-'a'           Literal.String
-'r'           Literal.String
-'r'           Literal.String
-'a'           Literal.String
-'y'           Literal.String
-':'           Literal.String
-' '           Literal.String
+'Cannot subclass from Java interop array: ' Literal.String
 '$def'        Literal.String.Interpol
-'.'           Literal.String
-'b'           Literal.String
-'a'           Literal.String
-'s'           Literal.String
-'e'           Literal.String
+'.base'       Literal.String
 '"'           Punctuation
 ','           Text
 ' '           Text.Whitespace
-'d'           Text
-'e'           Text
-'f'           Text
+'def'         Text
 '.'           Operator
 'loc'         Name.Function
 ')'           Punctuation
@@ -2963,23 +2036,14 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'d'           Text
-'e'           Text
-'f'           Text
+'def'         Text
 '.'           Operator
 'base'        Name.Function
 '\n    '      Text.Whitespace
 'while'       Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'j'           Text
-'a'           Text
-'v'           Text
-'a'           Text
-'B'           Text
-'a'           Text
-'s'           Text
-'e'           Text
+'javaBase'    Text
 ' '           Text.Whitespace
 '!'           Operator
 '='           Operator
@@ -2989,51 +2053,23 @@
 '&&'          Operator
 ' '           Text.Whitespace
 '!'           Operator
-'j'           Text
-'a'           Text
-'v'           Text
-'a'           Text
-'B'           Text
-'a'           Text
-'s'           Text
-'e'           Text
+'javaBase'    Text
 '.'           Operator
 'isForeign'   Name.Function
 ')'           Punctuation
 ' '           Text.Whitespace
-'j'           Text
-'a'           Text
-'v'           Text
-'a'           Text
-'B'           Text
-'a'           Text
-'s'           Text
-'e'           Text
+'javaBase'    Text
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'j'           Text
-'a'           Text
-'v'           Text
-'a'           Text
-'B'           Text
-'a'           Text
-'s'           Text
-'e'           Text
+'javaBase'    Text
 '.'           Operator
 'base'        Name.Function
 '\n    '      Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'j'           Text
-'a'           Text
-'v'           Text
-'a'           Text
-'B'           Text
-'a'           Text
-'s'           Text
-'e'           Text
+'javaBase'    Text
 ' '           Text.Whitespace
 '!'           Operator
 '='           Operator
@@ -3042,88 +2078,28 @@
 ' '           Text.Whitespace
 '&&'          Operator
 ' '           Text.Whitespace
-'j'           Text
-'a'           Text
-'v'           Text
-'a'           Text
-'B'           Text
-'a'           Text
-'s'           Text
-'e'           Text
+'javaBase'    Text
 ' '           Text.Whitespace
 '!'           Operator
 '='           Operator
 '='           Operator
 ' '           Text.Whitespace
-'d'           Text
-'e'           Text
-'f'           Text
+'def'         Text
 '.'           Operator
 'base'        Name.Function
 ')'           Punctuation
 '\n    '      Text.Whitespace
 '{'           Punctuation
 '\n      '    Text.Whitespace
-'e'           Text
-'r'           Text
-'r'           Text
+'err'         Text
 '('           Punctuation
 '"'           Punctuation
-'C'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'n'           Literal.String
-'o'           Literal.String
-'t'           Literal.String
-' '           Literal.String
-'s'           Literal.String
-'u'           Literal.String
-'b'           Literal.String
-'c'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'s'           Literal.String
-'s'           Literal.String
-' '           Literal.String
-'J'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-' '           Literal.String
-'c'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'s'           Literal.String
-'s'           Literal.String
-' '           Literal.String
-'m'           Literal.String
-'o'           Literal.String
-'r'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'t'           Literal.String
-'h'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-' '           Literal.String
-'o'           Literal.String
-'n'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'l'           Literal.String
-'e'           Literal.String
-'v'           Literal.String
-'e'           Literal.String
-'l'           Literal.String
-':'           Literal.String
-' '           Literal.String
+'Cannot subclass Java class more than one level: ' Literal.String
 '$javaBase'   Literal.String.Interpol
 '"'           Punctuation
 ','           Text
 ' '           Text.Whitespace
-'d'           Text
-'e'           Text
-'f'           Text
+'def'         Text
 '.'           Operator
 'loc'         Name.Function
 ')'           Punctuation
@@ -3140,17 +2116,11 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'d'           Text
-'e'           Text
-'f'           Text
+'def'         Text
 '.'           Operator
 'ctorDefs'    Name.Function
 '\n    '      Text.Whitespace
-'c'           Text
-'t'           Text
-'o'           Text
-'r'           Text
-'s'           Text
+'ctors'       Text
 '.'           Operator
 'each'        Name.Function
 ' '           Text.Whitespace
@@ -3167,11 +2137,7 @@
 '\n    '      Text.Whitespace
 '{'           Punctuation
 '\n      '    Text.Whitespace
-'c'           Text
-'t'           Text
-'o'           Text
-'r'           Text
-'s'           Text
+'ctors'       Text
 '.'           Operator
 'each'        Name.Function
 ' '           Text.Whitespace
@@ -3199,19 +2165,7 @@
 ' '           Text.Whitespace
 '&&'          Operator
 ' '           Text.Whitespace
-'a'           Text
-'r'           Text
-'e'           Text
-'P'           Text
-'a'           Text
-'r'           Text
-'a'           Text
-'m'           Text
-'s'           Text
-'S'           Text
-'a'           Text
-'m'           Text
-'e'           Text
+'areParamsSame' Text
 '('           Punctuation
 'a'           Text
 ','           Text
@@ -3220,75 +2174,14 @@
 ')'           Punctuation
 ')'           Punctuation
 '\n          ' Text.Whitespace
-'e'           Text
-'r'           Text
-'r'           Text
+'err'         Text
 '('           Punctuation
 '"'           Punctuation
-'D'           Literal.String
-'u'           Literal.String
-'p'           Literal.String
-'l'           Literal.String
-'i'           Literal.String
-'c'           Literal.String
-'a'           Literal.String
-'t'           Literal.String
-'e'           Literal.String
-' '           Literal.String
-'J'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-' '           Literal.String
-'F'           Literal.String
-'F'           Literal.String
-'I'           Literal.String
-' '           Literal.String
-'c'           Literal.String
-'o'           Literal.String
-'n'           Literal.String
-'s'           Literal.String
-'t'           Literal.String
-'r'           Literal.String
-'u'           Literal.String
-'c'           Literal.String
-'t'           Literal.String
-'o'           Literal.String
-'r'           Literal.String
-' '           Literal.String
-'s'           Literal.String
-'i'           Literal.String
-'g'           Literal.String
-'n'           Literal.String
-'a'           Literal.String
-'t'           Literal.String
-'u'           Literal.String
-'r'           Literal.String
-'e'           Literal.String
-'s'           Literal.String
-':'           Literal.String
-' '           Literal.String
-"'"           Literal.String
+"Duplicate Java FFI constructor signatures: '" Literal.String
 '$b'          Literal.String.Interpol
-'.'           Literal.String
-'n'           Literal.String
-'a'           Literal.String
-'m'           Literal.String
-'e'           Literal.String
-"'"           Literal.String
-' '           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'d'           Literal.String
-' '           Literal.String
-"'"           Literal.String
+".name' and '" Literal.String
 '$a'          Literal.String.Interpol
-'.'           Literal.String
-'n'           Literal.String
-'a'           Literal.String
-'m'           Literal.String
-'e'           Literal.String
-"'"           Literal.String
+".name'"      Literal.String
 '"'           Punctuation
 ','           Text
 ' '           Text.Whitespace
@@ -3449,31 +2342,12 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'U'           Text
-'n'           Text
-'k'           Text
-'n'           Text
-'o'           Text
-'w'           Text
-'n'           Text
-'V'           Text
-'a'           Text
-'r'           Text
-'E'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'UnknownVarExpr' Text
 '('           Punctuation
-'L'           Text
-'o'           Text
-'c'           Text
+'Loc'         Text
 '('           Punctuation
 '"'           Punctuation
-'d'           Literal.String
-'u'           Literal.String
-'m'           Literal.String
-'m'           Literal.String
-'y'           Literal.String
+'dummy'       Literal.String
 '"'           Punctuation
 ')'           Punctuation
 ','           Text
@@ -3482,30 +2356,17 @@
 ','           Text
 ' '           Text.Whitespace
 '"'           Punctuation
-'d'           Literal.String
-'u'           Literal.String
-'m'           Literal.String
-'m'           Literal.String
-'y'           Literal.String
+'dummy'       Literal.String
 '"'           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
-'c'           Text
-'t'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'ctype'       Text
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'a'           Text
-'c'           Text
-'t'           Text
-'u'           Text
-'a'           Text
-'l'           Text
+'actual'      Text
 ' '           Text.Whitespace
 '}'           Punctuation
 '\n    '      Text.Whitespace
@@ -3515,28 +2376,12 @@
 ' '           Text.Whitespace
 'true'        Keyword.Constant
 '\n    '      Text.Whitespace
-'c'           Text
-'o'           Text
-'e'           Text
-'r'           Text
-'c'           Text
-'e'           Text
+'coerce'      Text
 '('           Punctuation
-'d'           Text
-'u'           Text
-'m'           Text
-'m'           Text
-'y'           Text
+'dummy'       Text
 ','           Text
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 ')'           Punctuation
 ' '           Text.Whitespace
 '|'           Text
@@ -3546,10 +2391,7 @@
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
-'f'           Text
-'i'           Text
-'t'           Text
-'s'           Text
+'fits'        Text
 '='           Operator
 'false'       Keyword.Constant
 ' '           Text.Whitespace
@@ -3557,10 +2399,7 @@
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'f'           Text
-'i'           Text
-'t'           Text
-'s'           Text
+'fits'        Text
 '\n  '        Text.Whitespace
 '}'           Punctuation
 '\n\n  '      Text.Whitespace
@@ -3604,74 +2443,39 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 '.'           Operator
 'ctype'       Name.Function
 '\n    '      Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 '.'           Operator
 'deref'       Name.Function
 '\n    '      Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'a'           Text
-'c'           Text
-'t'           Text
-'u'           Text
-'a'           Text
-'l'           Text
+'actual'      Text
 ' '           Text.Whitespace
 '='           Operator
 '='           Operator
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 ')'           Punctuation
 ' '           Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 '\n\n    '    Text.Whitespace
 '// handle null literal' Comment.Single
 '\n    '      Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 '.'           Operator
 'id'          Name.Function
 ' '           Text.Whitespace
@@ -3679,108 +2483,47 @@
 '='           Operator
 '='           Operator
 ' '           Text.Whitespace
-'E'           Text
-'x'           Text
-'p'           Text
-'r'           Text
-'I'           Text
-'d'           Text
+'ExprId'      Text
 '.'           Operator
 'nullLiteral' Name.Function
 ' '           Text.Whitespace
 '&&'          Operator
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 '.'           Operator
 'isNullable'  Name.Function
 ')'           Punctuation
 '\n      '    Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 '\n\n    '    Text.Whitespace
 '// handle Fantom to Java primitives' Comment.Single
 '\n    '      Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 '.'           Operator
 'pod'         Name.Function
 ' '           Text.Whitespace
 '='           Operator
 '='           Operator
 ' '           Text.Whitespace
-'p'           Text
-'r'           Text
-'i'           Text
-'m'           Text
-'i'           Text
-'t'           Text
-'i'           Text
-'v'           Text
-'e'           Text
-'s'           Text
+'primitives'  Text
 ')'           Punctuation
 '\n      '    Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'c'           Text
-'o'           Text
-'e'           Text
-'r'           Text
-'c'           Text
-'e'           Text
-'T'           Text
-'o'           Text
-'P'           Text
-'r'           Text
-'i'           Text
-'m'           Text
-'i'           Text
-'t'           Text
-'i'           Text
-'v'           Text
-'e'           Text
+'coerceToPrimitive' Text
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 ','           Text
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 ','           Text
 ' '           Text.Whitespace
-'o'           Text
-'n'           Text
-'E'           Text
-'r'           Text
-'r'           Text
+'onErr'       Text
 ')'           Punctuation
 '\n\n    '    Text.Whitespace
 '// handle Java primitives to Fan' Comment.Single
@@ -3788,73 +2531,27 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'a'           Text
-'c'           Text
-'t'           Text
-'u'           Text
-'a'           Text
-'l'           Text
+'actual'      Text
 '.'           Operator
 'pod'         Name.Function
 ' '           Text.Whitespace
 '='           Operator
 '='           Operator
 ' '           Text.Whitespace
-'p'           Text
-'r'           Text
-'i'           Text
-'m'           Text
-'i'           Text
-'t'           Text
-'i'           Text
-'v'           Text
-'e'           Text
-'s'           Text
+'primitives'  Text
 ')'           Punctuation
 '\n      '    Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'c'           Text
-'o'           Text
-'e'           Text
-'r'           Text
-'c'           Text
-'e'           Text
-'F'           Text
-'r'           Text
-'o'           Text
-'m'           Text
-'P'           Text
-'r'           Text
-'i'           Text
-'m'           Text
-'i'           Text
-'t'           Text
-'i'           Text
-'v'           Text
-'e'           Text
+'coerceFromPrimitive' Text
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 ','           Text
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 ','           Text
 ' '           Text.Whitespace
-'o'           Text
-'n'           Text
-'E'           Text
-'r'           Text
-'r'           Text
+'onErr'       Text
 ')'           Punctuation
 '\n\n    '    Text.Whitespace
 '// handle Java array to Fantom list' Comment.Single
@@ -3862,12 +2559,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'a'           Text
-'c'           Text
-'t'           Text
-'u'           Text
-'a'           Text
-'l'           Text
+'actual'      Text
 '.'           Operator
 'name'        Name.Function
 '['           Operator
@@ -3882,43 +2574,15 @@
 '\n      '    Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'c'           Text
-'o'           Text
-'e'           Text
-'r'           Text
-'c'           Text
-'e'           Text
-'F'           Text
-'r'           Text
-'o'           Text
-'m'           Text
-'A'           Text
-'r'           Text
-'r'           Text
-'a'           Text
-'y'           Text
+'coerceFromArray' Text
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 ','           Text
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 ','           Text
 ' '           Text.Whitespace
-'o'           Text
-'n'           Text
-'E'           Text
-'r'           Text
-'r'           Text
+'onErr'       Text
 ')'           Punctuation
 '\n\n    '    Text.Whitespace
 '// handle Fantom list to Java array' Comment.Single
@@ -3926,14 +2590,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 '.'           Operator
 'name'        Name.Function
 '['           Operator
@@ -3948,41 +2605,15 @@
 '\n      '    Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'c'           Text
-'o'           Text
-'e'           Text
-'r'           Text
-'c'           Text
-'e'           Text
-'T'           Text
-'o'           Text
-'A'           Text
-'r'           Text
-'r'           Text
-'a'           Text
-'y'           Text
+'coerceToArray' Text
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 ','           Text
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 ','           Text
 ' '           Text.Whitespace
-'o'           Text
-'n'           Text
-'E'           Text
-'r'           Text
-'r'           Text
+'onErr'       Text
 ')'           Punctuation
 '\n\n    '    Text.Whitespace
 '// handle sys::Func -> Java interface' Comment.Single
@@ -3994,100 +2625,38 @@
 ' '           Text.Whitespace
 'is'          Name.Variable
 ' '           Text.Whitespace
-'F'           Text
-'u'           Text
-'n'           Text
-'c'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'FuncType'    Text
 ' '           Text.Whitespace
 '&&'          Operator
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 '.'           Operator
 'isMixin'     Name.Function
 ' '           Text.Whitespace
 '&&'          Operator
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 '.'           Operator
 'toNonNullable' Name.Function
 ' '           Text.Whitespace
 'is'          Keyword
 ' '           Text.Whitespace
-'J'           Text
-'a'           Text
-'v'           Text
-'a'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'JavaType'    Text
 ')'           Punctuation
 '\n      '    Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'c'           Text
-'o'           Text
-'e'           Text
-'r'           Text
-'c'           Text
-'e'           Text
-'F'           Text
-'u'           Text
-'n'           Text
-'c'           Text
-'T'           Text
-'o'           Text
-'I'           Text
-'n'           Text
-'t'           Text
-'e'           Text
-'r'           Text
-'f'           Text
-'a'           Text
-'c'           Text
-'e'           Text
+'coerceFuncToInterface' Text
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 ','           Text
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 '.'           Operator
 'toNonNullable' Name.Function
 ','           Text
 ' '           Text.Whitespace
-'o'           Text
-'n'           Text
-'E'           Text
-'r'           Text
-'r'           Text
+'onErr'       Text
 ')'           Punctuation
 '\n\n    '    Text.Whitespace
 '// handle special classes and interfaces for built-in Fantom' Comment.Single
@@ -4097,37 +2666,17 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'a'           Text
-'c'           Text
-'t'           Text
-'u'           Text
-'a'           Text
-'l'           Text
+'actual'      Text
 '.'           Operator
 'isBool'      Name.Function
 '    '        Text.Whitespace
 '&&'          Operator
 ' '           Text.Whitespace
-'b'           Text
-'o'           Text
-'o'           Text
-'l'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
-'s'           Text
+'boolTypes'   Text
 '.'           Operator
 'contains'    Name.Function
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 '.'           Operator
 'toNonNullable' Name.Function
 '.'           Operator
@@ -4137,49 +2686,25 @@
 ' '           Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'b'           Text
-'o'           Text
-'x'           Text
+'box'         Text
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 ')'           Punctuation
 '\n    '      Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'a'           Text
-'c'           Text
-'t'           Text
-'u'           Text
-'a'           Text
-'l'           Text
+'actual'      Text
 '.'           Operator
 'isInt'       Name.Function
 '     '       Text.Whitespace
 '&&'          Operator
 ' '           Text.Whitespace
-'i'           Text
-'n'           Text
-'t'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
-'s'           Text
+'intTypes'    Text
 '.'           Operator
 'contains'    Name.Function
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 '.'           Operator
 'toNonNullable' Name.Function
 '.'           Operator
@@ -4189,51 +2714,25 @@
 ' '           Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'b'           Text
-'o'           Text
-'x'           Text
+'box'         Text
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 ')'           Punctuation
 '\n    '      Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'a'           Text
-'c'           Text
-'t'           Text
-'u'           Text
-'a'           Text
-'l'           Text
+'actual'      Text
 '.'           Operator
 'isFloat'     Name.Function
 '   '         Text.Whitespace
 '&&'          Operator
 ' '           Text.Whitespace
-'f'           Text
-'l'           Text
-'o'           Text
-'a'           Text
-'t'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
-'s'           Text
+'floatTypes'  Text
 '.'           Operator
 'contains'    Name.Function
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 '.'           Operator
 'toNonNullable' Name.Function
 '.'           Operator
@@ -4243,53 +2742,25 @@
 ' '           Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'b'           Text
-'o'           Text
-'x'           Text
+'box'         Text
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 ')'           Punctuation
 '\n    '      Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'a'           Text
-'c'           Text
-'t'           Text
-'u'           Text
-'a'           Text
-'l'           Text
+'actual'      Text
 '.'           Operator
 'isDecimal'   Name.Function
 ' '           Text.Whitespace
 '&&'          Operator
 ' '           Text.Whitespace
-'d'           Text
-'e'           Text
-'c'           Text
-'i'           Text
-'m'           Text
-'a'           Text
-'l'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
-'s'           Text
+'decimalTypes' Text
 '.'           Operator
 'contains'    Name.Function
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 '.'           Operator
 'toNonNullable' Name.Function
 '.'           Operator
@@ -4299,44 +2770,22 @@
 ' '           Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 '\n    '      Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'a'           Text
-'c'           Text
-'t'           Text
-'u'           Text
-'a'           Text
-'l'           Text
+'actual'      Text
 '.'           Operator
 'isStr'       Name.Function
 '     '       Text.Whitespace
 '&&'          Operator
 ' '           Text.Whitespace
-'s'           Text
-'t'           Text
-'r'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
-'s'           Text
+'strTypes'    Text
 '.'           Operator
 'contains'    Name.Function
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 '.'           Operator
 'toNonNullable' Name.Function
 '.'           Operator
@@ -4346,10 +2795,7 @@
 ' '           Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 '\n\n     '   Text.Whitespace
 '// use normal Fantom coercion behavior' Comment.Single
 '\n    '      Text.Whitespace
@@ -4359,27 +2805,13 @@
 '.'           Operator
 'coerce'      Name.Function
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 ','           Text
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 ','           Text
 ' '           Text.Whitespace
-'o'           Text
-'n'           Text
-'E'           Text
-'r'           Text
-'r'           Text
+'onErr'       Text
 ')'           Punctuation
 '\n  '        Text.Whitespace
 '}'           Punctuation
@@ -4406,10 +2838,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 '.'           Operator
 'ctype'       Name.Function
 '.'           Operator
@@ -4418,32 +2847,14 @@
 '\n      '    Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
-'C'           Text
-'h'           Text
-'e'           Text
-'c'           Text
-'k'           Text
-'E'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'TypeCheckExpr' Text
 '.'           Operator
 'coerce'      Name.Function
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 ','           Text
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 '.'           Operator
 'ctype'       Name.Function
 '.'           Operator
@@ -4454,10 +2865,7 @@
 '\n      '    Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 '\n  '        Text.Whitespace
 '}'           Punctuation
 '\n\n  '      Text.Whitespace
@@ -4497,10 +2905,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 '.'           Operator
 'ctype'       Name.Function
 '\n\n    '    Text.Whitespace
@@ -4509,61 +2914,27 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'a'           Text
-'c'           Text
-'t'           Text
-'u'           Text
-'a'           Text
-'l'           Text
+'actual'      Text
 '.'           Operator
 'isInt'       Name.Function
 ' '           Text.Whitespace
 '&&'          Operator
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 '.'           Operator
 'isPrimitiveIntLike' Name.Function
 ')'           Punctuation
 '\n      '    Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
-'C'           Text
-'h'           Text
-'e'           Text
-'c'           Text
-'k'           Text
-'E'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'TypeCheckExpr' Text
 '.'           Operator
 'coerce'      Name.Function
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 ','           Text
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 ')'           Punctuation
 '\n\n    '    Text.Whitespace
 '// sys::Float (double) -> float' Comment.Single
@@ -4571,79 +2942,38 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'a'           Text
-'c'           Text
-'t'           Text
-'u'           Text
-'a'           Text
-'l'           Text
+'actual'      Text
 '.'           Operator
 'isFloat'     Name.Function
 ' '           Text.Whitespace
 '&&'          Operator
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 '.'           Operator
 'isPrimitiveFloat' Name.Function
 ')'           Punctuation
 '\n      '    Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
-'C'           Text
-'h'           Text
-'e'           Text
-'c'           Text
-'k'           Text
-'E'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'TypeCheckExpr' Text
 '.'           Operator
 'coerce'      Name.Function
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 ','           Text
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 ')'           Punctuation
 '\n\n    '    Text.Whitespace
 '// no coercion - type error' Comment.Single
 '\n    '      Text.Whitespace
-'o'           Text
-'n'           Text
-'E'           Text
-'r'           Text
-'r'           Text
+'onErr'       Text
 '('           Punctuation
 ')'           Punctuation
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 '\n  '        Text.Whitespace
 '}'           Punctuation
 '\n\n  '      Text.Whitespace
@@ -4682,19 +3012,9 @@
 ':='          Operator
 ' '           Text.Whitespace
 '('           Punctuation
-'J'           Text
-'a'           Text
-'v'           Text
-'a'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'JavaType'    Text
 ')'           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 '.'           Operator
 'ctype'       Name.Function
 '\n\n    '    Text.Whitespace
@@ -4703,12 +3023,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'a'           Text
-'c'           Text
-'t'           Text
-'u'           Text
-'a'           Text
-'l'           Text
+'actual'      Text
 '.'           Operator
 'isPrimitiveIntLike' Name.Function
 ')'           Punctuation
@@ -4718,63 +3033,27 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 '.'           Operator
 'isInt'       Name.Function
 ' '           Text.Whitespace
 '||'          Operator
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 '.'           Operator
 'isObj'       Name.Function
 ')'           Punctuation
 '\n        '  Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
-'C'           Text
-'h'           Text
-'e'           Text
-'c'           Text
-'k'           Text
-'E'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'TypeCheckExpr' Text
 '.'           Operator
 'coerce'      Name.Function
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 ','           Text
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 ')'           Punctuation
 '\n    '      Text.Whitespace
 '}'           Punctuation
@@ -4784,12 +3063,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'a'           Text
-'c'           Text
-'t'           Text
-'u'           Text
-'a'           Text
-'l'           Text
+'actual'      Text
 '.'           Operator
 'isPrimitiveFloat' Name.Function
 ')'           Punctuation
@@ -4799,83 +3073,40 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 '.'           Operator
 'isFloat'     Name.Function
 ' '           Text.Whitespace
 '||'          Operator
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 '.'           Operator
 'isObj'       Name.Function
 ')'           Punctuation
 '\n        '  Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
-'C'           Text
-'h'           Text
-'e'           Text
-'c'           Text
-'k'           Text
-'E'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'TypeCheckExpr' Text
 '.'           Operator
 'coerce'      Name.Function
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 ','           Text
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 ')'           Punctuation
 '\n    '      Text.Whitespace
 '}'           Punctuation
 '\n\n    '    Text.Whitespace
 '// no coercion - type error' Comment.Single
 '\n    '      Text.Whitespace
-'o'           Text
-'n'           Text
-'E'           Text
-'r'           Text
-'r'           Text
+'onErr'       Text
 '('           Punctuation
 ')'           Punctuation
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 '\n  '        Text.Whitespace
 '}'           Punctuation
 '\n\n  '      Text.Whitespace
@@ -4914,19 +3145,9 @@
 ':='          Operator
 ' '           Text.Whitespace
 '('           Punctuation
-'J'           Text
-'a'           Text
-'v'           Text
-'a'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'JavaType'    Text
 ')'           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 '.'           Operator
 'ctype'       Name.Function
 '.'           Operator
@@ -4941,36 +3162,15 @@
 ' '           Text.Whitespace
 'is'          Name.Variable
 ' '           Text.Whitespace
-'J'           Text
-'a'           Text
-'v'           Text
-'a'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'JavaType'    Text
 ' '           Text.Whitespace
 '&&'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'J'           Text
-'a'           Text
-'v'           Text
-'a'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'JavaType'    Text
 ')'           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 ')'           Punctuation
 '.'           Operator
 'isArray'     Name.Function
@@ -4979,12 +3179,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'a'           Text
-'c'           Text
-'t'           Text
-'u'           Text
-'a'           Text
-'l'           Text
+'actual'      Text
 '.'           Operator
 'arrayOf'     Name.Function
 '.'           Operator
@@ -4992,23 +3187,9 @@
 '('           Punctuation
 '('           Punctuation
 '('           Punctuation
-'J'           Text
-'a'           Text
-'v'           Text
-'a'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'JavaType'    Text
 ')'           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 ')'           Punctuation
 '.'           Operator
 'arrayOf'     Name.Function
@@ -5017,54 +3198,26 @@
 ' '           Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 '\n\n    '    Text.Whitespace
 '// if expected is Obj' Comment.Single
 '\n    '      Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 '.'           Operator
 'isObj'       Name.Function
 ')'           Punctuation
 ' '           Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'a'           Text
-'r'           Text
-'r'           Text
-'a'           Text
-'y'           Text
-'T'           Text
-'o'           Text
-'L'           Text
-'i'           Text
-'s'           Text
-'t'           Text
+'arrayToList' Text
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 ','           Text
 ' '           Text.Whitespace
-'a'           Text
-'c'           Text
-'t'           Text
-'u'           Text
-'a'           Text
-'l'           Text
+'actual'      Text
 '.'           Operator
 'inferredArrayOf' Name.Function
 ')'           Punctuation
@@ -5074,27 +3227,13 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 '.'           Operator
 'toNonNullable' Name.Function
 ' '           Text.Whitespace
 'is'          Keyword
 ' '           Text.Whitespace
-'L'           Text
-'i'           Text
-'s'           Text
-'t'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'ListType'    Text
 ')'           Punctuation
 '\n    '      Text.Whitespace
 '{'           Punctuation
@@ -5105,23 +3244,9 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'L'           Text
-'i'           Text
-'s'           Text
-'t'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'ListType'    Text
 ')'           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 '.'           Operator
 'toNonNullable' Name.Function
 ')'           Punctuation
@@ -5131,80 +3256,37 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'a'           Text
-'c'           Text
-'t'           Text
-'u'           Text
-'a'           Text
-'l'           Text
+'actual'      Text
 '.'           Operator
 'inferredArrayOf' Name.Function
 '.'           Operator
 'fits'        Name.Function
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
-'O'           Text
-'f'           Text
+'expectedOf'  Text
 ')'           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'a'           Text
-'r'           Text
-'r'           Text
-'a'           Text
-'y'           Text
-'T'           Text
-'o'           Text
-'L'           Text
-'i'           Text
-'s'           Text
-'t'           Text
+'arrayToList' Text
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 ','           Text
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
-'O'           Text
-'f'           Text
+'expectedOf'  Text
 ')'           Punctuation
 '\n    '      Text.Whitespace
 '}'           Punctuation
 '\n\n    '    Text.Whitespace
 '// no coercion available' Comment.Single
 '\n    '      Text.Whitespace
-'o'           Text
-'n'           Text
-'E'           Text
-'r'           Text
-'r'           Text
+'onErr'       Text
 '('           Punctuation
 ')'           Punctuation
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 '\n  '        Text.Whitespace
 '}'           Punctuation
 '\n\n  '      Text.Whitespace
@@ -5236,10 +3318,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 '.'           Operator
 'loc'         Name.Function
 '\n    '      Text.Whitespace
@@ -5247,105 +3326,50 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'L'           Text
-'i'           Text
-'t'           Text
-'e'           Text
-'r'           Text
-'a'           Text
-'l'           Text
-'E'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'LiteralExpr' Text
 '('           Punctuation
-'l'           Text
-'o'           Text
-'c'           Text
+'loc'         Text
 ','           Text
 ' '           Text.Whitespace
-'E'           Text
-'x'           Text
-'p'           Text
-'r'           Text
-'I'           Text
-'d'           Text
+'ExprId'      Text
 '.'           Operator
 'typeLiteral' Name.Function
 ','           Text
 ' '           Text.Whitespace
-'n'           Text
-'s'           Text
+'ns'          Text
 '.'           Operator
 'typeType'    Name.Function
 ','           Text
 ' '           Text.Whitespace
-'o'           Text
-'f'           Text
+'of'          Text
 ')'           Punctuation
 '\n    '      Text.Whitespace
 'call'        Name.Variable
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'C'           Text
-'a'           Text
-'l'           Text
-'l'           Text
-'E'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'CallExpr'    Text
 '.'           Operator
 'makeWithMethod' Name.Function
 '('           Punctuation
-'l'           Text
-'o'           Text
-'c'           Text
+'loc'         Text
 ','           Text
 ' '           Text.Whitespace
 'null'        Keyword.Constant
 ','           Text
 ' '           Text.Whitespace
-'l'           Text
-'i'           Text
-'s'           Text
-'t'           Text
-'M'           Text
-'a'           Text
-'k'           Text
-'e'           Text
-'F'           Text
-'r'           Text
-'o'           Text
-'m'           Text
-'A'           Text
-'r'           Text
-'r'           Text
-'a'           Text
-'y'           Text
+'listMakeFromArray' Text
 ','           Text
 ' '           Text.Whitespace
 '['           Operator
-'o'           Text
-'f'           Text
-'E'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'ofExpr'      Text
 ','           Text
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 ']'           Operator
 ')'           Punctuation
 '\n    '      Text.Whitespace
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 '.'           Operator
 'synthetic'   Name.Function
 ' '           Text.Whitespace
@@ -5355,10 +3379,7 @@
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 '\n  '        Text.Whitespace
 '}'           Punctuation
 '\n\n  '      Text.Whitespace
@@ -5396,10 +3417,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 '.'           Operator
 'loc'         Name.Function
 '\n    '      Text.Whitespace
@@ -5409,23 +3427,9 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'J'           Text
-'a'           Text
-'v'           Text
-'a'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'JavaType'    Text
 ')'           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 '.'           Operator
 'toNonNullable' Name.Function
 ')'           Punctuation
@@ -5436,10 +3440,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 '.'           Operator
 'ctype'       Name.Function
 '\n\n    '    Text.Whitespace
@@ -5448,25 +3449,13 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'a'           Text
-'c'           Text
-'t'           Text
-'u'           Text
-'a'           Text
-'l'           Text
+'actual'      Text
 '.'           Operator
 'toNonNullable' Name.Function
 ' '           Text.Whitespace
 'is'          Keyword
 ' '           Text.Whitespace
-'L'           Text
-'i'           Text
-'s'           Text
-'t'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'ListType'    Text
 ')'           Punctuation
 '\n    '      Text.Whitespace
 '{'           Punctuation
@@ -5477,21 +3466,9 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'L'           Text
-'i'           Text
-'s'           Text
-'t'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'ListType'    Text
 ')'           Punctuation
-'a'           Text
-'c'           Text
-'t'           Text
-'u'           Text
-'a'           Text
-'l'           Text
+'actual'      Text
 '.'           Operator
 'toNonNullable' Name.Function
 ')'           Punctuation
@@ -5501,27 +3478,11 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'a'           Text
-'c'           Text
-'t'           Text
-'u'           Text
-'a'           Text
-'l'           Text
-'O'           Text
-'f'           Text
+'actualOf'    Text
 '.'           Operator
 'fits'        Name.Function
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
-'O'           Text
-'f'           Text
+'expectedOf'  Text
 ')'           Punctuation
 ')'           Punctuation
 '\n      '    Text.Whitespace
@@ -5533,49 +3494,24 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'C'           Text
-'a'           Text
-'l'           Text
-'l'           Text
-'E'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'CallExpr'    Text
 '.'           Operator
 'makeWithMethod' Name.Function
 '('           Punctuation
-'l'           Text
-'o'           Text
-'c'           Text
+'loc'         Text
 ','           Text
 ' '           Text.Whitespace
 'null'        Keyword.Constant
 ','           Text
 ' '           Text.Whitespace
-'J'           Text
-'a'           Text
-'v'           Text
-'a'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'JavaType'    Text
 '.'           Operator
 'classLiteral' Name.Function
 '('           Punctuation
 'this'        Name.Builtin.Pseudo
 ','           Text
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
-'O'           Text
-'f'           Text
+'expectedOf'  Text
 ')'           Punctuation
 ')'           Punctuation
 '\n        '  Text.Whitespace
@@ -5583,90 +3519,34 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'C'           Text
-'a'           Text
-'l'           Text
-'l'           Text
-'E'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'CallExpr'    Text
 '.'           Operator
 'makeWithMethod' Name.Function
 '('           Punctuation
-'l'           Text
-'o'           Text
-'c'           Text
+'loc'         Text
 ','           Text
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 ','           Text
 ' '           Text.Whitespace
-'l'           Text
-'i'           Text
-'s'           Text
-'t'           Text
-'A'           Text
-'s'           Text
-'A'           Text
-'r'           Text
-'r'           Text
-'a'           Text
-'y'           Text
+'listAsArray' Text
 ','           Text
 ' '           Text.Whitespace
 '['           Operator
-'c'           Text
-'l'           Text
-'s'           Text
-'L'           Text
-'i'           Text
-'t'           Text
-'e'           Text
-'r'           Text
-'a'           Text
-'l'           Text
+'clsLiteral'  Text
 ']'           Operator
 ')'           Punctuation
 '\n        '  Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
-'C'           Text
-'h'           Text
-'e'           Text
-'c'           Text
-'k'           Text
-'E'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'TypeCheckExpr' Text
 '.'           Operator
 'coerce'      Name.Function
 '('           Punctuation
-'a'           Text
-'s'           Text
-'A'           Text
-'r'           Text
-'r'           Text
-'a'           Text
-'y'           Text
+'asArray'     Text
 ','           Text
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 ')'           Punctuation
 '\n      '    Text.Whitespace
 '}'           Punctuation
@@ -5675,20 +3555,13 @@
 '\n\n    '    Text.Whitespace
 '// no coercion available' Comment.Single
 '\n    '      Text.Whitespace
-'o'           Text
-'n'           Text
-'E'           Text
-'r'           Text
-'r'           Text
+'onErr'       Text
 '('           Punctuation
 ')'           Punctuation
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 '\n  '        Text.Whitespace
 '}'           Punctuation
 '\n\n  '      Text.Whitespace
@@ -5730,10 +3603,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 '.'           Operator
 'loc'         Name.Function
 '\n    '      Text.Whitespace
@@ -5741,14 +3611,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 '.'           Operator
 'methods'     Name.Function
 '.'           Operator
@@ -5775,15 +3638,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'a'           Text
-'b'           Text
-'s'           Text
-'t'           Text
-'r'           Text
-'a'           Text
-'c'           Text
-'t'           Text
-'s'           Text
+'abstracts'   Text
 '.'           Operator
 'size'        Name.Function
 ' '           Text.Whitespace
@@ -5795,21 +3650,14 @@
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
-'o'           Text
-'n'           Text
-'E'           Text
-'r'           Text
-'r'           Text
+'onErr'       Text
 '('           Punctuation
 ')'           Punctuation
 ';'           Text
 ' '           Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 ' '           Text.Whitespace
 '}'           Punctuation
 '\n    '      Text.Whitespace
@@ -5817,15 +3665,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'a'           Text
-'b'           Text
-'s'           Text
-'t'           Text
-'r'           Text
-'a'           Text
-'c'           Text
-'t'           Text
-'s'           Text
+'abstracts'   Text
 '.'           Operator
 'first'       Name.Function
 '\n\n    '    Text.Whitespace
@@ -5838,19 +3678,9 @@
 ':='          Operator
 ' '           Text.Whitespace
 '('           Punctuation
-'F'           Text
-'u'           Text
-'n'           Text
-'c'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'FuncType'    Text
 ')'           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 '.'           Operator
 'ctype'       Name.Function
 '\n    '      Text.Whitespace
@@ -5858,65 +3688,25 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '!'           Operator
-'i'           Text
-'s'           Text
-'F'           Text
-'u'           Text
-'n'           Text
-'c'           Text
-'T'           Text
-'o'           Text
-'I'           Text
-'n'           Text
-'t'           Text
-'e'           Text
-'r'           Text
-'f'           Text
-'a'           Text
-'c'           Text
-'e'           Text
-'M'           Text
-'a'           Text
-'t'           Text
-'c'           Text
-'h'           Text
+'isFuncToInterfaceMatch' Text
 '('           Punctuation
-'f'           Text
-'u'           Text
-'n'           Text
-'c'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'funcType'    Text
 ','           Text
 ' '           Text.Whitespace
-'m'           Text
-'e'           Text
-'t'           Text
-'h'           Text
-'o'           Text
-'d'           Text
+'method'      Text
 ')'           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
-'o'           Text
-'n'           Text
-'E'           Text
-'r'           Text
-'r'           Text
+'onErr'       Text
 '('           Punctuation
 ')'           Punctuation
 ';'           Text
 ' '           Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 ' '           Text.Whitespace
 '}'           Punctuation
 '\n\n    '    Text.Whitespace
@@ -5936,31 +3726,15 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'f'           Text
-'u'           Text
-'n'           Text
-'c'           Text
-'W'           Text
-'r'           Text
-'a'           Text
-'p'           Text
-'p'           Text
-'e'           Text
-'r'           Text
-'s'           Text
+'funcWrappers' Text
 '['           Operator
-'k'           Text
-'e'           Text
-'y'           Text
+'key'         Text
 ']'           Operator
 '\n    '      Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'c'           Text
-'t'           Text
-'o'           Text
-'r'           Text
+'ctor'        Text
 ' '           Text.Whitespace
 '='           Operator
 '='           Operator
@@ -5970,104 +3744,34 @@
 '\n    '      Text.Whitespace
 '{'           Punctuation
 '\n      '    Text.Whitespace
-'c'           Text
-'t'           Text
-'o'           Text
-'r'           Text
+'ctor'        Text
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'g'           Text
-'e'           Text
-'n'           Text
-'e'           Text
-'r'           Text
-'a'           Text
-'t'           Text
-'e'           Text
-'F'           Text
-'u'           Text
-'n'           Text
-'c'           Text
-'T'           Text
-'o'           Text
-'I'           Text
-'n'           Text
-'t'           Text
-'e'           Text
-'r'           Text
-'f'           Text
-'a'           Text
-'c'           Text
-'e'           Text
-'W'           Text
-'r'           Text
-'a'           Text
-'p'           Text
-'p'           Text
-'e'           Text
-'r'           Text
+'generateFuncToInterfaceWrapper' Text
 '('           Punctuation
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 '.'           Operator
 'loc'         Name.Function
 ','           Text
 ' '           Text.Whitespace
-'f'           Text
-'u'           Text
-'n'           Text
-'c'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'funcType'    Text
 ','           Text
 ' '           Text.Whitespace
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 ','           Text
 ' '           Text.Whitespace
-'m'           Text
-'e'           Text
-'t'           Text
-'h'           Text
-'o'           Text
-'d'           Text
+'method'      Text
 ')'           Punctuation
 '\n      '    Text.Whitespace
-'f'           Text
-'u'           Text
-'n'           Text
-'c'           Text
-'W'           Text
-'r'           Text
-'a'           Text
-'p'           Text
-'p'           Text
-'e'           Text
-'r'           Text
-'s'           Text
+'funcWrappers' Text
 '['           Operator
-'k'           Text
-'e'           Text
-'y'           Text
+'key'         Text
 ']'           Operator
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'c'           Text
-'t'           Text
-'o'           Text
-'r'           Text
+'ctor'        Text
 '\n    '      Text.Whitespace
 '}'           Punctuation
 '\n\n    '    Text.Whitespace
@@ -6077,43 +3781,25 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'C'           Text
-'a'           Text
-'l'           Text
-'l'           Text
-'E'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'CallExpr'    Text
 '.'           Operator
 'makeWithMethod' Name.Function
 '('           Punctuation
-'l'           Text
-'o'           Text
-'c'           Text
+'loc'         Text
 ','           Text
 ' '           Text.Whitespace
 'null'        Keyword.Constant
 ','           Text
 ' '           Text.Whitespace
-'c'           Text
-'t'           Text
-'o'           Text
-'r'           Text
+'ctor'        Text
 ','           Text
 ' '           Text.Whitespace
 '['           Operator
-'e'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'expr'        Text
 ']'           Operator
 ')'           Punctuation
 '\n    '      Text.Whitespace
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 '.'           Operator
 'synthetic'   Name.Function
 ' '           Text.Whitespace
@@ -6123,10 +3809,7 @@
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 '\n  '        Text.Whitespace
 '}'           Punctuation
 '\n\n  '      Text.Whitespace
@@ -6159,12 +3842,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'m'           Text
-'e'           Text
-'t'           Text
-'h'           Text
-'o'           Text
-'d'           Text
+'method'      Text
 '.'           Operator
 'params'      Name.Function
 '.'           Operator
@@ -6186,14 +3864,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'f'           Text
-'u'           Text
-'n'           Text
-'c'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'funcType'    Text
 '.'           Operator
 'params'      Name.Function
 '.'           Operator
@@ -6201,12 +3872,7 @@
 ' '           Text.Whitespace
 '>'           Operator
 ' '           Text.Whitespace
-'m'           Text
-'e'           Text
-'t'           Text
-'h'           Text
-'o'           Text
-'d'           Text
+'method'      Text
 '.'           Operator
 'params'      Name.Function
 '.'           Operator
@@ -6223,12 +3889,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'m'           Text
-'e'           Text
-'t'           Text
-'h'           Text
-'o'           Text
-'d'           Text
+'method'      Text
 '.'           Operator
 'returnType'  Name.Function
 '.'           Operator
@@ -6236,29 +3897,14 @@
 ' '           Text.Whitespace
 '||'          Operator
 ' '           Text.Whitespace
-'f'           Text
-'i'           Text
-'t'           Text
-'s'           Text
+'fits'        Text
 '('           Punctuation
-'f'           Text
-'u'           Text
-'n'           Text
-'c'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'funcType'    Text
 '.'           Operator
 'ret'         Name.Function
 ','           Text
 ' '           Text.Whitespace
-'m'           Text
-'e'           Text
-'t'           Text
-'h'           Text
-'o'           Text
-'d'           Text
+'method'      Text
 '.'           Operator
 'returnType'  Name.Function
 ')'           Punctuation
@@ -6267,11 +3913,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '!'           Operator
-'r'           Text
-'e'           Text
-'t'           Text
-'O'           Text
-'k'           Text
+'retOk'       Text
 ')'           Punctuation
 ' '           Text.Whitespace
 'return'      Keyword
@@ -6284,14 +3926,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'f'           Text
-'u'           Text
-'n'           Text
-'c'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'funcType'    Text
 '.'           Operator
 'params'      Name.Function
 '.'           Operator
@@ -6314,20 +3949,12 @@
 ' '           Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'f'           Text
-'i'           Text
-'t'           Text
-'s'           Text
+'fits'        Text
 '('           Punctuation
 'f'           Text
 ','           Text
 ' '           Text.Whitespace
-'m'           Text
-'e'           Text
-'t'           Text
-'h'           Text
-'o'           Text
-'d'           Text
+'method'      Text
 '.'           Operator
 'params'      Name.Function
 '['           Operator
@@ -6343,14 +3970,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '!'           Operator
-'p'           Text
-'a'           Text
-'r'           Text
-'a'           Text
-'m'           Text
-'s'           Text
-'O'           Text
-'k'           Text
+'paramsOk'    Text
 ')'           Punctuation
 ' '           Text.Whitespace
 'return'      Keyword
@@ -6424,33 +4044,12 @@
 ':='          Operator
 ' '           Text.Whitespace
 '"'           Punctuation
-'F'           Literal.String
-'u'           Literal.String
-'n'           Literal.String
-'c'           Literal.String
-'W'           Literal.String
-'r'           Literal.String
-'a'           Literal.String
-'p'           Literal.String
-'p'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
+'FuncWrapper' Literal.String
 '"'           Punctuation
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
-'f'           Text
-'u'           Text
-'n'           Text
-'c'           Text
-'W'           Text
-'r'           Text
-'a'           Text
-'p'           Text
-'p'           Text
-'e'           Text
-'r'           Text
-'s'           Text
+'funcWrappers' Text
 '.'           Operator
 'size'        Name.Function
 '\n    '      Text.Whitespace
@@ -6458,31 +4057,15 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
-'D'           Text
-'e'           Text
-'f'           Text
+'TypeDef'     Text
 '('           Punctuation
-'n'           Text
-'s'           Text
+'ns'          Text
 ','           Text
 ' '           Text.Whitespace
-'l'           Text
-'o'           Text
-'c'           Text
+'loc'         Text
 ','           Text
 ' '           Text.Whitespace
-'c'           Text
-'o'           Text
-'m'           Text
-'p'           Text
-'i'           Text
-'l'           Text
-'e'           Text
-'r'           Text
+'compiler'    Text
 '.'           Operator
 'types'       Name.Function
 '['           Operator
@@ -6492,79 +4075,43 @@
 'unit'        Name.Function
 ','           Text
 ' '           Text.Whitespace
-'n'           Text
-'a'           Text
-'m'           Text
-'e'           Text
+'name'        Text
 ','           Text
 ' '           Text.Whitespace
-'F'           Text
-'C'           Text
-'o'           Text
-'n'           Text
-'s'           Text
-'t'           Text
+'FConst'      Text
 '.'           Operator
 'Internal'    Name.Function
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
-'F'           Text
-'C'           Text
-'o'           Text
-'n'           Text
-'s'           Text
-'t'           Text
+'FConst'      Text
 '.'           Operator
 'Synthetic'   Name.Function
 ')'           Punctuation
 '\n    '      Text.Whitespace
-'c'           Text
-'l'           Text
-'s'           Text
+'cls'         Text
 '.'           Operator
 'base'        Name.Function
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'n'           Text
-'s'           Text
+'ns'          Text
 '.'           Operator
 'objType'     Name.Function
 '\n    '      Text.Whitespace
-'c'           Text
-'l'           Text
-'s'           Text
+'cls'         Text
 '.'           Operator
 'mixins'      Name.Function
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
 '['           Operator
-'e'           Text
-'x'           Text
-'p'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'e'           Text
-'d'           Text
+'expected'    Text
 ']'           Operator
 '\n    '      Text.Whitespace
-'a'           Text
-'d'           Text
-'d'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
-'D'           Text
-'e'           Text
-'f'           Text
+'addTypeDef'  Text
 '('           Punctuation
-'c'           Text
-'l'           Text
-'s'           Text
+'cls'         Text
 ')'           Punctuation
 '\n\n    '    Text.Whitespace
 '// generate FuncWrapper._func field' Comment.Single
@@ -6573,40 +4120,19 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'F'           Text
-'i'           Text
-'e'           Text
-'l'           Text
-'d'           Text
-'D'           Text
-'e'           Text
-'f'           Text
+'FieldDef'    Text
 '('           Punctuation
-'l'           Text
-'o'           Text
-'c'           Text
+'loc'         Text
 ','           Text
 ' '           Text.Whitespace
-'c'           Text
-'l'           Text
-'s'           Text
+'cls'         Text
 ')'           Punctuation
 '\n    '      Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'S'           Text
-'l'           Text
-'o'           Text
-'t'           Text
-'D'           Text
-'e'           Text
-'f'           Text
+'SlotDef'     Text
 ')'           Punctuation
-'f'           Text
-'i'           Text
-'e'           Text
-'l'           Text
-'d'           Text
+'field'       Text
 ')'           Punctuation
 '.'           Operator
 'name'        Name.Function
@@ -6614,95 +4140,49 @@
 '='           Operator
 ' '           Text.Whitespace
 '"'           Punctuation
-'_'           Literal.String
-'f'           Literal.String
-'u'           Literal.String
-'n'           Literal.String
-'c'           Literal.String
+'_func'       Literal.String
 '"'           Punctuation
 '\n    '      Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'D'           Text
-'e'           Text
-'f'           Text
-'N'           Text
-'o'           Text
-'d'           Text
-'e'           Text
+'DefNode'     Text
 ')'           Punctuation
-'f'           Text
-'i'           Text
-'e'           Text
-'l'           Text
-'d'           Text
+'field'       Text
 ')'           Punctuation
 '.'           Operator
 'flags'       Name.Function
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'F'           Text
-'C'           Text
-'o'           Text
-'n'           Text
-'s'           Text
-'t'           Text
+'FConst'      Text
 '.'           Operator
 'Private'     Name.Function
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
-'F'           Text
-'C'           Text
-'o'           Text
-'n'           Text
-'s'           Text
-'t'           Text
+'FConst'      Text
 '.'           Operator
 'Storage'     Name.Function
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
-'F'           Text
-'C'           Text
-'o'           Text
-'n'           Text
-'s'           Text
-'t'           Text
+'FConst'      Text
 '.'           Operator
 'Synthetic'   Name.Function
 '\n    '      Text.Whitespace
-'f'           Text
-'i'           Text
-'e'           Text
-'l'           Text
-'d'           Text
+'field'       Text
 '.'           Operator
 'fieldType'   Name.Function
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'f'           Text
-'u'           Text
-'n'           Text
-'c'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'funcType'    Text
 '\n    '      Text.Whitespace
-'c'           Text
-'l'           Text
-'s'           Text
+'cls'         Text
 '.'           Operator
 'addSlot'     Name.Function
 '('           Punctuation
-'f'           Text
-'i'           Text
-'e'           Text
-'l'           Text
-'d'           Text
+'field'       Text
 ')'           Punctuation
 '\n\n    '    Text.Whitespace
 '// generate FuncWrapper.make constructor' Comment.Single
@@ -6711,112 +4191,59 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'M'           Text
-'e'           Text
-'t'           Text
-'h'           Text
-'o'           Text
-'d'           Text
-'D'           Text
-'e'           Text
-'f'           Text
+'MethodDef'   Text
 '('           Punctuation
-'l'           Text
-'o'           Text
-'c'           Text
+'loc'         Text
 ','           Text
 ' '           Text.Whitespace
-'c'           Text
-'l'           Text
-'s'           Text
+'cls'         Text
 ','           Text
 ' '           Text.Whitespace
 '"'           Punctuation
-'m'           Literal.String
-'a'           Literal.String
-'k'           Literal.String
-'e'           Literal.String
+'make'        Literal.String
 '"'           Punctuation
 ','           Text
 ' '           Text.Whitespace
-'F'           Text
-'C'           Text
-'o'           Text
-'n'           Text
-'s'           Text
-'t'           Text
+'FConst'      Text
 '.'           Operator
 'Internal'    Name.Function
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
-'F'           Text
-'C'           Text
-'o'           Text
-'n'           Text
-'s'           Text
-'t'           Text
+'FConst'      Text
 '.'           Operator
 'Ctor'        Name.Function
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
-'F'           Text
-'C'           Text
-'o'           Text
-'n'           Text
-'s'           Text
-'t'           Text
+'FConst'      Text
 '.'           Operator
 'Synthetic'   Name.Function
 ')'           Punctuation
 '\n    '      Text.Whitespace
-'c'           Text
-'t'           Text
-'o'           Text
-'r'           Text
+'ctor'        Text
 '.'           Operator
 'ret'         Name.Function
 '  '          Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'n'           Text
-'s'           Text
+'ns'          Text
 '.'           Operator
 'voidType'    Name.Function
 '\n    '      Text.Whitespace
-'c'           Text
-'t'           Text
-'o'           Text
-'r'           Text
+'ctor'        Text
 '.'           Operator
 'paramDefs'   Name.Function
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
 '['           Operator
-'P'           Text
-'a'           Text
-'r'           Text
-'a'           Text
-'m'           Text
-'D'           Text
-'e'           Text
-'f'           Text
+'ParamDef'    Text
 '('           Punctuation
-'l'           Text
-'o'           Text
-'c'           Text
+'loc'         Text
 ','           Text
 ' '           Text.Whitespace
-'f'           Text
-'u'           Text
-'n'           Text
-'c'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'funcType'    Text
 ','           Text
 ' '           Text.Whitespace
 '"'           Punctuation
@@ -6825,32 +4252,20 @@
 ')'           Punctuation
 ']'           Operator
 '\n    '      Text.Whitespace
-'c'           Text
-'t'           Text
-'o'           Text
-'r'           Text
+'ctor'        Text
 '.'           Operator
 'code'        Name.Function
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'B'           Text
-'l'           Text
-'o'           Text
-'c'           Text
-'k'           Text
+'Block'       Text
 '.'           Operator
 'make'        Name.Function
 '('           Punctuation
-'l'           Text
-'o'           Text
-'c'           Text
+'loc'         Text
 ')'           Punctuation
 '\n    '      Text.Whitespace
-'c'           Text
-'t'           Text
-'o'           Text
-'r'           Text
+'ctor'        Text
 '.'           Operator
 'code'        Name.Function
 '.'           Operator
@@ -6858,76 +4273,29 @@
 '.'           Operator
 'add'         Name.Function
 '('           Punctuation
-'B'           Text
-'i'           Text
-'n'           Text
-'a'           Text
-'r'           Text
-'y'           Text
-'E'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'BinaryExpr'  Text
 '.'           Operator
 'makeAssign'  Name.Function
 '('           Punctuation
 '\n      '    Text.Whitespace
-'F'           Text
-'i'           Text
-'e'           Text
-'l'           Text
-'d'           Text
-'E'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'FieldExpr'   Text
 '('           Punctuation
-'l'           Text
-'o'           Text
-'c'           Text
+'loc'         Text
 ','           Text
 ' '           Text.Whitespace
-'T'           Text
-'h'           Text
-'i'           Text
-'s'           Text
-'E'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'ThisExpr'    Text
 '('           Punctuation
-'l'           Text
-'o'           Text
-'c'           Text
+'loc'         Text
 ')'           Punctuation
 ','           Text
 ' '           Text.Whitespace
-'f'           Text
-'i'           Text
-'e'           Text
-'l'           Text
-'d'           Text
+'field'       Text
 ')'           Punctuation
 ','           Text
 '\n      '    Text.Whitespace
-'U'           Text
-'n'           Text
-'k'           Text
-'n'           Text
-'o'           Text
-'w'           Text
-'n'           Text
-'V'           Text
-'a'           Text
-'r'           Text
-'E'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'UnknownVarExpr' Text
 '('           Punctuation
-'l'           Text
-'o'           Text
-'c'           Text
+'loc'         Text
 ','           Text
 ' '           Text.Whitespace
 'null'        Keyword.Constant
@@ -6942,10 +4310,7 @@
 'toStmt'      Name.Function
 ')'           Punctuation
 '\n    '      Text.Whitespace
-'c'           Text
-'t'           Text
-'o'           Text
-'r'           Text
+'ctor'        Text
 '.'           Operator
 'code'        Name.Function
 '.'           Operator
@@ -6953,35 +4318,19 @@
 '.'           Operator
 'add'         Name.Function
 '('           Punctuation
-'R'           Text
-'e'           Text
-'t'           Text
-'u'           Text
-'r'           Text
-'n'           Text
-'S'           Text
-'t'           Text
-'m'           Text
-'t'           Text
+'ReturnStmt'  Text
 '.'           Operator
 'make'        Name.Function
 '('           Punctuation
-'l'           Text
-'o'           Text
-'c'           Text
+'loc'         Text
 ')'           Punctuation
 ')'           Punctuation
 '\n    '      Text.Whitespace
-'c'           Text
-'l'           Text
-'s'           Text
+'cls'         Text
 '.'           Operator
 'addSlot'     Name.Function
 '('           Punctuation
-'c'           Text
-'t'           Text
-'o'           Text
-'r'           Text
+'ctor'        Text
 ')'           Punctuation
 '\n\n    '    Text.Whitespace
 '// generate FuncWrapper override of abstract method' Comment.Single
@@ -6990,90 +4339,47 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'M'           Text
-'e'           Text
-'t'           Text
-'h'           Text
-'o'           Text
-'d'           Text
-'D'           Text
-'e'           Text
-'f'           Text
+'MethodDef'   Text
 '('           Punctuation
-'l'           Text
-'o'           Text
-'c'           Text
+'loc'         Text
 ','           Text
 ' '           Text.Whitespace
-'c'           Text
-'l'           Text
-'s'           Text
+'cls'         Text
 ','           Text
 ' '           Text.Whitespace
-'m'           Text
-'e'           Text
-'t'           Text
-'h'           Text
-'o'           Text
-'d'           Text
+'method'      Text
 '.'           Operator
 'name'        Name.Function
 ','           Text
 ' '           Text.Whitespace
-'F'           Text
-'C'           Text
-'o'           Text
-'n'           Text
-'s'           Text
-'t'           Text
+'FConst'      Text
 '.'           Operator
 'Public'      Name.Function
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
-'F'           Text
-'C'           Text
-'o'           Text
-'n'           Text
-'s'           Text
-'t'           Text
+'FConst'      Text
 '.'           Operator
 'Override'    Name.Function
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
-'F'           Text
-'C'           Text
-'o'           Text
-'n'           Text
-'s'           Text
-'t'           Text
+'FConst'      Text
 '.'           Operator
 'Synthetic'   Name.Function
 ')'           Punctuation
 '\n    '      Text.Whitespace
-'o'           Text
-'v'           Text
-'e'           Text
-'r'           Text
+'over'        Text
 '.'           Operator
 'ret'         Name.Function
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'m'           Text
-'e'           Text
-'t'           Text
-'h'           Text
-'o'           Text
-'d'           Text
+'method'      Text
 '.'           Operator
 'returnType'  Name.Function
 '\n    '      Text.Whitespace
-'o'           Text
-'v'           Text
-'e'           Text
-'r'           Text
+'over'        Text
 '.'           Operator
 'paramDefs'   Name.Function
 ' '           Text.Whitespace
@@ -7082,26 +4388,17 @@
 'ParamDef'    Name.Class
 '[,]'         Literal
 '\n    '      Text.Whitespace
-'o'           Text
-'v'           Text
-'e'           Text
-'r'           Text
+'over'        Text
 '.'           Operator
 'code'        Name.Function
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'B'           Text
-'l'           Text
-'o'           Text
-'c'           Text
-'k'           Text
+'Block'       Text
 '.'           Operator
 'make'        Name.Function
 '('           Punctuation
-'l'           Text
-'o'           Text
-'c'           Text
+'loc'         Text
 ')'           Punctuation
 '\n    '      Text.Whitespace
 'callArity'   Name.Variable
@@ -7109,99 +4406,44 @@
 ':='          Operator
 ' '           Text.Whitespace
 '"'           Punctuation
-'c'           Literal.String
-'a'           Literal.String
-'l'           Literal.String
-'l'           Literal.String
+'call'        Literal.String
 '"'           Punctuation
 '\n    '      Text.Whitespace
 'call'        Name.Variable
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'C'           Text
-'a'           Text
-'l'           Text
-'l'           Text
-'E'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'CallExpr'    Text
 '.'           Operator
 'makeWithMethod' Name.Function
 '('           Punctuation
-'l'           Text
-'o'           Text
-'c'           Text
+'loc'         Text
 ','           Text
 ' '           Text.Whitespace
-'F'           Text
-'i'           Text
-'e'           Text
-'l'           Text
-'d'           Text
-'E'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'FieldExpr'   Text
 '('           Punctuation
-'l'           Text
-'o'           Text
-'c'           Text
+'loc'         Text
 ','           Text
 ' '           Text.Whitespace
-'T'           Text
-'h'           Text
-'i'           Text
-'s'           Text
-'E'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'ThisExpr'    Text
 '('           Punctuation
-'l'           Text
-'o'           Text
-'c'           Text
+'loc'         Text
 ')'           Punctuation
 ','           Text
 ' '           Text.Whitespace
-'f'           Text
-'i'           Text
-'e'           Text
-'l'           Text
-'d'           Text
+'field'       Text
 ')'           Punctuation
 ','           Text
 ' '           Text.Whitespace
-'f'           Text
-'u'           Text
-'n'           Text
-'c'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'funcType'    Text
 '.'           Operator
 'method'      Name.Function
 '('           Punctuation
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
-'A'           Text
-'r'           Text
-'i'           Text
-'t'           Text
-'y'           Text
+'callArity'   Text
 ')'           Punctuation
 ')'           Punctuation
 '\n    '      Text.Whitespace
-'m'           Text
-'e'           Text
-'t'           Text
-'h'           Text
-'o'           Text
-'d'           Text
+'method'      Text
 '.'           Operator
 'params'      Name.Function
 '.'           Operator
@@ -7229,47 +4471,23 @@
 '$i'          Literal.String.Interpol
 '"'           Punctuation
 '\n      '    Text.Whitespace
-'o'           Text
-'v'           Text
-'e'           Text
-'r'           Text
+'over'        Text
 '.'           Operator
 'params'      Name.Function
 '.'           Operator
 'add'         Name.Function
 '('           Punctuation
-'P'           Text
-'a'           Text
-'r'           Text
-'a'           Text
-'m'           Text
-'D'           Text
-'e'           Text
-'f'           Text
+'ParamDef'    Text
 '('           Punctuation
-'l'           Text
-'o'           Text
-'c'           Text
+'loc'         Text
 ','           Text
 ' '           Text.Whitespace
-'p'           Text
-'a'           Text
-'r'           Text
-'a'           Text
-'m'           Text
+'param'       Text
 '.'           Operator
 'paramType'   Name.Function
 ','           Text
 ' '           Text.Whitespace
-'p'           Text
-'a'           Text
-'r'           Text
-'a'           Text
-'m'           Text
-'N'           Text
-'a'           Text
-'m'           Text
-'e'           Text
+'paramName'   Text
 ')'           Punctuation
 ')'           Punctuation
 '\n      '    Text.Whitespace
@@ -7280,61 +4498,28 @@
 ' '           Text.Whitespace
 '<'           Operator
 ' '           Text.Whitespace
-'f'           Text
-'u'           Text
-'n'           Text
-'c'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'funcType'    Text
 '.'           Operator
 'params'      Name.Function
 '.'           Operator
 'size'        Name.Function
 ')'           Punctuation
 '\n        '  Text.Whitespace
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 '.'           Operator
 'args'        Name.Function
 '.'           Operator
 'add'         Name.Function
 '('           Punctuation
-'U'           Text
-'n'           Text
-'k'           Text
-'n'           Text
-'o'           Text
-'w'           Text
-'n'           Text
-'V'           Text
-'a'           Text
-'r'           Text
-'E'           Text
-'x'           Text
-'p'           Text
-'r'           Text
+'UnknownVarExpr' Text
 '('           Punctuation
-'l'           Text
-'o'           Text
-'c'           Text
+'loc'         Text
 ','           Text
 ' '           Text.Whitespace
 'null'        Keyword.Constant
 ','           Text
 ' '           Text.Whitespace
-'p'           Text
-'a'           Text
-'r'           Text
-'a'           Text
-'m'           Text
-'N'           Text
-'a'           Text
-'m'           Text
-'e'           Text
+'paramName'   Text
 ')'           Punctuation
 ')'           Punctuation
 '\n    '      Text.Whitespace
@@ -7343,22 +4528,14 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'m'           Text
-'e'           Text
-'t'           Text
-'h'           Text
-'o'           Text
-'d'           Text
+'method'      Text
 '.'           Operator
 'returnType'  Name.Function
 '.'           Operator
 'isVoid'      Name.Function
 ')'           Punctuation
 '\n      '    Text.Whitespace
-'o'           Text
-'v'           Text
-'e'           Text
-'r'           Text
+'over'        Text
 '.'           Operator
 'code'        Name.Function
 '.'           Operator
@@ -7366,39 +4543,22 @@
 '.'           Operator
 'add'         Name.Function
 '('           Punctuation
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 '.'           Operator
 'toStmt'      Name.Function
 ')'           Punctuation
 '.'           Operator
 'add'         Name.Function
 '('           Punctuation
-'R'           Text
-'e'           Text
-'t'           Text
-'u'           Text
-'r'           Text
-'n'           Text
-'S'           Text
-'t'           Text
-'m'           Text
-'t'           Text
+'ReturnStmt'  Text
 '('           Punctuation
-'l'           Text
-'o'           Text
-'c'           Text
+'loc'         Text
 ')'           Punctuation
 ')'           Punctuation
 '\n    '      Text.Whitespace
 'else'        Keyword
 '\n      '    Text.Whitespace
-'o'           Text
-'v'           Text
-'e'           Text
-'r'           Text
+'over'        Text
 '.'           Operator
 'code'        Name.Function
 '.'           Operator
@@ -7406,49 +4566,27 @@
 '.'           Operator
 'add'         Name.Function
 '('           Punctuation
-'R'           Text
-'e'           Text
-'t'           Text
-'u'           Text
-'r'           Text
-'n'           Text
-'S'           Text
-'t'           Text
-'m'           Text
-'t'           Text
+'ReturnStmt'  Text
 '('           Punctuation
-'l'           Text
-'o'           Text
-'c'           Text
+'loc'         Text
 ','           Text
 ' '           Text.Whitespace
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 ')'           Punctuation
 ')'           Punctuation
 '\n    '      Text.Whitespace
-'c'           Text
-'l'           Text
-'s'           Text
+'cls'         Text
 '.'           Operator
 'addSlot'     Name.Function
 '('           Punctuation
-'o'           Text
-'v'           Text
-'e'           Text
-'r'           Text
+'over'        Text
 ')'           Punctuation
 '\n\n    '    Text.Whitespace
 '// return the ctor which we use for coercion' Comment.Single
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'c'           Text
-'t'           Text
-'o'           Text
-'r'           Text
+'ctor'        Text
 '\n  '        Text.Whitespace
 '}'           Punctuation
 '\n\n'        Text.Whitespace
@@ -7479,16 +4617,7 @@
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'J'           Text
-'a'           Text
-'v'           Text
-'a'           Text
-'M'           Text
-'e'           Text
-'t'           Text
-'h'           Text
-'o'           Text
-'d'           Text
+'JavaMethod'  Text
 '('           Punctuation
 '\n      '    Text.Whitespace
 'this'        Name.Builtin.Pseudo
@@ -7499,30 +4628,17 @@
 ','           Text
 '\n      '    Text.Whitespace
 '"'           Punctuation
-'m'           Literal.String
-'a'           Literal.String
-'k'           Literal.String
-'e'           Literal.String
+'make'        Literal.String
 '"'           Punctuation
 ','           Text
 '\n      '    Text.Whitespace
-'F'           Text
-'C'           Text
-'o'           Text
-'n'           Text
-'s'           Text
-'t'           Text
+'FConst'      Text
 '.'           Operator
 'Public'      Name.Function
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
-'F'           Text
-'C'           Text
-'o'           Text
-'n'           Text
-'s'           Text
-'t'           Text
+'FConst'      Text
 '.'           Operator
 'Static'      Name.Function
 ','           Text
@@ -7538,19 +4654,10 @@
 '\n      '    Text.Whitespace
 '['           Operator
 '\n        '  Text.Whitespace
-'J'           Text
-'a'           Text
-'v'           Text
-'a'           Text
-'P'           Text
-'a'           Text
-'r'           Text
-'a'           Text
-'m'           Text
+'JavaParam'   Text
 '('           Punctuation
 '"'           Punctuation
-'o'           Literal.String
-'f'           Literal.String
+'of'          Literal.String
 '"'           Punctuation
 ','           Text
 ' '           Text.Whitespace
@@ -7562,40 +4669,14 @@
 ')'           Punctuation
 ','           Text
 '\n        '  Text.Whitespace
-'J'           Text
-'a'           Text
-'v'           Text
-'a'           Text
-'P'           Text
-'a'           Text
-'r'           Text
-'a'           Text
-'m'           Text
+'JavaParam'   Text
 '('           Punctuation
 '"'           Punctuation
-'a'           Literal.String
-'r'           Literal.String
-'r'           Literal.String
-'a'           Literal.String
-'y'           Literal.String
+'array'       Literal.String
 '"'           Punctuation
 ','           Text
 ' '           Text.Whitespace
-'o'           Text
-'b'           Text
-'j'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'A'           Text
-'r'           Text
-'r'           Text
-'a'           Text
-'y'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'objectArrayType' Text
 ')'           Punctuation
 '\n      '    Text.Whitespace
 ']'           Operator
@@ -7621,16 +4702,7 @@
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'J'           Text
-'a'           Text
-'v'           Text
-'a'           Text
-'M'           Text
-'e'           Text
-'t'           Text
-'h'           Text
-'o'           Text
-'d'           Text
+'JavaMethod'  Text
 '('           Punctuation
 '\n      '    Text.Whitespace
 'this'        Name.Builtin.Pseudo
@@ -7641,70 +4713,27 @@
 ','           Text
 '\n      '    Text.Whitespace
 '"'           Punctuation
-'a'           Literal.String
-'s'           Literal.String
-'A'           Literal.String
-'r'           Literal.String
-'r'           Literal.String
-'a'           Literal.String
-'y'           Literal.String
+'asArray'     Literal.String
 '"'           Punctuation
 ','           Text
 '\n      '    Text.Whitespace
-'F'           Text
-'C'           Text
-'o'           Text
-'n'           Text
-'s'           Text
-'t'           Text
+'FConst'      Text
 '.'           Operator
 'Public'      Name.Function
 ','           Text
 '\n      '    Text.Whitespace
-'o'           Text
-'b'           Text
-'j'           Text
-'e'           Text
-'c'           Text
-'t'           Text
-'A'           Text
-'r'           Text
-'r'           Text
-'a'           Text
-'y'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'objectArrayType' Text
 ','           Text
 '\n      '    Text.Whitespace
 '['           Operator
-'J'           Text
-'a'           Text
-'v'           Text
-'a'           Text
-'P'           Text
-'a'           Text
-'r'           Text
-'a'           Text
-'m'           Text
+'JavaParam'   Text
 '('           Punctuation
 '"'           Punctuation
-'c'           Literal.String
-'l'           Literal.String
-'s'           Literal.String
+'cls'         Literal.String
 '"'           Punctuation
 ','           Text
 ' '           Text.Whitespace
-'c'           Text
-'l'           Text
-'a'           Text
-'s'           Text
-'s'           Text
-'T'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'classType'   Text
 ')'           Punctuation
 ']'           Operator
 ')'           Punctuation
@@ -7729,34 +4758,12 @@
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'n'           Text
-'s'           Text
+'ns'          Text
 '.'           Operator
 'resolveType' Name.Function
 '('           Punctuation
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'C'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'s'           Literal.String
-'s'           Literal.String
+'[java]java.lang::Class' Literal.String
 '"'           Punctuation
 ')'           Punctuation
 '\n  '        Text.Whitespace
@@ -7780,36 +4787,12 @@
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'n'           Text
-'s'           Text
+'ns'          Text
 '.'           Operator
 'resolveType' Name.Function
 '('           Punctuation
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'['           Literal.String
-'O'           Literal.String
-'b'           Literal.String
-'j'           Literal.String
-'e'           Literal.String
-'c'           Literal.String
-'t'           Literal.String
+'[java]java.lang::[Object' Literal.String
 '"'           Punctuation
 ')'           Punctuation
 '\n  '        Text.Whitespace
@@ -7836,70 +4819,16 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'S'           Text
-'t'           Text
-'r'           Text
+'Str'         Text
 '['           Operator
 '\n    '      Text.Whitespace
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'i'           Literal.String
-'o'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'S'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'i'           Literal.String
-'a'           Literal.String
-'l'           Literal.String
-'i'           Literal.String
-'z'           Literal.String
-'a'           Literal.String
-'b'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
+'[java]java.io::Serializable' Literal.String
 '"'           Punctuation
 ','           Text
 '\n    '      Text.Whitespace
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'C'           Literal.String
-'o'           Literal.String
-'m'           Literal.String
-'p'           Literal.String
-'a'           Literal.String
-'r'           Literal.String
-'a'           Literal.String
-'b'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
+'[java]java.lang::Comparable' Literal.String
 '"'           Punctuation
 ','           Text
 '\n  '        Text.Whitespace
@@ -7917,97 +4846,21 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'S'           Text
-'t'           Text
-'r'           Text
+'Str'         Text
 '['           Operator
 '\n    '      Text.Whitespace
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'N'           Literal.String
-'u'           Literal.String
-'m'           Literal.String
-'b'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
+'[java]java.lang::Number' Literal.String
 '"'           Punctuation
 ','           Text
 '\n    '      Text.Whitespace
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'i'           Literal.String
-'o'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'S'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'i'           Literal.String
-'a'           Literal.String
-'l'           Literal.String
-'i'           Literal.String
-'z'           Literal.String
-'a'           Literal.String
-'b'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
+'[java]java.io::Serializable' Literal.String
 '"'           Punctuation
 ','           Text
 '\n    '      Text.Whitespace
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'C'           Literal.String
-'o'           Literal.String
-'m'           Literal.String
-'p'           Literal.String
-'a'           Literal.String
-'r'           Literal.String
-'a'           Literal.String
-'b'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
+'[java]java.lang::Comparable' Literal.String
 '"'           Punctuation
 ','           Text
 '\n  '        Text.Whitespace
@@ -8025,97 +4878,21 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'S'           Text
-'t'           Text
-'r'           Text
+'Str'         Text
 '['           Operator
 '\n    '      Text.Whitespace
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'N'           Literal.String
-'u'           Literal.String
-'m'           Literal.String
-'b'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
+'[java]java.lang::Number' Literal.String
 '"'           Punctuation
 ','           Text
 '\n    '      Text.Whitespace
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'i'           Literal.String
-'o'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'S'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'i'           Literal.String
-'a'           Literal.String
-'l'           Literal.String
-'i'           Literal.String
-'z'           Literal.String
-'a'           Literal.String
-'b'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
+'[java]java.io::Serializable' Literal.String
 '"'           Punctuation
 ','           Text
 '\n    '      Text.Whitespace
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'C'           Literal.String
-'o'           Literal.String
-'m'           Literal.String
-'p'           Literal.String
-'a'           Literal.String
-'r'           Literal.String
-'a'           Literal.String
-'b'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
+'[java]java.lang::Comparable' Literal.String
 '"'           Punctuation
 ','           Text
 '\n  '        Text.Whitespace
@@ -8133,97 +4910,21 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'S'           Text
-'t'           Text
-'r'           Text
+'Str'         Text
 '['           Operator
 '\n    '      Text.Whitespace
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'N'           Literal.String
-'u'           Literal.String
-'m'           Literal.String
-'b'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
+'[java]java.lang::Number' Literal.String
 '"'           Punctuation
 ','           Text
 '\n    '      Text.Whitespace
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'i'           Literal.String
-'o'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'S'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'i'           Literal.String
-'a'           Literal.String
-'l'           Literal.String
-'i'           Literal.String
-'z'           Literal.String
-'a'           Literal.String
-'b'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
+'[java]java.io::Serializable' Literal.String
 '"'           Punctuation
 ','           Text
 '\n    '      Text.Whitespace
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'C'           Literal.String
-'o'           Literal.String
-'m'           Literal.String
-'p'           Literal.String
-'a'           Literal.String
-'r'           Literal.String
-'a'           Literal.String
-'b'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
+'[java]java.lang::Comparable' Literal.String
 '"'           Punctuation
 ','           Text
 '\n  '        Text.Whitespace
@@ -8241,103 +4942,21 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'S'           Text
-'t'           Text
-'r'           Text
+'Str'         Text
 '['           Operator
 '\n    '      Text.Whitespace
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'i'           Literal.String
-'o'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'S'           Literal.String
-'e'           Literal.String
-'r'           Literal.String
-'i'           Literal.String
-'a'           Literal.String
-'l'           Literal.String
-'i'           Literal.String
-'z'           Literal.String
-'a'           Literal.String
-'b'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
+'[java]java.io::Serializable' Literal.String
 '"'           Punctuation
 ','           Text
 '\n    '      Text.Whitespace
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'C'           Literal.String
-'h'           Literal.String
-'a'           Literal.String
-'r'           Literal.String
-'S'           Literal.String
-'e'           Literal.String
-'q'           Literal.String
-'u'           Literal.String
-'e'           Literal.String
-'n'           Literal.String
-'c'           Literal.String
-'e'           Literal.String
+'[java]java.lang::CharSequence' Literal.String
 '"'           Punctuation
 ','           Text
 '\n    '      Text.Whitespace
 '"'           Punctuation
-'['           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-']'           Literal.String
-'j'           Literal.String
-'a'           Literal.String
-'v'           Literal.String
-'a'           Literal.String
-'.'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
-':'           Literal.String
-':'           Literal.String
-'C'           Literal.String
-'o'           Literal.String
-'m'           Literal.String
-'p'           Literal.String
-'a'           Literal.String
-'r'           Literal.String
-'a'           Literal.String
-'b'           Literal.String
-'l'           Literal.String
-'e'           Literal.String
+'[java]java.lang::Comparable' Literal.String
 '"'           Punctuation
 ','           Text
 '\n  '        Text.Whitespace
@@ -8349,20 +4968,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'J'           Text
-'a'           Text
-'v'           Text
-'a'           Text
-'P'           Text
-'r'           Text
-'i'           Text
-'m'           Text
-'i'           Text
-'t'           Text
-'i'           Text
-'v'           Text
-'e'           Text
-'s'           Text
+'JavaPrimitives' Text
 '('           Punctuation
 'this'        Name.Builtin.Pseudo
 ')'           Punctuation
@@ -8421,82 +5027,47 @@
 '\n  '        Text.Whitespace
 '{'           Punctuation
 '\n    '      Text.Whitespace
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 '.'           Operator
 'args'        Name.Function
 '   '         Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'a'           Text
-'r'           Text
-'g'           Text
-'s'           Text
+'args'        Text
 '\n    '      Text.Whitespace
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 '.'           Operator
 'method'      Name.Function
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'m'           Text
-'e'           Text
-'t'           Text
-'h'           Text
-'o'           Text
-'d'           Text
+'method'      Text
 '\n    '      Text.Whitespace
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 '.'           Operator
 'ctype'       Name.Function
 '  '          Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'m'           Text
-'e'           Text
-'t'           Text
-'h'           Text
-'o'           Text
-'d'           Text
+'method'      Text
 '.'           Operator
 'isCtor'      Name.Function
 ' '           Text.Whitespace
 '?'           Text
 ' '           Text.Whitespace
-'m'           Text
-'e'           Text
-'t'           Text
-'h'           Text
-'o'           Text
-'d'           Text
+'method'      Text
 '.'           Operator
 'parent'      Name.Function
 ' '           Text.Whitespace
 ':'           Text
 ' '           Text.Whitespace
-'m'           Text
-'e'           Text
-'t'           Text
-'h'           Text
-'o'           Text
-'d'           Text
+'method'      Text
 '.'           Operator
 'returnType'  Name.Function
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'c'           Text
-'a'           Text
-'l'           Text
-'l'           Text
+'call'        Text
 '\n  '        Text.Whitespace
 '}'           Punctuation
 '\n\n  '      Text.Whitespace
@@ -8512,12 +5083,7 @@
 ' '           Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'m'           Text
-'e'           Text
-'t'           Text
-'h'           Text
-'o'           Text
-'d'           Text
+'method'      Text
 '.'           Operator
 'signature'   Name.Function
 ' '           Text.Whitespace

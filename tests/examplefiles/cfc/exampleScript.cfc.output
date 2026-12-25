@@ -460,7 +460,7 @@
 '='           Operator
 '"'           Literal.String.Double
 'cb-content-pagewrapper-' Literal.String.Double
-'#arguments.slug#' Literal.String.Interp
+'#arguments.slug#' Literal.String.Interpol
 '"'           Literal.String.Double
 ','           Punctuation
 'async'       Name.Variable
@@ -534,7 +534,7 @@
 '('           Punctuation
 '"'           Literal.String.Double
 'cb-content-pagewrapper-' Literal.String.Double
-'#arguments.slug#' Literal.String.Interp
+'#arguments.slug#' Literal.String.Interpol
 '/'           Literal.String.Double
 '"'           Literal.String.Double
 ')'           Punctuation
@@ -801,7 +801,7 @@
 ','           Punctuation
 '"'           Literal.String.Double
 '%'           Literal.String.Double
-'#arguments.searchTerm#' Literal.String.Interp
+'#arguments.searchTerm#' Literal.String.Interpol
 '%'           Literal.String.Double
 '"'           Literal.String.Double
 ')'           Punctuation
@@ -816,7 +816,7 @@
 ' '           Text
 '"'           Literal.String.Double
 '%'           Literal.String.Double
-'#arguments.searchTerm#' Literal.String.Interp
+'#arguments.searchTerm#' Literal.String.Interpol
 '%'           Literal.String.Double
 '"'           Literal.String.Double
 ')'           Punctuation
@@ -839,7 +839,7 @@
 ' '           Text
 '"'           Literal.String.Double
 '%'           Literal.String.Double
-'#arguments.searchTerm#' Literal.String.Interp
+'#arguments.searchTerm#' Literal.String.Interpol
 '%'           Literal.String.Double
 '"'           Literal.String.Double
 ' '           Text
@@ -948,7 +948,7 @@
 '='           Operator
 '"'           Literal.String.Double
 'UPDATE cb_content SET hits = hits + 1 WHERE contentID = ' Literal.String.Double
-'#arguments.contentID#' Literal.String.Interp
+'#arguments.contentID#' Literal.String.Interpol
 '"'           Literal.String.Double
 ')'           Punctuation
 '.'           Punctuation
@@ -1027,7 +1027,7 @@
 '('           Punctuation
 '"'           Literal.String.Double
 'cb-content-pagewrapper-' Literal.String.Double
-'#arguments.slug#' Literal.String.Interp
+'#arguments.slug#' Literal.String.Interpol
 '/'           Literal.String.Double
 '"'           Literal.String.Double
 ')'           Punctuation
@@ -1127,7 +1127,7 @@
 '('           Punctuation
 '"'           Literal.String.Double
 'cb-content-pagewrapper-' Literal.String.Double
-'#arguments.slug#' Literal.String.Interp
+'#arguments.slug#' Literal.String.Interpol
 '/'           Literal.String.Double
 '"'           Literal.String.Double
 ')'           Punctuation

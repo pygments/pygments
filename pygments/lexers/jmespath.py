@@ -30,7 +30,7 @@ class JMESPathLexer(RegexLexer):
             (r"'(\\([\s\S])|[^'\\])*'", String),
         ],
         'punctuation': [
-            (r'(\[\?|[\.\*\[\],:\(\)\{\}\|])', Punctuation),
+            (r'\[\?|[\.\*\[\],:\(\)\{\}\|]', Punctuation),
         ],
         'ws': [
             (r" |\t|\n|\r", Whitespace)
@@ -47,7 +47,7 @@ class JMESPathLexer(RegexLexer):
         'root': [
             include('ws'),
             include('string'),
-            (r'(==|!=|<=|>=|<|>|&&|\|\||!)', Operator),
+            (r'==|!=|<=|>=|<|>|&&|\|\||!', Operator),
             include('punctuation'),
             (r'@', Name.Variable.Global),
             (r'(&?[A-Za-z][A-Za-z0-9_]*)(\()', bygroups(Name.Function, Punctuation)),

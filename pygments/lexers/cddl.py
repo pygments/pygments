@@ -113,9 +113,9 @@ class CddlLexer(RegexLexer):
                 rf"({_re_uint})?(\*)({_re_uint})?",
                 bygroups(Number, Operator, Number),
             ),
-            (r"\?|\+", Operator),  # occurrence
+            (r"[?+]", Operator),  # occurrence
             (r"\^", Operator),  # cuts
-            (r"(\.\.\.|\.\.)", Operator),  # rangeop
+            (r"\.\.\.|\.\.", Operator),  # rangeop
             (words(_controls, suffix=r"\b"), Operator.Word),  # ctlops
             # into choice op
             (rf"&(?=\s*({_re_id}|\())", Operator),
@@ -147,7 +147,7 @@ class CddlLexer(RegexLexer):
              Number.Float),
             # Int
             (_re_int, Number.Integer),
-            (r'"(\\\\|\\"|[^"])*"', String.Double),
+            (r'"(?:\\[\s\S]|[^"\\])*"', String.Double),
         ],
         "bstrb64url": [
             (r"'", String.Single, "#pop"),

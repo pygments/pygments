@@ -442,7 +442,9 @@
 '}'           Name.Builtin
 '\n'          Text.Whitespace
 
-'\n#ifdef unix' Comment.Preproc
+'\n'          Text.Whitespace
+
+'#ifdef unix' Comment.Preproc
 '\n'          Text.Whitespace
 
 'Now windows' Text

@@ -1,3 +1,9 @@
+'include required.mk\n' Comment.Preproc
+
+'-include generated.mk\n' Comment.Preproc
+
+'sinclude optional.mk\n' Comment.Preproc
+
 'vpath  %.c src\n' Comment.Preproc
 
 'vpath  %.h header\n' Comment.Preproc
@@ -23,6 +29,24 @@
 '='           Operator
 '.o'          Text
 ')'           Keyword
+'\n'          Text.Whitespace
+
+'override'    Keyword
+' '           Text.Whitespace
+'CFLAGS'      Name.Variable
+' '           Text.Whitespace
+'+='          Operator
+' '           Text.Whitespace
+'-g'          Text
+'\n'          Text.Whitespace
+
+'override'    Keyword
+' '           Text.Whitespace
+'LDFLAGS'     Name.Variable
+' '           Text.Whitespace
+':='          Operator
+' '           Text.Whitespace
+'-static'     Text
 '\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
@@ -72,11 +96,20 @@
 
 '\n'          Text.Whitespace
 
+'sinclude_target' Name.Function
+':'           Operator
+' '           Text.Whitespace
+'hello'       Name
+'.'           Text
+'h'           Name
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
 '%.o'         Name.Function
 ':'           Operator
 ' '           Text.Whitespace
-'%'           Text
-'.'           Text
+'%.'          Text
 'c'           Name
 '\n'          Text.Whitespace
 

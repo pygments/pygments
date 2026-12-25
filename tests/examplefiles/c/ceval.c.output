@@ -13,7 +13,7 @@
 
 '#'           Comment.Preproc
 'define PY_LOCAL_AGGRESSIVE' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -21,7 +21,7 @@
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"Python.h"'  Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -29,31 +29,31 @@
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"code.h"'    Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"frameobject.h"' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"eval.h"'    Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"opcode.h"'  Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"structmember.h"' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -61,25 +61,25 @@
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<ctype.h>'   Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'ifndef WITH_TSC' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define READ_TIMESTAMP(var)' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'else'        Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -100,13 +100,13 @@
 '#'           Comment.Preproc
 'if defined(__ppc__) ' Comment.Preproc
 "/* <- Don't know if this is the correct symbol; this\n\t\t\t   section should work for GCC on any PowerPC platform,\n\t\t\t   irrespective of OS.  POWER?  Who knows :-) */" Comment.Multiline
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define READ_TIMESTAMP(var) ppc_getcounter(&var)' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -300,7 +300,7 @@
 '#'           Comment.Preproc
 'else '       Comment.Preproc
 '/* this is for linux/x86 (and probably any other GCC/x86 combo) */' Comment.Multiline
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -309,13 +309,13 @@
 '\n'          Comment.Preproc
 
 '     __asm__ __volatile__("rdtsc" : "=A" (val))' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -498,7 +498,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -512,7 +512,7 @@
 
 '#'           Comment.Preproc
 'ifdef Py_DEBUG' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '/* For debugging the interpreter: */' Comment.Multiline
 '\n'          Text.Whitespace
@@ -520,16 +520,16 @@
 '#'           Comment.Preproc
 'define LLTRACE  1\t' Comment.Preproc
 '/* Low-level trace feature */' Comment.Multiline
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define CHECKEXC 1\t' Comment.Preproc
 '/* Double-check exception checking */' Comment.Multiline
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -567,7 +567,7 @@
 
 '#'           Comment.Preproc
 'ifdef WITH_TSC' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 'static'      Keyword
 ' '           Text.Whitespace
@@ -599,7 +599,7 @@
 
 '#'           Comment.Preproc
 'else'        Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 'static'      Keyword
 ' '           Text.Whitespace
@@ -623,7 +623,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 'static'      Keyword
 ' '           Text.Whitespace
@@ -794,17 +794,17 @@
 
 '#'           Comment.Preproc
 'define CALL_FLAG_VAR 1' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define CALL_FLAG_KW 2' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'ifdef LLTRACE' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 'static'      Keyword
 ' '           Text.Whitespace
@@ -834,7 +834,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 'static'      Keyword
 ' '           Text.Whitespace
@@ -1235,21 +1235,21 @@
 '\n'          Comment.Preproc
 
 '\t"name \'%.200s\' is not defined"' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define GLOBAL_NAME_ERROR_MSG \\' Comment.Preproc
 '\n'          Comment.Preproc
 
 '\t"global name \'%.200s\' is not defined"' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define UNBOUNDLOCAL_ERROR_MSG \\' Comment.Preproc
 '\n'          Comment.Preproc
 
 '\t"local variable \'%.200s\' referenced before assignment"' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define UNBOUNDFREE_ERROR_MSG \\' Comment.Preproc
@@ -1259,7 +1259,7 @@
 '\n'          Comment.Preproc
 
 '        " in enclosing scope"' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -1268,11 +1268,11 @@
 
 '#'           Comment.Preproc
 'ifdef DYNAMIC_EXECUTION_PROFILE' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'ifdef DXPAIRS' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 'static'      Keyword
 ' '           Text.Whitespace
@@ -1290,11 +1290,11 @@
 
 '#'           Comment.Preproc
 'define dxp dxpairs[256]' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'else'        Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 'static'      Keyword
 ' '           Text.Whitespace
@@ -1309,11 +1309,11 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -1322,11 +1322,11 @@
 
 '#'           Comment.Preproc
 'ifdef CALL_PROFILE' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define PCALL_NUM 11' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 'static'      Keyword
 ' '           Text.Whitespace
@@ -1343,47 +1343,47 @@
 
 '#'           Comment.Preproc
 'define PCALL_ALL 0' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define PCALL_FUNCTION 1' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define PCALL_FAST_FUNCTION 2' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define PCALL_FASTER_FUNCTION 3' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define PCALL_METHOD 4' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define PCALL_BOUND_METHOD 5' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define PCALL_CFUNCTION 6' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define PCALL_TYPE 7' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define PCALL_GENERATOR 8' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define PCALL_OTHER 9' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define PCALL_POP 10' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -1394,7 +1394,7 @@
 
 '#'           Comment.Preproc
 'define PCALL(POS) pcall[POS]++' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -1498,11 +1498,11 @@
 
 '#'           Comment.Preproc
 'else'        Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define PCALL(O)' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -1543,7 +1543,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -1551,29 +1551,29 @@
 
 '#'           Comment.Preproc
 'ifdef WITH_THREAD' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'ifdef HAVE_ERRNO_H' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<errno.h>'   Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"pythread.h"' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -1995,7 +1995,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -2058,7 +2058,7 @@
 
 '#'           Comment.Preproc
 'ifdef WITH_THREAD' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t'          Text.Whitespace
 'if'          Keyword
@@ -2078,7 +2078,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t'          Text.Whitespace
 'return'      Keyword
@@ -2132,7 +2132,7 @@
 
 '#'           Comment.Preproc
 'ifdef WITH_THREAD' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t'          Text.Whitespace
 'if'          Keyword
@@ -2181,7 +2181,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t'          Text.Whitespace
 'PyThreadState_Swap' Name
@@ -2205,7 +2205,7 @@
 
 '#'           Comment.Preproc
 'define NPENDINGCALLS 32' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 'static'      Keyword
 ' '           Text.Whitespace
@@ -2551,7 +2551,7 @@
 
 '#'           Comment.Preproc
 'ifdef WITH_THREAD' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t'          Text.Whitespace
 'if'          Keyword
@@ -2582,7 +2582,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t'          Text.Whitespace
 'if'          Keyword
@@ -2816,15 +2816,15 @@
 
 '#'           Comment.Preproc
 'ifndef Py_DEFAULT_RECURSION_LIMIT' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define Py_DEFAULT_RECURSION_LIMIT 1000' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 'static'      Keyword
 ' '           Text.Whitespace
@@ -2947,7 +2947,7 @@
 
 '#'           Comment.Preproc
 'ifdef USE_STACKCHECK' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t'          Text.Whitespace
 'if'          Keyword
@@ -2997,7 +2997,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t'          Text.Whitespace
 'if'          Keyword
@@ -3418,7 +3418,7 @@
 
 '#'           Comment.Preproc
 'ifdef DXPAIRS' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t'          Text.Whitespace
 'int'         Keyword.Type
@@ -3433,7 +3433,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t'          Text.Whitespace
 'register'    Keyword
@@ -3689,7 +3689,7 @@
 
 '#'           Comment.Preproc
 'if defined(Py_DEBUG) || defined(LLTRACE)' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t'          Text.Whitespace
 '/* Make it easier to find out where we are with a debugger */' Comment.Multiline
@@ -3705,7 +3705,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -3716,29 +3716,29 @@
 
 '#'           Comment.Preproc
 'ifndef Py_DEBUG' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define GETITEM(v, i) PyTuple_GET_ITEM((PyTupleObject *)(v), (i))' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'else'        Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define GETITEM(v, i) PyTuple_GetItem((v), (i))' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'ifdef WITH_TSC' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 "/* Use Pentium timestamp counter to mark certain events:\n   inst0 -- beginning of switch statement for opcode dispatch\n   inst1 -- end of switch statement (may be skipped)\n   loop0 -- the top of the mainloop\n   loop1 -- place where control returns again to top of mainloop\n            (may be skipped)\n   intr1 -- beginning of long interruption\n   intr2 -- end of long interruption\n\n   Many opcodes call out to helper C functions.  In some cases, the\n   time in those functions should be counted towards the time for the\n   opcode, but not in all cases.  For example, a CALL_FUNCTION opcode\n   calls another Python function; there's no point in charge all the\n   bytecode executed by the called function to the caller.\n\n   It's hard to make a useful judgement statically.  In the presence\n   of operator overloading, it's impossible to tell if a call will\n   execute new Python code or not.\n\n   It's a case-by-case judgement.  I'll use intr1 for the following\n   cases:\n\n   EXEC_STMT\n   IMPORT_STAR\n   IMPORT_FROM\n   CALL_FUNCTION (and friends)\n\n */" Comment.Multiline
 '\n'          Text.Whitespace
@@ -3835,7 +3835,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -3846,27 +3846,27 @@
 
 '#'           Comment.Preproc
 'define INSTR_OFFSET()\t((int)(next_instr - first_instr))' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define NEXTOP()\t(*next_instr++)' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define NEXTARG()\t(next_instr += 2, (next_instr[-1]<<8) + next_instr[-2])' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define PEEKARG()\t((next_instr[2]<<8) + next_instr[1])' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define JUMPTO(x)\t(next_instr = first_instr + (x))' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define JUMPBY(x)\t(next_instr += (x))' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -3877,33 +3877,33 @@
 
 '#'           Comment.Preproc
 'ifdef DYNAMIC_EXECUTION_PROFILE' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define PREDICT(op)\t\tif (0) goto PRED_##op' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'else'        Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define PREDICT(op)\t\tif (*next_instr == op) goto PRED_##op' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define PREDICTED(op)\t\tPRED_##op: next_instr++' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define PREDICTED_WITH_ARG(op)\tPRED_##op: oparg = PEEKARG(); next_instr += 3' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -3917,61 +3917,61 @@
 
 '#'           Comment.Preproc
 'define STACK_LEVEL()\t((int)(stack_pointer - f->f_valuestack))' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define EMPTY()\t\t(STACK_LEVEL() == 0)' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define TOP()\t\t(stack_pointer[-1])' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define SECOND()\t(stack_pointer[-2])' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define THIRD() \t(stack_pointer[-3])' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define FOURTH()\t(stack_pointer[-4])' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define SET_TOP(v)\t(stack_pointer[-1] = (v))' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define SET_SECOND(v)\t(stack_pointer[-2] = (v))' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define SET_THIRD(v)\t(stack_pointer[-3] = (v))' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define SET_FOURTH(v)\t(stack_pointer[-4] = (v))' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define BASIC_STACKADJ(n)\t(stack_pointer += n)' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define BASIC_PUSH(v)\t(*stack_pointer++ = (v))' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define BASIC_POP()\t(*--stack_pointer)' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'ifdef LLTRACE' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define PUSH(v)\t\t{ (void)(BASIC_PUSH(v), \\' Comment.Preproc
@@ -3981,11 +3981,11 @@
 '\n'          Comment.Preproc
 
 '                               assert(STACK_LEVEL() <= co->co_stacksize); }' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define POP()\t\t((void)(lltrace && prtrace(TOP(), "pop")), BASIC_POP())' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define STACKADJ(n)\t{ (void)(BASIC_STACKADJ(n), \\' Comment.Preproc
@@ -3995,35 +3995,35 @@
 '\n'          Comment.Preproc
 
 '                               assert(STACK_LEVEL() <= co->co_stacksize); }' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define EXT_POP(STACK_POINTER) (lltrace && prtrace(*(STACK_POINTER), "ext_pop"), *--(STACK_POINTER))' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'else'        Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define PUSH(v)\t\tBASIC_PUSH(v)' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define POP()\t\tBASIC_POP()' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define STACKADJ(n)\tBASIC_STACKADJ(n)' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define EXT_POP(STACK_POINTER) (*--(STACK_POINTER))' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -4034,7 +4034,7 @@
 
 '#'           Comment.Preproc
 'define GETLOCAL(i)\t(fastlocals[i])' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -4049,7 +4049,7 @@
 '\n'          Comment.Preproc
 
 '                                     Py_XDECREF(tmp); } while (0)' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -4444,7 +4444,7 @@
 
 '#'           Comment.Preproc
 'ifdef LLTRACE' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t'          Text.Whitespace
 'lltrace'     Name
@@ -4473,11 +4473,11 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'if defined(Py_DEBUG) || defined(LLTRACE)' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t'          Text.Whitespace
 'filename'    Name
@@ -4496,7 +4496,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -4587,7 +4587,7 @@
 
 '#'           Comment.Preproc
 'ifdef WITH_TSC' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t\t'        Text.Whitespace
 'if'          Keyword
@@ -4706,7 +4706,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t\t'        Text.Whitespace
 'assert'      Name
@@ -4822,7 +4822,7 @@
 
 '#'           Comment.Preproc
 'ifdef WITH_TSC' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t\t\t'      Text.Whitespace
 'ticked'      Name
@@ -4835,7 +4835,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t\t\t'      Text.Whitespace
 'if'          Keyword
@@ -4910,7 +4910,7 @@
 
 '#'           Comment.Preproc
 'ifdef WITH_THREAD' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t\t\t'      Text.Whitespace
 'if'          Keyword
@@ -5099,7 +5099,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t\t'        Text.Whitespace
 '}'           Punctuation
@@ -5370,11 +5370,11 @@
 
 '#'           Comment.Preproc
 'ifdef DYNAMIC_EXECUTION_PROFILE' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'ifdef DXPAIRS' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t\t'        Text.Whitespace
 'dxpairs'     Name
@@ -5400,7 +5400,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t\t'        Text.Whitespace
 'dxp'         Name
@@ -5414,13 +5414,13 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'ifdef LLTRACE' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t\t'        Text.Whitespace
 '/* Instruction tracing */' Comment.Multiline
@@ -5518,7 +5518,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -11571,7 +11571,7 @@
 
 '#'           Comment.Preproc
 'ifdef Py_USING_UNICODE' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t\t\t    '  Text.Whitespace
 'else'        Keyword
@@ -11680,7 +11680,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t\t\t    '  Text.Whitespace
 'else'        Keyword
@@ -11953,7 +11953,7 @@
 
 '#'           Comment.Preproc
 'ifdef CASE_TOO_BIG' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t\t'        Text.Whitespace
 'default'     Keyword
@@ -11970,7 +11970,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t\t'        Text.Whitespace
 'case'        Keyword
@@ -17647,7 +17647,7 @@
 
 '#'           Comment.Preproc
 'ifdef WITH_TSC' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t\t\t'      Text.Whitespace
 'x'           Name
@@ -17675,7 +17675,7 @@
 
 '#'           Comment.Preproc
 'else'        Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t\t\t'      Text.Whitespace
 'x'           Name
@@ -17695,7 +17695,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t\t\t'      Text.Whitespace
 'stack_pointer' Name
@@ -18942,7 +18942,7 @@
 
 '#'           Comment.Preproc
 'ifdef CASE_TOO_BIG' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t\t'        Text.Whitespace
 '}'           Punctuation
@@ -18950,7 +18950,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -19027,7 +19027,7 @@
 
 '#'           Comment.Preproc
 'ifdef CHECKEXC' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t\t\t\t'    Text.Whitespace
 '/* This check is expensive! */' Comment.Multiline
@@ -19067,7 +19067,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t\t\t\t\t'  Text.Whitespace
 'READ_TIMESTAMP' Name
@@ -19086,7 +19086,7 @@
 
 '#'           Comment.Preproc
 'ifdef CHECKEXC' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t\t\t\t'    Text.Whitespace
 '}'           Punctuation
@@ -19094,7 +19094,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t\t\t'      Text.Whitespace
 '}'           Punctuation
@@ -19211,7 +19211,7 @@
 
 '#'           Comment.Preproc
 'ifdef CHECKEXC' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\t\t'        Text.Whitespace
 'else'        Keyword
@@ -19285,7 +19285,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 

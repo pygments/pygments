@@ -11,9 +11,9 @@
 import re
 
 from pygments.lexer import Lexer, RegexLexer, bygroups, do_insertions, \
-    default, line_re
+    default, all_lines_re
 from pygments.token import Comment, Operator, Keyword, Name, String, \
-    Number, Punctuation, Generic, Literal, Whitespace
+    Number, Punctuation, Generic, Literal, Whitespace, Error
 
 __all__ = ['DylanLexer', 'DylanConsoleLexer', 'DylanLidLexer']
 
@@ -50,7 +50,7 @@ class DylanLexer(RegexLexer):
 
     operators = {
         '~', '+', '-', '*', '|', '^', '=', '==', '~=', '~==', '<', '<=',
-        '>', '>=', '&', '|'}
+        '>', '>=', '&'}
 
     functions = {
         'abort', 'abs', 'add', 'add!', 'add-method', 'add-new', 'add-new!',
@@ -114,7 +114,7 @@ class DylanLexer(RegexLexer):
             (r'\s+', Whitespace),
 
             # single line comment
-            (r'//.*?\n', Comment.Single),
+            (r'//[^\n]*\n', Comment.Single),
 
             # lid header
             (r'([a-z0-9-]+)(:)([ \t]*)(.*(?:\n[ \t].+)*)',
@@ -160,7 +160,7 @@ class DylanLexer(RegexLexer):
             (r'\?' + valid_name, Name.Tag),
 
             # Punctuation
-            (r'(=>|::|#\(|#\[|##|\?\?|\?=|\?|[(){}\[\],.;])', Punctuation),
+            (r'=>|::|#\(|#\[|##|\?\?|\?=|\?|[(){}\[\],.;]', Punctuation),
 
             # Most operators are picked up as names and then re-flagged.
             # This one isn't valid in a name though, so we pick it up now.
@@ -234,6 +234,9 @@ class DylanLidLexer(RegexLexer):
             # lid header
             (r'(.*?)(:)([ \t]*)(.*(?:\n[ \t].+)*)',
              bygroups(Name.Attribute, Operator, Whitespace, String)),
+            # no ':' in the rest of the line: take all of it at once, since the
+            # rule above scans the whole line each time it fails
+            (r'[^\n]+', Error),
         ]
     }
 
@@ -259,7 +262,7 @@ class DylanConsoleLexer(Lexer):
 
         curcode = ''
         insertions = []
-        for match in line_re.finditer(text):
+        for match in all_lines_re.finditer(text):
             line = match.group()
             m = self._prompt_re.match(line)
             if m is not None:
@@ -274,6 +277,6 @@ class DylanConsoleLexer(Lexer):
                     curcode = ''
                     insertions = []
                 yield match.start(), Generic.Output, line
-        if curcode:
+        if curcode or insertions:
             yield from do_insertions(insertions,
                                      dylexer.get_tokens_unprocessed(curcode))

@@ -249,13 +249,13 @@ class LogosLexer(ObjectiveCppLexer):
             (',', Punctuation, ('logos_init_directive', '#pop')),
             (r'([a-zA-Z$_][\w$]*)(\s*)(=)(\s*)([^);]*)',
              bygroups(Name.Class, Text, Punctuation, Text, Text)),
-            (r'([a-zA-Z$_][\w$]*)', Name.Class),
+            (r'[a-zA-Z$_][\w$]*', Name.Class),
             (r'\)', Punctuation, '#pop'),
         ],
         'logos_classname': [
             (r'([a-zA-Z$_][\w$]*)(\s*:\s*)([a-zA-Z$_][\w$]*)?',
              bygroups(Name.Class, Text, Name.Class), '#pop'),
-            (r'([a-zA-Z$_][\w$]*)', Name.Class, '#pop')
+            (r'[a-zA-Z$_][\w$]*', Name.Class, '#pop')
         ],
         'root': [
             (r'(%subclass)(\s+)', bygroups(Keyword, Text),
@@ -268,7 +268,7 @@ class LogosLexer(ObjectiveCppLexer):
              'function'),
             (r'(%new)(\s*)(\()(.*?)(\))',
              bygroups(Keyword, Text, Keyword, String, Keyword)),
-            (r'(\s*)(%end)(\s*)', bygroups(Text, Keyword, Text)),
+            (r'(%end)(\s*)', bygroups(Keyword, Text)),
             inherit,
         ],
     }
@@ -407,7 +407,7 @@ class SwiftLexer(RegexLexer):
             (r'"', String, 'string'),
 
             # Operators and Punctuation
-            (r'[(){}\[\].,:;=@#`?]|->|[<&?](?=\w)|(?<=\w)[>!?]', Punctuation),
+            (r'[(){}\[\].,:;=@#`?\\]|->|[<&?](?=\w)|(?<=\w)[>!?]', Punctuation),
             (r'[/=\-+!*%<>&|^?~]+', Operator),
 
             # Identifier

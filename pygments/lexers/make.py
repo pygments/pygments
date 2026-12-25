@@ -13,7 +13,7 @@ import re
 from pygments.lexer import Lexer, RegexLexer, include, bygroups, \
     do_insertions, using
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
-    Punctuation, Whitespace
+    Punctuation, Whitespace, Error
 from pygments.lexers.shell import BashLexer
 
 __all__ = ['MakefileLexer', 'BaseMakefileLexer', 'CMakeLexer']
@@ -39,7 +39,7 @@ class MakefileLexer(Lexer):
         # BSD Make
         r'\.\s*(include|undef|error|warning|if|else|elif|endif|for|endfor)|'
         # GNU Make
-        r'\s*(ifeq|ifneq|ifdef|ifndef|else|endif|-?include|define|endef|:|vpath)|'
+        r'\s*(ifeq|ifneq|ifdef|ifndef|else|endif|[-s]?include|define|endef|:|vpath)|'
         # GNU Automake
         r'\s*(if|else|endif))(?=\s)')
     r_comment = re.compile(r'^\s*@?#')
@@ -85,12 +85,15 @@ class BaseMakefileLexer(RegexLexer):
             # special variables
             (r'\$[<@$+%?|*]', Keyword),
             (r'\s+', Whitespace),
-            (r'#.*?\n', Comment),
+            (r'#[^\n]*\n', Comment),
             (r'((?:un)?export)(\s+)(?=[\w${}\t -]+\n)',
              bygroups(Keyword, Whitespace), 'export'),
             (r'(?:un)?export\s+', Keyword),
+            # GNU make: ``override`` prefixes a variable assignment and must
+            # not fall through to the error path (see #2683).
+            (r'override(?=\s)', Keyword),
             # assignment
-            (r'([\w${}().-]+)(\s*)([!?:+]?=)([ \t]*)((?:.*\\\n)+|.*\n)',
+            (r'([\w${}().-]+)(\s*)(:{2,3}=|[!?:+]?=)([ \t]*)((?:.*\\\n)+|.*\n)',
              bygroups(
                 Name.Variable, Whitespace, Operator, Whitespace,
                 using(BashLexer))),
@@ -103,6 +106,9 @@ class BaseMakefileLexer(RegexLexer):
              'block-header'),
             # expansions
             (r'\$\(', Keyword, 'expansion'),
+            # Text up to a colon that no rule accepts: take all of it at once,
+            # since the rules above scan the rest of the line each time they fail.
+            (r'[^\n:]+', Error),
         ],
         'expansion': [
             (r'[^\w$().-]+', Text),
@@ -118,11 +124,12 @@ class BaseMakefileLexer(RegexLexer):
         ],
         'block-header': [
             (r'[,|]', Punctuation),
-            (r'#.*?\n', Comment, '#pop'),
+            (r'#[^\n]*\n', Comment, '#pop'),
             (r'\\\n', Text),  # line continuation
             (r'\$\(', Keyword, 'expansion'),
             (r'[a-zA-Z_]+', Name),
             (r'\n', Whitespace, '#pop'),
+            (r'[^\n#$,A-Z\\_a-z|]+', Text),
             (r'.', Text),
         ],
     }

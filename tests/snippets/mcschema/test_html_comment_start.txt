@@ -1,0 +1,20 @@
+---input---
+minecraft:entity
+<!-- comment -->
+  <!--
+
+---tokens---
+'minecraft:entity\n' Text
+
+'<'           Operator
+'!'           Operator
+'--'          Operator
+' '           Text.Whitespace
+'comment -->\n' Text
+
+''            Text
+'  '          Text.Whitespace
+'<'           Operator
+'!'           Operator
+'--'          Operator
+'\n'          Text.Whitespace

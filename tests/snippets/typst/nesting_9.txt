@@ -115,7 +115,9 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'\n== My Heading' Generic.Heading
+'\n'          Text.Whitespace
+
+'== My Heading' Generic.Heading
 '\n'          Text.Whitespace
 
 '\n'          Text.Whitespace

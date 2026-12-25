@@ -9,7 +9,7 @@
 """
 
 from pygments.lexer import RegexLexer, bygroups
-from pygments.token import Comment, String, Name, Text
+from pygments.token import Comment, String, Name, Text, Error
 
 __all__ = ['XorgLexer']
 
@@ -30,9 +30,12 @@ class XorgLexer(RegexLexer):
 
             (r'((?:Sub)?Section)(\s+)("\w+")',
              bygroups(String.Escape, Text, String.Escape)),
-            (r'(End(?:Sub)?Section)', String.Escape),
+            (r'End(?:Sub)?Section', String.Escape),
 
             (r'(\w+)(\s+)([^\n#]+)',
              bygroups(Name.Builtin, Text, Name.Constant)),
+            # a word that no rule accepts: take all of it at once, since the
+            # rule above scans the whole word each time it fails
+            (r'\w+', Error),
         ],
     }

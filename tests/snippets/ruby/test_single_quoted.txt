@@ -1,0 +1,35 @@
+---input---
+a = 'x #{y} \n \' \\' # comment
+b = '#{' + "#{c}"
+
+---tokens---
+'a'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'"           Literal.String.Single
+'x #{y} \\n ' Literal.String.Single
+"\\'"         Literal.String.Escape
+' '           Literal.String.Single
+'\\\\'        Literal.String.Escape
+"'"           Literal.String.Single
+' '           Text.Whitespace
+'# comment'   Comment.Single
+'\n'          Text.Whitespace
+
+'b'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'"           Literal.String.Single
+'#{'          Literal.String.Single
+"'"           Literal.String.Single
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'#{'          Literal.String.Interpol
+'c'           Name
+'}'           Literal.String.Interpol
+'"'           Literal.String.Double
+'\n'          Text.Whitespace

@@ -7,6 +7,8 @@ provider "aws" {
   value = jsonencode(element("value"))
 }
 
+limit = min(10, 20)
+
 ---tokens---
 'provider'    Keyword.Reserved
 ' '           Text.Whitespace
@@ -53,4 +55,19 @@ provider "aws" {
 '\n'          Text.Whitespace
 
 '}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'limit'       Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'min'         Name.Function
+'('           Punctuation
+'10'          Literal.Number
+','           Punctuation
+' '           Text.Whitespace
+'20'          Literal.Number
+')'           Punctuation
 '\n'          Text.Whitespace

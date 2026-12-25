@@ -35,8 +35,8 @@ class BddLexer(RegexLexer):
             (r'^\s*#.*$', Comment),
         ],
         'miscellaneous': [
-            (r'(<|>|\[|\]|=|\||:|\(|\)|\{|\}|,|\.|;|-|_|\$)', Punctuation),
-            (r'((?<=\<)[^\\>]+(?=\>))', Name.Variable),
+            (r'<|>|\[|\]|=|\||:|\(|\)|\{|\}|,|\.|;|-|_|\$', Punctuation),
+            (r'(?<=<)[^\\>]+(?=>)', Name.Variable),
             (r'"([^\"]*)"', String),
             (r'^@\S+', Name.Label),
         ],
@@ -53,5 +53,5 @@ class BddLexer(RegexLexer):
         ]
     }
 
-    def analyse_text(self, text):
+    def analyse_text(text):
         return

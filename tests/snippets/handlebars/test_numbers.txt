@@ -1,0 +1,14 @@
+---input---
+{{helper 42 1e-10 0xFF}}
+
+---tokens---
+'{{'          Comment.Preproc
+'helper'      Name.Variable
+' '           Text
+'42'          Literal.Number
+' '           Text
+'1e-10'       Literal.Number
+' '           Text
+'0xFF'        Literal.Number
+'}}'          Comment.Preproc
+'\n'          Other

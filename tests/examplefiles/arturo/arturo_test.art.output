@@ -119,10 +119,14 @@
 'paragraph'   Text
 '\n'          Text.Whitespace
 
-'\n    > '    Keyword
+'\n'          Text.Whitespace
+
+'    > '      Keyword
 "I'm a blockquote\n" Generic.Emph
 
-'\n    ```'   Literal.String.Backtick
+'\n'          Text.Whitespace
+
+'    ```'     Literal.String.Backtick
 'c'           Literal.String.Backtick
 '\n'          Text.Whitespace
 
@@ -131,7 +135,7 @@
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<stdio.h>'   Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '    '        Text.Whitespace
 'int'         Keyword.Type

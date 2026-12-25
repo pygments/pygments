@@ -96,13 +96,15 @@ class MoinWikiLexer(RegexLexer):
              bygroups(Generic.Heading, using(this), Generic.Heading, String)),
             # Literal code blocks, with optional shebang
             (r'(\{\{\{)(\n#!.+)?', bygroups(Name.Builtin, Name.Namespace), 'codeblock'),
-            (r'(\'\'\'?|\|\||`|__|~~|\^|,,|::)', Comment),  # Formatting
+            (r'\'\'\'?|\|\||`|__|~~|\^|,,|::', Comment),  # Formatting
             # Lists
             (r'^( +)([.*-])( )', bygroups(Text, Name.Builtin, Text)),
             (r'^( +)([a-z]{1,5}\.)( )', bygroups(Text, Name.Builtin, Text)),
             # Other Formatting
-            (r'\[\[\w+.*?\]\]', Keyword),  # Macro
-            (r'(\[[^\s\]]+)(\s+[^\]]+?)?(\])',
+            # the text of a macro and of a link has no `[[` or `[` in it, so
+            # that the closing brackets are looked for up to the next opening
+            (r'\[\[\w+(?:[^\]\[\n]|\](?!\])|\[(?!\[))*\]\]', Keyword),  # Macro
+            (r'(\[[^\s\[\]]+)(\s+[^\[\]]+?)?(\])',
              bygroups(Keyword, String, Keyword)),  # Link
             (r'^----+$', Keyword),  # Horizontal rules
             (r'[^\n\'\[{!_~^,|]+', Text),
@@ -200,20 +202,20 @@ class RstLexer(RegexLexer):
              r'~{3,}|\^{3,}|_{3,}|\*{3,}|\+{3,}|#{3,})(\n)',
              bygroups(Generic.Heading, Text, Generic.Heading, Text)),
             # Bulleted lists
-            (r'^(\s*)([-*+])( .+\n(?:\1  .+\n)*)',
+            (r'^([^\S\n]*)([-*+])( .+\n(?:\1  .+\n)*)',
              bygroups(Text, Number, using(this, state='inline'))),
             # Numbered lists
-            (r'^(\s*)([0-9#ivxlcmIVXLCM]+\.)( .+\n(?:\1  .+\n)*)',
+            (r'^([^\S\n]*)([0-9#ivxlcmIVXLCM]+\.)( .+\n(?:\1  .+\n)*)',
              bygroups(Text, Number, using(this, state='inline'))),
-            (r'^(\s*)(\(?[0-9#ivxlcmIVXLCM]+\))( .+\n(?:\1  .+\n)*)',
+            (r'^([^\S\n]*)(\(?[0-9#ivxlcmIVXLCM]+\))( .+\n(?:\1  .+\n)*)',
              bygroups(Text, Number, using(this, state='inline'))),
             # Numbered, but keep words at BOL from becoming lists
-            (r'^(\s*)([A-Z]+\.)( .+\n(?:\1  .+\n)+)',
+            (r'^([^\S\n]*)([A-Z]+\.)( .+\n(?:\1  .+\n)+)',
              bygroups(Text, Number, using(this, state='inline'))),
-            (r'^(\s*)(\(?[A-Za-z]+\))( .+\n(?:\1  .+\n)+)',
+            (r'^([^\S\n]*)(\(?[A-Za-z]+\))( .+\n(?:\1  .+\n)+)',
              bygroups(Text, Number, using(this, state='inline'))),
             # Line blocks
-            (r'^(\s*)(\|)( .+\n(?:\|  .+\n)*)',
+            (r'^([^\S\n]*)(\|)( .+\n(?:\|  .+\n)*)',
              bygroups(Text, Operator, using(this, state='inline'))),
             # Sourcecode directives
             (r'^( *\.\.)(\s*)((?:source)?code(?:-block)?)(::)([ \t]*)([^\n]+)'
@@ -236,7 +238,7 @@ class RstLexer(RegexLexer):
             # Comments
             (r'^ *\.\..*(\n( +.*\n|\n)+)?', Comment),
             # Field list marker
-            (r'^( *)(:(?:\\\\|\\:|[^:\n])+:(?=\s))([ \t]*)',
+            (r'^( *)(:(?:\\[^\n]|[^:\n\\])+:(?=\s))([ \t]*)',
              bygroups(Text, Name.Class, Text)),
             # Definition list
             (r'^(\S.*(?<!::)\n)((?:(?: +.*)\n)+)',
@@ -246,20 +248,22 @@ class RstLexer(RegexLexer):
              bygroups(String.Escape, Text, String, String, Text, String)),
             include('inline'),
         ],
+        # The searches for the end of an inline construct are bounded, since
+        # each opener that is never closed repeats them.
         'inline': [
             (r'\\.', Text),  # escape
             (r'``', String, 'literal'),  # code
-            (r'(`.+?)(<.+?>)(`__?)',  # reference with inline target
+            (r'(`.{1,500}?)(<[^>\n]{1,500}>)(`__?)',  # reference with inline target
              bygroups(String, String.Interpol, String)),
-            (r'`.+?`__?', String),  # reference
-            (r'(`.+?`)(:[a-zA-Z0-9:.+-]+?:)?',
+            (r'`.{1,500}?`__?', String),  # reference
+            (r'(`.{1,500}?`)(:[a-zA-Z0-9:.+-]{1,50}?:)?',
              bygroups(Name.Variable, Name.Attribute)),  # role
-            (r'(:[a-zA-Z0-9:.+-]+?:)(`.+?`)',
+            (r'(:[a-zA-Z0-9:.+-]{1,50}?:)(`.{1,500}?`)',
              bygroups(Name.Attribute, Name.Variable)),  # role (content first)
-            (r'\*\*.+?\*\*', Generic.Strong),  # Strong emphasis
-            (r'\*.+?\*', Generic.Emph),  # Emphasis
-            (r'\[.*?\]_', String),  # Footnote or citation
-            (r'<.+?>', Name.Tag),   # Hyperlink
+            (r'\*\*.{1,500}?\*\*', Generic.Strong),  # Strong emphasis
+            (r'\*.{1,500}?\*', Generic.Emph),  # Emphasis
+            (r'\[.{0,500}?\]_', String),  # Footnote or citation
+            (r'<.{1,500}?>', Name.Tag),   # Hyperlink
             (r'[^\\\n\[*`:]+', Text),
             (r'.', Text),
         ],
@@ -300,7 +304,7 @@ class TexLexer(RegexLexer):
 
     tokens = {
         'general': [
-            (r'%.*?\n', Comment),
+            (r'%[^\n]*\n', Comment),
             (r'[{}]', Name.Builtin),
             (r'[&_^]', Name.Builtin),
         ],
@@ -528,7 +532,7 @@ class MarkdownLexer(RegexLexer):
     url = 'https://daringfireball.net/projects/markdown/'
     aliases = ['markdown', 'md']
     filenames = ['*.md', '*.markdown']
-    mimetypes = ["text/x-markdown"]
+    mimetypes = ["text/markdown", "text/x-markdown"]
     version_added = '2.2'
     flags = re.MULTILINE
 
@@ -558,7 +562,9 @@ class MarkdownLexer(RegexLexer):
                 do_insertions([], lexer.get_tokens_unprocessed(code)),
                 match.start('code'))
 
-        yield match.start('terminator'), String.Backtick, match.group('terminator')
+        terminator = match.group('terminator')
+        if terminator:
+            yield match.start('terminator'), String.Backtick, terminator
 
     tokens = {
         'root': [
@@ -571,30 +577,31 @@ class MarkdownLexer(RegexLexer):
             # subheading with '-' underlines (Setext-style)
             (r'^(.+)(\n)(-+)(\n)', bygroups(Generic.Subheading, Text, Generic.Subheading, Text)),
             # task list
-            (r'^(\s*)([*-] )(\[[ xX]\])( .+\n)',
+            (r'^([^\S\n]*)([*-] )(\[[ xX]\])( .+\n)',
             bygroups(Whitespace, Keyword, Keyword, using(this, state='inline'))),
             # bulleted list
-            (r'^(\s*)([*-])(\s)(.+\n)',
+            (r'^([^\S\n]*)([*-])(\s)(.+\n)',
             bygroups(Whitespace, Keyword, Whitespace, using(this, state='inline'))),
             # numbered list
-            (r'^(\s*)([0-9]+\.)( .+\n)',
+            (r'^([^\S\n]*)([0-9]+\.)( .+\n)',
             bygroups(Whitespace, Keyword, using(this, state='inline'))),
             # quote
-            (r'^(\s*>\s)(.+\n)', bygroups(Keyword, Generic.Emph)),
+            (r'^([^\S\n]*>\s)(.+\n)', bygroups(Keyword, Generic.Emph)),
             # code block fenced by 3 backticks
-            (r'^(\s*```\n[\w\W]*?^\s*```$\n)', String.Backtick),
+            (r'^([^\S\n]*```\n[\w\W]*?(?:^[ \t]*```+[ \t]*(?:\n|\Z)|\Z))',
+             String.Backtick),
             # code block with language
             # Some tools include extra stuff after the language name, just
             # highlight that as text. For example: https://docs.enola.dev/use/execmd
             (r'''(?x)
-              ^(?P<initial>\s*```)
+              ^(?P<initial>[^\S\n]*```)
               (?P<lang>[\w\-]+)
               (?P<afterlang>
                  (?P<whitespace>[^\S\n]+)
                  (?P<extra>.*))?
               (?P<newline>\n)
               (?P<code>([\s\S])*?)
-              (?P<terminator>^\s*```$\n)
+              (?P<terminator>^[ \t]*```+[ \t]*(?:\n|\Z)|\Z)
               ''',
              _handle_codeblock),
 
@@ -686,35 +693,44 @@ class OrgLexer(RegexLexer):
             # Ordered list items
             (r'^( *)([0-9]+[.)])( \[@[0-9]+\])?', bygroups(Whitespace, Keyword, Generic.Emph)),
 
+            # Blocks without a closing marker extend to the end of the text, so that
+            # they are scanned once and not again for every following block opener.
+
             # Dynamic blocks
-            (r'(?i)^( *#\+begin: *)([\s\S]*?)(^ *#\+end: *$)',
+            # The first lookahead pins the spaces to the end of the header, so they
+            # can't be given back to the lazy body (which would rescan the rest of
+            # the text).  The second one catches the unterminated case separately,
+            # to avoid lexing the rest of the text recursively.
+            (r'(?i)^( *#\+begin: *)(?=\S|\n|$)(?![\s\S]*?^ *#\+end: *$)([\s\S]*\Z)',
+             bygroups(Operator.Word, Text)),
+            (r'(?i)^( *#\+begin: *)(?=\S|\n|$)([\s\S]*?)(^ *#\+end: *$)',
              bygroups(Operator.Word, using(this), Operator.Word)),
 
             # Comment blocks
-            (r'(?i)^( *#\+begin_comment *\n)([\s\S]*?)(^ *#\+end_comment *$)',
+            (r'(?i)^( *#\+begin_comment *\n)([\s\S]*?)(^ *#\+end_comment *$|\Z)',
              bygroups(Operator.Word, Comment.Multiline, Operator.Word)),
 
             # Source code blocks
             # TODO: language-dependent syntax highlighting (see Markdown lexer)
-            (r'(?i)^( *#\+begin_src .*)([\s\S]*?)(^ *#\+end_src *$)',
+            (r'(?i)^( *#\+begin_src .*)(?=\n|$)([\s\S]*?)(^ *#\+end_src *$|\Z)',
              bygroups(Operator.Word, Text, Operator.Word)),
 
             # Other blocks
-            (r'(?i)^( *#\+begin_\w+)( *\n)([\s\S]*?)(^ *#\+end_\w+)( *$)',
+            (r'(?i)^( *#\+begin_\w+)( *\n)([\s\S]*?)(?:(^ *#\+end_\w+)( *$)|\Z)',
              bygroups(Operator.Word, Whitespace, Text, Operator.Word, Whitespace)),
 
             # Keywords
             (r'^(#\+\w+:)(.*)$', bygroups(Name.Namespace, Text)),
 
             # Properties and drawers
-            (r'(?i)^( *:\w+: *\n)([\s\S]*?)(^ *:end: *$)',
+            (r'(?i)^( *:\w+: *\n)([\s\S]*?)(^ *:end: *$|\Z)',
              bygroups(Name.Decorator, Comment.Special, Name.Decorator)),
 
             # Line break operator
             (r'\\\\$', Operator),
 
-            (r'^\s*CLOSED:\s+', Generic.Deleted, 'dateline'),
-            (r'^\s*(?:DEADLINE:|SCHEDULED:)\s+', Generic.Error, 'dateline'),
+            (r'^[^\S\n]*CLOSED:\s+', Generic.Deleted, 'dateline'),
+            (r'^[^\S\n]*(?:DEADLINE:|SCHEDULED:)\s+', Generic.Error, 'dateline'),
 
             # Bold
             (_inline(r'\*', r'\*+'), Generic.Strong),
@@ -730,15 +746,19 @@ class OrgLexer(RegexLexer):
             (_inline(r'_', r'_+'), Generic.EmphStrong),
 
             # Dates
-            (r'<.+?>', Literal.Date),
+            (r'<[^<>\n]+>', Literal.Date),
             # Macros
             (r'\{\{\{.+?\}\}\}', Comment.Preproc),
             # Footnotes
             (r'(?<!\[)\[fn:.+?\]', Name.Tag),
             # Links
-            (r'(?s)(\[\[)(.*?)(\]\[)(.*?)(\]\])',
+            # the target of a link has no `[[` or `]]` in it, and the text no
+            # `[[`, so that the closing brackets are looked for up to the
+            # next link
+            (r'(\[\[)((?:[^\[\]]|\[(?!\[)|\](?!\]))*?)(\]\[)((?:[^\[]|\[(?!\[))*?)(\]\])',
              bygroups(Punctuation, Name.Attribute, Punctuation, Name.Tag, Punctuation)),
-            (r'(?s)(\[\[)(.+?)(\]\])', bygroups(Punctuation, Name.Attribute, Punctuation)),
+            (r'(\[\[)((?:[^\[]|\[(?!\[))+?)(\]\])',
+             bygroups(Punctuation, Name.Attribute, Punctuation)),
             (r'(<<)(.+?)(>>)', bygroups(Punctuation, Name.Attribute, Punctuation)),
 
             # Tables
@@ -839,7 +859,7 @@ class TiddlyWiki5Lexer(RegexLexer):
             (r'^(!{2,6})(.+\n)', bygroups(Generic.Subheading, Text)),
             # bulleted or numbered lists or single-line block quotes
             # (can be mixed)
-            (r'^(\s*)([*#>]+)(\s*)(.+\n)',
+            (r'^([^\S\n]*)([*#>]+)(\s*)(.+\n)',
              bygroups(Text, Keyword, Text, using(this, state='inline'))),
             # multi-line block quotes
             (r'^(<<<.*\n)([\w\W]*?)(^<<<.*$)', bygroups(String, Text, String)),
@@ -873,7 +893,7 @@ class TiddlyWiki5Lexer(RegexLexer):
             # created or modified date
             (r'\d{17}', Number.Integer),
             # italics
-            (r'(\s)(//[^/]+//)((?=\W|\n))',
+            (r'(\s)(//[^/]+//)((?=\W))',
              bygroups(Text, Generic.Emph, Text)),
             # superscript
             (r'(\s)(\^\^[^\^]+\^\^)', bygroups(Text, Generic.Emph)),
@@ -882,10 +902,10 @@ class TiddlyWiki5Lexer(RegexLexer):
             # underscore
             (r'(\s)(__[^_]+__)', bygroups(Text, Generic.Strong)),
             # bold
-            (r"(\s)(''[^']+'')((?=\W|\n))",
+            (r"(\s)(''[^']+'')((?=\W))",
              bygroups(Text, Generic.Strong, Text)),
             # strikethrough
-            (r'(\s)(~~[^~]+~~)((?=\W|\n))',
+            (r'(\s)(~~[^~]+~~)((?=\W))',
              bygroups(Text, Generic.Deleted, Text)),
             # TiddlyWiki variables
             (r'<<[^>]+>>', Name.Tag),
@@ -898,11 +918,11 @@ class TiddlyWiki5Lexer(RegexLexer):
             # inline code
             (r'`[^`]+`', String.Backtick),
             # HTML escaped symbols
-            (r'&\S*?;', String.Regex),
+            (r'&[^\s&;]*;', String.Regex),
             # Wiki links
-            (r'(\[{2})([^]\|]+)(\]{2})', bygroups(Text, Name.Tag, Text)),
+            (r'(\[{2})([^\]\|]{1,256})(\]{2})', bygroups(Text, Name.Tag, Text)),
             # External links
-            (r'(\[{2})([^]\|]+)(\|)([^]\|]+)(\]{2})',
+            (r'(\[{2})([^\]\|]{1,256})(\|)([^\]\|]{1,256})(\]{2})',
             bygroups(Text, Name.Tag, Text, Name.Attribute, Text)),
             # Transclusion
             (r'(\{{2})([^}]+)(\}{2})', bygroups(Text, Name.Tag, Text)),
@@ -973,8 +993,8 @@ class WikitextLexer(RegexLexer):
         index = 0
         while True:
             index = attr_content.find('>', start)
-            # Exclude comment end (-->)
-            if attr_content[index-2:index] != '--':
+            # Exclude comment end (-->); without a tag end, don't slice with -1
+            if index == -1 or attr_content[index-2:index] != '--':
                 break
             start = index + 1
 
@@ -1009,8 +1029,8 @@ class WikitextLexer(RegexLexer):
         index = 0
         while True:
             index = attr_content.find('>', start)
-            # Exclude comment end (-->)
-            if attr_content[index-2:index] != '--':
+            # Exclude comment end (-->); without a tag end, don't slice with -1
+            if index == -1 or attr_content[index-2:index] != '--':
                 break
             start = index + 1
 
@@ -1138,6 +1158,15 @@ class WikitextLexer(RegexLexer):
         'INT', 'DISPLAYTITLE', 'PAGESINNAMESPACE', 'PAGESINNS',
     }
 
+    # A set has no fixed order. Sorting the names that are joined into the
+    # patterns gives the same patterns on every run, with the longest first.
+    (protocols, html_tags, parser_tags, variant_langs, magic_vars_i,
+     magic_vars, parser_functions_i, parser_functions) = (
+        sorted(names, key=lambda name: (-len(name), name))
+        for names in (protocols, html_tags, parser_tags, variant_langs,
+                      magic_vars_i, magic_vars, parser_functions_i,
+                      parser_functions))
+
     tokens = {
         'root': [
             # Redirects
@@ -1173,7 +1202,7 @@ class WikitextLexer(RegexLexer):
         ],
         'redirect-inner': [
             (r'(\]\])(\s*?\n)', bygroups(Punctuation, Whitespace), '#pop'),
-            (r'(\#)([^#]*?)', bygroups(Punctuation, Name.Label)),
+            (r'(#)([^#]*?)', bygroups(Punctuation, Name.Label)),
             (rf'(?i)[{title_char}]+', Name.Tag),
         ],
         'list': [
@@ -1245,7 +1274,7 @@ class WikitextLexer(RegexLexer):
                 'extlink-inner'
             ),
             # Tables
-            (r'^(:*)(\s*?)(\{\|)([^\n]*)$', bygroups(Keyword,
+            (r'^(:*)([^\S\n]*?)(\{\|)([^\n]*)$', bygroups(Keyword,
              Whitespace, Punctuation, using(this, state=['root', 'attr'])), 'table'),
             # HTML tags
             (r'(?i)(<)({})\b'.format('|'.join(html_tags)),
@@ -1283,7 +1312,7 @@ class WikitextLexer(RegexLexer):
             (r'(?i)(<)(gallery)\b', bygroups(
                 Punctuation, Name.Tag), ('tag-gallery', 'tag-inner')),
             # <graph>
-            (r'(?i)(<)(gallery)\b', bygroups(
+            (r'(?i)(<)(graph)\b', bygroups(
                 Punctuation, Name.Tag), ('tag-graph', 'tag-inner')),
             # <dynamicpagelist>
             (r'(?i)(<)(dynamicpagelist)\b', bygroups(
@@ -1584,7 +1613,7 @@ class WikitextLexer(RegexLexer):
             *text_rules(Generic.Subheading),
         ],
         'entity': [
-            (r'&\S*?;', Name.Entity),
+            (r'&[^\s&;]*;', Name.Entity),
         ],
         'dt': [
             (r'\n', Text, '#pop'),

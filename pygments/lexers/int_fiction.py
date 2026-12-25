@@ -74,7 +74,7 @@ class Inform6Lexer(RegexLexer):
             (r'\(', Punctuation, ('expression', '_expression')),
             (r'\)', Punctuation, '#pop'),
             (r'\[', Punctuation, ('#pop', 'statements', 'locals')),
-            (rf'>(?=(\s+|(![^{_newline}]*))*[>;])', Punctuation),
+            (rf'>(?=(\s|(![^{_newline}]*(?![^{_newline}])))*[>;])', Punctuation),
             (rf'\+\+|[{_dash}]{{2}}(?!>)', Operator),
             (r',', Punctuation, '_expression'),
             (rf'&&?|\|\|?|[=~><]?=|[{_dash}]{{1,2}}>?|\.\.?[&#]?|::|[<>+*/%]',
@@ -411,7 +411,7 @@ class Inform6Lexer(RegexLexer):
         'property-keyword*': [
             include('_whitespace'),
             (words(('additive', 'individual', 'long'),
-                suffix=rf'\b(?=(\s*|(![^{_newline}]*[{_newline}]))*[_a-zA-Z])'),
+                suffix=rf'\b(?=(\s|(![^{_newline}]*[{_newline}]))*[_a-zA-Z])'),
              Keyword),
             default('#pop')
         ],
@@ -438,7 +438,7 @@ class Inform6Lexer(RegexLexer):
             (r'(font|style)\b', Keyword,
              ('default', 'miscellaneous-keyword?')),
             (r'for\b', Keyword, ('for', '(?')),
-            (r'(if|switch|while)', Keyword,
+            (r'if|switch|while', Keyword,
              ('expression', '_expression', '(?')),
             (r'(jump|save|restore)\b', Keyword, ('default', 'label?')),
             (r'objectloop\b', Keyword,
@@ -457,9 +457,9 @@ class Inform6Lexer(RegexLexer):
             (r'(bold|fixed|from|near|off|on|reverse|roman|to|underline)\b',
              Keyword, '#pop'),
             (r'(a|A|an|address|char|name|number|object|property|string|the|'
-             rf'The)\b(?=(\s+|(![^{_newline}]*))*\))', Keyword.Pseudo,
+             rf'The)\b(?=(\s|(![^{_newline}]*(?![^{_newline}])))*\))', Keyword.Pseudo,
              '#pop'),
-            (rf'{_name}(?=(\s+|(![^{_newline}]*))*\))', Name.Function,
+            (rf'{_name}(?=(\s|(![^{_newline}]*(?![^{_newline}])))*\))', Name.Function,
              '#pop'),
             default('#pop')
         ],
@@ -533,7 +533,7 @@ class Inform6Lexer(RegexLexer):
         """We try to find a keyword which seem relatively common, unfortunately
         there is a decent overlap with Smalltalk keywords otherwise here.."""
         result = 0
-        if re.search('\borigsource\b', text, re.IGNORECASE):
+        if re.search(r'\borigsource\b', text, re.IGNORECASE):
             result += 0.05
 
         return result
@@ -733,10 +733,7 @@ class Inform7Lexer(RegexLexer):
 
     def __init__(self, **options):
         level = options.get('i6t', '+i6t-not-inline')
-        if level not in self._all_tokens:
-            self._tokens = self.__class__.process_tokendef(level)
-        else:
-            self._tokens = self._all_tokens[level]
+        self._tokens = self.__class__.get_variant_tokens(level)
         RegexLexer.__init__(self, **options)
 
 
@@ -767,7 +764,9 @@ class Tads3Lexer(RegexLexer):
 
     flags = re.DOTALL | re.MULTILINE
 
-    _comment_single = r'(?://(?:[^\\\n]|\\+[\w\W])*$)'
+    # A run of backslashes is only matched together with the character that
+    # ends it (so the run can't be split in several ways), or at the very end.
+    _comment_single = r'(?://(?:[^\\\n]|\\+[^\\])*(?:\\{2,})?$)'
     _comment_multiline = r'(?:/\*(?:[^*]|\*(?!/))*\*/)'
     _escape = (r'(?:\\(?:[\n\\<>"\'^v bnrt]|u[\da-fA-F]{,4}|x[\da-fA-F]{,2}|'
                r'[0-3]?[0-7]{1,2}))')
@@ -778,9 +777,17 @@ class Tads3Lexer(RegexLexer):
     _ws = rf'(?:\\|\s|{_comment_single}|{_comment_multiline})'
     _ws_pp = rf'(?:\\\n|[^\S\n]|{_comment_single}|{_comment_multiline})'
 
-    def _make_string_state(triple, double, verbatim=None, _escape=_escape):
+    def _make_interpolation(char, triple):
+        # Every part must match in only one way, otherwise an unterminated
+        # interpolation backtracks exponentially.
+        quotes = (rf'\\{char}+(?!{char})|{char}(?!{char}{{2}})' if triple else
+                  rf'\\{char}')
+        return rf'\{{(?:[^}}<\\{char}]|<(?!<)|\\[^{char}]|{quotes})*\}}'
+
+    def _make_string_state(triple, double, verbatim=None, _escape=_escape,
+                           _make_interpolation=_make_interpolation):
         if verbatim:
-            verbatim = ''.join([f'(?:{re.escape(c.lower())}|{re.escape(c.upper())})'
+            verbatim = ''.join([f'[{re.escape(c.lower())}{re.escape(c.upper())}]'
                                 for c in verbatim])
         char = r'"' if double else r"'"
         token = String.Double if double else String.Single
@@ -818,12 +825,13 @@ class Tads3Lexer(RegexLexer):
             ]
         state += [
             include('s/escape'),
-            (rf'\{{([^}}<\\{char}]|<(?!<)|\\{char}{escaped_quotes}|{_escape}|\\.)*\}}', String.Interpol),
+            (_make_interpolation(char, triple), String.Interpol),
             (r'[\\&{}<]', token)
         ]
         return state
 
-    def _make_tag_state(triple, double, _escape=_escape):
+    def _make_tag_state(triple, double, _escape=_escape,
+                        _make_interpolation=_make_interpolation):
         char = r'"' if double else r"'"
         quantifier = r'{3,}' if triple else r''
         state_name = '{}{}qt'.format('t' if triple else '', 'd' if double else 's')
@@ -838,7 +846,7 @@ class Tads3Lexer(RegexLexer):
              f'sqs/{state_name}'),
             (r'=', Punctuation, f'uqs/{state_name}'),
             (r'\\?>', Name.Tag, '#pop'),
-            (rf'\{{([^}}<\\{char}]|<(?!<)|\\{char}{escaped_quotes}|{_escape}|\\.)*\}}', String.Interpol),
+            (_make_interpolation(char, triple), String.Interpol),
             (rf'([^\s=><\\{char}]|<(?!<)|\\{char}{escaped_quotes}|{_escape}|\\.)+', Name.Attribute),
             include('s/escape'),
             include('s/verbatim'),
@@ -847,21 +855,19 @@ class Tads3Lexer(RegexLexer):
         ]
 
     def _make_attribute_value_state(terminator, host_triple, host_double,
-                                    _escape=_escape):
+                                    _make_interpolation=_make_interpolation):
         token = (String.Double if terminator == r'"' else
                  String.Single if terminator == r"'" else String.Other)
         host_char = r'"' if host_double else r"'"
         host_quantifier = r'{3,}' if host_triple else r''
         host_token = String.Double if host_double else String.Single
-        escaped_quotes = (rf'+|{host_char}(?!{host_char}{{2}})'
-                          if host_triple else r'')
         return [
             (rf'{host_char}{host_quantifier}', host_token, '#pop:3'),
             (r'{}{}'.format(r'' if token is String.Other else r'\\?', terminator),
              token, '#pop'),
             include('s/verbatim'),
             include('s/entity'),
-            (rf'\{{([^}}<\\{host_char}]|<(?!<)|\\{host_char}{escaped_quotes}|{_escape}|\\.)*\}}', String.Interpol),
+            (_make_interpolation(host_char, host_triple), String.Interpol),
             (r'([^\s"\'<%s{}\\&])+' % (r'>' if token is String.Other else r''),
              token),
             include('s/escape'),

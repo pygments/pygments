@@ -1,0 +1,111 @@
+---input---
+<VirtualHost *:80>
+ServerName a
+</VirtualHost>
+<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+</</</</</</</</</</</</</</</</</</</
+<Directory /x
+
+---tokens---
+'<VirtualHost' Name.Tag
+' '           Text.Whitespace
+'*:80'        Literal.String
+'>'           Name.Tag
+'\n'          Text.Whitespace
+
+'ServerName'  Name.Builtin
+' '           Text.Whitespace
+'a'           Text
+'\n'          Text.Whitespace
+
+'</VirtualHost' Name.Tag
+'>'           Name.Tag
+'\n'          Text.Whitespace
+
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'<'           Error
+'\n'          Text.Whitespace
+
+'<'           Error
+'/'           Error
+'<'           Error
+'/'           Error
+'<'           Error
+'/'           Error
+'<'           Error
+'/'           Error
+'<'           Error
+'/'           Error
+'<'           Error
+'/'           Error
+'<'           Error
+'/'           Error
+'<'           Error
+'/'           Error
+'<'           Error
+'/'           Error
+'<'           Error
+'/'           Error
+'<'           Error
+'/'           Error
+'<'           Error
+'/'           Error
+'<'           Error
+'/'           Error
+'<'           Error
+'/'           Error
+'<'           Error
+'/'           Error
+'<'           Error
+'/'           Error
+'<'           Error
+'/'           Error
+'<'           Error
+'/'           Error
+'<'           Error
+'/'           Error
+'\n'          Text.Whitespace
+
+'<'           Error
+'Directory'   Name.Builtin
+' '           Text.Whitespace
+'/x'          Text
+'\n'          Text.Whitespace

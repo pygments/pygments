@@ -10,7 +10,7 @@
 
 import ast
 
-from pygments.lexer import Lexer, line_re
+from pygments.lexer import Lexer, all_lines_re
 from pygments.token import Token, Error, Text, Generic
 from pygments.util import get_choice_opt
 
@@ -100,7 +100,7 @@ class RawTokenLexer(Lexer):
 
     def get_tokens_unprocessed(self, text):
         length = 0
-        for match in line_re.finditer(text):
+        for match in all_lines_re.finditer(text):
             try:
                 ttypestr, val = match.group().rstrip().split('\t', 1)
                 ttype = _ttype_cache.get(ttypestr)
@@ -108,7 +108,7 @@ class RawTokenLexer(Lexer):
                     ttype = Token
                     ttypes = ttypestr.split('.')[1:]
                     for ttype_ in ttypes:
-                        if not ttype_ or not ttype_[0].isupper():
+                        if not ttype_.isidentifier() or not ttype_[0].isupper():
                             raise ValueError('malformed token name')
                         ttype = getattr(ttype, ttype_)
                     _ttype_cache[ttypestr] = ttype

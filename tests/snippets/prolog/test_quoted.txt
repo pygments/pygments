@@ -1,0 +1,64 @@
+---input---
+X = 'it\'s', Y = 'b'.
+X = 'it''s'.
+X = '\\'.
+X = "it\'s \"a\"".
+X = "a\
+b".
+X = `a\`b`.
+
+---tokens---
+'X'           Name.Variable
+' '           Text
+'='           Operator
+' '           Text
+"'it\\'s'"    Literal.String.Atom
+','           Punctuation
+' '           Text
+'Y'           Name.Variable
+' '           Text
+'='           Operator
+' '           Text
+"'b'"         Literal.String.Atom
+'.'           Punctuation
+'\n'          Text
+
+'X'           Name.Variable
+' '           Text
+'='           Operator
+' '           Text
+"'it''s'"     Literal.String.Atom
+'.'           Punctuation
+'\n'          Text
+
+'X'           Name.Variable
+' '           Text
+'='           Operator
+' '           Text
+"'\\\\'"      Literal.String.Atom
+'.'           Punctuation
+'\n'          Text
+
+'X'           Name.Variable
+' '           Text
+'='           Operator
+' '           Text
+'"it\\\'s \\"a\\""' Literal.String.Double
+'.'           Punctuation
+'\n'          Text
+
+'X'           Name.Variable
+' '           Text
+'='           Operator
+' '           Text
+'"a\\\nb"'    Literal.String.Double
+'.'           Punctuation
+'\n'          Text
+
+'X'           Name.Variable
+' '           Text
+'='           Operator
+' '           Text
+'`a\\`b`'     Literal.String.Backtick
+'.'           Punctuation
+'\n'          Text

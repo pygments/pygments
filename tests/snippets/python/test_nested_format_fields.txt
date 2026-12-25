@@ -1,0 +1,14 @@
+---input---
+"{:.{}f}"
+"{value:{width}.{precision}f}"
+
+---tokens---
+'"'           Literal.String.Double
+'{:.{}f}'     Literal.String.Interpol
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'"'           Literal.String.Double
+'{value:{width}.{precision}f}' Literal.String.Interpol
+'"'           Literal.String.Double
+'\n'          Text.Whitespace

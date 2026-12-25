@@ -125,7 +125,7 @@ class KLexer(RegexLexer):
             # Byte Vectors
             (r"0x[0-9a-fA-F]+", Number.Hex),
             # Floats
-            (r"([0-9]*[.]?[0-9]+|[0-9]+[.]?[0-9]*)[eE][+-]?[0-9]+[ef]?",
+            (r"([0-9]+(?:[.][0-9]*)?|[.][0-9]+)[eE][+-]?[0-9]+[ef]?",
              Number.Float),
             (r"([0-9]*[.][0-9]+|[0-9]+[.][0-9]*)[ef]?", Number.Float),
             (r"[0-9]+[ef]", Number.Float),

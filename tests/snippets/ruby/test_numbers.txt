@@ -1,0 +1,126 @@
+---input---
+[1.5, 0.25, 1_000.5, 1e3, 1.5e-3, 1_0E+1_0]
+[3r, 2i, 1ri, 1.5r, 1.5i, 0xFFi]
+[017, 0o17, 0O1_7, 0xFF_FF, 0XFF, 0b1_0, 0B10, 0d19]
+[1..2, 1.5..2.5, 1...2, 3.times, 3.14.round, 1.e3]
+x = y>=0.5?1.0:2.0
+5if x
+
+---tokens---
+'['           Operator
+'1.5'         Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'0.25'        Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1_000.5'     Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1e3'         Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1.5e-3'      Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1_0E+1_0'    Literal.Number.Float
+']'           Operator
+'\n'          Text.Whitespace
+
+'['           Operator
+'3r'          Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'2i'          Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'1ri'         Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'1.5r'        Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1.5i'        Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'0xFFi'       Literal.Number.Hex
+']'           Operator
+'\n'          Text.Whitespace
+
+'['           Operator
+'017'         Literal.Number.Oct
+','           Punctuation
+' '           Text.Whitespace
+'0o17'        Literal.Number.Oct
+','           Punctuation
+' '           Text.Whitespace
+'0O1_7'       Literal.Number.Oct
+','           Punctuation
+' '           Text.Whitespace
+'0xFF_FF'     Literal.Number.Hex
+','           Punctuation
+' '           Text.Whitespace
+'0XFF'        Literal.Number.Hex
+','           Punctuation
+' '           Text.Whitespace
+'0b1_0'       Literal.Number.Bin
+','           Punctuation
+' '           Text.Whitespace
+'0B10'        Literal.Number.Bin
+','           Punctuation
+' '           Text.Whitespace
+'0d19'        Literal.Number.Integer
+']'           Operator
+'\n'          Text.Whitespace
+
+'['           Operator
+'1'           Literal.Number.Integer
+'..'          Operator
+'2'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'1.5'         Literal.Number.Float
+'..'          Operator
+'2.5'         Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'...'         Operator
+'2'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'3'           Literal.Number.Integer
+'.'           Operator
+'times'       Name
+','           Punctuation
+' '           Text.Whitespace
+'3.14'        Literal.Number.Float
+'.'           Operator
+'round'       Name
+','           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'.'           Operator
+'e3'          Name
+']'           Operator
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'y'           Name
+'>'           Operator
+'='           Operator
+'0.5'         Literal.Number.Float
+'?'           Operator
+'1.0'         Literal.Number.Float
+':'           Punctuation
+'2.0'         Literal.Number.Float
+'\n'          Text.Whitespace
+
+'5'           Literal.Number.Integer
+'if'          Keyword
+' '           Text.Whitespace
+'x'           Name
+'\n'          Text.Whitespace
