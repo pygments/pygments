@@ -405,6 +405,11 @@ class SwiftLexer(RegexLexer):
             # String Literal
             (r'"""', String, 'string-multi'),
             (r'"', String, 'string'),
+            # Raw String Literal with extended delimiters, e.g. #"..."#
+            (r'(?s)(##+)""".*?"""\1', String),
+            (r'(##+)"[^\n]*?"\1', String),
+            (r'#"""', String, 'raw-string-multi'),
+            (r'#"', String, 'raw-string'),
 
             # Operators and Punctuation
             (r'[(){}\[\].,:;=@#`?]|->|[<&?](?=\w)|(?<=\w)[>!?]', Punctuation),
@@ -497,6 +502,20 @@ class SwiftLexer(RegexLexer):
              r"""|\\u[0-9a-fA-F]{4}|\\U[0-9a-fA-F]{8}""", String.Escape),
             (r'[^\\"]+', String),
             (r'\\', String)
+        ],
+        'raw-string': [
+            (r'"#', String, '#pop'),
+            include('raw-string-common'),
+        ],
+        'raw-string-multi': [
+            (r'"""#', String, '#pop'),
+            include('raw-string-common'),
+        ],
+        'raw-string-common': [
+            (r'\\#\(', String.Interpol, 'string-intp'),
+            (r"""\\#(?:[0\\tnr"']|u\{[0-9a-fA-F]{1,8}\})""", String.Escape),
+            (r'[^\\"]+', String),
+            (r'[\\"]', String)
         ],
         'string-intp': [
             (r'\(', String.Interpol, '#push'),
