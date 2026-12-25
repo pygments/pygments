@@ -208,7 +208,7 @@ def _luau_make_expression(should_pop, _s, _s_la):
 
         (r'\[(=*)\[[.\n]*?\]\1\]', String, '#pop'),
 
-        (r'(\.)([a-zA-Z_]\w*)(?=%s*[({"\'])', bygroups(Punctuation, Name.Function), '#pop'),
+        (r'(\.)([a-zA-Z_]\w*)(?=%s*[({"\'])', bygroups(Punctuation, Name.Function.Call), '#pop'),
         (r'(\.)([a-zA-Z_]\w*)', bygroups(Punctuation, Name.Variable), '#pop'),
 
         (rf'[a-zA-Z_]\w*(?:\.[a-zA-Z_]\w*)*(?={_s_la}*[({{"\'])', Name.Other, '#pop'),
@@ -512,7 +512,7 @@ class LuauLexer(RegexLexer):
                         if token is Name:
                             yield new_index, Name.Variable, substring
                             continue
-                        yield new_index, Name.Function, substring
+                        yield new_index, Name.Function.Call, substring
                         continue
                     yield new_index, Name.Variable, substring
                     new_index += len(substring)
@@ -1226,7 +1226,7 @@ class MOOCodeLexer(RegexLexer):
             # other operators
             (r'[!;=,{}&|:.\[\]@()<>?]+', Operator),
             # function call
-            (r'(\w+)(\()', bygroups(Name.Function, Operator)),
+            (r'(\w+)(\()', bygroups(Name.Function.Call, Operator)),
             # variables
             (r'(\w+)', Text),
         ]

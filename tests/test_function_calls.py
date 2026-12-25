@@ -31,3 +31,16 @@ def test_styles_can_distinguish_calls():
     assert one_dark.token_style(Name.Function.Call).color == one_dark.token_style(Name.Function).color
     monokai = get_style_by_name('monokai')
     assert monokai.token_style(Name.Function.Call) == monokai.token_style(Name.Function)
+
+
+def test_template_component_definitions_and_calls():
+    for language in ('mason', 'myghty'):
+        tokens = lex('<%def foo>hi</%def> <& /foo &>', get_lexer_by_name(language))
+        assert [(t, v.strip()) for t, v in tokens if t in Name.Function] == [
+            (Name.Function, 'foo'), (Name.Function.Call, '/foo')]
+
+
+def test_call_only_rules():
+    for language, source, name in [('moocode', 'foo(1)', 'foo'),
+                                    ('luau', 'obj.foo(1)', 'foo')]:
+        assert (Name.Function.Call, name) in list(lex(source, get_lexer_by_name(language)))
