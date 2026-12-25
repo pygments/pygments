@@ -121,7 +121,8 @@ class SMLLexer(RegexLexer):
 
         'core': [
             # Punctuation that doesn't overlap symbolic identifiers
-            (r'({})'.format('|'.join(re.escape(z) for z in nonid_reserved)),
+            (r'({})'.format('|'.join(re.escape(z)
+                                     for z in sorted(nonid_reserved))),
              Punctuation),
 
             # Special constants: strings, floats, numbers in decimal and hex
@@ -208,7 +209,7 @@ class SMLLexer(RegexLexer):
         'string': stringy(String.Double),
 
         'breakout': [
-            (r'(?=\b({})\b(?!\'))'.format('|'.join(alphanumid_reserved)), Text, '#pop'),
+            (r'(?=\b({})\b(?!\'))'.format('|'.join(sorted(alphanumid_reserved))), Text, '#pop'),
         ],
 
         # Dealing with what comes after module system keywords

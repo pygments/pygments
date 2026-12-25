@@ -1,0 +1,17 @@
+DATA = {
+    '07abedd182129624': None,
+    '34cde4de40dc26ef': None,
+    '3d0dcae456fd81ec': None,
+    '414118ddba6bc713': None,
+    '466b07715a218b00': None,
+    '5e60d975090a38cb': None,
+    '6b63b713f44eb701': None,
+    '89e24eba7f9d5680': None,
+    '8cc962a6ef31d4fd': None,
+    '9055f723ead02c72': None,
+    '95be901dbbce6b99': None,
+    'ac4745174b2420e7': None,
+    'd590ce6b5d471422': None,
+    'da3720cbd0d0a596': None,
+    'e0c05daafb978f71': None,
+}

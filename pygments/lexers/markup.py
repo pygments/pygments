@@ -1158,6 +1158,15 @@ class WikitextLexer(RegexLexer):
         'INT', 'DISPLAYTITLE', 'PAGESINNAMESPACE', 'PAGESINNS',
     }
 
+    # A set has no fixed order. Sorting the names that are joined into the
+    # patterns gives the same patterns on every run, with the longest first.
+    (protocols, html_tags, parser_tags, variant_langs, magic_vars_i,
+     magic_vars, parser_functions_i, parser_functions) = (
+        sorted(names, key=lambda name: (-len(name), name))
+        for names in (protocols, html_tags, parser_tags, variant_langs,
+                      magic_vars_i, magic_vars, parser_functions_i,
+                      parser_functions))
+
     tokens = {
         'root': [
             # Redirects
