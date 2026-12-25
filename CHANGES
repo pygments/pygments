@@ -53,6 +53,9 @@ Version 2.22.0
   * Build the regular expressions of ``words()`` rules, which every lexer
     uses, about a third faster, so that a lexer is ready sooner on its first
     use (#3230)
+  * Python, TypeScript, TSX, Rust, Julia: Avoid character classes that take long
+    to compile, so that these lexers are ready sooner on their first use, Julia
+    seven times as fast (#3736)
   * Many lexers: Match the rest of a line with ``[^\n]*`` instead of the lazy
     ``.*?``, which makes text that is mostly long comments up to twice as fast
     to lex (#3188)

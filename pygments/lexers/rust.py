@@ -63,6 +63,10 @@ class RustLexer(RegexLexer):
         'vec', 'write', 'writeln',
     ), suffix=r'!'), Name.Function.Magic)
 
+    # any non-ASCII character is [^\x00-\x7f] here, as a range from \u0080 to
+    # \U0010ffff takes long to compile
+    ident = r'(?:[a-zA-Z_]|[^\x00-\x7f])\w*'
+
     tokens = {
         'root': [
             # rust allows a file to start with a shebang, but if the first line
@@ -82,7 +86,7 @@ class RustLexer(RegexLexer):
             (r'/\*', Comment.Multiline, 'comment'),
 
             # Macro parameters
-            (r"""\$([a-zA-Z_\u0080-\U0010ffff]\w*|\(,?|\),?|,?)""", Comment.Preproc),
+            (r'\$(' + ident + r'|\(,?|\),?|,?)', Comment.Preproc),
             # Keywords
             (words(('as', 'async', 'await', 'box', 'const', 'crate', 'dyn',
                     'else', 'extern', 'for', 'if', 'impl', 'in', 'loop',
@@ -109,7 +113,7 @@ class RustLexer(RegexLexer):
             # Types in positions.
             (r':|->', Punctuation, 'typename'),
             # Labels
-            (r'(break|continue)(\b\s*)(\'[a-zA-Z_\u0080-\U0010ffff]\w*)?',
+            (r'(break|continue)(\b\s*)(\'' + ident + r')?',
              bygroups(Keyword, Text.Whitespace, Name.Label)),
 
             # Character literals
@@ -146,9 +150,9 @@ class RustLexer(RegexLexer):
             (r'[+\-*/%&|<>^!~@=:?]', Operator),
 
             # Identifiers
-            (r'[a-zA-Z_\u0080-\U0010ffff]\w*', Name),
+            (ident, Name),
             # Raw identifiers
-            (r'r#[a-zA-Z_\u0080-\U0010ffff]\w*', Name),
+            (r'r#' + ident, Name),
 
             # Attributes
             (r'#!?\[', Comment.Preproc, 'attribute['),
@@ -172,12 +176,12 @@ class RustLexer(RegexLexer):
         ],
         'modname': [
             (r'\s+', Whitespace),
-            (r'[a-zA-Z_\u0080-\U0010ffff]\w*', Name.Namespace, '#pop'),
+            (ident, Name.Namespace, '#pop'),
             default('#pop'),
         ],
         'funcname': [
             (r'\s+', Whitespace),
-            (r'[a-zA-Z_\u0080-\U0010ffff]\w*', Name.Function, '#pop'),
+            (ident, Name.Function, '#pop'),
             default('#pop'),
         ],
         'typename': [
@@ -190,12 +194,12 @@ class RustLexer(RegexLexer):
             (r"'", Operator, 'lifetime'),
             builtin_funcs_types,
             keyword_types,
-            (r'[a-zA-Z_\u0080-\U0010ffff]\w*', Name.Class, '#pop'),
+            (ident, Name.Class, '#pop'),
             default('#pop'),
         ],
         'lifetime': [
             (r"static|_", Name.Builtin),
-            (r"[a-zA-Z_\u0080-\U0010ffff]\w*", Name.Attribute),
+            (ident, Name.Attribute),
             default('#pop'),
         ],
         'number_lit': [

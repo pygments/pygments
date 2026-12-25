@@ -19,8 +19,11 @@ from pygments.lexers._julia_builtins import OPERATORS_LIST, DOTTED_OPERATORS_LIS
 __all__ = ['JuliaLexer', 'JuliaConsoleLexer']
 
 # see https://docs.julialang.org/en/v1/manual/variables/#Allowed-Variable-Names
-allowed_variable = \
-    '(?:[a-zA-Z_\u00A1-\U0010ffff][a-zA-Z_0-9!\u00A1-\U0010ffff]*)'
+# This is [a-zA-Z_\u00A1-\U0010ffff][a-zA-Z_0-9!\u00A1-\U0010ffff]*, written with
+# the characters that are not allowed, because a large range takes long to compile.
+allowed_variable = (
+    r'(?:[^\x00-\x40\x5b-\x5e\x60\x7b-\xa0]'
+    r'[^\x00-\x20\x22-\x2f\x3a-\x40\x5b-\x5e\x60\x7b-\xa0]*)')
 # see https://github.com/JuliaLang/julia/blob/master/src/flisp/julia_opsuffs.h
 operator_suffixes = r'[²³¹ʰʲʳʷʸˡˢˣᴬᴮᴰᴱᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᴿᵀᵁᵂᵃᵇᵈᵉᵍᵏᵐᵒᵖᵗᵘᵛᵝᵞᵟᵠᵡᵢᵣᵤᵥᵦᵧᵨᵩᵪᶜᶠᶥᶦᶫᶰᶸᶻᶿ′″‴‵‶‷⁗⁰ⁱ⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿ₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₒₓₕₖₗₘₙₚₛₜⱼⱽ]*'
 

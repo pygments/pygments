@@ -28,6 +28,9 @@ JS_IDENT_PART = ('(?:[$' + uni.combine('Lu', 'Ll', 'Lt', 'Lm', 'Lo', 'Nl',
                                        'Mn', 'Mc', 'Nd', 'Pc') +
                  '\u200c\u200d]|\\\\u[a-fA-F0-9]{4})')
 JS_IDENT = JS_IDENT_START + '(?:' + JS_IDENT_PART + ')*'
+# Takes every non-ASCII character for a part of a name.  This compiles in a
+# fraction of the time, so it is for rules that have more than a name in them.
+JS_IDENT_LOOSE = r'(?!\d)(?:[$a-zA-Z0-9_]|[^\x00-\x7f\s]|\\u[a-fA-F0-9]{4})+'
 JS_ESCAPE = r'\\(?:x[0-9a-fA-F]{2}|u(?:[0-9a-fA-F]{4}|\{[0-9a-fA-F]+\})|\r\n|.)'
 
 
@@ -190,14 +193,14 @@ class TypeScriptLexer(JavascriptLexer):
             (r'\b(module)(\s+)([\w?.$]+)(\s*)',
              bygroups(Keyword.Reserved, Whitespace, Name.Other, Whitespace), 'slashstartsregex'),
             # A variable initializer introduces a value, unlike "type T = {...}".
-            (r'(const|let|var)(\s+)(' + JS_IDENT + r')(\s*)(=)(\s*)(\{)',
+            (r'(const|let|var)(\s+)(' + JS_IDENT_LOOSE + r')(\s*)(=)(\s*)(\{)',
              bygroups(Keyword.Declaration, Whitespace, Name.Other, Whitespace,
                       Operator, Whitespace, Punctuation), ('object', 'object-key')),
             # Match stuff like: (function: return type)
             (r'([\w?.$]{1,100})(\s*)(:)(\s*)([\w?.$]+)',
              bygroups(Name.Other, Whitespace, Operator, Whitespace, Keyword.Type)),
             # Match stuff like: Decorators
-            (r'@' + JS_IDENT, Keyword.Declaration),
+            (r'@' + JS_IDENT_LOOSE, Keyword.Declaration),
             inherit,
             # private identifier
             (r'#[a-zA-Z_]\w*', Name),
@@ -206,7 +209,7 @@ class TypeScriptLexer(JavascriptLexer):
             include('commentsandwhitespace'),
             # Consume the key and colon before the type annotation rule can
             # take the value. Let the normal rules classify the expression.
-            (r'(' + JS_IDENT + r')(\s*)(:)', bygroups(Name.Other, Whitespace, Operator),
+            (r'(' + JS_IDENT_LOOSE + r')(\s*)(:)', bygroups(Name.Other, Whitespace, Operator),
              ('#pop', 'slashstartsregex')),
             default('#pop'),
         ],
