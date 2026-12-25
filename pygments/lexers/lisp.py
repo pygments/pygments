@@ -242,6 +242,8 @@ class SchemeLexer(RegexLexer):
 
             # A procedure definition introduces a nested parameter list.
             (r'(?<=\()define(?=\s)', Keyword, ('#pop', 'scheme-define')),
+            (r'(?<=\()let(?:\*|rec\*?)?(?=\s)', Keyword, ('#pop', 'scheme-let')),
+            (r'(?<=\()lambda(?=\s)', Keyword, ('#pop', 'scheme-lambda')),
 
             # Functions -- note that this also catches variables
             # defined in let/let*, but there is little that can
@@ -267,6 +269,37 @@ class SchemeLexer(RegexLexer):
             (r'(\()(\s*)(' + valid_name + r')',
              bygroups(Punctuation, Whitespace, Name.Function),
              ('#pop', 'value', 'scheme-root')),
+            default('#pop'),
+        ],
+        'scheme-let': [
+            (r'\s+', Whitespace),
+            (r';.*?$', Comment.Single),
+            (r'\(', Punctuation, ('#pop', 'scheme-bindings')),
+            (valid_name, Name.Function),  # named let
+            default('#pop'),
+        ],
+        'scheme-bindings': [
+            (r'\s+', Whitespace),
+            (r';.*?$', Comment.Single),
+            (r'(\()(\s*)(' + valid_name + r')',
+             bygroups(Punctuation, Whitespace, Name.Variable),
+             ('value', 'scheme-root')),
+            (r'\)', Punctuation, '#pop'),
+            default('#pop'),
+        ],
+        'scheme-lambda': [
+            (r'\s+', Whitespace),
+            (r';.*?$', Comment.Single),
+            (r'\(', Punctuation, ('#pop', 'scheme-parameters')),
+            (valid_name, Name.Variable, '#pop'),
+            default('#pop'),
+        ],
+        'scheme-parameters': [
+            (r'\s+', Whitespace),
+            (r';.*?$', Comment.Single),
+            (r'\)', Punctuation, '#pop'),
+            (r'\.', Operator),
+            (valid_name, Name.Variable),
             default('#pop'),
         ],
         'multiline-comment': [

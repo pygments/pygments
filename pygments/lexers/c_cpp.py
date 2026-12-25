@@ -417,6 +417,7 @@ class CppLexer(CFamilyLexer):
              bygroups(Punctuation, Punctuation, Name.Decorator), 'annotation'),
             # C++11 attributes [[...]]
             (r'\[\[(?=[^\[\]]*\]\])', Punctuation, 'attribute'),
+            (CFamilyLexer._ident + r'(?=\s*::)', Name.Namespace.Ref),
             inherit,
         ],
         'root': [
@@ -461,6 +462,8 @@ class CppLexer(CFamilyLexer):
         ],
         'keywords': [
             (r'(class|concept|typename)(\s+)', bygroups(Keyword, Whitespace), 'classname'),
+            (r'using(?=\s+(?:namespace\s+)?' + CFamilyLexer._ident + r'\s*::)',
+             Keyword, 'using-path'),
             (words((
                 'catch', 'const_cast', 'delete', 'dynamic_cast', 'explicit',
                 'export', 'friend', 'mutable', 'new', 'operator',
@@ -486,6 +489,14 @@ class CppLexer(CFamilyLexer):
             (r'inline\b', Keyword.Reserved),
             (CFamilyLexer._ident, Name.Namespace),
             include('statement')
+        ],
+        'using-path': [
+            include('whitespace'),
+            (r'namespace\b', Keyword),
+            (CFamilyLexer._ident, Name.Namespace),
+            (r'::', Punctuation),
+            (r';', Punctuation, '#pop'),
+            default('#pop'),
         ],
         'namespace-body': [
             (r'\}', Punctuation, '#pop'),

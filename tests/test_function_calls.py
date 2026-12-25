@@ -206,3 +206,26 @@ def test_scheme_variable_definition_and_builtin_calls():
     tokens = list(lex('(define value 1) (display value)', get_lexer_by_name('scheme')))
     assert (Name.Variable, 'value') in tokens
     assert (Name.Builtin, 'display') in tokens
+
+
+def test_scheme_let_bindings_and_lambda_parameters():
+    source = '(let loop ((x (f 1)) (g (lambda (y) y))) (loop x))'
+    tokens = list(lex(source, get_lexer_by_name('scheme')))
+    assert (Name.Function, 'loop') in tokens
+    assert (Name.Function.Call, 'loop') in tokens
+    assert (Name.Function.Call, 'f') in tokens
+    for name in ('x', 'g', 'y'):
+        assert (Name.Variable, name) in tokens
+        assert (Name.Function.Call, name) not in tokens
+
+
+def test_cpp_using_and_qualified_names():
+    source = ('using abc::def;\nusing namespace alpha::beta;\n'
+              'void f() { abc::def::run(); }\n')
+    tokens = list(lex(source, get_lexer_by_name('cpp')))
+    assert (Name.Namespace, 'abc') in tokens
+    assert (Name.Namespace, 'def') in tokens
+    assert (Name.Namespace, 'alpha') in tokens
+    assert (Name.Namespace, 'beta') in tokens
+    assert (Name.Namespace.Ref, 'abc') in tokens
+    assert (Name.Namespace.Ref, 'def') in tokens

@@ -373,7 +373,7 @@
 
 '//+------------------------------------------------------------------+\n' Comment.Single
 
-'CArray'      Name
+'CArray'      Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'CArray'      Name
@@ -427,7 +427,7 @@
 
 '//+------------------------------------------------------------------+\n' Comment.Single
 
-'CArray'      Name
+'CArray'      Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 '~'           Operator
@@ -453,7 +453,7 @@
 
 'bool'        Keyword.Type
 ' '           Text.Whitespace
-'CArray'      Name
+'CArray'      Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'Step'        Name
@@ -526,7 +526,7 @@
 
 'void'        Keyword.Type
 ' '           Text.Whitespace
-'CArray'      Name
+'CArray'      Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'Sort'        Name
@@ -609,7 +609,7 @@
 
 'bool'        Keyword.Type
 ' '           Text.Whitespace
-'CArray'      Name
+'CArray'      Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'Save'        Name
@@ -727,7 +727,7 @@
 
 'bool'        Keyword.Type
 ' '           Text.Whitespace
-'CArray'      Name
+'CArray'      Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'Load'        Name

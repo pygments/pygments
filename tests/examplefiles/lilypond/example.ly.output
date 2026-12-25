@@ -140,7 +140,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'repeated'    Name.Function.Call
+'repeated'    Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'make-list'   Name.Builtin.SchemeBuiltin
@@ -152,7 +152,7 @@
 ')'           Punctuation
 '\n          ' Text.Whitespace
 '('           Punctuation
-'copied'      Name.Function.Call
+'copied'      Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'map'         Name.Builtin.SchemeBuiltin

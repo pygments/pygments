@@ -900,7 +900,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'pair'        Name.Function.Call
+'pair'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'assoc'       Name.Builtin
@@ -949,7 +949,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'pair'        Name.Function.Call
+'pair'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'assoc'       Name.Builtin
@@ -1018,7 +1018,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'pair'        Name.Function.Call
+'pair'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'assoc'       Name.Builtin
@@ -1085,7 +1085,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'prop'        Name.Function.Call
+'prop'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'primitive-make-property' Name.Function.Call
@@ -1102,7 +1102,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'obj'         Name.Function.Call
+'obj'         Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
@@ -1118,7 +1118,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'obj'         Name.Function.Call
+'obj'         Name.Variable
 ' '           Text.Whitespace
 'val'         Name.Variable
 ')'           Punctuation
@@ -1206,7 +1206,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'sym'         Name.Function.Call
+'sym'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'symbol->string' Name.Builtin
@@ -1257,7 +1257,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'rem'         Name.Function.Call
+'rem'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'member'      Name.Builtin
@@ -1335,7 +1335,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'x'           Name.Function.Call
+'x'           Name.Variable
 ' '           Text.Whitespace
 'e'           Name.Variable
 ')'           Punctuation
@@ -1371,7 +1371,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'closure'     Name.Function.Call
+'closure'     Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'and'         Keyword
@@ -1509,7 +1509,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'s'           Name.Function.Call
+'s'           Name.Variable
 ' '           Text.Whitespace
 'p'           Name.Variable
 ')'           Punctuation
@@ -1631,7 +1631,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'printer-fn'  Name.Function.Call
+'printer-fn'  Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'and'         Keyword
@@ -1656,7 +1656,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'struct'      Name.Function.Call
+'struct'      Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'make-struct' Name.Function.Call
@@ -1680,7 +1680,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'f'           Name.Function.Call
+'f'           Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -1702,7 +1702,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'s'           Name.Function.Call
+'s'           Name.Variable
 ' '           Text.Whitespace
 'p'           Name.Variable
 ')'           Punctuation
@@ -1728,17 +1728,17 @@
 '('           Punctuation
 'let'         Keyword
 ' '           Text.Whitespace
-'loop'        Name.Variable
+'loop'        Name.Function
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'fields'      Name.Function.Call
+'fields'      Name.Variable
 ' '           Text.Whitespace
 'fields'      Name.Variable
 ')'           Punctuation
 '\n\t\t\t\t\t\t' Text.Whitespace
 '('           Punctuation
-'off'         Name.Function.Call
+'off'         Name.Variable
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
 ')'           Punctuation
@@ -1980,7 +1980,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'field-names' Name.Function.Call
+'field-names' Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'if'          Keyword
@@ -2013,8 +2013,7 @@
 '('           Punctuation
 'lambda'      Keyword
 ' '           Text.Whitespace
-','           Operator
-'field-names' Name.Variable
+',field-names' Name.Variable
 '\n\t\t   '   Text.Whitespace
 '('           Punctuation
 'make-struct' Name.Function.Call
@@ -2031,7 +2030,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'f'           Name.Function.Call
+'f'           Name.Variable
 ')'           Punctuation
 '\n\t\t\t\t\t\t ' Text.Whitespace
 '('           Punctuation
@@ -2079,7 +2078,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'obj'         Name.Function.Call
+'obj'         Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
@@ -2123,7 +2122,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'pos'         Name.Function.Call
+'pos'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'list-index'  Name.Builtin
@@ -2165,7 +2164,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'obj'         Name.Function.Call
+'obj'         Name.Variable
 ')'           Punctuation
 '\n\t\t   '   Text.Whitespace
 '('           Punctuation
@@ -2216,7 +2215,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'pos'         Name.Function.Call
+'pos'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'list-index'  Name.Builtin
@@ -2258,7 +2257,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'obj'         Name.Function.Call
+'obj'         Name.Variable
 ' '           Text.Whitespace
 'val'         Name.Variable
 ')'           Punctuation
@@ -2504,17 +2503,17 @@
 '('           Punctuation
 'let'         Keyword
 ' '           Text.Whitespace
-'loop'        Name.Variable
+'loop'        Name.Function
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'n'           Name.Function.Call
+'n'           Name.Variable
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
 ')'           Punctuation
 '\n\t     '   Text.Whitespace
 '('           Punctuation
-'l'           Name.Function.Call
+'l'           Name.Variable
 ' '           Text.Whitespace
 'l'           Name.Variable
 ')'           Punctuation
@@ -2611,11 +2610,11 @@
 '('           Punctuation
 'let'         Keyword
 ' '           Text.Whitespace
-'loop'        Name.Variable
+'loop'        Name.Function
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'answer'      Name.Function.Call
+'answer'      Name.Variable
 ' '           Text.Whitespace
 "'"           Operator
 '('           Punctuation
@@ -2623,7 +2622,7 @@
 ')'           Punctuation
 '\n\t     '   Text.Whitespace
 '('           Punctuation
-'n'           Name.Function.Call
+'n'           Name.Variable
 ' '           Text.Whitespace
 'n'           Name.Variable
 ')'           Punctuation
@@ -2713,17 +2712,17 @@
 '('           Punctuation
 'let'         Keyword
 ' '           Text.Whitespace
-'loop'        Name.Variable
+'loop'        Name.Function
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'result'      Name.Function.Call
+'result'      Name.Variable
 ' '           Text.Whitespace
 '#t'          Name.Constant
 ')'           Punctuation
 '\n\t     '   Text.Whitespace
 '('           Punctuation
-'l'           Name.Function.Call
+'l'           Name.Variable
 ' '           Text.Whitespace
 'lst'         Name.Variable
 ')'           Punctuation
@@ -2803,17 +2802,17 @@
 '('           Punctuation
 'let'         Keyword
 ' '           Text.Whitespace
-'loop'        Name.Variable
+'loop'        Name.Function
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'result'      Name.Function.Call
+'result'      Name.Variable
 ' '           Text.Whitespace
 '#f'          Name.Constant
 ')'           Punctuation
 '\n\t     '   Text.Whitespace
 '('           Punctuation
-'l'           Name.Function.Call
+'l'           Name.Variable
 ' '           Text.Whitespace
 'lst'         Name.Variable
 ')'           Punctuation
@@ -2918,7 +2917,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'str'         Name.Function.Call
+'str'         Name.Variable
 ')'           Punctuation
 '\n\t'        Text.Whitespace
 '('           Punctuation
@@ -2940,7 +2939,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'str'         Name.Function.Call
+'str'         Name.Variable
 ')'           Punctuation
 '\n\t'        Text.Whitespace
 '('           Punctuation
@@ -2948,7 +2947,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'port'        Name.Function.Call
+'port'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'catch'       Name.Builtin
@@ -3024,7 +3023,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'str'         Name.Function.Call
+'str'         Name.Variable
 ')'           Punctuation
 '\n\t'        Text.Whitespace
 '('           Punctuation
@@ -3048,7 +3047,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'str'         Name.Function.Call
+'str'         Name.Variable
 ')'           Punctuation
 '\n\t'        Text.Whitespace
 '('           Punctuation
@@ -3056,7 +3055,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'port'        Name.Function.Call
+'port'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'catch'       Name.Builtin
@@ -3138,7 +3137,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'sufl'        Name.Function.Call
+'sufl'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'string-length' Name.Builtin
@@ -3148,7 +3147,7 @@
 ')'           Punctuation
 '\n\t'        Text.Whitespace
 '('           Punctuation
-'sl'          Name.Function.Call
+'sl'          Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'string-length' Name.Builtin
@@ -3285,11 +3284,11 @@
 '('           Punctuation
 'let'         Keyword
 ' '           Text.Whitespace
-'loop'        Name.Variable
+'loop'        Name.Function
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'msg'         Name.Function.Call
+'msg'         Name.Variable
 ' '           Text.Whitespace
 '"'           Literal.String
 '~A'          Literal.String
@@ -3297,7 +3296,7 @@
 ')'           Punctuation
 '\n\t\t '     Text.Whitespace
 '('           Punctuation
-'rest'        Name.Function.Call
+'rest'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'cdr'         Name.Builtin
@@ -3395,7 +3394,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'default'     Name.Function.Call
+'default'     Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'symbol-property' Name.Builtin
@@ -4030,7 +4029,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'whence'      Name.Function.Call
+'whence'      Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'if'          Keyword
@@ -4146,7 +4145,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'revealed'    Name.Function.Call
+'revealed'    Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'port-revealed' Name.Builtin
@@ -4205,7 +4204,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'port'        Name.Function.Call
+'port'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'fdopen'      Name.Builtin
@@ -4390,11 +4389,11 @@
 '('           Punctuation
 'let'         Keyword
 ' '           Text.Whitespace
-'loop'        Name.Variable
+'loop'        Name.Function
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'rest-ports'  Name.Function.Call
+'rest-ports'  Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'fdes->ports' Name.Builtin
@@ -4419,7 +4418,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'result'      Name.Function.Call
+'result'      Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'fdopen'      Name.Builtin
@@ -4519,11 +4518,11 @@
 '('           Punctuation
 'let'         Keyword
 ' '           Text.Whitespace
-'loop'        Name.Variable
+'loop'        Name.Function
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'rest-ports'  Name.Function.Call
+'rest-ports'  Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'fdes->ports' Name.Builtin
@@ -4548,7 +4547,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'result'      Name.Function.Call
+'result'      Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'fdopen'      Name.Builtin
@@ -4758,14 +4757,14 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'tail'        Name.Function.Call
+'tail'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'let'         Keyword
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'len'         Name.Function.Call
+'len'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'string-length' Name.Builtin
@@ -4887,7 +4886,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'home'        Name.Function.Call
+'home'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'or'          Keyword
@@ -4925,7 +4924,7 @@
 ';; fallback for cygwin etc.' Comment.Single
 '\n\t '       Text.Whitespace
 '('           Punctuation
-'init-file'   Name.Function.Call
+'init-file'   Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'in-vicinity' Name.Builtin
@@ -5216,7 +5215,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'z1'          Name.Function.Call
+'z1'          Name.Variable
 ' '           Text.Whitespace
 'z2'          Name.Variable
 ')'           Punctuation
@@ -5356,7 +5355,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'x'           Name.Function.Call
+'x'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'real-part'   Name.Builtin
@@ -5366,7 +5365,7 @@
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'y'           Name.Function.Call
+'y'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'imag-part'   Name.Builtin
@@ -5445,7 +5444,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'x'           Name.Function.Call
+'x'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'real-part'   Name.Builtin
@@ -5455,7 +5454,7 @@
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'y'           Name.Function.Call
+'y'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'imag-part'   Name.Builtin
@@ -5534,7 +5533,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'x'           Name.Function.Call
+'x'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 '*'           Name.Builtin
@@ -5550,7 +5549,7 @@
 ')'           Punctuation
 '\n\t     '   Text.Whitespace
 '('           Punctuation
-'y'           Name.Function.Call
+'y'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 '*'           Name.Builtin
@@ -5566,7 +5565,7 @@
 ')'           Punctuation
 '\n\t     '   Text.Whitespace
 '('           Punctuation
-'w'           Name.Function.Call
+'w'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 '+'           Name.Builtin
@@ -5846,7 +5845,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'x'           Name.Function.Call
+'x'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'real-part'   Name.Builtin
@@ -5856,7 +5855,7 @@
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'y'           Name.Function.Call
+'y'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'imag-part'   Name.Builtin
@@ -5935,7 +5934,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'x'           Name.Function.Call
+'x'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'real-part'   Name.Builtin
@@ -5945,7 +5944,7 @@
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'y'           Name.Function.Call
+'y'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'imag-part'   Name.Builtin
@@ -6028,7 +6027,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'x'           Name.Function.Call
+'x'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 '*'           Name.Builtin
@@ -6044,7 +6043,7 @@
 ')'           Punctuation
 '\n\t     '   Text.Whitespace
 '('           Punctuation
-'y'           Name.Function.Call
+'y'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 '*'           Name.Builtin
@@ -6060,7 +6059,7 @@
 ')'           Punctuation
 '\n\t     '   Text.Whitespace
 '('           Punctuation
-'w'           Name.Function.Call
+'w'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 '+'           Name.Builtin
@@ -6389,7 +6388,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'c'           Name.Function.Call
+'c'           Name.Variable
 ' '           Text.Whitespace
 'port'        Name.Variable
 ')'           Punctuation
@@ -6432,7 +6431,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'c'           Name.Function.Call
+'c'           Name.Variable
 ' '           Text.Whitespace
 'port'        Name.Variable
 ')'           Punctuation
@@ -6600,7 +6599,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'kw-arg-pos'  Name.Function.Call
+'kw-arg-pos'  Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'or'          Keyword
@@ -6630,7 +6629,7 @@
 ')'           Punctuation
 '\n\t   '     Text.Whitespace
 '('           Punctuation
-'kw'          Name.Function.Call
+'kw'          Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'symbol->keyword' Name.Builtin
@@ -6652,7 +6651,7 @@
 ')'           Punctuation
 '\n\t   '     Text.Whitespace
 '('           Punctuation
-'kw-opt?'     Name.Function.Call
+'kw-opt?'     Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'member'      Name.Builtin
@@ -6664,7 +6663,7 @@
 ')'           Punctuation
 '\n\t   '     Text.Whitespace
 '('           Punctuation
-'kw-arg?'     Name.Function.Call
+'kw-arg?'     Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'member'      Name.Builtin
@@ -6676,7 +6675,7 @@
 ')'           Punctuation
 '\n\t   '     Text.Whitespace
 '('           Punctuation
-'arg'         Name.Function.Call
+'arg'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'or'          Keyword
@@ -6814,7 +6813,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'char'        Name.Function.Call
+'char'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'substring'   Name.Builtin
@@ -6832,7 +6831,7 @@
 ')'           Punctuation
 '\n\t   '     Text.Whitespace
 '('           Punctuation
-'kw'          Name.Function.Call
+'kw'          Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'symbol->keyword' Name.Builtin
@@ -6859,7 +6858,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'rest-car'    Name.Function.Call
+'rest-car'    Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'substring'   Name.Builtin
@@ -6885,7 +6884,7 @@
 ')'           Punctuation
 '\n\t       ' Text.Whitespace
 '('           Punctuation
-'new-argv'    Name.Function.Call
+'new-argv'    Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'if'          Keyword
@@ -6957,7 +6956,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'rest-car'    Name.Function.Call
+'rest-car'    Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'substring'   Name.Builtin
@@ -6983,7 +6982,7 @@
 ')'           Punctuation
 '\n\t       ' Text.Whitespace
 '('           Punctuation
-'arg'         Name.Function.Call
+'arg'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'if'          Keyword
@@ -7011,7 +7010,7 @@
 ')'           Punctuation
 '\n\t       ' Text.Whitespace
 '('           Punctuation
-'new-argv'    Name.Function.Call
+'new-argv'    Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'if'          Keyword
@@ -7093,11 +7092,11 @@
 '('           Punctuation
 'let'         Keyword
 ' '           Text.Whitespace
-'loop'        Name.Variable
+'loop'        Name.Function
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'argv'        Name.Function.Call
+'argv'        Name.Variable
 ' '           Text.Whitespace
 'argv'        Name.Variable
 ')'           Punctuation
@@ -7116,7 +7115,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'opt'         Name.Function.Call
+'opt'         Name.Variable
 ' '           Text.Whitespace
 'opt-arg'     Name.Variable
 ' '           Text.Whitespace
@@ -7162,7 +7161,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'kw'          Name.Function.Call
+'kw'          Name.Variable
 ')'           Punctuation
 '\n     '     Text.Whitespace
 '('           Punctuation
@@ -7197,13 +7196,13 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'opt-desc'    Name.Function.Call
+'opt-desc'    Name.Variable
 ' '           Text.Whitespace
 'kw'          Name.Variable
 ')'           Punctuation
 '\n\t\t'      Text.Whitespace
 '('           Punctuation
-'help'        Name.Function.Call
+'help'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'cadr'        Name.Builtin
@@ -7213,7 +7212,7 @@
 ')'           Punctuation
 '\n\t\t'      Text.Whitespace
 '('           Punctuation
-'opts'        Name.Function.Call
+'opts'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'car'         Name.Builtin
@@ -7223,7 +7222,7 @@
 ')'           Punctuation
 '\n\t\t'      Text.Whitespace
 '('           Punctuation
-'opts-proper' Name.Function.Call
+'opts-proper' Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'if'          Keyword
@@ -7249,7 +7248,7 @@
 ')'           Punctuation
 '\n\t\t'      Text.Whitespace
 '('           Punctuation
-'arg-name'    Name.Function.Call
+'arg-name'    Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'if'          Keyword
@@ -7288,7 +7287,7 @@
 ')'           Punctuation
 '\n\t\t'      Text.Whitespace
 '('           Punctuation
-'left-part'   Name.Function.Call
+'left-part'   Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'string-append' Name.Builtin
@@ -7309,7 +7308,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'x'           Name.Function.Call
+'x'           Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
@@ -7341,7 +7340,7 @@
 ')'           Punctuation
 '\n\t\t'      Text.Whitespace
 '('           Punctuation
-'middle-part' Name.Function.Call
+'middle-part' Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'if'          Keyword
@@ -7444,7 +7443,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'raw-usage'   Name.Function.Call
+'raw-usage'   Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'delq!'       Name.Builtin
@@ -7462,7 +7461,7 @@
 ')'           Punctuation
 '\n\t '       Text.Whitespace
 '('           Punctuation
-'usage-sans-specials' Name.Function.Call
+'usage-sans-specials' Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'map'         Name.Builtin
@@ -7471,7 +7470,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'x'           Name.Function.Call
+'x'           Name.Variable
 ')'           Punctuation
 '\n\t\t\t\t    ' Text.Whitespace
 '('           Punctuation
@@ -7534,7 +7533,7 @@
 ')'           Punctuation
 '\n\t '       Text.Whitespace
 '('           Punctuation
-'usage-desc'  Name.Function.Call
+'usage-desc'  Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'delq!'       Name.Builtin
@@ -7546,7 +7545,7 @@
 ')'           Punctuation
 '\n\t '       Text.Whitespace
 '('           Punctuation
-'kw-desc'     Name.Function.Call
+'kw-desc'     Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'map'         Name.Builtin
@@ -7558,7 +7557,7 @@
 ')'           Punctuation
 '\n\t '       Text.Whitespace
 '('           Punctuation
-'kw-opts'     Name.Function.Call
+'kw-opts'     Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'apply'       Name.Builtin
@@ -7572,7 +7571,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'x'           Name.Function.Call
+'x'           Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
@@ -7602,7 +7601,7 @@
 ')'           Punctuation
 '\n\t '       Text.Whitespace
 '('           Punctuation
-'kw-args'     Name.Function.Call
+'kw-args'     Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'apply'       Name.Builtin
@@ -7616,7 +7615,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'x'           Name.Function.Call
+'x'           Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
@@ -7646,7 +7645,7 @@
 ')'           Punctuation
 '\n\t '       Text.Whitespace
 '('           Punctuation
-'transmogrified-cases' Name.Function.Call
+'transmogrified-cases' Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'map'         Name.Builtin
@@ -7666,7 +7665,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'opts'        Name.Function.Call
+'opts'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'car'         Name.Builtin
@@ -7780,7 +7779,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'%display-usage' Name.Function.Call
+'%display-usage' Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'lambda'      Keyword
@@ -7801,17 +7800,17 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'%argv'       Name.Function.Call
+'%argv'       Name.Variable
 ')'           Punctuation
 '\n\t '       Text.Whitespace
 '('           Punctuation
 'let'         Keyword
 ' '           Text.Whitespace
-'%next-arg'   Name.Variable
+'%next-arg'   Name.Function
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'%argv'       Name.Function.Call
+'%argv'       Name.Variable
 ' '           Text.Whitespace
 '%argv'       Name.Variable
 ')'           Punctuation
@@ -7830,7 +7829,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'%opt'        Name.Function.Call
+'%opt'        Name.Variable
 ' '           Text.Whitespace
 '%arg'        Name.Variable
 ' '           Text.Whitespace
@@ -8005,7 +8004,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'name'        Name.Function.Call
+'name'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'module-name' Name.Builtin
@@ -8246,7 +8245,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'size'        Name.Function.Call
+'size'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'parse-arg'   Name.Function.Call
@@ -8258,7 +8257,7 @@
 ')'           Punctuation
 '\n\t    '    Text.Whitespace
 '('           Punctuation
-'uses'        Name.Function.Call
+'uses'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'parse-arg'   Name.Function.Call
@@ -8272,7 +8271,7 @@
 ')'           Punctuation
 '\n\t    '    Text.Whitespace
 '('           Punctuation
-'binder'      Name.Function.Call
+'binder'      Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'parse-arg'   Name.Function.Call
@@ -8379,7 +8378,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'module'      Name.Function.Call
+'module'      Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'module-constructor' Name.Builtin
@@ -8771,7 +8770,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'module'      Name.Function.Call
+'module'      Name.Variable
 ' '           Text.Whitespace
 'closure'     Name.Variable
 ')'           Punctuation
@@ -8898,7 +8897,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'id'          Name.Function.Call
+'id'          Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'module-observer-id' Name.Function.Call
@@ -8961,7 +8960,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'module'      Name.Function.Call
+'module'      Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'car'         Name.Builtin
@@ -8971,7 +8970,7 @@
 ')'           Punctuation
 '\n\t'        Text.Whitespace
 '('           Punctuation
-'id'          Name.Function.Call
+'id'          Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'cdr'         Name.Builtin
@@ -9042,7 +9041,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'proc'        Name.Function.Call
+'proc'        Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
@@ -9066,7 +9065,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'id'          Name.Function.Call
+'id'          Name.Variable
 ' '           Text.Whitespace
 'proc'        Name.Variable
 ' '           Text.Whitespace
@@ -9285,7 +9284,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'var'         Name.Function.Call
+'var'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'module-local-variable' Name.Builtin
@@ -9696,7 +9695,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'b'           Name.Function.Call
+'b'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'module-obarray-ref' Name.Builtin
@@ -9861,7 +9860,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'var'         Name.Function.Call
+'var'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'module-local-variable' Name.Builtin
@@ -9959,7 +9958,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'var'         Name.Function.Call
+'var'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'module-variable' Name.Builtin
@@ -10062,7 +10061,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'b'           Name.Function.Call
+'b'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'module-obarray-ref' Name.Builtin
@@ -10133,7 +10132,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'answer'      Name.Function.Call
+'answer'      Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'make-undefined-variable' Name.Builtin
@@ -10221,7 +10220,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'var'         Name.Function.Call
+'var'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'make-undefined-variable' Name.Builtin
@@ -10426,7 +10425,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'obarray'     Name.Function.Call
+'obarray'     Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'module-obarray' Name.Builtin
@@ -10482,7 +10481,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'bucket'      Name.Function.Call
+'bucket'      Name.Variable
 ')'           Punctuation
 '\n\t '       Text.Whitespace
 '('           Punctuation
@@ -10531,7 +10530,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'obarray'     Name.Function.Call
+'obarray'     Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'module-obarray' Name.Builtin
@@ -10541,7 +10540,7 @@
 ')'           Punctuation
 '\n\t '       Text.Whitespace
 '('           Punctuation
-'end'         Name.Function.Call
+'end'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'vector-length' Name.Builtin
@@ -10554,17 +10553,17 @@
 '('           Punctuation
 'let'         Keyword
 ' '           Text.Whitespace
-'loop'        Name.Variable
+'loop'        Name.Function
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'i'           Name.Function.Call
+'i'           Name.Variable
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
 ')'           Punctuation
 '\n\t       ' Text.Whitespace
 '('           Punctuation
-'answer'      Name.Function.Call
+'answer'      Name.Variable
 ' '           Text.Whitespace
 "'"           Operator
 '('           Punctuation
@@ -10606,7 +10605,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'bucket'      Name.Function.Call
+'bucket'      Name.Variable
 ')'           Punctuation
 '\n\t\t\t'    Text.Whitespace
 '('           Punctuation
@@ -10683,7 +10682,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'m'           Name.Function.Call
+'m'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'make-module' Name.Builtin
@@ -10729,7 +10728,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'m'           Name.Function.Call
+'m'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'make-module' Name.Builtin
@@ -10786,7 +10785,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'inner-module' Name.Function.Call
+'inner-module' Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'current-module' Name.Builtin
@@ -10794,7 +10793,7 @@
 ')'           Punctuation
 '\n\t'        Text.Whitespace
 '('           Punctuation
-'outer-module' Name.Function.Call
+'outer-module' Name.Variable
 ' '           Text.Whitespace
 '#f'          Name.Constant
 ')'           Punctuation
@@ -10903,7 +10902,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'oldname'     Name.Function.Call
+'oldname'     Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'and'         Keyword
@@ -11046,7 +11045,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'variable'    Name.Function.Call
+'variable'    Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'module-variable' Name.Builtin
@@ -11149,7 +11148,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'variable'    Name.Function.Call
+'variable'    Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'module-variable' Name.Builtin
@@ -11225,7 +11224,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'variable'    Name.Function.Call
+'variable'    Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'module-local-variable' Name.Builtin
@@ -11265,7 +11264,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'variable'    Name.Function.Call
+'variable'    Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'make-variable' Name.Builtin
@@ -11329,7 +11328,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'variable'    Name.Function.Call
+'variable'    Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'module-variable' Name.Builtin
@@ -11527,17 +11526,17 @@
 '('           Punctuation
 'let'         Keyword
 ' '           Text.Whitespace
-'loop'        Name.Variable
+'loop'        Name.Function
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'cur'         Name.Function.Call
+'cur'         Name.Variable
 ' '           Text.Whitespace
 'root'        Name.Variable
 ')'           Punctuation
 '\n\t     '   Text.Whitespace
 '('           Punctuation
-'elts'        Name.Function.Call
+'elts'        Name.Variable
 ' '           Text.Whitespace
 'names'       Name.Variable
 ')'           Punctuation
@@ -11618,17 +11617,17 @@
 '('           Punctuation
 'let'         Keyword
 ' '           Text.Whitespace
-'loop'        Name.Variable
+'loop'        Name.Function
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'cur'         Name.Function.Call
+'cur'         Name.Variable
 ' '           Text.Whitespace
 'root'        Name.Variable
 ')'           Punctuation
 '\n\t     '   Text.Whitespace
 '('           Punctuation
-'elts'        Name.Function.Call
+'elts'        Name.Variable
 ' '           Text.Whitespace
 'names'       Name.Variable
 ')'           Punctuation
@@ -11703,17 +11702,17 @@
 '('           Punctuation
 'let'         Keyword
 ' '           Text.Whitespace
-'loop'        Name.Variable
+'loop'        Name.Function
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'cur'         Name.Function.Call
+'cur'         Name.Variable
 ' '           Text.Whitespace
 'root'        Name.Variable
 ')'           Punctuation
 '\n\t     '   Text.Whitespace
 '('           Punctuation
-'elts'        Name.Function.Call
+'elts'        Name.Variable
 ' '           Text.Whitespace
 'names'       Name.Variable
 ')'           Punctuation
@@ -11786,17 +11785,17 @@
 '('           Punctuation
 'let'         Keyword
 ' '           Text.Whitespace
-'loop'        Name.Variable
+'loop'        Name.Function
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'cur'         Name.Function.Call
+'cur'         Name.Variable
 ' '           Text.Whitespace
 'root'        Name.Variable
 ')'           Punctuation
 '\n\t     '   Text.Whitespace
 '('           Punctuation
-'elts'        Name.Function.Call
+'elts'        Name.Variable
 ' '           Text.Whitespace
 'names'       Name.Variable
 ')'           Punctuation

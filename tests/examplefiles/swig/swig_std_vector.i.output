@@ -347,7 +347,7 @@
 '('           Punctuation
 'SWIG_Traits_frag' Name
 '('           Punctuation
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -406,7 +406,7 @@
 ' '           Text.Whitespace
 'traits'      Name.Class
 '<'           Operator
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -493,7 +493,7 @@
 'SWIG_TYPECHECK_VECTOR' Name
 ','           Punctuation
 ' '           Text.Whitespace
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -520,7 +520,7 @@
 '    '        Text.Whitespace
 '%swig_vector_methods' Name.Function
 '('           Punctuation
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -700,7 +700,7 @@
 '('           Punctuation
 'SWIG_Traits_frag' Name
 '('           Punctuation
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -760,7 +760,7 @@
 ' '           Text.Whitespace
 'traits'      Name.Class
 '<'           Operator
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -848,7 +848,7 @@
 'SWIG_TYPECHECK_VECTOR' Name
 ','           Punctuation
 ' '           Text.Whitespace
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -876,7 +876,7 @@
 '    '        Text.Whitespace
 '%swig_vector_methods_val' Name.Function
 '('           Punctuation
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -1059,7 +1059,7 @@
 '('           Punctuation
 'SWIG_Traits_frag' Name
 '('           Punctuation
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -1121,7 +1121,7 @@
 ' '           Text.Whitespace
 'traits'      Name.Class
 '<'           Operator
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -1211,7 +1211,7 @@
 'SWIG_TYPECHECK_VECTOR' Name
 ','           Punctuation
 ' '           Text.Whitespace
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -1241,7 +1241,7 @@
 '    '        Text.Whitespace
 '%swig_vector_methods_val' Name.Function
 '('           Punctuation
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -1415,7 +1415,7 @@
 '('           Punctuation
 'SWIG_Traits_frag' Name
 '('           Punctuation
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -1474,7 +1474,7 @@
 ' '           Text.Whitespace
 'traits'      Name.Class
 '<'           Operator
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -1549,7 +1549,7 @@
 'SWIG_TYPECHECK_VECTOR' Name
 ','           Punctuation
 ' '           Text.Whitespace
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -1578,7 +1578,7 @@
 '    '        Text.Whitespace
 '%swig_vector_methods_val' Name.Function
 '('           Punctuation
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name

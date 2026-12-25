@@ -1793,10 +1793,10 @@
 '\n'          Text.Whitespace
 
 '\t'          Text.Whitespace
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
-'ios'         Name
+'ios'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'sync_with_stdio' Name
@@ -2020,10 +2020,10 @@
 '\n'          Text.Whitespace
 
 '\t'          Text.Whitespace
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
-'ios'         Name
+'ios'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'sync_with_stdio' Name
