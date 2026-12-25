@@ -306,10 +306,14 @@
 '**the next _word_ should have been italics**' Generic.Strong
 '\n'          Text.Whitespace
 
-'\n> '        Keyword
+'\n'          Text.Whitespace
+
+'> '          Keyword
 'this is a quote\n' Generic.Emph
 
-'\n> '        Keyword
+'\n'          Text.Whitespace
+
+'> '          Keyword
 'this is a multiline\n' Generic.Emph
 
 '> '          Keyword
@@ -382,7 +386,9 @@
 'http://example.com/' Name.Attribute
 '\n'          Text.Whitespace
 
-'\n```\n  * this is just unformated\n      __text__\n```\n' Literal.String.Backtick
+'\n'          Text.Whitespace
+
+'```\n  * this is just unformated\n      __text__\n```\n' Literal.String.Backtick
 
 '\n'          Text.Whitespace
 
@@ -393,7 +399,9 @@
 'text'        Text
 '\n'          Text.Whitespace
 
-'\n```'       Literal.String.Backtick
+'\n'          Text.Whitespace
+
+'```'         Literal.String.Backtick
 'python'      Literal.String.Backtick
 '\n'          Text.Whitespace
 

@@ -139,7 +139,7 @@ class SchemeLexer(RegexLexer):
               )
             '''
 
-        naninf = r'(nan.0|inf.0)'
+        naninf = r'(nan\.0|inf\.0)'
 
         real = rf'''
           (
@@ -230,10 +230,10 @@ class SchemeLexer(RegexLexer):
             (r"#\\([()/'\"._!§$%& ?=+-]|[a-zA-Z0-9]+)", String.Char, "#pop"),
 
             # constants
-            (r'(#t|#f)', Name.Constant, '#pop'),
+            (r'#t|#f', Name.Constant, '#pop'),
 
             # special operators
-            (r"('|#|`|,@|,|\.)", Operator),
+            (r"'|#|`|,@|,|\.", Operator),
 
             # first variable in a quoted string like
             # '(this is syntactic sugar)
@@ -308,8 +308,12 @@ class CommonLispLexer(RegexLexer):
     # couple of useful regexes
 
     # characters that are not macro-characters and can be used to begin a symbol
-    nonmacro = r'\\.|[\w!$%&*+-/<=>?@\[\]^{}~]'
-    constituent = nonmacro + '|[#.:]'
+    nonmacro_chars = r'\w!$%&*+-/<=>?@\[\]^{}~'
+    nonmacro = r'\\.|[' + nonmacro_chars + r']'
+    # Symbols may continue with the same characters plus '#' and ':' ('.' is
+    # already in the `+-/` range).  A single character class gives every
+    # character exactly one way to match, which keeps the repetition linear.
+    constituent = r'\\.|[#:' + nonmacro_chars + r']'
     terminated = r'(?=[ "()\'\n,;`])'  # whitespace or terminating macro characters
 
     # symbol token, reverse-engineered from hyperspec
@@ -454,7 +458,7 @@ class CommonLispLexer(RegexLexer):
             (r'#[+-]', Operator),
 
             # special operators that should have been parsed already
-            (r'(,@|,|\.)', Operator),
+            (r',@|,|\.', Operator),
 
             # special constants
             (r'(t|nil)' + terminated, Name.Constant),
@@ -575,13 +579,13 @@ class HyLexer(RegexLexer):
             (valid_name, Name.Variable),
 
             # Hy accepts vector notation
-            (r'(\[|\])', Punctuation),
+            (r'[\[\]]', Punctuation),
 
             # Hy accepts map notation
-            (r'(\{|\})', Punctuation),
+            (r'[{}]', Punctuation),
 
             # the famous parentheses!
-            (r'(\(|\))', Punctuation),
+            (r'[()]', Punctuation),
 
         ],
         'py-keywords': PythonLexer.tokens['keywords'],
@@ -1603,7 +1607,7 @@ class NewLispLexer(RegexLexer):
     )
 
     # valid names
-    valid_name = r'([\w!$%&*+.,/<=>?@^~|-])+|(\[.*?\])+'
+    valid_name = r'([\w!$%&*+.,/<=>?@^~|-])+|(\[[^\]\n]{0,256}\])+'
 
     tokens = {
         'root': [
@@ -1640,7 +1644,7 @@ class NewLispLexer(RegexLexer):
             (valid_name, String.Symbol),
 
             # parentheses
-            (r'(\(|\))', Punctuation),
+            (r'[()]', Punctuation),
         ],
 
         # braced strings...
@@ -1674,8 +1678,12 @@ class EmacsLispLexer(RegexLexer):
     # couple of useful regexes
 
     # characters that are not macro-characters and can be used to begin a symbol
-    nonmacro = r'\\.|[\w!$%&*+-/<=>?@^{}~|]'
-    constituent = nonmacro + '|[#.:]'
+    nonmacro_chars = r'\w!$%&*+-/<=>?@^{}~|'
+    nonmacro = r'\\.|[' + nonmacro_chars + r']'
+    # Symbols may continue with the same characters plus '#' and ':' ('.' is
+    # already in the `+-/` range).  A single character class gives every
+    # character exactly one way to match, which keeps the repetition linear.
+    constituent = r'\\.|[#:' + nonmacro_chars + r']'
     terminated = r'(?=[ "()\]\'\n,;`])'  # whitespace or terminating macro characters
 
     # symbol token, reverse-engineered from hyperspec
@@ -1845,7 +1853,7 @@ class EmacsLispLexer(RegexLexer):
         'file-name-completion', 'file-name-directory',
         'file-name-nondirectory', 'file-newer-than-file-p', 'file-readable-p',
         'file-regular-p', 'file-selinux-context', 'file-symlink-p',
-        'file-system-info', 'file-system-info', 'file-writable-p',
+        'file-system-info', 'file-writable-p',
         'fillarray', 'find-charset-region', 'find-charset-string',
         'find-coding-systems-region-internal', 'find-composition-internal',
         'find-file-name-handler', 'find-font', 'find-operation-coding-system',
@@ -1946,7 +1954,7 @@ class EmacsLispLexer(RegexLexer):
         'match-end', 'matching-paren', 'max', 'max-char', 'md5', 'member',
         'memory-info', 'memory-limit', 'memory-use-counts', 'memq', 'memql',
         'menu-bar-menu-at-x-y', 'menu-or-popup-active-p',
-        'menu-or-popup-active-p', 'merge-face-attribute', 'message',
+        'merge-face-attribute', 'message',
         'message-box', 'message-or-box', 'min',
         'minibuffer-completion-contents', 'minibuffer-contents',
         'minibuffer-contents-no-properties', 'minibuffer-depth',
@@ -2148,35 +2156,24 @@ class EmacsLispLexer(RegexLexer):
         'window-total-width', 'window-use-time', 'window-valid-p',
         'window-vscroll', 'windowp', 'write-char', 'write-region',
         'x-backspace-delete-keys-p', 'x-change-window-property',
-        'x-change-window-property', 'x-close-connection',
-        'x-close-connection', 'x-create-frame', 'x-create-frame',
-        'x-delete-window-property', 'x-delete-window-property',
+        'x-close-connection', 'x-create-frame', 'x-delete-window-property',
         'x-disown-selection-internal', 'x-display-backing-store',
-        'x-display-backing-store', 'x-display-color-cells',
-        'x-display-color-cells', 'x-display-grayscale-p',
-        'x-display-grayscale-p', 'x-display-list', 'x-display-list',
-        'x-display-mm-height', 'x-display-mm-height', 'x-display-mm-width',
-        'x-display-mm-width', 'x-display-monitor-attributes-list',
-        'x-display-pixel-height', 'x-display-pixel-height',
-        'x-display-pixel-width', 'x-display-pixel-width', 'x-display-planes',
-        'x-display-planes', 'x-display-save-under', 'x-display-save-under',
-        'x-display-screens', 'x-display-screens', 'x-display-visual-class',
-        'x-display-visual-class', 'x-family-fonts', 'x-file-dialog',
-        'x-file-dialog', 'x-file-dialog', 'x-focus-frame', 'x-frame-geometry',
-        'x-frame-geometry', 'x-get-atom-name', 'x-get-resource',
-        'x-get-selection-internal', 'x-hide-tip', 'x-hide-tip',
-        'x-list-fonts', 'x-load-color-file', 'x-menu-bar-open-internal',
-        'x-menu-bar-open-internal', 'x-open-connection', 'x-open-connection',
+        'x-display-color-cells', 'x-display-grayscale-p', 'x-display-list',
+        'x-display-mm-height', 'x-display-mm-width',
+        'x-display-monitor-attributes-list', 'x-display-pixel-height',
+        'x-display-pixel-width', 'x-display-planes', 'x-display-save-under',
+        'x-display-screens', 'x-display-visual-class', 'x-family-fonts',
+        'x-file-dialog', 'x-focus-frame', 'x-frame-geometry',
+        'x-get-atom-name', 'x-get-resource', 'x-get-selection-internal',
+        'x-hide-tip', 'x-list-fonts', 'x-load-color-file',
+        'x-menu-bar-open-internal', 'x-open-connection',
         'x-own-selection-internal', 'x-parse-geometry', 'x-popup-dialog',
         'x-popup-menu', 'x-register-dnd-atom', 'x-select-font',
-        'x-select-font', 'x-selection-exists-p', 'x-selection-owner-p',
+        'x-selection-exists-p', 'x-selection-owner-p',
         'x-send-client-message', 'x-server-max-request-size',
-        'x-server-max-request-size', 'x-server-vendor', 'x-server-vendor',
-        'x-server-version', 'x-server-version', 'x-show-tip', 'x-show-tip',
-        'x-synchronize', 'x-synchronize', 'x-uses-old-gtk-dialog',
-        'x-window-property', 'x-window-property', 'x-wm-set-size-hint',
-        'xw-color-defined-p', 'xw-color-defined-p', 'xw-color-values',
-        'xw-color-values', 'xw-display-color-p', 'xw-display-color-p',
+        'x-server-vendor', 'x-server-version', 'x-show-tip', 'x-synchronize',
+        'x-uses-old-gtk-dialog', 'x-window-property', 'x-wm-set-size-hint',
+        'xw-color-defined-p', 'xw-color-values', 'xw-display-color-p',
         'yes-or-no-p', 'zlib-available-p', 'zlib-decompress-region',
         'forward-point',
     }
@@ -2249,7 +2246,7 @@ class EmacsLispLexer(RegexLexer):
              terminated, Number.Float),
 
             # vectors
-            (r'\[|\]', Punctuation),
+            (r'[\[\]]', Punctuation),
 
             # uninterned symbol
             (r'#:' + symbol, String.Symbol),
@@ -2277,7 +2274,7 @@ class EmacsLispLexer(RegexLexer):
             (r'#\d+#', Operator),
 
             # special operators that should have been parsed already
-            (r'(,@|,|\.|:)', Operator),
+            (r',@|,|\.|:', Operator),
 
             # special constants
             (r'(t|nil)' + terminated, Name.Constant),
@@ -2368,6 +2365,7 @@ class ShenLexer(RegexLexer):
             (r'"', String, '#pop'),
             (r'c#\d{1,3};', String.Escape),
             (r'~[ARS%]', String.Interpol),
+            (r'[^"c~]+', String),
             (r'(?s).', String),
         ],
 
@@ -2377,15 +2375,15 @@ class ShenLexer(RegexLexer):
             (r'\s+', Whitespace),
             (r'_{5,}', Punctuation),
             (r'={5,}', Punctuation),
-            (r'(;|:=|\||--?>|<--?)', Punctuation),
-            (r'(:-|:|\{|\})', Literal),
+            (r';|:=|\||--?>|<--?', Punctuation),
+            (r':-|:|\{|\}', Literal),
             (r'[+-]*\d*\.\d+(e[+-]?\d+)?', Number.Float),
             (r'[+-]*\d+', Number.Integer),
             (r'"', String, 'string'),
             (variable, Name.Variable),
-            (r'(true|false|<>|\[\])', Keyword.Pseudo),
+            (r'true|false|<>|\[\]', Keyword.Pseudo),
             (symbol_name, Literal),
-            (r'(\[|\]|\(|\))', Punctuation),
+            (r'[\[\]()]', Punctuation),
         ],
     }
 
@@ -2516,10 +2514,10 @@ class CPSALexer(RegexLexer):
             (r"#\\([()/'\"._!§$%& ?=+-]|[a-zA-Z0-9]+)", String.Char),
 
             # constants
-            (r'(#t|#f)', Name.Constant),
+            (r'#t|#f', Name.Constant),
 
             # special operators
-            (r"('|#|`|,@|,|\.)", Operator),
+            (r"'|#|`|,@|,|\.", Operator),
 
             # highlight the keywords
             (words(_keywords, suffix=r'\b'), Keyword),
@@ -2538,8 +2536,8 @@ class CPSALexer(RegexLexer):
             (valid_name, Name.Variable),
 
             # the famous parentheses!
-            (r'(\(|\))', Punctuation),
-            (r'(\[|\])', Punctuation),
+            (r'[()]', Punctuation),
+            (r'[\[\]]', Punctuation),
         ],
     }
 
@@ -2694,7 +2692,7 @@ class XtlangLexer(RegexLexer):
             (r"#\\([()/'\"._!§$%& ?=+-]|[a-zA-Z0-9]+)", String.Char),
 
             # special operators
-            (r"('|#|`|,@|,|\.)", Operator),
+            (r"'|#|`|,@|,|\.", Operator),
 
             # keywords
             (words(scheme_keywords, prefix=r'(?<=\()'), Keyword),
@@ -2726,7 +2724,7 @@ class XtlangLexer(RegexLexer):
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
 
             # true/false constants
-            (r'(#t|#f)', Name.Constant),
+            (r'#t|#f', Name.Constant),
 
             # keywords
             (words(common_keywords, prefix=r'(?<=\()'), Keyword),
@@ -2735,7 +2733,7 @@ class XtlangLexer(RegexLexer):
             (words(common_functions, prefix=r'(?<=\()'), Name.Function),
 
             # the famous parentheses!
-            (r'(\(|\))', Punctuation),
+            (r'[()]', Punctuation),
         ],
         'root': [
             # go into xtlang mode
@@ -2804,7 +2802,7 @@ class FennelLexer(RegexLexer):
 
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
 
-            (r'(true|false|nil)', Name.Constant),
+            (r'true|false|nil', Name.Constant),
 
             # these are technically strings, but it's worth visually
             # distinguishing them because their intent is different
@@ -2823,9 +2821,9 @@ class FennelLexer(RegexLexer):
             (valid_name, Name.Variable),
 
             # all your normal paired delimiters for your programming enjoyment
-            (r'(\(|\))', Punctuation),
-            (r'(\[|\])', Punctuation),
-            (r'(\{|\})', Punctuation),
+            (r'[()]', Punctuation),
+            (r'[\[\]]', Punctuation),
+            (r'[{}]', Punctuation),
 
             # the # symbol is shorthand for a lambda function
             (r'#', Punctuation),
@@ -3106,7 +3104,10 @@ class JanetLexer(RegexLexer):
             #
             #   non-empty content enclosed by a pair of n-backticks
             #   with optional leading @
-            (r'@?(`+)([\s\S])+?\1', String),
+            (r'@?(`+)(?!`)([\s\S])+?\1', String),
+            # an unclosed run of backticks is taken at once, since the rule
+            # above scans the rest of the text for each of them
+            (r'@?`+', Error),
 
             # things that hang out on front
             #
@@ -3121,7 +3122,7 @@ class JanetLexer(RegexLexer):
             (r'@?[(\[{]|[)\]}]', Punctuation),
 
             # constants
-            (words(constants, suffix=_token_end), Keyword.Constants),
+            (words(constants, suffix=_token_end), Keyword.Constant),
 
             # keywords
             (rf'(:({_rest_char})+|:)', Name.Constant),

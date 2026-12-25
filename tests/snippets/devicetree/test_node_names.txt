@@ -1,0 +1,103 @@
+---input---
+/ {
+	cpu@0x1f { };
+	deadbeef@a,b { reg = <1>; };
+	feed { };
+	abcdef,
+	a, a, a, a, a, a, a, a, a, a, a, a, b
+};
+
+---tokens---
+'/'           Name.Function
+' '           Comment.Multiline
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'\t'          Text.Whitespace
+'cpu'         Name.Function
+'@'           Operator
+'0x1f'        Literal.Number.Integer
+' '           Comment.Multiline
+'{'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'\t'          Text.Whitespace
+'deadbeef'    Name.Function
+'@'           Operator
+'a,b'         Literal.Number.Integer
+' '           Comment.Multiline
+'{'           Punctuation
+' '           Text.Whitespace
+'reg'         Keyword.Reserved
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'<'           Operator
+'1'           Literal.Number.Integer
+'>'           Operator
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'\t'          Text.Whitespace
+'feed'        Name.Function
+' '           Comment.Multiline
+'{'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'\t'          Text.Whitespace
+'abcdef'      Name.Attribute
+','           Punctuation
+'\n'          Text.Whitespace
+
+'\t'          Text.Whitespace
+'a'           Name.Attribute
+','           Punctuation
+' '           Text.Whitespace
+'a'           Name.Attribute
+','           Punctuation
+' '           Text.Whitespace
+'a'           Name.Attribute
+','           Punctuation
+' '           Text.Whitespace
+'a'           Name.Attribute
+','           Punctuation
+' '           Text.Whitespace
+'a'           Name.Attribute
+','           Punctuation
+' '           Text.Whitespace
+'a'           Name.Attribute
+','           Punctuation
+' '           Text.Whitespace
+'a'           Name.Attribute
+','           Punctuation
+' '           Text.Whitespace
+'a'           Name.Attribute
+','           Punctuation
+' '           Text.Whitespace
+'a'           Name.Attribute
+','           Punctuation
+' '           Text.Whitespace
+'a'           Name.Attribute
+','           Punctuation
+' '           Text.Whitespace
+'a'           Name.Attribute
+','           Punctuation
+' '           Text.Whitespace
+'a'           Name.Attribute
+','           Punctuation
+' '           Text.Whitespace
+'b'           Name.Attribute
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace

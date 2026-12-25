@@ -115,7 +115,7 @@ class JuliaLexer(RegexLexer):
             (r'(where)(\s+)(' + allowed_variable + ')',
                 bygroups(Keyword, Whitespace, Keyword.Type)),
             # - curly expressions in general
-            (r'(\{)', Punctuation, 'curly'),
+            (r'\{', Punctuation, 'curly'),
             # - names as part of type declaration
             (r'(abstract|primitive)([ \t]+)(type\b)([\s()]+)(' +
                 allowed_variable + r')',
@@ -153,7 +153,7 @@ class JuliaLexer(RegexLexer):
         ],
 
         "blockcomment": [
-            (r'[^=#]', Comment.Multiline),
+            (r'[^=#]+', Comment.Multiline),
             (r'#=', Comment.Multiline, '#push'),
             (r'=#', Comment.Multiline, '#pop'),
             (r'[=#]', Comment.Multiline),
@@ -193,7 +193,7 @@ class JuliaLexer(RegexLexer):
             (r'(")(' + allowed_variable + r'|\d+)?',
              bygroups(String, String.Affix), '#pop'),
             # FIXME: This escape pattern is not perfect.
-            (r'\\([\\"\'$nrbtfav]|(x|u|U)[a-fA-F0-9]+|\d+)', String.Escape),
+            (r'\\([\\"\'$nrbtfav]|[xuU][a-fA-F0-9]+|\d+)', String.Escape),
             include('interp'),
             # @printf and @sprintf formats
             (r'%[-#0 +]*([0-9]+|[*])?(\.([0-9]+|[*]))?[hlL]?[E-GXc-giorsux%]',
@@ -204,7 +204,7 @@ class JuliaLexer(RegexLexer):
         'tqstring': [
             (r'(""")(' + allowed_variable + r'|\d+)?',
              bygroups(String, String.Affix), '#pop'),
-            (r'\\([\\"\'$nrbtfav]|(x|u|U)[a-fA-F0-9]+|\d+)', String.Escape),
+            (r'\\([\\"\'$nrbtfav]|[xuU][a-fA-F0-9]+|\d+)', String.Escape),
             include('interp'),
             (r'[^"$%\\]+', String),
             (r'.', String),

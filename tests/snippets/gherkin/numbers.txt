@@ -1,0 +1,51 @@
+---input---
+When I enter 4589
+Then I see "4589" and <total>
+Given 1.25 and 2e3
+
+---tokens---
+'When '       Keyword
+'I'           Name.Function
+' '           Name.Function
+'e'           Name.Function
+'n'           Name.Function
+'t'           Name.Function
+'e'           Name.Function
+'r'           Name.Function
+' '           Name.Function
+'4589'        Literal.Number
+''            Keyword
+'\n'          Name.Function
+
+'Then '       Keyword
+'I'           Name.Function
+' '           Name.Function
+'s'           Name.Function
+'e'           Name.Function
+'e'           Name.Function
+' '           Name.Function
+'"'           Name.Function
+'4'           Literal.String
+'5'           Literal.String
+'8'           Literal.String
+'9'           Literal.String
+'"'           Name.Function
+' '           Name.Function
+'a'           Name.Function
+'n'           Name.Function
+'d'           Name.Function
+' '           Name.Function
+'<total>'     Name.Variable
+''            Keyword
+'\n'          Name.Function
+
+'Given '      Keyword
+'1.25'        Literal.Number
+' '           Name.Function
+'a'           Name.Function
+'n'           Name.Function
+'d'           Name.Function
+' '           Name.Function
+'2e3'         Literal.Number
+''            Keyword
+'\n'          Name.Function

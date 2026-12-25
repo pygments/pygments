@@ -12,7 +12,7 @@ import re
 
 from pygments.lexer import RegexLexer, include, words, default
 from pygments.token import Comment, Keyword, Name, Number, Operator, \
-    String, Generic, Punctuation, Whitespace, Escape
+    String, Generic, Punctuation, Whitespace
 
 __all__ = ['apdlexer']
 
@@ -563,7 +563,7 @@ class apdlexer(RegexLexer):
         ],
         'non-keyword': [
             (r'!.*\n', Comment, '#pop'),
-            (r'%.*?%', Escape),
+            (r'%.*?%', String.Interpol),
             include('strings'),
             include('nums'),
             (words((elafunf+elafung), suffix=r'\b'), Name.Builtin),
@@ -576,18 +576,18 @@ class apdlexer(RegexLexer):
         ],
         'core': [
             # Operators
-            (r'(\*\*|\*|\+|-|\/|<|>|<=|>=|==|\/=|=|\(|\))', Operator),
+            (r'\*\*|\*|\+|-|/|<|>|<=|>=|==|/=|=|\(|\)', Operator),
             (r'/EOF', Generic.Emph),
             (r'[\.(),:&;]', Punctuation),
         ],
         'strings': [
-            (r'(?s)"(\\\\|\\[0-7]+|\\.|[^"\\])*"', String.Double),
-            (r"(?s)'(\\\\|\\[0-7]+|\\.|[^'\\])*'", String.Single),
+            (r'(?s)"(\\.|[^"\\])*"', String.Double),
+            (r"(?s)'(\\.|[^'\\])*'", String.Single),
             (r'[$%]', String.Symbol),
         ],
         'nums': [
             (r'[+-]?\d*\.\d+([efEF][-+]?\d+)?', Number.Float), # with dot
-            (r'([+-]?\d+([efEF][-+]?\d+))', Number.Float), # With scientific notation
+            (r'[+-]?\d+([efEF][-+]?\d+)', Number.Float), # With scientific notation
             (r'\b\d+(?![.ef])', Number.Integer), # integer simple
         ]
     }

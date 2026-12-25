@@ -65,9 +65,11 @@ class NixLexer(RegexLexer):
             (r'-?[0-9]+', Number.Integer),
 
             # paths
-            (r'[\w.+-]*(\/[\w.+-]+)+', Literal),
-            (r'~(\/[\w.+-]+)+', Literal),
-            (r'\<[\w.+-]+(\/[\w.+-]+)*\>', Literal),
+            # the part before the first slash is bounded, since the rule is
+            # tried again from each position of a long word
+            (r'[\w.+-]{0,100}(/[\w.+-]+)+', Literal),
+            (r'~(/[\w.+-]+)+', Literal),
+            (r'<[\w.+-]+(/[\w.+-]+)*>', Literal),
 
             # operators
             ('({})'.format('|'.join(re.escape(entry) for entry in operators)),
@@ -79,14 +81,16 @@ class NixLexer(RegexLexer):
             (r'\{', Punctuation, 'block'),
 
             # punctuations
-            ('({})'.format('|'.join(re.escape(entry) for entry in punctuations)), Punctuation),
+            ('[{}]'.format(re.escape(''.join(punctuations))), Punctuation),
 
             # strings
             (r'"', String.Double, 'doublequote'),
             (r"''", String.Multiline, 'multiline'),
 
             # urls
-            (r'[a-zA-Z][a-zA-Z0-9\+\-\.]*\:[\w%/?:@&=+$,\\.!~*\'-]+', Literal),
+            # the scheme is bounded, since the rule is tried again from each
+            # position of a long word
+            (r'[a-zA-Z][a-zA-Z0-9\+\-\.]{0,100}:[\w%/?:@&=+$,\\.!~*\'-]+', Literal),
 
             # names of variables
             (r'[\w-]+(?=\s*=)', String.Symbol),
@@ -110,7 +114,7 @@ class NixLexer(RegexLexer):
             (r"\$(?=')", String.Multiline),
         ],
         'doublequote': [
-            (r'\\(\\|"|\$|n)', String.Escape),
+            (r'\\[\\"$n]', String.Escape),
             (r'"', String.Double, '#pop'),
             (r'\$\{', String.Interpol, 'antiquote'),
             (r'[^"\\\$]+', String.Double),

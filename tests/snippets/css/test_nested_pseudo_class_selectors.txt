@@ -1,0 +1,76 @@
+---input---
+@media print {
+  a:not(.btn) {
+    color: red;
+  }
+}
+nav {
+  a:hover,
+  a::before {
+    color: blue;
+  }
+  margin: 0;
+}
+
+---tokens---
+'@'           Punctuation
+'media'       Keyword
+' '           Text.Whitespace
+'print'       Name.Tag
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'a'           Name.Tag
+':'           Punctuation
+'not'         Name.Decorator
+'('           Operator
+'.'           Punctuation
+'btn'         Name.Class
+')'           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'color'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'red'         Keyword.Constant
+';'           Punctuation
+'\n  '        Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'nav'         Name.Tag
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'a'           Name.Tag
+':'           Punctuation
+'hover'       Name.Decorator
+','           Operator
+'\n  '        Text.Whitespace
+'a'           Name.Tag
+'::'          Punctuation
+'before'      Name.Decorator
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'color'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'blue'        Keyword.Constant
+';'           Punctuation
+'\n  '        Text.Whitespace
+'}'           Punctuation
+'\n  '        Text.Whitespace
+'margin'      Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

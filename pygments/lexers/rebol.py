@@ -132,8 +132,8 @@ class RebolLexer(RegexLexer):
             (r'%"', Name.Decorator, 'stringFile'),
             (r'%[^(^{")\s\[\]]+', Name.Decorator),
             (r'[+-]?([a-z]{1,3})?\$\d+(\.\d+)?', Number.Float),  # money
-            (r'[+-]?\d+\:\d+(\:\d+)?(\.\d+)?', String.Other),    # time
-            (r'\d+[\-/][0-9a-z]+[\-/]\d+(\/\d+\:\d+((\:\d+)?'
+            (r'[+-]?\d+:\d+(:\d+)?(\.\d+)?', String.Other),    # time
+            (r'\d+[\-/][0-9a-z]+[\-/]\d+(/\d+:\d+((:\d+)?'
              r'([.\d+]?([+-]?\d+:\d+)?)?)?)?', String.Other),   # date
             (r'\d+(\.\d+)+\.\d+', Keyword.Constant),             # tuple
             (r'\d+X\d+', Keyword.Constant),                   # pair
@@ -141,9 +141,9 @@ class RebolLexer(RegexLexer):
             (r'[+-]?\d+(\'\d+)?[.,]\d*', Number.Float),
             (r'[+-]?\d+(\'\d+)?', Number),
             (r'[\[\]()]', Generic.Strong),
-            (r'[a-z]+[^(^{"\s:)]*://[^(^{"\s)]*', Name.Decorator),  # url
+            (r'[a-z][^(^{"\s:)\[\]]*://[^(^{"\s)]*', Name.Decorator),  # url
             (r'mailto:[^(^{"@\s)]+@[^(^{"@\s)]+', Name.Decorator),  # url
-            (r'[^(^{"@\s)]+@[^(^{"@\s)]+', Name.Decorator),         # email
+            (r'[^(^{"@\s)\[\]]+@[^(^{"@\s)]+', Name.Decorator),     # email
             (r'comment\s"', Comment, 'commentString1'),
             (r'comment\s\{', Comment, 'commentString2'),
             (r'comment\s\[', Comment, 'commentBlock'),
@@ -152,7 +152,7 @@ class RebolLexer(RegexLexer):
             (r'([^(^{")\s/[\]]+)(?=[:({"\s/\[\]])', word_callback),
             (r'<[\w:.-]*>', Name.Tag),
             (r'<[^(<>\s")]+', Name.Tag, 'tag'),
-            (r'([^(^{")\s]+)', Text),
+            (r'[^(^{")\s]+', Text),
         ],
         'string': [
             (r'[^(^")]+', String),
@@ -233,7 +233,7 @@ class RebolLexer(RegexLexer):
         if re.match(r'^\s*REBOL\s*\[', text, re.IGNORECASE):
             # The code starts with REBOL header
             return 1.0
-        elif re.search(r'\s*REBOL\s*\[', text, re.IGNORECASE):
+        elif re.search(r'REBOL\s*\[', text, re.IGNORECASE):
             # The code contains REBOL header but also some text before it
             return 0.5
 
@@ -324,7 +324,7 @@ class RedLexer(RegexLexer):
             (r'%"', Name.Decorator, 'stringFile'),
             (r'%[^(^{")\s\[\]]+', Name.Decorator),
             (r'[+-]?([a-z]{1,3})?\$\d+(\.\d+)?', Number.Float),  # money
-            (r'[+-]?\d+\:\d+(\:\d+)?(\.\d+)?', String.Other),    # time
+            (r'[+-]?\d+:\d+(:\d+)?(\.\d+)?', String.Other),    # time
             (r'\d+[\-/][0-9a-z]+[\-/]\d+(/\d+:\d+((:\d+)?'
              r'([\.\d+]?([+-]?\d+:\d+)?)?)?)?', String.Other),   # date
             (r'\d+(\.\d+)+\.\d+', Keyword.Constant),             # tuple
@@ -333,9 +333,9 @@ class RedLexer(RegexLexer):
             (r'[+-]?\d+(\'\d+)?[.,]\d*', Number.Float),
             (r'[+-]?\d+(\'\d+)?', Number),
             (r'[\[\]()]', Generic.Strong),
-            (r'[a-z]+[^(^{"\s:)]*://[^(^{"\s)]*', Name.Decorator),  # url
+            (r'[a-z][^(^{"\s:)\[\]]*://[^(^{"\s)]*', Name.Decorator),  # url
             (r'mailto:[^(^{"@\s)]+@[^(^{"@\s)]+', Name.Decorator),  # url
-            (r'[^(^{"@\s)]+@[^(^{"@\s)]+', Name.Decorator),         # email
+            (r'[^(^{"@\s)\[\]]+@[^(^{"@\s)]+', Name.Decorator),     # email
             (r'comment\s"', Comment, 'commentString1'),
             (r'comment\s\{', Comment, 'commentString2'),
             (r'comment\s\[', Comment, 'commentBlock'),
@@ -344,7 +344,7 @@ class RedLexer(RegexLexer):
             (r'([^(^{^")\s/[\]]+)(?=[:({"\s/\[\]])', word_callback),
             (r'<[\w:.-]*>', Name.Tag),
             (r'<[^(<>\s")]+', Name.Tag, 'tag'),
-            (r'([^(^{")\s]+)', Text),
+            (r'[^(^{")\s]+', Text),
         ],
         'string': [
             (r'[^(^")]+', String),

@@ -118,7 +118,7 @@ class TableGenLexer(RegexLexer):
             (r'\s+', Whitespace),
 
             (r'/\*', Comment.Multiline, 'comment'),
-            (r'//.*?$', Comment.Single),
+            (r'//[^\n]*$', Comment.Single),
             (r'#(define|ifdef|ifndef|else|endif)', Comment.Preproc),
 
             # Binary/hex numbers. Note that these take priority over names,
@@ -132,7 +132,7 @@ class TableGenLexer(RegexLexer):
             (words(KEYWORDS_TYPE, suffix=r'\b'), Keyword.Type),
 
             # Bang operators
-            (words(BANG_OPERATORS, prefix=r'\!', suffix=r'\b'), Operator),
+            (words(BANG_OPERATORS, prefix=r'!', suffix=r'\b'), Operator),
             # Unknown bang operators are an error
             (r'![a-zA-Z]+', Error),
 

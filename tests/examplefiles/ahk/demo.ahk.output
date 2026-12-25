@@ -1,12 +1,18 @@
 '/*'          Comment.Multiline
-'\nmultiline comment\nmsgbox(comment)\n' Comment.Multiline
+'\n'          Comment.Multiline
+
+'multiline comment' Comment.Multiline
+'\n'          Comment.Multiline
+
+'msgbox(comment)' Comment.Multiline
+'\n'          Comment.Multiline
 
 '*/'          Comment.Multiline
 '\n'          Text.Whitespace
 
 'send'        Name.Builtin
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'key'         Name
 '['           Punctuation
 'pgdn'        Name
@@ -14,28 +20,28 @@
 '\n'          Text.Whitespace
 
 'string'      Name
-' '           Text
+' '           Text.Whitespace
 ':='          Operator
-' '           Text
+' '           Text.Whitespace
 '"'           Literal.String
 'hello'       Literal.String
 '"'           Literal.String
-' '           Text
+' '           Text.Whitespace
 '.'           Operator
-' '           Text
+' '           Text.Whitespace
 'x'           Name
-' '           Text
+' '           Text.Whitespace
 '.'           Operator
-' '           Text
+' '           Text.Whitespace
 '"'           Literal.String
 'world!'      Literal.String
 '"'           Literal.String
 '\n'          Text.Whitespace
 
 'string'      Name
-' '           Text
+' '           Text.Whitespace
 ':='          Operator
-' '           Text
+' '           Text.Whitespace
 '"'           Literal.String
 'hello '      Literal.String
 '""'          Literal.String.Escape
@@ -46,9 +52,9 @@
 '\n'          Text.Whitespace
 
 'string'      Name
-' '           Text
+' '           Text.Whitespace
 ':='          Operator
-' '           Text
+' '           Text.Whitespace
 '"'           Literal.String
 'hello `'     Literal.String
 '"'           Literal.String
@@ -56,30 +62,31 @@
 '"'           Literal.String
 '"'           Literal.String
 '!'           Operator
-' '           Text
+' '           Text.Whitespace
 '"'           Literal.String
 '\n'          Text.Whitespace
 
 '; single line comment1' Comment.Single
-'\n;;;  single line comment2' Comment.Single
 '\n'          Text.Whitespace
 
-'\n'          Text
+';;;  single line comment2' Comment.Single
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
 
 '::stopi::'   Name.Label
 'viper_off'   Name
 '('           Punctuation
 ')'           Punctuation
-' '           Text
-' '           Text
+'  '          Text.Whitespace
 '\n'          Text.Whitespace
 
-'\n'          Text
+'\n'          Text.Whitespace
 
 'a::'         Name.Label
 'send'        Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '^'           Operator
 'a'           Name
 '\n'          Text.Whitespace
@@ -87,18 +94,19 @@
 'mylabel:'    Name.Label
 'send'        Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '^'           Operator
 '{'           Punctuation
 'space'       Name
 '}'           Punctuation
-'  ;; set mark' Comment.Single
+'  '          Text.Whitespace
+';; set mark' Comment.Single
 '\n'          Text.Whitespace
 
 'e::'         Name.Label
 'send'        Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '^'           Operator
 'e'           Name
 '\n'          Text.Whitespace
@@ -106,15 +114,15 @@
 'n::'         Name.Label
 '\n'          Text.Whitespace
 
-'  '          Text
+'  '          Text.Whitespace
 'send'        Name.Builtin
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '^'           Operator
 'n'           Name
 '\n'          Text.Whitespace
 
-'  '          Text
+'  '          Text.Whitespace
 'return'      Name.Builtin
 '\n'          Text.Whitespace
 
@@ -122,11 +130,7 @@
 'i'           Name
 ':'           Operator
 ':'           Operator
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
+'     '       Text.Whitespace
 '\n'          Text.Whitespace
 
 'viper'       Name
@@ -135,39 +139,41 @@
 'iviper'      Literal.String
 '"'           Literal.String
 ')'           Punctuation
-'   ; stdlib' Comment.Single
+'   '         Text.Whitespace
+'; stdlib'    Comment.Single
 '\n'          Text.Whitespace
 
 'x'           Name
-' '           Text
+' '           Text.Whitespace
 '='           Operator
-' '           Text
+' '           Text.Whitespace
 '"'           Literal.String
 'viper'       Literal.String
 '""'          Literal.String.Escape
 ' '           Literal.String
 '"'           Literal.String
-'  ; escaped quote' Comment.Single
+'  '          Text.Whitespace
+'; escaped quote' Comment.Single
 '\n'          Text.Whitespace
 
 'Return'      Name.Builtin
 '\n'          Text.Whitespace
 
 '#If'         Name
-' '           Text
+' '           Text.Whitespace
 'WinExist'    Name.Function
 '('           Punctuation
 '"'           Literal.String
 'iviper'      Literal.String
 '"'           Literal.String
-' '           Text
+' '           Text.Whitespace
 ')'           Punctuation
 '\n'          Text.Whitespace
 
 'indexdir'    Name
-' '           Text
+' '           Text.Whitespace
 '='           Operator
-' '           Text
+' '           Text.Whitespace
 '%A_ScriptDir%' Name.Variable
 '\\'          Text
 '%dir%'       Name.Variable
@@ -175,16 +181,16 @@
 
 'FileCreateDir' Name.Builtin
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '%'           Operator
-' '           Text
+' '           Text.Whitespace
 'indexdir'    Name
 '\n'          Text.Whitespace
 
 'fileindex'   Name
-' '           Text
+' '           Text.Whitespace
 '='           Operator
-' '           Text
+' '           Text.Whitespace
 '%indexdir%'  Name.Variable
 '\\'          Text
 '_files'      Name
@@ -192,99 +198,109 @@
 
 'FileSelectFile' Name.Builtin
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'file'        Name
 ','           Punctuation
 ','           Punctuation
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'Select'      Name
-' '           Text
+' '           Text.Whitespace
 'an'          Name
-' '           Text
+' '           Text.Whitespace
 'image'       Name
 ':'           Operator
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'Images'      Name
-' '           Text
+' '           Text.Whitespace
 '('           Punctuation
 '*'           Operator
 '.'           Operator
 'gif'         Name
 ';'           Punctuation
-' '           Text
+' '           Text.Whitespace
 '*'           Operator
 '.'           Operator
 'jpg'         Name
 ';'           Punctuation
-' '           Text
+' '           Text.Whitespace
 '*'           Operator
 '.'           Operator
 'bmp'         Name
 ';'           Punctuation
-' '           Text
+' '           Text.Whitespace
 '*'           Operator
 '.'           Operator
 'png'         Name
 ';'           Punctuation
-' '           Text
+' '           Text.Whitespace
 '*'           Operator
 '.'           Operator
 'tif'         Name
 ';'           Punctuation
-' '           Text
+' '           Text.Whitespace
 '*'           Operator
 '.'           Operator
 'ico'         Name
 ';'           Punctuation
-' '           Text
+' '           Text.Whitespace
 '*'           Operator
 '.'           Operator
 'cur'         Name
 ';'           Punctuation
-' '           Text
+' '           Text.Whitespace
 '*'           Operator
 '.'           Operator
 'ani'         Name
 ';'           Punctuation
-' '           Text
+' '           Text.Whitespace
 '*'           Operator
 '.'           Operator
 'exe'         Name
 ';'           Punctuation
-' '           Text
+' '           Text.Whitespace
 '*'           Operator
 '.'           Operator
 'dll'         Name
 ')'           Punctuation
-'\n\n; viper' Comment.Single
 '\n'          Text.Whitespace
 
-'\n\n'        Text
+'\n'          Text.Whitespace
+
+'; viper'     Comment.Single
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
 
 'i::'         Name.Label
 'viper_off'   Name
 '('           Punctuation
 ')'           Punctuation
-' '           Text
+' '           Text.Whitespace
 '\n'          Text.Whitespace
 
 '#If'         Name
-'\n\n;; keybindings' Comment.Single
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+';; keybindings' Comment.Single
 '\n'          Text.Whitespace
 
 '#If'         Name
-' '           Text
+' '           Text.Whitespace
 'WinExist'    Name.Function
 '('           Punctuation
 '"'           Literal.String
 'iviper'      Literal.String
 '"'           Literal.String
 ')'           Punctuation
-' '           Text
+' '           Text.Whitespace
 'and'         Operator.Word
-' '           Text
+' '           Text.Whitespace
 'WinActive'   Name.Function
 '('           Punctuation
 '"'           Literal.String
@@ -293,7 +309,7 @@
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'\n'          Text
+'\n'          Text.Whitespace
 
 'p::'         Name.Label
 '\n'          Text.Whitespace
@@ -303,7 +319,7 @@
 
 'send'        Name.Builtin
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '^'           Operator
 'p'           Name
 '\n'          Text.Whitespace
@@ -316,11 +332,12 @@
 ':'           Operator
 'send'        Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '+'           Operator
 '!'           Operator
 ','           Punctuation
-'  ;; beginning of page' Comment.Single
+'  '          Text.Whitespace
+';; beginning of page' Comment.Single
 '\n'          Text.Whitespace
 
 '.'           Operator
@@ -328,11 +345,12 @@
 ':'           Operator
 'send'        Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '+'           Operator
 '!'           Operator
 '.'           Operator
-'  ;; end of page' Comment.Single
+'  '          Text.Whitespace
+';; end of page' Comment.Single
 '\n'          Text.Whitespace
 
 '['           Punctuation
@@ -340,7 +358,7 @@
 ':'           Operator
 'send'        Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '!'           Operator
 'a'           Name
 '\n'          Text.Whitespace
@@ -350,37 +368,40 @@
 ':'           Operator
 'send'        Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '!'           Operator
 'e'           Name
-' '           Text
-' '           Text
+'  '          Text.Whitespace
 '\n'          Text.Whitespace
 
 'd::'         Name.Label
-' '           Text
+' '           Text.Whitespace
 '^'           Operator
 'k'           Name
-'  ;; kill line' Comment.Single
+'  '          Text.Whitespace
+';; kill line' Comment.Single
 '\n'          Text.Whitespace
 
 'x::'         Name.Label
-' '           Text
+' '           Text.Whitespace
 'send'        Name
-' '           Text
+' '           Text.Whitespace
 '^'           Operator
 'd'           Name
 '\n'          Text.Whitespace
 
 '\\::'        Name.Label
-' '           Text
+' '           Text.Whitespace
 '^'           Operator
 '!'           Operator
 'k'           Name
-'  ;; kill next word or sexp' Comment.Single
+'  '          Text.Whitespace
+';; kill next word or sexp' Comment.Single
 '\n'          Text.Whitespace
 
-'\n\n'        Text
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
 
 '#IfWinActive' Name.Builtin
 '\n'          Text.Whitespace
@@ -388,195 +409,178 @@
 '#Persistent' Name.Builtin
 '\n'          Text.Whitespace
 
-'  \n'        Text
+'  '          Text.Whitespace
+'\n'          Text.Whitespace
 
 'F2::'        Name.Label
-'     ;; hotkey' Comment.Single
+'     '       Text.Whitespace
+';; hotkey'   Comment.Single
 '\n'          Text.Whitespace
 
 'start:'      Name.Label
-'   ;; label' Comment.Single
+'   '         Text.Whitespace
+';; label'    Comment.Single
 '\n'          Text.Whitespace
 
 'start2:'     Name.Label
-'   ; label'  Comment.Single
+'   '         Text.Whitespace
+'; label'     Comment.Single
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
+'  '          Text.Whitespace
 'ppm'         Name
-' '           Text
+' '           Text.Whitespace
 ':='          Operator
-' '           Text
+' '           Text.Whitespace
 'ppm_new'     Name
 '('           Punctuation
 '50'          Literal.Number.Integer
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '50'          Literal.Number.Integer
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '255'         Literal.Number.Integer
 ')'           Punctuation
-' '           Text
-' '           Text
-' '           Text
-' '           Text
+'    '        Text.Whitespace
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
+'  '          Text.Whitespace
 'ppm_fill'    Name
 '('           Punctuation
 'ppm'         Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '80'          Literal.Number.Integer
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '90'          Literal.Number.Integer
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '95'          Literal.Number.Integer
 ')'           Punctuation
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
-' '           Text
+'      '      Text.Whitespace
 '\n'          Text.Whitespace
 
-'  '          Text
+'  '          Text.Whitespace
 'msgbox'      Name.Builtin
-' '           Text
+' '           Text.Whitespace
 '%'           Operator
-' '           Text
+' '           Text.Whitespace
 'getPixel'    Name
 '('           Punctuation
 'ppm'         Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '1'           Literal.Number.Integer
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '1'           Literal.Number.Integer
 ')'           Punctuation
-' '           Text
-' '           Text
-' '           Text
-' '           Text
+'    '        Text.Whitespace
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
+'  '          Text.Whitespace
 'setPixel'    Name
 '('           Punctuation
 '90'          Literal.Number.Integer
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '90'          Literal.Number.Integer
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '90'          Literal.Number.Integer
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'ppm'         Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '1'           Literal.Number.Integer
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '1'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'  '          Text
+'  '          Text.Whitespace
 'msgbox'      Name.Builtin
-' '           Text
+' '           Text.Whitespace
 '%'           Operator
-' '           Text
+' '           Text.Whitespace
 'getPixel'    Name
 '('           Punctuation
 'ppm'         Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '1'           Literal.Number.Integer
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '1'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'  '          Text
+'  '          Text.Whitespace
 'ListVars'    Name.Builtin
-'  ; command' Comment.Single
+'  '          Text.Whitespace
+'; command'   Comment.Single
 '\n'          Text.Whitespace
 
-'  '          Text
+'  '          Text.Whitespace
 'msgbox'      Name.Builtin
-' '           Text
+' '           Text.Whitespace
 '%'           Operator
-' '           Text
+' '           Text.Whitespace
 'ppm'         Name
 '\n'          Text.Whitespace
 
-'  '          Text
+'  '          Text.Whitespace
 'return'      Name.Builtin
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
+'  '          Text.Whitespace
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
+'  '          Text.Whitespace
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
+'  '          Text.Whitespace
 'ppm_read'    Name
 '('           Punctuation
 'file'        Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
+'  '          Text.Whitespace
 '{'           Punctuation
 '\n'          Text.Whitespace
 
-'\t'          Text
+'\t'          Text.Whitespace
 'fileread'    Name.Builtin
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'ppm'         Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '%'           Operator
-' '           Text
+' '           Text.Whitespace
 'file'        Name
 '\n'          Text.Whitespace
 
-' '           Text
+' '           Text.Whitespace
 'return'      Name.Builtin
-' '           Text
+' '           Text.Whitespace
 'ppm'         Name
 '\n'          Text.Whitespace
 
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'\n'          Text
+'\n'          Text.Whitespace
 
 '::hotstring::' Name.Label
 '\n'          Text.Whitespace
 
-':'           Operator
-':'           Operator
-'hot3'        Name
-':'           Operator
-':'           Operator
+'::hot3::'    Name.Label
 '\n'          Text.Whitespace
 
 'ppm_width'   Name
@@ -588,24 +592,24 @@
 '{'           Punctuation
 '\n'          Text.Whitespace
 
-' '           Text
+' '           Text.Whitespace
 'regexmatch'  Name.Function
 '('           Punctuation
 'ppm'         Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '"'           Literal.String
 '\\R(\\d+)\\s(\\d+)' Literal.String
 '"'           Literal.String
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'dim'         Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-' '           Text
+' '           Text.Whitespace
 'return'      Name.Builtin
-' '           Text
+' '           Text.Whitespace
 'dim1'        Name
 '\n'          Text.Whitespace
 
@@ -621,29 +625,29 @@
 '{'           Punctuation
 '\n'          Text.Whitespace
 
-' '           Text
+' '           Text.Whitespace
 'regexmatch'  Name.Function
 '('           Punctuation
 'ppm'         Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '"'           Literal.String
 '\\R(\\d+)\\s(\\d+)' Literal.String
 '"'           Literal.String
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'dim'         Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'    '        Text
+'    '        Text.Whitespace
 'return'      Name.Builtin
-' '           Text
+' '           Text.Whitespace
 'dim2'        Name
 '\n'          Text.Whitespace
 
 '}'           Punctuation
-' '           Text
+' '           Text.Whitespace
 '\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
@@ -661,19 +665,20 @@
 '('           Punctuation
 'ppm'         Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '"'           Literal.String
 '\\R(\\d+)\\D*\\R' Literal.String
 '"'           Literal.String
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'colors'      Name
 ')'           Punctuation
-'  ; \\R stands for any' Comment.Single
+'  '          Text.Whitespace
+'; \\R stands for any' Comment.Single
 '\n'          Text.Whitespace
 
 'return'      Name.Builtin
-' '           Text
+' '           Text.Whitespace
 'colors1'     Name
 '\n'          Text.Whitespace
 
@@ -692,38 +697,38 @@
 '\n'          Text.Whitespace
 
 'pos'         Name
-' '           Text
+' '           Text.Whitespace
 ':='          Operator
-' '           Text
-' '           Text
+'  '          Text.Whitespace
 'regexmatch'  Name.Function
 '('           Punctuation
 'ppm'         Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '"'           Literal.String
 '\\R(\\d+)\\D*\\R' Literal.String
 '"'           Literal.String
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'colors'      Name
 ')'           Punctuation
-'  ; \\R stands for any newline' Comment.Single
+'  '          Text.Whitespace
+'; \\R stands for any newline' Comment.Single
 '\n'          Text.Whitespace
 
 'stringtrimleft' Name.Builtin
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'data'        Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'ppm'         Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'pos'         Name
-' '           Text
+' '           Text.Whitespace
 '+'           Operator
-' '           Text
+' '           Text.Whitespace
 'strlen'      Name.Function
 '('           Punctuation
 'colors1'     Name
@@ -731,7 +736,7 @@
 '\n'          Text.Whitespace
 
 'return'      Name.Builtin
-' '           Text
+' '           Text.Whitespace
 'data'        Name
 '\n'          Text.Whitespace
 
@@ -748,38 +753,38 @@
 '\n'          Text.Whitespace
 
 'pos'         Name
-' '           Text
+' '           Text.Whitespace
 ':='          Operator
-' '           Text
-' '           Text
+'  '          Text.Whitespace
 'regexmatch'  Name.Function
 '('           Punctuation
 'ppm'         Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '"'           Literal.String
 '\\R(\\d+)\\D*\\R' Literal.String
 '"'           Literal.String
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'colors'      Name
 ')'           Punctuation
-'  ; \\R stands for any newline' Comment.Single
+'  '          Text.Whitespace
+'; \\R stands for any newline' Comment.Single
 '\n'          Text.Whitespace
 
 'stringleft'  Name.Builtin
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'header'      Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'ppm'         Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'pos'         Name
-' '           Text
+' '           Text.Whitespace
 '+'           Operator
-' '           Text
+' '           Text.Whitespace
 'strlen'      Name.Function
 '('           Punctuation
 'colors1'     Name
@@ -787,7 +792,7 @@
 '\n'          Text.Whitespace
 
 'return'      Name.Builtin
-' '           Text
+' '           Text.Whitespace
 'header'      Name
 '\n'          Text.Whitespace
 
@@ -799,16 +804,16 @@
 'ppm_fill'    Name
 '('           Punctuation
 'ByRef'       Name
-' '           Text
+' '           Text.Whitespace
 'ppm'         Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'r'           Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'g'           Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'b'           Name
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -816,201 +821,189 @@
 '{'           Punctuation
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
+'  '          Text.Whitespace
 'width'       Name
-' '           Text
+' '           Text.Whitespace
 ':='          Operator
-' '           Text
+' '           Text.Whitespace
 'ppm_width'   Name
 '('           Punctuation
 'ppm'         Name
 ')'           Punctuation
-'\t'          Text
+'\t'          Text.Whitespace
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
+'  '          Text.Whitespace
 'height'      Name
-' '           Text
+' '           Text.Whitespace
 ':='          Operator
-' '           Text
+' '           Text.Whitespace
 'ppm_height'  Name
 '('           Punctuation
 'ppm'         Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
+'  '          Text.Whitespace
 'header'      Name
-' '           Text
+' '           Text.Whitespace
 ':='          Operator
-' '           Text
+' '           Text.Whitespace
 'ppm_header'  Name
 '('           Punctuation
 'ppm'         Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
+'  '          Text.Whitespace
 'headerLength' Name
-' '           Text
+' '           Text.Whitespace
 ':='          Operator
-' '           Text
+' '           Text.Whitespace
 'strlen'      Name.Function
 '('           Punctuation
 'header'      Name
 ')'           Punctuation
-' '           Text
+' '           Text.Whitespace
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
+'  '          Text.Whitespace
 'varsetcapacity' Name.Function
 '('           Punctuation
 'data'        Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'width'       Name
-' '           Text
+' '           Text.Whitespace
 '*'           Operator
-' '           Text
+' '           Text.Whitespace
 'height'      Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '0'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'  '          Text
+'  '          Text.Whitespace
 'loop'        Name.Builtin
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '%'           Operator
-' '           Text
+' '           Text.Whitespace
 '('           Punctuation
 'width'       Name
-' '           Text
+' '           Text.Whitespace
 '*'           Operator
-' '           Text
+' '           Text.Whitespace
 'height'      Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
+'  '          Text.Whitespace
 '{'           Punctuation
 '\n'          Text.Whitespace
 
-'\t'          Text
+'\t'          Text.Whitespace
 'if '         Name.Builtin
 'r'           Name
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
-' '           Text
+'   '         Text.Whitespace
 'numput'      Name.Function
 '('           Punctuation
 'r'           Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'data'        Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '('           Punctuation
 'A_Index'     Name.Variable
-' '           Text
+' '           Text.Whitespace
 '-'           Operator
-' '           Text
+' '           Text.Whitespace
 '1'           Literal.Number.Integer
 ')'           Punctuation
-' '           Text
+' '           Text.Whitespace
 '*'           Operator
-' '           Text
+' '           Text.Whitespace
 '3'           Literal.Number.Integer
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '"'           Literal.String
 'uchar'       Literal.String
 '"'           Literal.String
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-' '           Text
+' '           Text.Whitespace
 'if '         Name.Builtin
 'g'           Name
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
-' '           Text
+'   '         Text.Whitespace
 'numput'      Name.Function
 '('           Punctuation
 'g'           Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'data'        Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '('           Punctuation
 'A_Index'     Name.Variable
-' '           Text
+' '           Text.Whitespace
 '-'           Operator
-' '           Text
+' '           Text.Whitespace
 '1'           Literal.Number.Integer
 ')'           Punctuation
-' '           Text
+' '           Text.Whitespace
 '*'           Operator
-' '           Text
+' '           Text.Whitespace
 '3'           Literal.Number.Integer
-' '           Text
+' '           Text.Whitespace
 '+'           Operator
-' '           Text
+' '           Text.Whitespace
 '1'           Literal.Number.Integer
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '"'           Literal.String
 'uchar'       Literal.String
 '"'           Literal.String
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-' '           Text
+' '           Text.Whitespace
 'if '         Name.Builtin
 'b'           Name
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
-' '           Text
+'   '         Text.Whitespace
 'numput'      Name.Function
 '('           Punctuation
 'b'           Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'data'        Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '('           Punctuation
 'A_Index'     Name.Variable
-' '           Text
+' '           Text.Whitespace
 '-'           Operator
-' '           Text
+' '           Text.Whitespace
 '1'           Literal.Number.Integer
 ')'           Punctuation
-' '           Text
+' '           Text.Whitespace
 '*'           Operator
-' '           Text
+' '           Text.Whitespace
 '3'           Literal.Number.Integer
-' '           Text
+' '           Text.Whitespace
 '+'           Operator
-' '           Text
+' '           Text.Whitespace
 '2'           Literal.Number.Integer
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '"'           Literal.String
 'uchar'       Literal.String
 '"'           Literal.String
@@ -1024,20 +1017,20 @@
 '('           Punctuation
 '&'           Operator
 'ppm'         Name
-' '           Text
+' '           Text.Whitespace
 '+'           Operator
-' '           Text
+' '           Text.Whitespace
 'headerLength' Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '&'           Operator
 'data'        Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'width'       Name
-' '           Text
+' '           Text.Whitespace
 '*'           Operator
-' '           Text
+' '           Text.Whitespace
 'height'      Name
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -1053,10 +1046,10 @@
 '('           Punctuation
 'width'       Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'height'      Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'colors'      Name
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -1064,117 +1057,111 @@
 '{'           Punctuation
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
+'  '          Text.Whitespace
 'header'      Name
-' '           Text
+' '           Text.Whitespace
 '='           Operator
-' '           Text
+' '           Text.Whitespace
 'P6'          Name
 '`n'          Literal.String.Escape
 '%width%'     Name.Variable
-' '           Text
+' '           Text.Whitespace
 '%height%'    Name.Variable
 '`n'          Literal.String.Escape
 '%colors%'    Name.Variable
 '`n'          Literal.String.Escape
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
+'  '          Text.Whitespace
 'headerLength' Name
-' '           Text
+' '           Text.Whitespace
 ':='          Operator
-' '           Text
+' '           Text.Whitespace
 'strlen'      Name.Function
 '('           Punctuation
 'header'      Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
+'  '          Text.Whitespace
 'varsetcapacity' Name.Function
 '('           Punctuation
 'ppm'         Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'width'       Name
-' '           Text
+' '           Text.Whitespace
 '*'           Operator
-' '           Text
+' '           Text.Whitespace
 'height'      Name
-' '           Text
+' '           Text.Whitespace
 '+'           Operator
-' '           Text
+' '           Text.Whitespace
 'headerLength' Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '1'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
+'  '          Text.Whitespace
 'varsetcapacity' Name.Function
 '('           Punctuation
 'data'        Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'width'       Name
-' '           Text
+' '           Text.Whitespace
 '*'           Operator
-' '           Text
+' '           Text.Whitespace
 'height'      Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '0'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
+'  '          Text.Whitespace
 'VarCopy'     Name
 '('           Punctuation
 '&'           Operator
 'ppm'         Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '&'           Operator
 'header'      Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'headerLength' Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
+'  '          Text.Whitespace
 'VarCopy'     Name
 '('           Punctuation
 '&'           Operator
 'ppm'         Name
-' '           Text
+' '           Text.Whitespace
 '+'           Operator
-' '           Text
+' '           Text.Whitespace
 'headerLength' Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '&'           Operator
 'data'        Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'width'       Name
-' '           Text
+' '           Text.Whitespace
 '*'           Operator
-' '           Text
+' '           Text.Whitespace
 'height'      Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'  '          Text
+'  '          Text.Whitespace
 'return'      Name.Builtin
-' '           Text
+' '           Text.Whitespace
 'ppm'         Name
 '\n'          Text.Whitespace
 
@@ -1184,9 +1171,9 @@
 '\n'          Text.Whitespace
 
 'heredoc'     Name
-' '           Text
+' '           Text.Whitespace
 '='           Operator
-' '           Text
+' '           Text.Whitespace
 '\n'          Text.Whitespace
 
 '('           Generic
@@ -1245,188 +1232,192 @@
 '\n'          Generic
 
 ')'           Generic
-'\n\n; Example: Simple image viewer:' Comment.Single
 '\n'          Text.Whitespace
 
-'\n'          Text
+'\n'          Text.Whitespace
+
+'; Example: Simple image viewer:' Comment.Single
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
 
 'Gui'         Name.Builtin
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '+'           Operator
 'Resize'      Name
 '\n'          Text.Whitespace
 
 'Gui'         Name.Builtin
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'Add'         Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'Button'      Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'default'     Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '&'           Operator
 'Load'        Name
-' '           Text
+' '           Text.Whitespace
 'New'         Name
-' '           Text
+' '           Text.Whitespace
 'Image'       Name
 '\n'          Text.Whitespace
 
 'Gui'         Name.Builtin
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'Add'         Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'Radio'       Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'ym'          Name
 '+'           Operator
 '5'           Literal.Number.Integer
-' '           Text
+' '           Text.Whitespace
 'x'           Name
 '+'           Operator
 '10'          Literal.Number.Integer
-' '           Text
+' '           Text.Whitespace
 'vRadio'      Name
-' '           Text
+' '           Text.Whitespace
 'checked'     Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'Load'        Name
-' '           Text
+' '           Text.Whitespace
 '&'           Operator
 'actual'      Name
-' '           Text
+' '           Text.Whitespace
 'size'        Name
 '\n'          Text.Whitespace
 
 'Gui'         Name.Builtin
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'Add'         Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'Radio'       Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'ym'          Name
 '+'           Operator
 '5'           Literal.Number.Integer
-' '           Text
+' '           Text.Whitespace
 'x'           Name
 '+'           Operator
 '10'          Literal.Number.Integer
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'Load'        Name
-' '           Text
+' '           Text.Whitespace
 'to'          Name
-' '           Text
+' '           Text.Whitespace
 '&'           Operator
 'fit'         Name
-' '           Text
+' '           Text.Whitespace
 'screen'      Name
 '\n'          Text.Whitespace
 
 'Gui'         Name.Builtin
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'Add'         Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'Pic'         Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'xm'          Name
-' '           Text
+' '           Text.Whitespace
 'vPic'        Name
 '\n'          Text.Whitespace
 
 'Gui'         Name.Builtin
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'Show'        Name
 '\n'          Text.Whitespace
 
 'return'      Name.Builtin
 '\n'          Text.Whitespace
 
-'\n'          Text
+'\n'          Text.Whitespace
 
 'ButtonLoadNewImage:' Name.Label
 '\n'          Text.Whitespace
 
 'FileSelectFile' Name.Builtin
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'file'        Name
 ','           Punctuation
 ','           Punctuation
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'Select'      Name
-' '           Text
+' '           Text.Whitespace
 'an'          Name
-' '           Text
+' '           Text.Whitespace
 'image'       Name
 ':'           Operator
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'Images'      Name
-' '           Text
+' '           Text.Whitespace
 '('           Punctuation
 '*'           Operator
 '.'           Operator
 'gif'         Name
 ';'           Punctuation
-' '           Text
+' '           Text.Whitespace
 '*'           Operator
 '.'           Operator
 'jpg'         Name
 ';'           Punctuation
-' '           Text
+' '           Text.Whitespace
 '*'           Operator
 '.'           Operator
 'bmp'         Name
 ';'           Punctuation
-' '           Text
+' '           Text.Whitespace
 '*'           Operator
 '.'           Operator
 'png'         Name
 ';'           Punctuation
-' '           Text
+' '           Text.Whitespace
 '*'           Operator
 '.'           Operator
 'tif'         Name
 ';'           Punctuation
-' '           Text
+' '           Text.Whitespace
 '*'           Operator
 '.'           Operator
 'ico'         Name
 ';'           Punctuation
-' '           Text
+' '           Text.Whitespace
 '*'           Operator
 '.'           Operator
 'cur'         Name
 ';'           Punctuation
-' '           Text
+' '           Text.Whitespace
 '*'           Operator
 '.'           Operator
 'ani'         Name
 ';'           Punctuation
-' '           Text
+' '           Text.Whitespace
 '*'           Operator
 '.'           Operator
 'exe'         Name
 ';'           Punctuation
-' '           Text
+' '           Text.Whitespace
 '*'           Operator
 '.'           Operator
 'dll'         Name
@@ -1435,55 +1426,51 @@
 
 'if '         Name.Builtin
 'file'        Name
-' '           Text
+' '           Text.Whitespace
 '='           Operator
 '\n'          Text.Whitespace
 
-'    '        Text
+'    '        Text.Whitespace
 'return'      Name.Builtin
 '\n'          Text.Whitespace
 
 'Gui'         Name.Builtin
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'Submit'      Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'NoHide'      Name
-' ; Save the values of the radio buttons.' Comment.Single
+' '           Text.Whitespace
+'; Save the values of the radio buttons.' Comment.Single
 '\n'          Text.Whitespace
 
 'if '         Name.Builtin
 'Radio'       Name
-' '           Text
+' '           Text.Whitespace
 '='           Operator
-' '           Text
+' '           Text.Whitespace
 '1'           Literal.Number.Integer
-'  ; Display image at its actual size.' Comment.Single
+'  '          Text.Whitespace
+'; Display image at its actual size.' Comment.Single
 '\n'          Text.Whitespace
 
 '{'           Punctuation
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
-' '           Text
-' '           Text
+'    '        Text.Whitespace
 'Width'       Name
-' '           Text
+' '           Text.Whitespace
 '='           Operator
-' '           Text
+' '           Text.Whitespace
 '0'           Literal.Number.Integer
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
-' '           Text
-' '           Text
+'    '        Text.Whitespace
 'Height'      Name
-' '           Text
+' '           Text.Whitespace
 '='           Operator
-' '           Text
+' '           Text.Whitespace
 '0'           Literal.Number.Integer
 '\n'          Text.Whitespace
 
@@ -1491,39 +1478,36 @@
 '\n'          Text.Whitespace
 
 'else'        Name.Builtin
-' ; Second radio is selected: Resize the image to fit the screen.' Comment.Single
+' '           Text.Whitespace
+'; Second radio is selected: Resize the image to fit the screen.' Comment.Single
 '\n'          Text.Whitespace
 
 '{'           Punctuation
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
-' '           Text
-' '           Text
+'    '        Text.Whitespace
 'Width'       Name
-' '           Text
+' '           Text.Whitespace
 ':='          Operator
-' '           Text
+' '           Text.Whitespace
 'A_ScreenWidth' Name.Variable
-' '           Text
+' '           Text.Whitespace
 '-'           Operator
-' '           Text
+' '           Text.Whitespace
 '28'          Literal.Number.Integer
-'  ; Minus 28 to allow room for borders and margins inside.' Comment.Single
+'  '          Text.Whitespace
+'; Minus 28 to allow room for borders and margins inside.' Comment.Single
 '\n'          Text.Whitespace
 
-' '           Text
-' '           Text
-' '           Text
-' '           Text
+'    '        Text.Whitespace
 'Height'      Name
-' '           Text
+' '           Text.Whitespace
 '='           Operator
-' '           Text
+' '           Text.Whitespace
 '-'           Operator
 '1'           Literal.Number.Integer
-'  ; "Keep aspect ratio" seems best.' Comment.Single
+'  '          Text.Whitespace
+'; "Keep aspect ratio" seems best.' Comment.Single
 '\n'          Text.Whitespace
 
 '}'           Punctuation
@@ -1532,64 +1516,72 @@
 'GuiControl'  Name.Builtin
 ','           Punctuation
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'Pic'         Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '*'           Operator
 'w'           Name
 '%width%'     Name.Variable
-' '           Text
+' '           Text.Whitespace
 '*'           Operator
 'h'           Name
 '%height%'    Name.Variable
-' '           Text
+' '           Text.Whitespace
 '%file%'      Name.Variable
-'  ; Load the image.' Comment.Single
+'  '          Text.Whitespace
+'; Load the image.' Comment.Single
 '\n'          Text.Whitespace
 
 'Gui'         Name.Builtin
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'Show'        Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'xCenter'     Name
-' '           Text
+' '           Text.Whitespace
 'y0'          Name
-' '           Text
+' '           Text.Whitespace
 'AutoSize'    Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '%file%'      Name.Variable
-'  ; Resize the window to match the picture size.' Comment.Single
+'  '          Text.Whitespace
+'; Resize the window to match the picture size.' Comment.Single
 '\n'          Text.Whitespace
 
 'return'      Name.Builtin
 '\n'          Text.Whitespace
 
-'\n'          Text
+'\n'          Text.Whitespace
 
 'GuiClose:'   Name.Label
 '\n'          Text.Whitespace
 
 'ExitApp'     Name.Builtin
-'\n; Example: Simple text editor with menu bar.' Comment.Single
-'\n\n; Create the sub-menus for the menu bar:' Comment.Single
+'\n'          Text.Whitespace
+
+'; Example: Simple text editor with menu bar.' Comment.Single
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'; Create the sub-menus for the menu bar:' Comment.Single
 '\n'          Text.Whitespace
 
 'Menu'        Name.Builtin
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'FileMenu'    Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'Add'         Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 '&'           Operator
 'New'         Name
 ','           Punctuation
-' '           Text
+' '           Text.Whitespace
 'FileNew'     Name
 '\n'          Text.Whitespace

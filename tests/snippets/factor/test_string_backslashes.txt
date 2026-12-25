@@ -1,0 +1,21 @@
+---input---
+"a\"b" print
+USE: foo" a\"b"
+"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+---tokens---
+'"a\\"b"'     Literal.String
+' '           Text.Whitespace
+'print'       Name.Builtin
+'\n'          Text.Whitespace
+
+'USE:'        Keyword.Namespace
+' '           Text.Whitespace
+'foo"'        Name.Namespace
+' '           Text.Whitespace
+'a\\"b"'      Literal.String
+'\n'          Text.Whitespace
+
+'"'           Literal.String
+'\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\' Text
+'\n'          Text.Whitespace

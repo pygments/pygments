@@ -9,9 +9,11 @@
 import re
 from io import StringIO
 
+import pytest
+
 from pygments.lexers.sql import PlPgsqlLexer
 from pygments.formatters import TerminalFormatter, Terminal256Formatter, \
-    HtmlFormatter, LatexFormatter
+    TerminalTrueColorFormatter, HtmlFormatter, LatexFormatter
 
 from pygments.style import Style
 from pygments.token import Token
@@ -87,6 +89,16 @@ def test_others_work():
     highlight(CODE, Python3Lexer(), HtmlFormatter(style=MyStyle))
 
 
+def test_control_chars_escaped():
+    """Control sequences in the input must not reach the terminal."""
+    # C0 (ESC, BEL, BS), C1 (8-bit CSI and OSC, ST), and tab and newline,
+    # which are kept
+    code = '"\x1b]0;pwned\x07\x08\x9b2J\x9d0;x\x9c\ty"\n'
+    for fmt in (TerminalFormatter(), Terminal256Formatter()):
+        out = strip_ansi(highlight(code, Python3Lexer(), fmt))
+        assert out == '"^[]0;pwned^G^HM-^[2JM-^]0;xM-^\\\ty"\n'
+
+
 def test_256esc_seq():
     """
     Test that a few escape sequences are actually used when using ansi<> color
@@ -100,3 +112,18 @@ def test_256esc_seq():
     assert '92;42' in termtest('123')
     assert '90' in termtest('#comment')
     assert '94;41' in termtest('"String"')
+
+
+@pytest.mark.parametrize('formatter', [Terminal256Formatter,
+                                       TerminalTrueColorFormatter])
+def test_colors_without_rgb_value_are_ignored(formatter):
+    class NonRgbStyle(Style):
+        styles = {Token: 'transparent bg:var(--bg)',
+                  Token.Keyword: 'calc(1) bg:transparent bold'}
+
+    out = highlight('if x:\n  pass\n', Python3Lexer(),
+                    formatter(style=NonRgbStyle))
+    # neither a foreground (38;...) nor a background (48;...) color is set
+    assert '38;' not in out
+    assert '48;' not in out
+    assert '\x1b[01m' in out  # the bold of the keywords is kept

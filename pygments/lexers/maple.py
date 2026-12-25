@@ -266,13 +266,15 @@ class MapleLexer(ExtendedRegexLexer):
         'root': [
             (r'#.*\n', Comment.Single),
             (r'\(\*', Comment.Multiline, 'comment'),
-            (r'"(\\.|.|\s)*?"', String),
-            (r"('+)(([\s\S])*?)\1", delayed_callback),
+            (r'"(?:\\[\s\S]|[^"\\])*"', String),
+            # The opening run of quotes is bounded, since every shorter run
+            # is tried again together with a rescan of the text for its match.
+            (r"('{1,16})(([\s\S])*?)\1", delayed_callback),
             (r'`(\\`|.)*?`', Name),
             (words(keywords, prefix=r'\b', suffix=r'\b'), Keyword),
             (words(builtins, prefix=r'\b', suffix=r'\b'), Name.Builtin),
             (r'[a-zA-Z_][a-zA-Z0-9_]*', Name),
-            (r'(:=|\*\*|@@|<=|>=|<>|->|::|\.\.|&\+|[\+\-\*\.\^\$/@&,:=<>%~])', Operator),
+            (r':=|\*\*|@@|<=|>=|<>|->|::|\.\.|&\+|[\+\-\*\.\^\$/@&,:=<>%~]', Operator),
             (r'[;^!@$\(\)\[\]{}|_\\#?]+', Punctuation),
             (r'(\d+)(\.\.)', bygroups(Number.Integer, Punctuation)),
             (r'(\d*\.\d+|\d+\.\d*)([eE][+-]?\d+)?', Number.Float),

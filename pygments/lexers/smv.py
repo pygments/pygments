@@ -30,7 +30,7 @@ class NuSMVLexer(RegexLexer):
     tokens = {
         'root': [
             # Comments
-            (r'(?s)\/\-\-.*?\-\-/', Comment),
+            (r'(?s)/\-\-.*?\-\-/', Comment),
             (r'--.*\n', Comment),
 
             # Reserved

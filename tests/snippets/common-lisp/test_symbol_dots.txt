@@ -1,0 +1,14 @@
+---input---
+*.....* foo.bar *.....
+*................................................................
+
+---tokens---
+'*.....*'     Name.Variable.Global
+' '           Text.Whitespace
+'foo.bar'     Name.Variable
+' '           Text.Whitespace
+'*.....'      Name.Variable
+'\n'          Text.Whitespace
+
+'*................................................................' Name.Variable
+'\n'          Text.Whitespace

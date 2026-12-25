@@ -13,7 +13,7 @@ import re
 from pygments.lexer import ExtendedRegexLexer, RegexLexer, bygroups, words, \
     include, default, this, using, combined
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
-    Number, Punctuation, Whitespace
+    Number, Punctuation, Whitespace, Error
 
 __all__ = ['ProtoBufLexer', 'ZeekLexer', 'PuppetLexer', 'RslLexer',
            'MscgenLexer', 'VGLLexer', 'AlloyLexer', 'PanLexer',
@@ -53,8 +53,10 @@ class ProtoBufLexer(RegexLexer):
              bygroups(Keyword.Declaration, Whitespace), 'message'),
             (r'(enum|group|service)(\s+)',
              bygroups(Keyword.Declaration, Whitespace), 'type'),
-            (r'\".*?\"', String),
-            (r'\'.*?\'', String),
+            # the closing quote is optional so that a string without one
+            # ends at the end of the line
+            (r'"(\\.|[^"\\\n])*"?', String),
+            (r"'(\\.|[^'\\\n])*'?", String),
             (r'(\d+\.\d*|\.\d+|\d+)[eE][+-]?\d+[LlUu]*', Number.Float),
             (r'(\d+\.\d*|\.\d+|\d+[fF])[fF]?', Number.Float),
             (r'(\-?(inf|nan))\b', Number.Float),
@@ -102,7 +104,7 @@ class ThriftLexer(RegexLexer):
                 bygroups(Keyword.Namespace, Whitespace), 'namespace'),
             (r'(enum|union|struct|service|exception)(\s+)',
                 bygroups(Keyword.Declaration, Whitespace), 'class'),
-            (r'((?:(?:[^\W\d]|\$)[\w.\[\]$<>]*\s+)+?)'  # return arguments
+            (r'((?:(?:[^\W\d]|\$)[\w.\[\]$<>]{0,128}\s+){1,32}?)'  # return arguments
              r'((?:[^\W\d]|\$)[\w$]*)'                  # method name
              r'(\s*)(\()',                              # signature start
              bygroups(using(this), Name.Function, Whitespace, Operator)),
@@ -197,8 +199,11 @@ class ZeekLexer(RegexLexer):
     version_added = '2.5'
 
     _hex = r'[0-9a-fA-F]'
-    _float = r'((\d*\.?\d+)|(\d+\.?\d*))([eE][-+]?\d+)?'
-    _h = r'[A-Za-z0-9][-A-Za-z0-9]*'
+    _float = r'(?:\d*\.\d+|\d+|\d+\.)(?:[eE][-+]?\d+)?'
+    # a label of a host name has at most 63 characters; the bound keeps the
+    # attempt at a long hyphenated word from scanning all of it again at
+    # every one of its characters
+    _h = r'[A-Za-z0-9][-A-Za-z0-9]{0,62}'
 
     tokens = {
         'root': [
@@ -293,24 +298,31 @@ class ZeekLexer(RegexLexer):
             (r'\d{1,5}/(udp|tcp|icmp|unknown)\b', Number),
 
             # IPv4 Address
-            (r'(\d{1,3}.){3}(\d{1,3})\b', Number),
+            (r'(\d{1,3}\.){3}(\d{1,3})\b', Number),
 
             # IPv6 Address
-            (r'\[([0-9a-fA-F]{0,4}:){2,7}([0-9a-fA-F]{0,4})?((\d{1,3}.){3}(\d{1,3}))?\]', Number),
+            (r'\[([0-9a-fA-F]{0,4}:){2,7}([0-9a-fA-F]{0,4})?((\d{1,3}\.){3}(\d{1,3}))?\]', Number),
 
             # Numeric
             (r'0[xX]' + _hex + r'+\b', Number.Hex),
             (_float + r'\s*(day|hr|min|sec|msec|usec)s?\b', Number.Float),
-            (_float + r'\b', Number.Float),
+            # a float needs a fraction or an exponent, else it is an integer
+            (r'(?:\d*\.\d+|\d+\.)(?:[eE][-+]?\d+)?\b|\d+[eE][-+]?\d+\b',
+             Number.Float),
             (r'(\d+)\b', Number.Integer),
 
             # Hostnames
             (_h + r'(\.' + _h + r')+', String),
+
+            # Digits that none of the rules above accepted, e.g. before a letter:
+            # consume them all at once, or the rules above would fail on every
+            # position of a long run of digits again.
+            (r'\d+', Error),
         ],
 
         'operators': [
             (r'[!%*/+<=>~|&^-]', Operator),
-            (r'([-+=&|]{2}|[+=!><-]=)', Operator),
+            (r'[-+=&|]{2}|[+=!><-]=', Operator),
             (r'(in|as|is|of)\b', Operator.Word),
             (r'\??\$', Operator),
         ],
@@ -333,12 +345,14 @@ class ZeekLexer(RegexLexer):
             (r'\\.', String.Escape),
             (r'%-?[0-9]*(\.[0-9]+)?[DTd-gsx]', String.Escape),
             (r'"', String, '#pop'),
+            (r'[^\n"%\\]+', String),
             (r'.', String),
         ],
 
         'regex': [
             (r'\\.', String.Escape),
             (r'/', String.Regex, '#pop'),
+            (r'[^\n/\\]+', String.Regex),
             (r'.', String.Regex),
         ],
     }
@@ -376,7 +390,7 @@ class PuppetLexer(RegexLexer):
         ],
 
         'operators': [
-            (r'(=>|\?|<|>|=|\+|-|/|\*|~|!|\|)', Operator),
+            (r'=>|\?|<|>|=|\+|-|/|\*|~|!|\|', Operator),
             (r'(in|and|or|not)\b', Operator.Word),
         ],
 
@@ -527,7 +541,7 @@ class MscgenLexer(RegexLexer):
             (_var, Name.Variable),
             # Other
             (r'\[', Punctuation, 'attrs'),
-            (r'\{|\}|,|;', Punctuation),
+            (r'[{},;]', Punctuation),
             include('comments')
         ],
         'attrs': [
@@ -535,6 +549,9 @@ class MscgenLexer(RegexLexer):
             (_var + r'(\s*)(=)(\s*)' + _var,
              bygroups(Name.Attribute, Whitespace, Operator, Whitespace,
                       String)),
+            # a name without a value: take all of it at once, since the rule
+            # above scans the whole word each time it fails
+            (r'\w+', Error),
             (r',', Punctuation),
             include('comments')
         ],
@@ -567,7 +584,7 @@ class VGLLexer(RegexLexer):
              r'|global|set|join|library|compile_option|file|exists|create|copy'
              r'|delete|enable|windows|name|notprotected)(?! *[=<>.,()])',
              Keyword),
-            (r'(true|false|null|empty|error|locked)', Keyword.Constant),
+            (r'true|false|null|empty|error|locked', Keyword.Constant),
             (r'[~^*#!%&\[\]()<>|+=:;,./?-]', Operator),
             (r'"[^"]*"', String),
             (r'(\.)([a-z_$][\w$]*)', bygroups(Operator, Name.Attribute)),
@@ -690,12 +707,12 @@ class PanLexer(RegexLexer):
             (r'\\[\w\W]', String.Escape),
             (r'(\b\w+)(\s*)(=)', bygroups(Name.Variable, Whitespace, Operator)),
             (r'[\[\]{}()=]+', Operator),
-            (r'<<\s*(\'?)\\?(\w+)[\w\W]+?\2', String),
+            (r'<<\s*(\'?)\\?(\w+)\b[\w\W]+?\2', String),
             (r';', Punctuation),
         ],
         'data': [
-            (r'(?s)"(\\\\|\\[0-7]+|\\.|[^"\\])*"', String.Double),
-            (r"(?s)'(\\\\|\\[0-7]+|\\.|[^'\\])*'", String.Single),
+            (r'(?s)"(\\.|[^"\\])*"', String.Double),
+            (r"(?s)'(\\.|[^'\\])*'", String.Single),
             (r'\s+', Whitespace),
             (r'[^=\s\[\]{}()$"\'`\\;#]+', Text),
             (r'\d+(?= |\Z)', Number),
@@ -778,7 +795,7 @@ class CrmshLexer(RegexLexer):
             (rf'([\w#$-]+)(?:(:)({rsc_role_action}))?(?![\w#$-])',
              bygroups(Name, Punctuation, Operator.Word)),
             # punctuation
-            (r'(\\(?=\n)|[\[\](){}/:@])', Punctuation),
+            (r'\\(?=\n)|[\[\](){}/:@]', Punctuation),
             (r'\s+|\n', Whitespace),
         ],
     }
@@ -855,7 +872,7 @@ class FlatlineLexer(RegexLexer):
             (valid_name, Name.Variable),
 
             # parentheses
-            (r'(\(|\))', Punctuation),
+            (r'[()]', Punctuation),
         ],
     }
 

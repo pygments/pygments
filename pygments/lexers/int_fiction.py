@@ -74,7 +74,7 @@ class Inform6Lexer(RegexLexer):
             (r'\(', Punctuation, ('expression', '_expression')),
             (r'\)', Punctuation, '#pop'),
             (r'\[', Punctuation, ('#pop', 'statements', 'locals')),
-            (rf'>(?=(\s+|(![^{_newline}]*))*[>;])', Punctuation),
+            (rf'>(?=(\s|(![^{_newline}]*))*[>;])', Punctuation),
             (rf'\+\+|[{_dash}]{{2}}(?!>)', Operator),
             (r',', Punctuation, '_expression'),
             (rf'&&?|\|\|?|[=~><]?=|[{_dash}]{{1,2}}>?|\.\.?[&#]?|::|[<>+*/%]',
@@ -411,7 +411,7 @@ class Inform6Lexer(RegexLexer):
         'property-keyword*': [
             include('_whitespace'),
             (words(('additive', 'individual', 'long'),
-                suffix=rf'\b(?=(\s*|(![^{_newline}]*[{_newline}]))*[_a-zA-Z])'),
+                suffix=rf'\b(?=(\s|(![^{_newline}]*[{_newline}]))*[_a-zA-Z])'),
              Keyword),
             default('#pop')
         ],
@@ -438,7 +438,7 @@ class Inform6Lexer(RegexLexer):
             (r'(font|style)\b', Keyword,
              ('default', 'miscellaneous-keyword?')),
             (r'for\b', Keyword, ('for', '(?')),
-            (r'(if|switch|while)', Keyword,
+            (r'if|switch|while', Keyword,
              ('expression', '_expression', '(?')),
             (r'(jump|save|restore)\b', Keyword, ('default', 'label?')),
             (r'objectloop\b', Keyword,
@@ -457,9 +457,9 @@ class Inform6Lexer(RegexLexer):
             (r'(bold|fixed|from|near|off|on|reverse|roman|to|underline)\b',
              Keyword, '#pop'),
             (r'(a|A|an|address|char|name|number|object|property|string|the|'
-             rf'The)\b(?=(\s+|(![^{_newline}]*))*\))', Keyword.Pseudo,
+             rf'The)\b(?=(\s|(![^{_newline}]*))*\))', Keyword.Pseudo,
              '#pop'),
-            (rf'{_name}(?=(\s+|(![^{_newline}]*))*\))', Name.Function,
+            (rf'{_name}(?=(\s|(![^{_newline}]*))*\))', Name.Function,
              '#pop'),
             default('#pop')
         ],
@@ -533,7 +533,7 @@ class Inform6Lexer(RegexLexer):
         """We try to find a keyword which seem relatively common, unfortunately
         there is a decent overlap with Smalltalk keywords otherwise here.."""
         result = 0
-        if re.search('\borigsource\b', text, re.IGNORECASE):
+        if re.search(r'\borigsource\b', text, re.IGNORECASE):
             result += 0.05
 
         return result
@@ -733,10 +733,7 @@ class Inform7Lexer(RegexLexer):
 
     def __init__(self, **options):
         level = options.get('i6t', '+i6t-not-inline')
-        if level not in self._all_tokens:
-            self._tokens = self.__class__.process_tokendef(level)
-        else:
-            self._tokens = self._all_tokens[level]
+        self._tokens = self.__class__.get_variant_tokens(level)
         RegexLexer.__init__(self, **options)
 
 
@@ -767,7 +764,9 @@ class Tads3Lexer(RegexLexer):
 
     flags = re.DOTALL | re.MULTILINE
 
-    _comment_single = r'(?://(?:[^\\\n]|\\+[\w\W])*$)'
+    # A run of backslashes is only matched together with the character that
+    # ends it (so the run can't be split in several ways), or at the very end.
+    _comment_single = r'(?://(?:[^\\\n]|\\+[^\\])*(?:\\{2,})?$)'
     _comment_multiline = r'(?:/\*(?:[^*]|\*(?!/))*\*/)'
     _escape = (r'(?:\\(?:[\n\\<>"\'^v bnrt]|u[\da-fA-F]{,4}|x[\da-fA-F]{,2}|'
                r'[0-3]?[0-7]{1,2}))')
@@ -780,7 +779,7 @@ class Tads3Lexer(RegexLexer):
 
     def _make_string_state(triple, double, verbatim=None, _escape=_escape):
         if verbatim:
-            verbatim = ''.join([f'(?:{re.escape(c.lower())}|{re.escape(c.upper())})'
+            verbatim = ''.join([f'[{re.escape(c.lower())}{re.escape(c.upper())}]'
                                 for c in verbatim])
         char = r'"' if double else r"'"
         token = String.Double if double else String.Single

@@ -47,8 +47,8 @@ class PerlLexer(RegexLexer):
             (r'\$(\\\\|\\[^\\]|[^\\$])*\$[egimosx]*', String.Regex, '#pop'),
         ],
         'root': [
-            (r'\A\#!.+?$', Comment.Hashbang),
-            (r'\#.*?$', Comment.Single),
+            (r'\A#!.+?$', Comment.Hashbang),
+            (r'#.*?$', Comment.Single),
             (r'^=[a-zA-Z0-9]+\s+.*?\n=cut', Comment.Multiline),
             (words((
                 'case', 'continue', 'do', 'else', 'elsif', 'for', 'foreach',
@@ -62,7 +62,7 @@ class PerlLexer(RegexLexer):
             # common delimiters
             (r's/(\\\\|\\[^\\]|[^\\/])*/(\\\\|\\[^\\]|[^\\/])*/[egimosx]*',
                 String.Regex),
-            (r's!(\\\\|\\!|[^!])*!(\\\\|\\!|[^!])*![egimosx]*', String.Regex),
+            (r's!(?:\\[\s\S]|[^\\!])*!(?:\\[\s\S]|[^\\!])*![egimosx]*', String.Regex),
             (r's\\(\\\\|[^\\])*\\(\\\\|[^\\])*\\[egimosx]*', String.Regex),
             (r's@(\\\\|\\[^\\]|[^\\@])*@(\\\\|\\[^\\]|[^\\@])*@[egimosx]*',
                 String.Regex),
@@ -113,8 +113,11 @@ class PerlLexer(RegexLexer):
             (r'(<<)([\'"]?)([a-zA-Z_]\w*)(\2;?\n.*?\n)(\3)(\n)',
              bygroups(String, String, String.Delimiter, String, String.Delimiter, Whitespace)),
             (r'__END__', Comment.Preproc, 'end-part'),
-            (r'\$\^[ADEFHILMOPSTWX]', Name.Variable.Global),
+            (r'[$@%](\^[A-Z\[\\\]^_?]|\{\^[A-Z]\w*\})', Name.Variable.Global),
+            (r'(@[-+]|%[-+!])(?=\s*[;,)}\]])', Name.Variable.Global),
             (r"\$[\\\"\[\]'&`+*.,;=%~?@$!<>(^|/-](?!\w)", Name.Variable.Global),
+            # modulus, not the sigil of a hash
+            (r'%=|%(?=\s)|(?<=[)\]}\d])%', Operator),
             (r'[$@%#]+', Name.Variable, 'varname'),
             (r'0_?[0-7]+(_[0-7]+)*', Number.Oct),
             (r'0x[0-9A-Fa-f]+(_[0-9A-Fa-f]+)*', Number.Hex),
@@ -126,11 +129,11 @@ class PerlLexer(RegexLexer):
             (r"'(\\\\|\\[^\\]|[^'\\])*'", String),
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
             (r'`(\\\\|\\[^\\]|[^`\\])*`', String.Backtick),
-            (r'<([^\s>]+)>', String.Regex),
+            (r'<([^\s<>]+)>', String.Regex),
             (r'(q|qq|qw|qr|qx)\{', String.Other, 'cb-string'),
             (r'(q|qq|qw|qr|qx)\(', String.Other, 'rb-string'),
             (r'(q|qq|qw|qr|qx)\[', String.Other, 'sb-string'),
-            (r'(q|qq|qw|qr|qx)\<', String.Other, 'lt-string'),
+            (r'(q|qq|qw|qr|qx)<', String.Other, 'lt-string'),
             (r'(q|qq|qw|qr|qx)([\W_])[\s\S]*?\2', String.Other),
             (r'(package)(\s+)([a-zA-Z_]\w*(?:::[a-zA-Z_]\w*)*)',
              bygroups(Keyword, Whitespace, Name.Namespace)),
@@ -154,8 +157,10 @@ class PerlLexer(RegexLexer):
         'varname': [
             (r'\s+', Whitespace),
             (r'\{', Punctuation, '#pop'),    # hash syntax?
-            (r'\)|,', Punctuation, '#pop'),  # argument specifier
+            (r'[),]', Punctuation, '#pop'),  # argument specifier
             (r'\w+::', Name.Namespace),
+            (r'([\w:]+)(\s*)(%)(?=-?[$\d(])',
+             bygroups(Name.Variable, Whitespace, Operator), '#pop'),
             (r'[\w:]+', Name.Variable, '#pop'),
         ],
         'name': [
@@ -197,8 +202,8 @@ class PerlLexer(RegexLexer):
         'lt-string': [
             (r'\\[<>\\]', String.Other),
             (r'\\', String.Other),
-            (r'\<', String.Other, 'lt-string'),
-            (r'\>', String.Other, '#pop'),
+            (r'<', String.Other, 'lt-string'),
+            (r'>', String.Other, '#pop'),
             (r'[^<>]+', String.Other)
         ],
         'end-part': [
@@ -599,8 +604,8 @@ class Perl6Lexer(ExtendedRegexLexer):
             (r'#[`|=](?P<delimiter>(?P<first_char>[' + ''.join(PERL6_BRACKETS) + r'])(?P=first_char)*)',
              brackets_callback(Comment.Multiline)),
             (r'#[^\n]*$', Comment.Single),
-            (r'^(\s*)=begin\s+(\w+)\b.*?^\1=end\s+\2', Comment.Multiline),
-            (r'^(\s*)=for.*?\n\s*?\n', Comment.Multiline),
+            (r'^([^\S\n]*)=begin\s+(\w+)\b.*?^\1=end\s+\2', Comment.Multiline),
+            (r'^([^\S\n]*)=for.*?\n\s*?\n', Comment.Multiline),
             (r'^=.*?\n\s*?\n', Comment.Multiline),
             (r'(regex|token|rule)(\s*' + PERL6_IDENTIFIER_RANGE + '+:sym)',
              bygroups(Keyword, Name), 'token-sym-brackets'),
@@ -637,7 +642,7 @@ class Perl6Lexer(ExtendedRegexLexer):
              r'(?P=first_char)*)', brackets_callback(String.Regex)),
             (r'(?:s|ss|tr)\s*(?::[\w\s:]+)?\s*/(?:\\\\|\\/|.)*?/(?:\\\\|\\/|.)*?/',
              String.Regex),
-            (r'<[^\s=].*?\S>', String),
+            (r'<[^\s=].{0,500}?\S>', String),
             (_build_word_match(PERL6_OPERATORS), Operator),
             (r'\w' + PERL6_IDENTIFIER_RANGE + '*', Name),
             (r"'(\\\\|\\[^\\]|[^'\\])*'", String),

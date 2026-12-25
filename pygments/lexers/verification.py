@@ -47,9 +47,9 @@ class BoogieLexer(RegexLexer):
 
             (words(('bool', 'int', 'real', 'ref'), suffix=r'\b'), Keyword.Type),
             include('numbers'),
-            (r"(>=|<=|:=|!=|==>|&&|\|\||[+/\-=>*<\[\]])", Operator),
+            (r">=|<=|:=|!=|==>|&&|\|\||[+/\-=>*<\[\]]", Operator),
             (r'\{.*?\}', Generic.Emph), #triggers
-            (r"([{}():;,.])", Punctuation),
+            (r"[{}():;,.]", Punctuation),
             # Identifier
             (r'[a-zA-Z_]\w*', Name),
         ],
@@ -100,7 +100,7 @@ class SilverLexer(RegexLexer):
             include('numbers'),
             (r'[!%&*+=|?:<>/\-\[\]]', Operator),
             (r'\{.*?\}', Generic.Emph), #triggers
-            (r'([{}():;,.])', Punctuation),
+            (r'[{}():;,.]', Punctuation),
             # Identifier
             (r'[\w$]\w*', Name),
         ],

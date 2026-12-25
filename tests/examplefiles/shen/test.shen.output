@@ -704,8 +704,7 @@
 'X'           Name.Variable
 ' '           Text.Whitespace
 '"'           Literal.String
-'a'           Literal.String
-'b'           Literal.String
+'ab'          Literal.String
 'c'           Literal.String
 '"'           Literal.String
 ')'           Punctuation
@@ -771,12 +770,7 @@
 ']'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
-'s'           Literal.String
-'t'           Literal.String
-'r'           Literal.String
-'i'           Literal.String
-'n'           Literal.String
-'g'           Literal.String
+'string'      Literal.String
 '"'           Literal.String
 ' '           Text.Whitespace
 '->'          Punctuation
@@ -1335,8 +1329,7 @@
 '\n\n'        Text.Whitespace
 
 '"'           Literal.String
-'a'           Literal.String
-'b'           Literal.String
+'ab'          Literal.String
 'c'           Literal.String
 '~A'          Literal.String.Interpol
 ' '           Literal.String
@@ -1344,20 +1337,10 @@
 '~R'          Literal.String.Interpol
 ' '           Literal.String
 '~%'          Literal.String.Interpol
-' '           Literal.String
-'b'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'h'           Literal.String
-'\n'          Literal.String
-
-' '           Literal.String
+' blah\n '    Literal.String
 'c#30;'       Literal.String.Escape
 'c#31;'       Literal.String.Escape
-'b'           Literal.String
-'l'           Literal.String
-'a'           Literal.String
-'h'           Literal.String
+'blah'        Literal.String
 '"'           Literal.String
 '\n\n'        Text.Whitespace
 
