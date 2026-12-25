@@ -503,6 +503,9 @@ class DartLexer(RegexLexer):
             (r'\b(abstract|async|await|const|covariant|extends|external|factory|final|'
              r'get|implements|late|native|on|operator|required|set|static|sync|typedef|'
              r'var|with|yield)\b', Keyword.Declaration),
+            # Symbol literals: #name, #qualified.name or #operator
+            (r'#(?:[a-zA-Z_$][\w$]*(?:\.[a-zA-Z_$][\w$]*)*|'
+             r'\[\]=?|==|~/|>>>|<<|>>|[<>]=?|[~*/%+\-&^|])', String.Symbol),
             (r'\b(bool|double|dynamic|int|num|Function|Never|Null|Object|String|void)\b',
              Keyword.Type),
             (r'\b(false|null|true)\b', Keyword.Constant),
@@ -544,8 +547,19 @@ class DartLexer(RegexLexer):
             (r"\\(x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|u\{[0-9A-Fa-f]*\}|[a-z'\"$\\])",
              String.Escape),
             (r'(\$)([a-zA-Z_]\w*)', bygroups(String.Interpol, Name)),
-            (r'(\$\{)(.*?)(\})',
-             bygroups(String.Interpol, using(this), String.Interpol))
+            (r'\$\{', String.Interpol, 'interpolation')
+        ],
+        'interpolation': [
+            (r'\}', String.Interpol, '#pop'),
+            include('interpolated_code')
+        ],
+        'interpolation_braces': [
+            (r'\}', Punctuation, '#pop'),
+            include('interpolated_code')
+        ],
+        'interpolated_code': [
+            (r'\{', Punctuation, 'interpolation_braces'),
+            include('root')
         ],
         'string_double': [
             (r'"', String.Double, '#pop'),

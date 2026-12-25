@@ -1,0 +1,50 @@
+---input---
+Symbol s = #foo;
+#foo.bar.baz
+#_private
+#void
+#+
+#[]=
+#>>>
+#<=
+{#a: 1}
+
+---tokens---
+'Symbol'      Name
+' '           Text.Whitespace
+'s'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'#foo'        Literal.String.Symbol
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'#foo.bar.baz' Literal.String.Symbol
+'\n'          Text.Whitespace
+
+'#_private'   Literal.String.Symbol
+'\n'          Text.Whitespace
+
+'#void'       Literal.String.Symbol
+'\n'          Text.Whitespace
+
+'#+'          Literal.String.Symbol
+'\n'          Text.Whitespace
+
+'#[]='        Literal.String.Symbol
+'\n'          Text.Whitespace
+
+'#>>>'        Literal.String.Symbol
+'\n'          Text.Whitespace
+
+'#<='         Literal.String.Symbol
+'\n'          Text.Whitespace
+
+'{'           Punctuation
+'#a'          Literal.String.Symbol
+':'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number
+'}'           Punctuation
+'\n'          Text.Whitespace
