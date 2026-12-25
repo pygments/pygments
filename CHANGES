@@ -367,8 +367,11 @@ Version 2.22.0
   * Inform 6: Fix exponential running time on a keyword or name followed by a
     long run of blanks before something unexpected
   * YAML: Fix quadratic running time on a long line without a ``: ``; a key
-    can be at most 1024 characters long, as the YAML specification limits an
-    implicit key (#3688)
+    can be at most 1024 characters long (#3688)
+  * Inform 6, ooc, Racket, Raku, Rita, Tact, TADS 3: Fix running time
+    that grows exponentially with the length of the input, or an endless loop
+    in the case of Tact, on a short unterminated string, regex or
+    interpolation (#3697)
 
 - Other fixed bugs:
 

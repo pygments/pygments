@@ -24,6 +24,8 @@ class TactLexer(RegexLexer):
     url = "https://tact-lang.org"
     version_added = '2.18'
 
+    _modifiers = r'(?:get|native|extends|mutates|virtual|override|inline|abstract)'
+
     tokens = {
         'root': [
             (r'\s+', Whitespace),
@@ -146,7 +148,9 @@ class TactLexer(RegexLexer):
             include('block-declaration-in'),
         ],
         'fun-declaration-in': [
-            (r'(?=\b(?:(?:get|native|extends|mutates|virtual|override|inline|abstract)\s*)*fun\b)', Keyword, 'fun-declaration')
+            # Consume the first word, since `fun-declaration` ends right after
+            # a `;` or `}`, which can also precede the declaration.
+            (rf'\b(?:{_modifiers}\b(?=\s*(?:{_modifiers}\b\s*)*fun\b)|fun\b)', Keyword, 'fun-declaration')
         ],
         'fun-declaration': [
             (r'(?<=\}|;)', Punctuation, '#pop'),

@@ -17,7 +17,6 @@
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-''            Keyword
 'native'      Keyword
 ' '           Text.Whitespace
 'fun'         Keyword
@@ -51,7 +50,6 @@
 ';'           Punctuation
 '\n\n'        Text.Whitespace
 
-''            Keyword
 'fun'         Keyword
 ' '           Text.Whitespace
 'b'           Name.Function
@@ -66,7 +64,6 @@
 '}'           Punctuation
 '\n\n'        Text.Whitespace
 
-''            Keyword
 'get'         Keyword
 ' '           Text.Whitespace
 'mutates'     Keyword
@@ -112,7 +109,6 @@
 '}'           Punctuation
 '\n\n'        Text.Whitespace
 
-''            Keyword
 'fun'         Keyword
 ' '           Text.Whitespace
 'beginTailString' Name.Function
@@ -230,7 +226,6 @@
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n    '      Text.Whitespace
-''            Keyword
 'override'    Keyword
 ' '           Text.Whitespace
 'get'         Keyword
@@ -256,7 +251,6 @@
 '\n    '      Text.Whitespace
 '}'           Punctuation
 '\n    '      Text.Whitespace
-''            Keyword
 'virtual'     Keyword
 ' '           Text.Whitespace
 'fun'         Keyword
@@ -273,7 +267,6 @@
 '\n    '      Text.Whitespace
 '}'           Punctuation
 '\n\n    '    Text.Whitespace
-''            Keyword
 'abstract'    Keyword
 ' '           Text.Whitespace
 'fun'         Keyword
@@ -429,7 +422,6 @@
 '\n        \n    ' Text.Whitespace
 '}'           Punctuation
 '\n\n    '    Text.Whitespace
-''            Keyword
 'get'         Keyword
 ' '           Text.Whitespace
 'fun'         Keyword
@@ -593,7 +585,6 @@
 '\n    '      Text.Whitespace
 '}'           Punctuation
 '\n\n    '    Text.Whitespace
-''            Keyword
 'override'    Keyword
 ' '           Text.Whitespace
 'fun'         Keyword

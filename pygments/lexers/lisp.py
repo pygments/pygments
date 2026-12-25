@@ -1449,7 +1449,7 @@ class RacketLexer(RegexLexer):
             (r'#<<(.+)\n(^(?!\1$).*$\n)*^\1$', String.Heredoc, '#pop'),
             (r'#\\(u[\da-fA-F]{1,4}|U[\da-fA-F]{1,8})', String.Char, '#pop'),
             (r'(?is)#\\([0-7]{3}|[a-z]+|.)', String.Char, '#pop'),
-            (r'(?s)#[pr]x#?"(\\?.)*?"', String.Regex, '#pop'),
+            (r'(?s)#[pr]x#?"(?:\\.|[^\\"])*"', String.Regex, '#pop'),
 
             # Constants
             (r'#(true|false|[tTfF])', Name.Constant, '#pop'),
