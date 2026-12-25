@@ -88,12 +88,15 @@ class CypherLexer(RegexLexer):
             (r'(<-\[)(.{0,500}?)(\]-)', bygroups(Operator, using(this), Operator)),
             (r'(-\[)(.{0,500}?)(\]-)', bygroups(Operator, using(this), Operator)),
             (r'-->|<--|\[|\]', Operator),
+            (r'=~', Operator),
             (r'<|>|<>|=|<=|=>|\(|\)|\||:|,|;', Punctuation),
             (r'[.*{}]', Punctuation),
         ],
         'strings': [
             (r'([\'"])(?:\\[tbnrf\'"\\]|[^\\])*?\1', String),
             (r'`(?:``|[^`])+`', Name.Variable),
+            # query parameters
+            (r'\$(?:\w+|`(?:``|[^`])+`)', Name.Variable),
         ],
         'whitespace': [
             (r'\s+', Whitespace),
