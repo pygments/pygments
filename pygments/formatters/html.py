@@ -721,7 +721,7 @@ class HtmlFormatter(Formatter):
         # content in the other cell also is wrapped in a div, some browsers in
         # some configurations seem to mess up the formatting...
         yield 0, (f'<table class="{self.cssclass}table">' + filename_tr +
-            '<tr><td class="linenos"><div class="linenodiv"><pre>' +
+            '<tr><td class="linenos"><div class="linenodiv"><pre><span></span>' +
             ls + '</pre></div></td><td class="code">')
         yield 0, '<div>'
         yield 0, dummyoutfile.getvalue()

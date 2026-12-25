@@ -132,6 +132,14 @@ def test_lineanchors():
     assert re.search("<pre>\\s*<span>\\s*</span>\\s*<a id=\"foo-1\" name=\"foo-1\" href=\"#foo-1\">", html)
 
 
+def test_table_linenos_leading_empty_span():
+    outfile = StringIO()
+    fmt = HtmlFormatter(linenos='table')
+    fmt.format(tokensource, outfile)
+    html = outfile.getvalue()
+    assert '<div class="linenodiv"><pre><span></span>' in html
+
+
 def test_lineanchors_with_startnum():
     optdict = dict(lineanchors="foo", linenostart=5)
     outfile = StringIO()
