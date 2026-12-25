@@ -544,6 +544,8 @@ class DartLexer(RegexLexer):
             # pseudo-keyword negate intentionally left out
         ],
         'class': [
+            # unnamed extension: "extension on Type"
+            (r'on(?=\s+[a-zA-Z_$])', Keyword.Declaration, '#pop'),
             (r'[a-zA-Z_$]\w*', Name.Class, '#pop')
         ],
         'import_decl': [
