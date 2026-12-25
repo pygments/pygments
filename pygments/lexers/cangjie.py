@@ -258,6 +258,16 @@ def _build_keyword_map():
 
 _KEYWORD_MAP = _build_keyword_map()
 
+# Negative lookahead used by the fast identifier path so words with dedicated
+# declaration/statement/keyword rules are handled by those states instead.
+_UNRESERVED_IDENT_START = (
+    r"(?!(?:"
+    + "|".join(
+        re.escape(word) for word in sorted(_KEYWORD_MAP, key=len, reverse=True)
+    )
+    + r")\b)"
+)
+
 _CONTEXTUAL_KEYWORDS = frozenset(
     {
         "abstract",
@@ -283,12 +293,13 @@ class CangjieLexer(ExtendedRegexLexer):
         "root": [
             include("whitespace"),
             include("annotations"),
+            (r"(~init)(\s*)(?=\()", Keyword.Declaration, "init_params"),
+            include("expressions_early"),
+            include("expressions_unreserved"),
             include("package_import"),
             include("declarations"),
             include("statements"),
-            include("expressions"),
-            (r"[^\S\n]+", Whitespace),
-            (r"\n", Whitespace),
+            include("expressions_late"),
         ],
         "whitespace": [
             (r"[^\S\n]+", Whitespace),
@@ -731,36 +742,28 @@ class CangjieLexer(ExtendedRegexLexer):
         ],
         "statements": [
             (r"(if)(?=\s*\()", Keyword, "condition"),
-            (r"(else)\b", Keyword),
             (r"(while)(?=\s*\()", Keyword, "condition"),
-            (r"(do)\b", Keyword),
             (r"(for)(\s*)(\()", bygroups(Keyword, Whitespace, Punctuation), "for_loop"),
             (r"(match)(\s*)(\()", bygroups(Keyword, Whitespace, Punctuation), "match_expr"),
             (r"(match)(\s*)(\{)", bygroups(Keyword, Whitespace, Punctuation), "match_block"),
             (r"(case)(?=\s+)", Keyword, "case_pattern"),
-            (r"(try)(?=\s*\{)", Keyword),
             (r"(try)(\s*)(\()", bygroups(Keyword, Whitespace, Punctuation), "try_resource"),
             (r"(catch)(?=\s*\()", Keyword, "catch_param"),
-            (r"(finally)\b", Keyword),
-            (r"(throw)\b", Keyword),
-            (r"(return)\b", Keyword),
-            (r"(break|continue)\b", Keyword),
-            (r"(unsafe)(?=\s*\{)", Keyword),
-            (r"(spawn)\b", Keyword),
-            (r"(synchronized)\b", Keyword),
-            (r"(handle)\b", Keyword),
-            (r"(perform)\b", Keyword),
-            (r"(resume)\b", Keyword),
-            (r"(in)\b", Keyword),
-            (r"(where)\b", Keyword),
-            (r"(mut)\b", Keyword),
-            (r"(static)\b", Keyword),
+            (
+                (
+                    r"(?:else|do|finally|throw|return|break|continue|spawn|"
+                    r"synchronized|handle|perform|resume|in|where|mut|static|"
+                    r"with)\b"
+                ),
+                Keyword,
+            ),
             (
                 r"(internal)(?=[ \t]+(?:static|const|mut|operator|open|sealed|"
                 r"abstract|override|redef|foreign)\b)",
                 Keyword,
             ),
-            (r"(with)\b", Keyword),
+            (r"(try)(?=\s*\{)", Keyword),
+            (r"(unsafe)(?=\s*\{)", Keyword),
             (
                 r"(const)(\s+)(func)",
                 bygroups(Keyword.Declaration, Whitespace, Keyword.Declaration),
@@ -952,38 +955,62 @@ class CangjieLexer(ExtendedRegexLexer):
         "expressions": [
             (r"[^\S\n]+", Whitespace),
             (r"\n", Whitespace),
-            (r"quote\b", Keyword, "quote_body"),
             (r"//[^\n]*", Comment.Single),
             (r"/\*", _multiline_comment_callback),
             include("annotations"),
+            include("expressions_early"),
+            include("expressions_late"),
+        ],
+        "expressions_early": [
+            (r"\{", Punctuation, "block"),
+            (r"\(", Punctuation, "paren_expr"),
+            (r"\[", Punctuation, "index_expr"),
+            (r"[}\]\)]", Punctuation, "#pop"),
+            (r"[,;]", Punctuation),
             include("strings"),
             include("literals"),
             include("operators"),
-            (
-                r"(" + _IDENT_LOWER + r")(\.)",
-                bygroups(Name.Variable, Operator),
-                "member_access",
-            ),
+            (r"(:)", Punctuation),
             (
                 r"(" + _IDENT_UPPER + r")(\.)",
                 bygroups(Name.Class, Operator),
                 "member_access",
             ),
-            (r"\.\.\.|\.\.=|\.\.", Operator),
-            (r"(\.)", Operator, "member_after_dot"),
             (r'J"', String, "jstring"),
             include("types_no_nullable"),
+        ],
+        "expressions_late": [
+            (r"quote\b", Keyword, "quote_body"),
+            (
+                r"(" + _IDENT_LOWER + r")(\.)",
+                bygroups(Name.Variable, Operator),
+                "member_access",
+            ),
             include("identifiers"),
-            (r"\{", Punctuation, "block"),
-            (r"\(", Punctuation, "paren_expr"),
-            (r"\[", Punctuation, "index_expr"),
-            (r"\}", Punctuation, "#pop"),
-            (r"\)", Punctuation, "#pop"),
-            (r"\]", Punctuation, "#pop"),
-            (r"(,)", Punctuation),
-            (r"(;)", Punctuation),
-            (r"(:)", Punctuation),
-            (r"(<:)", Operator),
+        ],
+        "expressions_unreserved": [
+            (
+                _UNRESERVED_IDENT_START + r"(" + _IDENT_LOWER + r")(\.)",
+                bygroups(Name.Variable, Operator),
+                "member_access",
+            ),
+            (r"(`" + _IDENT + r"`)", Name.Variable),
+            (
+                _UNRESERVED_IDENT_START + r"(" + _IDENT + r")(!)(:)",
+                bygroups(Name.Variable, Operator, Punctuation),
+            ),
+            (
+                _UNRESERVED_IDENT_START + r"(" + _IDENT + r")(!)",
+                bygroups(Name.Variable, Operator),
+            ),
+            (r"(" + _MACRO_IDENT + r")", Name.Variable),
+            (r"(\$\()", bygroups(Name.Variable), "macro_interpolation"),
+            (
+                _UNRESERVED_IDENT_START + r"(" + _IDENT + r")(\()",
+                bygroups(Name.Function, Punctuation),
+                "paren_expr",
+            ),
+            (_UNRESERVED_IDENT_START + _IDENT_LOWER, Name.Variable),
         ],
         "member_access": [
             include("strings"),
@@ -1050,22 +1077,15 @@ class CangjieLexer(ExtendedRegexLexer):
         "literals": [
             (r"\b(true|false)\b", Keyword.Constant),
             (
-                r"0x[0-9a-fA-F_]*\.[0-9a-fA-F][0-9a-fA-F_]*[pP][+-]?[0-9][0-9_]*",
+                (
+                    r"0x[0-9a-fA-F_]*\.[0-9a-fA-F][0-9a-fA-F_]*[pP][+-]?[0-9][0-9_]*"
+                    r"|\d[_\d]*\.\d[_\d]*(?:[eE][+-]?\d[_\d]*)?(?:f16|f32|f64)?"
+                    r"|\.\d[_\d]*(?:[eE][+-]?\d[_\d]*)?(?:f16|f32|f64)?"
+                    r"|\d[_\d]*[eE][+-]?\d[_\d]*(?:f16|f32|f64)?"
+                    r"|\d[_\d]*(?:f16|f32|f64)"
+                ),
                 Number.Float,
             ),
-            (
-                r"\d[_\d]*\.\d[_\d]*(?:[eE][+-]?\d[_\d]*)?(?:f16|f32|f64)?",
-                Number.Float,
-            ),
-            (
-                r"\.\d[_\d]*(?:[eE][+-]?\d[_\d]*)?(?:f16|f32|f64)?",
-                Number.Float,
-            ),
-            (
-                r"\d[_\d]*[eE][+-]?\d[_\d]*(?:f16|f32|f64)?",
-                Number.Float,
-            ),
-            (r"\d[_\d]*(?:f16|f32|f64)", Number.Float),
             (
                 r"(\d[_\d]*)(i8|i16|i32|i64|u8|u16|u32|u64)",
                 bygroups(Number.Integer, Number),
@@ -1083,9 +1103,10 @@ class CangjieLexer(ExtendedRegexLexer):
                 bygroups(Number.Oct, Number),
             ),
             (r"(\d[_\d]*)", Number.Integer),
-            (r"(b'([^\\']|\\.)*')", String.Char),
-            (r"(r'([^\\']|\\.)*')", String.Char),
-            (r"'([^\\']|\\.)*'", String.Char),
+            (
+                r"b'([^\\']|\\.)*'|r'([^\\']|\\.)*'|'([^\\']|\\.)*'",
+                String.Char,
+            ),
         ],
         "strings": [
             (r'"""', String, "triple_string"),
@@ -1128,26 +1149,16 @@ class CangjieLexer(ExtendedRegexLexer):
             (r"\\", String),
         ],
         "operators": [
-            (r"\+\+|--", Operator),
-            (r"\.\.\.|\.\.=|\.\.", Operator),
             (r"\?\.", Operator, "member_after_dot"),
-            (r"\?\?|\?\[|\?\(|\?\{", Operator),
-            (r"\|>|~>", Operator),
-            (r"<:", Operator),
-            (r"::", Operator),
-            (r"!in\b", Operator),
-            (r"->", Operator),
-            (r"=>", Operator),
-            (r"<-", Operator),
-            (r"\*\*=|\*=|/=|%=|\+=|-=|<<=|>>=|&=|\|=|\^=|&&=|\|\|=", Operator),
-            (r"<<|>>", Operator),
-            (r"==|!=|<=|>=|<|>", Operator),
-            (r"\|\||&&|!", Operator),
-            (r"\*\*|\+|-|\*|/|%", Operator),
-            (r"&|\||\^|~", Operator),
-            (r"=", Operator),
-            (r"\?", Operator),
-            (r"\.", Operator),
+            (
+                (
+                    r"\+\+|--|\.\.\.|\.\.=|\.\.|\?\?|\?\[|\?\(|\?\{|\|>|~>|<:|::"
+                    r"|!in\b|->|=>|<-|\*\*=|\*=|/=|%=|\+=|-=|<<=|>>=|&=|\|=|\^=|"
+                    r"&&=|\|\|=|<<|>>|==|!=|<=|>=|<|>|\|\||&&|!|\*\*|\+|-|\*|/|%"
+                    r"|&|\||\^|~|=|\?|\."
+                ),
+                Operator,
+            ),
         ],
         "identifiers": [
             (r"(`" + _IDENT + r"`)", Name.Variable),
@@ -1179,7 +1190,7 @@ class CangjieLexer(ExtendedRegexLexer):
         for index, token, value in ExtendedRegexLexer.get_tokens_unprocessed(
             self, text, context
         ):
-            if token in Name:
+            if token is Name or token.parent is Name:
                 new_token = _KEYWORD_MAP.get(value)
                 if new_token and value not in _CONTEXTUAL_KEYWORDS:
                     token = new_token
