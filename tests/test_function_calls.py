@@ -172,3 +172,37 @@ def test_rust_imported_names_and_aliases():
     assert (Name.Class.Ref, 'Widget') in tokens
     assert (Name.Class.Ref, 'Ωmega') in tokens
     assert (Name, 'local') in tokens
+
+
+def test_typst_function_definition_and_call():
+    tokens = list(lex('#let foo(x) = x\n#foo(1)\n', get_lexer_by_name('typst')))
+    assert (Name.Function, 'foo') in tokens
+    assert (Name.Function.Call, '#foo') in tokens
+
+
+def test_jslt_function_definition_and_reference():
+    tokens = list(lex('def foo(x) $x\nfoo:bar(1)', get_lexer_by_name('jslt')))
+    assert (Name.Function, 'foo') in tokens
+    assert (Name.Function.Call, 'foo:bar') in tokens
+
+
+def test_savi_function_definition_and_call():
+    tokens = list(lex(':fun foo\n  foo()\n', get_lexer_by_name('savi')))
+    assert (Name.Function, 'foo') in tokens
+    assert (Name.Function.Call, 'foo') in tokens
+
+
+def test_scheme_nested_function_definitions_and_calls():
+    source = '(define (outer x) (define (inner y) (worker y)) (inner x))\n(outer 1)'
+    tokens = list(lex(source, get_lexer_by_name('scheme')))
+    assert (Name.Function, 'outer') in tokens
+    assert (Name.Function, 'inner') in tokens
+    assert (Name.Function.Call, 'worker') in tokens
+    assert (Name.Function.Call, 'inner') in tokens
+    assert (Name.Function.Call, 'outer') in tokens
+
+
+def test_scheme_variable_definition_and_builtin_calls():
+    tokens = list(lex('(define value 1) (display value)', get_lexer_by_name('scheme')))
+    assert (Name.Variable, 'value') in tokens
+    assert (Name.Builtin, 'display') in tokens

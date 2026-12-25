@@ -60,7 +60,7 @@ class SchemeLexer(RegexLexer):
     # Recognizing builtins.
     def get_tokens_unprocessed(self, text):
         for index, token, value in super().get_tokens_unprocessed(text):
-            if token is Name.Function or token is Name.Variable:
+            if token is Name.Function.Call or token is Name.Variable:
                 if value in scheme_keywords:
                     yield index, Keyword, value
                 elif value in scheme_builtins:
@@ -240,10 +240,13 @@ class SchemeLexer(RegexLexer):
             (r"(?<='\()" + valid_name, Name.Variable, '#pop'),
             (r"(?<=#\()" + valid_name, Name.Variable, '#pop'),
 
+            # A procedure definition introduces a nested parameter list.
+            (r'(?<=\()define(?=\s)', Keyword, ('#pop', 'scheme-define')),
+
             # Functions -- note that this also catches variables
             # defined in let/let*, but there is little that can
             # be done about it.
-            (r'(?<=\()' + valid_name, Name.Function, '#pop'),
+            (r'(?<=\()' + valid_name, Name.Function.Call, '#pop'),
 
             # find the remaining variables
             (valid_name, Name.Variable, '#pop'),
@@ -257,6 +260,14 @@ class SchemeLexer(RegexLexer):
             # we get back to a state parsing expressions as needed in the
             # enclosing context.
             (r'[)\]]', Punctuation, '#pop:3'),
+        ],
+        'scheme-define': [
+            (r'\s+', Whitespace),
+            (r';.*?$', Comment.Single),
+            (r'(\()(\s*)(' + valid_name + r')',
+             bygroups(Punctuation, Whitespace, Name.Function),
+             ('#pop', 'value', 'scheme-root')),
+            default('#pop'),
         ],
         'multiline-comment': [
             (r'#\|', Comment.Multiline, '#push'),
