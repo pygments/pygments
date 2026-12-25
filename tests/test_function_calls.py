@@ -146,3 +146,29 @@ def test_more_definition_and_call_pairs(language, source):
 ])
 def test_more_call_only_rules(language, source, name):
     assert (Name.Function.Call, name) in list(lex(source, get_lexer_by_name(language)))
+
+
+def test_rust_imports_and_qualified_type_references():
+    source = ('use foo::{bar, Thing, nested::baz as alias};\nstruct Thing {}\n'
+              'fn f(x: alpha::Thing) -> Thing { alpha::beta::go(); }\n')
+    tokens = list(lex(source, get_lexer_by_name('rust')))
+    assert (Name.Namespace, 'foo') in tokens
+    assert (Name.Function.Call, 'bar') in tokens
+    assert (Name.Namespace, 'nested') in tokens
+    assert (Name.Function.Call, 'baz') in tokens
+    assert (Name, 'alias') in tokens
+    assert (Name.Class, 'Thing') in tokens
+    assert (Name.Class.Ref, 'Thing') in tokens
+    assert (Name.Namespace.Ref, 'alpha') in tokens
+    assert (Name.Namespace.Ref, 'beta') in tokens
+
+
+def test_rust_imported_names_and_aliases():
+    tokens = list(lex('use abc::{def, Widget, Ωmega, ghi as local};',
+                      get_lexer_by_name('rust')))
+    assert (Name.Namespace, 'abc') in tokens
+    assert (Name.Function.Call, 'def') in tokens
+    assert (Name.Function.Call, 'ghi') in tokens
+    assert (Name.Class.Ref, 'Widget') in tokens
+    assert (Name.Class.Ref, 'Ωmega') in tokens
+    assert (Name, 'local') in tokens
