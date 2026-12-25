@@ -1,3 +1,9 @@
+'include required.mk\n' Comment.Preproc
+
+'-include generated.mk\n' Comment.Preproc
+
+'sinclude optional.mk\n' Comment.Preproc
+
 'vpath  %.c src\n' Comment.Preproc
 
 'vpath  %.h header\n' Comment.Preproc
@@ -81,6 +87,16 @@
 '\n\n'        Text.Whitespace
 
 'main.o'      Name.Function
+':'           Operator
+' '           Text.Whitespace
+'hello'       Name
+'.'           Text
+'h'           Name
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'sinclude_target' Name.Function
 ':'           Operator
 ' '           Text.Whitespace
 'hello'       Name

@@ -39,7 +39,7 @@ class MakefileLexer(Lexer):
         # BSD Make
         r'\.\s*(include|undef|error|warning|if|else|elif|endif|for|endfor)|'
         # GNU Make
-        r'\s*(ifeq|ifneq|ifdef|ifndef|else|endif|-?include|define|endef|:|vpath)|'
+        r'\s*(ifeq|ifneq|ifdef|ifndef|else|endif|[-s]?include|define|endef|:|vpath)|'
         # GNU Automake
         r'\s*(if|else|endif))(?=\s)')
     r_comment = re.compile(r'^\s*@?#')
