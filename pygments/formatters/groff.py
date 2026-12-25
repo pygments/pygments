@@ -83,6 +83,8 @@ class GroffFormatter(Formatter):
         for _, ndef in self.style.iter_styles():
             if ndef.color is not None:
                 colors.add(ndef.color[1:])
+            if ndef.bgcolor is not None:
+                colors.add(ndef.bgcolor[1:])
 
         for color in sorted(colors):
             outfile.write('.defcolor ' + color + ' rgb #' + color + '\n')
