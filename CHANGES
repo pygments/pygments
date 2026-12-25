@@ -141,6 +141,9 @@ Version 2.22.0
   * Bash Session: Recognize BusyBox path prompts (``/var/log # ls``) and
     prompts that follow a ``[...]`` prefix without a space, and lex the
     prompt regex in a more readable layout (#3194)
+  * Bash Session, Tcsh Session, MSDOS Session, PowerShell Session: Keep the
+    last line of a session that does not end with a newline, which was lost
+    with ``ensurenl=False`` (#3592, #3601)
   * ca65: Fix detection of ca65 assembly in ``*.s`` files; the analyser took a
     stray ``self`` argument and always scored 0 (#3595, #3605, reported by
     eseifert)
