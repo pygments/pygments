@@ -136,6 +136,8 @@ Version 2.22.0
   * C, C++ and the other lexers of the C family: Lex the newline that ends a
     preprocessor directive as whitespace and not as part of the directive
     (#2284, #3720)
+  * C#: Lex the ``#nullable`` directive as a preprocessor directive, and not
+    as an error (#3724)
   * Crystal, Terraform: Don't duplicate the body of an unterminated heredoc;
     Terraform: Keep the whitespace between ``<<`` and the heredoc delimiter
     (#3316)
