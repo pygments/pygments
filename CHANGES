@@ -225,6 +225,8 @@ Version 2.22.0
     highlighted, the code between two long strings is no longer part of the
     string, and an extern block can have backquotes in it; lex the operators
     ``&``, ``|``, ``^`` and ``~``
+  * OCaml: Lex quoted strings (``{|...|}``, ``{id|...|id}``, ``{%ext|...|}``),
+    and the escape sequences ``\o101``, ``\u{1F600}`` and ``\ `` (#3691)
   * Org Mode: Lex a target such as ``<<target>>`` as a target and not as a date
   * Org Mode: End a link at the first closing brackets, and not at those of a
     later link

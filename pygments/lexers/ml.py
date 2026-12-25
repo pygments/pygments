@@ -388,8 +388,9 @@ class OcamlLexer(RegexLexer):
 
     tokens = {
         'escape-sequence': [
-            (r'\\[\\"\'ntbr]', String.Escape),
+            (r'\\[\\"\'ntbr ]', String.Escape),
             (r'\\[0-9]{3}', String.Escape),
+            (r'\\o[0-3][0-7]{2}', String.Escape),
             (r'\\x[0-9a-fA-F]{2}', String.Escape),
         ],
         'root': [
@@ -399,6 +400,9 @@ class OcamlLexer(RegexLexer):
             (r'\b([A-Z][\w\']*)', Name.Class),
             (r'\(\*(?![)])', Comment, 'comment'),
             (r'\b({})\b'.format('|'.join(keywords)), Keyword),
+            # quoted strings, an unterminated one goes to the end
+            (r'(?s)\{(?:%%?[\w.]+(?:\s+|(?=\|)))?([a-z_]*)\|.*?(?:\|\1\}|\Z)',
+             String),
             (r'({})'.format('|'.join(keyopts[::-1])), Operator),
             (rf'({infix_syms}|{prefix_syms})?{operators}', Operator),
             (r'\b({})\b'.format('|'.join(word_operators)), Operator.Word),
@@ -412,7 +416,8 @@ class OcamlLexer(RegexLexer):
             (r'0[bB][01][01_]*', Number.Bin),
             (r'\d[\d_]*', Number.Integer),
 
-            (r"'(?:(\\[\\\"'ntbr ])|(\\[0-9]{3})|(\\x[0-9a-fA-F]{2}))'",
+            (r"'(?:(\\[\\\"'ntbr ])|(\\[0-9]{3})|(\\o[0-3][0-7]{2})|"
+             r"(\\x[0-9a-fA-F]{2}))'",
              String.Char),
             (r"'.'", String.Char),
             (r"'", Keyword),  # a stray quote is another syntax element
@@ -430,6 +435,7 @@ class OcamlLexer(RegexLexer):
         'string': [
             (r'[^\\"]+', String.Double),
             include('escape-sequence'),
+            (r'\\u\{[0-9a-fA-F]{1,6}\}', String.Escape),
             (r'\\\n', String.Double),
             (r'"', String.Double, '#pop'),
         ],
