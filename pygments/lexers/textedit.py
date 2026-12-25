@@ -49,7 +49,9 @@ class AwkLexer(RegexLexer):
         'root': [
             (r'^(?=[\s/])', Text, 'slashstartsregex'),
             include('commentsandwhitespace'),
-            (r'\+\+|--|\|[|&]|&&|in\b|\$|!?~|\?|:|'
+            # after x++ or x--, a slash is a division
+            (r'\+\+|--', Operator),
+            (r'\|[|&]|&&|in\b|\$|!?~|\?|:|'
              r'(\*\*|[-<>+*%\^/!=|])=?', Operator, 'slashstartsregex'),
             (r'[{(\[;,]', Punctuation, 'slashstartsregex'),
             (r'[})\].]', Punctuation),
