@@ -262,6 +262,9 @@ Version 2.22.0
     (``?.``, ``+.``, ``{:``, ``{::``, ``&.:``) as one operator (#1149, #3412)
   * Java: Lex octal escapes such as ``'\123'`` in character literals, and
     Unicode escapes with more than one ``u`` (``'\uuuu0041'``) (#3713)
+  * Java: Lex ``module`` as a name unless it starts a module declaration, with
+    a name and a ``{`` after it, possibly with comments between them, so that
+    a variable such as ``Module module = ...`` has no error tokens (#3625)
   * JavaScript, TypeScript, JSX: Highlight escape sequences in strings and
     template literals as ``String.Escape`` (#1781, #3607)
   * JavaScript, TypeScript, JSX: End the expression ``${...}`` of a template
