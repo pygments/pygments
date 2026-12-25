@@ -121,8 +121,8 @@ style this formatter isn't in the standard library ;-)
             self.styles = {}
 
             # iter_styles() yields the parsed style of every token as a
-            # TokenStyle dataclass.  A color is '#rrggbb', or None if it has
-            # no RGB value.  A format that knows CSS colors can pass
+            # TokenStyle.  A color is '#rrggbb', or None if it has no RGB
+            # value.  A format that knows CSS colors can pass
             # css_colors=True to also get values such as 'transparent'.
             for token, style in self.style.iter_styles():
                 start = end = ''

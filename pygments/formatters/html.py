@@ -14,7 +14,6 @@ import sys
 import os.path
 from io import StringIO
 from html import escape as _escape
-from urllib.parse import quote
 
 from pygments.formatter import Formatter
 from pygments.token import Token, Text, STANDARD_TYPES
@@ -880,6 +879,7 @@ class HtmlFormatter(Formatter):
             if tagsfile and ttype in Token.Name:
                 filename, linenumber = self._lookup_ctag(value)
                 if linenumber:
+                    from urllib.parse import quote
                     base, filename = os.path.split(filename)
                     if base:
                         base += '/'
