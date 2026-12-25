@@ -29,9 +29,11 @@ Version 2.22.0
   use is not slower: after a change to the patterns of a lexer, run
   ``tox -e firstchars`` (#3262, #3240, implemented by jvoisin)
 
-- Add ``Name.Function.Call`` for function calls. Lua and CSS now use it for
-  recognized calls; styles can distinguish calls from definitions. HTML output
-  uses the new ``fc`` class, so existing stylesheets should be regenerated.
+- Add standard token types ``Name.Function.Call``, ``Name.Class.Ref`` and
+  ``Name.Namespace.Ref`` for function calls and references to classes and
+  namespaces (as opposed to the definition site).  Use them in the lexers
+  where appropriate.  HTML output uses new classes, so existing stylesheets
+  should be regenerated.
 
 - New lexers:
 

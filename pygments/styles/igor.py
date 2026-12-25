@@ -29,5 +29,6 @@ class IgorStyle(Style):
         Name.Function.Call: 'noinherit',
         Name.Decorator:         '#CC00A3',
         Name.Class:             '#007575',
+        Name.Class.Ref: 'noinherit',
         String:                 '#009C00'
     }

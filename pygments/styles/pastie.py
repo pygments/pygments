@@ -45,11 +45,13 @@ class PastieStyle(Style):
         Keyword.Type:           '#888888',
 
         Name.Class:             'bold #bb0066',
+        Name.Class.Ref: 'nobold',
         Name.Exception:         'bold #bb0066',
         Name.Function:          'bold #0066bb',
         Name.Function.Call: 'nobold',
         Name.Property:          'bold #336699',
         Name.Namespace:         'bold #bb0066',
+        Name.Namespace.Ref: 'nobold',
         Name.Builtin:           '#003388',
         Name.Variable:          '#336699',
         Name.Variable.Class:    '#336699',

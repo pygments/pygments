@@ -54,6 +54,7 @@ class CoffeeStyle(Style):
         Name.Builtin: "#875f5f",
         Name.Builtin.Pseudo: "#87afaf",
         Name.Class: "#875f5f",
+        Name.Class.Ref: 'noinherit #ddd0c0',
         Name.Constant: "#af8787",
         Name.Decorator: "#fdd0c0",
         Name.Entity: "#ddd0c0",

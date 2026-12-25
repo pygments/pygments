@@ -71,6 +71,7 @@ class ParaisoDarkStyle(Style):
         Name.Builtin:              "",          # class: 'nb'
         Name.Builtin.Pseudo:       "",          # class: 'bp'
         Name.Class:                YELLOW,      # class: 'nc' - to be revised
+        Name.Class.Ref: 'noinherit #e7e9db',
         Name.Constant:             RED,         # class: 'no' - to be revised
         Name.Decorator:            AQUA,        # class: 'nd' - to be revised
         Name.Entity:               "",          # class: 'ni'
@@ -80,6 +81,7 @@ class ParaisoDarkStyle(Style):
         Name.Property:             "",          # class: 'py'
         Name.Label:                "",          # class: 'nl'
         Name.Namespace:            YELLOW,      # class: 'nn' - to be revised
+        Name.Namespace.Ref: 'noinherit #e7e9db',
         Name.Other:                BLUE,        # class: 'nx'
         Name.Tag:                  AQUA,        # class: 'nt' - like a keyword
         Name.Variable:             RED,         # class: 'nv' - to be revised

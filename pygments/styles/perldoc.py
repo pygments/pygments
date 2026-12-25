@@ -47,10 +47,12 @@ class PerldocStyle(Style):
         Keyword.Type:           '#00688B',
 
         Name.Class:             '#008b45 bold',
+        Name.Class.Ref: 'nobold',
         Name.Exception:         '#008b45 bold',
         Name.Function:          '#008b45',
         Name.Function.Call: 'noinherit',
         Name.Namespace:         '#008b45 underline',
+        Name.Namespace.Ref: 'noinherit',
         Name.Variable:          '#00688B',
         Name.Constant:          '#00688B',
         Name.Decorator:         '#707a7c',

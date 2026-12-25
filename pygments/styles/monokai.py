@@ -58,6 +58,7 @@ class MonokaiStyle(Style):
         Name.Builtin:              "#a6e22e", # class: 'nb'
         Name.Builtin.Pseudo:       "",        # class: 'bp'
         Name.Class:                "#a6e22e", # class: 'nc' - to be revised
+        Name.Class.Ref: 'noinherit #f8f8f2',
         Name.Constant:             "#66d9ef", # class: 'no' - to be revised
         Name.Decorator:            "#a6e22e", # class: 'nd' - to be revised
         Name.Entity:               "",        # class: 'ni'

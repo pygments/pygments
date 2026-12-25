@@ -43,6 +43,7 @@ class InkPotStyle(Style):
         Name.Builtin.Pseudo:       '#ffff00',
         Name.Builtin:              "#808bed",
         Name.Class:                "#ff8bff",
+        Name.Class.Ref: 'noinherit #cfbfad',
         Name.Constant:             "#409090",
         Name.Decorator:            "#409090",
         Name.Exception:            "#ff0000",
@@ -50,6 +51,7 @@ class InkPotStyle(Style):
         Name.Function.Call: 'noinherit #cfbfad',
         Name.Label:                "#808bed",
         Name.Namespace:            "#ff0000",
+        Name.Namespace.Ref: 'noinherit #cfbfad',
         Name.Variable:             "#cfbfad",
 
         String:                    "bg:#404040 #ffcd8b",

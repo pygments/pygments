@@ -68,6 +68,7 @@ class GhDarkStyle(Style):
 
         Name:                       FG_DEFAULT,
         Name.Class:                 "bold "+ORANGE_3,
+        Name.Class.Ref: 'nobold',
         Name.Constant:              "bold "+BLUE_2,
         Name.Decorator:             'bold '+PURPLE_2,
         Name.Entity:                ORANGE_2,
@@ -76,6 +77,7 @@ class GhDarkStyle(Style):
         Name.Function.Call: 'nobold',
         Name.Label:                 "bold "+BLUE_2,
         Name.Namespace:             RED_3,
+        Name.Namespace.Ref: 'noinherit #e6edf3',
         Name.Property:              BLUE_2,
         Name.Tag:                   GREEN_1,
         Name.Variable:              BLUE_2,

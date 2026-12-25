@@ -82,6 +82,7 @@ class NightOwlStyle(Style):
         Name.Builtin:           cyan,
         Name.Builtin.Pseudo:    'italic ' + blue,
         Name.Class:             yellow,
+        Name.Class.Ref: 'noinherit #d6deeb',
         Name.Constant:          orange,
         Name.Decorator:         blue,
         Name.Entity:            orange,

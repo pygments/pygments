@@ -84,6 +84,7 @@ class LightbulbStyle(Style):
         Name.Builtin: COLORS['yellow_1'],
         Name.Builtin.Pseudo: "#5CCFE6",
         Name.Class: COLORS['blue_1'],
+        Name.Class.Ref: 'noinherit #d4d2c8',
         Name.Constant: COLORS['yellow_1'],
         Name.Decorator: "bold italic " + COLORS['gray_1'],
         Name.Entity: COLORS['cyan_1'],

@@ -47,3 +47,19 @@ def test_call_only_rules():
     for language, source, name in [('moocode', 'foo(1)', 'foo'),
                                     ('luau', 'obj.foo(1)', 'foo')]:
         assert (Name.Function.Call, name) in list(lex(source, get_lexer_by_name(language)))
+
+
+def test_reference_styles_and_html():
+    style = get_style_by_name('default')
+    for parent in (Name.Class, Name.Namespace):
+        assert style.token_style(parent).bold
+        assert not style.token_style(parent.Ref).bold
+    html = format([(Name.Class.Ref, 'C'), (Name.Namespace.Ref, 'pkg')], HtmlFormatter())
+    assert '<span class="ncr">C</span>' in html
+    assert '<span class="nnr">pkg</span>' in html
+
+    class CustomStyle(Style):
+        styles = {Name.Class: '#123456', Name.Namespace: '#654321'}
+
+    for parent in (Name.Class, Name.Namespace):
+        assert CustomStyle.token_style(parent.Ref) == CustomStyle.token_style(parent)

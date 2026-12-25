@@ -71,6 +71,7 @@ class DraculaStyle(Style):
         Name.Builtin: cyan + " italic",
         Name.Builtin.Pseudo: foreground,
         Name.Class: green,
+        Name.Class.Ref: 'noinherit #f8f8f2',
         Name.Function: green,
         Name.Function.Call: 'noinherit #f8f8f2',
         Name.Label: cyan + " italic",
