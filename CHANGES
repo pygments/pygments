@@ -152,6 +152,9 @@ Version 2.22.0
   * C, C++: A comment in a function parameter list, such as ``// )``, no longer
     ends the parameter list, so that the text of the comment is not lexed as
     code (#1139, #3667)
+  * C, C++: Highlight the name of a function with an ``auto`` return type, as
+    in ``auto f() { ... }``, ``auto& f() { ... }`` and ``auto f() -> int;``.
+    ``auto x(5);`` stays a variable (#1729, #3583)
   * C, C++ and the other lexers of the C family: Lex the newline that ends a
     preprocessor directive as whitespace and not as part of the directive
     (#2284, #3720)
