@@ -10,49 +10,49 @@
 ' '           Text.Whitespace
 'foo'         Name.Class
 '<'           Punctuation
-'A'           Name.Class
+'A'           Name.Class.Ref
 '='           Punctuation
 '"'           Literal.String.Double
 'foo'         Literal.String.Double
 '"'           Literal.String.Double
 ','           Punctuation
 ' '           Text.Whitespace
-'B'           Name.Class
+'B'           Name.Class.Ref
 '='           Punctuation
-'A'           Name.Class
+'A'           Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
-'C'           Name.Class
+'C'           Name.Class.Ref
 '='           Punctuation
-'true'        Name.Class
+'true'        Name.Class.Ref
 '>'           Punctuation
 ' '           Text.Whitespace
 '='           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'A'           Name.Class
+'A'           Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
-'B'           Name.Class
+'B'           Name.Class.Ref
 ')'           Punctuation
 ' '           Text.Whitespace
 '->'          Punctuation
 ' '           Text.Whitespace
-'C'           Name.Class
+'C'           Name.Class.Ref
 ')'           Punctuation
 ' '           Text.Whitespace
 '->'          Punctuation
 ' '           Text.Whitespace
-'foo'         Name.Class
+'foo'         Name.Class.Ref
 '<'           Punctuation
-'A'           Name.Class
+'A'           Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
-'B'           Name.Class
+'B'           Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
-'C'           Name.Class
+'C'           Name.Class.Ref
 '>'           Punctuation
 '\n\n'        Text.Whitespace
 
@@ -94,7 +94,7 @@
 'i'           Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'number'      Name.Class
+'number'      Name.Class.Ref
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
@@ -179,7 +179,7 @@
 '"'           Literal.String.Double
 ')'           Punctuation
 ':'           Punctuation
-'upper'       Name.Class
+'upper'       Name.Class.Ref
 '('           Punctuation
 ')'           Punctuation
 '\n\n'        Text.Whitespace
@@ -339,16 +339,16 @@
 '='           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'foo'         Name.Class
+'foo'         Name.Class.Ref
 ' '           Text.Whitespace
 '|'           Punctuation
 ' '           Text.Whitespace
-'foo'         Name.Class
+'foo'         Name.Class.Ref
 ')'           Punctuation
 ' '           Text.Whitespace
 '&'           Punctuation
 ' '           Text.Whitespace
-'foo'         Name.Class
+'foo'         Name.Class.Ref
 '\n\n'        Text.Whitespace
 
 'print'       Name.Function.Call
@@ -413,7 +413,7 @@
 ' '           Text.Whitespace
 '::'          Punctuation
 ' '           Text.Whitespace
-'any'         Name.Class
+'any'         Name.Class.Ref
 ')'           Punctuation
 '.'           Punctuation
 '_12345'      Name.Variable
@@ -468,19 +468,19 @@
 ' '           Text.Whitespace
 '::'          Punctuation
 ' '           Text.Whitespace
-'any'         Name.Class
+'any'         Name.Class.Ref
 ')'           Punctuation
 ' '           Text.Whitespace
 '::'          Punctuation
 ' '           Text.Whitespace
-'foo'         Name.Class
+'foo'         Name.Class.Ref
 '<'           Punctuation
-'foo'         Name.Class
+'foo'         Name.Class.Ref
 '<'           Punctuation
 '>'           Punctuation
 ','           Punctuation
 ' '           Text.Whitespace
-'foo'         Name.Class
+'foo'         Name.Class.Ref
 '<'           Punctuation
 '('           Punctuation
 ')'           Punctuation

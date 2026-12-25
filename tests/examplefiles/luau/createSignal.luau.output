@@ -24,16 +24,16 @@
 ' '           Text.Whitespace
 'Callback'    Name.Class
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 '>'           Punctuation
 ' '           Text.Whitespace
 '='           Punctuation
 ' '           Text.Whitespace
-'types'       Name.Class
+'types'       Name.Class.Ref
 '.'           Punctuation
-'Callback'    Name.Class
+'Callback'    Name.Class.Ref
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 '>'           Punctuation
 '\n'          Text.Whitespace
 
@@ -43,25 +43,25 @@
 ' '           Text.Whitespace
 '='           Punctuation
 ' '           Text.Whitespace
-'types'       Name.Class
+'types'       Name.Class.Ref
 '.'           Punctuation
-'Subscription' Name.Class
+'Subscription' Name.Class.Ref
 '\n'          Text.Whitespace
 
 'type'        Keyword.Reserved
 ' '           Text.Whitespace
 'Signal'      Name.Class
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 '>'           Punctuation
 ' '           Text.Whitespace
 '='           Punctuation
 ' '           Text.Whitespace
-'types'       Name.Class
+'types'       Name.Class.Ref
 '.'           Punctuation
-'Signal'      Name.Class
+'Signal'      Name.Class.Ref
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 '>'           Punctuation
 '\n'          Text.Whitespace
 
@@ -69,16 +69,16 @@
 ' '           Text.Whitespace
 'FireSignal'  Name.Class
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 '>'           Punctuation
 ' '           Text.Whitespace
 '='           Punctuation
 ' '           Text.Whitespace
-'types'       Name.Class
+'types'       Name.Class.Ref
 '.'           Punctuation
-'FireSignal'  Name.Class
+'FireSignal'  Name.Class.Ref
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 '>'           Punctuation
 '\n\n'        Text.Whitespace
 
@@ -86,26 +86,26 @@
 ' '           Text.Whitespace
 'InternalSubscription' Name.Class
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 '>'           Punctuation
 ' '           Text.Whitespace
 '='           Punctuation
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
-'callback'    Name.Class
+'callback'    Name.Class.Ref
 ':'           Punctuation
 ' '           Text.Whitespace
-'Callback'    Name.Class
+'Callback'    Name.Class.Ref
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 '>'           Punctuation
 ','           Punctuation
 ' '           Text.Whitespace
-'unsubscribed' Name.Class
+'unsubscribed' Name.Class.Ref
 ':'           Punctuation
 ' '           Text.Whitespace
-'boolean'     Name.Class
+'boolean'     Name.Class.Ref
 ' '           Text.Whitespace
 '}'           Punctuation
 '\n\n'        Text.Whitespace
@@ -116,22 +116,22 @@
 ' '           Text.Whitespace
 'createSignal' Name.Function
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 '>'           Punctuation
 '('           Punctuation
 ')'           Punctuation
 ':'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'Signal'      Name.Class
+'Signal'      Name.Class.Ref
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 '>'           Punctuation
 ','           Punctuation
 ' '           Text.Whitespace
-'FireSignal'  Name.Class
+'FireSignal'  Name.Class.Ref
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 '>'           Punctuation
 ')'           Punctuation
 '\n\t'        Text.Whitespace
@@ -143,15 +143,15 @@
 '{'           Punctuation
 ' '           Text.Whitespace
 '['           Punctuation
-'Callback'    Name.Class
+'Callback'    Name.Class.Ref
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 '>'           Punctuation
 ']:'          Punctuation
 ' '           Text.Whitespace
-'InternalSubscription' Name.Class
+'InternalSubscription' Name.Class.Ref
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 '>'           Punctuation
 ' '           Text.Whitespace
 '}'           Punctuation
@@ -187,9 +187,9 @@
 '_self'       Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'Signal'      Name.Class
+'Signal'      Name.Class.Ref
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 '>'           Punctuation
 ','           Punctuation
 ' '           Text.Whitespace
@@ -270,7 +270,7 @@
 '_self'       Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'Subscription' Name.Class
+'Subscription' Name.Class.Ref
 ')'           Punctuation
 '\n\t\t\t'    Text.Whitespace
 'subscription' Name.Variable
@@ -325,7 +325,7 @@
 'value'       Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'T'           Name.Class
+'T'           Name.Class.Ref
 ')'           Punctuation
 '\n\t\t'      Text.Whitespace
 'firing'      Name.Variable

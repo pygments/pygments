@@ -246,7 +246,9 @@ class MonkeyLexer(RegexLexer):
             (r'(?i)^Strict\b.*\n', Keyword.Reserved),
             (r'(?i)(Const|Local|Global|Field)(\s+)',
              bygroups(Keyword.Declaration, Whitespace), 'variables'),
-            (r'(?i)(New|Class|Interface|Extends|Implements)(\s+)',
+            (r'(?i)(Class|Interface)(\s+)',
+             bygroups(Keyword.Reserved, Whitespace), 'classdefinition'),
+            (r'(?i)(New|Extends|Implements)(\s+)',
              bygroups(Keyword.Reserved, Whitespace), 'classname'),
             (r'(?i)(Function|Method)(\s+)',
              bygroups(Keyword.Reserved, Whitespace), 'funcname'),
@@ -279,10 +281,15 @@ class MonkeyLexer(RegexLexer):
             (r'\(', Punctuation, 'variables'),
             (r'\)', Punctuation, '#pop')
         ],
+        'classdefinition': [
+            (rf'{name_module}\.', Name.Namespace),
+            (rf'{name_class}\b', Name.Class, ('#pop', 'classname')),
+            default('#pop'),
+        ],
         'classname': [
             (rf'{name_module}\.', Name.Namespace),
             (rf'{keyword_type}\b', Keyword.Type),
-            (rf'{name_class}\b', Name.Class),
+            (rf'{name_class}\b', Name.Class.Ref),
             # array (of given size)
             (r'(\[)(\s*)(\d*)(\s*)(\])',
              bygroups(Punctuation, Whitespace, Number.Integer, Whitespace, Punctuation)),

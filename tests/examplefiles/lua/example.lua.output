@@ -223,7 +223,7 @@
 
 'function'    Keyword.Reserved
 ' '           Text.Whitespace
-'private'     Name.Class
+'private'     Name.Variable
 '.'           Punctuation
 'TooltipHook' Name.Function
 '('           Punctuation
@@ -407,7 +407,7 @@
 
 'function'    Keyword.Reserved
 ' '           Text.Whitespace
-'private'     Name.Class
+'private'     Name.Variable
 '.'           Punctuation
 'HookAH'      Name.Function
 '()'          Punctuation
@@ -491,7 +491,7 @@
 
 'function'    Keyword.Reserved
 ' '           Text.Whitespace
-'private'     Name.Class
+'private'     Name.Variable
 '.'           Punctuation
 'OnLoad'      Name.Function
 '('           Punctuation
@@ -849,7 +849,7 @@
 
 'function'    Keyword.Reserved
 ' '           Text.Whitespace
-'private'     Name.Class
+'private'     Name.Variable
 '.'           Punctuation
 'OnUnload'    Name.Function
 '()'          Punctuation
@@ -924,7 +924,7 @@
 
 'function'    Keyword.Reserved
 ' '           Text.Whitespace
-'private'     Name.Class
+'private'     Name.Variable
 '.'           Punctuation
 'OnEvent'     Name.Function
 '(...)'       Punctuation
@@ -1134,7 +1134,7 @@
 
 'function'    Keyword.Reserved
 ' '           Text.Whitespace
-'private'     Name.Class
+'private'     Name.Variable
 '.'           Punctuation
 'OnUpdate'    Name.Function
 '(...)'       Punctuation
@@ -1522,9 +1522,9 @@
 
 'function'    Keyword.Reserved
 ' '           Text.Whitespace
-'AucAdvanced' Name.Class
+'AucAdvanced' Name.Variable
 '.'           Punctuation
-'Debug'       Name.Class
+'Debug'       Name.Variable
 '.'           Punctuation
 'DebugPrint'  Name.Function
 '('           Punctuation
@@ -1624,9 +1624,9 @@
 
 'function'    Keyword.Reserved
 ' '           Text.Whitespace
-'AucAdvanced' Name.Class
+'AucAdvanced' Name.Variable
 '.'           Punctuation
-'Debug'       Name.Class
+'Debug'       Name.Variable
 '.'           Punctuation
 'Assert'      Name.Function
 '('           Punctuation
@@ -1749,7 +1749,7 @@
 
 'function'    Keyword.Reserved
 ' '           Text.Whitespace
-'t'           Name.Class
+'t'           Name.Variable
 '.'           Punctuation
 'f'           Name.Function
 '()'          Punctuation
@@ -1773,7 +1773,7 @@
 
 'function'    Keyword.Reserved
 ' '           Text.Whitespace
-'t'           Name.Class
+'t'           Name.Variable
 ' '           Text.Whitespace
 '.'           Punctuation
 ' '           Text.Whitespace

@@ -28,7 +28,7 @@ export type -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
 ' '           Text.Whitespace
 '='           Punctuation
 ' '           Text.Whitespace
-'number'      Name.Class
+'number'      Name.Class.Ref
 '\n'          Text.Whitespace
 
 'export'      Keyword.Reserved

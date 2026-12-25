@@ -1,6 +1,7 @@
 DATA = {
     '009314386109b0f7': '))',
     '03a942696ca387ba': 'GGRRTT',
+    '04bdb1292fa214c6': 'CCIIccii\U0010ffff\U0010ffff',
     '05906bf877e39a6b': 'AZ__',
     '064c8de7478da3a0': '@Z__az',
     '08437e9c3f9fdd45': 'AZ__az',
@@ -92,7 +93,6 @@ DATA = {
     '732ba5f11c00ac39': None,
     '736b83adaeb6c4c1': 'AZ__az\U0010ffff\U0010ffff',
     '79e3187b866201d5': '~~',
-    '7b8e3bd04a00258d': 'CCEEIINNcceeiinn\U0010ffff\U0010ffff',
     '7c831aa47bdc3a85': 'DD',
     '7c955a5bafb84238': '*+--//<>^^~~',
     '7e12624d8279394b': '\t\r\x1c \U0010ffff\U0010ffff',
@@ -156,6 +156,7 @@ DATA = {
     'd66bcf9388675ca2': 'AZ__az\U0010ffff\U0010ffff',
     'd835a5f13437116a': '++--09',
     'd9439c1c2b52ffa4': 'AACJLORWYYaacjlorwyy\U0010ffff\U0010ffff',
+    'd9eabf984c25ab8d': 'EEIINNeeiinn\U0010ffff\U0010ffff',
     'db8ed5d358d98886': None,
     'de75c61d5e0ef79b': '""',
     'dfb3cc66b5559052': 'RRrr',

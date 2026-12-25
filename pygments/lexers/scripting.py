@@ -130,7 +130,7 @@ class LuaLexer(RegexLexer):
         'funcname': [
             include('ws'),
             (r'[.:]', Punctuation),
-            (rf'{_name}(?={_s_la}*[.:])', Name.Class),
+            (rf'{_name}(?={_s_la}*[.:])', Name.Variable),
             (_name, Name.Function, '#pop'),
             # inline function
             (r'\(', Punctuation, '#pop'),
@@ -404,7 +404,7 @@ class LuauLexer(RegexLexer):
             include('ws'),
 
             (r'[.:]', Punctuation),
-            (rf'[a-zA-Z_]\w*(?={_s_la}*[.:])', Name.Class),
+            (rf'[a-zA-Z_]\w*(?={_s_la}*[.:])', Name.Variable),
             (r'[a-zA-Z_]\w*', Name.Function),
 
             (r'<', Punctuation, 'closing_gt_type'),
@@ -427,7 +427,7 @@ class LuauLexer(RegexLexer):
 
             (r'typeof\(', Name.Builtin, ('closing_parenthesis_base',
                                          'expression')),
-            (r'[a-zA-Z_]\w*', Name.Class),
+            (r'[a-zA-Z_]\w*', Name.Class.Ref),
         ],
         'type_start': [
             include('ws'),
@@ -441,7 +441,7 @@ class LuauLexer(RegexLexer):
 
             (r'typeof\(', Name.Builtin, ('#pop', 'closing_parenthesis_base',
                                          'expression')),
-            (r'[a-zA-Z_]\w*', Name.Class, '#pop'),
+            (r'[a-zA-Z_]\w*', Name.Class.Ref, '#pop'),
         ],
         'type_end': [
             include('ws'),

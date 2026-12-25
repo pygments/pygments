@@ -320,3 +320,20 @@ def test_smithy_namespaces_and_shape_references():
     assert (Name.Namespace, 'lib#Shape') in tokens
     assert (Name.Class, 'Child') in tokens
     assert (Name.Class.Ref, 'Child') in tokens
+
+
+def test_monkey_type_definitions_and_references():
+    source = 'Class Child Extends Parent\nLocal x:Parent = New Parent\n'
+    tokens = list(lex(source, get_lexer_by_name('monkey')))
+    assert (Name.Class, 'Child') in tokens
+    assert (Name.Class.Ref, 'Parent') in tokens
+
+
+def test_luau_type_definitions_and_references():
+    source = 'type Child = Parent\nlocal x: Child = y\nfunction obj.foo() end\n'
+    tokens = list(lex(source, get_lexer_by_name('luau')))
+    assert (Name.Class, 'Child') in tokens
+    assert (Name.Class.Ref, 'Child') in tokens
+    assert (Name.Class.Ref, 'Parent') in tokens
+    assert (Name.Variable, 'obj') in tokens
+    assert (Name.Function, 'foo') in tokens
