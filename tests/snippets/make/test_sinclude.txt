@@ -1,0 +1,18 @@
+---input---
+include required.mk
+-include generated.mk
+sinclude optional.mk
+sinclude_target: dep
+
+---tokens---
+'include required.mk\n' Comment.Preproc
+
+'-include generated.mk\n' Comment.Preproc
+
+'sinclude optional.mk\n' Comment.Preproc
+
+'sinclude_target' Name.Function
+':'           Operator
+' '           Text.Whitespace
+'dep'         Name
+'\n'          Text.Whitespace
