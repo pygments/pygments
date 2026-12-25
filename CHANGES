@@ -77,6 +77,9 @@ Version 2.22.0
     color name or a three-digit color in a border, the background, the
     highlight or the line numbers. The color is ignored, or in the case of the
     ANSI name converted to its RGB value (#3639, #3640, #3646, #3665)
+  * LaTeX: With ``texcomments``, escape LaTeX special characters in
+    preprocessor directives, file names and shebang lines, such as
+    ``#include <type_traits>``, and not only in other text (#1209, #3731)
   * Terminal256: Ignore such a style color, which used to be black
   * Groff, Pango markup, BBCode: Do not write such a style color into the
     output

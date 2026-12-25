@@ -371,7 +371,14 @@ class LatexFormatter(Formatter):
 
         for ttype, value in tokensource:
             if ttype in Token.Comment:
-                if self.texcomments:
+                # The text of a comment is LaTeX code with texcomments, but
+                # that of a preprocessor directive, a file name or a shebang
+                # line is not.
+                if self.texcomments and not (
+                        ttype in Token.Comment.Preproc
+                        or ttype in Token.Comment.PreprocFile
+                        or ttype in Token.Comment.Hashbang):
+
                     # Try to guess comment starting lexeme and escape it ...
                     start = value[0:1]
                     for i in range(1, len(value)):
