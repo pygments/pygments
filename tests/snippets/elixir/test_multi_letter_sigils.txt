@@ -1,0 +1,35 @@
+# Sigil names can have more than one uppercase letter since Elixir 1.15.
+
+---input---
+~HTML"""
+<p>#{x}</p>
+"""
+~MAT[1 2]
+~LVN2(a)opt
+~D[2024-01-01]
+
+---tokens---
+'~HTML'       Literal.String.Other
+'"""'         Literal.String.Heredoc
+'\n'          Text.Whitespace
+
+'<p>#{x}</p>' Literal.String.Heredoc
+'\n'          Text.Whitespace
+
+'"""'         Literal.String.Heredoc
+'\n'          Text.Whitespace
+
+'~MAT['       Literal.String.Other
+'1 2'         Literal.String.Other
+']'           Literal.String.Other
+'\n'          Text.Whitespace
+
+'~LVN2('      Literal.String.Other
+'a'           Literal.String.Other
+')opt'        Literal.String.Other
+'\n'          Text.Whitespace
+
+'~D['         Literal.String.Other
+'2024-01-01'  Literal.String.Other
+']'           Literal.String.Other
+'\n'          Text.Whitespace
