@@ -289,3 +289,34 @@ def test_zeek_function_and_event_definitions_and_calls():
     assert (Name.Function, 'event_name') in tokens
     assert (Name.Function.Call, 'bar') in tokens
     assert (Name.Function.Call, 'foo') in tokens
+
+
+@pytest.mark.parametrize(('language', 'source'), [
+    ('bare', 'type Child { field: Parent\n}\ntype Alias Parent\n'),
+    ('webidl', 'interface Child : Parent { attribute Parent item; };'),
+    ('systemverilog', 'class Child extends Parent; endclass : Child'),
+])
+def test_class_definitions_and_references(language, source):
+    tokens = list(lex(source, get_lexer_by_name(language)))
+    assert (Name.Class, 'Child') in tokens
+    assert (Name.Class.Ref, 'Parent') in tokens
+
+
+@pytest.mark.parametrize(('language', 'source'), [
+    ('tads3', 'class Child: Parent\n;\n'),
+    ('xpp', 'class Child extends Parent {}'),
+])
+def test_additional_class_inheritance(language, source):
+    tokens = list(lex(source, get_lexer_by_name(language)))
+    assert (Name.Class, 'Child') in tokens
+    assert (Name.Class.Ref, 'Parent') in tokens
+
+
+def test_smithy_namespaces_and_shape_references():
+    source = 'namespace example\nuse lib#Shape\nstructure Child {}\napply Child @trait\n'
+    tokens = [(token, value.strip()) for token, value in
+              lex(source, get_lexer_by_name('smithy'))]
+    assert (Name.Namespace, 'example') in tokens
+    assert (Name.Namespace, 'lib#Shape') in tokens
+    assert (Name.Class, 'Child') in tokens
+    assert (Name.Class.Ref, 'Child') in tokens

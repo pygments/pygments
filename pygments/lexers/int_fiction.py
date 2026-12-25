@@ -894,7 +894,7 @@ class Tads3Lexer(RegexLexer):
         ],
         'main/root': [
             include('main/basic'),
-            default(('#pop', 'object-body/no-braces', 'classes', 'class'))
+            default(('#pop', 'object-body/no-braces', 'classes', 'class-definition'))
         ],
         'object-body/no-braces': [
             (r';', Punctuation, '#pop'),
@@ -1008,7 +1008,7 @@ class Tads3Lexer(RegexLexer):
              Keyword.Reserved),
             (r'catch\b', Keyword.Reserved, ('#pop', 'catch')),
             (r'class\b', Keyword.Reserved,
-             ('#pop', 'object-body/no-braces', 'class')),
+             ('#pop', 'object-body/no-braces', 'class-definition')),
             (r'(default|do|else|finally|try)\b', Keyword.Reserved, '#pop'),
             (r'(dictionary|property)\b', Keyword.Reserved,
              ('#pop', 'constants')),
@@ -1110,7 +1110,7 @@ class Tads3Lexer(RegexLexer):
             (rf'({_name})({_ws}*)(?=:)',
              bygroups(Name.Variable, using(this, state='whitespace')), '#pop'),
             (rf'({_name})({_ws}+)({_name})',
-             bygroups(Name.Class, using(this, state='whitespace'),
+             bygroups(Name.Class.Ref, using(this, state='whitespace'),
                       Name.Variable), '#pop'),
             (r'\[+', Punctuation),
             include('main/basic'),
@@ -1195,7 +1195,7 @@ class Tads3Lexer(RegexLexer):
         'inherited': [
             (r'<', Punctuation, ('#pop', 'classes', 'class')),
             include('whitespace'),
-            (_name, Name.Class, '#pop'),
+            (_name, Name.Class.Ref, '#pop'),
             default('#pop')
         ],
         'operator': [
@@ -1219,11 +1219,19 @@ class Tads3Lexer(RegexLexer):
         ],
 
         # Identifiers
-        'class': [
+        'class-definition': [
             (r'\*|\.{3}', Punctuation, '#pop'),
             (r'object\b', Keyword.Reserved, '#pop'),
             (r'transient\b', Keyword.Reserved),
             (_name, Name.Class, '#pop'),
+            include('whitespace'),
+            default('#pop')
+        ],
+        'class': [
+            (r'\*|\.{3}', Punctuation, '#pop'),
+            (r'object\b', Keyword.Reserved, '#pop'),
+            (r'transient\b', Keyword.Reserved),
+            (_name, Name.Class.Ref, '#pop'),
             include('whitespace'),
             default('#pop')
         ],

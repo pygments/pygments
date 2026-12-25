@@ -29,13 +29,13 @@ class SmithyLexer(RegexLexer):
     identifier = r"[A-Za-z0-9_\.#$-]+"
 
     simple_shapes = (
-        'use', 'byte', 'short', 'integer', 'long', 'float', 'document',
+        'byte', 'short', 'integer', 'long', 'float', 'document',
         'double', 'bigInteger', 'bigDecimal', 'boolean', 'blob', 'string',
         'timestamp', 'enum', 'intEnum',  # enum/intEnum are IDL 2.0 shapes
     )
 
     aggregate_shapes = (
-       'apply', 'list', 'map', 'set', 'structure', 'union', 'resource',
+       'list', 'map', 'set', 'structure', 'union', 'resource',
        'operation', 'service', 'trait'
     )
 
@@ -49,7 +49,11 @@ class SmithyLexer(RegexLexer):
             (r'^(\$[A-Za-z_][A-Za-z0-9_]*)(:)(.+)',
                 bygroups(Keyword.Declaration, Name.Decorator, Name.Class)),
             (r'^(namespace)(\s+' + identifier + r')\b',
-                bygroups(Keyword.Declaration, Name.Class)),
+                bygroups(Keyword.Declaration, Name.Namespace)),
+            (r'^(use)(\s+' + identifier + r')\b',
+                bygroups(Keyword.Declaration, Name.Namespace)),
+            (r'^(apply)(\s+' + identifier + r')\b',
+                bygroups(Keyword.Declaration, Name.Class.Ref)),
             (words(simple_shapes,
                    prefix=r'^', suffix=r'(\s+' + identifier + r')\b'),
                 bygroups(Keyword.Declaration, Name.Class)),

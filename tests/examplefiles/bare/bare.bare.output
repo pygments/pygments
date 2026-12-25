@@ -1,6 +1,6 @@
 'type'        Keyword
 ' '           Text.Whitespace
-'PublicRSAKey' Name
+'PublicRSAKey' Name.Class
 ' '           Text.Whitespace
 'data'        Keyword
 '<'           Text
@@ -10,7 +10,7 @@
 
 'type'        Keyword
 ' '           Text.Whitespace
-'PublicED25519Key' Name
+'PublicED25519Key' Name.Class
 ' '           Text.Whitespace
 'data'        Keyword
 '<'           Text
@@ -20,7 +20,7 @@
 
 'type'        Keyword
 ' '           Text.Whitespace
-'Time'        Name
+'Time'        Name.Class
 ' '           Text.Whitespace
 'string'      Keyword
 ' '           Text.Whitespace
@@ -75,7 +75,7 @@
 'address'     Name.Attribute
 ':'           Text
 ' '           Text.Whitespace
-'Address'     Name.Class
+'Address'     Name.Class.Ref
 '\n'          Text
 
 '  '          Text.Whitespace
@@ -139,21 +139,21 @@
 'address'     Name.Attribute
 ':'           Text
 ' '           Text.Whitespace
-'Address'     Name.Class
+'Address'     Name.Class.Ref
 '\n'          Text
 
 '  '          Text.Whitespace
 'department'  Name.Attribute
 ':'           Text
 ' '           Text.Whitespace
-'Department'  Name.Class
+'Department'  Name.Class.Ref
 '\n'          Text
 
 '  '          Text.Whitespace
 'hireDate'    Name.Attribute
 ':'           Text
 ' '           Text.Whitespace
-'Time'        Name.Class
+'Time'        Name.Class.Ref
 '\n'          Text
 
 '  '          Text.Whitespace
@@ -163,11 +163,11 @@
 'optional'    Keyword
 '<'           Text
 '('           Text
-'PublicRSAKey' Name.Class
+'PublicRSAKey' Name.Class.Ref
 ' '           Text.Whitespace
 '|'           Text
 ' '           Text.Whitespace
-'PublicED25519Key' Name.Class
+'PublicED25519Key' Name.Class.Ref
 ')'           Text
 '>'           Text
 '\n'          Text
@@ -191,11 +191,11 @@
 'Person'      Name.Class
 ' '           Text.Whitespace
 '('           Text
-'Customer'    Name.Class
+'Customer'    Name.Class.Ref
 ' '           Text.Whitespace
 '|'           Text
 ' '           Text.Whitespace
-'Employee'    Name.Class
+'Employee'    Name.Class.Ref
 ')'           Text
 '\n\n'        Text.Whitespace
 
