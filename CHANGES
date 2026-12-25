@@ -211,6 +211,8 @@ Version 2.22.0
     a backslash before a quote in a raw string as an escape
   * Kuin: Don't accept a colon before the exponent of a float literal
     (``1.5:e+3``)
+  * Kusto: Lex ``$left`` and ``$right``, ``in~`` and ``!in~`` and more string
+    and range operators, and fix the ``*.csl`` file name pattern (#3705)
   * Less: Lex the values of variable definitions and the variable references
     in values; a hex color in a variable is no longer an ID selector
   * Less: Lex the blocks of at-rules like ``@media``, and nested rules, mixin
