@@ -600,6 +600,7 @@ class LessCssLexer(CssLexer):
         #     inherit,
         # ],
         'root': [
+            (r'@import\b', Keyword, 'value-start'),
             (r'(@[\w-]+)(:)', bygroups(Name.Variable, Punctuation),
              'less-value'),
             (r'@[\w-]+', Name.Variable),
@@ -608,6 +609,7 @@ class LessCssLexer(CssLexer):
             inherit,
         ],
         'atcontent': [
+            (r'@import\b', Keyword, 'value-start'),
             (r'(@[\w-]+)(:)', bygroups(Name.Variable, Punctuation),
              'less-value'),
             (r'//.*\n', Comment.Single),
@@ -621,6 +623,7 @@ class LessCssLexer(CssLexer):
         ],
         'content': [
             (r'\{', Punctuation, '#push'),
+            (r'@import\b', Keyword, 'value-start'),
             (r'(@[\w-]+)(:)', bygroups(Name.Variable, Punctuation),
              'less-value'),
             (r'//.*\n', Comment.Single),

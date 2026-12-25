@@ -1,0 +1,48 @@
+---input---
+@import "./base.less";
+
+.loadThemeFonts() {
+  @import "./typography.css";
+}
+
+@media screen {
+  @import "./print.css";
+}
+
+---tokens---
+'@import'     Keyword
+' '           Text.Whitespace
+'"./base.less"' Literal.String.Double
+';'           Punctuation
+'\n\n'        Text.Whitespace
+
+'.'           Punctuation
+'loadThemeFonts' Name.Class
+'('           Operator
+')'           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'@import'     Keyword
+' '           Text.Whitespace
+'"./typography.css"' Literal.String.Double
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'@media'      Name.Variable
+' '           Text.Whitespace
+'screen'      Name.Tag
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'@import'     Keyword
+' '           Text.Whitespace
+'"./print.css"' Literal.String.Double
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
