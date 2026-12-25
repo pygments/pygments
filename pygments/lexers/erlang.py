@@ -86,6 +86,42 @@ class ErlangLexer(RegexLexer):
 
     base_re = r'(?:[2-9]|[12][0-9]|3[0-6])'
 
+    def gen_erlang_sigil_rules(escape_re):
+        # EEP 66: Sigils on string literals
+        # https://www.erlang.org/eeps/eep-0066.html
+        delimiters = [
+            (r'\(', r'\)', 'pa'),
+            (r'\[', r'\]', 'sb'),
+            (r'\{', r'\}', 'cb'),
+            ('<', '>', 'ab'),
+            ('/', '/', 'slas'),
+            (r'\|', r'\|', 'pipe'),
+            ("'", "'", 'apos'),
+            ('"', '"', 'quot'),
+            ('`', '`', 'grave'),
+            ('#', '#', 'hash'),
+        ]
+        states = {'sigils': []}
+        for start, end, name in delimiters:
+            state = 'sigil-' + name
+            states['sigils'] += [
+                # ~B and ~S are verbatim
+                (rf'(~[BS])({start})', bygroups(String.Affix, String),
+                 state + '-verbatim'),
+                (rf'(~[bs]?)({start})', bygroups(String.Affix, String), state),
+            ]
+            states[state] = [
+                (escape_re, String.Escape),
+                (end, String, '#pop'),
+                (rf'[^{end}\\]+', String),
+                (r'\\', String),
+            ]
+            states[state + '-verbatim'] = [
+                (rf'[^{end}]+', String),
+                (end, String, '#pop'),
+            ]
+        return states
+
     tokens = {
         'root': [
             (r'\s+', Whitespace),
@@ -95,6 +131,11 @@ class ErlangLexer(RegexLexer):
             (words(word_operators, suffix=r'\b'), Operator.Word),
             (r'^-', Punctuation, 'directive'),
             (operators, Operator),
+            # EEP 64: Triple-quoted strings
+            # https://www.erlang.org/eeps/eep-0064.html
+            (r'(~[bBsS]?)?(?<!")(("{3,})[^\S\n]*\n(?:[^\n]*\n)*?[^\S\n]*\3)(?!")',
+             bygroups(String.Affix, String, None)),
+            include('sigils'),
             (r'"', String, 'string'),
             (r'<<', Name.Label),
             (r'>>', Name.Label),
@@ -144,6 +185,7 @@ class ErlangLexer(RegexLexer):
             (r'(?=\})', Punctuation, '#pop'),
         ],
     }
+    tokens.update(gen_erlang_sigil_rules(escape_re))
 
 
 class ErlangShellLexer(Lexer):
