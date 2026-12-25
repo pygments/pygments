@@ -507,7 +507,8 @@ Version 2.21.1
     backtracking on unterminated strings with escape sequences (reported by
     webinstudio-plugins, Mucahic and hoseinenddev)
   * Wikitext: Fix infinite loop on ``<syntaxhighlight>``, ``<source>`` and
-    ``<score>`` tags without a closing ``>`` (reported by vanschelven)
+    ``<score>`` tags without a closing ``>``, or whose only ``>`` ends a
+    comment (``<score a-->``) (#3615, reported by vanschelven)
   * C#, Java, Groovy, Gosu, Ceylon, Xtend, Sarl, Tea, Nemerle, X++, Thrift: Fix
     quadratic running time of method detection on many lines of identifiers
     or whitespace (reported by g4lb)
