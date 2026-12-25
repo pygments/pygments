@@ -68,9 +68,11 @@ class VCLLexer(RegexLexer):
         'statements': [
             (r'(\d\.)?\d+[sdwhmy]', Literal.Date),
             (r'(\d\.)?\d+ms', Literal.Date),
+            (r'(call)(\s+)([a-zA-Z_]\w*)',
+             bygroups(Keyword, Whitespace, Name.Function.Call)),
             (r'(vcl_pass|vcl_hash|vcl_hit|vcl_init|vcl_backend_fetch|vcl_pipe|'
              r'vcl_backend_response|vcl_synth|vcl_deliver|vcl_backend_error|'
-             r'vcl_fini|vcl_recv|vcl_purge|vcl_miss)\b', Name.Function),
+             r'vcl_fini|vcl_recv|vcl_purge|vcl_miss)\b', Name.Function.Call),
             (r'(pipe|retry|hash|synth|deliver|purge|abandon|lookup|pass|fail|ok|'
              r'miss|fetch|restart)\b', Name.Constant),
             (r'(beresp|obj|resp|req|req_top|bereq)\.http\.[a-zA-Z_-]+\b', Name.Variable),

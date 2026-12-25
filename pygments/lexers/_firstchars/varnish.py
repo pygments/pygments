@@ -14,6 +14,7 @@ DATA = {
     '3d56ace8dbdea280': None,
     '3e27dc81337c12bc': '09\U0010ffff\U0010ffff',
     '518ab8a27484fae2': '\\\\',
+    '53c714e400944ad1': 'cc',
     '5c1a870d2247dae6': '..',
     '5d6e620aa7cad3d4': 'bb',
     '5daf11b4a1b7ec5a': 'AZ__az',

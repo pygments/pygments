@@ -952,6 +952,8 @@ class ObjectiveJLexer(RegexLexer):
              r'else|throw|try|catch|finally|new|delete|typeof|instanceof|void|'
              r'prototype|__proto__)\b', Keyword, 'slashstartsregex'),
 
+            (r'(function)(\s+)([$a-zA-Z_]\w*)(?=\s*\()',
+             bygroups(Keyword.Declaration, Whitespace, Name.Function)),
             (r'(var|with|function)\b', Keyword.Declaration, 'slashstartsregex'),
 
             (r'(@selector|@private|@protected|@public|@encode|'
@@ -977,7 +979,7 @@ class ObjectiveJLexer(RegexLexer):
              r'window|globalThis|Symbol)\b', Name.Builtin),
 
             (r'([$a-zA-Z_]\w*)(' + _ws + r')(?=\()',
-             bygroups(Name.Function, using(this))),
+             bygroups(Name.Function.Call, using(this))),
 
             (r'[$a-zA-Z_]\w*', Name),
         ],
@@ -985,7 +987,7 @@ class ObjectiveJLexer(RegexLexer):
             # interface definition that inherits
             (r'([a-zA-Z_]\w*)(' + _ws + r':' + _ws +
              r')([a-zA-Z_]\w*)?',
-             bygroups(Name.Class, using(this), Name.Class), '#pop'),
+             bygroups(Name.Class, using(this), Name.Class.Ref), '#pop'),
             # interface definition for a category
             (r'([a-zA-Z_]\w*)(' + _ws + r'\()([a-zA-Z_]\w*)(\))',
              bygroups(Name.Class, using(this), Name.Label, Text), '#pop'),
@@ -1051,7 +1053,7 @@ class ObjectiveJLexer(RegexLexer):
             (r'[$a-zA-Z_]\w+', Text),
         ],
         'expression': [
-            (r'([$a-zA-Z_]\w*)(\()', bygroups(Name.Function,
+            (r'([$a-zA-Z_]\w*)(\()', bygroups(Name.Function.Call,
                                               Punctuation)),
             (r'\)', Punctuation, "#pop"),
         ],

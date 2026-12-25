@@ -229,3 +229,32 @@ def test_cpp_using_and_qualified_names():
     assert (Name.Namespace, 'beta') in tokens
     assert (Name.Namespace.Ref, 'abc') in tokens
     assert (Name.Namespace.Ref, 'def') in tokens
+
+
+def test_smali_definitions_and_references():
+    source = ('.class public Lfoo/Example;\n.super Lfoo/Base;\n'
+              '.method foo()V\n invoke-static {}, Lfoo/Other;->foo()V\n'
+              ' invoke-direct {}, Lfoo/Other;-><init>()V\n.end method')
+    tokens = list(lex(source, get_lexer_by_name('smali')))
+    assert (Name.Class, 'Example') in tokens
+    assert (Name.Class.Ref, 'Base') in tokens
+    assert (Name.Class.Ref, 'Other') in tokens
+    assert (Name.Function, 'foo') in tokens
+    assert (Name.Function.Call, 'foo') in tokens
+    assert (Name.Function.Call, '<init>') in tokens
+
+
+@pytest.mark.parametrize(('language', 'source'), [
+    ('objective-j', 'function foo() { foo(); }'),
+    ('vcl', 'sub foo { call foo; }'),
+])
+def test_objective_j_and_vcl_definitions_and_calls(language, source):
+    tokens = list(lex(source, get_lexer_by_name(language)))
+    assert (Name.Function, 'foo') in tokens
+    assert (Name.Function.Call, 'foo') in tokens
+
+
+def test_objective_j_superclass_reference():
+    tokens = list(lex('@interface Child : Parent\n@end', get_lexer_by_name('objective-j')))
+    assert (Name.Class, 'Child') in tokens
+    assert (Name.Class.Ref, 'Parent') in tokens
