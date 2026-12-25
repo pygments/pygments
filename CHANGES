@@ -42,9 +42,10 @@ Version 2.22.0
     can match the character there, instead of every rule of the state in turn.
     The rules that qualify are found by analyzing their regular expressions,
     and the order of the rules, and so the tokens, stay the same. Lexing is up
-    to about twice as fast. The tables are built the first time a lexer enters
-    a state, which makes the first use of a lexer a little slower (#3262,
-    suggested by jvoisin)
+    to about twice as fast. For the built-in lexers, this analysis is done
+    ahead of time, so that their first use is not slower: after a change to
+    the patterns of a lexer, run ``tox -e firstchars`` (#3262, suggested by
+    jvoisin)
   * Python: Lex about 25% faster by trying the rules for whitespace, numbers,
     operators and punctuation before those for string prefixes (#3614)
   * Build the regular expressions of ``words()`` rules, which every lexer
@@ -273,6 +274,8 @@ Version 2.22.0
   * SCSS: Lex a declaration such as ``color: #000000`` as a property and
     its value, not as a selector, so a hex color is no longer an ID selector
     (#1028, #3671)
+  * SML, Wikitext: Make the patterns that are made from sets of names the same
+    on every run (#3262)
   * SystemVerilog: Fix lexing of DPI imports such as ``import "DPI-C"`` (#2765)
   * Tcl: Allow any character except ``}`` in ``${name}`` variables (#965,
     #3398)

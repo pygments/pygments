@@ -19,6 +19,7 @@
     :license: BSD, see LICENSE for details.
 """
 
+from importlib import import_module
 import re
 
 try:
@@ -82,45 +83,161 @@ def _node(op, av):
     return None, True  # ANY, NOT_LITERAL, ASSERT, group references, ...
 
 
-def _pattern_firsts(match):
-    """First characters of a compiled rule, or None if unknown/nullable."""
+#: Stands for every character that is not ASCII in a set of first characters.
+#: It is not a character that a pattern starts with in practice, and if one
+#: does, it is not ASCII either.
+NON_ASCII = '\U0010ffff'
+
+#: A set of first characters with more members than this is made of the
+#: letters of the Unicode categories for the most part, such as the start of an
+#: identifier.  A table with an entry for each of them is slow to build and
+#: large, and only helps text with letters that are not ASCII.
+_MAX_CHARS = 256
+
+
+def _limited(chars):
+    """Replace the non-ASCII characters of a very large set by NON_ASCII."""
+    if len(chars) <= _MAX_CHARS:
+        return chars
+    return {char for char in chars if char < '\x80'} | {NON_ASCII}
+
+
+def analyse_pattern(pattern):
+    """First characters of a compiled pattern, or None if unknown/nullable.
+
+    The result may have NON_ASCII for a set that has many non-ASCII
+    characters.  This parses the pattern again, which is slow enough to be
+    noticeable for the many patterns of a lexer.  The built-in lexers get the
+    result from the data that ``scripts/gen_firstchars.py`` has made ahead of
+    time.
+    """
+    if pattern.flags & re.IGNORECASE:
+        # re case-folds beyond str.lower/upper (dotless i, long s, ...).
+        return None
+    chars, nullable = _firsts(sre_parse.parse(pattern.pattern, pattern.flags))
+    return None if nullable or not chars else _limited(chars)
+
+
+def encode_firsts(chars):
+    """Encode the result of :func:`analyse_pattern` for the data modules.
+
+    The result is None, or a string with the first and the last character of
+    each range of characters, e.g. ``'azAZ__'`` for ``[a-zA-Z_]``.
+    """
+    if chars is None:
+        return None
+    ranges = []
+    for code in sorted(map(ord, chars)):
+        if ranges and code == ranges[-1][1] + 1:
+            ranges[-1][1] = code
+        else:
+            ranges.append([code, code])
+    return ''.join(chr(first) + chr(last) for first, last in ranges)
+
+
+def _decode_firsts(encoded):
+    chars = set()
+    for first, last in zip(encoded[::2], encoded[1::2]):
+        chars.update(map(chr, range(ord(first), ord(last) + 1)))
+    return chars
+
+
+_blake2b = None
+
+
+def pattern_key(pattern, flags):
+    """The key of a pattern in the data modules: a digest of its text and
+    flags, so that the data of a pattern that has changed is not used.
+    """
+    global _blake2b
+    if _blake2b is None:
+        try:
+            # hashlib takes much longer to import, and this is all we need
+            from _blake2 import blake2b as _blake2b
+        except ImportError:
+            from hashlib import blake2b as _blake2b
+    return _blake2b(f'{flags}:{pattern}'.encode('utf-8', 'surrogatepass'),
+                    digest_size=8).hexdigest()
+
+
+_MISSING = object()
+_data_of_module = {}
+
+
+def _load_data(module):
+    """Return the pre-built first characters of the lexers in *module*.
+
+    The result maps the :func:`pattern_key` of a pattern to its encoded first
+    characters, see :func:`encode_firsts`.  It is empty for a module that is
+    not one of the built-in lexer modules, or when there is no data for it.
+    """
+    try:
+        return _data_of_module[module]
+    except KeyError:
+        pass
+    data = {}
+    package, _, name = module.rpartition('.')
+    if package == 'pygments.lexers':
+        try:
+            data = import_module(f'pygments.lexers._firstchars.{name}').DATA
+        except ImportError:
+            pass
+    _data_of_module[module] = data
+    return data
+
+
+def _pattern_firsts(match, data=None):
+    """First characters of a compiled rule, or None if unknown/nullable.
+
+    *data* is the pre-built result for the patterns of the lexer, if any.
+    """
     try:
         pattern = match.__self__
-        if pattern.flags & re.IGNORECASE:
-            # re case-folds beyond str.lower/upper (dotless i, long s, ...).
-            return None
-        chars, nullable = _firsts(sre_parse.parse(pattern.pattern,
-                                                   pattern.flags))
+        if data:
+            encoded = data.get(pattern_key(pattern.pattern, pattern.flags),
+                               _MISSING)
+            if encoded is not _MISSING:
+                return None if encoded is None else _decode_firsts(encoded)
+        return analyse_pattern(pattern)
     except Exception:
         # we're doing an optional optimization, so don't let it break lexing
         return None
-    return None if nullable or not chars else chars
 
 
-def _build(rules):
+def _build(rules, data=None):
     """Build ``(buckets, broad)`` for one state's ``(match, ...)`` rules.
 
     ``buckets`` maps a character to the ordered rules to try for it; ``broad``
-    is the rules that must be tried for any character (and at end of input).
+    is the rules to try for a character that is not in ``buckets``, and at end
+    of input.  These are the rules that must be tried for any character, and
+    those that start with any non-ASCII character, see NON_ASCII.
     Returns ``(None, rules)`` when no rule can be bucketed.
     """
     # Pair each rule with the characters it can start with (None = any char).
-    firsts = [(rule, _pattern_firsts(rule[0])) for rule in rules]
-    broad = [rule for rule, chars in firsts if chars is None]
-    if len(broad) == len(rules):
+    firsts = [(rule, _pattern_firsts(rule[0], data)) for rule in rules]
+    broad_idx = [i for i, (rule, chars) in enumerate(firsts) if chars is None]
+    if len(broad_idx) == len(rules):
         return None, rules
+    non_ascii_idx = [i for i, (rule, chars) in enumerate(firsts)
+                     if chars is not None and NON_ASCII in chars]
+    broad = [firsts[i][0] for i in sorted(broad_idx + non_ascii_idx)]
 
-    # For every character, the indices of the rules that start with it.
-    starting = {}
+    # For every character, the indices of the rules that start with it.  Every
+    # ASCII character gets a bucket if some rules start with any non-ASCII
+    # character, as that is what a character without a bucket stands for.
+    starting = {chr(i): [] for i in range(128)} if non_ascii_idx else {}
     for i, (rule, chars) in enumerate(firsts):
         if chars is not None:
             for ch in chars:
-                starting.setdefault(ch, []).append(i)
+                if ch != NON_ASCII:
+                    starting.setdefault(ch, []).append(i)
+    for ch, idx in starting.items():
+        if ch >= '\x80':
+            idx.extend(non_ascii_idx)
 
     # A rule belongs in a character's bucket if it is broad (matches any char)
     # or explicitly starts with that character; keep the original rule order.
     # Characters with the same rules share one list.
-    broad_idx = [i for i, (rule, chars) in enumerate(firsts) if chars is None]
     rule_list_by_starters = {}
     buckets = {}
     for ch, idx in starting.items():
@@ -128,7 +245,7 @@ def _build(rules):
         rules_for_ch = rule_list_by_starters.get(key)
         if rules_for_ch is None:
             rules_for_ch = rule_list_by_starters[key] = [
-                firsts[i][0] for i in sorted(broad_idx + idx)]
+                firsts[i][0] for i in sorted(set(broad_idx + idx))]
         buckets[ch] = rules_for_ch
     return buckets, broad
 
@@ -142,10 +259,14 @@ class TokenDefs(dict):
     rule pushes onto the stack); states that the lexer never uses cost nothing.
     """
 
-    __slots__ = ('_dispatch',)
+    __slots__ = ('_dispatch', 'module')
 
-    def __init__(self, *args, **kwds):
+    def __init__(self, *args, module=None, **kwds):
+        """*module* is the name of the module of the lexer, which selects the
+        pre-built first characters of its patterns.
+        """
         super().__init__(*args, **kwds)
+        self.module = module
         self._dispatch = _FirstCharDispatch(self)
 
     @property
@@ -168,7 +289,8 @@ class _FirstCharDispatch(dict):
     def __missing__(self, state):
         rules = self._tokendefs[state]  # KeyError for an unknown state
         try:
-            entry = _build(rules)
+            module = getattr(self._tokendefs, 'module', None)
+            entry = _build(rules, module and _load_data(module))
         except Exception:  # never let dispatch break lexing
             entry = None, rules
         self[state] = entry

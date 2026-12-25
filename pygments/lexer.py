@@ -606,7 +606,7 @@ class RegexLexerMeta(LexerMeta):
     def process_tokendef(cls, name, tokendefs=None):
         """Preprocess a dictionary of token definitions."""
         with _tokendefs_lock:
-            processed = TokenDefs()
+            processed = TokenDefs(module=cls.__module__)
             tokendefs = tokendefs or cls.tokens[name]
             for state in list(tokendefs):
                 cls._process_state(tokendefs, processed, state)
