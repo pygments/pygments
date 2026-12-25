@@ -117,7 +117,7 @@
 ' block comments\n       span lines ' Comment.Multiline
 '*/'          Comment.Multiline
 '\n    '      Text.Whitespace
-'let'         Name
+'val'         Keyword.Type
 ' '           Text.Whitespace
 'text'        Name
 ' '           Text.Whitespace
@@ -137,7 +137,7 @@
 'ms'          Literal.String
 '"'           Literal.String
 '\n    '      Text.Whitespace
-'let'         Name
+'val'         Keyword.Type
 ' '           Text.Whitespace
 'raw'         Name
 ' '           Text.Whitespace
@@ -147,7 +147,7 @@
 'C:\\temp\\fid\\#' Literal.String
 '"#'          Literal.String
 '\n    '      Text.Whitespace
-'let'         Name
+'val'         Keyword.Type
 ' '           Text.Whitespace
 'plain'       Name
 ' '           Text.Whitespace
@@ -162,7 +162,7 @@
 '\\u{1F600}'  Literal.String.Escape
 '"'           Literal.String
 '\n    '      Text.Whitespace
-'let'         Name
+'val'         Keyword.Type
 ' '           Text.Whitespace
 'ch'          Name
 ' '           Text.Whitespace

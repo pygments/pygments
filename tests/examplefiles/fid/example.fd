@@ -19,10 +19,10 @@ fn handle(req: Request) -> Response !{IO, Net} {
     // doc: line comments start with //
     /* block comments
        span lines */
-    let text = f"got {req.path} in {elapsed_ms}ms"
-    let raw = r#"C:\temp\fid\#"#
-    let plain = "escapes: \n \x41 \u{1F600}"
-    let ch = 'x'
+    val text = f"got {req.path} in {elapsed_ms}ms"
+    val raw = r#"C:\temp\fid\#"#
+    val plain = "escapes: \n \x41 \u{1F600}"
+    val ch = 'x'
 
     if req.method == "GET" && req.path != "" {
         return Response { status: Ok, body: text }
