@@ -1,0 +1,44 @@
+//! Fid example: a small HTTP-ish handler skeleton.
+
+use net::http with { Net, FS }
+use crypto::digest
+
+@constant_time
+@secret
+
+type Status = enum { Ok, Err(str) }
+
+struct Response {
+    status: Status,
+    body: str,
+}
+
+const MAX_BODY: i64 = 1_048_576
+
+fn handle(req: Request) -> Response !{IO, Net} {
+    // doc: line comments start with //
+    /* block comments
+       span lines */
+    let text = f"got {req.path} in {elapsed_ms}ms"
+    let raw = r#"C:\temp\fid\#"#
+    let plain = "escapes: \n \x41 \u{1F600}"
+    let ch = 'x'
+
+    if req.method == "GET" && req.path != "" {
+        return Response { status: Ok, body: text }
+    } else {
+        match req.status {
+            200..=299 => spawn forward(req),
+            _ => return Response { status: Err("bad"), body: "" },
+        }
+    }
+
+    for chunk in req.body.chunks(4096) {
+        while !chunk.is_empty() {
+            digest.update(chunk)
+            yield chunk
+        }
+    }
+    defer cleanup()
+    0xFF + 0b1010 + 1.5e3
+}
