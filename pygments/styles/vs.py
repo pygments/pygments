@@ -28,7 +28,7 @@ class VisualStudioStyle(Style):
         Operator.Word:             "#0000ff",
         Keyword.Type:              "#2b91af",
         Name.Class:                "#2b91af",
-        Name.Class.Ref: 'noinherit',
+        Name.Class.Ref:            "noinherit",
         String:                    "#a31515",
 
         Generic.Heading:           "bold",

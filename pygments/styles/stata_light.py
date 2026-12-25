@@ -33,7 +33,7 @@ class StataLightStyle(Style):
         Number:                '#2c2cff',
         Operator:              '',
         Name.Function:         '#2c2cff',
-        Name.Function.Call: 'noinherit',
+        Name.Function.Call:    'noinherit',
         Name.Other:            '#be646c',
         Keyword:               'bold #353580',
         Keyword.Constant:      '',

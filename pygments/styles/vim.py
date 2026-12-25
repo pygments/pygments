@@ -44,7 +44,7 @@ class VimStyle(Style):
 
         Name:                      "",
         Name.Class:                "#00cdcd",
-        Name.Class.Ref: 'noinherit #cccccc',
+        Name.Class.Ref:            "noinherit #cccccc",
         Name.Builtin:              "#cd00cd",
         Name.Exception:            "bold #666699",
         Name.Variable:             "#00cdcd",

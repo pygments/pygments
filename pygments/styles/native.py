@@ -47,7 +47,7 @@ class NativeStyle(Style):
         Name.Variable:      '#40ffff',
         Name.Constant:      '#40ffff',
         Name.Class:         'underline #71adff',
-        Name.Class.Ref: 'noinherit #d0d0d0',
+        Name.Class.Ref:     'noinherit #d0d0d0',
         Name.Function:      '#71adff',
         Name.Function.Call: 'noinherit #d0d0d0',
         Name.Namespace:     'underline #71adff',

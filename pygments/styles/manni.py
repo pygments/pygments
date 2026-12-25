@@ -44,7 +44,7 @@ class ManniStyle(Style):
         Name.Function:      '#CC00FF',
         Name.Function.Call: 'noinherit',
         Name.Class:         'bold #00AA88',
-        Name.Class.Ref: 'nobold',
+        Name.Class.Ref:     'nobold',
         Name.Namespace:     'bold #00CCFF',
         Name.Namespace.Ref: 'nobold',
         Name.Exception:     'bold #CC0000',

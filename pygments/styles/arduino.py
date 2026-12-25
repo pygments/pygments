@@ -56,7 +56,7 @@ class ArduinoStyle(Style):
         Name.Entity:               "",         # class: 'ni'
         Name.Exception:            "",         # class: 'ne'
         Name.Function:             "#D35400",  # class: 'nf'
-        Name.Function.Call: 'noinherit #434f54',
+        Name.Function.Call:        "noinherit #434f54",
         Name.Property:             "",         # class: 'py'
         Name.Label:                "",         # class: 'nl'
         Name.Namespace:            "",         # class: 'nn'

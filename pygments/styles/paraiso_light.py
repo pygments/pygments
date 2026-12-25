@@ -71,17 +71,17 @@ class ParaisoLightStyle(Style):
         Name.Builtin:              "",          # class: 'nb'
         Name.Builtin.Pseudo:       "",          # class: 'bp'
         Name.Class:                YELLOW,      # class: 'nc' - to be revised
-        Name.Class.Ref: 'noinherit #2f1e2e',
+        Name.Class.Ref:            'noinherit #2f1e2e',
         Name.Constant:             RED,         # class: 'no' - to be revised
         Name.Decorator:            AQUA,        # class: 'nd' - to be revised
         Name.Entity:               "",          # class: 'ni'
         Name.Exception:            RED,         # class: 'ne'
         Name.Function:             BLUE,        # class: 'nf'
-        Name.Function.Call: 'noinherit #2f1e2e',
+        Name.Function.Call:        'noinherit #2f1e2e',
         Name.Property:             "",          # class: 'py'
         Name.Label:                "",          # class: 'nl'
         Name.Namespace:            YELLOW,      # class: 'nn' - to be revised
-        Name.Namespace.Ref: 'noinherit #2f1e2e',
+        Name.Namespace.Ref:        'noinherit #2f1e2e',
         Name.Other:                BLUE,        # class: 'nx'
         Name.Tag:                  AQUA,        # class: 'nt' - like a keyword
         Name.Variable:             RED,         # class: 'nv' - to be revised
