@@ -1,0 +1,25 @@
+---input---
+ZRANGEBYLEX names [a (z
+ZRANGEBYSCORE z (1 +inf
+
+---tokens---
+'ZRANGEBYLEX' Keyword
+' '           Text.Whitespace
+'names'       Name.Variable
+' '           Text.Whitespace
+'['           Punctuation
+'a'           Literal.String
+' '           Text.Whitespace
+'('           Punctuation
+'z'           Literal.String
+'\n'          Text.Whitespace
+
+'ZRANGEBYSCORE' Keyword
+' '           Text.Whitespace
+'z'           Name.Variable
+' '           Text.Whitespace
+'('           Punctuation
+'1'           Literal.Number
+' '           Text.Whitespace
+'+inf'        Literal.Number.Float
+'\n'          Text.Whitespace

@@ -22,6 +22,7 @@ from pygments.lexers import (
 )
 from pygments.lexers.basic import CbmBasicV2Lexer
 from pygments.lexers.ecl import ECLLexer
+from pygments.lexers.redis import RedisLexer
 from pygments.lexers.scdoc import ScdocLexer
 
 TESTDIR = Path(__file__).resolve().parent
@@ -385,6 +386,14 @@ def test_filename_matching(example_file):
             matches.append(pattern)
 
     assert matches, f"No {klass.filenames} patterns matches {example_file.name!r}"
+
+
+def test_guess_lexer_redis():
+    session = '127.0.0.1:6379> SET k v\nOK\n'
+    assert RedisLexer.analyse_text(session) > 0
+    chat = '12:30> good morning\n12:31> how are you\n'
+    assert RedisLexer.analyse_text(chat) == 0
+    assert guess_lexer(chat).name != 'Redis'
 
 
 def test_objc_file():

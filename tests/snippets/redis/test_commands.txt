@@ -1,0 +1,42 @@
+---input---
+config GET maxmemory
+zrangebyscore scores (1 +inf
+SET key "a\"b" nx
+(error) ERR wrong number
+
+---tokens---
+'config'      Keyword
+' '           Text.Whitespace
+'GET'         Keyword
+' '           Text.Whitespace
+'maxmemory'   Text
+'\n'          Text.Whitespace
+
+'zrangebyscore' Keyword
+' '           Text.Whitespace
+'scores'      Name.Variable
+' '           Text.Whitespace
+'('           Punctuation
+'1'           Literal.Number
+' '           Text.Whitespace
+'+inf'        Literal.Number.Float
+'\n'          Text.Whitespace
+
+'SET'         Keyword
+' '           Text.Whitespace
+'key'         Name.Variable
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'a'           Literal.String.Double
+'\\"'         Literal.String.Escape
+'b'           Literal.String.Double
+'"'           Literal.String.Double
+' '           Text.Whitespace
+'nx'          Keyword.Pseudo
+'\n'          Text.Whitespace
+
+'('           Punctuation
+'error'       Generic.Error
+')'           Punctuation
+' ERR wrong number' Generic.Error
+'\n'          Text.Whitespace

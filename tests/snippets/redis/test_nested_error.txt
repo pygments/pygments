@@ -1,0 +1,25 @@
+---input---
+127.0.0.1:6379> EXEC
+1) (error) ERR boom
+2) OK
+
+---tokens---
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'EXEC'        Keyword
+'\n'          Text.Whitespace
+
+'1'           Literal.Number.Integer
+')'           Punctuation
+' '           Text.Whitespace
+'('           Punctuation
+'error'       Generic.Error
+')'           Punctuation
+' ERR boom'   Generic.Error
+'\n'          Text.Whitespace
+
+'2'           Literal.Number.Integer
+')'           Punctuation
+' '           Text.Whitespace
+'OK'          Keyword.Constant
+'\n'          Text.Whitespace

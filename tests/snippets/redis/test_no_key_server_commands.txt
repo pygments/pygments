@@ -1,0 +1,36 @@
+---input---
+SHUTDOWN NOSAVE
+REPLICAOF NO ONE
+FAILOVER TO host 6379 FORCE
+PFDEBUG GETREG hll
+
+---tokens---
+'SHUTDOWN'    Keyword
+' '           Text.Whitespace
+'NOSAVE'      Keyword.Pseudo
+'\n'          Text.Whitespace
+
+'REPLICAOF'   Keyword
+' '           Text.Whitespace
+'NO'          Keyword.Pseudo
+' '           Text.Whitespace
+'ONE'         Keyword.Pseudo
+'\n'          Text.Whitespace
+
+'FAILOVER'    Keyword
+' '           Text.Whitespace
+'TO'          Keyword.Pseudo
+' '           Text.Whitespace
+'host'        Text
+' '           Text.Whitespace
+'6379'        Literal.Number
+' '           Text.Whitespace
+'FORCE'       Keyword.Pseudo
+'\n'          Text.Whitespace
+
+'PFDEBUG'     Keyword
+' '           Text.Whitespace
+'GETREG'      Keyword
+' '           Text.Whitespace
+'hll'         Name.Variable
+'\n'          Text.Whitespace

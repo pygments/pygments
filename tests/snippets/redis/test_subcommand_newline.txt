@@ -1,0 +1,12 @@
+---input---
+COMMAND
+GET foo
+
+---tokens---
+'COMMAND'     Keyword
+'\n'          Text.Whitespace
+
+'GET'         Keyword
+' '           Text.Whitespace
+'foo'         Name.Variable
+'\n'          Text.Whitespace
