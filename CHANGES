@@ -366,6 +366,8 @@ Version 2.22.0
     part of the number, and lex escaped quotes in quoted atoms, escapes in
     character codes such as ``0'\n``, backquoted strings and digit groups;
     quoted text without an end runs to the end of the text (#3729)
+  * Properties: Lex a line that starts with ``//`` as a key and its value, as
+    only ``#`` and ``!`` start a comment in the format of Java (#3390)
   * Protocol Buffer: Lex strings with escaped quotes as one token, and a
     string without an end up to the end of the line
   * Python: Highlight ``type`` statements, with ``type`` as a keyword and the
