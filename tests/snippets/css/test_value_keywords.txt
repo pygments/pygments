@@ -1,0 +1,69 @@
+---input---
+a {
+  width: max-content;
+  height: min-content;
+  margin: revert-layer;
+  flex-basis: fit-content;
+  cursor: grab;
+  cursor: grabbing;
+  container-type: inline-size;
+  inline-size: 1px;
+}
+
+---tokens---
+'a'           Name.Tag
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'width'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'max-content' Keyword.Constant
+';'           Punctuation
+'\n  '        Text.Whitespace
+'height'      Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'min-content' Keyword.Constant
+';'           Punctuation
+'\n  '        Text.Whitespace
+'margin'      Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'revert-layer' Keyword.Constant
+';'           Punctuation
+'\n  '        Text.Whitespace
+'flex-basis'  Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'fit-content' Keyword.Constant
+';'           Punctuation
+'\n  '        Text.Whitespace
+'cursor'      Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'grab'        Keyword.Constant
+';'           Punctuation
+'\n  '        Text.Whitespace
+'cursor'      Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'grabbing'    Keyword.Constant
+';'           Punctuation
+'\n  '        Text.Whitespace
+'container-type' Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'inline-size' Keyword.Constant
+';'           Punctuation
+'\n  '        Text.Whitespace
+'inline-size' Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'px'          Keyword.Type
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

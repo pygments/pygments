@@ -268,6 +268,8 @@ Version 2.22.0
   * CSS: Refresh the list of known properties (#3294)
   * CSS: Support nested parentheses inside functions such as ``calc()``
     (#3267)
+  * CSS: Recognize the values ``max-content``, ``min-content``,
+    ``fit-content``, ``grab``, ``grabbing`` and ``inline-size`` (#3801)
   * CSS, Less: Recognize the ``revert-layer`` keyword value (#3366)
   * CSS, Sass, SCSS, Less: Lex eight-digit hex colors with an alpha channel as
     one token, and only hexadecimal digits after ``#`` as a hex color (#3609)
