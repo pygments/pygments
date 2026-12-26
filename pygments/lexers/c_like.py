@@ -765,7 +765,7 @@ class FlexLexer(RegexLexer):
             (r'^[ \t]+[^\n]*', using(CLexer)),
             (r'/\*', Comment.Multiline, 'comment'),
             (r'[ \t\r]+|\n', Whitespace),
-            (r'[^\s]+', Text),
+            (r'\S+', Text),
         ],
         'directive': [
             (r'\n', Whitespace, '#pop'),
