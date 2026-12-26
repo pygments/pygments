@@ -394,6 +394,9 @@ Version 2.22.0
   * PowerShell: Lex the membership operators ``-in``, ``-notin`` and their
     case-sensitive and case-insensitive forms (``-cin``, ``-iin``, ...) as
     operators (#3487)
+  * PowerShell: End a here-string at its closing ``'@`` or ``"@`` at the start
+    of a line, so that an empty one such as ``@'`` followed by ``'@`` is lexed
+    as such, and a ``'@`` in the middle of a line does not end it (#3461)
   * Prolog: Lex the dot after an integer as the end of the clause and not as
     part of the number, and lex escaped quotes in quoted atoms, escapes in
     character codes such as ``0'\n``, backquoted strings and digit groups;
@@ -614,6 +617,8 @@ Version 2.22.0
     not as an error (#3695, #3618)
   * Batch: Fix exponential running time on an unterminated ``'`` or `` ` ``
     string of ``for /f`` with many ``%%`` or variables (#3696)
+  * PowerShell: Fix quadratic running time on many unterminated ``@'``
+    here-strings (#3461)
 
 - Other fixed bugs:
 
