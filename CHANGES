@@ -475,6 +475,7 @@ Version 2.22.0
     Octave, double-quoted strings with an escaped quote (#3772)
   * Meson: Recognize the integer ``0`` and binary integers such as ``0b1010``
     (#3795)
+  * MIME: Do not fail on an empty ``boundary`` parameter (#3343)
   * Nginx: Lex an address or a name that starts with digits, such as
     ``192.0.0.1`` or ``10.0.0.0/8``, as one token (#1118, #3372)
   * Nim: Support triple-quoted strings after an identifier (``fmt"""..."""``),
