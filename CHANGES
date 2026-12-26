@@ -653,6 +653,8 @@ Version 2.22.0
   * Rust: Highlight C string literals (``c"..."``) and raw C strings
     (``cr#"..."#``) (#3447)
   * Rust: Recognize a character literal after ``:`` or ``->``  (#3273)
+  * Rust: Recognize raw identifiers such as ``r#type``, also as the name of a
+    function, type or module (#3803)
   * Rust: Support non-ASCII identifiers, lifetimes and labels (#3278)
   * SAS: Highlight ``data``, ``run``, ``quit`` and ``proc`` at the start of the
     text and right after a ``;`` (#2680, #3439)
