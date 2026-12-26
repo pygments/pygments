@@ -1,0 +1,93 @@
+---input---
+$a = 42, -5, 100l, 10MB, 3ul, 1lkb
+$b = 1.5, .5, 1.5e3, 1e-3, 1.5GB, 2d
+$c = 0xFF, 0x1FL, 0b101
+1..10
+$x[0].Name
+$x.1
+2nd 7z foo1
+
+---tokens---
+'$a'          Name.Variable
+' '           Text
+'='           Punctuation
+' '           Text
+'42'          Literal.Number.Integer
+','           Punctuation
+' '           Text
+'-'           Punctuation
+'5'           Literal.Number.Integer
+','           Punctuation
+' '           Text
+'100l'        Literal.Number.Integer
+','           Punctuation
+' '           Text
+'10MB'        Literal.Number.Integer
+','           Punctuation
+' '           Text
+'3ul'         Literal.Number.Integer
+','           Punctuation
+' '           Text
+'1lkb'        Literal.Number.Integer
+'\n'          Text
+
+'$b'          Name.Variable
+' '           Text
+'='           Punctuation
+' '           Text
+'1.5'         Literal.Number.Float
+','           Punctuation
+' '           Text
+'.5'          Literal.Number.Float
+','           Punctuation
+' '           Text
+'1.5e3'       Literal.Number.Float
+','           Punctuation
+' '           Text
+'1e-3'        Literal.Number.Float
+','           Punctuation
+' '           Text
+'1.5GB'       Literal.Number.Float
+','           Punctuation
+' '           Text
+'2d'          Literal.Number.Float
+'\n'          Text
+
+'$c'          Name.Variable
+' '           Text
+'='           Punctuation
+' '           Text
+'0xFF'        Literal.Number.Hex
+','           Punctuation
+' '           Text
+'0x1FL'       Literal.Number.Hex
+','           Punctuation
+' '           Text
+'0b101'       Literal.Number.Bin
+'\n'          Text
+
+'1'           Literal.Number.Integer
+'.'           Punctuation
+'.'           Punctuation
+'10'          Literal.Number.Integer
+'\n'          Text
+
+'$x'          Name.Variable
+'['           Punctuation
+'0'           Literal.Number.Integer
+']'           Punctuation
+'.'           Punctuation
+'Name'        Name
+'\n'          Text
+
+'$x'          Name.Variable
+'.'           Punctuation
+'1'           Literal.Number.Integer
+'\n'          Text
+
+'2nd'         Name
+' '           Text
+'7z'          Name
+' '           Text
+'foo1'        Name
+'\n'          Text

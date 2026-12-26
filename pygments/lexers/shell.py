@@ -781,6 +781,12 @@ class PowerShellLexer(RegexLexer):
             (r'({})\s'.format('|'.join(aliases_)), Name.Builtin),
             (r'\[[a-z_\[][\w. `,\[\]]{0,128}\]', Name.Constant),  # .net [type]s
             (r'-[a-z_]\w*', Name),
+            # numbers, with a type suffix and a multiplier
+            (r'0x[\da-f]+(?:u[lsy]?|[lsyn])?(?:[kmgtp]b)?\b', Number.Hex),
+            (r'0b[01]+(?:u[lsy]?|[lsyn])?(?:[kmgtp]b)?\b', Number.Bin),
+            (r'(?:(?:\d+|(?<![\w.)\]}]))\.\d+(?:e[+-]?\d+)?|\d+e[+-]?\d+|\d+(?=d))'
+             r'(?:u[lsy]?|[lsynd])?(?:[kmgtp]b)?\b', Number.Float),
+            (r'\d+(?:u[lsy]?|[lsyn])?(?:[kmgtp]b)?\b', Number.Integer),
             (r'\w+', Name),
             (r'[.,;:@{}\[\]$()=+*/\\&%!~?^`|<>-]', Punctuation),
         ],

@@ -127,7 +127,7 @@
 ' '           Text
 '='           Punctuation
 ' '           Text
-'0'           Name
+'0'           Literal.Number.Integer
 '\n        '  Text
 '$_'          Name.Variable
 '.'           Punctuation
@@ -142,7 +142,7 @@
 'if'          Keyword
 ' '           Text
 '('           Punctuation
-'0'           Name
+'0'           Literal.Number.Integer
 ' '           Text
 '-eq'         Operator
 ' '           Text
@@ -151,7 +151,7 @@
 ' '           Text
 '%'           Punctuation
 ' '           Text
-'8'           Name
+'8'           Literal.Number.Integer
 ')'           Punctuation
 ')'           Punctuation
 ' '           Text
