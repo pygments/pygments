@@ -186,6 +186,9 @@ Version 2.22.0
     ``public:`` as a function; it was a plain name (#791, #3632)
   * C#: Lex the ``#nullable`` directive as a preprocessor directive, and not
     as an error (#3724)
+  * C#: Lex numbers with digit separators, such as ``1_000_000``,
+    ``0xFF_FF``, ``0b_0010_1010`` and ``1_000.25_00m``, as one number and not
+    as a number and a name (#3445)
   * ca65: Fix detection of ca65 assembly in ``*.s`` files; the analyser took a
     stray ``self`` argument and always scored 0 (#3595, #3605, reported by
     eseifert)
