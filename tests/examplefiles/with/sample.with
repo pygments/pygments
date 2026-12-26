@@ -1,0 +1,30 @@
+// A sample With program to test the Pygments lexer
+//! This is a documentation comment
+fn main():
+    let x: i32 = 42
+    var name = "Alice"
+    
+    // Regular string
+    let greeting = "Hello, {name}!"
+    
+    // F-string with interpolation
+    let msg = f"User {name} has {x} points"
+    
+    // Numbers
+    let hex = 0xFF
+    let bin = 0b1010
+    let float = 3.14
+    
+    // Regex
+    if name =~ /alice/i:
+        print("Match!")
+    
+    // Boolean constants
+    let flag = true
+    let empty: Option[i32] = None
+    
+    // Type annotation
+    let result: Result[i32, str] = Ok(10)
+    
+    for i in 0..10:
+        print(i)
