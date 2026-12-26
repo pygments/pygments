@@ -108,6 +108,8 @@ Version 2.22.0
   * HTML: Write ``font-weight: normal`` and ``font-style: normal`` for a token
     that a style gives ``nobold`` or ``noitalic``, so that it is not bold or
     italic inside an element that is (#968, #3507)
+  * HTML: Escape the style attributes of the ``noclasses`` output, so that a
+    quote in a style color cannot end the attribute (#3548)
   * RTF: Look up the style of each token type only once
 
 - Updated filters:
@@ -115,6 +117,9 @@ Version 2.22.0
   * whitespace: The new option ``trailing`` shows only the spaces and tabs at
     the end of a line, as in ``-F whitespace:spaces=True,trailing=True``
     (#3493)
+  * codetagify: Support tags with punctuation, such as ``TODO:`` and
+    ``@todo``; the longest tag wins, and an empty ``codetags`` list does
+    nothing (#3565)
 
 - Styles: The new methods ``token_style()``, ``iter_styles()`` and
   ``global_colors()`` return the style of a token, of all tokens and the colors
@@ -149,6 +154,8 @@ Version 2.22.0
 
   * ABAP: Fix lexing field symbols (#3587)
   * ABAP: Highlight the keywords ``FINAL`` and ``NO-GAPS?`` (#2604, #3389)
+  * ABAP: Recognize escaped delimiters in string templates, such as ``|A\|B|``
+    and ``|\{x\}|`` (#3546)
   * AMPL, Elpi, Erlang, F#, Func, JSLT, Jsonnet, Mosel, Nit, Opa, Rocq, Scheme,
     WebAssembly, Zeek: Fix number literal lexing
   * Angular2, Django/Jinja, Handlebars, Smarty, Twig: Lex complete numeric
@@ -343,12 +350,21 @@ Version 2.22.0
     prefix, and numbers with ``_`` separators such as ``1_000`` and ``0x1F_FF``
   * PostgreSQL, psql, PL/pgSQL: Lex backslash escapes in ``E'...'`` strings
     (#3706)
+  * PostgreSQL, psql, PL/pgSQL: Fix the token positions in function and ``DO``
+    bodies of other languages, so that psql prompts stay on their lines
+    (#3567)
+  * PostgreSQL, psql, PL/pgSQL: Match the tag that ends a dollar-quoted string
+    case-sensitively, as ``$Tag$ ... $Tag$`` (#3566)
+  * PostgreSQL, psql, PL/pgSQL: Recognize digit separators in decimal numbers,
+    such as ``1_000`` and ``1.2_5e1_0`` (#3561)
   * PostScript: Recognize immediately evaluated names such as ``//name``
     (#1487, #3264)
   * PowerShell: Support the membership operators ``-in``, ``-notin`` and their
     case-sensitive and case-insensitive forms (#3487)
   * PowerShell: End a here-string at its closing ``'@`` or ``"@`` at the start
     of a line (#3461)
+  * PowerShell: Support the ``local:`` and ``using:`` scope modifiers in
+    variables, such as ``$using:name`` (#3572)
   * Prolog: Lex the dot after an integer as the end of the clause and not as
     part of the number, and lex escaped quotes in quoted atoms, escapes in
     character codes such as ``0'\n``, backquoted strings and digit groups;
@@ -384,6 +400,8 @@ Version 2.22.0
     ``"_"`` in a string is no longer a keyword and the wildcard ``_`` is one
     anywhere in a pattern, and so that a pattern may be spread over several
     lines in brackets (#3456)
+  * Python traceback: Recognize exception names with non-ASCII letters, such
+    as ``Échec``, in a line without a message (#3553)
   * RawTokenLexer: Reject token names that are not identifiers, since the
     formatters copy them unescaped into their output (HTML class attributes,
     the LaTeX ``\PY{...}`` argument) (#3590)
@@ -447,6 +465,10 @@ Version 2.22.0
     ``=``, as in ``{VAR=1}``, and a ``;`` that follows no command, as in
     ``{ ;# comment`` (#1983, #3344, #3678)
   * Terraform: Fixup list of builtin functions (#3589)
+  * Terraform: Recognize bare words, such as ``aws`` in ``provider = aws``, as
+    names, and ``-`` as an operator (#3568)
+  * ThingsDB: Support ThingsDB 1.14.2: the constants ``WPO``, ``HID`` and
+    ``IDX`` and new functions such as ``uuid()`` and ``render()`` (#3554)
   * TOML: Keep up to two quotes before the closing delimiter of a multiline
     string inside the string, so that a following comment or key is no longer
     swallowed (#3633)
@@ -582,6 +604,8 @@ Version 2.22.0
   * RegexLexer: Make the lazy processing of the token definitions thread-safe,
     so that using a lexer class from several threads can no longer produce
     wrong token tables (#3346)
+  * ``guess_lexer()`` and ``pygmentize -C``: Accept ``guess`` and ``chardet``
+    as the input encoding of bytes, as the lexers do (#3575)
   * LaTeX formatter: Escape ``Token.Escape`` tokens unless the
     ``escapeinside`` option is set, since lexers (APDL, LDIF) also use that
     token type for their own escape syntax and so could inject LaTeX into the
@@ -592,6 +616,8 @@ Version 2.22.0
     definitions with ``-S`` (#1769, #3509)
   * RTF formatter: Fix a ``KeyError`` for token types that the style does not
     know, such as ``Token.Pitch`` in the LilyPond lexer (#3662, #3663)
+  * RTF formatter: Close the highlighted last line of a text without a final
+    newline (#3577)
   * Man page: Document the ``-v``, ``-s``, ``-x`` and ``--json`` options of
     ``pygmentize`` (#1004, #3472)
   * Lexers no longer use ``Token.Escape``, which is reserved for the verbatim

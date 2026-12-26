@@ -627,6 +627,11 @@ class HtmlFormatter(Formatter):
         background_color = self._global_colors.line_number_special_background_color
         return f'color: {color}; background-color: {background_color}; padding-left: 5px; padding-right: 5px;'
 
+    def _linenos_style_attrs(self):
+        # the ``style`` attributes of the normal and special line numbers
+        return (f' style="{html_escape(self._linenos_style)}"',
+                f' style="{html_escape(self._linenos_special_style)}"')
+
     def _escape_option(self, value):
         return escape_option(value, self.raw_options)
 
@@ -693,6 +698,7 @@ class HtmlFormatter(Formatter):
         anchor_name = self.lineanchors or self.linespans
         aln = self.anchorlinenos
         nocls = self.noclasses
+        linenos_attr, linenos_special_attr = self._linenos_style_attrs()
 
         lines = []
 
@@ -709,9 +715,9 @@ class HtmlFormatter(Formatter):
 
             if nocls:
                 if special_line:
-                    style = f' style="{self._linenos_special_style}"'
+                    style = linenos_special_attr
                 else:
-                    style = f' style="{self._linenos_style}"'
+                    style = linenos_attr
             else:
                 if special_line:
                     style = ' class="special"'
@@ -756,6 +762,7 @@ class HtmlFormatter(Formatter):
         anchor_name = self.lineanchors or self.linespans
         aln = self.anchorlinenos
         nocls = self.noclasses
+        linenos_attr, linenos_special_attr = self._linenos_style_attrs()
 
         for _, inner_line in inner_lines:
             print_line = num % st == 0
@@ -768,9 +775,9 @@ class HtmlFormatter(Formatter):
 
             if nocls:
                 if special_line:
-                    style = f' style="{self._linenos_special_style}"'
+                    style = linenos_special_attr
                 else:
-                    style = f' style="{self._linenos_style}"'
+                    style = linenos_attr
             else:
                 if special_line:
                     style = ' class="linenos special"'
@@ -815,7 +822,8 @@ class HtmlFormatter(Formatter):
         style = []
         if (self.noclasses and not self.nobackground and
                 self._global_colors.background_color is not None):
-            style.append(f'background: {self._global_colors.background_color}')
+            style.append('background: ' + html_escape(
+                self._global_colors.background_color))
         if self.cssstyles:
             style.append(self.cssstyles)
         style = '; '.join(style)
@@ -881,7 +889,7 @@ class HtmlFormatter(Formatter):
                     css_style = self._get_css_inline_styles(ttype)
                     if css_style:
                         css_style = self.class2style[css_style][0]
-                        cspan = f'<span style="{css_style}"{title}>'
+                        cspan = f'<span style="{html_escape(css_style)}"{title}>'
                     else:
                         cspan = ''
                 else:
@@ -970,7 +978,8 @@ class HtmlFormatter(Formatter):
                 if self.noclasses:
                     style = ''
                     if self._global_colors.highlight_color is not None:
-                        style = (f' style="background-color: {self._global_colors.highlight_color}"')
+                        color = html_escape(self._global_colors.highlight_color)
+                        style = f' style="background-color: {color}"'
                     yield 1, f'<span{style}>{value}</span>'
                 else:
                     yield 1, f'<span class="hll">{value}</span>'

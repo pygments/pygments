@@ -1,0 +1,48 @@
+---input---
+provider = aws
+count = length - 1
+foo-bar = -5
+dynamic "x" {
+  a-b
+}
+
+---tokens---
+'provider'    Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'aws'         Name
+'\n'          Text.Whitespace
+
+'count'       Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'length'      Name
+' '           Text.Whitespace
+'-'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number
+'\n'          Text.Whitespace
+
+'foo-bar'     Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'-'           Operator
+'5'           Literal.Number
+'\n'          Text.Whitespace
+
+'dynamic'     Name
+' '           Text.Whitespace
+'"x"'         Literal.String.Double
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'a-b'         Name
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

@@ -38,6 +38,22 @@ def test_lexer_instantiate_all(name):
     getattr(lexers, name)
 
 
+@pytest.mark.parametrize('option', ['encoding', 'inencoding'])
+@pytest.mark.parametrize('encoding', ['guess', 'chardet'])
+def test_guess_lexer_with_pseudo_encoding(option, encoding):
+    if encoding == 'chardet':
+        pytest.importorskip('chardet')
+    code = '#!/usr/bin/perl\n# música\n'.encode()
+    lexer = lexers.guess_lexer(code, **{option: encoding})
+    assert isinstance(lexer, lexers.PerlLexer)
+
+
+def test_lexer_chardet_encoding():
+    pytest.importorskip('chardet')
+    lexer = lexers.PythonLexer(encoding='chardet')
+    assert ''.join(v for _, v in lexer.get_tokens(b'x = 1\n')) == 'x = 1\n'
+
+
 major, minor, micro = (int(x) for x in __version__.split("."))
 
 @pytest.mark.parametrize('cls', tuple(lexers._iter_lexerclasses(plugins=False)))
@@ -578,6 +594,19 @@ class TestFilters:
         text = '# DEBUG: text'
         tokens = list(lx.get_tokens(text))
         assert '# DEBUG: text' == tokens[0][1]
+
+    def test_codetag_punctuation(self):
+        # the longest tag wins, and a tag does not start after a word character
+        lx = lexers.PythonLexer()
+        lx.add_filter('codetagify', codetags=['TODO', 'TODO:', '@todo'])
+        tokens = list(lx.get_tokens('# TODO:fix me@todo.org @todo'))
+        assert [v for t, v in tokens if t is Token.Comment.Special] == \
+            ['TODO:', '@todo']
+
+    def test_codetag_empty(self):
+        lx = lexers.PythonLexer()
+        lx.add_filter('codetagify', codetags=[])
+        assert Token.Comment.Special not in [t[0] for t in lx.get_tokens('# x')]
 
     def test_symbols(self):
         lx = lexers.IsabelleLexer()

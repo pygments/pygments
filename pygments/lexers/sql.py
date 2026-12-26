@@ -106,7 +106,8 @@ def language_callback(lexer, match):
     yield (match.start(3), String, match.group(3))
     # 4 = string contents
     if lx:
-        yield from lx.get_tokens_unprocessed(match.group(4))
+        for index, token, value in lx.get_tokens_unprocessed(match.group(4)):
+            yield match.start(4) + index, token, value
     else:
         yield (match.start(4), String, match.group(4))
     # 5 = $, 6 = delimiter, 7 = $
@@ -177,13 +178,15 @@ class PostgresLexer(PostgresBase, RegexLexer):
             (r'[+*/<>=~!@#%^&|`?-]+', Operator),
             (r'::', Operator),  # cast
             (r'\$\d+', Name.Variable),
-            (r'([0-9]*\.[0-9]*|[0-9]+)(e[+-]?[0-9]+)?', Number.Float),
+            (r'((?:[0-9](?:_?[0-9])*)?\.(?:[0-9](?:_?[0-9])*)?'
+             r'|[0-9](?:_?[0-9])*)(e[+-]?[0-9](?:_?[0-9])*)?', Number.Float),
             (r'[0-9]+', Number.Integer),
             (r"(E)(')", bygroups(String.Affix, String.Single), 'escape-string'),
             (r"((?:U&)?)(')", bygroups(String.Affix, String.Single), 'string'),
             # quoted identifier
             (r'((?:U&)?)(")', bygroups(String.Affix, String.Name), 'quoted-ident'),
-            (r'(?s)(\$)([^$]*)(\$)(.*?)(\$)(\2)(\$)', language_callback),
+            # Dollar-quote tags are case-sensitive, unlike SQL keywords.
+            (r'(?s)(\$)([^$]*)(\$)(.*?)(\$)((?-i:\2))(\$)', language_callback),
             (r'[a-z_]\w*', Name),
 
             # psql variable in SQL

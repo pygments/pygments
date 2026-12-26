@@ -825,7 +825,8 @@ class PythonTracebackLexer(RegexLexer):
              bygroups(Whitespace, Comment, Whitespace)),  # for doctests...
             (r'^([^:]+)(: )(.+)(\n|\Z)',
              bygroups(Generic.Error, Text, Name, Whitespace), '#pop'),
-            (r'^([a-zA-Z_][\w.]*)(:?(?:\n|\Z))',
+            (rf'^({PythonLexer.loose_name}(?:\.{PythonLexer.loose_name})*)'
+             r'(:?(?:\n|\Z))',
              bygroups(Generic.Error, Whitespace), '#pop'),
             default('#pop'),
         ],

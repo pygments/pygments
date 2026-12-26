@@ -17,9 +17,10 @@ If you pass a lexer a byte string object (not unicode), it tries to decode the
 data using this encoding.
 
 You can override the encoding using the `encoding` or `inencoding` lexer
-options.  If you have the `chardet`_ library installed and set the encoding to
-``chardet`` it will analyse the text and use the encoding it thinks is the
-right one automatically:
+options.  If you have the `chardet`_ library installed (for example with
+``pip install pygments[chardet]``) and set the encoding to ``chardet`` it will
+analyse the text and use the encoding it thinks is the right one
+automatically:
 
 .. sourcecode:: python
 
