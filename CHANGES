@@ -406,6 +406,8 @@ Version 2.22.0
     literal at its own ``}`` (#3584)
   * JavaScript, TypeScript, JSX: Lex private names with a ``$`` or with
     non-ASCII letters, such as ``#$count``, ``#π`` and ``#total$`` (#3610)
+  * JavaScript, TypeScript, JSX: Recognize numbers with separators, such as
+    ``1_000_000`` and ``0xFF_FF`` (#3335)
   * JavaScript, TypeScript, JSX: Lex regular expression literals with the ``v``
     flag, such as ``/[\p{L}--[a-z]]/v`` (#3380)
   * JavaScript, TypeScript, JSX, QML, Objective-J, Awk: Lex a ``/`` after ``++``
