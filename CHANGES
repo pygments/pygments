@@ -283,8 +283,8 @@ Version 2.22.0
     ``1_000`` and ``16#FF_FF``, as one number (#3746)
   * F#: Lex hexadecimal, octal and binary literals such as ``0xFF`` as one
     number and not as ``0`` and a name (#3699)
-  * F#: Lex the escapes ``\uXXXX``, ``\UXXXXXXXX``, ``\a``, ``\f`` and ``\v`` in
-    character literals, as in ``'\u0041'`` (#3745)
+  * F#: Lex the escapes ``\uXXXX``, ``\UXXXXXXXX``, ``\a``, ``\f`` and ``\v``
+    in character literals, as in ``'\u0041'`` (#3745)
   * G-code: Recognize decimal command numbers such as ``G38.2`` and ``G90.1``
     (#3657)
   * GDScript: Lex the annotations of Godot 4 (``@export``, ``@onready``) as
@@ -456,8 +456,8 @@ Version 2.22.0
   * Properties: Lex a line that starts with ``//`` as a key and its value, as
     only ``#`` and ``!`` start a comment in the format of Java (#3390)
   * Properties: Treat only spaces, tabs and form feeds as whitespace, as Java
-    does, so that a non-breaking space or another Unicode space is part of a key
-    or a value (#3748)
+    does, so that a non-breaking space or another Unicode space is part of a
+    key or a value (#3748)
   * Protocol Buffer: Lex strings with escaped quotes as one token, and a
     string without an end up to the end of the line
   * Python: Highlight ``type`` statements, with ``type`` as a keyword and the
