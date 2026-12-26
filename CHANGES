@@ -70,6 +70,8 @@ Version 2.22.0
   * Many lexers: Match the rest of a line with ``[^\n]*`` instead of the lazy
     ``.*?``, which makes text that is mostly long comments up to twice as fast
     to lex (#3188)
+  * GoogleSQL: Look up the words of a text in a set and not in a list in the
+    analyser, which ``guess_lexer()`` runs for every text (#3402)
 
 - Updated formatters:
 
