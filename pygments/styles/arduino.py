@@ -91,11 +91,11 @@ class ArduinoStyle(Style):
         Generic.Deleted:           "",         # class: 'gd',
         Generic.Emph:              "",         # class: 'ge'
         Generic.Error:             "",         # class: 'gr'
-        Generic.Heading:           "",         # class: 'gh'
+        Generic.Heading:           "bold #D35400",  # class: 'gh'
         Generic.Inserted:          "",         # class: 'gi'
         Generic.Output:            "",         # class: 'go'
         Generic.Prompt:            "",         # class: 'gp'
         Generic.Strong:            "",         # class: 'gs'
-        Generic.Subheading:        "",         # class: 'gu'
+        Generic.Subheading:        "#D35400",  # class: 'gu'
         Generic.Traceback:         "",         # class: 'gt'
     }

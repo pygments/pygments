@@ -103,7 +103,7 @@ class MonokaiStyle(Style):
         Generic.Deleted:           "#ff4689", # class: 'gd',
         Generic.Emph:              "italic",  # class: 'ge'
         Generic.Error:             "#ff4689", # class: 'gr'
-        Generic.Heading:           "",        # class: 'gh'
+        Generic.Heading:           "bold #a6e22e", # class: 'gh'
         Generic.Inserted:          "#a6e22e", # class: 'gi'
         Generic.Output:            "#66d9ef", # class: 'go'
         Generic.Prompt:            "bold #ff4689", # class: 'gp'

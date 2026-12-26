@@ -40,4 +40,6 @@ class StataDarkStyle(Style):
         Name.Variable:         'bold #7AB4DB',
         Name.Variable.Global:  'bold #BE646C',
         Generic.Prompt:        '#ffffff',
+        Generic.Heading:       'bold #6a6aff',
+        Generic.Subheading:    '#6a6aff',
     }
