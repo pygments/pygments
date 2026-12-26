@@ -25,7 +25,7 @@ class AdaLexer(RegexLexer):
     """
 
     name = 'Ada'
-    aliases = ['ada', 'ada95', 'ada2005']
+    aliases = ['ada', 'ada95', 'ada2005', 'ada2012', 'ada2022']
     filenames = ['*.adb', '*.ads', '*.ada']
     mimetypes = ['text/x-ada']
     url = 'https://www.adaic.org'
@@ -52,6 +52,10 @@ class AdaLexer(RegexLexer):
             (r'generic|private', Keyword.Declaration),
             (r'package', Keyword.Declaration, 'package'),
             (r'array\b', Keyword.Reserved, 'array_def'),
+            # An aspect specification (Ada 2012 and later): "with" followed
+            # by an aspect mark and "=>", as against a context clause.
+            (r'(with)(\s+)(?=\w+\s*=>)',
+             bygroups(Keyword.Reserved, Text), 'aspects'),
             (r'(with|use)(\s+)', bygroups(Keyword.Namespace, Text), 'import'),
             (r'(\w+)(\s*)(:)(\s*)(constant)',
              bygroups(Name.Constant, Text, Punctuation, Text,
@@ -69,6 +73,9 @@ class AdaLexer(RegexLexer):
             include('attribute'),
             include('numbers'),
             (r'(\w+)(\s*|[(,])', bygroups(Name, using(this))),
+            # the target name symbol of an assignment (Ada 2022): Sum := @ + I;
+            (r'(:=)(\s*)(@)',
+             bygroups(Punctuation, Text, Name.Builtin.Pseudo)),
             (r"<>|=>|:=|@|[\[\]]|[()|:;,.']", Punctuation),
             (r'[*<>+=/&-]', Operator),
             (r'\n+', Text),
@@ -114,10 +121,21 @@ class AdaLexer(RegexLexer):
             include('root'),
         ],
         'import': [
-            # TODO: use Name.Namespace if appropriate.  This needs
-            # work to disinguish imports from aspects.
-            (r'[\w.]+', Name, '#pop'),
+            (r'[\w.]+', Name.Namespace, '#pop'),
             default('#pop'),
+        ],
+        'aspects': [
+            # An aspect specification runs to the "is" or the ";" that ends
+            # the declaration; each aspect mark before a "=>" is an
+            # attribute, and the aspect definitions are ordinary Ada.
+            (r'\s+', Text),
+            (r'\bis\b', Keyword.Reserved, '#pop'),
+            (r';', Punctuation, '#pop'),
+            (r'(\w+)(\s*)(=>)',
+             bygroups(Name.Attribute, Text, Punctuation)),
+            (r'(,)(\s*)(\w+)(\s*)(?==>)',
+             bygroups(Punctuation, Text, Name.Attribute, Text)),
+            include('root'),
         ],
         'formal_part': [
             (r'\)', Punctuation, '#pop'),

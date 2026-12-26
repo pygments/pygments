@@ -179,6 +179,12 @@ Version 2.22.0
   * Ada: Recognize the exponents of numbers, such as ``1E6`` and
     ``2#1010#E3``, the characters ``'a'`` as character literals, and lex the
     ranges as in ``1..10`` as two integers (#3770)
+  * Ada: Support Ada 2022: the reserved word ``parallel``, the target name
+    symbol ``@`` of an assignment, and the types added by the standard, and
+    tell an aspect specification from a context clause, so that the aspect
+    marks of ``with Pre => X`` are shown as attributes and the unit names of
+    ``with Ada.Text_IO;`` as namespaces.  The aliases ``ada2012`` and
+    ``ada2022`` now select the lexer
   * AMPL, Elpi, Erlang, F#, Func, JSLT, Jsonnet, Mosel, Nit, Opa, Rocq, Scheme,
     WebAssembly, Zeek: Fix number literal lexing
   * Angular2, Django/Jinja, Handlebars, Smarty, Twig: Lex complete numeric
