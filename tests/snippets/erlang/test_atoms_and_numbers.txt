@@ -1,0 +1,45 @@
+---input---
+'don\'t' 'a' '' 'back\\' 'x'
+'it\'s':'it\'s'(X).
+1_000 16#FF_FF 1_0.2_5e1_0
+[X_1, _Y, 1]
+
+---tokens---
+"'don\\'t'"   Name
+' '           Text.Whitespace
+"'a'"         Name
+' '           Text.Whitespace
+"''"          Name
+' '           Text.Whitespace
+"'back\\\\'"  Name
+' '           Text.Whitespace
+"'x'"         Name
+'\n'          Text.Whitespace
+
+"'it\\'s'"    Name.Namespace
+':'           Punctuation
+"'it\\'s'"    Name.Function
+'('           Punctuation
+'X'           Name.Variable
+')'           Punctuation
+'.'           Punctuation
+'\n'          Text.Whitespace
+
+'1_000'       Literal.Number.Integer
+' '           Text.Whitespace
+'16#FF_FF'    Literal.Number.Integer
+' '           Text.Whitespace
+'1_0.2_5e1_0' Literal.Number.Float
+'\n'          Text.Whitespace
+
+'['           Punctuation
+'X_1'         Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'_'           Punctuation
+'Y'           Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+']'           Punctuation
+'\n'          Text.Whitespace

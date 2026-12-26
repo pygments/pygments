@@ -72,7 +72,7 @@ class ErlangLexer(RegexLexer):
         'div', 'not', 'or', 'orelse', 'rem', 'xor'
     )
 
-    atom_re = r"(?:[a-z]\w*|'[^\n']*[^\\]')"
+    atom_re = r"(?:[a-z]\w*|'(?:[^\n'\\]|\\.)*')"
 
     variable_re = r'(?:[A-Z_]\w*)'
 
@@ -142,9 +142,9 @@ class ErlangLexer(RegexLexer):
             ('(' + atom_re + ')(:)', bygroups(Name.Namespace, Punctuation)),
             ('(?:^|(?<=:))(' + atom_re + r')(\s*)(\()',
              bygroups(Name.Function, Whitespace, Punctuation)),
-            (r'[+-]?' + base_re + r'#[0-9a-zA-Z]+', Number.Integer),
-            (r'[+-]?\d+\.\d+([eE][+-]?\d+)?', Number.Float),
-            (r'[+-]?\d+', Number.Integer),
+            (r'[+-]?' + base_re + r'#[0-9a-zA-Z](?:_?[0-9a-zA-Z])*', Number.Integer),
+            (r'[+-]?\d(?:_?\d)*\.\d(?:_?\d)*([eE][+-]?\d(?:_?\d)*)?', Number.Float),
+            (r'[+-]?\d(?:_?\d)*', Number.Integer),
             (r'[]\[:_@\".{}()|;,]', Punctuation),
             (variable_re, Name.Variable),
             (atom_re, Name),
