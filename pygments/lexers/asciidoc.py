@@ -1,6 +1,6 @@
 """
-    Lexer for AsciiDoc
-    ~~~~~~~~~~~~~~~~~~
+    pygments.lexers.asciidoc
+    ~~~~~~~~~~~~~~~~~~~~~~~~
 
     :copyright: Copyright 2006-present by the Pygments team, see AUTHORS.
     :license: BSD, see LICENSE for details.
