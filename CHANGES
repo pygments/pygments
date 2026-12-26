@@ -480,6 +480,9 @@ Version 2.22.0
     ``1.5ri``, and accept uppercase prefixes and ``0o`` and ``0d``
   * Ruby: Do not lex ``#{...}`` in single-quoted strings as interpolation, and
     only ``\\`` and ``\'`` as escape sequences
+  * Ruby console: Recognize the prompts of RVM, such as
+    ``ruby-1.9.2-p180 :001 > `` and ``3.3.0 :001 > ``, and its continuation
+    prompts (#448, #3511)
   * Rust: Highlight C string literals (``c"..."``) and raw C strings
     (``cr#"..."#``) (#3447)
   * Rust: Recognize a character literal after ``:`` or ``->``
