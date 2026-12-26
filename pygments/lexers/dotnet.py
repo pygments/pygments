@@ -624,7 +624,11 @@ class GenericAspxLexer(RegexLexer):
 
     tokens = {
         'root': [
-            (r'(<%[@=#]?)(.*?)(%>)', bygroups(Name.Tag, Other, Name.Tag)),
+            # A directive without its end, and a resource expression
+            # inside it (``<%$ ... %>``) without its end, run to the end of
+            # the text.
+            (r'(<%[@=#]?)((?:<%\$.*?(?:%>|\Z)|(?!%>|<%\$).)*)(%>|\Z)',
+             bygroups(Name.Tag, Other, Name.Tag)),
             (r'(<script.*?>)(.*?)(</script>)', bygroups(using(XmlLexer),
                                                         Other,
                                                         using(XmlLexer))),

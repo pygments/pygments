@@ -1,0 +1,87 @@
+---input---
+POST /upload HTTP/1.1
+Content-Type: multipart/form-data; boundary=----Form
+
+------Form
+Content-Disposition: form-data; name="title"
+
+My file
+------Form
+Content-Disposition: form-data; name="data"; filename="a.json"
+Content-Type: application/json
+
+{"n": 1}
+------Form--
+
+---tokens---
+'POST'        Keyword
+' '           Text
+'/upload'     Name.Entity
+' '           Text
+'HTTP'        Keyword.Reserved
+'/'           Operator
+'1.1'         Literal.Number
+'\n'          Text
+
+'Content-Type' Name.Attribute
+''            Text
+':'           Operator
+' '           Text
+'multipart/form-data; boundary=----Form' Literal
+'\n'          Text
+
+'\n'          Text
+
+''            Text
+'------Form\n' Literal.String.Delimiter
+
+'Content-Disposition:' Name.Tag
+' '           Text.Whitespace
+'form-data'   Name.Label
+';'           Text
+' '           Text.Whitespace
+'name'        Name.Attribute
+'='           Operator
+'"title"'     Literal.String
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'My file\n'   Text
+
+'------Form\n' Literal.String.Delimiter
+
+'Content-Disposition:' Name.Tag
+' '           Text.Whitespace
+'form-data'   Name.Label
+';'           Text
+' '           Text.Whitespace
+'name'        Name.Attribute
+'='           Operator
+'"data"'      Literal.String
+';'           Text
+' '           Text.Whitespace
+'filename'    Name.Attribute
+'='           Operator
+'"a.json"'    Literal.String
+'\n'          Text.Whitespace
+
+'Content-Type:' Name.Tag
+' '           Text.Whitespace
+''            Text.Whitespace
+'application' Name.Label
+'/'           Literal.String.Delimiter
+'json'        Name.Label
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'{'           Punctuation
+'"n"'         Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'------Form--\n' Literal.String.Delimiter

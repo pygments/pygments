@@ -192,6 +192,9 @@ Version 2.22.0
     operators ``!=`` and ``==`` of Mathematica, ``REASON_PROGRAM`` of MQL,
     ``LINEST_B`` of Qlik and five commands of Tera Term, such as ``setspeed``
     (#3534)
+  * ASP.NET: End a directive such as ``<%@ Page ... %>`` at its own ``%>``,
+    and not at one of a resource expression ``<%$ ... %>`` inside it (#329,
+    #3326)
   * Awk: Lex the two-way pipe ``|&`` of gawk as an operator (#1450)
   * Bash: End a comment inside backticks at the closing backtick (#983, #3518)
   * Bash: Highlight history expansion (``!!`` etc) as interpolation (#2721)
@@ -223,6 +226,8 @@ Version 2.22.0
     followed by blanks and a newline, as compilers do (#2258, #3130)
   * C, C++: Recognize hexadecimal floats without digits after the point, such
     as ``0x1.p3`` (#3368)
+  * C, C++: Lex the ``-`` before a number as an operator, so that ``1-2`` is
+    three tokens, as ``1 - 2`` (#2096, #3339)
   * C++: Highlight the first method after an access specifier such as
     ``public:`` as a function; it was a plain name (#791, #3632)
   * C++: Recognize the method after a constructor with a body, and the
@@ -268,6 +273,8 @@ Version 2.22.0
   * CSS: Refresh the list of known properties (#3294)
   * CSS: Support nested parentheses inside functions such as ``calc()``
     (#3267)
+  * CSS: Recognize the values ``max-content``, ``min-content``,
+    ``fit-content``, ``grab``, ``grabbing`` and ``inline-size`` (#3801)
   * CSS, Less: Recognize the ``revert-layer`` keyword value (#3366)
   * CSS, Sass, SCSS, Less: Lex eight-digit hex colors with an alpha channel as
     one token, and only hexadecimal digits after ``#`` as a hex color (#3609)
@@ -306,6 +313,7 @@ Version 2.22.0
   * Elm: Recognize character literals such as ``'a'`` and ``'\u{1F600}'``,
     strings with three quotes that have a quote inside, hexadecimal numbers,
     and floats such as ``1.5`` and ``1e-3`` (#3774)
+  * E-mail: Lex a word in the value of a header as one token
   * Erlang: Lex sigils on strings (``~"text"``, ``~b[text]``, ``~S/text/``)
     and triple-quoted strings (#3722)
   * Erlang: Recognize quoted atoms with escaped quotes, such as ``'don\'t'``,
@@ -353,6 +361,8 @@ Version 2.22.0
   * Go: Highlight the escape sequences of rune and string literals, and lex
     raw strings as backtick strings (#3218)
   * GraphQL: Lex type system definitions and block strings, and fix floats
+  * GraphQL: Recognize directives on an operation and on a variable, and a
+    directive without arguments (#3332)
   * Groovy: Fix recognition of division operator (#538, #3659)
   * Groovy: Recognize numbers with ``_``, binary and octal numbers, the
     suffixes ``G``, ``L``, ``I``, ``F`` and ``D``, and exponents, such as
@@ -379,6 +389,10 @@ Version 2.22.0
     (#3585)
   * HTTP: Lex a text that starts with headers, without a request or response
     line, as headers and a body (#938, #3512)
+  * HTTP: Lex the parts of a ``multipart`` body, with the boundary from the
+    ``Content-Type`` header (#1292, #3342)
+  * HTTP: Recognize the pseudo-header names of HTTP/2, such as ``:authority``
+    (#1523, #3351)
   * IDL: Highlight comments that follow code (#1173, #3388)
   * INI: End a quoted value at the quote that started it, so that
     ``a = "It's"`` and ``a = 'Say "yes"'`` are one string (#3504)
@@ -392,12 +406,16 @@ Version 2.22.0
     Unicode escapes with more than one ``u`` (``'\uuuu0041'``) (#3713)
   * Java: Lex ``module`` as a name unless it starts an actual module
     declaration (#3625)
+  * Java: Recognize the ``when`` keyword of a guard in a ``switch``, such as
+    ``case String s when s.isEmpty() ->`` (#3347)
   * JavaScript, TypeScript, JSX: Highlight escape sequences in strings and
     template literals as ``String.Escape`` (#1781, #3607)
   * JavaScript, TypeScript, JSX: End the expression ``${...}`` of a template
     literal at its own ``}`` (#3584)
   * JavaScript, TypeScript, JSX: Lex private names with a ``$`` or with
     non-ASCII letters, such as ``#$count``, ``#π`` and ``#total$`` (#3610)
+  * JavaScript, TypeScript, JSX: Recognize numbers with separators, such as
+    ``1_000_000`` and ``0xFF_FF`` (#3335)
   * JavaScript, TypeScript, JSX: Lex regular expression literals with the ``v``
     flag, such as ``/[\p{L}--[a-z]]/v`` (#3380)
   * JavaScript, TypeScript, JSX, QML, Objective-J, Awk: Lex a ``/`` after ``++``
@@ -469,6 +487,13 @@ Version 2.22.0
     Octave, double-quoted strings with an escaped quote (#3772)
   * Meson: Recognize the integer ``0`` and binary integers such as ``0b1010``
     (#3795)
+  * MIME: Do not fail on an empty ``boundary`` parameter (#3343)
+  * MIME: Stop at 50 levels of nested parts by default, as more exceed the
+    recursion limit; the option ``MIME-max-level`` sets another limit, and a
+    negative one none (#3342)
+  * MIME: Recognize the ``Content-Disposition`` header and the multipart types
+    ``form-data``, ``byteranges``, ``signed``, ``encrypted``, ``report`` and
+    ``parallel``, also in the body of an HTTP message
   * Nginx: Lex an address or a name that starts with digits, such as
     ``192.0.0.1`` or ``10.0.0.0/8``, as one token (#1118, #3372)
   * Nim: Support triple-quoted strings after an identifier (``fmt"""..."""``),
@@ -476,6 +501,9 @@ Version 2.22.0
     manual and user-defined ones, such as ``255'u8`` and ``12'big`` (#2875)
   * Nit: Lex strings with lexer states; lex the operators ``&``, ``|``,
     ``^`` and ``~``
+  * Node.js REPL console: Give the tokens their positions in the whole
+    session, so that ``escapeinside`` of the LaTeX formatter works (#2666,
+    #3337)
   * NSIS: Recognize all compile-time commands of the manual, such as
     ``!tempfile``, ``!delfile``, ``!assert``, ``!finalize`` and ``!pragma``
     (#3796)
@@ -506,11 +534,15 @@ Version 2.22.0
     (``$a=<<<EOT``), end a single-line comment at ``?>``
   * PHP: Lex binary numbers such as ``0b101``, octal numbers with the ``0o``
     prefix, and numbers with ``_`` separators such as ``1_000`` and ``0x1F_FF``
+  * PHP: Recognize the reserved words ``callable``, ``enum``, ``fn``,
+    ``goto``, ``instanceof`` and ``insteadof`` as keywords (#3333)
   * PHP: Support the escapes ``\u{...}``, ``\e``, ``\v`` and ``\f`` in strings,
     and floats that start with a dot, such as ``.5`` (#3778)
   * Pony: Highlight annotations, such as ``\nodoc\`` and ``\inline(500),
     nodoc\``, the ``@`` of a FFI call, and ``#alias``, and lex a name with a
     prime, such as ``if'``, as a name (#3519)
+  * PostgreSQL EXPLAIN: Recognize the ``fpi`` count of the WAL line and the
+    ``Memory  Maximum Storage`` line of newer versions (#3327)
   * PostgreSQL, psql, PL/pgSQL: Lex backslash escapes in ``E'...'`` strings
     (#3706)
   * PostgreSQL, psql, PL/pgSQL: Fix the token positions in function and ``DO``
@@ -629,6 +661,8 @@ Version 2.22.0
   * Sass, SCSS: Recognize a decimal number such as ``1.5rem`` (#3718)
   * Sass, SCSS: Recognize the attribute selector operator ``$=``, as in
     ``a[href$=".pdf"]`` (#3800)
+  * SCSS: Recognize ``//`` comments in a selector, and ``url(...)`` there as a
+    string (#2852, #3336)
   * Scala: Recognize numbers with underscores (``1_000``), binary literals
     (``0b1010``) and the ``L`` suffix of hexadecimal ones (#3761)
   * scdoc: Guess scdoc only for a text that starts with the mandatory header of
@@ -648,6 +682,7 @@ Version 2.22.0
     that starts on its own line (#911, #3495)
   * SPARQL, Turtle, ShExC: End a triple-quoted string at its closing quotes,
     and not at the end of the text (#1108, #3481)
+  * SPARQL: Recognize the property path operators ``?`` and ``|`` (#1903, #3340)
   * SQL: Recognize the MIME type ``application/sql`` (#3603)
   * SQL: Recognize floats such as ``1.5``, ``.5`` and ``1e-3`` (#3775)
   * SQLite console: Yield the offsets of the tokens of a command from the
@@ -682,6 +717,7 @@ Version 2.22.0
   * Terraform: Fixup list of builtin functions (#3589)
   * Terraform: Recognize bare words, such as ``aws`` in ``provider = aws``, as
     names, and ``-`` as an operator (#3568)
+  * Terraform: Recognize the ``dynamic`` and ``check`` blocks (#3331)
   * ThingsDB: Support ThingsDB 1.14.2: the constants ``WPO``, ``HID`` and
     ``IDX`` and new functions such as ``uuid()`` and ``render()`` (#3554)
   * TNT: Keep the rule of the last line of a text, such as ``premise`` in
@@ -848,6 +884,8 @@ Version 2.22.0
     long word without ``=`` or ``@``, and in Org Mode on many unclosed ``=``,
     ``*`` and other markup; the text of Org Mode markup without its end is
     limited to 1000 characters
+  * ASP.NET: Fix quadratic running time on many ``<%`` without a ``%>``; such
+    a directive runs to the end of the text
 
 - Other fixed bugs:
 

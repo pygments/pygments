@@ -99,7 +99,15 @@
 'plain'       Name.Label
 ';\n'         Text
 
-'Content-Disposition: attachment;\n        filename="test.txt"\n' Comment
+'Content-Disposition:' Name.Tag
+' '           Text.Whitespace
+'attachment'  Name.Label
+';'           Text
+'\n        '  Text.Whitespace
+'filename'    Name.Attribute
+'='           Operator
+'"test.txt"'  Literal.String
+'\n'          Text.Whitespace
 
 'Content-Transfer-Encoding:' Name.Tag
 ' '           Text.Whitespace

@@ -10,7 +10,7 @@
 
 import re
 
-from pygments.lexer import RegexLexer, include
+from pygments.lexer import RegexLexer, bygroups, include
 from pygments.lexers import get_lexer_for_mimetype
 from pygments.token import Text, Name, String, Operator, Comment, Other
 from pygments.util import get_int_opt, ClassNotFound
@@ -31,7 +31,7 @@ class MIMELexer(RegexLexer):
 
     `MIME-max-level`
         Max recursion level for nested MIME structure. Any negative number
-        would treated as unlimited. (default: -1)
+        would treated as unlimited. (default: 50)
 
     `Content-Type`
         Treat the data as a specific content type. Useful when header is
@@ -52,7 +52,13 @@ class MIMELexer(RegexLexer):
     aliases = ["mime"]
     mimetypes = ["multipart/mixed",
                  "multipart/related",
-                 "multipart/alternative"]
+                 "multipart/alternative",
+                 "multipart/parallel",
+                 "multipart/form-data",
+                 "multipart/byteranges",
+                 "multipart/signed",
+                 "multipart/encrypted",
+                 "multipart/report"]
     url = 'https://en.wikipedia.org/wiki/MIME'
     version_added = '2.5'
 
@@ -61,7 +67,7 @@ class MIMELexer(RegexLexer):
         self.boundary = options.get("Multipart-Boundary")
         self.content_transfer_encoding = options.get("Content_Transfer_Encoding")
         self.content_type = options.get("Content_Type", "text/plain")
-        self.max_nested_level = get_int_opt(options, "MIME-max-level", -1)
+        self.max_nested_level = get_int_opt(options, "MIME-max-level", 50)
 
     def get_header_tokens(self, match):
         field = match.group(1)
@@ -104,7 +110,7 @@ class MIMELexer(RegexLexer):
             pos_part_start = pos_body_start + m.end()
             pos_iter_start = lpos_end = m.end()
             yield pos_body_start, Text, entire_body[:m.start()]
-            yield pos_body_start + lpos_end, String.Delimiter, m.group()
+            yield pos_body_start + m.start(), String.Delimiter, m.group()
         else:
             pos_part_start = pos_body_start
             pos_iter_start = 0
@@ -172,7 +178,7 @@ class MIMELexer(RegexLexer):
 
         if match.group(3).lower() == "boundary":
             boundary = match.group(5).strip()
-            if boundary[0] == '"' and boundary[-1] == '"':
+            if boundary and boundary[0] == '"' and boundary[-1] == '"':
                 boundary = boundary[1:-1]
             self.boundary = boundary
 
@@ -180,12 +186,16 @@ class MIMELexer(RegexLexer):
         self.content_transfer_encoding = match.group(0).lower()
         yield match.start(0), Name.Constant, match.group(0)
 
-    attention_headers = {"content-type", "content-transfer-encoding"}
+    attention_headers = {"content-type", "content-transfer-encoding",
+                         "content-disposition"}
 
     tokens = {
         "root": [
             (r"^([\w-]+):( *)([\s\S]*?\n)(?![ \t])", get_header_tokens),
             (r"^$[\s\S]+", get_body_tokens),
+        ],
+        "body": [
+            (r"[\s\S]+", get_body_tokens),
         ],
         "header": [
             # folding
@@ -202,6 +212,14 @@ class MIMELexer(RegexLexer):
             (r'(;)((?:[ \t]|\n[ \t])*)([\w:-]+)(=)([\s\S]*?)(?=;|\n(?![ \t]))',
              get_content_type_subtokens),
             (r';[ \t]*\n(?![ \t])', Text, '#pop'),
+        ],
+        "content-disposition": [
+            include("header"),
+            (r"^\s*[\w-]+", Name.Label),
+            # a quoted value can contain a semicolon
+            (r'(;)((?:[ \t]|\n[ \t])*)([\w*-]+)(=)("(?:[^"\\\n]|\\.)*"|[^;\n]*)',
+             bygroups(Text, Text.Whitespace, Name.Attribute, Operator, String)),
+            (r"[^;\n]+|;", Text),
         ],
         "content-transfer-encoding": [
             include("header"),

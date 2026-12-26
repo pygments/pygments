@@ -1,0 +1,73 @@
+---input---
+Content-Type: multipart/signed; boundary=S; protocol="application/pgp-signature"
+
+--S
+Content-Type: text/html
+
+<p>signed</p>
+--S
+Content-Type: application/pgp-signature
+
+signature
+--S--
+
+---tokens---
+'Content-Type:' Name.Tag
+' '           Text.Whitespace
+''            Text.Whitespace
+'multipart'   Name.Label
+'/'           Literal.String.Delimiter
+'signed'      Name.Label
+';'           Text
+' '           Text.Whitespace
+'boundary'    Name.Attribute
+'='           Operator
+'S'           Literal.String
+';'           Text
+' '           Text.Whitespace
+'protocol'    Name.Attribute
+'='           Operator
+'"application/pgp-signature"' Literal.String
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+''            Text
+'--S\n'       Literal.String.Delimiter
+
+'Content-Type:' Name.Tag
+' '           Text.Whitespace
+''            Text.Whitespace
+'text'        Name.Label
+'/'           Literal.String.Delimiter
+'html'        Name.Label
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'<'           Punctuation
+'p'           Name.Tag
+'>'           Punctuation
+'signed'      Text
+'<'           Punctuation
+'/'           Punctuation
+'p'           Name.Tag
+'>'           Punctuation
+'\n'          Text
+
+'--S\n'       Literal.String.Delimiter
+
+'Content-Type:' Name.Tag
+' '           Text.Whitespace
+''            Text.Whitespace
+'application' Name.Label
+'/'           Literal.String.Delimiter
+'pgp-signature' Name.Label
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'signature'   Comment
+'\n'          Text.Whitespace
+
+'--S--\n'     Literal.String.Delimiter

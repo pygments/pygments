@@ -78,17 +78,21 @@ _keyword_values = (
     'disc', 'distribute', 'dot', 'dotted', 'double', 'double-circle', 'e-resize',
     'each-line', 'ease', 'ease-in', 'ease-in-out', 'ease-out', 'edges',
     'ellipsis', 'end', 'ew-resize', 'exclusion', 'expanded', 'extra-condensed',
-    'extra-expanded', 'fantasy', 'fill', 'fill-box', 'filled', 'first', 'fixed',
+    'extra-expanded', 'fantasy', 'fill', 'fill-box', 'filled', 'first',
+    'fit-content', 'fixed',
     'flat', 'flex', 'flex-end', 'flex-start', 'flip', 'flow-root', 'force-end',
-    'forwards', 'from-image', 'full-width', 'geometricPrecision', 'georgian', 'groove',
+    'forwards', 'from-image', 'full-width', 'geometricPrecision', 'georgian',
+    'grab', 'grabbing', 'groove',
     'hanging', 'hard-light', 'help', 'hidden', 'hide', 'horizontal', 'hue',
     'icon', 'infinite', 'inherit', 'initial', 'ink', 'inline', 'inline-block',
-    'inline-flex', 'inline-grid', 'inline-table', 'inset', 'inside', 'inter-word',
+    'inline-flex', 'inline-grid', 'inline-size', 'inline-table', 'inset',
+    'inside', 'inter-word',
     'invert', 'isolate', 'italic', 'justify', 'large', 'larger', 'last', 'left',
     'lighten', 'lighter', 'line-through', 'linear', 'list-item', 'local',
     'loose', 'lower-alpha', 'lower-greek', 'lower-latin', 'lower-roman',
     'lowercase', 'ltr', 'luminance', 'luminosity', 'mandatory', 'manipulation',
-    'manual', 'margin-box', 'match-parent', 'medium', 'mixed', 'monospace',
+    'manual', 'margin-box', 'match-parent', 'max-content', 'medium',
+    'min-content', 'mixed', 'monospace',
     'move', 'multiply', 'n-resize', 'ne-resize', 'nesw-resize',
     'no-close-quote', 'no-drop', 'no-open-quote', 'no-repeat', 'none', 'normal',
     'not-allowed', 'nowrap', 'ns-resize', 'nw-resize', 'nwse-resize', 'objects',
@@ -628,9 +632,26 @@ class ScssLexer(RegexLexer):
             (r'#\{', String.Interpol, 'interpolation'),
             (r"\*/", Comment, '#pop'),
         ],
+
+        'selector-url': [
+            (r'\s+', Whitespace),
+            (r'"', String.Double, 'string-double'),
+            (r"'", String.Single, 'string-single'),
+            (r'(\\[^\n]|#(?=[^\n{])|[^\n#)\\\'\"])+', String.Other),
+            (r'#\{', String.Interpol, 'interpolation'),
+            (r'\)', String.Other, '#pop'),
+        ],
     }
     for group, common in common_sass_tokens.items():
         tokens[group] = copy.copy(common)
+    # Declarations also use this state; keep URL contents opaque to comments.
+    tokens['pseudo-class'].insert(0, (
+        r'url\(', String.Other, ('#pop', 'selector-url')))
+    tokens['selector'] = [
+        (r'url\(', String.Other, 'selector-url'),
+        (r'/\*', Comment.Multiline, 'inline-comment'),
+        (r'//[^\n]*', Comment.Single),
+    ] + tokens['selector']
     tokens['value'].extend([(r'\n', Whitespace), (r'[;{}]', Punctuation, '#pop')])
     tokens['selector'].extend([(r'\n', Whitespace), (r'[;{}]', Punctuation, '#pop')])
 
