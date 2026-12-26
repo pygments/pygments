@@ -1,0 +1,28 @@
+---input---
+SELECT $Tag$alpha $tag$ beta$Tag$;
+SELECT $Ä$x$ä$y$Ä$;
+
+---tokens---
+'SELECT'      Keyword
+' '           Text.Whitespace
+'$'           Literal.String
+'Tag'         Literal.String.Delimiter
+'$'           Literal.String
+'alpha $tag$ beta' Literal.String
+'$'           Literal.String
+'Tag'         Literal.String.Delimiter
+'$'           Literal.String
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'SELECT'      Keyword
+' '           Text.Whitespace
+'$'           Literal.String
+'Ä'           Literal.String.Delimiter
+'$'           Literal.String
+'x$ä$y'       Literal.String
+'$'           Literal.String
+'Ä'           Literal.String.Delimiter
+'$'           Literal.String
+';'           Punctuation
+'\n'          Text.Whitespace

@@ -346,6 +346,8 @@ Version 2.22.0
   * PostgreSQL, psql, PL/pgSQL: Fix the token positions in function and ``DO``
     bodies of other languages, so that psql prompts stay on their lines
     (#3567)
+  * PostgreSQL, psql, PL/pgSQL: Match the tag that ends a dollar-quoted string
+    case-sensitively, as ``$Tag$ ... $Tag$`` (#3566)
   * PostScript: Recognize immediately evaluated names such as ``//name``
     (#1487, #3264)
   * PowerShell: Support the membership operators ``-in``, ``-notin`` and their
