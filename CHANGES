@@ -70,6 +70,8 @@ Version 2.22.0
   * Many lexers: Match the rest of a line with ``[^\n]*`` instead of the lazy
     ``.*?``, which makes text that is mostly long comments up to twice as fast
     to lex (#3188)
+  * GoogleSQL: Look up the words of a text in a set and not in a list in the
+    analyser, which ``guess_lexer()`` runs for every text (#3402)
 
 - Updated formatters:
 
@@ -166,6 +168,8 @@ Version 2.22.0
   * Bash: End a comment inside backticks at the closing backtick (#983, #3518)
   * Bash: Highlight history expansion (``!!``, ``!$``, ``!n``, ``!?string?``
     and the other forms from the Bash manual) as interpolation (#2721)
+  * Bash: Guess the lexer for a zsh completion script, which starts with a
+    ``#compdef`` line (#1792, #3488)
   * Bash, Fish, Tcsh: End a here-document at the line that contains only the
     delimiter, and not at the first occurrence of the delimiter in its body;
     with ``<<-`` the delimiter may be indented with tabs, and a here-document
@@ -189,6 +193,9 @@ Version 2.22.0
     ``public:`` as a function; it was a plain name (#791, #3632)
   * C#: Lex the ``#nullable`` directive as a preprocessor directive, and not
     as an error (#3724)
+  * C#: Lex numbers with digit separators, such as ``1_000_000``,
+    ``0xFF_FF``, ``0b_0010_1010`` and ``1_000.25_00m``, as one number and not
+    as a number and a name (#3445)
   * ca65: Fix detection of ca65 assembly in ``*.s`` files; the analyser took a
     stray ``self`` argument and always scored 0 (#3595, #3605, reported by
     eseifert)
@@ -378,6 +385,9 @@ Version 2.22.0
     the next line (#3706)
   * PostScript: Lex immediately evaluated names such as ``//name`` as one token
     (#1487, #3264)
+  * PowerShell: Lex the membership operators ``-in``, ``-notin`` and their
+    case-sensitive and case-insensitive forms (``-cin``, ``-iin``, ...) as
+    operators (#3487)
   * Prolog: Lex the dot after an integer as the end of the clause and not as
     part of the number, and lex escaped quotes in quoted atoms, escapes in
     character codes such as ``0'\n``, backquoted strings and digit groups;
@@ -400,6 +410,12 @@ Version 2.22.0
   * R console: Report the offsets of the tokens of code blocks as offsets in
     the whole text, and not relative to the start of the block, also after a
     banner or output lines (#3707, #3709)
+  * reg: Lex a ``hex:`` or ``hex(n):`` value that continues on the next line
+    after a ``\`` as one value, and not as an error after the first line
+    (#3486)
+  * Rexx: Lex a hex or binary string such as ``'0A'x`` or ``'0110 0001'b`` as
+    the string and its suffix, and not as a string and a name, and lex ``;`` as
+    an operator and not as an error (#3434)
   * Ruby: Lex floats such as ``1.5`` and ``1e3`` as one number and not as
     several, and rational and imaginary numbers such as ``3r``, ``2.5i`` and
     ``1.5ri``, and accept uppercase prefixes and ``0o`` and ``0d``
@@ -410,12 +426,18 @@ Version 2.22.0
   * Rust: Recognize a character literal after ``:`` or ``->``
     (``Punct { char: '\'' }``) (#3273)
   * Rust: Support non-ASCII identifiers, lifetimes and labels (#3278)
+  * SAS: Highlight ``data``, ``run``, ``quit`` and ``proc`` at the start of the
+    text and right after a ``;``, and not when they are part of a name such as
+    ``metadata`` (#2680, #3439)
   * Sass: Lex a variable declaration whose name contains a hyphen, such as
     ``$my-var: 1``, as a declaration
   * Sass, SCSS: Lex interpolation (``#{...}``) after a selector part or in a
     property name as interpolation, not as an ID selector (#957, #3630)
   * Sass, SCSS: Lex a decimal number such as ``1.5rem`` as one float and not
     as an integer followed by a float (#3718)
+  * scdoc: Guess scdoc only for a text that starts with the mandatory header of
+    a document, and not for any text that has a ``_`` or a ``*`` in it, such as
+    a short Python snippet (#2855, #3409)
   * SCSS: Lex a declaration such as ``color: #000000`` as a property and
     its value, not as a selector, so a hex color is no longer an ID selector
     (#1028, #3671)
@@ -424,6 +446,9 @@ Version 2.22.0
   * SQL: Recognize the MIME type ``application/sql`` (#3603)
   * Swift: Lex the backslash of a key path, such as ``\.name`` or
     ``\Person.name``, as punctuation and not as an error
+  * Swift: Lex a keyword that is used as an argument label, such as ``for`` in
+    ``devices(for: .audio)`` and ``in`` in ``func move(in x: Int)``, as a name
+    and not as a keyword (#1079, #3399)
   * SystemVerilog: Fix lexing of DPI imports such as ``import "DPI-C"`` (#2765)
   * Tcl: Allow any character except ``}`` in ``${name}`` variables (#965,
     #3398)
@@ -441,6 +466,11 @@ Version 2.22.0
   * TOML: Keep up to two quotes before the closing delimiter of a multiline
     string inside the string, so that a following comment or key is no longer
     swallowed (#3633)
+  * T-SQL: Lex ``LEFT`` and ``RIGHT`` before ``JOIN`` or ``OUTER JOIN``,
+    possibly with a join hint such as ``MERGE``, as keywords, and not as the
+    functions ``LEFT()`` and ``RIGHT()`` (#1540, #3444)
+  * T-SQL: Lex the ``N`` of a Unicode string such as ``N'text'`` as a string
+    prefix and not as a name (#1540, #3403)
   * TypeScript: Lex the values in an object that initializes a ``const``,
     ``let`` or ``var``, as in ``let o = { a: true, b: 1 }``, as expressions and
     not as type annotations (#1403, #3664)
@@ -460,6 +490,9 @@ Version 2.22.0
     punctuation (#3690)
   * VHDL: Add the VHDL-2019 keywords ``view`` and ``private`` (#3104, #3235,
     reported by Paebbels)
+  * VHDL: Lex a tool directive, a line that starts with a grave accent, as for
+    conditional analysis, as a preprocessor comment, and not as an error
+    followed by code, also between ``end`` and the name of the block (#3436)
   * VimL: Add the aliases ``vimscript`` and ``viml`` (#3193)
   * Vue: Lex the ``#`` shorthand for ``v-slot`` (``#header``,
     ``#default="props"``, ``#[name]``) like ``:`` and ``@``, and fix quadratic

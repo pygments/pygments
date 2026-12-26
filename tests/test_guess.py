@@ -22,6 +22,7 @@ from pygments.lexers import (
 )
 from pygments.lexers.basic import CbmBasicV2Lexer
 from pygments.lexers.ecl import ECLLexer
+from pygments.lexers.scdoc import ScdocLexer
 
 TESTDIR = Path(__file__).resolve().parent
 
@@ -74,6 +75,17 @@ def test_guess_lexer_fsharp():
 def test_guess_lexer_brainfuck():
     lx = guess_lexer('>>[-]<<[->>+<<]')
     assert lx.__class__.__name__ == 'BrainfuckLexer'
+
+
+@pytest.mark.parametrize('header', ['#compdef xcodebuild', '#compdef\t-k complete-word ^X'])
+def test_guess_zsh_completion(header):
+    lexer = guess_lexer(f'{header}\n_arguments "*:file:_files"\n')
+    assert type(lexer) is find_lexer_class_by_name('zsh')
+
+
+@pytest.mark.parametrize('text', ['#compdefinition xcodebuild', '# comment\n#compdef xcodebuild'])
+def test_zsh_completion_requires_initial_directive(text):
+    assert not get_lexer_by_name('zsh').analyse_text(text)
 
 
 def test_guess_lexer_singularity():
@@ -360,3 +372,32 @@ def test_objc_file():
 def test_mumps_file():
     lx = guess_lexer(get_input('mumps', 'EXAMPLE.m'))
     assert lx.__class__.__name__ == 'MumpsLexer'
+
+
+@pytest.mark.parametrize('text', [
+    '',
+    'some_underlined_text',
+    '*bold* _underlined_',
+    'tool(0)\n_underlined_',
+    'tool(8)\n*bold*',
+    'tool(1) trailing text\n_underlined_',
+    '\ntool(1)\n_underlined_',
+])
+def test_scdoc_needs_a_preamble(text):
+    assert ScdocLexer.analyse_text(text) == 0
+
+
+@pytest.mark.parametrize('text, score', [
+    ('tool(1)', 0.5),
+    ('tool(7) "left footer"\n*bold*', 0.51),
+    ('tool(1) "left footer" "center header"\n_underlined_', 0.51),
+    ('tool(1)\n*bold* _underlined_', 0.52),
+])
+def test_scdoc_preamble_confidence(text, score):
+    assert ScdocLexer.analyse_text(text) == pytest.approx(score)
+    assert isinstance(guess_lexer(text), ScdocLexer)
+
+
+def test_python_underscore_is_not_scdoc():
+    text = 'def my_func(param1, param2):\n  print(f"{param1} {param2}")'
+    assert not isinstance(guess_lexer(text), ScdocLexer)

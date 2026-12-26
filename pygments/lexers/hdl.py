@@ -386,6 +386,7 @@ class VhdlLexer(RegexLexer):
 
     tokens = {
         'root': [
+            (r'`[^\n]*', Comment.Preproc),
             (r'\s+', Whitespace),
             (r'(\\)(\n)', bygroups(String.Escape, Whitespace)),  # line continuation
             (r'--[^\n]*$', Comment.Single),
@@ -424,6 +425,7 @@ class VhdlLexer(RegexLexer):
             (r'[a-z_]\w*', Name),
         ],
         'endblock': [
+            (r'`[^\n]*', Comment.Preproc),
             include('keywords'),
             (r'[a-z_]\w*', Name.Label),
             (r'\s+', Whitespace),

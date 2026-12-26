@@ -73,7 +73,7 @@ tsql_declare_re = re.compile(r'\bdeclare\s+@', re.IGNORECASE)
 tsql_variable_re = re.compile(r'@[a-zA-Z_]\w*\b')
 
 # Identifiers for analyse_text()
-googlesql_identifiers = (
+googlesql_identifiers = frozenset(
     _googlesql_builtins.functionnames
     + _googlesql_builtins.keywords
     + _googlesql_builtins.types)
@@ -647,6 +647,10 @@ class TransactSqlLexer(RegexLexer):
             (words(_tsql_builtins.OPERATORS), Operator),
             (words(_tsql_builtins.OPERATOR_WORDS, suffix=r'\b'), Operator.Word),
             (words(_tsql_builtins.TYPES, suffix=r'\b'), Keyword.Type),
+            # LEFT and RIGHT also name functions; recognize their JOIN role first.
+            (r'(left|right)\b'
+             r'(?=\s+(?:outer\s+)?(?:(?:loop|hash|merge|remote)\s+)?join\b)',
+             Keyword),
             (words(_tsql_builtins.FUNCTIONS, suffix=r'\b'), Name.Builtin),
             (r'(goto)(\s+)(\w+\b)', bygroups(Keyword, Whitespace, Name.Label)),
             (words(_tsql_builtins.KEYWORDS, suffix=r'\b'), Keyword),
@@ -660,6 +664,7 @@ class TransactSqlLexer(RegexLexer):
             # Float variant 3, for example: 123e45
             (r'[0-9]+e[+-]?[0-9]+', Number.Float),
             (r'[0-9]+', Number.Integer),
+            (r"(?-i:N)(?=')", String.Affix),
             (r"'(''|[^'])*'", String.Single),
             (r'"(""|[^"])*"', String.Symbol),
             (r'[;(),.]', Punctuation),
