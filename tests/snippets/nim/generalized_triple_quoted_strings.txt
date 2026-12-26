@@ -1,0 +1,81 @@
+An identifier can stand before a triple-quoted string as well.
+The string goes on over the lines up to its closing quotes.
+
+---input---
+echo fmt"""
+Hello {name},
+it's "fine"
+"""
+let query = sql"""select "a" from t"""
+let regex = re"""\w+"""
+let quoted = """"abc""""
+let x = 1
+
+---tokens---
+'echo'        Name
+' '           Text.Whitespace
+'fmt"""'      Literal.String.Double
+'\n'          Literal.String.Double
+
+'Hello {name},' Literal.String
+'\n'          Literal.String.Double
+
+'it'          Literal.String
+"'"           Literal.String
+'s '          Literal.String
+'"'           Literal.String
+'fine'        Literal.String
+'"'           Literal.String
+'\n'          Literal.String.Double
+
+'"""'         Literal.String.Double
+'\n'          Text.Whitespace
+
+'let'         Keyword
+' '           Text.Whitespace
+'query'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'sql"""'      Literal.String.Double
+'select '     Literal.String
+'"'           Literal.String
+'a'           Literal.String
+'"'           Literal.String
+' from t'     Literal.String
+'"""'         Literal.String.Double
+'\n'          Text.Whitespace
+
+'let'         Keyword
+' '           Text.Whitespace
+'regex'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'re"""'       Literal.String.Double
+'\\'          Literal.String
+'w+'          Literal.String
+'"""'         Literal.String.Double
+'\n'          Text.Whitespace
+
+'let'         Keyword
+' '           Text.Whitespace
+'quoted'      Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"""'         Literal.String.Double
+'"'           Literal.String
+'abc'         Literal.String
+'"'           Literal.String
+'"""'         Literal.String.Double
+'\n'          Text.Whitespace
+
+'let'         Keyword
+' '           Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace
