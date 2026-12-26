@@ -24,17 +24,16 @@ def lex(text, lexer=None):
     return tokens
 
 
-@pytest.mark.parametrize('newline', ['\n', '\r\n'])
 @pytest.mark.parametrize('header', [
     'Content-Type: multipart/mixed; boundary=part',
     'Content-Type: multipart/mixed; boundary="part"',
     'Content-Type: multipart/mixed;\n boundary=part',
     'Content-Type: multipart/mixed; boundary=part\nX-Other: a\n boundary=wrong',
 ])
-def test_multipart_body(newline, header):
-    text = newline.join([
+def test_multipart_body(header):
+    text = '\n'.join([
         'HTTP/1.1 200 OK',
-        header.replace('\n', newline),
+        header,
         '',
         'preamble',
         '--part',
@@ -47,7 +46,7 @@ def test_multipart_body(newline, header):
     tokens = lex(text)
     delimiters = [value for _, token, value in tokens
                   if token is String.Delimiter and value.startswith('--')]
-    assert delimiters == ['--part' + newline, '--part--' + newline]
+    assert delimiters == ['--part\n', '--part--\n']
     assert any(token is Keyword.Constant and value == 'false'
                for _, token, value in tokens)
 

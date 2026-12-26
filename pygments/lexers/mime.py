@@ -82,12 +82,11 @@ class MIMELexer(RegexLexer):
         pos_body_start = match.start()
         entire_body = match.group()
 
-        # Skip the newline separating headers from the body.
-        newline = re.match(r"\r?\n", entire_body)
-        if newline:
-            yield pos_body_start, Text.Whitespace, newline.group()
-            pos_body_start += newline.end()
-            entire_body = entire_body[newline.end():]
+        # skip first newline
+        if entire_body[0] == '\n':
+            yield pos_body_start, Text.Whitespace, '\n'
+            pos_body_start = pos_body_start + 1
+            entire_body = entire_body[1:]
 
         # if it is not a multipart
         if not self.content_type.startswith("multipart") or not self.boundary:
@@ -96,7 +95,7 @@ class MIMELexer(RegexLexer):
             return
 
         # find boundary
-        bdry_pattern = rf"^--{re.escape(self.boundary)}(--)?\r?\n"
+        bdry_pattern = rf"^--{re.escape(self.boundary)}(--)?\n"
         bdry_matcher = re.compile(bdry_pattern, re.MULTILINE)
 
         # some data has prefix text before first boundary
@@ -186,15 +185,15 @@ class MIMELexer(RegexLexer):
     tokens = {
         "root": [
             (r"^([\w-]+):( *)([\s\S]*?\n)(?![ \t])", get_header_tokens),
-            (r"^\r?$[\s\S]+", get_body_tokens),
+            (r"^$[\s\S]+", get_body_tokens),
         ],
         "body": [
             (r"[\s\S]+", get_body_tokens),
         ],
         "header": [
             # folding
-            (r"\r?\n[ \t]", Text.Whitespace),
-            (r"\r?\n(?![ \t])", Text.Whitespace, "#pop"),
+            (r"\n[ \t]", Text.Whitespace),
+            (r"\n(?![ \t])", Text.Whitespace, "#pop"),
         ],
         "content-type": [
             include("header"),
@@ -203,9 +202,9 @@ class MIMELexer(RegexLexer):
                 r"|message)/([\w-]+))",
                 store_content_type,
             ),
-            (r'(;)((?:[ \t]|\r?\n[ \t])*)([\w:-]+)(=)([\s\S]*?)(?=;|\r?\n(?![ \t]))',
+            (r'(;)((?:[ \t]|\n[ \t])*)([\w:-]+)(=)([\s\S]*?)(?=;|\n(?![ \t]))',
              get_content_type_subtokens),
-            (r';[ \t]*\r?\n(?![ \t])', Text, '#pop'),
+            (r';[ \t]*\n(?![ \t])', Text, '#pop'),
         ],
         "content-transfer-encoding": [
             include("header"),

@@ -11,10 +11,9 @@ import pytest
 from pygments.lexers.mime import MIMELexer
 
 
-@pytest.mark.parametrize('newline', ['\n', '\r\n'])
 @pytest.mark.parametrize('boundary', ['', ' \t', '""'])
-def test_empty_boundary(newline, boundary):
-    text = newline.join([
+def test_empty_boundary(boundary):
+    text = '\n'.join([
         f'Content-Type: multipart/mixed; boundary={boundary}',
         '',
         'The body is kept.',
