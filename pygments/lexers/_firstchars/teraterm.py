@@ -16,7 +16,7 @@ DATA = {
     'a0934e43e8fc506f': "''",
     'a4feae3d0ee9494f': '""',
     'ac8933cbe6031e1e': 'AZ__az\U0010ffff\U0010ffff',
-    'ba5e2e8cbe06711c': 'BGIIKNPZbgiiknpz\U0010ffff\U0010ffff',
+    'ceecb0215cf89d1c': 'BGIIKNPZbgiiknpz\U0010ffff\U0010ffff',
     'd3edef21f553e8ec': "''",
     'd67beaab547da988': '$$',
     'd6a622a4d8549e96': '""',

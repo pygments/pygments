@@ -171,6 +171,12 @@ Version 2.22.0
     not as two
   * Archetype (cADL): Lex the tilde operator ``∼`` (U+223C); a typo in the
     escape made the rule match a control character followed by ``C``
+  * Arturo, Mathematica, Modula-2, MQL, Qlik, Tera Term: Separate the words and
+    operators in the lists that had a comma missing between two of them, which
+    made ``block?``, ``char?``, ``!=``, ``==``, ``REASON_PROGRAM``,
+    ``LINEST_B``, ``recvfile``, ``setspeed`` and more not match (#3534)
+  * Arturo: Highlight the predicates ``floating?`` and ``symbol?``, which had
+    their first letter cut off (#3534)
   * Awk: Lex the two-way pipe ``|&`` of gawk as an operator (#1450, reported by
     idnsunset)
   * Bash: End a comment inside backticks at the closing backtick (#983, #3518)
