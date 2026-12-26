@@ -11,7 +11,7 @@
 import re
 
 from pygments.lexer import RegexLexer, include, bygroups, inherit, words, \
-    default
+    default, using
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Whitespace
 
@@ -20,7 +20,7 @@ from pygments.lexers import _mql_builtins
 
 __all__ = ['PikeLexer', 'NesCLexer', 'ClayLexer', 'ECLexer', 'ValaLexer',
            'CudaLexer', 'SwigLexer', 'MqlLexer', 'ArduinoLexer', 'CharmciLexer',
-           'OmgIdlLexer', 'PromelaLexer']
+           'OmgIdlLexer', 'PromelaLexer', 'FlexLexer']
 
 
 class PikeLexer(CppLexer):
@@ -737,5 +737,159 @@ class PromelaLexer(CLexer):
              Keyword.Declaration),
             # MetaTerms (keywords)
             (r'skip\b', Keyword),
+        ],
+    }
+
+
+class FlexLexer(RegexLexer):
+    """
+    Lexer for `Flex <https://github.com/westes/flex>`_ scanner definitions.
+    """
+
+    name = 'Flex'
+    aliases = ['flex']
+    filenames = ['*.lex', '*.l']
+    mimetypes = ['text/x-lex']
+    url = 'https://github.com/westes/flex'
+    version_added = '2.22'
+
+    tokens = {
+        'root': [
+            (r'^%%[ \t]*(?:\r?\n|$)', Comment.Preproc, 'rules'),
+            (r'^%\{[^\S\n]*(?:\n|$)', Comment.Preproc, 'verbatim'),
+            (r'^(%top)([ \t]*)(\{)',
+             bygroups(Keyword, Whitespace, Punctuation), 'c-block'),
+            (r'^(%option|%s|%x|%array|%pointer)\b', Keyword, 'directive'),
+            (r'^([a-zA-Z_][\w-]*)([ \t]+)',
+             bygroups(Name.Constant, Whitespace), 'definition-pattern'),
+            (r'^[ \t]+[^\n]*', using(CLexer)),
+            (r'/\*', Comment.Multiline, 'comment'),
+            (r'[ \t\r]+|\n', Whitespace),
+            (r'[^\s]+', Text),
+        ],
+        'directive': [
+            (r'\n', Whitespace, '#pop'),
+            (r'[ \t]+', Whitespace),
+            (r'"(?:\\.|[^"\\\n])*"', String),
+            (r'[\w-]+', Name.Attribute),
+            (r'=', Operator),
+            (r'[^\s\w=-]+', Text),
+        ],
+        # Flex copies everything in %{ ... %} to the generated C source.
+        'verbatim': [
+            (r'^%\}[^\S\n]*(?:\n|$)', Comment.Preproc, '#pop'),
+            (r'(?s:.+?)(?=^%\}[^\S\n]*(?:\n|$)|\Z)', using(CLexer)),
+        ],
+        'rules': [
+            (r'^%%[ \t]*(?:\r?\n|$)', Comment.Preproc, ('#pop', 'usercode')),
+            (r'^%\{[^\S\n]*(?:\n|$)', Comment.Preproc, 'verbatim'),
+            # Start condition scopes enclose rules, not C statements.
+            (r'^(<[^>\n]*>)([ \t]*)(\{)([ \t]*)(\n|$)',
+             bygroups(Name.Label, Whitespace, Punctuation, Whitespace, Whitespace)),
+            (r'^\}[ \t]*(?:\r?\n|$)', Punctuation),
+            (r'^[ \t]+[^\n]*', using(CLexer)),
+            (r'[ \t\r]+', Whitespace),
+            (r'\n', Whitespace),
+            default('rule-pattern'),
+        ],
+        'definition-pattern': [
+            (r'\n', Whitespace, '#pop'),
+            (r'[ \t]+', Whitespace, '#pop'),
+            include('pattern'),
+        ],
+        'rule-pattern': [
+            (r'[ \t]+', Whitespace, ('#pop', 'rule-action')),
+            (r'\n', Whitespace, '#pop'),
+            include('pattern'),
+        ],
+        'pattern': [
+            (r'\(\?#', Comment.Multiline, 'pattern-comment'),
+            (r'\(\?[is]*x[isx]*(?:-[isx]+)?:', Operator, 'extended-pattern'),
+            (r'<<EOF>>', Keyword),
+            (r'<[^>\n]*>', Name.Label),
+            (r'\{[a-zA-Z_][\w-]*\}', Name.Constant),
+            (r'\{\d+(?:,\d*)?\}', Number),
+            (r'\[\^?\]', String.Regex, 'character-class'),
+            (r'\[', String.Regex, 'character-class'),
+            (r'"', String, 'pattern-string'),
+            (r'\\[^\n]', String.Escape),
+            (r'[|/*+?^$.(){}-]', Operator),
+            (r'[^\s\["\\<>{}|/*+?^$.()-]+', String.Regex),
+            (r'.', String.Regex),
+        ],
+        'extended-pattern': [
+            (r'\s+', Whitespace),
+            (r'/\*', Comment.Multiline, 'comment'),
+            (r'\(\?#', Comment.Multiline, 'pattern-comment'),
+            (r'\(', Operator, '#push'),
+            (r'\)', Operator, '#pop'),
+            include('pattern'),
+        ],
+        'pattern-comment': [
+            (r'[^)]+', Comment.Multiline),
+            (r'\)', Comment.Multiline, '#pop'),
+        ],
+        'character-class': [
+            (r'\[:\^?[a-z]+:\]', String.Regex),
+            (r'\\[^\n]', String.Escape),
+            (r'\]', String.Regex, '#pop'),
+            (r'[^\]\\\n]+', String.Regex),
+            (r'\n', Whitespace, '#pop'),
+            (r'\\', String.Regex),
+        ],
+        'pattern-string': [
+            (r'\\[^\n]', String.Escape),
+            (r'"', String, '#pop'),
+            (r'[^"\\\n]+', String),
+            (r'\n', Whitespace, '#pop'),
+            (r'\\', String),
+        ],
+        'rule-action': [
+            (r'\{', Punctuation, ('#pop', 'c-block')),
+            default(('#pop', 'c-line')),
+        ],
+        'c-line': [
+            (r'/\*', Comment.Multiline, 'comment'),
+            (r'//[^\n]*', Comment.Single),
+            (r'"', String.Double, 'c-string'),
+            (r"'", String.Char, 'c-char'),
+            (r'\\\n', Whitespace),
+            (r'[^\'"/\n\\]+', using(CLexer)),
+            (r'[/\\]', using(CLexer)),
+            (r'\n', Whitespace, '#pop'),
+        ],
+        # Consume C strings and comments before braces so they cannot affect
+        # nesting. Other C fragments are delegated to the C lexer.
+        'c-block': [
+            (r'^[ \t]*\#(?:[^\n\\]|\\[^\n]|\\\n)*', using(CLexer)),
+            (r'/\*', Comment.Multiline, 'comment'),
+            (r'//[^\n]*', Comment.Single),
+            (r'"', String.Double, 'c-string'),
+            (r"'", String.Char, 'c-char'),
+            (r'\{', Punctuation, '#push'),
+            (r'\}', Punctuation, '#pop'),
+            (r'[^{}\'"/\n]+', using(CLexer)),
+            (r'\n', Whitespace),
+            (r'/', Operator),
+        ],
+        'c-string': [
+            (r'\\[\s\S]', String.Escape),
+            (r'"', String.Double, '#pop'),
+            (r'[^"\\]+', String.Double),
+            (r'\\', String.Double),
+        ],
+        'c-char': [
+            (r'\\[\s\S]', String.Escape),
+            (r"'", String.Char, '#pop'),
+            (r"[^'\\]+", String.Char),
+            (r'\\', String.Char),
+        ],
+        'comment': [
+            (r'[^*]+', Comment.Multiline),
+            (r'\*/', Comment.Multiline, '#pop'),
+            (r'\*', Comment.Multiline),
+        ],
+        'usercode': [
+            (r'[\s\S]+', using(CLexer)),
         ],
     }

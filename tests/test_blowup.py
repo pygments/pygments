@@ -149,3 +149,19 @@ def test_running_time(name):
     slow = [f'{what}: {how}' for what, make in PAYLOADS.items()
             if (how := _slowness(lexer, make))]
     assert not slow, f'{name} is super-linear on ' + '; '.join(slow)
+
+
+@pytest.mark.parametrize('make', [
+    lambda n: '%%\n' + r'\a' * n + '!',
+    lambda n: '%%\n<' + 'a' * n,
+    lambda n: '%%\n[' + 'a' * n,
+    lambda n: '%%\n"' + 'a' * n,
+    lambda n: '%%\n(?x:' + ' (' * n,
+    lambda n: '%%\n(?#' + 'a' * n,
+    lambda n: '%{\n' + 'a' * n,
+    lambda n: '%%\nfoo {' + 'a' * n,
+    lambda n: '%%\n%%\n' + 'a' * n,
+])
+def test_flex_running_time(make):
+    lexer = find_lexer_class('Flex')()
+    assert (slow := _slowness(lexer, make)) is None, slow
