@@ -734,7 +734,8 @@ class FSharpLexer(RegexLexer):
              r'[fFmM]?', Number.Float),
             (r'\d[\d_]*[uU]?[yslLnQRZINGmM]?', Number.Integer),
 
-            (r"'(?:(\\[\\\"'ntbr ])|(\\[0-9]{3})|(\\x[0-9a-fA-F]{2}))'B?",
+            (r"'(?:(\\[\\\"'ntbrafv ])|(\\[0-9]{3})|(\\x[0-9a-fA-F]{2})|"
+             r"(\\u[0-9a-fA-F]{4})|(\\U[0-9a-fA-F]{8}))'B?",
              String.Char),
             (r"'.'", String.Char),
             (r"'", Keyword),  # a stray quote is another syntax element

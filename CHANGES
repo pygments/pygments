@@ -179,6 +179,8 @@ Version 2.22.0
     code (#1139, #3667)
   * C, C++: Highlight the name of a function with an ``auto`` return type
     (#1729, #3583)
+  * C, C++: Support the extended floating-point suffixes of C++23, such as
+    ``1.0f16`` and ``1.5bf16`` (#3751)
   * C++: Highlight the first method after an access specifier such as
     ``public:`` as a function; it was a plain name (#791, #3632)
   * COBOL: Lex a name that starts with digits, such as ``800-CURRENT-DATE`` or
@@ -210,6 +212,8 @@ Version 2.22.0
   * Dart: Lex digit separators in number literals (``1_000_000``,
     ``0xFF_00``, ``3.14_15``), and a ``.`` that no digit follows as
     punctuation (#3669)
+  * Dart: Highlight the class modifiers of Dart 3 (``base``, ``interface``,
+    ``sealed``), ``mixin class`` and ``extension type`` (#3752)
   * Debian Sourcelist: Lex the URI after an options block such as
     ``[trusted=yes]`` like other URIs (#2695, #3431)
   * Docker: Recognize the ``--platform`` option of ``FROM`` before the base
@@ -221,8 +225,12 @@ Version 2.22.0
     shell sessions, with a prompt that has no code after it (#3592)
   * Erlang: Lex sigils on strings (``~"text"``, ``~b[text]``, ``~S/text/``)
     and triple-quoted strings (#3722)
+  * Erlang: Recognize quoted atoms with escaped quotes, such as ``'don\'t'``,
+    and numbers with underscores, such as ``1_000`` (#3746)
   * F#: Recognize hexadecimal, octal and binary literals such as ``0xFF``
     (#3699)
+  * F#: Recognize Unicode escapes in character literals, such as ``'\u0041'``
+    (#3745)
   * G-code: Recognize decimal command numbers such as ``G38.2`` and ``G90.1``
     (#3657)
   * GDScript: Lex the annotations of Godot 4 (``@export``, ``@onready``), the
@@ -249,6 +257,8 @@ Version 2.22.0
   * Haskell: Highlight all the names of a type signature that is shared by
     several functions, as in ``head, last :: [a] -> a``, as functions, and not
     only the first one (#2506, #3394)
+  * Haskell: Recognize character literals with longer escapes, such as
+    ``'\DEL'``, ``'\^A'`` and ``'\x1F'`` (#3742)
   * HTML: Fix a ``<`` or ``&`` that is plain text being lexed as an error
   * HTTP: Look up the lexer of the body by the content type regardless of its
     case, such as ``Application/JSON``, as media types are case-insensitive
@@ -274,6 +284,7 @@ Version 2.22.0
     flag, such as ``/[\p{L}--[a-z]]/v`` (#3380)
   * JavaScript, TypeScript, JSX, QML, Objective-J, Awk: Lex a ``/`` after ``++``
     or ``--`` as the division operator
+  * JSON5: End block comments at the first ``*/`` (#3740)
   * JSON5: Lex numbers such as ``3.14159``, ``1e+5`` and ``-NaN`` as one
     token, and recognize unquoted keys that start with ``$``
   * Julia console, MATLAB session: Keep the text in its order and do not lose
@@ -313,6 +324,8 @@ Version 2.22.0
   * Makefile: Recognize ``::=`` and ``:::=`` as variable assignment operators
     (#3710)
   * Mako: Add ``*.mako`` as a file name pattern (#1047, #3400)
+  * Markdown: Support fenced code blocks with four or more backticks, and with
+    languages such as ``c++``, ``vb.net`` or ``{note}`` (#3749, #3743)
   * Nit: Lex strings with lexer states; lex the operators ``&``, ``|``,
     ``^`` and ``~``
   * OCaml: Lex quoted strings (``{|...|}``, ``{id|...|id}``, ``{%ext|...|}``),
@@ -342,6 +355,8 @@ Version 2.22.0
     quoted text without an end runs to the end of the text (#3729)
   * Properties: Lex a line that starts with ``//`` as a key and its value, as
     only ``#`` and ``!`` start a comment in the format of Java (#3390)
+  * Properties: Treat only space, tab and form feed as whitespace, as Java
+    does (#3748)
   * Protocol Buffer: Lex strings with escaped quotes as one token, and a
     string without an end up to the end of the line
   * Python: Highlight ``type`` statements (#3117)
@@ -351,6 +366,8 @@ Version 2.22.0
     as permitted since Python 3.12 (#3271)
   * Python: Lex a replacement field as the width or the precision of a format
     field, as in ``"{:.{}f}"``, as part of the format field (#1690, #3655)
+  * Python: Recognize digit grouping with ``_`` in format fields, such as
+    ``{:_d}`` (#3747)
   * Python: Highlight the built-in functions ``anext``, ``ascii``, ``exec`` and
     ``help`` (#3407)
   * Python: Highlight the ``??`` None-coalescing operator of Python 3.16
@@ -370,6 +387,7 @@ Version 2.22.0
   * RawTokenLexer: Reject token names that are not identifiers, since the
     formatters copy them unescaped into their output (HTML class attributes,
     the LaTeX ``\PY{...}`` argument) (#3590)
+  * R: Recognize raw strings, such as ``r"(C:\new)"`` (#3741)
   * R console: Keep a prompt line without any code, such as a lone ``>``, in
     its place before the output that follows it (#3460)
   * Registry: Lex a ``hex:`` or ``hex(n):`` value that continues on the next
@@ -402,6 +420,8 @@ Version 2.22.0
   * scdoc: Guess scdoc only for a text that starts with the mandatory header of
     a document, and not for any text that has a ``_`` or a ``*`` in it
     (#2855, #3409)
+  * Scheme: Recognize any character in character literals, such as ``#\;``
+    and ``#\λ`` (#3744)
   * SCSS: Lex a declaration such as ``color: #000000`` as a property and
     its value (#1028, #3671)
   * SPARQL, Turtle, ShExC: End a triple-quoted string at its closing quotes,
@@ -414,6 +434,10 @@ Version 2.22.0
   * Swift: Lex a keyword that is used as an argument label, such as ``for`` in
     ``devices(for: .audio)`` and ``in`` in ``func move(in x: Int)``, as a name
     (#1079, #3399)
+  * Swift: Recognize raw strings with extended delimiters, such as
+    ``#"a "b" c"#`` (#3734)
+  * Swift: Recognize regex literals with extended delimiters, such as
+    ``#/(\d+)/#`` (#3750)
   * SystemVerilog: Fix lexing of DPI imports such as ``import "DPI-C"`` (#2765)
   * Tcl: Allow any character except ``}`` in ``${name}`` variables (#965,
     #3398)
@@ -442,6 +466,8 @@ Version 2.22.0
     and add binary literals, all with digit separators (#3446)
   * VB.NET: Lex interpolated strings (``$"... {x} ..."``) with the
     expressions in them as code (#3690)
+  * Verilog: Recognize sized and based numbers such as ``8'shFF`` and
+    ``4'b10xz`` (#3738)
   * VHDL: Add the VHDL-2019 keywords ``view`` and ``private`` (#3104, #3235)
   * VHDL: Lex a tool directive, a line that starts with a grave accent, as for
     conditional analysis, as a preprocessor comment (#3436)

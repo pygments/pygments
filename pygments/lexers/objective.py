@@ -281,6 +281,38 @@ class LogosLexer(ObjectiveCppLexer):
         return 0
 
 
+def _swift_regex_literals(max_hashes=3):
+    """
+    Return the rules and the states for regex literals with extended
+    delimiters, such as ``#/.../#``.
+
+    The closing delimiter has as many ``#`` as the opening one.  A state cannot
+    know that count, so each count has states of its own, and a literal is
+    lexed in one pass even if its closing delimiter is missing.
+    """
+    rules, states = [], {}
+    for n in range(max_hashes, 0, -1):
+        hashes = '#' * n
+        rules += [
+            # in the multi-line form, the opening delimiter ends its line
+            (rf'(?<!#){hashes}/(?=[ \t]*\n)', String.Regex, f'regex-multi-{n}'),
+            (rf'(?<!#){hashes}/', String.Regex, f'regex-line-{n}'),
+        ]
+        states[f'regex-multi-{n}'] = [
+            (rf'^[ \t]*/{hashes}', String.Regex, '#pop'),
+            (r'[^\n]+|\n', String.Regex),
+        ]
+        states[f'regex-line-{n}'] = [
+            (f'/{hashes}', String.Regex, '#pop'),
+            (r'[^/\n]+|/', String.Regex),
+            default('#pop'),
+        ]
+    return rules, states
+
+
+_REGEX_LITERAL_RULES, _REGEX_LITERAL_STATES = _swift_regex_literals()
+
+
 class SwiftLexer(RegexLexer):
     """
     For Swift source.
@@ -413,6 +445,13 @@ class SwiftLexer(RegexLexer):
             # String Literal
             (r'"""', String, 'string-multi'),
             (r'"', String, 'string'),
+            # Raw String Literal with extended delimiters, e.g. #"..."#
+            (r'(?s)(?<!#)(##+)""".*?"""\1', String),
+            (r'(?<!#)(##+)"[^\n]*?"\1', String),
+            (r'#"""', String, 'raw-string-multi'),
+            (r'#"', String, 'raw-string'),
+            # Regex Literal with extended delimiters, e.g. #/.../#
+            *_REGEX_LITERAL_RULES,
 
             # Operators and Punctuation
             (r'[(){}\[\].,:;=@#`?\\]|->|[<&?](?=\w)|(?<=\w)[>!?]', Punctuation),
@@ -508,11 +547,26 @@ class SwiftLexer(RegexLexer):
             (r'[^\\"]+', String),
             (r'\\', String)
         ],
+        'raw-string': [
+            (r'"#', String, '#pop'),
+            include('raw-string-common'),
+        ],
+        'raw-string-multi': [
+            (r'"""#', String, '#pop'),
+            include('raw-string-common'),
+        ],
+        'raw-string-common': [
+            (r'\\#\(', String.Interpol, 'string-intp'),
+            (r"""\\#(?:[0\\tnr"']|u\{[0-9a-fA-F]{1,8}\})""", String.Escape),
+            (r'[^\\"]+', String),
+            (r'[\\"]', String)
+        ],
         'string-intp': [
             (r'\(', String.Interpol, '#push'),
             (r'\)', String.Interpol, '#pop'),
             include('root')
-        ]
+        ],
+        **_REGEX_LITERAL_STATES,
     }
 
     def get_tokens_unprocessed(self, text):

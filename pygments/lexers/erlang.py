@@ -72,7 +72,9 @@ class ErlangLexer(RegexLexer):
         'div', 'not', 'or', 'orelse', 'rem', 'xor'
     )
 
-    atom_re = r"(?:[a-z]\w*|'[^\n']*[^\\]')"
+    # An atom has at most 255 characters, which also bounds the search for the
+    # closing quote.
+    atom_re = r"(?:[a-z]\w*|'(?:[^\n'\\]|\\.){0,255}')"
 
     variable_re = r'(?:[A-Z_]\w*)'
 
@@ -144,9 +146,9 @@ class ErlangLexer(RegexLexer):
              bygroups(Name.Function.Call, Whitespace, Punctuation)),
             ('^(' + atom_re + r')(\s*)(\()',
              bygroups(Name.Function, Whitespace, Punctuation)),
-            (r'[+-]?' + base_re + r'#[0-9a-zA-Z]+', Number.Integer),
-            (r'[+-]?\d+\.\d+([eE][+-]?\d+)?', Number.Float),
-            (r'[+-]?\d+', Number.Integer),
+            (r'[+-]?' + base_re + r'#[0-9a-zA-Z](?:_?[0-9a-zA-Z])*', Number.Integer),
+            (r'[+-]?\d(?:_?\d)*\.\d(?:_?\d)*([eE][+-]?\d(?:_?\d)*)?', Number.Float),
+            (r'[+-]?\d(?:_?\d)*', Number.Integer),
             (r'[]\[:_@\".{}()|;,]', Punctuation),
             (variable_re, Name.Variable),
             (atom_re, Name),

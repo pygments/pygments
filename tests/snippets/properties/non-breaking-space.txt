@@ -1,0 +1,36 @@
+# Java Properties.load treats only space, tab and form feed as whitespace.
+# The spaces in the keys and the leading spaces in both values are U+00A0.
+
+---input---
+total price=12
+ item	book
+greeting :  hello
+message=one\
+   two
+
+---tokens---
+'total\xa0price' Name.Attribute
+'='           Operator
+'12'          Literal.String
+'\n'          Text.Whitespace
+
+'\xa0item'    Name.Attribute
+'\t'          Text.Whitespace
+'book'        Literal.String
+'\n'          Text.Whitespace
+
+'greeting'    Name.Attribute
+' '           Text.Whitespace
+':'           Operator
+' '           Text.Whitespace
+'\xa0hello'   Literal.String
+'\n'          Text.Whitespace
+
+'message'     Name.Attribute
+'='           Operator
+'one'         Literal.String
+'\\\n'        Literal.String.Escape
+
+'  '          Text.Whitespace
+'\xa0two'     Literal.String
+'\n'          Text.Whitespace

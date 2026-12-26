@@ -505,8 +505,17 @@ class DartLexer(RegexLexer):
             (r'[^\S\n]+', Whitespace),
             (r'(//.*?)(\n)', bygroups(Comment.Single, Whitespace)),
             (r'/\*.*?\*/', Comment.Multiline),
+            (r'\b(mixin)(\s+)(class)\b(\s+)',
+             bygroups(Keyword.Declaration, Whitespace, Keyword.Declaration,
+                      Whitespace), 'class'),
+            (r'\b(extension)(\s+)(type)\b(\s+)(?:(const)\b(\s+))?',
+             bygroups(Keyword.Declaration, Whitespace, Keyword.Declaration,
+                      Whitespace, Keyword, Whitespace), 'class'),
             (r'\b(class|extension|mixin)\b(\s+)',
              bygroups(Keyword.Declaration, Whitespace), 'class'),
+            # class modifiers (Dart 3), only before a class or mixin
+            (r'\b(?:base|interface|sealed)\b(?=\s+(?:class|mixin)\b)',
+             Keyword.Declaration),
             (r'\b(as|assert|break|case|catch|const|continue|default|do|else|finally|'
              r'for|if|in|is|new|rethrow|return|super|switch|this|throw|try|while)\b',
              Keyword),

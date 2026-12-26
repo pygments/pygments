@@ -190,8 +190,7 @@
 "'a'"         Literal.String.Char
 ','           Punctuation
 ' '           Text.Whitespace
-"'\\"         Keyword.Type
-"ESC'"        Keyword.Type
+"'\\ESC'"     Literal.String.Char
 ','           Punctuation
 ' '           Text.Whitespace
 "'\\''"       Literal.String.Char
