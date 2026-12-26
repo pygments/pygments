@@ -1,0 +1,36 @@
+A comment ends at its first closing delimiter and can contain `/*`.
+
+---input---
+/* lib/*.libsonnet */
+/** A doc comment
+    with lib/*.libsonnet */
+/**/
+{ /* one */ a: 'b */', /* two */ }
+
+---tokens---
+'/* lib/*.libsonnet */' Comment
+'\n'          Text.Whitespace
+
+'/** A doc comment\n    with lib/*.libsonnet */' Literal.String.Doc
+'\n'          Text.Whitespace
+
+'/**/'        Comment
+'\n'          Text.Whitespace
+
+'{'           Punctuation
+' '           Text.Whitespace
+'/* one */'   Comment
+' '           Text.Whitespace
+''            Text
+'a'           Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+"'"           Literal.String
+'b */'        Literal.String
+"'"           Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'/* two */'   Comment
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
