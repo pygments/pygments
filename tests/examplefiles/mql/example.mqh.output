@@ -409,7 +409,8 @@
 '                       ' Text.Whitespace
 'm_sort_mode' Name
 '('           Punctuation
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -584,7 +585,8 @@
 '0'           Literal.Number.Integer
 ','           Punctuation
 'm_data_total' Name
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ','           Punctuation
 'mode'        Name
 ')'           Punctuation
@@ -643,7 +645,8 @@
 '('           Punctuation
 'file_handle' Name
 ','           Punctuation
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
 '='           Operator
 '='           Operator
@@ -760,7 +763,8 @@
 ')'           Punctuation
 '='           Operator
 '='           Operator
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text.Whitespace
 
