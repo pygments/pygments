@@ -518,6 +518,8 @@ Version 2.22.0
     (``$a=<<<EOT``), end a single-line comment at ``?>``
   * PHP: Lex binary numbers such as ``0b101``, octal numbers with the ``0o``
     prefix, and numbers with ``_`` separators such as ``1_000`` and ``0x1F_FF``
+  * PHP: Recognize the reserved words ``callable``, ``enum``, ``fn``,
+    ``goto``, ``instanceof`` and ``insteadof`` as keywords (#3333)
   * PHP: Support the escapes ``\u{...}``, ``\e``, ``\v`` and ``\f`` in strings,
     and floats that start with a dot, such as ``.5`` (#3778)
   * Pony: Highlight annotations, such as ``\nodoc\`` and ``\inline(500),
