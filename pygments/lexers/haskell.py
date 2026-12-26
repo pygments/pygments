@@ -55,6 +55,9 @@ class HaskellLexer(RegexLexer):
             (r'\b({})(?!\')\b'.format('|'.join(reserved)), Keyword.Reserved),
             (r"'[^\\]'", String.Char),  # character literal
             (r"'\\.'", String.Char),  # escape character literal (e.g. '\n')
+            # escape with several characters (e.g. '\DEL', '\^A', '\x1F')
+            (r"'\\(?:\^[][A-Z@^_\\]|{}|o[0-7]+|x[\da-fA-F]+|\d+)'".format('|'.join(ascii)),
+             String.Char),
             (r'^[_' + uni.Ll + r'][\w\']*', Name.Function),
             (r"'?[_" + uni.Ll + r"][\w']*", Name),
             (r"('')?[" + uni.Lu + r"][\w\']*", Keyword.Type),
