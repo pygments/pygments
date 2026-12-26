@@ -1,4 +1,5 @@
 DATA = {
+    '0a4ef4bce5ec0ffc': '\t\t  AHKKMPRTWWZZ\u041a\u041a\u041e\u0422\u05e8\u05e8\u05ea\u05ea\u0627\u0627\u0633\u0633\u30b7\u30b7\u30c6\u30c6\u5267\u5267\u5287\u5287\u573a\u573a\u5834\u5834\u80cc\u80cc\ubc30\ubc30\uc2dc\uc2dc',
     '17c8e6f68d5c5d2b': '<<',
     '27a07dc553eaf7f7': None,
     '315b221299a17f6e': '\\\\',
@@ -23,7 +24,6 @@ DATA = {
     'ca240123791919b3': None,
     'cfdfb54b40d2fc63': None,
     'd16a4a7429cec0a8': 'TT',
-    'd913814bc7a80bc4': '\t\t  AHKKMPRTWWZZ\u041a\u041a\u041e\u0422\u05e8\u05e8\u05ea\u05ea\u0627\u0627\u0633\u0633\u30b7\u30b7\u30c6\u30c6\u5267\u5267\u5287\u5287\u573a\u573a\u5834\u5834\u80cc\u80cc\ubc30\ubc30\uc2dc\uc2dc',
     'd95a8b403abcbe03': None,
     'de0e7f0f42a10635': '\t\t  AACCEFJJMMOPSTWW\xd6\xd6\u041c\u041c\u041e\u041e\u0424\u0424\u05ea\u05ea\u062e\u062e\u30d5\u30d5\u529f\u529f\u6a5f\u6a5f\uae30\uae30',
     'eb03c455929f1d6c': 'SSss\U0010ffff\U0010ffff',

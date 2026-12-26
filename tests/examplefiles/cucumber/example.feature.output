@@ -200,3 +200,118 @@
 '1'           Literal.String
 '5'           Literal.String
 '        |\n' Keyword
+
+'\n'          Text
+
+'Rule'        Keyword
+':'           Keyword
+' grouping scenarios' Generic.Subheading
+'\n'          Text
+
+'  '          Text
+'Example'     Keyword
+':'           Keyword
+' an example is a scenario' Generic.Subheading
+'\n'          Text
+
+'    Given '  Keyword
+'a'           Text
+' '           Text
+'p'           Text
+'r'           Text
+'e'           Text
+'c'           Text
+'o'           Text
+'n'           Text
+'d'           Text
+'i'           Text
+'t'           Text
+'i'           Text
+'o'           Text
+'n'           Text
+'\n'          Text
+
+'    '        Text
+'When '       Keyword
+'a'           Text
+'n'           Text
+' '           Text
+'a'           Text
+'c'           Text
+'t'           Text
+'i'           Text
+'o'           Text
+'n'           Text
+''            Keyword
+'\n'          Text
+
+'    '        Text
+'Then '       Keyword
+'a'           Text
+' '           Text
+'r'           Text
+'e'           Text
+'s'           Text
+'u'           Text
+'l'           Text
+'t'           Text
+''            Keyword
+'\n'          Text
+
+'\n'          Text
+
+'  '          Text
+'Scenario Template' Keyword
+':'           Keyword
+' template with an examples table' Generic.Subheading
+'\n'          Text
+
+'    Given '  Keyword
+'a'           Text
+' '           Text
+'<thing>'     Name.Variable
+''            Keyword
+'\n'          Text
+
+'    '        Text
+'Then '       Keyword
+'i'           Text
+'t'           Text
+' '           Text
+'i'           Text
+'s'           Text
+' '           Text
+'<state>'     Name.Variable
+''            Keyword
+'\n'          Text
+
+'    '        Text
+'Scenarios'   Keyword
+':'           Keyword
+'\n'          Text
+
+'      |'     Keyword
+' '           Name.Variable
+'t'           Name.Variable
+'h'           Name.Variable
+'i'           Name.Variable
+'n'           Name.Variable
+'g'           Name.Variable
+' |'          Keyword
+' '           Name.Variable
+'s'           Name.Variable
+'t'           Name.Variable
+'a'           Name.Variable
+'t'           Name.Variable
+'e'           Name.Variable
+' |'          Keyword
+'\n'          Text
+
+'      |'     Keyword
+' '           Literal.String
+'x'           Literal.String
+'     |'      Keyword
+' '           Literal.String
+'o'           Literal.String
+'k'           Literal.String
+'    |\n'     Keyword

@@ -242,6 +242,9 @@ Version 2.22.0
   * Gherkin: Highlight indented feature headings.
   * Gherkin: Highlight unquoted numbers in steps as numbers and not as strings
     (#1041, #3652, reported by bhreinb)
+  * Gherkin: Highlight the keywords ``Rule``, ``Example`` and ``Scenario
+    Template`` of Gherkin 6, and the scenarios and examples inside a rule
+    (#2477, #3382)
   * Gnuplot: Lex nested parentheses in the condition of an ``if``, and blocks
     in braces (#1552, #3676, reported by alexander-novo)
   * Go: Lex hexadecimal floating-point literals such as ``0x1p-2`` and
