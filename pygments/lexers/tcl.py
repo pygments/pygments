@@ -54,6 +54,7 @@ class TclLexer(RegexLexer):
             (builtin_cmds_re, Name.Builtin, 'params' + context),
             (r'([\w.-]+)', Name.Variable, 'params' + context),
             (r'#', Comment, 'comment'),
+            (r';', Keyword),  # after an empty command
         ]
 
     tokens = {
@@ -80,6 +81,7 @@ class TclLexer(RegexLexer):
             (r'"', String.Double, 'string'),
             (r'(eq|ne|in|ni)\b', Operator.Word),
             (r'!=|==|<<|>>|<=|>=|&&|\|\||\*\*|[-+~!*/%<>&^|?:]', Operator),
+            (r'=', Text),
         ],
         'data': [
             (r'\s+', Whitespace),
@@ -98,7 +100,8 @@ class TclLexer(RegexLexer):
             # not errors.
             (r'\\(?:[0-7]{1,3}|x[0-9a-fA-F]{1,2}|u[0-9a-fA-F]{1,4}|'
              r'U[0-9a-fA-F]{1,8}|.|\n)', String.Escape),
-            (r'[\w.,@:-]+', Text),
+            # a # that does not start a command is an ordinary character
+            (r"[\w.,@:#'-]+", Text),
         ],
         'braced-variable': [
             (r'[^}]+', Name.Variable),

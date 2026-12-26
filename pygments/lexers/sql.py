@@ -43,7 +43,8 @@
 import collections
 import re
 
-from pygments.lexer import Lexer, RegexLexer, do_insertions, bygroups, words
+from pygments.lexer import Lexer, RegexLexer, do_insertions, bygroups, words, \
+    all_lines_re
 from pygments.lexers import _googlesql_builtins
 from pygments.lexers import _mysql_builtins
 from pygments.lexers import _postgres_builtins
@@ -58,7 +59,6 @@ __all__ = ['GoogleSqlLexer', 'PostgresLexer', 'PlPgsqlLexer',
            'PostgresConsoleLexer', 'PostgresExplainLexer', 'SqlLexer',
            'TransactSqlLexer', 'MySqlLexer', 'SqliteConsoleLexer', 'RqlLexer']
 
-line_re  = re.compile('[^\n]*\n')
 sqlite_prompt_re = re.compile(r'^(?:sqlite|   ...)>(?= )')
 
 language_re = re.compile(r"\s+LANGUAGE\s+'?(\w+)'?", re.IGNORECASE)
@@ -73,7 +73,7 @@ tsql_declare_re = re.compile(r'\bdeclare\s+@', re.IGNORECASE)
 tsql_variable_re = re.compile(r'@[a-zA-Z_]\w*\b')
 
 # Identifiers for analyse_text()
-googlesql_identifiers = (
+googlesql_identifiers = frozenset(
     _googlesql_builtins.functionnames
     + _googlesql_builtins.keywords
     + _googlesql_builtins.types)
@@ -179,7 +179,8 @@ class PostgresLexer(PostgresBase, RegexLexer):
             (r'\$\d+', Name.Variable),
             (r'([0-9]*\.[0-9]*|[0-9]+)(e[+-]?[0-9]+)?', Number.Float),
             (r'[0-9]+', Number.Integer),
-            (r"((?:E|U&)?)(')", bygroups(String.Affix, String.Single), 'string'),
+            (r"(E)(')", bygroups(String.Affix, String.Single), 'escape-string'),
+            (r"((?:U&)?)(')", bygroups(String.Affix, String.Single), 'string'),
             # quoted identifier
             (r'((?:U&)?)(")', bygroups(String.Affix, String.Name), 'quoted-ident'),
             (r'(?s)(\$)([^$]*)(\$)(.*?)(\$)(\2)(\$)', language_callback),
@@ -200,6 +201,18 @@ class PostgresLexer(PostgresBase, RegexLexer):
             (r"[^']+", String.Single),
             (r"''", String.Single),
             (r"'", String.Single, '#pop'),
+        ],
+        'escape-string': [
+            (r"[^'\\]+", String.Single),
+            (r"''", String.Single),
+            # a string continued on the next line keeps its escapes
+            (r"(')([^\S\n]*\n\s*)(')",
+             bygroups(String.Single, Whitespace, String.Single)),
+            (r"'", String.Single, '#pop'),
+            # the case of the "x" and the "u" matters
+            (r'\\(?:(?-i:x)[0-9a-f]{1,2}|(?-i:u)[0-9a-f]{4}|(?-i:U)[0-9a-f]{8}|'
+             r'[0-7]{1,3}|.)', String.Escape),
+            (r'\\', String.Single),
         ],
         'quoted-ident': [
             (r'[^"]+', String.Name),
@@ -237,10 +250,10 @@ class PlPgsqlLexer(PostgresBase, RegexLexer):
 
     # Add specific PL/pgSQL rules (before the SQL ones)
     tokens['root'][:0] = [
-        (r'\%[a-z]\w*\b', Name.Builtin),     # actually, a datatype
+        (r'%[a-z]\w*\b', Name.Builtin),     # actually, a datatype
         (r':=', Operator),
-        (r'\<\<[a-z]\w*\>\>', Name.Label),
-        (r'\#[a-z]\w*\b', Keyword.Pseudo),   # #variable_conflict
+        (r'<<[a-z]\w*>>', Name.Label),
+        (r'#[a-z]\w*\b', Keyword.Pseudo),   # #variable_conflict
     ]
 
 
@@ -318,7 +331,7 @@ class PostgresConsoleLexer(Lexer):
     def get_tokens_unprocessed(self, data):
         sql = PsqlRegexLexer(**self.options)
 
-        lines = lookahead(line_re.findall(data))
+        lines = lookahead(all_lines_re.findall(data))
 
         # prompt-output cycle
         while 1:
@@ -390,7 +403,7 @@ class PostgresExplainLexer(RegexLexer):
 
     tokens = {
         'root': [
-            (r':|\(|\)|ms|kB|->|\.\.|\,|\/|=|%|text', Punctuation),
+            (r':|\(|\)|ms|kB|->|\.\.|,|/|=|%|text', Punctuation),
             (r'\s+', Whitespace),
 
             # This match estimated cost and effectively measured counters with ANALYZE
@@ -428,7 +441,7 @@ class PostgresExplainLexer(RegexLexer):
 
             # Special keyword to handle ON CONFLICT
             (r'Conflict(ing)? ', Comment.Preproc, 'conflict'),
-            (r'(Tuples Inserted: )', Comment.Preproc, 'predicate'),
+            (r'Tuples Inserted: ', Comment.Preproc, 'predicate'),
 
             # Special keyword for InitPlan or SubPlan
             (r'(InitPlan|SubPlan)( )(\d+)( )',
@@ -480,7 +493,7 @@ class PostgresExplainLexer(RegexLexer):
 
             # Handle JIT counters
             (r'(JIT|Functions|Options|Timing)(:)', bygroups(Comment.Preproc, Punctuation)),
-            (r'(Inlining|Optimization|Expressions|Deforming|Generation|Emission|Total)', Keyword.Pseudo),
+            (r'Inlining|Optimization|Expressions|Deforming|Generation|Emission|Total', Keyword.Pseudo),
 
             # Handle Triggers counters
             (r'(Trigger)( )(\S*)(:)( )',
@@ -550,7 +563,7 @@ class PostgresExplainLexer(RegexLexer):
         ],
         'setting': [
             (r'([a-z_]*?)(\s*)(=)(\s*)(\'.*?\')', bygroups(Name.Attribute, Whitespace, Operator, Whitespace, String)),
-            (r'\, ', Punctuation),
+            (r', ', Punctuation),
         ],
         'init_plan': [
             (r'\(', Punctuation),
@@ -576,9 +589,10 @@ class SqlLexer(RegexLexer):
     name = 'SQL'
     aliases = ['sql']
     filenames = ['*.sql']
-    mimetypes = ['text/x-sql']
+    mimetypes = ['text/x-sql', 'application/sql']
     url = 'https://en.wikipedia.org/wiki/SQL'
     version_added = ''
+    priority = 0.1
 
     flags = re.IGNORECASE
     tokens = {
@@ -632,11 +646,16 @@ class TransactSqlLexer(RegexLexer):
             (r'/\*', Comment.Multiline, 'multiline-comments'),
             (words(_tsql_builtins.OPERATORS), Operator),
             (words(_tsql_builtins.OPERATOR_WORDS, suffix=r'\b'), Operator.Word),
-            (words(_tsql_builtins.TYPES, suffix=r'\b'), Name.Class),
-            (words(_tsql_builtins.FUNCTIONS, suffix=r'\b'), Name.Function),
+            (words(_tsql_builtins.TYPES, suffix=r'\b'), Keyword.Type),
+            # LEFT and RIGHT also name functions; recognize their JOIN role first.
+            (r'(left|right)\b'
+             r'(?=\s+(?:outer\s+)?(?:(?:loop|hash|merge|remote)\s+)?join\b)',
+             Keyword),
+            (words(_tsql_builtins.FUNCTIONS, suffix=r'\b'), Name.Builtin),
             (r'(goto)(\s+)(\w+\b)', bygroups(Keyword, Whitespace, Name.Label)),
             (words(_tsql_builtins.KEYWORDS, suffix=r'\b'), Keyword),
-            (r'(\[)([^]]+)(\])', bygroups(Operator, Name, Operator)),
+            # an identifier has at most 128 characters
+            (r'(\[)([^\]]{1,128})(\])', bygroups(Operator, Name, Operator)),
             (r'0x[0-9a-f]+', Number.Hex),
             # Float variant 1, for example: 1., 1.e2, 1.2e3
             (r'[0-9]+\.[0-9]*(e[+-]?[0-9]+)?', Number.Float),
@@ -645,6 +664,7 @@ class TransactSqlLexer(RegexLexer):
             # Float variant 3, for example: 123e45
             (r'[0-9]+e[+-]?[0-9]+', Number.Float),
             (r'[0-9]+', Number.Integer),
+            (r"(?-i:N)(?=')", String.Affix),
             (r"'(''|[^'])*'", String.Single),
             (r'"(""|[^"])*"', String.Symbol),
             (r'[;(),.]', Punctuation),
@@ -778,7 +798,7 @@ class MySqlLexer(RegexLexer):
             (words(_mysql_builtins.MYSQL_KEYWORDS, prefix=r'\b', suffix=r'\b'),
              Keyword),
             (words(_mysql_builtins.MYSQL_FUNCTIONS, prefix=r'\b', suffix=r'\b(\s*)(\()'),
-             bygroups(Name.Function, Whitespace, Punctuation)),
+             bygroups(Name.Builtin, Whitespace, Punctuation)),
 
             # Schema object names
             #
@@ -959,7 +979,7 @@ class GoogleSqlLexer(RegexLexer):
             (words(_googlesql_builtins.types, prefix=r'\b', suffix=r'\b'), Keyword.Type),
             (words(_googlesql_builtins.keywords, prefix=r'\b', suffix=r'\b'), Keyword),
             (words(_googlesql_builtins.functionnames, prefix=r'\b', suffix=r'\b(\s*)(\()'),
-             bygroups(Name.Function, Whitespace, Punctuation)),
+             bygroups(Name.Builtin, Whitespace, Punctuation)),
             (words(_googlesql_builtins.operators, prefix=r'\b', suffix=r'\b'), Operator),
 
             # Schema object names
@@ -1061,7 +1081,7 @@ class SqliteConsoleLexer(Lexer):
 
         curcode = ''
         insertions = []
-        for match in line_re.finditer(data):
+        for match in all_lines_re.finditer(data):
             line = match.group()
             prompt_match = sqlite_prompt_re.match(line)
             if prompt_match is not None:
@@ -1080,7 +1100,7 @@ class SqliteConsoleLexer(Lexer):
                     yield (match.start(), Generic.Traceback, line)
                 else:
                     yield (match.start(), Generic.Output, line)
-        if curcode:
+        if curcode or insertions:
             yield from do_insertions(insertions,
                                      sql.get_tokens_unprocessed(curcode))
 

@@ -5,7 +5,7 @@ let n = x as int;
 ---tokens---
 'fn'          Keyword
 ' '           Text.Whitespace
-'isfile'      Name
+'isfile'      Name.Function
 '('           Punctuation
 'p'           Name
 ':'           Operator

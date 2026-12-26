@@ -8,7 +8,7 @@
     :license: BSD, see LICENSE for details.
 """
 
-from pygments.lexer import RegexLexer
+from pygments.lexer import RegexLexer, bygroups
 from pygments.token import String, Number, Name, Keyword, Operator, Text, Comment
 
 __all__ = ['RtsLexer']
@@ -28,12 +28,14 @@ class RtsLexer(RegexLexer):
         'root' : [
             (r"'(\\\\|\\[^\\]|[^'\\])*'", String),
             (r'"', String, 'escapable-string'),
-            (r'(0x[0-9a-fA-F]+|\d+)', Number),
+            (r'0x[0-9a-fA-F]+|\d+', Number),
             (r'\d+\.\d+', Number.Float),
-            (r'\$[a-zA-Z](\w|_)*', Name.Variable),
-            (r'(if|else|for(each)?|in|while|do|break|sub|return|import)', Keyword),
-            (r'[a-zA-Z][\w.]*', Name.Function),
-            (r'[-+*/%=,;(){}<>^.!~|&\[\]\?\:]', Operator),
+            (r'\$[a-zA-Z]\w*', Name.Variable),
+            (r'(sub)(\s+)([a-zA-Z]\w*)', bygroups(Keyword, Text, Name.Function)),
+            (r'(if|else|for(each)?|in|while|do|break|sub|return|import)\b', Keyword),
+            (r'[a-zA-Z][\w.]*(?=\s*\()', Name.Function.Call),
+            (r'[a-zA-Z][\w.]*', Name),
+            (r'[-+*/%=,;(){}<>^.!~|&\[\]\?:]', Operator),
             (r'(>=|<=|==|!=|'
              r'&&|\|\||'
              r'\+=|.=|-=|\*=|/=|%=|<<=|>>=|&=|\|=|\^=|'

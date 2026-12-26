@@ -86,11 +86,11 @@ commands ; Test command syntax parsing
 'd'           Keyword
 ' '           Text.Whitespace
 '^'           Punctuation
-'ROUTINE'     Name.Namespace
+'ROUTINE'     Name.Namespace.Ref
 ','           Punctuation
 'tag'         Name.Label
 '^'           Punctuation
-'routine'     Name.Namespace
+'routine'     Name.Namespace.Ref
 '('           Punctuation
 'arg'         Name.Variable
 ','           Punctuation
@@ -137,7 +137,7 @@ commands ; Test command syntax parsing
 '+'           Operator
 'offset'      Name.Variable
 '^'           Punctuation
-'BANANA'      Name.Namespace
+'BANANA'      Name.Namespace.Ref
 ','           Punctuation
 '@'           Operator
 'tagName'     Name.Variable
@@ -163,7 +163,7 @@ commands ; Test command syntax parsing
 'do'          Keyword
 ' '           Text.Whitespace
 '&'           Punctuation
-'PKG'         Name.Namespace
+'PKG'         Name.Namespace.Ref
 '.'           Punctuation
 'LABEL'       Name.Label
 ','           Punctuation
@@ -174,11 +174,11 @@ commands ; Test command syntax parsing
 ')'           Punctuation
 ','           Punctuation
 '&'           Punctuation
-'PACKAGE'     Name.Namespace
+'PACKAGE'     Name.Namespace.Ref
 '.'           Punctuation
 'tag'         Name.Label
 '^'           Punctuation
-'ROUTINE'     Name.Namespace
+'ROUTINE'     Name.Namespace.Ref
 '('           Punctuation
 '1'           Literal.Number
 ','           Punctuation
@@ -246,7 +246,7 @@ commands ; Test command syntax parsing
 ' '           Text.Whitespace
 'w'           Keyword
 ' '           Text.Whitespace
-'$j'          Name.Function
+'$j'          Name.Function.Call
 '('           Punctuation
 'x'           Name.Variable
 ','           Punctuation
@@ -267,7 +267,7 @@ commands ; Test command syntax parsing
 '+'           Operator
 '1'           Literal.Number
 '^'           Punctuation
-'DONE'        Name.Namespace
+'DONE'        Name.Namespace.Ref
 '\n'          Text
 
 ' '           Text.Whitespace
@@ -310,7 +310,7 @@ commands ; Test command syntax parsing
 '+'           Operator
 '4'           Literal.Number
 '^'           Punctuation
-'ROUTINE'     Name.Namespace
+'ROUTINE'     Name.Namespace.Ref
 ':'           Punctuation
 'foo'         Name.Variable
 ':'           Punctuation
@@ -324,7 +324,7 @@ commands ; Test command syntax parsing
 ' '           Text.Whitespace
 'tag'         Name.Label
 '^'           Punctuation
-'ROU'         Name.Namespace
+'ROU'         Name.Namespace.Ref
 '('           Punctuation
 '1'           Literal.Number
 ','           Punctuation
@@ -718,7 +718,7 @@ commands ; Test command syntax parsing
 ','           Punctuation
 '$K'          Name.Variable.Magic
 '='           Operator
-'$c'          Name.Function
+'$c'          Name.Function.Call
 '('           Punctuation
 '10'          Literal.Number
 ')'           Punctuation

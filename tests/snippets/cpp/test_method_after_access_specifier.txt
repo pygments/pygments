@@ -1,0 +1,73 @@
+---input---
+struct S {
+private:
+    void a();
+protected /* member */ :
+    void b();
+public:
+    void c();
+    void d();
+};
+
+---tokens---
+'struct'      Keyword
+' '           Text.Whitespace
+'S'           Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'private'     Keyword
+':'           Operator
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'void'        Keyword.Type
+' '           Text.Whitespace
+'a'           Name.Function
+'('           Punctuation
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'protected'   Keyword
+' '           Text.Whitespace
+'/* member */' Comment.Multiline
+' '           Text.Whitespace
+':'           Operator
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'void'        Keyword.Type
+' '           Text.Whitespace
+'b'           Name.Function
+'('           Punctuation
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'public'      Keyword
+':'           Operator
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'void'        Keyword.Type
+' '           Text.Whitespace
+'c'           Name.Function
+'('           Punctuation
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'void'        Keyword.Type
+' '           Text.Whitespace
+'d'           Name.Function
+'('           Punctuation
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace

@@ -95,8 +95,8 @@ class YangLexer(RegexLexer):
             (words(DATA_DEF_STMT_KEYWORDS, suffix=suffix_re_pattern), Token.Keyword),
             (words(TYPE_STMT_KEYWORDS, suffix=suffix_re_pattern), Token.Keyword),
             (words(LIST_STMT_KEYWORDS, suffix=suffix_re_pattern), Token.Keyword),
-            (words(TYPES, suffix=suffix_re_pattern), Name.Class),
-            (words(CONSTANTS_KEYWORDS, suffix=suffix_re_pattern), Name.Class),
+            (words(TYPES, suffix=suffix_re_pattern), Token.Keyword.Type),
+            (words(CONSTANTS_KEYWORDS, suffix=suffix_re_pattern), Token.Keyword.Constant),
 
             (r'[^;{}\s\'"]+', Name.Variable),
         ]

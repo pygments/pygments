@@ -52,9 +52,9 @@ class ScdocLexer(RegexLexer):
             # escape
             (r'\\.', Text),
             # underlines
-            (r'(\s)(_[^_]+_)(\W|\n)', bygroups(Text, Generic.Emph, Text)),
+            (r'(\s)(_[^_]+_)(\W)', bygroups(Text, Generic.Emph, Text)),
             # bold
-            (r'(\s)(\*[^*]+\*)(\W|\n)', bygroups(Text, Generic.Strong, Text)),
+            (r'(\s)(\*[^*]+\*)(\W)', bygroups(Text, Generic.Strong, Text)),
             # inline code
             (r'`[^`]+`', String.Backtick),
 
@@ -67,19 +67,16 @@ class ScdocLexer(RegexLexer):
     def analyse_text(text):
         """We checks for bold and underline text with * and _. Also
         every scdoc file must start with a strictly defined first line."""
-        result = 0
-
-        if '*' in text:
-            result += 0.01
-
-        if '_' in text:
-            result += 0.01
-
         # name(section) ["left_footer" ["center_header"]]
         first_line = text.partition('\n')[0]
         scdoc_preamble_pattern = r'^.*\([1-7]\)( "[^"]+"){0,2}$'
 
-        if re.search(scdoc_preamble_pattern, first_line):
-            result += 0.5
+        if not re.search(scdoc_preamble_pattern, first_line):
+            return 0
 
+        result = 0.5
+        if '*' in text:
+            result += 0.01
+        if '_' in text:
+            result += 0.01
         return result

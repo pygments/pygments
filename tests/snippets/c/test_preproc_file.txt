@@ -7,11 +7,11 @@
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<foo>'       Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 '    '        Text.Whitespace
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<foo>'       Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace

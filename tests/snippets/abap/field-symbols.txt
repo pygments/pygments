@@ -1,0 +1,42 @@
+---input---
+cl_demo=>run( ).
+<node>->get_name( ).
+lv_data = <ref>->*.
+WRITE <row>-field.
+
+---tokens---
+'cl_demo'     Name.Variable
+'=>'          Operator
+'run'         Name.Function.Call
+'('           Punctuation
+' '           Text.Whitespace
+')'           Punctuation
+'.'           Punctuation
+'\n'          Text.Whitespace
+
+'<node>'      Name.Variable
+'->'          Operator
+'get_name'    Name.Function.Call
+'('           Punctuation
+' '           Text.Whitespace
+')'           Punctuation
+'.'           Punctuation
+'\n'          Text.Whitespace
+
+'lv_data'     Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'<ref>'       Name.Variable
+'->'          Operator
+'*'           Operator
+'.'           Punctuation
+'\n'          Text.Whitespace
+
+'WRITE'       Keyword
+' '           Text.Whitespace
+'<row>'       Name.Variable
+'-'           Operator
+'field'       Name.Variable
+'.'           Punctuation
+'\n'          Text.Whitespace

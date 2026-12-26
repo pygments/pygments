@@ -5,8 +5,9 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'valid'       Name.Variable
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'valid'       Name.Function
 ' '           Text.Whitespace
 '['           Punctuation
 '#'           Operator

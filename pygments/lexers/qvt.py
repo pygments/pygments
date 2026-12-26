@@ -69,7 +69,7 @@ class QVToLexer(RegexLexer):
              bygroups(Keyword.Word, Text, Name.Class)),
             (r'(exception)(\s+)(\w+)',
              bygroups(Keyword.Word, Text, Name.Exception)),
-            (r'(main)\b', Name.Function),
+            (r'(main)\b', Keyword),
             (r'(mapping|helper|query)(\s+)',
              bygroups(Keyword.Declaration, Text), 'operation'),
             (r'(assert)(\s+)\b', bygroups(Keyword, Text), 'assert'),

@@ -1,6 +1,6 @@
 '; This examples from WikiPedia ' Text
 '<'           Punctuation
-'https://en.wikipedia.org/wiki/Backus%E2%80%93Naur_Form' Name.Class
+'https://en.wikipedia.org/wiki/Backus%E2%80%93Naur_Form' Name.Class.Ref
 '>'           Punctuation
 '.\n\n   '    Text
 '<'           Punctuation
@@ -10,15 +10,15 @@
 '::='         Operator
 ' '           Text
 '<'           Punctuation
-'name-part'   Name.Class
+'name-part'   Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 '<'           Punctuation
-'street-address' Name.Class
+'street-address' Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 '<'           Punctuation
-'zip-part'    Name.Class
+'zip-part'    Name.Class.Ref
 '>'           Punctuation
 '\n\n        ' Text
 '<'           Punctuation
@@ -28,27 +28,27 @@
 '::='         Operator
 ' '           Text
 '<'           Punctuation
-'personal-part' Name.Class
+'personal-part' Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 '<'           Punctuation
-'last-name'   Name.Class
+'last-name'   Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 '<'           Punctuation
-'opt-suffix-part' Name.Class
+'opt-suffix-part' Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 '<'           Punctuation
-'EOL'         Name.Class
+'EOL'         Name.Class.Ref
 '>'           Punctuation
 '\n                      | ' Text
 '<'           Punctuation
-'personal-part' Name.Class
+'personal-part' Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 '<'           Punctuation
-'name-part'   Name.Class
+'name-part'   Name.Class.Ref
 '>'           Punctuation
 '\n\n    '    Text
 '<'           Punctuation
@@ -58,11 +58,11 @@
 '::='         Operator
 ' '           Text
 '<'           Punctuation
-'initial'     Name.Class
+'initial'     Name.Class.Ref
 '>'           Punctuation
 ' "." | '     Text
 '<'           Punctuation
-'first-name'  Name.Class
+'first-name'  Name.Class.Ref
 '>'           Punctuation
 '\n\n   '     Text
 '<'           Punctuation
@@ -72,19 +72,19 @@
 '::='         Operator
 ' '           Text
 '<'           Punctuation
-'house-num'   Name.Class
+'house-num'   Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 '<'           Punctuation
-'street-name' Name.Class
+'street-name' Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 '<'           Punctuation
-'opt-apt-num' Name.Class
+'opt-apt-num' Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 '<'           Punctuation
-'EOL'         Name.Class
+'EOL'         Name.Class.Ref
 '>'           Punctuation
 '\n\n         ' Text
 '<'           Punctuation
@@ -94,19 +94,19 @@
 '::='         Operator
 ' '           Text
 '<'           Punctuation
-'town-name'   Name.Class
+'town-name'   Name.Class.Ref
 '>'           Punctuation
 ' "," '       Text
 '<'           Punctuation
-'state-code'  Name.Class
+'state-code'  Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 '<'           Punctuation
-'ZIP-code'    Name.Class
+'ZIP-code'    Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 '<'           Punctuation
-'EOL'         Name.Class
+'EOL'         Name.Class.Ref
 '>'           Punctuation
 '\n\n  '      Text
 '<'           Punctuation
@@ -116,7 +116,7 @@
 '::='         Operator
 ' "Sr." | "Jr." | ' Text
 '<'           Punctuation
-'roman-numeral' Name.Class
+'roman-numeral' Name.Class.Ref
 '>'           Punctuation
 ' | ""\n      ' Text
 '<'           Punctuation
@@ -126,6 +126,6 @@
 '::='         Operator
 ' '           Text
 '<'           Punctuation
-'apt-num'     Name.Class
+'apt-num'     Name.Class.Ref
 '>'           Punctuation
 ' | ""\n'     Text

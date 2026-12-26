@@ -28,8 +28,8 @@ def test_func_identifier(lexer_func, text):
 '_internal_value(', 'get_pubkeys&signatures(',
 'dict::udict_set_builder(', '2+2=2*2(', '-alsovalidname(', '{hehehe}('))
 def test_func_function(lexer_func, text):
-    """Test text that should be tokenized as identifier."""
-    assert list(lexer_func.get_tokens(text))[0] == (Name.Function, text[:-1])
+    """An identifier before a parenthesis can be a definition or a call."""
+    assert list(lexer_func.get_tokens(text))[0] == (Name, text[:-1])
 
 
 @pytest.mark.parametrize('text', ('0x0f', '0x1_2', '123', '0b10', '0xffff_fff', '1'))

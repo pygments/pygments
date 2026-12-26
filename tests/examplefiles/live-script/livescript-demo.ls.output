@@ -2,7 +2,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'->'          Name.Function
+'->'          Operator
 ' '           Text.Whitespace
 '['           Punctuation
 '1'           Literal.Number.Integer
@@ -19,7 +19,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'-->'         Name.Function
+'-->'         Operator
 ' '           Text.Whitespace
 '['           Punctuation
 '2'           Literal.Number.Integer
@@ -36,7 +36,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'~~>'         Name.Function
+'~~>'         Operator
 ' '           Text.Whitespace
 '10_'         Literal.Number.Integer
 '000_'        Literal.Number.Integer
@@ -59,13 +59,32 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'(a) ->'      Name.Function
+'('           Punctuation
+'a'           Name.Other
+')'           Punctuation
 ' '           Text.Whitespace
-'(b) ~>'      Name.Function
+'->'          Operator
 ' '           Text.Whitespace
-'(c) -->'     Name.Function
+'('           Punctuation
+'b'           Name.Other
+')'           Punctuation
 ' '           Text.Whitespace
-'(d, e) ~~>'  Name.Function
+'~>'          Operator
+' '           Text.Whitespace
+'('           Punctuation
+'c'           Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'-->'         Operator
+' '           Text.Whitespace
+'('           Punctuation
+'d'           Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'e'           Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'~~>'         Operator
 ' '           Text.Whitespace
 '<[list of words]>' Literal.String
 '\n'          Text.Whitespace
@@ -74,7 +93,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'->'          Name.Function
+'->'          Operator
 '\n  '        Text.Whitespace
 'a'           Name.Other
 ' '           Text.Whitespace
@@ -113,7 +132,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'->'          Name.Function
+'->'          Operator
 '\n  '        Text.Whitespace
 '/'           Operator
 'regexp1'     Name.Other
@@ -213,15 +232,19 @@
 ' '           Text.Whitespace
 'Anc-est-or'  Name.Other
 '\n  '        Text.Whitespace
-'(args) ->'   Name.Function
+'('           Punctuation
+'args'        Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
-'<-'          Name.Function
+'<-'          Operator
 ' '           Text.Whitespace
 '# Comment'   Comment.Single
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'<~'          Name.Function
+'<~'          Operator
 ' '           Text.Whitespace
 '/* Comment */' Comment.Multiline
 '\n    '      Text.Whitespace
@@ -300,9 +323,24 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'(from, to, callback) -->' Name.Function
+'('           Punctuation
+'from'        Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'to'          Keyword
+','           Punctuation
+' '           Text.Whitespace
+'callback'    Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'-->'         Operator
 '\n  '        Text.Whitespace
-'error, data <-' Name.Function
+'error'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'data'        Name.Other
+' '           Text.Whitespace
+'<-'          Operator
 ' '           Text.Whitespace
 'read'        Name.Other
 ' '           Text.Whitespace
@@ -319,7 +357,9 @@
 'error'       Name.Other
 '?'           Operator
 '\n  '        Text.Whitespace
-'error <~'    Name.Function
+'error'       Name.Other
+' '           Text.Whitespace
+'<~'          Operator
 ' '           Text.Whitespace
 'write'       Name.Other
 ' '           Text.Whitespace

@@ -173,7 +173,7 @@ class HaxeLexer(ExtendedRegexLexer):
 
         'preproc-expr': [
             (r'\s+', Whitespace),
-            (r'\!', Comment.Preproc),
+            (r'!', Comment.Preproc),
             (r'\(', Comment.Preproc, ('#pop', 'preproc-parenthesis')),
 
             (ident, Comment.Preproc, '#pop'),
@@ -209,7 +209,7 @@ class HaxeLexer(ExtendedRegexLexer):
         # same as 'preproc-expr' but able to chain 'preproc-expr-chain'
         'preproc-expr-in-parenthesis': [
             (r'\s+', Whitespace),
-            (r'\!', Comment.Preproc),
+            (r'!', Comment.Preproc),
             (r'\(', Comment.Preproc,
              ('#pop', 'preproc-expr-chain', 'preproc-parenthesis')),
 
@@ -252,7 +252,7 @@ class HaxeLexer(ExtendedRegexLexer):
 
         'abstract-relation': [
             include('spaces'),
-            (r'(?:to|from)', Keyword.Declaration, 'type'),
+            (r'to|from', Keyword.Declaration, 'type'),
             (r',', Punctuation),
             default('#pop'),
         ],
@@ -427,7 +427,7 @@ class HaxeLexer(ExtendedRegexLexer):
             include('spaces'),
             (r'@', Name.Decorator, ('#pop', 'optional-expr', 'meta-body',
                                     'meta-ident', 'meta-colon')),
-            (r'(?:\+\+|\-\-|~(?!/)|!|\-)', Operator),
+            (r'\+\+|\-\-|~(?!/)|!|\-', Operator),
             (r'\(', Punctuation, ('#pop', 'expr-chain', 'parenthesis')),
             (r'(?:static|public|private|override|dynamic|inline)\b',
              Keyword.Declaration),
@@ -476,7 +476,7 @@ class HaxeLexer(ExtendedRegexLexer):
 
         'expr-chain': [
             include('spaces'),
-            (r'(?:\+\+|\-\-)', Operator),
+            (r'\+\+|\-\-', Operator),
             (binop, Operator, ('#pop', 'expr')),
             (r'(?:in)\b', Keyword, ('#pop', 'expr')),
             (r'\?', Operator, ('#pop', 'expr', 'ternary', 'expr')),

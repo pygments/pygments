@@ -96,6 +96,9 @@ arialabel=
 File:Example.jpg
 File:Example.jpg
 </gallery>
+<graph>
+digraph Graph { [[a]] -> ''b'' }
+</graph>
 <gallery mode=packed heights=150px style="text-align:left">
 a|1
 Detroit Publishing Co. - A Yeoman of the Guard (N.B. actually a Yeoman Warder), full restoration.jpg|A Yeoman Warder, from a Victorian-era [[photochrom]]
@@ -806,6 +809,16 @@ e f g a|b c' d' e'|f' g' a' b'|]
 '\n'          Text
 
 '<'           Punctuation
+'graph'       Name.Tag
+'>'           Punctuation
+"\ndigraph Graph { [[a]] -> ''b'' }\n" Text
+
+'</'          Punctuation
+'graph'       Name.Tag
+'>'           Punctuation
+'\n'          Text
+
+'<'           Punctuation
 'gallery'     Name.Tag
 ' '           Text.Whitespace
 'mode'        Name.Attribute
@@ -1208,7 +1221,7 @@ e f g a|b c' d' e'|f' g' a' b'|]
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<iostream>'  Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 'int'         Keyword.Type
 ' '           Text.Whitespace
@@ -1230,7 +1243,7 @@ e f g a|b c' d' e'|f' g' a' b'|]
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'cout'        Name
@@ -1271,7 +1284,7 @@ e f g a|b c' d' e'|f' g' a' b'|]
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<iostream>'  Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 'int'         Keyword.Type
 ' '           Text.Whitespace
@@ -1293,7 +1306,7 @@ e f g a|b c' d' e'|f' g' a' b'|]
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'cout'        Name
@@ -1349,7 +1362,7 @@ e f g a|b c' d' e'|f' g' a' b'|]
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<iostream>'  Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '</'          Punctuation
 'syntaxhighlight' Name.Tag
@@ -1387,7 +1400,7 @@ e f g a|b c' d' e'|f' g' a' b'|]
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<iostream>'  Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '</'          Punctuation
 'syntaxhighlight' Name.Tag
@@ -1434,7 +1447,7 @@ e f g a|b c' d' e'|f' g' a' b'|]
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<iostream>'  Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '</'          Punctuation
 'syntaxhighlight' Name.Tag

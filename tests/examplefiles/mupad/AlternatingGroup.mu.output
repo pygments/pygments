@@ -13,7 +13,7 @@
 
 'domain'      Keyword
 ' '           Text.Whitespace
-'Dom::AlternatingGroup' Name.Function
+'Dom::AlternatingGroup' Name.Function.Call
 '('           Punctuation
 'n'           Name.Variable
 ':'           Operator
@@ -23,7 +23,7 @@
 '\n    '      Text.Whitespace
 'inherits'    Keyword
 ' '           Text.Whitespace
-'Dom::PermutationGroup' Name.Function
+'Dom::PermutationGroup' Name.Function.Call
 '('           Punctuation
 'n'           Name.Variable
 ','           Operator
@@ -51,7 +51,7 @@
 ':'           Operator
 '='           Operator
 ' '           Text.Whitespace
-'fact'        Name.Function
+'fact'        Name.Function.Call
 '('           Punctuation
 'n'           Name.Variable
 ')'           Punctuation
@@ -228,7 +228,7 @@
 'begin'       Keyword
 '\n\t'        Text.Whitespace
 '['           Punctuation
-'new'         Name.Function
+'new'         Name.Function.Call
 '('           Punctuation
 'dom'         Name.Builtin.Pseudo
 ','           Operator
@@ -241,9 +241,9 @@
 ' '           Text.Whitespace
 'in'          Operator.Word
 ' '           Text.Whitespace
-'select'      Name.Function
+'select'      Name.Function.Call
 '('           Punctuation
-'combinat::permutations' Name.Function
+'combinat::permutations' Name.Function.Call
 '('           Punctuation
 'n'           Name.Variable
 ')'           Punctuation
@@ -252,9 +252,9 @@
 'p'           Name.Variable
 '-'           Operator
 '>'           Operator
-'bool'        Name.Function
+'bool'        Name.Function.Call
 '('           Punctuation
-'combinat::permutations::sign' Name.Function
+'combinat::permutations::sign' Name.Function.Call
 '('           Punctuation
 'p'           Name.Variable
 ')'           Punctuation
@@ -300,7 +300,7 @@
 '\n    '      Text.Whitespace
 'begin'       Keyword
 '\n\t'        Text.Whitespace
-'userinfo'    Name.Function
+'userinfo'    Name.Function.Call
 '('           Punctuation
 '3'           Literal.Number
 ','           Operator
@@ -312,7 +312,7 @@
 't'           Name.Variable
 ':'           Operator
 '='           Operator
-'table'       Name.Function
+'table'       Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Operator
@@ -322,7 +322,7 @@
 ':'           Operator
 '='           Operator
 ' '           Text.Whitespace
-'combinat::partitions::generator' Name.Function
+'combinat::partitions::generator' Name.Function.Call
 '('           Punctuation
 'n'           Name.Variable
 ')'           Punctuation
@@ -334,7 +334,7 @@
 'p'           Name.Variable
 ':'           Operator
 '='           Operator
-'gen'         Name.Function
+'gen'         Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -346,7 +346,7 @@
 ' '           Text.Whitespace
 'do'          Keyword
 '\n\t    '    Text.Whitespace
-'userinfo'    Name.Function
+'userinfo'    Name.Function.Call
 '('           Punctuation
 '5'           Literal.Number
 ','           Operator
@@ -362,7 +362,7 @@
 '('           Punctuation
 'n'           Name.Variable
 '-'           Operator
-'nops'        Name.Function
+'nops'        Name.Function.Call
 '('           Punctuation
 'p'           Name.Variable
 ')'           Punctuation
@@ -382,7 +382,7 @@
 '\n                ' Text.Whitespace
 't'           Name.Variable
 '['           Punctuation
-'combinat::partitions::toExp' Name.Function
+'combinat::partitions::toExp' Name.Function.Call
 '('           Punctuation
 'p'           Name.Variable
 ','           Operator
@@ -393,7 +393,7 @@
 ':'           Operator
 '='           Operator
 ' '           Text.Whitespace
-'combinat::partitions::conjugacyClassSize' Name.Function
+'combinat::partitions::conjugacyClassSize' Name.Function.Call
 '('           Punctuation
 'p'           Name.Variable
 ')'           Punctuation
@@ -416,7 +416,7 @@
 '\n    '      Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
-'testargs'    Name.Function
+'testargs'    Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -424,7 +424,7 @@
 '\n\t'        Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
-'args'        Name.Function
+'args'        Name.Function.Call
 '('           Punctuation
 '0'           Literal.Number
 ')'           Punctuation
@@ -436,7 +436,7 @@
 ' '           Text.Whitespace
 'then'        Keyword
 ' '           Text.Whitespace
-'error'       Name.Function
+'error'       Name.Function.Call
 '('           Punctuation
 '"wrong no of args"' Literal.String
 ')'           Punctuation
@@ -449,7 +449,7 @@
 ' '           Text.Whitespace
 'not'         Operator.Word
 ' '           Text.Whitespace
-'testtype'    Name.Function
+'testtype'    Name.Function.Call
 '('           Punctuation
 'n'           Name.Variable
 ','           Operator
@@ -458,7 +458,7 @@
 ' '           Text.Whitespace
 'then'        Keyword
 '\n\t    '    Text.Whitespace
-'error'       Name.Function
+'error'       Name.Function.Call
 '('           Punctuation
 '"argument must be integer"' Literal.String
 ')'           Punctuation
@@ -476,7 +476,7 @@
 ' '           Text.Whitespace
 'then'        Keyword
 '\n\t    '    Text.Whitespace
-'error'       Name.Function
+'error'       Name.Function.Call
 '('           Punctuation
 '"argument must be positive"' Literal.String
 ')'           Punctuation

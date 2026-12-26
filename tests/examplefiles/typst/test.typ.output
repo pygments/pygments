@@ -5,7 +5,7 @@
 ' '           Text.Whitespace
 'set'         Keyword.Declaration
 ' '           Text.Whitespace
-'text'        Name.Function
+'text'        Name.Function.Call
 '('           Punctuation
 'navy'        Name.Variable
 ')'           Punctuation
@@ -18,7 +18,7 @@
 ' '           Text.Whitespace
 'set'         Keyword.Declaration
 ' '           Text.Whitespace
-'block'       Name.Function
+'block'       Name.Function.Call
 '('           Punctuation
 'below'       Name.Variable
 ':'           Punctuation
@@ -30,7 +30,7 @@
 
 '#set'        Keyword.Declaration
 ' '           Text.Whitespace
-'text'        Name.Function
+'text'        Name.Function.Call
 '('           Punctuation
 'font'        Name.Variable
 ':'           Punctuation
@@ -53,7 +53,7 @@
 
 '#set'        Keyword.Declaration
 ' '           Text.Whitespace
-'page'        Name.Function
+'page'        Name.Function.Call
 '('           Punctuation
 'margin'      Name.Variable
 ':'           Punctuation
@@ -93,7 +93,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'grid'        Name.Function
+'grid'        Name.Function.Call
 '('           Punctuation
 '\n      '    Text.Whitespace
 'columns'     Name.Variable
@@ -109,7 +109,7 @@
 ')'           Punctuation
 ','           Punctuation
 '\n      '    Text.Whitespace
-'text'        Name.Function
+'text'        Name.Function.Call
 '('           Punctuation
 'darkgrey'    Name.Variable
 ')'           Punctuation
@@ -118,7 +118,7 @@
 ']'           Punctuation
 ','           Punctuation
 '\n      '    Text.Whitespace
-'h'           Name.Function
+'h'           Name.Function.Call
 '('           Punctuation
 '1'           Literal.Number
 'fr'          Keyword.Reserved
@@ -136,13 +136,13 @@
 '== Title'    Generic.Heading
 '\n'          Text.Whitespace
 
-'#link'       Name.Function
+'#link'       Name.Function.Call
 '('           Punctuation
 '"mailto:spam@example.com"' Literal.String.Double
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'#text'       Name.Function
+'#text'       Name.Function.Call
 '('           Punctuation
 'darkgrey'    Name.Variable
 ')'           Punctuation
@@ -152,7 +152,7 @@
 ' '           Text.Whitespace
 ']'           Punctuation
 ' '           Text.Whitespace
-'#link'       Name.Function
+'#link'       Name.Function.Call
 '('           Punctuation
 '"https://example.com"' Literal.String.Double
 ')'           Punctuation
@@ -163,7 +163,7 @@
 ']'           Punctuation
 '\n'          Text.Whitespace
 
-'#line'       Name.Function
+'#line'       Name.Function.Call
 '('           Punctuation
 'length'      Name.Variable
 ':'           Punctuation
@@ -180,7 +180,7 @@
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'#section'    Name.Function
+'#section'    Name.Function.Call
 '('           Punctuation
 '['           Punctuation
 'another'     Text
@@ -201,7 +201,7 @@
 ' '           Text.Whitespace
 'bob'         Text
 ' '           Text.Whitespace
-'#section_date' Name.Function
+'#section_date' Name.Function.Call
 '('           Punctuation
 '['           Punctuation
 '2022'        Text

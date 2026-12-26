@@ -1,0 +1,26 @@
+---input---
+recvfile x
+setserialdelaychar 5
+setserialdelayline 5
+setspeed 9600
+
+---tokens---
+'recvfile'    Keyword
+' '           Text.Whitespace
+'x'           Name.Variable
+'\n'          Text.Whitespace
+
+'setserialdelaychar' Keyword
+' '           Text.Whitespace
+'5'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'setserialdelayline' Keyword
+' '           Text.Whitespace
+'5'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'setspeed'    Keyword
+' '           Text.Whitespace
+'9600'        Literal.Number.Integer
+'\n'          Text.Whitespace

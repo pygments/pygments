@@ -75,6 +75,26 @@ jobs:
           exit 1
         fi
 
+  check-firstchars:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v6
+    - uses: actions/setup-python@v6
+      with:
+        python-version: "3.x"
+    - name: Install tox
+      run: pip install -r requirements.txt
+    - name: Regenerate the first characters of the lexer patterns
+      run: tox -e firstchars
+    - name: Fail if the first characters changed
+      run: |
+        if [ -n "$(git status --porcelain pygments/lexers/_firstchars)" ]; then
+          git status --short pygments/lexers/_firstchars
+          echo 'Please run "tox -e firstchars" and add the changes to a commit.'
+          exit 1
+        fi
+
   lint:
     runs-on: ubuntu-latest
     steps:

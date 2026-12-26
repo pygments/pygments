@@ -10,7 +10,7 @@
 
 from pygments.style import Style
 from pygments.token import Keyword, Name, Comment, String, Error, \
-    Number, Operator
+    Number, Operator, Generic
 
 
 __all__ = ['AbapStyle']
@@ -27,6 +27,9 @@ class AbapStyle(Style):
         Name:                   '#000',
         Number:                 '#3af',
         String:                 '#5a2',
+
+        Generic.Heading:        'bold #00f',
+        Generic.Subheading:     'bold',
 
         Error:                  '#F00',
     }

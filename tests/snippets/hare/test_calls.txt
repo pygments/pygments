@@ -1,0 +1,57 @@
+---input---
+export fn isfile(p: str) bool = true;
+export fn main() void = { fs::isfile("path"); isfile("path"); };
+
+---tokens---
+'export'      Keyword
+' '           Text.Whitespace
+'fn'          Keyword
+' '           Text.Whitespace
+'isfile'      Name.Function
+'('           Punctuation
+'p'           Name
+':'           Operator
+' '           Text.Whitespace
+'str'         Name
+')'           Punctuation
+' '           Text.Whitespace
+'bool'        Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'true'        Name.Builtin
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'export'      Keyword
+' '           Text.Whitespace
+'fn'          Keyword
+' '           Text.Whitespace
+'main'        Name.Function
+'()'          Punctuation
+' '           Text.Whitespace
+'void'        Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'fs'          Name
+':'           Operator
+':'           Operator
+'isfile'      Name.Function.Call
+'('           Punctuation
+'"'           Literal.String
+'path'        Literal.String
+'"'           Literal.String
+');'          Punctuation
+' '           Text.Whitespace
+'isfile'      Name.Function.Call
+'('           Punctuation
+'"'           Literal.String
+'path'        Literal.String
+'"'           Literal.String
+');'          Punctuation
+' '           Text.Whitespace
+'};'          Punctuation
+'\n'          Text.Whitespace

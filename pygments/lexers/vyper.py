@@ -45,13 +45,15 @@ class VyperLexer(RegexLexer):
              bygroups(Keyword, Whitespace, Name.Function)),
 
             # Event and Struct
-            (r'(event|struct|interface|log)(\s+)([a-zA-Z_][a-zA-Z0-9_]*)',
+            (r'(event|struct|interface)(\s+)([a-zA-Z_][a-zA-Z0-9_]*)',
              bygroups(Keyword, Whitespace, Name.Class)),
+            (r'(log)(\s+)([a-zA-Z_][a-zA-Z0-9_]*)',
+             bygroups(Keyword, Whitespace, Name.Class.Ref)),
 
             # Imports
             (r'(from)(\s+)(vyper\.\w+)(\s+)(import)(\s+)(\w+)',
              bygroups(Keyword, Whitespace, Name.Namespace, Whitespace,
-                      Keyword, Whitespace, Name.Class)),
+                      Keyword, Whitespace, Name.Class.Ref)),
 
             # Numeric Literals
             (r'\b0x[0-9a-fA-F]+\b', Number.Hex),
@@ -102,14 +104,14 @@ class VyperLexer(RegexLexer):
                       Keyword.Type, Punctuation)),
 
             # Operators and Punctuation
-            (r'(\+|\-|\*|\/|<=?|>=?|==|!=|=|\||&|%)', Operator),
+            (r'\+|\-|\*|/|<=?|>=?|==|!=|=|\||&|%', Operator),
             (r'[.,:;()\[\]{}]', Punctuation),
 
             # Other variable names and types
             (r'@[\w.]+', Name.Decorator),
             (r'__\w+__', Name.Magic),  # Matches double underscores followed by word characters
             (r'EMPTY_BYTES32', Name.Constant),
-            (r'\bERC20\b', Name.Class),
+            (r'\bERC20\b', Name.Class.Ref),
             (r'\bself\b', Name.Attribute),
 
             (r'Bytes\[\d+\]', Keyword.Type),

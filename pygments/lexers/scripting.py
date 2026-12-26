@@ -88,6 +88,8 @@ class LuaLexer(RegexLexer):
 
             # multiline strings
             (r'(?s)\[(=*)\[.*?\]\1\]', String),
+            # a long string without its end goes to the end of the text
+            (r'(?s)\[=*\[.*', String),
 
             (r'::', Punctuation, 'label'),
             (r'\.{3}', Punctuation),
@@ -106,9 +108,9 @@ class LuaLexer(RegexLexer):
             (r'function\b', Keyword.Reserved, 'funcname'),
 
             (words(all_lua_builtins(), suffix=r'\b'), Name.Builtin),
-            (fr'[A-Za-z_]\w*(?={_s_la}*\()', Name.Function),
+            (fr'[A-Za-z_]\w*(?={_s_la}*\()', Name.Function.Call),
             (fr'[A-Za-z_]\w*(?={_s_la}*[.:])', Name.Variable, 'varname'),
-            (fr'[A-Za-z_]\w*(?={_s_la}*<.+?>)', Name.Variable, 'varname'),
+            (fr'[A-Za-z_]\w*(?={_s_la}*<[^<>\n]+>)', Name.Variable, 'varname'),
             (r'[A-Za-z_]\w*', Name.Variable),
 
             ("'", String.Single, combined('stringescape', 'sqs')),
@@ -121,14 +123,14 @@ class LuaLexer(RegexLexer):
             (r'[.:]', Punctuation),
             (r'<', Punctuation, 'attribute'),
             (rf'{_name}(?={_s_la}*[.:])', Name.Property),
-            (rf'{_name}(?={_s_la}*\()', Name.Function, '#pop'),
+            (rf'{_name}(?={_s_la}*\()', Name.Function.Call, '#pop'),
             (_name, Name.Property, '#pop'),
         ],
 
         'funcname': [
             include('ws'),
             (r'[.:]', Punctuation),
-            (rf'{_name}(?={_s_la}*[.:])', Name.Class),
+            (rf'{_name}(?={_s_la}*[.:])', Name.Variable),
             (_name, Name.Function, '#pop'),
             # inline function
             (r'\(', Punctuation, '#pop'),
@@ -206,7 +208,7 @@ def _luau_make_expression(should_pop, _s, _s_la):
 
         (r'\[(=*)\[[.\n]*?\]\1\]', String, '#pop'),
 
-        (r'(\.)([a-zA-Z_]\w*)(?=%s*[({"\'])', bygroups(Punctuation, Name.Function), '#pop'),
+        (r'(\.)([a-zA-Z_]\w*)(?=%s*[({"\'])', bygroups(Punctuation, Name.Function.Call), '#pop'),
         (r'(\.)([a-zA-Z_]\w*)', bygroups(Punctuation, Name.Variable), '#pop'),
 
         (rf'[a-zA-Z_]\w*(?:\.[a-zA-Z_]\w*)*(?={_s_la}*[({{"\'])', Name.Other, '#pop'),
@@ -257,7 +259,11 @@ class LuauLexer(RegexLexer):
 
     _comment_multiline = r'(?:--\[(?P<level>=*)\[[\w\W]*?\](?P=level)\])'
     _comment_single = r'(?:--.*$)'
-    _s = r'(?:{}|{}|{})'.format(_comment_multiline, _comment_single, r'\s+')
+    # Whitespace and comments, for use under a quantifier: a block comment ends
+    # at its first closing bracket and a line comment cannot start a block
+    # comment, so the text can only be split into these pieces in one way.
+    _s = (r'(?:\s|--\[(?P<level>=*)\[(?:(?!\](?P=level)\])[\w\W])*\](?P=level)\]'
+          r'|--(?!\[=*\[)[^\n]*(?![^\n]))')
     # Lookahead-safe version — avoids catastrophic backtracking from
     # [\w\W]*? inside _comment_multiline when combined with * quantifier.
     _s_la = r'\s'
@@ -283,7 +289,7 @@ class LuauLexer(RegexLexer):
             (rf'type\b(?={_s}+[a-zA-Z_])', Keyword.Reserved, 'type_declaration'),
             (rf'export\b(?={_s}+[a-zA-Z_])', Keyword.Reserved),
 
-            (r'(?:\.\.|//|[+\-*\/%^<>=])=?', Operator, 'expression'),
+            (r'(?:\.\.|//|[+\-*/%^<>=])=?', Operator, 'expression'),
             (r'~=', Operator, 'expression'),
 
             (words((
@@ -398,7 +404,7 @@ class LuauLexer(RegexLexer):
             include('ws'),
 
             (r'[.:]', Punctuation),
-            (rf'[a-zA-Z_]\w*(?={_s_la}*[.:])', Name.Class),
+            (rf'[a-zA-Z_]\w*(?={_s_la}*[.:])', Name.Variable),
             (r'[a-zA-Z_]\w*', Name.Function),
 
             (r'<', Punctuation, 'closing_gt_type'),
@@ -421,7 +427,7 @@ class LuauLexer(RegexLexer):
 
             (r'typeof\(', Name.Builtin, ('closing_parenthesis_base',
                                          'expression')),
-            (r'[a-zA-Z_]\w*', Name.Class),
+            (r'[a-zA-Z_]\w*', Name.Class.Ref),
         ],
         'type_start': [
             include('ws'),
@@ -435,7 +441,7 @@ class LuauLexer(RegexLexer):
 
             (r'typeof\(', Name.Builtin, ('#pop', 'closing_parenthesis_base',
                                          'expression')),
-            (r'[a-zA-Z_]\w*', Name.Class, '#pop'),
+            (r'[a-zA-Z_]\w*', Name.Class.Ref, '#pop'),
         ],
         'type_end': [
             include('ws'),
@@ -506,7 +512,7 @@ class LuauLexer(RegexLexer):
                         if token is Name:
                             yield new_index, Name.Variable, substring
                             continue
-                        yield new_index, Name.Function, substring
+                        yield new_index, Name.Function.Call, substring
                         continue
                     yield new_index, Name.Variable, substring
                     new_index += len(substring)
@@ -542,12 +548,16 @@ class MoonScriptLexer(LuaLexer):
             (r'\n', Whitespace),
             (r'[^\S\n]+', Text),
             (r'(?s)\[(=*)\[.*?\]\1\]', String),
-            (r'(->|=>)', Name.Function),
+            # a long string without its end goes to the end of the text
+            (r'(?s)\[=*\[.*', String),
+            (r'(->|=>)', Operator),
             (r':[a-zA-Z_]\w*', Name.Variable),
             (r'(==|!=|~=|<=|>=|\.\.\.|\.\.|[=+\-*/%^<>#!.\\:])', Operator),
             (r'[;,]', Punctuation),
             (r'[\[\]{}()]', Keyword.Type),
             (r'[a-zA-Z_]\w*:', Name.Variable),
+            (r'\b(class)([^\S\n]+)([A-Z]\w*)',
+             bygroups(Keyword, Text, Name.Class)),
             (words((
                 'class', 'extends', 'if', 'then', 'super', 'do', 'with',
                 'import', 'export', 'while', 'elseif', 'return', 'for', 'in',
@@ -558,7 +568,7 @@ class MoonScriptLexer(LuaLexer):
             (r'(and|or|not)\b', Operator.Word),
             (r'(self)\b', Name.Builtin.Pseudo),
             (r'@@?([a-zA-Z_]\w*)?', Name.Variable.Class),
-            (r'[A-Z]\w*', Name.Class),  # proper name
+            (r'[A-Z]\w*', Name.Class.Ref),  # proper name
             (words(all_lua_builtins(), suffix=r"\b"), Name.Builtin),
             (r'[A-Za-z_]\w*', Name),
             ("'", String.Single, combined('stringescape', 'sqs')),
@@ -617,7 +627,7 @@ class ChaiscriptLexer(RegexLexer):
             (r'\s+', Text),
             (r'//.*?\n', Comment.Single),
             (r'/\*.*?\*/', Comment.Multiline),
-            (r'^\#.*?\n', Comment.Single)
+            (r'^#.*?\n', Comment.Single)
         ],
         'slashstartsregex': [
             include('commentsandwhitespace'),
@@ -680,7 +690,6 @@ class LSLLexer(RegexLexer):
 
     lsl_keywords = r'\b(?:do|else|for|if|jump|return|while)\b'
     lsl_types = r'\b(?:float|integer|key|list|quaternion|rotation|string|vector)\b'
-    lsl_states = r'\b(?:(?:state)\s+\w+|default)\b'
     lsl_events = r'\b(?:state_(?:entry|exit)|touch(?:_(?:start|end))?|(?:land_)?collision(?:_(?:start|end))?|timer|listen|(?:no_)?sensor|control|(?:not_)?at_(?:rot_)?target|money|email|run_time_permissions|changed|attach|dataserver|moving_(?:start|end)|link_message|(?:on|object)_rez|remote_data|http_re(?:sponse|quest)|path_update|transaction_result)\b'
     lsl_functions_builtin = r'\b(?:ll(?:ReturnObjectsBy(?:ID|Owner)|Json(?:2List|[GS]etValue|ValueType)|Sin|Cos|Tan|Atan2|Sqrt|Pow|Abs|Fabs|Frand|Floor|Ceil|Round|Vec(?:Mag|Norm|Dist)|Rot(?:Between|2(?:Euler|Fwd|Left|Up))|(?:Euler|Axes)2Rot|Whisper|(?:Region|Owner)?Say|Shout|Listen(?:Control|Remove)?|Sensor(?:Repeat|Remove)?|Detected(?:Name|Key|Owner|Type|Pos|Vel|Grab|Rot|Group|LinkNumber)|Die|Ground|Wind|(?:[GS]et)(?:AnimationOverride|MemoryLimit|PrimMediaParams|ParcelMusicURL|Object(?:Desc|Name)|PhysicsMaterial|Status|Scale|Color|Alpha|Texture|Pos|Rot|Force|Torque)|ResetAnimationOverride|(?:Scale|Offset|Rotate)Texture|(?:Rot)?Target(?:Remove)?|(?:Stop)?MoveToTarget|Apply(?:Rotational)?Impulse|Set(?:KeyframedMotion|ContentType|RegionPos|(?:Angular)?Velocity|Buoyancy|HoverHeight|ForceAndTorque|TimerEvent|ScriptState|Damage|TextureAnim|Sound(?:Queueing|Radius)|Vehicle(?:Type|(?:Float|Vector|Rotation)Param)|(?:Touch|Sit)?Text|Camera(?:Eye|At)Offset|PrimitiveParams|ClickAction|Link(?:Alpha|Color|PrimitiveParams(?:Fast)?|Texture(?:Anim)?|Camera|Media)|RemoteScriptAccessPin|PayPrice|LocalRot)|ScaleByFactor|Get(?:(?:Max|Min)ScaleFactor|ClosestNavPoint|StaticPath|SimStats|Env|PrimitiveParams|Link(?:PrimitiveParams|Number(?:OfSides)?|Key|Name|Media)|HTTPHeader|FreeURLs|Object(?:Details|PermMask|PrimCount)|Parcel(?:MaxPrims|Details|Prim(?:Count|Owners))|Attached|(?:SPMax|Free|Used)Memory|Region(?:Name|TimeDilation|FPS|Corner|AgentCount)|Root(?:Position|Rotation)|UnixTime|(?:Parcel|Region)Flags|(?:Wall|GMT)clock|SimulatorHostname|BoundingBox|GeometricCenter|Creator|NumberOf(?:Prims|NotecardLines|Sides)|Animation(?:List)?|(?:Camera|Local)(?:Pos|Rot)|Vel|Accel|Omega|Time(?:stamp|OfDay)|(?:Object|CenterOf)?Mass|MassMKS|Energy|Owner|(?:Owner)?Key|SunDirection|Texture(?:Offset|Scale|Rot)|Inventory(?:Number|Name|Key|Type|Creator|PermMask)|Permissions(?:Key)?|StartParameter|List(?:Length|EntryType)|Date|Agent(?:Size|Info|Language|List)|LandOwnerAt|NotecardLine|Script(?:Name|State))|(?:Get|Reset|GetAndReset)Time|PlaySound(?:Slave)?|LoopSound(?:Master|Slave)?|(?:Trigger|Stop|Preload)Sound|(?:(?:Get|Delete)Sub|Insert)String|To(?:Upper|Lower)|Give(?:InventoryList|Money)|RezObject|(?:Stop)?LookAt|Sleep|CollisionFilter|(?:Take|Release)Controls|DetachFromAvatar|AttachToAvatar(?:Temp)?|InstantMessage|(?:GetNext)?Email|StopHover|MinEventDelay|RotLookAt|String(?:Length|Trim)|(?:Start|Stop)Animation|TargetOmega|RequestPermissions|(?:Create|Break)Link|BreakAllLinks|(?:Give|Remove)Inventory|Water|PassTouches|Request(?:Agent|Inventory)Data|TeleportAgent(?:Home|GlobalCoords)?|ModifyLand|CollisionSound|ResetScript|MessageLinked|PushObject|PassCollisions|AxisAngle2Rot|Rot2(?:Axis|Angle)|A(?:cos|sin)|AngleBetween|AllowInventoryDrop|SubStringIndex|List2(?:CSV|Integer|Json|Float|String|Key|Vector|Rot|List(?:Strided)?)|DeleteSubList|List(?:Statistics|Sort|Randomize|(?:Insert|Find|Replace)List)|EdgeOfWorld|AdjustSoundVolume|Key2Name|TriggerSoundLimited|EjectFromLand|(?:CSV|ParseString)2List|OverMyLand|SameGroup|UnSit|Ground(?:Slope|Normal|Contour)|GroundRepel|(?:Set|Remove)VehicleFlags|(?:AvatarOn)?(?:Link)?SitTarget|Script(?:Danger|Profiler)|Dialog|VolumeDetect|ResetOtherScript|RemoteLoadScriptPin|(?:Open|Close)RemoteDataChannel|SendRemoteData|RemoteDataReply|(?:Integer|String)ToBase64|XorBase64|Log(?:10)?|Base64To(?:String|Integer)|ParseStringKeepNulls|RezAtRoot|RequestSimulatorData|ForceMouselook|(?:Load|Release|(?:E|Une)scape)URL|ParcelMedia(?:CommandList|Query)|ModPow|MapDestination|(?:RemoveFrom|AddTo|Reset)Land(?:Pass|Ban)List|(?:Set|Clear)CameraParams|HTTP(?:Request|Response)|TextBox|DetectedTouch(?:UV|Face|Pos|(?:N|Bin)ormal|ST)|(?:MD5|SHA1|DumpList2)String|Request(?:Secure)?URL|Clear(?:Prim|Link)Media|(?:Link)?ParticleSystem|(?:Get|Request)(?:Username|DisplayName)|RegionSayTo|CastRay|GenerateKey|TransferLindenDollars|ManageEstateAccess|(?:Create|Delete)Character|ExecCharacterCmd|Evade|FleeFrom|NavigateTo|PatrolPoints|Pursue|UpdateCharacter|WanderWithin))\b'
     lsl_constants_float = r'\b(?:DEG_TO_RAD|PI(?:_BY_TWO)?|RAD_TO_DEG|SQRT2|TWO_PI)\b'
@@ -705,9 +714,13 @@ class LSLLexer(RegexLexer):
             (r'"',                                String.Double, 'string'),
             (lsl_keywords,                        Keyword),
             (lsl_types,                           Keyword.Type),
-            (lsl_states,                          Name.Class),
+            (r'(state)(\s+)(\w+)(?=\s*\{)',
+             bygroups(Keyword, Whitespace, Name.Class)),
+            (r'(state)(\s+)(\w+)',
+             bygroups(Keyword, Whitespace, Name.Class.Ref)),
+            (r'default\b',                       Name.Class),
             (lsl_events,                          Name.Builtin),
-            (lsl_functions_builtin,               Name.Function),
+            (lsl_functions_builtin,               Name.Builtin),
             (lsl_constants_float,                 Keyword.Constant),
             (lsl_constants_integer,               Keyword.Constant),
             (lsl_constants_integer_boolean,       Keyword.Constant),
@@ -931,7 +944,7 @@ class AppleScriptLexer(RegexLexer):
                         'current column', 'current( field)?  editor',
                         'current( menu)? item', 'current row',
                         'current tab view item', 'data source',
-                        'default identifiers', 'delta (x|y|z)',
+                        'default identifiers', 'delta [xyz]',
                         'destination window', 'directory', 'display mode',
                         'displayed cell', 'document( (edited|rect|view))?',
                         'double value', 'dragged column', 'dragged distance',
@@ -1036,14 +1049,17 @@ class AppleScriptLexer(RegexLexer):
              r'(application responses|case|diacriticals|hyphens|'
              r'numeric strings|punctuation|white space)',
              bygroups(Keyword, Name.Builtin)),
-            (r'(-|\*|\+|&|≠|>=?|<=?|=|≥|≤|/|÷|\^)', Operator),
+            (r'-|\*|\+|&|≠|>=?|<=?|=|≥|≤|/|÷|\^', Operator),
             (r"\b({})\b".format('|'.join(Operators)), Operator.Word),
-            (r'^(\s*(?:on|end)\s+)'
+            (r'^(\s*on\s+)'
              r'({})'.format('|'.join(StudioEvents[::-1])),
              bygroups(Keyword, Name.Function)),
+            (r'^(\s*end\s+)'
+             r'({})'.format('|'.join(StudioEvents[::-1])),
+             bygroups(Keyword, Name)),
             (r'^(\s*)(in|on|script|to)(\s+)', bygroups(Text, Keyword, Text)),
             (r'\b(as )({})\b'.format('|'.join(Classes)),
-             bygroups(Keyword, Name.Class)),
+             bygroups(Keyword, Keyword.Type)),
             (r'\b({})\b'.format('|'.join(Literals)), Name.Constant),
             (r'\b({})\b'.format('|'.join(Commands)), Name.Builtin),
             (r'\b({})\b'.format('|'.join(Control)), Keyword),
@@ -1088,6 +1104,11 @@ class RexxLexer(RegexLexer):
         'root': [
             (r'\s+', Whitespace),
             (r'/\*', Comment.Multiline, 'comment'),
+            # Hex and binary strings ('0A'x, '0110 0001'b); a suffix
+            # followed by another symbol character is a string abutted
+            # to a symbol instead ('61'xyz)
+            (r'("(?:[^"\n]|"")*"|\'(?:[^\'\n]|\'\')*\')([xb])(?![\w@#$!?.])',
+             bygroups(String.Other, String.Affix)),
             (r'"', String, 'string_double'),
             (r"'", String, 'string_single'),
             (r'[0-9]+(\.[0-9]+)?(e[+-]?[0-9])?', Number),
@@ -1124,7 +1145,7 @@ class RexxLexer(RegexLexer):
         'operator': [
             (r'(-|//|/|\(|\)|\*\*|\*|\\<<|\\<|\\==|\\=|\\>>|\\>|\\|\|\||\||'
              r'&&|&|%|\+|<<=|<<|<=|<>|<|==|=|><|>=|>>=|>>|>|¬<<|¬<|¬==|¬=|'
-             r'¬>>|¬>|¬|\.|,)', Operator),
+             r'¬>>|¬>|¬|\.|,|;)', Operator),
         ],
         'string_double': [
             (r'[^"\n]+', String),
@@ -1197,11 +1218,11 @@ class MOOCodeLexer(RegexLexer):
     tokens = {
         'root': [
             # Numbers
-            (r'(0|[1-9][0-9_]*)', Number.Integer),
+            (r'0|[1-9][0-9_]*', Number.Integer),
             # Strings
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
             # exceptions
-            (r'(E_PERM|E_DIV)', Name.Exception),
+            (r'E_PERM|E_DIV', Name.Exception),
             # db-refs
             (r'((#[-0-9]+)|(\$\w+))', Name.Entity),
             # Keywords
@@ -1216,9 +1237,9 @@ class MOOCodeLexer(RegexLexer):
             (r'\s+', Text),
             (r'\n', Text),
             # other operators
-            (r'([!;=,{}&|:.\[\]@()<>?]+)', Operator),
+            (r'[!;=,{}&|:.\[\]@()<>?]+', Operator),
             # function call
-            (r'(\w+)(\()', bygroups(Name.Function, Operator)),
+            (r'(\w+)(\()', bygroups(Name.Function.Call, Operator)),
             # variables
             (r'(\w+)', Text),
         ]

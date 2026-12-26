@@ -113,9 +113,9 @@ class CddlLexer(RegexLexer):
                 rf"({_re_uint})?(\*)({_re_uint})?",
                 bygroups(Number, Operator, Number),
             ),
-            (r"\?|\+", Operator),  # occurrence
+            (r"[?+]", Operator),  # occurrence
             (r"\^", Operator),  # cuts
-            (r"(\.\.\.|\.\.)", Operator),  # rangeop
+            (r"\.\.\.|\.\.", Operator),  # rangeop
             (words(_controls, suffix=r"\b"), Operator.Word),  # ctlops
             # into choice op
             (rf"&(?=\s*({_re_id}|\())", Operator),
@@ -136,7 +136,8 @@ class CddlLexer(RegexLexer):
             (words(_prelude_types, prefix=r"(?![\-_$@])\b", suffix=r"\b(?![\-_$@])"),
              Name.Builtin),
             # user-defined groupnames, typenames
-            (_re_id, Name.Class),
+            (rf"{_re_id}(?=\s*(?:<[^<>\n]*>\s*)?(?://=|/=|=))", Name.Class),
+            (_re_id, Name.Class.Ref),
             # values
             (r"0b[01]+", Number.Bin),
             (r"0o[0-7]+", Number.Oct),

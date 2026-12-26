@@ -358,6 +358,8 @@ def escape_control_chars(string) -> str:
     control sequences need this for the same reason the markup formatters need
     `html_escape`.
     """
+    if string.isprintable():
+        return string  # nothing to escape, and much faster than translate()
     return string.translate(_control_escape_table)
 
 

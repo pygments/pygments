@@ -23,7 +23,7 @@ def _keywords(words, type_):
 
 
 _TYPE = r"(\w+(?:\[\])?)"
-_BASE_ATTRIBUTE = r"(\w+(?:\:\w+)*)(?:(\.)(timeSamples))?"
+_BASE_ATTRIBUTE = r"(\w+(?::\w+)*)(?:(\.)(timeSamples))?"
 _WHITESPACE = r"([ \t]+)"
 
 

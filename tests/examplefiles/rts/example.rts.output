@@ -3,7 +3,7 @@
 
 '\n'          Text.Whitespace
 
-'http.setHeader' Name.Function
+'http.setHeader' Name.Function.Call
 '('           Operator
 ' '           Text
 '"'           Literal.String
@@ -41,7 +41,7 @@
 '$body'       Name.Variable
 ' ='          Operator
 ' '           Text
-'http.getBody' Name.Function
+'http.getBody' Name.Function.Call
 '('           Operator
 ' '           Text
 ')'           Operator
@@ -112,7 +112,7 @@
 ' '           Text
 '.'           Operator
 ' '           Text
-'http.GetPath' Name.Function
+'http.GetPath' Name.Function.Call
 '('           Operator
 ')'           Operator
 ';'           Operator
@@ -166,7 +166,7 @@
 '$contentLength' Name.Variable
 ' ='          Operator
 ' '           Text
-'http.getHeader' Name.Function
+'http.getHeader' Name.Function.Call
 '('           Operator
 ' '           Text
 '"'           Literal.String
@@ -209,7 +209,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text
-'log.warn'    Name.Function
+'log.warn'    Name.Function.Call
 '('           Operator
 ' '           Text
 '"'           Literal.String
@@ -482,7 +482,7 @@
 ';'           Operator
 '\n'          Text.Whitespace
 
-'string.len'  Name.Function
+'string.len'  Name.Function.Call
 '('           Operator
 ' '           Text
 '$double'     Name.Variable
@@ -512,7 +512,7 @@
 'if'          Keyword
 '('           Operator
 ' '           Text
-'string.startsWith' Name.Function
+'string.startsWith' Name.Function.Call
 '('           Operator
 ' '           Text
 '$path'       Name.Variable
@@ -536,7 +536,7 @@
 '\n'          Text.Whitespace
 
 '    '        Text
-'pool.use'    Name.Function
+'pool.use'    Name.Function.Call
 '('           Operator
 ' '           Text
 '"'           Literal.String
@@ -565,7 +565,7 @@
 '\n'          Text.Whitespace
 
 '    '        Text
-'pool.use'    Name.Function
+'pool.use'    Name.Function.Call
 '('           Operator
 ' '           Text
 '"'           Literal.String
@@ -621,7 +621,7 @@
 '\n'          Text.Whitespace
 
 '    '        Text
-'log.info'    Name.Function
+'log.info'    Name.Function.Call
 '('           Operator
 ' '           Text
 '"'           Literal.String
@@ -657,7 +657,7 @@
 
 '\n'          Text.Whitespace
 
-'i'           Name.Function
+'i'           Name
 '$count'      Name.Variable
 ' ='          Operator
 ' '           Text
@@ -680,7 +680,7 @@
 '\n'          Text.Whitespace
 
 '    '        Text
-'log.info'    Name.Function
+'log.info'    Name.Function.Call
 '('           Operator
 ' '           Text
 '"'           Literal.String
@@ -741,7 +741,7 @@
 '\n'          Text.Whitespace
 
 '   '         Text
-'log.info'    Name.Function
+'log.info'    Name.Function.Call
 '('           Operator
 ' '           Text
 '"'           Literal.String
@@ -804,7 +804,7 @@
 '$mime'       Name.Variable
 ' ='          Operator
 ' '           Text
-'http.getResponseHeader' Name.Function
+'http.getResponseHeader' Name.Function.Call
 '('           Operator
 ' '           Text
 '"'           Literal.String
@@ -830,7 +830,7 @@
 '('           Operator
 ' '           Text
 '!'           Operator
-'string.startsWith' Name.Function
+'string.startsWith' Name.Function.Call
 '('           Operator
 ' '           Text
 '$mime'       Name.Variable
@@ -914,14 +914,14 @@
 '$arraylen'   Name.Variable
 ' ='          Operator
 ' '           Text
-'array.length' Name.Function
+'array.length' Name.Function.Call
 '('           Operator
 '$array'      Name.Variable
 ')'           Operator
 ';'           Operator
 '\n'          Text.Whitespace
 
-'log.info'    Name.Function
+'log.info'    Name.Function.Call
 '('           Operator
 '"'           Literal.String
 'M'           Literal.String
@@ -990,7 +990,7 @@
 '\n'          Text.Whitespace
 
 '    '        Text
-'log.info'    Name.Function
+'log.info'    Name.Function.Call
 ' '           Text
 '('           Operator
 ' '           Text
@@ -1137,7 +1137,7 @@
 ' '           Text
 'in'          Keyword
 ' '           Text
-'hash.keys'   Name.Function
+'hash.keys'   Name.Function.Call
 '('           Operator
 '$hash'       Name.Variable
 ')'           Operator
@@ -1146,7 +1146,7 @@
 '\n'          Text.Whitespace
 
 '   '         Text
-'log.info'    Name.Function
+'log.info'    Name.Function.Call
 '('           Operator
 '"'           Literal.String
 'K'           Literal.String
@@ -1233,7 +1233,7 @@
 ' '           Text
 '$n'          Name.Variable
 '*'           Operator
-'factorial'   Name.Function
+'factorial'   Name.Function.Call
 '('           Operator
 ' '           Text
 '$n'          Name.Variable
@@ -1310,7 +1310,7 @@
 '"'           Literal.String
 '.'           Operator
 ' '           Text
-'factorial'   Name.Function
+'factorial'   Name.Function.Call
 '('           Operator
 ' '           Text
 '$c'          Name.Variable
@@ -1327,7 +1327,7 @@
 '\n'          Text.Whitespace
 
 '   '         Text
-'data.set'    Name.Function
+'data.set'    Name.Function.Call
 '('           Operator
 ' '           Text
 '"'           Literal.String
@@ -1388,7 +1388,7 @@
 ' '           Literal.String
 '"'           Literal.String
 '.'           Operator
-'data.get'    Name.Function
+'data.get'    Name.Function.Call
 '('           Operator
 ' '           Text
 '"'           Literal.String
@@ -1416,7 +1416,7 @@
 '# delete the entire array (but no other data stored by data.set)' Comment
 '\n'          Text.Whitespace
 
-'data.reset'  Name.Function
+'data.reset'  Name.Function.Call
 '('           Operator
 ' '           Text
 '"'           Literal.String
@@ -1433,7 +1433,7 @@
 ';'           Operator
 '\n'          Text.Whitespace
 
-'http.sendResponse' Name.Function
+'http.sendResponse' Name.Function.Call
 '('           Operator
 ' '           Text
 '"'           Literal.String
@@ -1486,7 +1486,7 @@
 '$headers'    Name.Variable
 ' ='          Operator
 ' '           Text
-'http.listHeaderNames' Name.Function
+'http.listHeaderNames' Name.Function.Call
 '('           Operator
 ')'           Operator
 ';'           Operator
@@ -1506,7 +1506,7 @@
 '\n'          Text.Whitespace
 
 '      '      Text
-'log.info'    Name.Function
+'log.info'    Name.Function.Call
 '('           Operator
 ' '           Text
 '$header'     Name.Variable
@@ -1520,7 +1520,7 @@
 ' '           Text
 '.'           Operator
 ' '           Text
-'http.getheader' Name.Function
+'http.getheader' Name.Function.Call
 '('           Operator
 '$header'     Name.Variable
 ')'           Operator
@@ -1537,11 +1537,11 @@
 
 'import'      Keyword
 ' '           Text
-'foo'         Name.Function
+'foo'         Name
 ';'           Operator
 '\n'          Text.Whitespace
 
-'foo.headbug' Name.Function
+'foo.headbug' Name.Function.Call
 '('           Operator
 ')'           Operator
 ';'           Operator
@@ -1587,7 +1587,7 @@
 ' '           Text
 '('           Operator
 ' '           Text
-'string.regexMatch' Name.Function
+'string.regexMatch' Name.Function.Call
 '('           Operator
 ' '           Text
 '$ip'         Name.Variable

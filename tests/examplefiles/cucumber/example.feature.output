@@ -1,147 +1,150 @@
 '# First comment' Comment
-'\n'          Name.Function
+'\n'          Text
 
 'Feature'     Keyword
 ':'           Keyword
-' My amazing feature' Name.Function
-'\n'          Name.Function
+' My amazing feature' Generic.Heading
+'\n'          Text
 
-' '           Name.Function
-' '           Name.Function
-'F'           Name.Function
-'e'           Name.Function
-'a'           Name.Function
-'t'           Name.Function
-'u'           Name.Function
-'r'           Name.Function
-'e'           Name.Function
-' '           Name.Function
-'d'           Name.Function
-'e'           Name.Function
-'s'           Name.Function
-'c'           Name.Function
-'r'           Name.Function
-'i'           Name.Function
-'p'           Name.Function
-'t'           Name.Function
-'i'           Name.Function
-'o'           Name.Function
-'n'           Name.Function
-' '           Name.Function
-'l'           Name.Function
-'i'           Name.Function
-'n'           Name.Function
-'e'           Name.Function
-' '           Name.Function
-'1'           Name.Function
-'\n'          Name.Function
+' '           Text
+' '           Text
+'F'           Text
+'e'           Text
+'a'           Text
+'t'           Text
+'u'           Text
+'r'           Text
+'e'           Text
+' '           Text
+'d'           Text
+'e'           Text
+'s'           Text
+'c'           Text
+'r'           Text
+'i'           Text
+'p'           Text
+'t'           Text
+'i'           Text
+'o'           Text
+'n'           Text
+' '           Text
+'l'           Text
+'i'           Text
+'n'           Text
+'e'           Text
+' '           Text
+'1'           Text
+'\n'          Text
 
-' '           Name.Function
-' '           Name.Function
-'F'           Name.Function
-'e'           Name.Function
-'a'           Name.Function
-'t'           Name.Function
-'u'           Name.Function
-'r'           Name.Function
-'e'           Name.Function
-' '           Name.Function
-'d'           Name.Function
-'e'           Name.Function
-'s'           Name.Function
-'c'           Name.Function
-'r'           Name.Function
-'i'           Name.Function
-'p'           Name.Function
-'t'           Name.Function
-'i'           Name.Function
-'o'           Name.Function
-'n'           Name.Function
-' '           Name.Function
-'l'           Name.Function
-'i'           Name.Function
-'n'           Name.Function
-'e'           Name.Function
-' '           Name.Function
-'2'           Name.Function
-'\n'          Name.Function
+' '           Text
+' '           Text
+'F'           Text
+'e'           Text
+'a'           Text
+'t'           Text
+'u'           Text
+'r'           Text
+'e'           Text
+' '           Text
+'d'           Text
+'e'           Text
+'s'           Text
+'c'           Text
+'r'           Text
+'i'           Text
+'p'           Text
+'t'           Text
+'i'           Text
+'o'           Text
+'n'           Text
+' '           Text
+'l'           Text
+'i'           Text
+'n'           Text
+'e'           Text
+' '           Text
+'2'           Text
+'\n'          Text
 
-'\n'          Name.Function
+'\n'          Text
 
 '#comment'    Comment
-'\n'          Name.Function
+'\n'          Text
 
 'Scenario Outline' Keyword
 ':'           Keyword
-' My detailed scenario #string' Name.Function
-'\n'          Name.Function
+' My detailed scenario #string' Generic.Subheading
+'\n'          Text
 
-'  Given '    Keyword
-'T'           Name.Function
-'h'           Name.Function
-'a'           Name.Function
-'t'           Name.Function
-' '           Name.Function
+'  '          Text
+'Given '      Keyword
+'T'           Text
+'h'           Text
+'a'           Text
+'t'           Text
+' '           Text
 '<x>'         Name.Variable
-' '           Name.Function
-'i'           Name.Function
-'s'           Name.Function
-' '           Name.Function
-'s'           Name.Function
-'e'           Name.Function
-'t'           Name.Function
-'\n'          Name.Function
+' '           Text
+'i'           Text
+'s'           Text
+' '           Text
+'s'           Text
+'e'           Text
+'t'           Text
+'\n'          Text
 
-'  '          Name.Function
+'  '          Text
 'When '       Keyword
-'W'           Name.Function
-'h'           Name.Function
-'e'           Name.Function
-'n'           Name.Function
-' '           Name.Function
-'I'           Name.Function
-' '           Name.Function
+'W'           Text
+'h'           Text
+'e'           Text
+'n'           Text
+' '           Text
+'I'           Text
+' '           Text
 '<subtract>'  Name.Variable
 ''            Keyword
-'\n'          Name.Function
+'\n'          Text
 
-'  '          Name.Function
+'  '          Text
 'Then '       Keyword
-'I'           Name.Function
-' '           Name.Function
-'s'           Name.Function
-'h'           Name.Function
-'o'           Name.Function
-'u'           Name.Function
-'l'           Name.Function
-'d'           Name.Function
-' '           Name.Function
-'g'           Name.Function
-'e'           Name.Function
-'t'           Name.Function
-' '           Name.Function
-'t'           Name.Function
-'h'           Name.Function
-'e'           Name.Function
-' '           Name.Function
+'I'           Text
+' '           Text
+'s'           Text
+'h'           Text
+'o'           Text
+'u'           Text
+'l'           Text
+'d'           Text
+' '           Text
+'g'           Text
+'e'           Text
+'t'           Text
+' '           Text
+'t'           Text
+'h'           Text
+'e'           Text
+' '           Text
 '<remain#der>' Name.Variable
 ''            Keyword
-'\n'          Name.Function
+'\n'          Text
 
-'\n'          Name.Function
+'\n'          Text
 
 '  # indented comment' Comment
-'\n'          Name.Function
+'\n'          Text
 
-'  '          Name.Function
+'  '          Text
 'Examples'    Keyword
 ':'           Keyword
-'\n'          Name.Function
+'\n'          Text
 
-'    |'       Keyword
+'    '        Text
+'|'           Keyword
 ' '           Name.Variable
 'x'           Name.Variable
-'    |'       Keyword
+'    '        Text
+'|'           Keyword
 ' '           Name.Variable
 's'           Name.Variable
 'u'           Name.Variable
@@ -151,7 +154,8 @@
 'a'           Name.Variable
 'c'           Name.Variable
 't'           Name.Variable
-' |'          Keyword
+' '           Text
+'|'           Keyword
 ' '           Name.Variable
 'r'           Name.Variable
 'e'           Name.Variable
@@ -163,40 +167,174 @@
 'd'           Name.Variable
 'e'           Name.Variable
 'r'           Name.Variable
-' |'          Keyword
-'\n'          Name.Function
+' '           Text
+'|'           Keyword
+'\n'          Text
 
-'    |'       Keyword
+'    '        Text
+'|'           Keyword
 ' '           Literal.String
 '1'           Literal.String
 '2'           Literal.String
-'   |'        Keyword
+'   '         Text
+'|'           Keyword
 ' '           Literal.String
 '5'           Literal.String
 '\\|'         Literal.String
 '3'           Literal.String
-'     |'      Keyword
+'     '       Text
+'|'           Keyword
 ' '           Literal.String
 ' '           Literal.String
 '#'           Literal.String
 '7'           Literal.String
 '3'           Literal.String
-'       |'    Keyword
-'\n'          Name.Function
+'       '     Text
+'|'           Keyword
+'\n'          Text
 
-'    |'       Keyword
+'    '        Text
+'|'           Keyword
 ' '           Literal.String
 '#'           Literal.String
 't'           Literal.String
 'h'           Literal.String
 'e'           Literal.String
-' |'          Keyword
+' '           Text
+'|'           Keyword
 ' '           Literal.String
 '1'           Literal.String
 '0'           Literal.String
-'       |'    Keyword
+'       '     Text
+'|'           Keyword
 ' '           Literal.String
 ' '           Literal.String
 '1'           Literal.String
 '5'           Literal.String
-'        |\n' Keyword
+'        '    Text
+'|'           Keyword
+'\n'          Text
+
+'\n'          Text
+
+'Rule'        Keyword
+':'           Keyword
+' grouping scenarios' Generic.Subheading
+'\n'          Text
+
+'  '          Text
+'Example'     Keyword
+':'           Keyword
+' an example is a scenario' Generic.Subheading
+'\n'          Text
+
+'    '        Text
+'Given '      Keyword
+'a'           Text
+' '           Text
+'p'           Text
+'r'           Text
+'e'           Text
+'c'           Text
+'o'           Text
+'n'           Text
+'d'           Text
+'i'           Text
+'t'           Text
+'i'           Text
+'o'           Text
+'n'           Text
+'\n'          Text
+
+'    '        Text
+'When '       Keyword
+'a'           Text
+'n'           Text
+' '           Text
+'a'           Text
+'c'           Text
+'t'           Text
+'i'           Text
+'o'           Text
+'n'           Text
+''            Keyword
+'\n'          Text
+
+'    '        Text
+'Then '       Keyword
+'a'           Text
+' '           Text
+'r'           Text
+'e'           Text
+'s'           Text
+'u'           Text
+'l'           Text
+'t'           Text
+''            Keyword
+'\n'          Text
+
+'\n'          Text
+
+'  '          Text
+'Scenario Template' Keyword
+':'           Keyword
+' template with an examples table' Generic.Subheading
+'\n'          Text
+
+'    '        Text
+'Given '      Keyword
+'a'           Text
+' '           Text
+'<thing>'     Name.Variable
+''            Keyword
+'\n'          Text
+
+'    '        Text
+'Then '       Keyword
+'i'           Text
+'t'           Text
+' '           Text
+'i'           Text
+'s'           Text
+' '           Text
+'<state>'     Name.Variable
+''            Keyword
+'\n'          Text
+
+'    '        Text
+'Scenarios'   Keyword
+':'           Keyword
+'\n'          Text
+
+'      '      Text
+'|'           Keyword
+' '           Name.Variable
+'t'           Name.Variable
+'h'           Name.Variable
+'i'           Name.Variable
+'n'           Name.Variable
+'g'           Name.Variable
+' '           Text
+'|'           Keyword
+' '           Name.Variable
+'s'           Name.Variable
+'t'           Name.Variable
+'a'           Name.Variable
+'t'           Name.Variable
+'e'           Name.Variable
+' '           Text
+'|'           Keyword
+'\n'          Text
+
+'      '      Text
+'|'           Keyword
+' '           Literal.String
+'x'           Literal.String
+'     '       Text
+'|'           Keyword
+' '           Literal.String
+'o'           Literal.String
+'k'           Literal.String
+'    '        Text
+'|'           Keyword
+'\n'          Text

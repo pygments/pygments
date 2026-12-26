@@ -1,0 +1,93 @@
+Used to backtrack exponentially on an unterminated regex.
+
+---input---
+$a ~~ /\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+---tokens---
+'$a'          Name.Variable
+' '           Text
+'~'           Text
+'~'           Text
+' '           Text
+'/'           Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\\'          Text
+'\n'          Text

@@ -19,7 +19,7 @@
 ' '           Text.Whitespace
 'import'      Keyword
 ' '           Text.Whitespace
-'ERC20'       Name.Class
+'ERC20'       Name.Class.Ref
 '\n'          Text.Whitespace
 
 'from'        Keyword
@@ -28,7 +28,7 @@
 ' '           Text.Whitespace
 'import'      Keyword
 ' '           Text.Whitespace
-'ERC20Detailed' Name.Class
+'ERC20Detailed' Name.Class.Ref
 '\n'          Text.Whitespace
 
 'from'        Keyword
@@ -37,13 +37,13 @@
 ' '           Text.Whitespace
 'import'      Keyword
 ' '           Text.Whitespace
-'ERC4626'     Name.Class
+'ERC4626'     Name.Class.Ref
 '\n\n'        Text.Whitespace
 
 'implements'  Keyword
 ':'           Punctuation
 ' '           Text.Whitespace
-'ERC20'       Name.Class
+'ERC20'       Name.Class.Ref
 '\n\n'        Text.Whitespace
 
 '# ------------------------------- Interfaces ---------------------------------' Comment.Single
@@ -1837,7 +1837,7 @@
 '\n\n    '    Text.Whitespace
 'log'         Keyword
 ' '           Text.Whitespace
-'Transfer'    Name.Class
+'Transfer'    Name.Class.Ref
 '('           Punctuation
 'empty'       Name.Builtin
 '('           Punctuation
@@ -1902,7 +1902,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'ERC20'       Name.Class
+'ERC20'       Name.Class.Ref
 '('           Punctuation
 'coins'       Name
 '['           Punctuation
@@ -1959,7 +1959,7 @@
 '\n        '  Text.Whitespace
 'assert'      Keyword
 ' '           Text.Whitespace
-'ERC20'       Name.Class
+'ERC20'       Name.Class.Ref
 '('           Punctuation
 'coins'       Name
 '['           Punctuation
@@ -1989,7 +1989,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'ERC20'       Name.Class
+'ERC20'       Name.Class.Ref
 '('           Punctuation
 'coins'       Name
 '['           Punctuation
@@ -2058,7 +2058,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'ERC20'       Name.Class
+'ERC20'       Name.Class.Ref
 '('           Punctuation
 'coins'       Name
 '['           Punctuation
@@ -2075,7 +2075,7 @@
 '\n\n    '    Text.Whitespace
 'assert'      Keyword
 ' '           Text.Whitespace
-'ERC20'       Name.Class
+'ERC20'       Name.Class.Ref
 '('           Punctuation
 'coins'       Name
 '['           Punctuation
@@ -2474,7 +2474,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'ERC20'       Name.Class
+'ERC20'       Name.Class.Ref
 '('           Punctuation
 'coins'       Name
 '['           Punctuation
@@ -3444,7 +3444,7 @@
 '\n    '      Text.Whitespace
 'log'         Keyword
 ' '           Text.Whitespace
-'Transfer'    Name.Class
+'Transfer'    Name.Class.Ref
 '('           Punctuation
 'empty'       Name.Builtin
 '('           Punctuation
@@ -3460,7 +3460,7 @@
 '\n\n    '    Text.Whitespace
 'log'         Keyword
 ' '           Text.Whitespace
-'AddLiquidity' Name.Class
+'AddLiquidity' Name.Class.Ref
 '('           Punctuation
 'msg.sender'  Name.Builtin.Pseudo
 ','           Punctuation
@@ -3690,7 +3690,7 @@
 '\n\n    '    Text.Whitespace
 'log'         Keyword
 ' '           Text.Whitespace
-'RemoveLiquidityOne' Name.Class
+'RemoveLiquidityOne' Name.Class.Ref
 '('           Punctuation
 'msg.sender'  Name.Builtin.Pseudo
 ','           Punctuation
@@ -4347,7 +4347,7 @@
 '\n\n    '    Text.Whitespace
 'log'         Keyword
 ' '           Text.Whitespace
-'RemoveLiquidityImbalance' Name.Class
+'RemoveLiquidityImbalance' Name.Class.Ref
 '('           Punctuation
 'msg.sender'  Name.Builtin.Pseudo
 ','           Punctuation
@@ -4744,7 +4744,7 @@
 '\n\n    '    Text.Whitespace
 'log'         Keyword
 ' '           Text.Whitespace
-'RemoveLiquidity' Name.Class
+'RemoveLiquidity' Name.Class.Ref
 '('           Punctuation
 '\n        '  Text.Whitespace
 'msg.sender'  Name.Builtin.Pseudo
@@ -5475,7 +5475,7 @@
 '\n\n    '    Text.Whitespace
 'log'         Keyword
 ' '           Text.Whitespace
-'TokenExchange' Name.Class
+'TokenExchange' Name.Class.Ref
 '('           Punctuation
 'msg.sender'  Name.Builtin.Pseudo
 ','           Punctuation
@@ -9278,7 +9278,7 @@
 '\n\n    '    Text.Whitespace
 'log'         Keyword
 ' '           Text.Whitespace
-'Transfer'    Name.Class
+'Transfer'    Name.Class.Ref
 '('           Punctuation
 '_from'       Name
 ','           Punctuation
@@ -9331,7 +9331,7 @@
 '\n    '      Text.Whitespace
 'log'         Keyword
 ' '           Text.Whitespace
-'Transfer'    Name.Class
+'Transfer'    Name.Class.Ref
 '('           Punctuation
 '_from'       Name
 ','           Punctuation
@@ -9544,7 +9544,7 @@
 '\n\n    '    Text.Whitespace
 'log'         Keyword
 ' '           Text.Whitespace
-'Approval'    Name.Class
+'Approval'    Name.Class.Ref
 '('           Punctuation
 'msg.sender'  Name.Builtin.Pseudo
 ','           Punctuation
@@ -9836,7 +9836,7 @@
 '\n\n    '    Text.Whitespace
 'log'         Keyword
 ' '           Text.Whitespace
-'Approval'    Name.Class
+'Approval'    Name.Class.Ref
 '('           Punctuation
 '_owner'      Name
 ','           Punctuation
@@ -10648,7 +10648,7 @@
 '\n\n    '    Text.Whitespace
 'log'         Keyword
 ' '           Text.Whitespace
-'RampA'       Name.Class
+'RampA'       Name.Class.Ref
 '('           Punctuation
 '_initial_A'  Name
 ','           Punctuation
@@ -10735,7 +10735,7 @@
 '\n\n    '    Text.Whitespace
 'log'         Keyword
 ' '           Text.Whitespace
-'StopRampA'   Name.Class
+'StopRampA'   Name.Class.Ref
 '('           Punctuation
 'current_A'   Name
 ','           Punctuation
@@ -10822,7 +10822,7 @@
 '\n\n    '    Text.Whitespace
 'log'         Keyword
 ' '           Text.Whitespace
-'ApplyNewFee' Name.Class
+'ApplyNewFee' Name.Class.Ref
 '('           Punctuation
 '_new_fee'    Name
 ','           Punctuation

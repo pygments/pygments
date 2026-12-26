@@ -180,7 +180,7 @@ class TeraTermLexer(RegexLexer):
                 r'quickvanrecv|'
                 r'quickvansend|'
                 r'random|'
-                r'recvfile'
+                r'recvfile|'
                 r'recvln|'
                 r'regexoption|'
                 r'restoresetup|'
@@ -215,8 +215,8 @@ class TeraTermLexer(RegexLexer):
                 r'setpassword|'
                 r'setpassword2|'
                 r'setrts|'
-                r'setserialdelaychar'
-                r'setserialdelayline'
+                r'setserialdelaychar|'
+                r'setserialdelayline|'
                 r'setspeed|'
                 r'setsync|'
                 r'settime|'
@@ -320,7 +320,7 @@ class TeraTermLexer(RegexLexer):
         ],
         'operators': [
             (r'and|not|or|xor', Operator.Word),
-            (r'[!%&*+<=>^~\|\/-]+', Operator),
+            (r'[!%&*+<=>^~\|/-]+', Operator),
             (r'[()]', String.Symbol),
         ],
         'all-whitespace': [

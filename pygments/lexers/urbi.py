@@ -68,7 +68,7 @@ class UrbiscriptLexer(ExtendedRegexLexer):
             # comments
             (r'//.*?\n', Comment),
             (r'/\*', Comment.Multiline, 'comment'),
-            (r'(every|for|loop|while)(?:;|&|\||,)', Keyword),
+            (r'(every|for|loop|while)[;&|,]', Keyword),
             (words((
                 'assert', 'at', 'break', 'case', 'catch', 'closure', 'compl',
                 'continue', 'default', 'else', 'enum', 'every', 'external',
@@ -106,11 +106,11 @@ class UrbiscriptLexer(ExtendedRegexLexer):
              Name.Builtin),
             (r'(?:this)\b', Name.Builtin.Pseudo),
             # don't match single | and &
-            (r'(?:[-=+*%/<>~^:]+|\.&?|\|\||&&)', Operator),
+            (r'[-=+*%/<>~^:]+|\.&?|\|\||&&', Operator),
             (r'(?:and_eq|and|bitand|bitor|in|not|not_eq|or_eq|or|xor_eq|xor)\b',
              Operator.Word),
             (r'[{}\[\]()]+', Punctuation),
-            (r'(?:;|\||,|&|\?|!)+', Punctuation),
+            (r'[;|,&?!]+', Punctuation),
             (r'[$a-zA-Z_]\w*', Name.Other),
             (r'0x[0-9a-fA-F]+', Number.Hex),
             # Float, Integer, Angle and Duration

@@ -41,19 +41,19 @@ class PangoMarkupFormatter(Formatter):
 
         self.styles = {}
 
-        for token, style in self.style:
+        for token, style in self.style.iter_styles():
             start = ''
             end = ''
-            if style['color']:
-                start += '<span fgcolor="#{}">'.format(style['color'])
+            if style.color:
+                start += f'<span fgcolor="{style.color}">'
                 end = '</span>' + end
-            if style['bold']:
+            if style.bold:
                 start += '<b>'
                 end = '</b>' + end
-            if style['italic']:
+            if style.italic:
                 start += '<i>'
                 end = '</i>' + end
-            if style['underline']:
+            if style.underline:
                 start += '<u>'
                 end = '</u>' + end
             self.styles[token] = (start, end)

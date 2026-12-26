@@ -50,8 +50,10 @@ class BnfLexer(RegexLexer):
 
     tokens = {
         'root': [
-            (r'(<)([ -;=?-~]+)(>)',
+            (r'(<)([ -;=?-~]+)(>)(?=\s*::=)',
              bygroups(Punctuation, Name.Class, Punctuation)),
+            (r'(<)([ -;=?-~]+)(>)',
+             bygroups(Punctuation, Name.Class.Ref, Punctuation)),
 
             # an only operator
             (r'::=', Operator),
@@ -114,10 +116,14 @@ class AbnfLexer(RegexLexer):
             (words(_core_rules, suffix=r'\b'), Keyword),
 
             # nonterminals (ALPHA *(ALPHA / DIGIT / "-"))
-            (r'[a-zA-Z][a-zA-Z0-9-]*\b', Name.Class),
+            (r'[a-zA-Z][a-zA-Z0-9-]*\b(?=\s*=)', Name.Class),
+            (r'[a-zA-Z][a-zA-Z0-9-]*\b', Name.Class.Ref),
+            # a name followed by an underscore: take all of it at once, since
+            # the rule above scans the whole name each time it fails
+            (r'[a-zA-Z][a-zA-Z0-9-]*_', Text),
 
             # operators
-            (r'(=/|=|/)', Operator),
+            (r'=/|=|/', Operator),
 
             # punctuation
             (r'[\[\]()]', Punctuation),
@@ -246,7 +252,7 @@ class PegLexer(RegexLexer):
             (r'\.', Keyword),
 
             # Character classes
-            (r'(\[)([^\]]*(?:\\.[^\]\\]*)*)(\])',
+            (r'(\[)((?:[^\]\\]|\\.){0,200})(\])',
              bygroups(Punctuation, String, Punctuation)),
 
             # Single and double quoted strings (with optional modifiers)
@@ -254,7 +260,8 @@ class PegLexer(RegexLexer):
             (r"[a-z]?'[^'\\]*(?:\\.[^'\\]*)*'[a-z]*", String.Single),
 
             # Nonterminals are not whitespace, operators, or punctuation
-            (r'[^\s<←:=/|&!?*+\^↑~()\[\]"\'#]+', Name.Class),
+            (r'[^\s<←:=/|&!?*+\^↑~()\[\]"\'#]+(?=\s*(?:<-|←|:=|=))', Name.Class),
+            (r'[^\s<←:=/|&!?*+\^↑~()\[\]"\'#]+', Name.Class.Ref),
 
             # Fallback
             (r'.', Text),

@@ -1721,7 +1721,7 @@
 
 '# Default target\n' Comment
 
-'all'         Name.Function
+'all'         Name.Label
 ':'           Operator
 '\t\t'        Text.Whitespace
 '$('          Keyword
@@ -1737,7 +1737,7 @@
 
 '# Build the interpreter\n' Comment
 
-'$(BUILDPYTHON)' Name.Function
+'$(BUILDPYTHON)' Name.Label
 ':'           Operator
 '\t'          Text.Whitespace
 'Modules'     Name
@@ -1801,7 +1801,7 @@
 ')'           Keyword
 '\n\n'        Text.Whitespace
 
-'platform'    Name.Function
+'platform'    Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -1830,7 +1830,7 @@
 
 '# Build the shared modules\n' Comment
 
-'sharedmods'  Name.Function
+'sharedmods'  Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -1934,7 +1934,7 @@
 
 '# avoid long command lines, same as LIBRARY_OBJS\n' Comment
 
-'$(LIBRARY)'  Name.Function
+'$(LIBRARY)'  Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -2040,7 +2040,7 @@
 '$@'          Name.Variable
 '\n\n'        Text.Whitespace
 
-'libpython$(VERSION).so' Name.Function
+'libpython$(VERSION).so' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -2062,7 +2062,7 @@
 
 '\n'          Text.Whitespace
 
-'libpython$(VERSION).sl' Name.Function
+'libpython$(VERSION).sl' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -2110,7 +2110,7 @@
 '/Mac/Resources/framework' Text
 '\n'          Text.Whitespace
 
-'$(PYTHONFRAMEWORKDIR)/Versions/$(VERSION)/$(PYTHONFRAMEWORK)' Name.Function
+'$(PYTHONFRAMEWORKDIR)/Versions/$(VERSION)/$(PYTHONFRAMEWORK)' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '\\\n'        Text
@@ -2355,7 +2355,7 @@
 
 '# for a shared core library; otherwise, this rule is a noop.\n' Comment
 
-'$(DLLLIBRARY) libpython$(VERSION).dll.a' Name.Function
+'$(DLLLIBRARY) libpython$(VERSION).dll.a' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -2375,7 +2375,7 @@
 
 '\n\n'        Text.Whitespace
 
-'oldsharedmods' Name.Function
+'oldsharedmods' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -2385,7 +2385,7 @@
 
 '\n\n'        Text.Whitespace
 
-'Makefile Modules/config.c' Name.Function
+'Makefile Modules/config.c' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 'Makefile'    Name
@@ -2489,7 +2489,7 @@
 '"The Makefile was updated, you may need to re-run make."' Literal.String.Double
 '\n\n\n'      Text.Whitespace
 
-'Modules/Setup' Name.Function
+'Modules/Setup' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -2575,7 +2575,7 @@
 
 '\n'          Text.Whitespace
 
-'Modules/getbuildinfo.o' Name.Function
+'Modules/getbuildinfo.o' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -2666,7 +2666,7 @@
 '/Modules/getbuildinfo.c' Text
 '\n\n'        Text.Whitespace
 
-'Modules/getpath.o' Name.Function
+'Modules/getpath.o' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -2738,7 +2738,7 @@
 '/Modules/getpath.c' Text
 '\n\n'        Text.Whitespace
 
-'Modules/python.o' Name.Function
+'Modules/python.o' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -2773,7 +2773,7 @@
 '/Modules/python.c' Text
 '\n\n\n'      Text.Whitespace
 
-'$(GRAMMAR_H) $(GRAMMAR_C)' Name.Function
+'$(GRAMMAR_H) $(GRAMMAR_C)' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -2804,7 +2804,7 @@
 ')'           Keyword
 '\n\n'        Text.Whitespace
 
-'$(PGEN)'     Name.Function
+'$(PGEN)'     Name.Label
 ':'           Operator
 '\t'          Text.Whitespace
 '$('          Keyword
@@ -2840,7 +2840,7 @@
 ')'           Keyword
 '\n\n'        Text.Whitespace
 
-'Parser/grammar.o' Name.Function
+'Parser/grammar.o' Name.Label
 ':'           Operator
 '\t'          Text.Whitespace
 '$('          Keyword
@@ -2880,7 +2880,7 @@
 'h'           Name
 '\n'          Text.Whitespace
 
-'Parser/metagrammar.o' Name.Function
+'Parser/metagrammar.o' Name.Label
 ':'           Operator
 '\t'          Text.Whitespace
 '$('          Keyword
@@ -2896,7 +2896,7 @@
 
 '\n'          Text.Whitespace
 
-'Parser/tokenizer_pgen.o' Name.Function
+'Parser/tokenizer_pgen.o' Name.Label
 ':'           Operator
 '\t'          Text.Whitespace
 '$('          Keyword
@@ -2912,7 +2912,7 @@
 
 '\n'          Text.Whitespace
 
-'Parser/pgenmain.o' Name.Function
+'Parser/pgenmain.o' Name.Label
 ':'           Operator
 '\t'          Text.Whitespace
 '$('          Keyword
@@ -2928,7 +2928,7 @@
 
 '\n'          Text.Whitespace
 
-'$(AST_H)'    Name.Function
+'$(AST_H)'    Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -2956,7 +2956,7 @@
 ')'           Keyword
 '\n\n'        Text.Whitespace
 
-'$(AST_C)'    Name.Function
+'$(AST_C)'    Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -2984,7 +2984,7 @@
 ')'           Keyword
 '\n\n'        Text.Whitespace
 
-'Python/compile.o Python/symtable.o' Name.Function
+'Python/compile.o Python/symtable.o' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -2998,7 +2998,7 @@
 
 '\n'          Text.Whitespace
 
-'Python/getplatform.o' Name.Function
+'Python/getplatform.o' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -3037,7 +3037,7 @@
 '/Python/getplatform.c' Text
 '\n\n'        Text.Whitespace
 
-'Python/importdl.o' Name.Function
+'Python/importdl.o' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -3077,7 +3077,7 @@
 '/Python/importdl.c' Text
 '\n\n'        Text.Whitespace
 
-'Objects/unicodectype.o' Name.Function
+'Objects/unicodectype.o' Name.Label
 ':'           Operator
 '\t'          Text.Whitespace
 '$('          Keyword
@@ -3386,7 +3386,7 @@
 'pyconfig.h'  Text
 '\n\n'        Text.Whitespace
 
-'$(LIBRARY_OBJS) $(MODOBJS) Modules/python.o' Name.Function
+'$(LIBRARY_OBJS) $(MODOBJS) Modules/python.o' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -3452,7 +3452,7 @@
 '-tt'         Text
 '\n'          Text.Whitespace
 
-'test'        Name.Function
+'test'        Name.Label
 ':'           Operator
 '\t\t'        Text.Whitespace
 'all'         Name
@@ -3508,7 +3508,7 @@
 ')'           Keyword
 '\n\n'        Text.Whitespace
 
-'testall'     Name.Function
+'testall'     Name.Label
 ':'           Operator
 '\t'          Text.Whitespace
 'all'         Name
@@ -3572,7 +3572,7 @@
 
 '#  Must be run on an Intel box.\n' Comment
 
-'testuniversal' Name.Function
+'testuniversal' Name.Label
 ':'           Operator
 '\t'          Text.Whitespace
 'all'         Name
@@ -3667,7 +3667,7 @@
 
 '# Like testall, but with a single pass only\n' Comment
 
-'buildbottest' Name.Function
+'buildbottest' Name.Label
 ':'           Operator
 '\t'          Text.Whitespace
 'all'         Name
@@ -3733,7 +3733,7 @@
 'test_zlib'   Text
 '\n'          Text.Whitespace
 
-'quicktest'   Name.Function
+'quicktest'   Name.Label
 ':'           Operator
 '\t'          Text.Whitespace
 'all'         Name
@@ -3810,7 +3810,7 @@
 'test_longexp' Text
 '\n'          Text.Whitespace
 
-'memtest'     Name.Function
+'memtest'     Name.Label
 ':'           Operator
 '\t'          Text.Whitespace
 'all'         Name
@@ -3859,7 +3859,7 @@
 
 '# Install everything\n' Comment
 
-'install'     Name.Function
+'install'     Name.Label
 ':'           Operator
 '\t '         Text.Whitespace
 'altinstall'  Name
@@ -3874,7 +3874,7 @@
 
 '# Install almost everything without disturbing previous versions\n' Comment
 
-'altinstall'  Name.Function
+'altinstall'  Name.Label
 ':'           Operator
 '\t '         Text.Whitespace
 'altbininstall' Name
@@ -3920,7 +3920,7 @@
 
 '\n'          Text.Whitespace
 
-'oldsharedinstall' Name.Function
+'oldsharedinstall' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -3962,7 +3962,7 @@
 
 '\n'          Text.Whitespace
 
-'$(DESTSHARED)' Name.Function
+'$(DESTSHARED)' Name.Label
 ':'           Operator
 '\n'          Text.Whitespace
 
@@ -4001,7 +4001,7 @@
 
 '# Install the interpreter (by creating a hard link to python$(VERSION))\n' Comment
 
-'bininstall'  Name.Function
+'bininstall'  Name.Label
 ':'           Operator
 '\t'          Text.Whitespace
 'altbininstall' Name
@@ -4128,7 +4128,7 @@
 
 '# This goes into $(exec_prefix)\n' Comment
 
-'altbininstall' Name.Function
+'altbininstall' Name.Label
 ':'           Operator
 '\t'          Text.Whitespace
 '$('          Keyword
@@ -4221,7 +4221,7 @@
 
 '# Install the manual page\n' Comment
 
-'maninstall'  Name.Function
+'maninstall'  Name.Label
 ':'           Operator
 '\n'          Text.Whitespace
 
@@ -4489,7 +4489,7 @@
 ')'           Keyword
 '\n'          Text.Whitespace
 
-'libinstall'  Name.Function
+'libinstall'  Name.Label
 ':'           Operator
 '\t'          Text.Whitespace
 '$('          Keyword
@@ -4974,7 +4974,7 @@
 
 "# Create the PLATDIR source directory, if one wasn't distributed..\n" Comment
 
-'$(srcdir)/Lib/$(PLATDIR)' Name.Function
+'$(srcdir)/Lib/$(PLATDIR)' Name.Label
 ':'           Operator
 '\n'          Text.Whitespace
 
@@ -5100,7 +5100,7 @@
 ')'           Keyword
 '\n'          Text.Whitespace
 
-'inclinstall' Name.Function
+'inclinstall' Name.Label
 ':'           Operator
 '\n'          Text.Whitespace
 
@@ -5221,7 +5221,7 @@
 '/config'     Text
 '\n'          Text.Whitespace
 
-'libainstall' Name.Function
+'libainstall' Name.Label
 ':'           Operator
 '\t'          Text.Whitespace
 'all'         Name
@@ -5818,7 +5818,7 @@
 
 '# This goes into $(exec_prefix)\n' Comment
 
-'sharedinstall' Name.Function
+'sharedinstall' Name.Label
 ':'           Operator
 '\n'          Text.Whitespace
 
@@ -5895,7 +5895,7 @@
 
 "# hadn't integrated framework installation in the normal install process.\n" Comment
 
-'frameworkinstall' Name.Function
+'frameworkinstall' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 'install'     Name
@@ -5915,7 +5915,7 @@
 
 '\n'          Text.Whitespace
 
-'frameworkinstallframework' Name.Function
+'frameworkinstallframework' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 'frameworkinstallstructure' Name
@@ -5927,7 +5927,7 @@
 
 '\n'          Text.Whitespace
 
-'frameworkinstallstructure' Name.Function
+'frameworkinstallstructure' Name.Label
 ':'           Operator
 '\t'          Text.Whitespace
 '$('          Keyword
@@ -6180,7 +6180,7 @@
 
 '# install (which includes python-config) happy.\n' Comment
 
-'frameworkinstallmaclib' Name.Function
+'frameworkinstallmaclib' Name.Label
 ':'           Operator
 '\n'          Text.Whitespace
 
@@ -6232,7 +6232,7 @@
 
 '# This installs the IDE, the Launcher and other apps into /Applications\n' Comment
 
-'frameworkinstallapps' Name.Function
+'frameworkinstallapps' Name.Label
 ':'           Operator
 '\n'          Text.Whitespace
 
@@ -6260,7 +6260,7 @@
 
 '# This install the unix python and pythonw tools in /usr/local/bin\n' Comment
 
-'frameworkinstallunixtools' Name.Function
+'frameworkinstallunixtools' Name.Label
 ':'           Operator
 '\n'          Text.Whitespace
 
@@ -6286,7 +6286,7 @@
 '"'           Literal.String.Double
 '\n\n'        Text.Whitespace
 
-'frameworkaltinstallunixtools' Name.Function
+'frameworkaltinstallunixtools' Name.Label
 ':'           Operator
 '\n'          Text.Whitespace
 
@@ -6316,7 +6316,7 @@
 
 '# It is not part of a normal frameworkinstall\n' Comment
 
-'frameworkinstallextras' Name.Function
+'frameworkinstallextras' Name.Label
 ':'           Operator
 '\n'          Text.Whitespace
 
@@ -6342,7 +6342,7 @@
 
 '# This installs a few of the useful scripts in Tools/scripts\n' Comment
 
-'scriptsinstall' Name.Function
+'scriptsinstall' Name.Label
 ':'           Operator
 '\n'          Text.Whitespace
 
@@ -6403,7 +6403,7 @@
 
 '# Build the toplevel Makefile\n' Comment
 
-'Makefile.pre' Name.Function
+'Makefile.pre' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 'Makefile'    Name
@@ -6444,7 +6444,7 @@
 
 '# Run the configure script.\n' Comment
 
-'config.status' Name.Function
+'config.status' Name.Label
 ':'           Operator
 '\t'          Text.Whitespace
 '$('          Keyword
@@ -6469,7 +6469,7 @@
 ')'           Keyword
 '\n\n'        Text.Whitespace
 
-'.PRECIOUS'   Name.Function
+'.PRECIOUS'   Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 'config'      Name
@@ -6491,7 +6491,7 @@
 
 "# Some make's put the object file in the current directory\n" Comment
 
-'.c.o'        Name.Function
+'.c.o'        Name.Label
 ':'           Operator
 '\n'          Text.Whitespace
 
@@ -6516,7 +6516,7 @@
 
 '# Run reindent on the library\n' Comment
 
-'reindent'    Name.Function
+'reindent'    Name.Label
 ':'           Operator
 '\n'          Text.Whitespace
 
@@ -6543,7 +6543,7 @@
 
 '# provided the config.status script exists\n' Comment
 
-'recheck'     Name.Function
+'recheck'     Name.Label
 ':'           Operator
 '\n'          Text.Whitespace
 
@@ -6565,7 +6565,7 @@
 
 '# Rebuild the configure script from configure.in; also rebuild pyconfig.h.in\n' Comment
 
-'autoconf'    Name.Function
+'autoconf'    Name.Label
 ':'           Operator
 '\n'          Text.Whitespace
 
@@ -6595,7 +6595,7 @@
 
 '# Create a tags file for vi\n' Comment
 
-'tags'        Name.Function
+'tags'        Name.Label
 '::'          Operator
 '\n'          Text.Whitespace
 
@@ -6670,7 +6670,7 @@
 
 '# Create a tags file for GNU Emacs\n' Comment
 
-'TAGS'        Name.Function
+'TAGS'        Name.Label
 '::'          Operator
 '\n'          Text.Whitespace
 
@@ -6724,7 +6724,7 @@
 
 '# files, which clobber removes those as well\n' Comment
 
-'pycremoval'  Name.Function
+'pycremoval'  Name.Label
 ':'           Operator
 '\n'          Text.Whitespace
 
@@ -6751,7 +6751,7 @@
 "';'"         Literal.String.Single
 '\n\n'        Text.Whitespace
 
-'clean'       Name.Function
+'clean'       Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 'pycremoval'  Name
@@ -6849,7 +6849,7 @@
 'true'        Name.Builtin
 '\n\n'        Text.Whitespace
 
-'clobber'     Name.Function
+'clobber'     Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 'clean'       Name
@@ -6921,7 +6921,7 @@
 
 "# Keep configure and Python-ast.[ch], it's possible they can't be generated\n" Comment
 
-'distclean'   Name.Function
+'distclean'   Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 'clobber'     Name
@@ -7025,7 +7025,7 @@
 
 '# Check for smelly exported symbols (not starting with Py/_Py)\n' Comment
 
-'smelly'      Name.Function
+'smelly'      Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 'all'         Name
@@ -7072,7 +7072,7 @@
 
 '# Find files with funny names\n' Comment
 
-'funny'       Name.Function
+'funny'       Name.Label
 ':'           Operator
 '\n'          Text.Whitespace
 
@@ -7315,7 +7315,7 @@
 
 '\n'          Text.Whitespace
 
-'Python/thread.o' Name.Function
+'Python/thread.o' Name.Label
 ':'           Operator
 '  '          Text.Whitespace
 '$('          Keyword
@@ -7443,7 +7443,7 @@
 
 "# Declare targets that aren't real files\n" Comment
 
-'.PHONY'      Name.Function
+'.PHONY'      Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 'all'         Name
@@ -7459,7 +7459,7 @@
 'memtest'     Name
 '\n'          Text.Whitespace
 
-'.PHONY'      Name.Function
+'.PHONY'      Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 'install'     Name
@@ -7473,7 +7473,7 @@
 'altbininstall' Name
 '\n'          Text.Whitespace
 
-'.PHONY'      Name.Function
+'.PHONY'      Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 'maninstall'  Name
@@ -7487,7 +7487,7 @@
 'sharedinstall' Name
 '\n'          Text.Whitespace
 
-'.PHONY'      Name.Function
+'.PHONY'      Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 'frameworkinstall' Name
@@ -7497,7 +7497,7 @@
 'frameworkinstallstructure' Name
 '\n'          Text.Whitespace
 
-'.PHONY'      Name.Function
+'.PHONY'      Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 'frameworkinstallmaclib' Name
@@ -7507,7 +7507,7 @@
 'frameworkinstallunixtools' Name
 '\n'          Text.Whitespace
 
-'.PHONY'      Name.Function
+'.PHONY'      Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 'frameworkaltinstallunixtools' Name
@@ -7524,7 +7524,7 @@
 ' '           Text
 '\n'          Text.Whitespace
 
-'.PHONY'      Name.Function
+'.PHONY'      Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 'smelly'      Name
@@ -7542,7 +7542,7 @@
 
 '\n'          Text.Whitespace
 
-'Modules/threadmodule.o' Name.Function
+'Modules/threadmodule.o' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -7584,7 +7584,7 @@
 'o'           Name
 '\n'          Text.Whitespace
 
-'Modules/threadmodule$(SO)' Name.Function
+'Modules/threadmodule$(SO)' Name.Label
 ':'           Operator
 '  '          Text.Whitespace
 'Modules'     Name
@@ -7613,7 +7613,7 @@
 ')'           Keyword
 '\n'          Text.Whitespace
 
-'Modules/signalmodule.o' Name.Function
+'Modules/signalmodule.o' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -7655,7 +7655,7 @@
 'o'           Name
 '\n'          Text.Whitespace
 
-'Modules/signalmodule$(SO)' Name.Function
+'Modules/signalmodule$(SO)' Name.Label
 ':'           Operator
 '  '          Text.Whitespace
 'Modules'     Name
@@ -7684,7 +7684,7 @@
 ')'           Keyword
 '\n'          Text.Whitespace
 
-'Modules/posixmodule.o' Name.Function
+'Modules/posixmodule.o' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -7726,7 +7726,7 @@
 'o'           Name
 '\n'          Text.Whitespace
 
-'Modules/posixmodule$(SO)' Name.Function
+'Modules/posixmodule$(SO)' Name.Label
 ':'           Operator
 '  '          Text.Whitespace
 'Modules'     Name
@@ -7755,7 +7755,7 @@
 ')'           Keyword
 '\n'          Text.Whitespace
 
-'Modules/errnomodule.o' Name.Function
+'Modules/errnomodule.o' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -7797,7 +7797,7 @@
 'o'           Name
 '\n'          Text.Whitespace
 
-'Modules/errnomodule$(SO)' Name.Function
+'Modules/errnomodule$(SO)' Name.Label
 ':'           Operator
 '  '          Text.Whitespace
 'Modules'     Name
@@ -7826,7 +7826,7 @@
 ')'           Keyword
 '\n'          Text.Whitespace
 
-'Modules/pwdmodule.o' Name.Function
+'Modules/pwdmodule.o' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -7868,7 +7868,7 @@
 'o'           Name
 '\n'          Text.Whitespace
 
-'Modules/pwdmodule$(SO)' Name.Function
+'Modules/pwdmodule$(SO)' Name.Label
 ':'           Operator
 '  '          Text.Whitespace
 'Modules'     Name
@@ -7897,7 +7897,7 @@
 ')'           Keyword
 '\n'          Text.Whitespace
 
-'Modules/_sre.o' Name.Function
+'Modules/_sre.o' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -7939,7 +7939,7 @@
 'o'           Name
 '\n'          Text.Whitespace
 
-'Modules/_sre$(SO)' Name.Function
+'Modules/_sre$(SO)' Name.Label
 ':'           Operator
 '  '          Text.Whitespace
 'Modules'     Name
@@ -7968,7 +7968,7 @@
 ')'           Keyword
 '\n'          Text.Whitespace
 
-'Modules/_codecsmodule.o' Name.Function
+'Modules/_codecsmodule.o' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -8010,7 +8010,7 @@
 'o'           Name
 '\n'          Text.Whitespace
 
-'Modules/_codecsmodule$(SO)' Name.Function
+'Modules/_codecsmodule$(SO)' Name.Label
 ':'           Operator
 '  '          Text.Whitespace
 'Modules'     Name
@@ -8039,7 +8039,7 @@
 ')'           Keyword
 '\n'          Text.Whitespace
 
-'Modules/zipimport.o' Name.Function
+'Modules/zipimport.o' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -8081,7 +8081,7 @@
 'o'           Name
 '\n'          Text.Whitespace
 
-'Modules/zipimport$(SO)' Name.Function
+'Modules/zipimport$(SO)' Name.Label
 ':'           Operator
 '  '          Text.Whitespace
 'Modules'     Name
@@ -8110,7 +8110,7 @@
 ')'           Keyword
 '\n'          Text.Whitespace
 
-'Modules/symtablemodule.o' Name.Function
+'Modules/symtablemodule.o' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -8152,7 +8152,7 @@
 'o'           Name
 '\n'          Text.Whitespace
 
-'Modules/_symtablemodule$(SO)' Name.Function
+'Modules/_symtablemodule$(SO)' Name.Label
 ':'           Operator
 '  '          Text.Whitespace
 'Modules'     Name
@@ -8181,7 +8181,7 @@
 ')'           Keyword
 '\n'          Text.Whitespace
 
-'Modules/xxsubtype.o' Name.Function
+'Modules/xxsubtype.o' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -8223,7 +8223,7 @@
 'o'           Name
 '\n'          Text.Whitespace
 
-'Modules/xxsubtype$(SO)' Name.Function
+'Modules/xxsubtype$(SO)' Name.Label
 ':'           Operator
 '  '          Text.Whitespace
 'Modules'     Name

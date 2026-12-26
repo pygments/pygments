@@ -7,6 +7,8 @@ provider "aws" {
   value = jsonencode(element("value"))
 }
 
+limit = min(10, 20)
+
 ---tokens---
 'provider'    Keyword.Reserved
 ' '           Text.Whitespace
@@ -20,7 +22,7 @@ provider "aws" {
 '  '          Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'file'        Name.Function
+'file'        Name.Builtin
 '('           Punctuation
 '"path.txt"'  Literal.String.Double
 ')'           Punctuation
@@ -43,9 +45,9 @@ provider "aws" {
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'jsonencode'  Name.Function
+'jsonencode'  Name.Builtin
 '('           Punctuation
-'element'     Name.Function
+'element'     Name.Builtin
 '('           Punctuation
 '"value"'     Literal.String.Double
 ')'           Punctuation
@@ -53,4 +55,19 @@ provider "aws" {
 '\n'          Text.Whitespace
 
 '}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'limit'       Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'min'         Name.Builtin
+'('           Punctuation
+'10'          Literal.Number
+','           Punctuation
+' '           Text.Whitespace
+'20'          Literal.Number
+')'           Punctuation
 '\n'          Text.Whitespace

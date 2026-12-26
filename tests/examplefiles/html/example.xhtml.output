@@ -110,7 +110,7 @@
 '>'           Punctuation
 '\n      '    Text.Whitespace
 '.'           Punctuation
-'path'        Name.Class
+'path'        Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' \n        ' Text.Whitespace
@@ -137,7 +137,7 @@
 '}'           Punctuation
 '\n      '    Text.Whitespace
 '.'           Punctuation
-'error'       Name.Class
+'error'       Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' \n        ' Text.Whitespace
@@ -171,7 +171,7 @@
 '}'           Punctuation
 '\n      '    Text.Whitespace
 '.'           Punctuation
-'load'        Name.Class
+'load'        Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n        '  Text.Whitespace
@@ -191,7 +191,7 @@
 '}'           Punctuation
 '\n      '    Text.Whitespace
 '.'           Punctuation
-'source'      Name.Class
+'source'      Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n        '  Text.Whitespace

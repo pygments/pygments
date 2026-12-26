@@ -1,0 +1,42 @@
+---input---
+for (i in 0..n) d = v + o;
+def f(): void {}
+
+---tokens---
+'for'         Keyword
+' '           Text
+'('           Text
+'i'           Text
+' '           Text
+'in'          Keyword
+' '           Text
+'0'           Text
+'.'           Text
+'.'           Text
+'n'           Text
+')'           Text
+' '           Text
+'d'           Text
+' '           Text
+'='           Text
+' '           Text
+'v'           Text
+' '           Text
+'+'           Text
+' '           Text
+'o'           Text
+';'           Text
+'\n'          Text.Whitespace
+
+'def'         Keyword
+' '           Text
+'f'           Text
+'('           Text
+')'           Text
+':'           Text
+' '           Text
+'void'        Keyword.Type
+' '           Text
+'{'           Text
+'}'           Text
+'\n'          Text.Whitespace

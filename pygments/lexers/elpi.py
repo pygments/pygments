@@ -117,7 +117,7 @@ class ElpiLexer(RegexLexer):
             (r'->', Keyword.Type),
             (r'prop', Keyword.Mode),
             (constant_re, Keyword.Type),
-            (r"\(|\)", Keyword.Type),
+            (r"[()]", Keyword.Type),
             (r"\.", Text, '#pop'),
             include('_elpi-comment'),
         ],

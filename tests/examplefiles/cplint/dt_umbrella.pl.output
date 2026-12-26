@@ -115,7 +115,8 @@
 '=>'          Operator
 ' '           Text
 '-'           Operator
-'40.'         Literal.Number.Float
+'40'          Literal.Number.Integer
+'.'           Punctuation
 '\n'          Text
 
 'raincoat'    Literal.String.Atom
@@ -123,7 +124,8 @@
 '=>'          Operator
 ' '           Text
 '-'           Operator
-'20.'         Literal.Number.Float
+'20'          Literal.Number.Integer
+'.'           Punctuation
 '\n'          Text
 
 'umbrella'    Literal.String.Atom
@@ -131,14 +133,16 @@
 '=>'          Operator
 ' '           Text
 '-'           Operator
-'2.'          Literal.Number.Float
+'2'           Literal.Number.Integer
+'.'           Punctuation
 '\n'          Text
 
 'dry'         Literal.String.Atom
 ' '           Text
 '=>'          Operator
 ' '           Text
-'60.'         Literal.Number.Float
+'60'          Literal.Number.Integer
+'.'           Punctuation
 '\n\n'        Text
 
 ':-'          Operator

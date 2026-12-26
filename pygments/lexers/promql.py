@@ -140,7 +140,7 @@ class PromQLLexer(RegexLexer):
             # Comments
             (r"#[^\n]*$", Comment.Single),
             # Operators
-            (r"(\+|\-|\*|\/|\%|\^)", Operator),
+            (r"[+\-*/%^]", Operator),
             (r"==|!=|>=|<=|<|>", Operator),
             (r"and|or|unless", Operator.Word),
             # Metrics
@@ -158,7 +158,7 @@ class PromQLLexer(RegexLexer):
             (r"\n", Whitespace),
             (r"\s+", Whitespace),
             (r",", Punctuation),
-            (r'([_a-zA-Z][a-zA-Z0-9_]*)(\s*)(=~|!=|=|!~)(\s*)("|\')(.*?)("|\')',
+            (r'([_a-zA-Z][a-zA-Z0-9_]*)(\s*)(=~|!=|=|!~)(\s*)(["\'])(.*?)(["\'])',
              bygroups(Name.Label, Whitespace, Operator, Whitespace,
                       Punctuation, String, Punctuation)),
             # a label without a matcher; taking the whole word keeps the rule

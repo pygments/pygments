@@ -37,7 +37,7 @@ class X10Lexer(RegexLexer):
     )
 
     types = (
-        'void'
+        'void',
     )
 
     values = (

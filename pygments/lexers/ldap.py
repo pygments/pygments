@@ -76,6 +76,9 @@ class LdifLexer(RegexLexer):
              bygroups(Name.Property, Punctuation), ("#pop", "url")),
             (r'([-a-zA-Z0-9]*)(::?)',
              bygroups(Name.Property, Punctuation), ("#pop", "value")),
+            # a word that no rule accepts: take all of it at once, since the
+            # rules above scan the whole word each time they fail
+            (r'[-a-zA-Z0-9]+', Error),
         ],
         'value': [
             # the value starts and ends with a non-blank, so that the leading
@@ -152,7 +155,7 @@ class LdaprcLexer(RegexLexer):
              bygroups(Keyword, Whitespace, Keyword.Constant)),
             (rf'({_integer_keywords})(\s+)(\d+)',
              bygroups(Keyword, Whitespace, Number.Integer)),
-            (r'(VERSION)(\s+)(2|3)', bygroups(Keyword, Whitespace, Number.Integer)),
+            (r'(VERSION)(\s+)([23])', bygroups(Keyword, Whitespace, Number.Integer)),
             # Constants
             (r'(DEREF)(\s+)(never|searching|finding|always)',
              bygroups(Keyword, Whitespace, Keyword.Constant)),

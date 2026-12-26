@@ -32,7 +32,7 @@
 'Control.Exception.Lifted' Name.Namespace
 '    '        Text.Whitespace
 '('           Punctuation
-'bracket'     Name.Function
+'bracket'     Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -53,7 +53,7 @@
 'MonadPlus'   Keyword.Type
 ','           Punctuation
 ' '           Text.Whitespace
-'mplus'       Name.Function
+'mplus'       Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -71,7 +71,7 @@
 ')'           Punctuation
 ','           Punctuation
 ' '           Text.Whitespace
-'ask'         Name.Function
+'ask'         Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -143,10 +143,10 @@
 ')'           Punctuation
 ','           Punctuation
 ' '           Text.Whitespace
-'makeAcidic'  Name.Function
+'makeAcidic'  Name
 ','           Punctuation
 ' '           Text.Whitespace
-'openLocalState' Name.Function
+'openLocalState' Name
 '\n                            ' Text.Whitespace
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -157,11 +157,11 @@
 '      '      Text.Whitespace
 '('           Punctuation
 ' '           Text.Whitespace
-'createCheckpointAndClose' Name.Function
+'createCheckpointAndClose' Name
 '\n                            ' Text.Whitespace
 ','           Punctuation
 ' '           Text.Whitespace
-'openLocalStateFrom' Name.Function
+'openLocalStateFrom' Name
 '\n                            ' Text.Whitespace
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -171,10 +171,10 @@
 'Data.Acid.Advanced' Name.Namespace
 '   '         Text.Whitespace
 '('           Punctuation
-"query'"      Name.Function
+"query'"      Name
 ','           Punctuation
 ' '           Text.Whitespace
-"update'"     Name.Function
+"update'"     Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -183,7 +183,7 @@
 'Data.Maybe'  Name.Namespace
 '           ' Text.Whitespace
 '('           Punctuation
-'fromMaybe'   Name.Function
+'fromMaybe'   Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -195,10 +195,10 @@
 'SafeCopy'    Keyword.Type
 ','           Punctuation
 ' '           Text.Whitespace
-'base'        Name.Function
+'base'        Name
 ','           Punctuation
 ' '           Text.Whitespace
-'deriveSafeCopy' Name.Function
+'deriveSafeCopy' Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -235,7 +235,7 @@
 'Data.Lens.Template' Name.Namespace
 '   '         Text.Whitespace
 '('           Punctuation
-'makeLens'    Name.Function
+'makeLens'    Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -271,7 +271,7 @@
 ' '           Text.Whitespace
 'Request'     Keyword.Type
 '('           Punctuation
-'rqMethod'    Name.Function
+'rqMethod'    Name
 ')'           Punctuation
 '\n                            ' Text.Whitespace
 ','           Punctuation
@@ -296,39 +296,39 @@
 '\n                            ' Text.Whitespace
 ','           Punctuation
 ' '           Text.Whitespace
-'askRq'       Name.Function
+'askRq'       Name
 ','           Punctuation
 ' '           Text.Whitespace
-'decodeBody'  Name.Function
+'decodeBody'  Name
 ','           Punctuation
 ' '           Text.Whitespace
-'dir'         Name.Function
+'dir'         Name
 ','           Punctuation
 ' '           Text.Whitespace
-'defaultBodyPolicy' Name.Function
+'defaultBodyPolicy' Name
 ','           Punctuation
 ' '           Text.Whitespace
-'lookText'    Name.Function
+'lookText'    Name
 '\n                            ' Text.Whitespace
 ','           Punctuation
 ' '           Text.Whitespace
-'mapServerPartT' Name.Function
+'mapServerPartT' Name
 ','           Punctuation
 ' '           Text.Whitespace
-'nullConf'    Name.Function
+'nullConf'    Name
 ','           Punctuation
 ' '           Text.Whitespace
-'nullDir'     Name.Function
+'nullDir'     Name
 ','           Punctuation
 ' '           Text.Whitespace
-'ok'          Name.Function
+'ok'          Name
 ','           Punctuation
 ' '           Text.Whitespace
-'simpleHTTP'  Name.Function
+'simpleHTTP'  Name
 '\n                            ' Text.Whitespace
 ','           Punctuation
 ' '           Text.Whitespace
-'toResponse'  Name.Function
+'toResponse'  Name
 '\n                            ' Text.Whitespace
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -340,10 +340,10 @@
 'hiding'      Keyword
 '       '     Text.Whitespace
 '('           Punctuation
-'head'        Name.Function
+'head'        Name
 ','           Punctuation
 ' '           Text.Whitespace
-'id'          Name.Function
+'id'          Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -374,31 +374,31 @@
 'Text.Blaze.Html4.Strict' Name.Namespace
 ' '           Text.Whitespace
 '('           Punctuation
-'body'        Name.Function
+'body'        Name
 ','           Punctuation
 ' '           Text.Whitespace
-'head'        Name.Function
+'head'        Name
 ','           Punctuation
 ' '           Text.Whitespace
-'html'        Name.Function
+'html'        Name
 ','           Punctuation
 ' '           Text.Whitespace
-'input'       Name.Function
+'input'       Name
 ','           Punctuation
 ' '           Text.Whitespace
-'form'        Name.Function
+'form'        Name
 ','           Punctuation
 ' '           Text.Whitespace
-'label'       Name.Function
+'label'       Name
 ','           Punctuation
 ' '           Text.Whitespace
-'p'           Name.Function
+'p'           Name
 ','           Punctuation
 ' '           Text.Whitespace
-'title'       Name.Function
+'title'       Name
 ','           Punctuation
 ' '           Text.Whitespace
-'toHtml'      Name.Function
+'toHtml'      Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -407,28 +407,28 @@
 'Text.Blaze.Html4.Strict.Attributes' Name.Namespace
 ' '           Text.Whitespace
 '('           Punctuation
-'action'      Name.Function
+'action'      Name
 ','           Punctuation
 ' '           Text.Whitespace
-'enctype'     Name.Function
+'enctype'     Name
 ','           Punctuation
 ' '           Text.Whitespace
-'for'         Name.Function
+'for'         Name
 ','           Punctuation
 ' '           Text.Whitespace
-'id'          Name.Function
+'id'          Name
 ','           Punctuation
 ' '           Text.Whitespace
-'method'      Name.Function
+'method'      Name
 ','           Punctuation
 ' '           Text.Whitespace
-'name'        Name.Function
+'name'        Name
 ','           Punctuation
 ' '           Text.Whitespace
-'type_'       Name.Function
+'type_'       Name
 ','           Punctuation
 ' '           Text.Whitespace
-'value'       Name.Function
+'value'       Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1115,7 +1115,7 @@
 '    '        Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'\\'          Name.Function
+'\\'          Operator
 'c'           Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -1140,7 +1140,7 @@
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'\\'          Name.Function
+'\\'          Operator
 'g'           Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -1604,7 +1604,7 @@
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'\\'          Name.Function
+'\\'          Operator
 'acid'        Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -1886,7 +1886,7 @@
 '    '        Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'\\'          Name.Function
+'\\'          Operator
 'c'           Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -1911,7 +1911,7 @@
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'\\'          Name.Function
+'\\'          Operator
 'g'           Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -1936,7 +1936,7 @@
 '      '      Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'\\'          Name.Function
+'\\'          Operator
 'f'           Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -2207,7 +2207,7 @@
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'\\'          Name.Function
+'\\'          Operator
 'fooState'    Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -2244,7 +2244,7 @@
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'\\'          Name.Function
+'\\'          Operator
 "fooPlugin'"  Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -2255,7 +2255,7 @@
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'\\'          Name.Function
+'\\'          Operator
 'acid'        Name
 ' '           Text.Whitespace
 '->'          Operator.Word

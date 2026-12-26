@@ -311,9 +311,9 @@
 '"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
-'lines'       Name.Attribute
+'lines'       Name.Function.Call
 '('           Punctuation
-'stripWhiteSpace' Name
+'stripWhiteSpace' Name.Variable
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace

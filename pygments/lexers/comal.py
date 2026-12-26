@@ -40,7 +40,7 @@ class Comal80Lexer(RegexLexer):
         'root': [
             (r'//.*\n', Comment.Single),
             (r'\s+', Whitespace),
-            (r':[=+-]|\<\>|[-+*/^↑<>=]', Operator),
+            (r':[=+-]|<>|[-+*/^↑<>=]', Operator),
             (r'(and +then|or +else)' + _suffix, Operator.Word),
             (words([
                 'and', 'bitand', 'bitor', 'bitxor', 'div', 'in', 'mod', 'not',

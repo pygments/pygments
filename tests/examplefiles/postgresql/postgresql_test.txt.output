@@ -301,7 +301,11 @@
 ' '           Text.Whitespace
 'E'           Literal.String.Affix
 "'"           Literal.String.Single
-'1\\n2\\n3'   Literal.String.Single
+'1'           Literal.String.Single
+'\\n'         Literal.String.Escape
+'2'           Literal.String.Single
+'\\n'         Literal.String.Escape
+'3'           Literal.String.Single
 "'"           Literal.String.Single
 ';'           Punctuation
 '\n\n'        Text.Whitespace

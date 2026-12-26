@@ -29,18 +29,36 @@ FACTOR = 4
 MIN_SECONDS = 0.25
 # Linear is a factor of 4, quadratic one of 16.
 MAX_SLOWDOWN = 8
-# Give up on a single lexer run after this many seconds.
-TIMEOUT = 10
+# Lexing a few thousand characters takes milliseconds: a run that needs this
+# many seconds is stopped, and counts as slow without further measuring.
+TIMEOUT = 2
 
 PAYLOADS = {
     'word': lambda n: 'a' * n,
     'word and punctuation': lambda n: 'a' * n + ';',
+    'dotted word and punctuation': lambda n: ' .' + 'a' * n + '!',
     'words': lambda n: 'aa ' * (n // 3),
     'digits': lambda n: '1' * n,
     'dotted word': lambda n: 'a.' * (n // 2),
     'dotted digits': lambda n: '1.' * (n // 2),
     'dotted number': lambda n: '1.1' * (n // 3),
     'colons': lambda n: 'a:' * (n // 2),
+    'angle brackets': lambda n: '<a' * (n // 2),
+    'square brackets': lambda n: 'a[]' * (n // 3),
+    'letters and dollar signs': lambda n: 'a$' * (n // 2),
+    'dollar signs': lambda n: '$' * n,
+    'opening brackets': lambda n: '[' * n,
+    'closing braces': lambda n: '}' * n,
+    'backticks': lambda n: '`' * n,
+    'quote and word': lambda n: "'" + 'a' * n,
+    'at sign and word': lambda n: '@' + 'a' * n,
+    'ampersands': lambda n: 'a&' * (n // 2),
+    'semicolon and word': lambda n: ';' + 'a' * n,
+    'bracket and word': lambda n: '[' + 'a' * n,
+    'word and underscore': lambda n: 'a' * n + '_',
+    'colons and blanks': lambda n: '::' + ' ' * n,
+    'assignment and blanks': lambda n: ':=' + ' ' * n,
+    'quoted word and blanks': lambda n: '="' + ' ' * n,
     'blanks': lambda n: ' ' * n + 'a',
     'blank lines': lambda n: ' \n' * (n // 2),
     'blank tabbed lines': lambda n: ' \t\n' * (n // 3),
@@ -49,6 +67,9 @@ PAYLOADS = {
     'dashes in a call': lambda n: 'a { b: cc(' + '-' * n,
     'unclosed calls': lambda n: 'a { b: ' + 'url(' * (n // 4),
     'colons before a brace': lambda n: 'a { ' + 'x: ' * (n // 3) + '{',
+    'unterminated here-documents': lambda n: 'cat <<EOF\n' * (n // 10),
+    'word after a here-document operator': lambda n: '<<' + 'a' * n,
+    'block comments after a keyword': lambda n: 'type ' + '--[[ ]] ' * (n // 8),
 }
 
 
@@ -96,18 +117,68 @@ def _require_blowup(request):
     signal.signal(signal.SIGALRM, previous)
 
 
+def _is_slow(small, large):
+    # A time at the limit is only a lower bound, which can hide the ratio.
+    return large >= TIMEOUT or (
+        large > MIN_SECONDS and large / max(small, 1e-4) > MAX_SLOWDOWN)
+
+
+def _slowness(lexer, make):
+    """
+    Describe how the lexer is super-linear on the texts from `make`, or
+    return `None` if it is not.
+    """
+    small = _time(lexer, make(SIZE))
+    if small >= TIMEOUT:
+        return f'more than {TIMEOUT}s for {SIZE} characters'
+    large = _time(lexer, make(SIZE * FACTOR))
+    if not _is_slow(small, large):
+        return None
+    # Look again, in case something else on the machine was busy.
+    small = _time(lexer, make(SIZE))
+    large = _time(lexer, make(SIZE * FACTOR))
+    if not _is_slow(small, large):
+        return None
+    return (f'{small:.2f}s for {SIZE} characters, '
+            f'{large:.2f}s for {SIZE * FACTOR}')
+
+
 @pytest.mark.parametrize('name', _lexer_names())
 def test_running_time(name):
     lexer = find_lexer_class(name)()
-    slow = []
-    for what, make in PAYLOADS.items():
-        small = _time(lexer, make(SIZE))
-        large = _time(lexer, make(SIZE * FACTOR))
-        if large > MIN_SECONDS and large / max(small, 1e-4) > MAX_SLOWDOWN:
-            # Look again, in case something else on the machine was busy.
-            small = _time(lexer, make(SIZE))
-            large = _time(lexer, make(SIZE * FACTOR))
-            if large > MIN_SECONDS and large / max(small, 1e-4) > MAX_SLOWDOWN:
-                slow.append(f'{what}: {small:.2f}s for {SIZE} characters, '
-                            f'{large:.2f}s for {SIZE * FACTOR}')
+    slow = [f'{what}: {how}' for what, make in PAYLOADS.items()
+            if (how := _slowness(lexer, make))]
     assert not slow, f'{name} is super-linear on ' + '; '.join(slow)
+
+
+@pytest.mark.parametrize('make', [
+    lambda n: '%%\n' + r'\a' * n + '!',
+    lambda n: '%%\n<' + 'a' * n,
+    lambda n: '%%\n[' + 'a' * n,
+    lambda n: '%%\n"' + 'a' * n,
+    lambda n: '%%\n(?x:' + ' (' * n,
+    lambda n: '%%\n(?#' + 'a' * n,
+    lambda n: '%{\n' + 'a' * n,
+    lambda n: '%%\nfoo {' + 'a' * n,
+    lambda n: '%%\n%%\n' + 'a' * n,
+])
+def test_flex_running_time(make):
+    lexer = find_lexer_class('Flex')()
+    assert (slow := _slowness(lexer, make)) is None, slow
+
+
+@pytest.mark.parametrize(('name', 'make'), [
+    ('Magik', lambda n: '_method ' + 'a' * n + '!'),
+    ('MoonBit', lambda n: 'impl[X] Trait for T with ' + 'a' * n + '!'),
+    ('Kusto', lambda n: 'print ' + 'a' * n + ' ' * n + '!'),
+    ('Hare', lambda n: 'fn ' + 'a' * n + ' ' * n + '!'),
+    ('Java', lambda n: 'x.' + 'a' * n + ' ' * n + '!'),
+    ('Groovy', lambda n: 'x.' + 'a' * n + ' ' * n + '!'),
+    ('Kotlin', lambda n: 'x.' + 'a' * n + ' ' * n + '!'),
+    ('JavaScript', lambda n: 'x.' + 'a' * n + ' ' * n + '!'),
+    ('Dart', lambda n: 'x.' + 'a' * n + ' ' * n + '!'),
+    ('VB.net', lambda n: 'F(' + 'a' * n + ' ' * n + '!'),
+])
+def test_call_detection_running_time(name, make):
+    lexer = find_lexer_class(name)()
+    assert (slow := _slowness(lexer, make)) is None, f'{name}: {slow}'

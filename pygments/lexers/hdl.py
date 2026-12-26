@@ -240,9 +240,9 @@ class SystemVerilogLexer(RegexLexer):
             (r'(class)(\s+)([a-zA-Z_]\w*)',
              bygroups(Keyword.Declaration, Whitespace, Name.Class)),
             (r'(extends)(\s+)([a-zA-Z_]\w*)',
-             bygroups(Keyword.Declaration, Whitespace, Name.Class)),
+             bygroups(Keyword.Declaration, Whitespace, Name.Class.Ref)),
             (r'(endclass\b)(?:(\s*)(:)(\s*)([a-zA-Z_]\w*))?',
-             bygroups(Keyword.Declaration, Whitespace, Punctuation, Whitespace, Name.Class)),
+             bygroups(Keyword.Declaration, Whitespace, Punctuation, Whitespace, Name.Class.Ref)),
 
             (words((
                 # Variable types
@@ -386,6 +386,7 @@ class VhdlLexer(RegexLexer):
 
     tokens = {
         'root': [
+            (r'`[^\n]*', Comment.Preproc),
             (r'\s+', Whitespace),
             (r'(\\)(\n)', bygroups(String.Escape, Whitespace)),  # line continuation
             (r'--[^\n]*$', Comment.Single),
@@ -404,17 +405,17 @@ class VhdlLexer(RegexLexer):
             (r'(use)(\s+)([a-z_][\w.]*)',
              bygroups(Keyword, Whitespace, Name.Namespace)),
             (r'(std|ieee)(\.[a-z_]\w*)',
-             bygroups(Name.Namespace, Name.Namespace)),
+             bygroups(Name.Namespace.Ref, Name.Namespace.Ref)),
             (words(('std', 'ieee', 'work'), suffix=r'\b'),
-             Name.Namespace),
+             Name.Namespace.Ref),
             (r'(entity|component)(\s+)([a-z_]\w*)',
              bygroups(Keyword, Whitespace, Name.Class)),
             (r'(architecture|configuration)(\s+)([a-z_]\w*)(\s+)'
              r'(of)(\s+)([a-z_]\w*)(\s+)(is)',
              bygroups(Keyword, Whitespace, Name.Class, Whitespace, Keyword, Whitespace,
-                      Name.Class, Whitespace, Keyword)),
+                      Name.Class.Ref, Whitespace, Keyword)),
             (r'([a-z_]\w*)(:)(\s+)(process|for)',
-             bygroups(Name.Class, Operator, Whitespace, Keyword)),
+             bygroups(Name.Label, Operator, Whitespace, Keyword)),
             (r'(end)(\s+)', bygroups(using(this), Whitespace), 'endblock'),
 
             include('types'),
@@ -424,8 +425,9 @@ class VhdlLexer(RegexLexer):
             (r'[a-z_]\w*', Name),
         ],
         'endblock': [
+            (r'`[^\n]*', Comment.Preproc),
             include('keywords'),
-            (r'[a-z_]\w*', Name.Class),
+            (r'[a-z_]\w*', Name.Label),
             (r'\s+', Whitespace),
             (r';', Punctuation, '#pop'),
         ],

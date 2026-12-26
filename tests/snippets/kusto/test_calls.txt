@@ -1,0 +1,68 @@
+---input---
+let x = ago(1d);
+print result = dynamic({"value": 1}), x = custom (x)
+Events | join kind=inner (Users) on Id
+
+---tokens---
+'let'         Keyword
+' '           Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'ago'         Name.Function.Call
+'('           Punctuation
+'1'           Literal.Number.Integer
+'d'           Name
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'print'       Keyword
+' '           Text.Whitespace
+'result'      Name
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'dynamic'     Name.Function.Call
+'('           Punctuation
+'{'           Punctuation
+'"'           Literal.String
+'value'       Literal.String
+'"'           Literal.String
+':'           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'}'           Punctuation
+')'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'custom'      Name.Function.Call
+' '           Text.Whitespace
+'('           Punctuation
+'x'           Name
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'Events'      Name
+' '           Text.Whitespace
+'|'           Punctuation
+' '           Text.Whitespace
+'join'        Keyword
+' '           Text.Whitespace
+'kind'        Name
+'='           Punctuation
+'inner'       Name
+' '           Text.Whitespace
+'('           Punctuation
+'Users'       Name
+')'           Punctuation
+' '           Text.Whitespace
+'on'          Keyword
+' '           Text.Whitespace
+'Id'          Name
+'\n'          Text.Whitespace

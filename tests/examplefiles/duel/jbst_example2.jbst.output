@@ -133,7 +133,7 @@
 '\n\t\t\t'    Text.Whitespace
 'css'         Name.Other
 '.'           Punctuation
-'push'        Name.Other
+'push'        Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'item-alt'    Literal.String.Double
@@ -153,7 +153,7 @@
 '\n\t\t\t'    Text.Whitespace
 'css'         Name.Other
 '.'           Punctuation
-'push'        Name.Other
+'push'        Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'item-selected' Literal.String.Double
@@ -167,7 +167,7 @@
 ' '           Text.Whitespace
 'css'         Name.Other
 '.'           Punctuation
-'join'        Name.Other
+'join'        Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 ' '           Literal.String.Double
@@ -199,7 +199,7 @@
 ' '           Text.Whitespace
 'time'        Name.Other
 '.'           Punctuation
-'getHours'    Name.Other
+'getHours'    Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -215,7 +215,7 @@
 '('           Punctuation
 'time'        Name.Other
 '.'           Punctuation
-'getMinutes'  Name.Other
+'getMinutes'  Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -232,7 +232,7 @@
 '('           Punctuation
 'time'        Name.Other
 '.'           Punctuation
-'getSeconds'  Name.Other
+'getSeconds'  Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -275,7 +275,7 @@
 ' '           Text.Whitespace
 'this'        Keyword
 '.'           Punctuation
-'formatTime'  Name.Other
+'formatTime'  Name.Function.Call
 '('           Punctuation
 'this'        Keyword
 '.'           Punctuation
@@ -370,7 +370,7 @@
 '.'           Punctuation
 'MyZebraList' Name.Other
 '.'           Punctuation
-'zebraStripe' Name.Other
+'zebraStripe' Name.Function.Call
 '('           Punctuation
 'this'        Keyword
 '.'           Punctuation

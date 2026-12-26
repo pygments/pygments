@@ -39,7 +39,7 @@ class MakefileLexer(Lexer):
         # BSD Make
         r'\.\s*(include|undef|error|warning|if|else|elif|endif|for|endfor)|'
         # GNU Make
-        r'\s*(ifeq|ifneq|ifdef|ifndef|else|endif|-?include|define|endef|:|vpath)|'
+        r'\s*(ifeq|ifneq|ifdef|ifndef|else|endif|[-s]?include|define|endef|:|vpath)|'
         # GNU Automake
         r'\s*(if|else|endif))(?=\s)')
     r_comment = re.compile(r'^\s*@?#')
@@ -93,7 +93,7 @@ class BaseMakefileLexer(RegexLexer):
             # not fall through to the error path (see #2683).
             (r'override(?=\s)', Keyword),
             # assignment
-            (r'([\w${}().-]+)(\s*)([!?:+]?=)([ \t]*)((?:.*\\\n)+|.*\n)',
+            (r'([\w${}().-]+)(\s*)(:{2,3}=|[!?:+]?=)([ \t]*)((?:.*\\\n)+|.*\n)',
              bygroups(
                 Name.Variable, Whitespace, Operator, Whitespace,
                 using(BashLexer))),
@@ -102,7 +102,7 @@ class BaseMakefileLexer(RegexLexer):
             (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
             # targets
             (r'([^\n:]+)(:+)([ \t]*)', bygroups(
-                Name.Function, Operator, Whitespace),
+                Name.Label, Operator, Whitespace),
              'block-header'),
             # expansions
             (r'\$\(', Keyword, 'expansion'),

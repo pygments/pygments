@@ -1,0 +1,18 @@
+---input---
+#define N \
+1
+int n;
+
+---tokens---
+'#'           Comment.Preproc
+'define N \\' Comment.Preproc
+'\n'          Comment.Preproc
+
+'1'           Comment.Preproc
+'\n'          Text.Whitespace
+
+'int'         Keyword.Type
+' '           Text.Whitespace
+'n'           Name
+';'           Punctuation
+'\n'          Text.Whitespace

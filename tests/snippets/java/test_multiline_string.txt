@@ -138,11 +138,11 @@ public class Quine {
 '.'           Punctuation
 'out'         Name.Attribute
 '.'           Punctuation
-'println'     Name.Attribute
+'println'     Name.Function.Call
 '('           Punctuation
 'source'      Name
 '.'           Punctuation
-'formatted'   Name.Attribute
+'formatted'   Name.Function.Call
 '('           Punctuation
 'textBlockQuotes' Name
 ' '           Text.Whitespace

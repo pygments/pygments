@@ -11,7 +11,8 @@
 import re
 
 from pygments.lexer import Lexer, RegexLexer, ExtendedRegexLexer, include, \
-    bygroups, default, LexerContext, do_insertions, words, line_re
+    bygroups, default, LexerContext, do_insertions, words, line_re, \
+    all_lines_re, this, using
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Error, Generic, Whitespace
 from pygments.util import shebang_matches
@@ -111,8 +112,8 @@ class RubyLexer(ExtendedRegexLexer):
         states = {}
         states['strings'] = [
             # easy ones
-            (r'\:@{0,2}[a-zA-Z_]\w*[!?]?', String.Symbol),
-            (words(RUBY_OPERATORS, prefix=r'\:@{0,2}'), String.Symbol),
+            (r':@{0,2}[a-zA-Z_]\w*[!?]?', String.Symbol),
+            (words(RUBY_OPERATORS, prefix=r':@{0,2}'), String.Symbol),
             (r":'(\\\\|\\[^\\]|[^'\\])*'", String.Symbol),
             (r':"', String.Symbol, 'simple-sym'),
             (r'([a-zA-Z_]\w*)(:)(?!:)',
@@ -124,7 +125,6 @@ class RubyLexer(ExtendedRegexLexer):
 
         # quoted string and symbol
         for name, ttype, end in ('string-double', String.Double, '"'), \
-                                ('string-single', String.Single, "'"),\
                                 ('sym', String.Symbol, '"'), \
                                 ('backtick', String.Backtick, '`'):
             states['simple-'+name] = [
@@ -133,6 +133,13 @@ class RubyLexer(ExtendedRegexLexer):
                 (r'[\\#]', ttype),
                 (end, ttype, '#pop'),
             ]
+
+        # no interpolation, and only the quote and the backslash can be escaped
+        states['simple-string-single'] = [
+            (r"\\[\\']", String.Escape),
+            (r"(?:[^\\']|\\(?![\\']))+", String.Single),
+            (r"'", String.Single, '#pop'),
+        ]
 
         # braced quoted strings
         for lbrace, rbrace, bracecc, name in \
@@ -256,13 +263,13 @@ class RubyLexer(ExtendedRegexLexer):
             (r'(?<![\w)\]}])(<<[-~]?)(["`\']?)([a-zA-Z_]\w*)(\2)(.*?\n)',
              heredoc_callback),
             # empty string heredocs
-            (r'(<<[-~]?)("|\')()(\2)(.*?\n)', heredoc_callback),
+            (r'(<<[-~]?)(["\'])()(\2)(.*?\n)', heredoc_callback),
             (r'__END__', Comment.Preproc, 'end-part'),
             # multiline regex (after keywords or assignments)
             (r'(?:^|(?<=[=<>~!:])|'
-             r'(?<=(?:\s|;)when\s)|'
-             r'(?<=(?:\s|;)or\s)|'
-             r'(?<=(?:\s|;)and\s)|'
+             r'(?<=[\s;]when\s)|'
+             r'(?<=[\s;]or\s)|'
+             r'(?<=[\s;]and\s)|'
              r'(?<=\.index\s)|'
              r'(?<=\.scan\s)|'
              r'(?<=\.sub\s)|'
@@ -270,8 +277,8 @@ class RubyLexer(ExtendedRegexLexer):
              r'(?<=\.gsub\s)|'
              r'(?<=\.gsub!\s)|'
              r'(?<=\.match\s)|'
-             r'(?<=(?:\s|;)if\s)|'
-             r'(?<=(?:\s|;)elsif\s)|'
+             r'(?<=[\s;]if\s)|'
+             r'(?<=[\s;]elsif\s)|'
              r'(?<=^when\s)|'
              r'(?<=^index\s)|'
              r'(?<=^scan\s)|'
@@ -296,13 +303,17 @@ class RubyLexer(ExtendedRegexLexer):
             # there so that you can use the ternary operator.
             # stupid example:
             #   x>=0?n[x]:""
-            (r'(0_?[0-7]+(?:_[0-7]+)*)(\s*)([/?])?',
+            # Numbers can end with "r" (rational), "i" (imaginary) or both.
+            (r'(\d+(?:_\d+)*(?:\.\d+(?:_\d+)*(?:[eE][+-]?\d+(?:_\d+)*)?'
+             r'|[eE][+-]?\d+(?:_\d+)*)(?:ri?\b|i\b)?)(\s*)([/?])?',
+             bygroups(Number.Float, Whitespace, Operator)),
+            (r'(0[oO]?_?[0-7]+(?:_[0-7]+)*(?:ri?\b|i\b)?)(\s*)([/?])?',
              bygroups(Number.Oct, Whitespace, Operator)),
-            (r'(0x[0-9A-Fa-f]+(?:_[0-9A-Fa-f]+)*)(\s*)([/?])?',
+            (r'(0[xX][0-9A-Fa-f]+(?:_[0-9A-Fa-f]+)*(?:ri?\b|i\b)?)(\s*)([/?])?',
              bygroups(Number.Hex, Whitespace, Operator)),
-            (r'(0b[01]+(?:_[01]+)*)(\s*)([/?])?',
+            (r'(0[bB][01]+(?:_[01]+)*(?:ri?\b|i\b)?)(\s*)([/?])?',
              bygroups(Number.Bin, Whitespace, Operator)),
-            (r'([\d]+(?:_\d+)*)(\s*)([/?])?',
+            (r'((?:0[dD])?\d+(?:_\d+)*(?:ri?\b|i\b)?)(\s*)([/?])?',
              bygroups(Number.Integer, Whitespace, Operator)),
             # Names
             (r'@@[a-zA-Z_]\w*', Name.Variable.Class),
@@ -409,6 +420,8 @@ class RubyConsoleLexer(Lexer):
     _example = 'rbcon/console'
 
     _prompt_re = re.compile(r'irb\([a-zA-Z_]\w*\):\d{3}:\d+[>*"\'] '
+                            r'|(?:[a-z][\w-]*-)?[0-9]+(?:\.[0-9]+)+'
+                            r'(?:-[\w.-]+)?(?:@[\w.-]+)? :[0-9]+[ \"\'?]> '
                             r'|>> |\?> ')
 
     def get_tokens_unprocessed(self, text):
@@ -416,7 +429,7 @@ class RubyConsoleLexer(Lexer):
 
         curcode = ''
         insertions = []
-        for match in line_re.finditer(text):
+        for match in all_lines_re.finditer(text):
             line = match.group()
             m = self._prompt_re.match(line)
             if m is not None:
@@ -431,7 +444,7 @@ class RubyConsoleLexer(Lexer):
                     curcode = ''
                     insertions = []
                 yield match.start(), Generic.Output, line
-        if curcode:
+        if curcode or insertions:
             yield from do_insertions(
                 insertions, rblexer.get_tokens_unprocessed(curcode))
 
@@ -485,6 +498,10 @@ class FancyLexer(RegexLexer):
             # DoubleQuotedString
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
             # keywords
+            (r'(def)(\s+)([a-zA-Z](?:\w|[-+?!=*/^><%]){0,99}:)',
+             bygroups(Keyword, Whitespace, Name.Function), 'fancy-signature'),
+            (r'(def)(\s+)(?:(self|[A-Z]\w*)(\s+))?([a-zA-Z_]\w*)(?=\s*\{)',
+             bygroups(Keyword, Whitespace, using(this), Whitespace, Name.Function)),
             (r'(def|class|try|catch|finally|retry|return|return_local|match|'
              r'case|->|=>)\b', Keyword),
             # constants
@@ -500,7 +517,7 @@ class FancyLexer(RegexLexer):
             # functions
             # the bound keeps the attempt at a long word that does not end in
             # a colon from scanning all of it again at each of its characters
-            (r'[a-zA-Z](?:\w|[-+?!=*/^><%]){0,99}:', Name.Function),
+            (r'[a-zA-Z](?:\w|[-+?!=*/^><%]){0,99}:', Name.Function.Call),
             # operators, must be below functions
             (r'[-+*/~,<>=&!?%^\[\].$]+', Operator),
             (r'[A-Z]\w*', Name.Constant),
@@ -520,5 +537,10 @@ class FancyLexer(RegexLexer):
              bygroups(Number.Integer, Whitespace, Operator)),
             (r'\d+([eE][+-]?[0-9]+)|\d+\.\d+([eE][+-]?[0-9]+)?', Number.Float),
             (r'\d+', Number.Integer)
-        ]
+        ],
+        'fancy-signature': [
+            (r'\{', Punctuation, '#pop'),
+            (r'[a-zA-Z](?:\w|[-+?!=*/^><%]){0,99}:', Name.Function),
+            include('root'),
+        ],
     }

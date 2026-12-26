@@ -73,22 +73,22 @@
 'Sudoku'      Keyword.Type
 ','           Punctuation
 '\n    '      Text.Whitespace
-'makeSudoku'  Name.Function
+'makeSudoku'  Name
 ','           Punctuation
 ' '           Text.Whitespace
-'solve'       Name.Function
+'solve'       Name
 ','           Punctuation
 ' '           Text.Whitespace
-'eliminate'   Name.Function
+'eliminate'   Name
 ','           Punctuation
 ' '           Text.Whitespace
-'analyze'     Name.Function
+'analyze'     Name
 ','           Punctuation
 ' '           Text.Whitespace
-'backtrack'   Name.Function
+'backtrack'   Name
 ','           Punctuation
 '\n    '      Text.Whitespace
-'main'        Name.Function
+'main'        Name
 '\n    '      Text.Whitespace
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -110,19 +110,19 @@
 'List'        Name.Namespace
 ' '           Text.Whitespace
 '('           Punctuation
-'union'       Name.Function
+'union'       Name
 ','           Punctuation
-'intersperse' Name.Function
+'intersperse' Name
 ','           Punctuation
-'transpose'   Name.Function
+'transpose'   Name
 ','           Punctuation
 '('           Punctuation
 '\\\\'        Operator
 ')'           Punctuation
 ','           Punctuation
-'nub'         Name.Function
+'nub'         Name
 ','           Punctuation
-'nubBy'       Name.Function
+'nubBy'       Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -433,9 +433,9 @@
 
 'getRow'      Name.Function
 ','           Punctuation
-'getCol'      Name
+'getCol'      Name.Function
 ','           Punctuation
-'getBox'      Name
+'getBox'      Name.Function
 ' '           Text.Whitespace
 '::'          Operator.Word
 ' '           Text.Whitespace
@@ -1013,7 +1013,7 @@
 'foldr'       Name
 ' '           Text.Whitespace
 '('           Punctuation
-'\\'          Name.Function
+'\\'          Operator
 'c'           Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -1086,7 +1086,7 @@
 'foldr'       Name
 ' '           Text.Whitespace
 '('           Punctuation
-'\\'          Name.Function
+'\\'          Operator
 'c'           Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -1211,7 +1211,7 @@
 'nubBy'       Name
 ' '           Text.Whitespace
 '('           Punctuation
-'\\'          Name.Function
+'\\'          Operator
 '('           Punctuation
 'x'           Name
 ','           Punctuation
@@ -1355,7 +1355,7 @@
 'any'         Name
 ' '           Text.Whitespace
 '('           Punctuation
-'\\'          Name.Function
+'\\'          Operator
 'x'           Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -2088,7 +2088,7 @@
 'map'         Name
 ' '           Text.Whitespace
 '('           Punctuation
-'\\'          Name.Function
+'\\'          Operator
 'x'           Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -2354,7 +2354,7 @@
 ' '           Text.Whitespace
 '='           Operator.Word
 ' '           Text.Whitespace
-'\\'          Name.Function
+'\\'          Operator
 'rest'        Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -2621,7 +2621,7 @@
 'zipWith'     Name
 ' '           Text.Whitespace
 '('           Punctuation
-'\\'          Name.Function
+'\\'          Operator
 'n'           Name
 ' '           Text.Whitespace
 's'           Name
@@ -4295,7 +4295,7 @@
 'mapM_'       Name
 ' '           Text.Whitespace
 '('           Punctuation
-'\\'          Name.Function
+'\\'          Operator
 'p'           Name
 ' '           Text.Whitespace
 '->'          Operator.Word

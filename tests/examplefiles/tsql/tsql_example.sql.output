@@ -30,7 +30,7 @@
 
 'select'      Keyword
 '\n    '      Text.Whitespace
-'left'        Name.Function
+'left'        Name.Builtin
 '('           Punctuation
 'emp'         Name
 '.'           Punctuation
@@ -121,14 +121,14 @@
 ' '           Text.Whitespace
 '@TextToFind' Name.Variable
 ' '           Text.Whitespace
-'nvarchar'    Name.Class
+'nvarchar'    Keyword.Type
 '('           Punctuation
 '100'         Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'N'           Name
+'N'           Literal.String.Affix
 "'some\ntext across\nmultiple lines'" Literal.String.Single
 ';'           Punctuation
 '\n\n'        Text.Whitespace
@@ -137,7 +137,7 @@
 ' '           Text.Whitespace
 '@TextToFind' Name.Variable
 ' '           Text.Whitespace
-'varchar'     Name.Class
+'varchar'     Keyword.Type
 '('           Punctuation
 '32'          Literal.Number.Integer
 ')'           Punctuation
@@ -166,7 +166,7 @@
 ' '           Text.Whitespace
 '@Count'      Name.Variable
 ' '           Text.Whitespace
-'int'         Name.Class
+'int'         Keyword.Type
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
@@ -333,7 +333,7 @@
 '@@Error'     Name.Builtin
 ','           Punctuation
 ' '           Text.Whitespace
-'$PARTITion'  Name.Function
+'$PARTITion'  Name.Builtin
 '.'           Punctuation
 'RangePF1'    Name
 '('           Punctuation

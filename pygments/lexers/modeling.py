@@ -191,7 +191,7 @@ class BugsLexer(RegexLexer):
             # Number Literals
             (r'[-+]?[0-9]*\.?[0-9]+([eE][-+]?[0-9]+)?', Number),
             # Punctuation
-            (r'\[|\]|\(|\)|:|,|;', Punctuation),
+            (r'[\[\]():,;]', Punctuation),
             # Assignment operators
             # SLexer makes these tokens Operators.
             (r'<-|~', Operator),
@@ -276,11 +276,11 @@ class JagsLexer(RegexLexer):
             include('names'),
             # Number Literals
             (r'[-+]?[0-9]*\.?[0-9]+([eE][-+]?[0-9]+)?', Number),
-            (r'\[|\]|\(|\)|:|,|;', Punctuation),
+            (r'[\[\]():,;]', Punctuation),
             # Assignment operators
             (r'<-|~', Operator),
             # # JAGS includes many more than OpenBUGS
-            (r'\+|-|\*|\/|\|\|[&]{2}|[<>=]=?|\^|%.*?%', Operator),
+            (r'\+|-|\*|/|\|\|[&]{2}|[<>=]=?|\^|%.*?%', Operator),
             (r'[{}]', Punctuation),
         ]
     }
@@ -357,14 +357,14 @@ class StanLexer(RegexLexer):
             (r'[A-Za-z]\w*__\b', Name.Builtin.Pseudo),
             (r'({})\b'.format(r'|'.join(_stan_builtins.RESERVED)), Keyword.Reserved),
             # user-defined functions
-            (r'[A-Za-z]\w*(?=\s*\()]', Name.Function),
+            (r'[A-Za-z]\w*(?=\s*\()', Name.Function),
             # Imaginary Literals
             (r'[0-9]+(\.[0-9]*)?([eE][+-]?[0-9]+)?i', Number.Float),
             (r'\.[0-9]+([eE][+-]?[0-9]+)?i', Number.Float),
             (r'[0-9]+i', Number.Float),
-            # Real Literals
-            (r'[0-9]+(\.[0-9]*)?([eE][+-]?[0-9]+)?', Number.Float),
-            (r'\.[0-9]+([eE][+-]?[0-9]+)?', Number.Float),
+            # Real literals require a decimal point or an exponent.
+            (r'([0-9]+\.[0-9]*|\.[0-9]+)([eE][+-]?[0-9]+)?', Number.Float),
+            (r'[0-9]+[eE][+-]?[0-9]+', Number.Float),
             # Integer Literals
             (r'[0-9]+', Number.Integer),
             # Regular variable names

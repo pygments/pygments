@@ -35,7 +35,7 @@ class VisualPrologBaseLexer(RegexLexer):
             (r'@\w+', Name.Variable),
             (r'[a-z]\w*', Name),
             (r'/\*', Comment, 'comment'),
-            (r'\%', Comment, 'commentline'),
+            (r'%', Comment, 'commentline'),
             (r'"', String.Symbol, 'string'),
             (r'\'', String.Symbol, 'stringsingle'),
             (r'@"', String.Symbol, 'atstring'),

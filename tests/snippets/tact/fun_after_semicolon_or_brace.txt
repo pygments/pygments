@@ -1,0 +1,43 @@
+Used to loop forever if a function directly follows a ``;`` or ``}``.
+
+---input---
+;fun a() {}fun b() {}get fun c() {}
+getfun()
+
+---tokens---
+';'           Punctuation
+'fun'         Keyword
+' '           Text.Whitespace
+'a'           Name.Function
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+''            Punctuation
+'fun'         Keyword
+' '           Text.Whitespace
+'b'           Name.Function
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+''            Punctuation
+'get'         Keyword
+' '           Text.Whitespace
+'fun'         Keyword
+' '           Text.Whitespace
+'c'           Name.Function
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+''            Punctuation
+'\n'          Text.Whitespace
+
+'getfun'      Name.Function.Call
+'('           Punctuation
+')'           Punctuation
+'\n'          Text.Whitespace

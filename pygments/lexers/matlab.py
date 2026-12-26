@@ -11,7 +11,7 @@
 import re
 
 from pygments.lexer import Lexer, RegexLexer, bygroups, default, words, \
-    do_insertions, include
+    do_insertions, include, all_lines_re
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Generic, Whitespace
 
@@ -73,8 +73,8 @@ class MatlabLexer(RegexLexer):
             (r'\b\d+\b', Number.Integer),
 
             # punctuation:
-            (r'\[|\]|\(|\)|\{|\}|:|@|\.|,', Punctuation),
-            (r'=|:|;', Punctuation),
+            (r'[\[\](){}:@.,]', Punctuation),
+            (r'[=:;]', Punctuation),
 
             # quote can be transpose, instead of string:
             # (not great, but handles common cases...)
@@ -2754,9 +2754,6 @@ class MatlabLexer(RegexLexer):
             return 0.2
 
 
-line_re  = re.compile('[^\n]*\n')
-
-
 class MatlabSessionLexer(Lexer):
     """
     For Matlab sessions.  Modeled after PythonConsoleLexer.
@@ -2775,7 +2772,7 @@ class MatlabSessionLexer(Lexer):
         insertions = []
         continuation = False
 
-        for match in line_re.finditer(text):
+        for match in all_lines_re.finditer(text):
             line = match.group()
 
             if line.startswith('>> '):
@@ -2808,7 +2805,7 @@ class MatlabSessionLexer(Lexer):
                 else:
                     curcode += line
             else:
-                if curcode:
+                if curcode or insertions:
                     yield from do_insertions(
                         insertions, mlexer.get_tokens_unprocessed(curcode))
                     curcode = ''
@@ -2823,7 +2820,7 @@ class MatlabSessionLexer(Lexer):
             else:
                 continuation = False
 
-        if curcode:  # or item:
+        if curcode or insertions:
             yield from do_insertions(
                 insertions, mlexer.get_tokens_unprocessed(curcode))
 
@@ -3192,14 +3189,14 @@ class OctaveLexer(RegexLexer):
             # operators:
             (r'-|==|~=|<|>|<=|>=|&&|&|~|\|\|?', Operator),
             # operators in Octave but not Matlab requiring escape for re:
-            (r'\*=|\+=|\^=|\/=|\\=|\*\*|\+\+|\.\*\*', Operator),
+            (r'\*=|\+=|\^=|/=|\\=|\*\*|\+\+|\.\*\*', Operator),
             # operators requiring escape for re:
-            (r'\.\*|\*|\+|\.\^|\^|\.\\|\.\/|\/|\\', Operator),
+            (r'\.\*|\*|\+|\.\^|\^|\.\\|\./|/|\\', Operator),
 
 
             # punctuation:
             (r'[\[\](){}:@.,]', Punctuation),
-            (r'=|:|;', Punctuation),
+            (r'[=:;]', Punctuation),
 
             (r'"[^"]*"', String),
 
@@ -3272,7 +3269,7 @@ class ScilabLexer(RegexLexer):
             # operators:
             (r'-|==|~=|<|>|<=|>=|&&|&|~|\|\|?', Operator),
             # operators requiring escape for re:
-            (r'\.\*|\*|\+|\.\^|\^|\.\\|\.\/|\/|\\', Operator),
+            (r'\.\*|\*|\+|\.\^|\^|\.\\|\./|/|\\', Operator),
 
             # punctuation:
             (r'[\[\](){}@.,=:;]+', Punctuation),

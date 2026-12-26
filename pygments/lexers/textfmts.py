@@ -36,7 +36,7 @@ class IrcLogsLexer(RegexLexer):
     timestamp = r"""
         (
           # irssi / xchat and others
-          (?: \[|\()?                  # Opening bracket or paren for the timestamp
+          [\[(]?                       # Opening bracket or paren for the timestamp
             (?:                        # Timestamp
                 (?: (?:\d{1,4} [-/])*  # Date as - or /-separated groups of digits
                     (?:\d{1,4})
@@ -44,7 +44,7 @@ class IrcLogsLexer(RegexLexer):
                 (?: \d?\d [:.])*       # Time as :/.-separated groups of 1 or 2 digits
                     (?: \d?\d)
             )
-          (?: \]|\))?\s+               # Closing bracket or paren for the timestamp
+          [\])]?\s+                    # Closing bracket or paren for the timestamp
         |
           # weechat
           \d{4}\s\w{3}\s\d{2}\s        # Date
@@ -135,7 +135,7 @@ class HttpLexer(RegexLexer):
             content_type = match.group(5).strip()
             if ';' in content_type:
                 content_type = content_type[:content_type.find(';')].strip()
-            self.content_type = content_type
+            self.content_type = content_type.lower()
         yield match.start(1), Name.Attribute, match.group(1)
         yield match.start(2), Text, match.group(2)
         yield match.start(3), Operator, match.group(3)
@@ -177,16 +177,15 @@ class HttpLexer(RegexLexer):
         'root': [
             (r'([a-zA-Z][-_a-zA-Z]+)( +)([^ ]+)( +)'
              r'(HTTP)(/)(1\.[01]|2(?:\.0)?|3)(\r?\n|\Z)',
-             bygroups(Name.Function, Text, Name.Namespace, Text,
+             bygroups(Keyword, Text, Name.Entity, Text,
                       Keyword.Reserved, Operator, Number, Text),
              'headers'),
             (r'(HTTP)(/)(1\.[01]|2(?:\.0)?|3)( +)(\d{3})(?:( +)([^\r\n]*))?(\r?\n|\Z)',
              bygroups(Keyword.Reserved, Operator, Number, Text, Number, Text,
                       Name.Exception, Text),
              'headers'),
-            # a word that is not a method: take all of it at once, since the
-            # request line rule scans the whole word each time it fails
-            (r'[-_a-zA-Z]+', Error),
+            # headers without a start line
+            default('headers'),
         ],
         'headers': [
             (r'([^\s:]+)( *)(:)( *)([^\r\n]*)(\r?\n|\Z)', header_callback),

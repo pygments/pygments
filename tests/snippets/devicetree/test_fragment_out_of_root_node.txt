@@ -7,7 +7,7 @@ nodelabel0: nodelabel1: node@0 { foo = "bar"; };
 'nodelabel'   Name.Label
 ':'           Punctuation
 ' '           Text.Whitespace
-'node'        Name.Function
+'node'        Name.Tag
 '@'           Operator
 '0'           Literal.Number.Integer
 ' '           Comment.Multiline
@@ -29,7 +29,7 @@ nodelabel0: nodelabel1: node@0 { foo = "bar"; };
 'nodelabel'   Name.Label
 ':'           Punctuation
 ' '           Text.Whitespace
-'node'        Name.Function
+'node'        Name.Tag
 ' '           Comment.Multiline
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -52,7 +52,7 @@ nodelabel0: nodelabel1: node@0 { foo = "bar"; };
 'nodelabel1'  Name.Label
 ':'           Punctuation
 ' '           Text.Whitespace
-'node'        Name.Function
+'node'        Name.Tag
 '@'           Operator
 '0'           Literal.Number.Integer
 ' '           Comment.Multiline

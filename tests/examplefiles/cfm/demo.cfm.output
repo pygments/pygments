@@ -64,7 +64,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'Now'         Name.Function
+'Now'         Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '>'           Name.Builtin
@@ -82,7 +82,7 @@
 '>'           Punctuation
 '\n '         Text
 '#'           Punctuation
-'DateFormat'  Name.Function
+'DateFormat'  Name.Function.Call
 '('           Punctuation
 'RightNow'    Name.Variable
 ')'           Punctuation
@@ -94,7 +94,7 @@
 '>'           Punctuation
 '\n '         Text
 '#'           Punctuation
-'DateFormat'  Name.Function
+'DateFormat'  Name.Function.Call
 '('           Punctuation
 'RightNow'    Name.Variable
 ','           Punctuation
@@ -110,7 +110,7 @@
 '>'           Punctuation
 '\n '         Text
 '#'           Punctuation
-'TimeFormat'  Name.Function
+'TimeFormat'  Name.Function.Call
 '('           Punctuation
 'RightNow'    Name.Variable
 ')'           Punctuation
@@ -122,7 +122,7 @@
 '>'           Punctuation
 '\n '         Text
 '#'           Punctuation
-'TimeFormat'  Name.Function
+'TimeFormat'  Name.Function.Call
 '('           Punctuation
 'RightNow'    Name.Variable
 ','           Punctuation
@@ -138,7 +138,7 @@
 '>'           Punctuation
 '\n '         Text
 '#'           Punctuation
-'IsDate'      Name.Function
+'IsDate'      Name.Function.Call
 '('           Punctuation
 'RightNow'    Name.Variable
 ')'           Punctuation
@@ -150,7 +150,7 @@
 '>'           Punctuation
 '\n '         Text
 '#'           Punctuation
-'IsDate'      Name.Function
+'IsDate'      Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'January 31, 2007' Literal.String.Double
@@ -164,7 +164,7 @@
 '>'           Punctuation
 '\n '         Text
 '#'           Punctuation
-'IsDate'      Name.Function
+'IsDate'      Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'foo'         Literal.String.Double
@@ -178,7 +178,7 @@
 '>'           Punctuation
 '\n '         Text
 '#'           Punctuation
-'DaysInMonth' Name.Function
+'DaysInMonth' Name.Function.Call
 '('           Punctuation
 'RightNow'    Name.Variable
 ')'           Punctuation

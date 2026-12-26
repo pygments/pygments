@@ -136,7 +136,7 @@ class SASLexer(RegexLexer):
         ],
         # Special highlight for proc, data, quit, run
         'proc-data': [
-            (r'\b(proc \w+|data|run|quit)[\s;]',
+            (r'\b(proc\s+\w+|data|run|quit)(?=[\s;])',
              Keyword.Reserved),
         ],
         # Special highlight cards and datalines
@@ -188,7 +188,7 @@ class SASLexer(RegexLexer):
         # Strings and user-defined variables and macros (order matters)
         'vars-strings': [
             (r'&[a-z_]\w{0,31}\.?', Name.Variable),
-            (r'%[a-z_]\w{0,31}', Name.Function),
+            (r'%[a-z_]\w{0,31}', Name.Function.Call),
             (r'\'', String, 'string_squote'),
             (r'"', String, 'string_dquote'),
         ],

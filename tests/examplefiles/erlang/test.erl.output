@@ -141,9 +141,9 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'gen_tcp'     Name.Namespace
+'gen_tcp'     Name.Namespace.Ref
 ':'           Punctuation
-'listen'      Name.Function
+'listen'      Name.Function.Call
 '('           Punctuation
 'Port'        Name.Variable
 ','           Punctuation
@@ -206,9 +206,9 @@
 '\n    '      Text.Whitespace
 'case'        Keyword
 ' '           Text.Whitespace
-'gen_tcp'     Name.Namespace
+'gen_tcp'     Name.Namespace.Ref
 ':'           Punctuation
-'accept'      Name.Function
+'accept'      Name.Function.Call
 '('           Punctuation
 'LSocket'     Name.Variable
 ')'           Punctuation
@@ -262,9 +262,9 @@
 '-'           Operator
 '>'           Operator
 '\n            ' Text.Whitespace
-'io'          Name.Namespace
+'io'          Name.Namespace.Ref
 ':'           Punctuation
-'format'      Name.Function
+'format'      Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'Socket accept error: ' Literal.String
@@ -312,9 +312,9 @@
 '\n    '      Text.Whitespace
 'case'        Keyword
 ' '           Text.Whitespace
-'gen_tcp'     Name.Namespace
+'gen_tcp'     Name.Namespace.Ref
 ':'           Punctuation
-'recv'        Name.Function
+'recv'        Name.Function.Call
 '('           Punctuation
 'Socket'      Name.Variable
 ','           Punctuation
@@ -396,9 +396,9 @@
 '-'           Operator
 '>'           Operator
 '\n    '      Text.Whitespace
-'io'          Name.Namespace
+'io'          Name.Namespace.Ref
 ':'           Punctuation
-'format'      Name.Function
+'format'      Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'Players:'    Literal.String
@@ -411,9 +411,9 @@
 ')'           Punctuation
 ','           Punctuation
 '\n    '      Text.Whitespace
-'lists'       Name.Namespace
+'lists'       Name.Namespace.Ref
 ':'           Punctuation
-'foreach'     Name.Function
+'foreach'     Name.Function.Call
 '('           Punctuation
 'fun'         Keyword
 '('           Punctuation
@@ -423,9 +423,9 @@
 '-'           Operator
 '>'           Operator
 ' '           Text.Whitespace
-'io'          Name.Namespace
+'io'          Name.Namespace.Ref
 ':'           Punctuation
-'format'      Name.Function
+'format'      Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 '>>> '        Literal.String
@@ -481,9 +481,9 @@
 ')'           Punctuation
 ','           Punctuation
 '\n            ' Text.Whitespace
-'io'          Name.Namespace
+'io'          Name.Namespace.Ref
 ':'           Punctuation
-'format'      Name.Function
+'format'      Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'client connected: ' Literal.String
@@ -534,9 +534,9 @@
 ')'           Punctuation
 ','           Punctuation
 '\n            ' Text.Whitespace
-'io'          Name.Namespace
+'io'          Name.Namespace.Ref
 ':'           Punctuation
-'format'      Name.Function
+'format'      Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'client disconnected: ' Literal.String
@@ -555,9 +555,9 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'lists'       Name.Namespace
+'lists'       Name.Namespace.Ref
 ':'           Punctuation
-'delete'      Name.Function
+'delete'      Name.Function.Call
 '('           Punctuation
 'Player'      Name.Variable
 ','           Punctuation
@@ -664,9 +664,9 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'lists'       Name.Namespace
+'lists'       Name.Namespace.Ref
 ':'           Punctuation
-'keysearch'   Name.Function
+'keysearch'   Name.Function.Call
 '('           Punctuation
 'Socket'      Name.Variable
 ','           Punctuation
@@ -704,9 +704,9 @@
 '-'           Operator
 '>'           Operator
 '\n    '      Text.Whitespace
-'lists'       Name.Namespace
+'lists'       Name.Namespace.Ref
 ':'           Punctuation
-'keydelete'   Name.Function
+'keydelete'   Name.Function.Call
 '('           Punctuation
 'Player'      Name.Variable
 '#player.socket' Name.Label
@@ -748,7 +748,7 @@
 '-'           Operator
 '>'           Operator
 '\n            ' Text.Whitespace
-'gen_tcp'     Name.Namespace
+'gen_tcp'     Name.Namespace.Ref
 ':'           Punctuation
 'send'        Name.Builtin
 '('           Punctuation
@@ -796,9 +796,9 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'lists'       Name.Namespace
+'lists'       Name.Namespace.Ref
 ':'           Punctuation
-'filter'      Name.Function
+'filter'      Name.Function.Call
 '('           Punctuation
 'fun'         Keyword
 '('           Punctuation
@@ -822,9 +822,9 @@
 ')'           Punctuation
 ','           Punctuation
 '\n    '      Text.Whitespace
-'lists'       Name.Namespace
+'lists'       Name.Namespace.Ref
 ':'           Punctuation
-'foreach'     Name.Function
+'foreach'     Name.Function.Call
 '('           Punctuation
 'fun'         Keyword
 '('           Punctuation
@@ -834,7 +834,7 @@
 '-'           Operator
 '>'           Operator
 ' '           Text.Whitespace
-'gen_tcp'     Name.Namespace
+'gen_tcp'     Name.Namespace.Ref
 ':'           Punctuation
 'send'        Name.Builtin
 '('           Punctuation
@@ -1024,16 +1024,16 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'string'      Name.Namespace
+'string'      Name.Namespace.Ref
 ':'           Punctuation
-'substr'      Name.Function
+'substr'      Name.Function.Call
 '('           Punctuation
 'String'      Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'string'      Name.Namespace
+'string'      Name.Namespace.Ref
 ':'           Punctuation
-'span'        Name.Function
+'span'        Name.Function.Call
 '('           Punctuation
 'String'      Name.Variable
 ','           Punctuation
@@ -1045,9 +1045,9 @@
 ')'           Punctuation
 ','           Punctuation
 '\n    '      Text.Whitespace
-'string'      Name.Namespace
+'string'      Name.Namespace.Ref
 ':'           Punctuation
-'substr'      Name.Function
+'substr'      Name.Function.Call
 '('           Punctuation
 'LStripped'   Name.Variable
 ','           Punctuation
@@ -1055,9 +1055,9 @@
 '1'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text.Whitespace
-'string'      Name.Namespace
+'string'      Name.Namespace.Ref
 ':'           Punctuation
-'cspan'       Name.Function
+'cspan'       Name.Function.Call
 '('           Punctuation
 'LStripped'   Name.Variable
 ','           Punctuation
@@ -1103,20 +1103,20 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'erlang'      Name.Namespace
+'erlang'      Name.Namespace.Ref
 ':'           Punctuation
-'universaltime' Name.Function
+'universaltime' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ','           Punctuation
 '\n    '      Text.Whitespace
-'lists'       Name.Namespace
+'lists'       Name.Namespace.Ref
 ':'           Punctuation
-'flatten'     Name.Function
+'flatten'     Name.Function.Call
 '('           Punctuation
-'io_lib'      Name.Namespace
+'io_lib'      Name.Namespace.Ref
 ':'           Punctuation
-'format'      Name.Function
+'format'      Name.Function.Call
 '('           Punctuation
 '\n                    ' Text.Whitespace
 '"'           Literal.String

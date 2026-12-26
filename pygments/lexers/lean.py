@@ -119,7 +119,7 @@ class Lean3Lexer(RegexLexer):
         ],
         'string': [
             (r'[^\\"]+', String.Double),
-            (r"(?:(\\[\\\"'nt])|(\\x[0-9a-fA-F]{2})|(\\u[0-9a-fA-F]{4}))", String.Escape),
+            (r"(\\[\\\"'nt])|(\\x[0-9a-fA-F]{2})|(\\u[0-9a-fA-F]{4})", String.Escape),
             ('"', String.Double, '#pop'),
         ],
     }

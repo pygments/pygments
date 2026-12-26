@@ -45,7 +45,7 @@ class RegoLexer(RegexLexer):
             (r'"(?:\\[\s\S]|[^"\\])*"', String.Double),
             (r'`[^`]*`', String.Backtick),
             (r'-?\d+(\.\d+)?', Number),
-            (r'(==|!=|<=|>=|:=)', Operator),  # Compound operators
+            (r'==|!=|<=|>=|:=', Operator),  # Compound operators
             (r'[=<>+\-*/%&|]', Operator),     # Single-character operators
             (r'[\[\]{}(),.:;]', Punctuation),
         ]

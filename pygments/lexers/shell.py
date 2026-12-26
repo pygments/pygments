@@ -11,7 +11,7 @@
 import re
 
 from pygments.lexer import Lexer, RegexLexer, do_insertions, bygroups, \
-    include, default, this, using, words, line_re
+    include, default, this, using, words, all_lines_re
 from pygments.token import Punctuation, Whitespace, \
     Text, Comment, Operator, Keyword, Name, String, Number, Generic
 from pygments.util import shebang_matches
@@ -67,10 +67,17 @@ class BashLexer(RegexLexer):
             (r'\A#!.+\n', Comment.Hashbang),
             (r'#.*\n', Comment.Single),
             (r'\\[\w\W]', String.Escape),
+            # history expansion; not ``[!0-9]``, which negates a glob class
+            (r'(?<!\[)!(?:[!$*^%#]|-\d+|\d+|\?(?:[^?\\\n]|\\.)*\??)',
+             String.Interpol),
             (r'(\b\w+)(\s*)(\+?=)', bygroups(Name.Variable, Whitespace, Operator)),
             (r'[\[\]{}()=]', Operator),
             (r'<<<', Operator),  # here-string
-            (r'<<-?\s*(\'?)\\?(\w+)[\w\W]+?\2', String),
+            # a here-document without its delimiter line extends to the end
+            (r'<<-\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
+             r'(?:[\w\W]*?^\t*\2$|[\w\W]*)', String),
+            (r'<<\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
+             r'(?:[\w\W]*?^\2$|[\w\W]*)', String),
             (r'&&|\|\|', Operator),
         ],
         'data': [
@@ -125,6 +132,8 @@ class BashLexer(RegexLexer):
     def analyse_text(text):
         if shebang_matches(text, r'(ba|z|)sh'):
             return 1
+        if text.startswith(('#compdef ', '#compdef\t')):
+            return 1
         if text.startswith('$ '):
             return 0.2
 
@@ -169,7 +178,7 @@ class ShellSessionBaseLexer(Lexer):
         insertions = []
         backslash_continuation = False
 
-        for match in line_re.finditer(text):
+        for match in all_lines_re.finditer(text):
             line = match.group()
 
             venv_match = self._venv.match(line)
@@ -531,9 +540,14 @@ class BatchLexer(RegexLexer):
              bygroups(String.Double, using(this, state='string'), Text,
                       Punctuation)),
             (r'"', String.Double, ('#pop', 'for2', 'string')),
-            (rf"('(?:%%|{_variable}|[\w\W])*?')([{_nlws}]*)(\))",
+            # Every part of the string must match in only one way, otherwise an
+            # unterminated string backtracks exponentially. The second
+            # alternative is for strings with an unbalanced ``%``.
+            (rf"('(?:%%|{_variable}|(?!%%|{_variable})[\w\W])*?'|"
+             rf"'[\w\W]*?')([{_nlws}]*)(\))",
              bygroups(using(this, state='sqstring'), Text, Punctuation)),
-            (rf'(`(?:%%|{_variable}|[\w\W])*?`)([{_nlws}]*)(\))',
+            (rf'(`(?:%%|{_variable}|(?!%%|{_variable})[\w\W])*?`|'
+             rf'`[\w\W]*?`)([{_nlws}]*)(\))',
              bygroups(using(this, state='bqstring'), Text, Punctuation)),
             include('for2')
         ],
@@ -633,7 +647,8 @@ class TcshLexer(RegexLexer):
             (r'\\[\w\W]', String.Escape),
             (r'(\b\w+)(\s*)(=)', bygroups(Name.Variable, Text, Operator)),
             (r'[\[\]{}()=]+', Operator),
-            (r'<<\s*(\'?)\\?(\w+)[\w\W]+?\2', String),
+            (r'<<\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
+             r'(?:[\w\W]*?^\2$|[\w\W]*)', String),
             (r';', Punctuation),
         ],
         'data': [
@@ -705,12 +720,12 @@ class PowerShellLexer(RegexLexer):
         'valuefromremainingarguments helpmessage try catch throw').split()
 
     operators = (
-        'and as band bnot bor bxor casesensitive ccontains ceq cge cgt cle '
-        'clike clt cmatch cne cnotcontains cnotlike cnotmatch contains '
-        'creplace eq exact f file ge gt icontains ieq ige igt ile ilike ilt '
-        'imatch ine inotcontains inotlike inotmatch ireplace is isnot le like '
-        'lt match ne not notcontains notlike notmatch or regex replace '
-        'wildcard').split()
+        'and as band bnot bor bxor casesensitive ccontains ceq cge cgt cin cle '
+        'clike clt cmatch cne cnotcontains cnotin cnotlike cnotmatch contains '
+        'creplace eq exact f file ge gt icontains ieq ige igt iin ile ilike '
+        'ilt imatch in ine inotcontains inotin inotlike inotmatch ireplace '
+        'is isnot le like lt match ne not notcontains notin notlike notmatch '
+        'or regex replace wildcard').split()
 
     verbs = (
         'write where watch wait use update unregister unpublish unprotect '
@@ -753,7 +768,7 @@ class PowerShellLexer(RegexLexer):
             (r'#[^\n]*?$', Comment),
             (r'(&lt;|<)#', Comment.Multiline, 'multline'),
             (r'@"\n', String.Heredoc, 'heredoc-double'),
-            (r"@'\n.*?\n'@", String.Heredoc),
+            (r"@'\n", String.Heredoc, 'heredoc-single'),
             # escaped syntax
             (r'`[\'"$@-]', Punctuation),
             (r'"', String.Double, 'string'),
@@ -764,7 +779,7 @@ class PowerShellLexer(RegexLexer):
             (r'-({})\b'.format('|'.join(operators)), Operator),
             (r'({})-[a-z_]\w*\b'.format('|'.join(verbs)), Name.Builtin),
             (r'({})\s'.format('|'.join(aliases_)), Name.Builtin),
-            (r'\[[a-z_\[][\w. `,\[\]]*\]', Name.Constant),  # .net [type]s
+            (r'\[[a-z_\[][\w. `,\[\]]{0,128}\]', Name.Constant),  # .net [type]s
             (r'-[a-z_]\w*', Name),
             (r'\w+', Name),
             (r'[.,;:@{}\[\]$()=+*/\\&%!~?^`|<>-]', Punctuation),
@@ -788,11 +803,16 @@ class PowerShellLexer(RegexLexer):
             (r'"', String.Double, '#pop'),
         ],
         'heredoc-double': [
-            (r'\n"@', String.Heredoc, '#pop'),
+            (r'^"@', String.Heredoc, '#pop'),
             (r'\$\(', Punctuation, 'child'),
             (r'[^$\n]+', String.Heredoc),
             (r".", String.Heredoc),
-        ]
+        ],
+        'heredoc-single': [
+            (r"^'@", String.Heredoc, '#pop'),
+            (r'[^\n]*\n', String.Heredoc),
+            (r'[^\n]+', String.Heredoc),
+        ],
     }
 
 
@@ -856,7 +876,10 @@ class FishShellLexer(RegexLexer):
             (r'\\[\w\W]', String.Escape),
             (r'(\b\w+)(\s*)(=)', bygroups(Name.Variable, Whitespace, Operator)),
             (r'[\[\]()=]', Operator),
-            (r'<<-?\s*(\'?)\\?(\w+)[\w\W]+?\2', String),
+            (r'<<-\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
+             r'(?:[\w\W]*?^\t*\2$|[\w\W]*)', String),
+            (r'<<\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
+             r'(?:[\w\W]*?^\2$|[\w\W]*)', String),
         ],
         'data': [
             (r'(?s)\$?"(\\.|[^"\\$])*"', String.Double),
@@ -864,7 +887,7 @@ class FishShellLexer(RegexLexer):
             (r"(?s)\$'(\\.|[^'\\])*'", String.Single),
             (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
             (r';', Punctuation),
-            (r'&|\||\^|<|>', Operator),
+            (r'[&|^<>]', Operator),
             (r'\s+', Text),
             (r'\d+(?= |\Z)', Number),
             (r'[^=\s\[\]{}()$"\'`\\<&|;]+', Text),

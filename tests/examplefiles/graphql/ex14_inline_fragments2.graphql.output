@@ -18,7 +18,7 @@
 ' '           Text.Whitespace
 'on'          Keyword
 ' '           Text.Whitespace
-'Human'       Name.Class
+'Human'       Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n      '    Text.Whitespace
@@ -30,7 +30,7 @@
 ' '           Text.Whitespace
 'on'          Keyword
 ' '           Text.Whitespace
-'Droid'       Name.Class
+'Droid'       Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n      '    Text.Whitespace
@@ -42,7 +42,7 @@
 ' '           Text.Whitespace
 'on'          Keyword
 ' '           Text.Whitespace
-'Starship'    Name.Class
+'Starship'    Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n      '    Text.Whitespace

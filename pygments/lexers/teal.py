@@ -51,7 +51,7 @@ class TealLexer(RegexLexer):
         'AssetReserve', 'AssetFreeze', 'AssetClawback',
     }, suffix=r'\b')
 
-    identifier = r'[^ \t\n]+(?=\/\/)|[^ \t\n]+'
+    identifier = r'[^ \t\n]+(?=//)|[^ \t\n]+'
     newline = r'\r?\n'
     tokens = {
         'root': [
@@ -62,7 +62,7 @@ class TealLexer(RegexLexer):
             # but anything after that is ignored
             ('(' + identifier + ':' + ')' + '([ \t].*)',
                 bygroups(Name.Label, Comment.Single)),
-            (identifier, Name.Function, 'function-args'),
+            (identifier, Name.Builtin, 'function-args'),
         ],
         'function-args': [
             include('whitespace'),

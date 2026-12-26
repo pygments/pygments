@@ -92,8 +92,8 @@ class CrystalLexer(ExtendedRegexLexer):
     def gen_crystalstrings_rules():
         states = {}
         states['strings'] = [
-            (r'\:\w+[!?]?', String.Symbol),
-            (words(CRYSTAL_OPERATORS, prefix=r'\:'), String.Symbol),
+            (r':\w+[!?]?', String.Symbol),
+            (words(CRYSTAL_OPERATORS, prefix=r':'), String.Symbol),
             (r":'(\\\\|\\[^\\]|[^'\\])*'", String.Symbol),
             # This allows arbitrary text after '\ for simplicity
             (r"'(\\\\|\\'|[^']|\\[^'\\]+)'", String.Char),
@@ -204,13 +204,13 @@ class CrystalLexer(ExtendedRegexLexer):
             (r'(?<!\w)(<<-?)(["`\']?)([a-zA-Z_]\w*)(\2)(.*?\n)',
              heredoc_callback),
             # empty string heredocs
-            (r'(<<-?)("|\')()(\2)(.*?\n)', heredoc_callback),
+            (r'(<<-?)(["\'])()(\2)(.*?\n)', heredoc_callback),
             (r'__END__', Comment.Preproc, 'end-part'),
             # multiline regex (after keywords or assignments)
             (r'(?:^|(?<=[=<>~!:])|'
-             r'(?<=(?:\s|;)when\s)|'
-             r'(?<=(?:\s|;)or\s)|'
-             r'(?<=(?:\s|;)and\s)|'
+             r'(?<=[\s;]when\s)|'
+             r'(?<=[\s;]or\s)|'
+             r'(?<=[\s;]and\s)|'
              r'(?<=\.index\s)|'
              r'(?<=\.scan\s)|'
              r'(?<=\.sub\s)|'
@@ -218,8 +218,8 @@ class CrystalLexer(ExtendedRegexLexer):
              r'(?<=\.gsub\s)|'
              r'(?<=\.gsub!\s)|'
              r'(?<=\.match\s)|'
-             r'(?<=(?:\s|;)if\s)|'
-             r'(?<=(?:\s|;)elsif\s)|'
+             r'(?<=[\s;]if\s)|'
+             r'(?<=[\s;]elsif\s)|'
              r'(?<=^when\s)|'
              r'(?<=^index\s)|'
              r'(?<=^scan\s)|'

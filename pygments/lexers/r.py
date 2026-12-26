@@ -10,14 +10,12 @@
 
 import re
 
-from pygments.lexer import Lexer, RegexLexer, include, do_insertions
+from pygments.lexer import Lexer, RegexLexer, include, do_insertions, \
+    all_lines_re
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Generic, Whitespace
 
 __all__ = ['RConsoleLexer', 'SLexer', 'RdLexer']
-
-
-line_re  = re.compile('[^\n]*\n')
 
 
 class RConsoleLexer(Lexer):
@@ -37,10 +35,13 @@ class RConsoleLexer(Lexer):
 
         current_code_block = ''
         insertions = []
+        code_block_start = 0
 
-        for match in line_re.finditer(text):
+        for match in all_lines_re.finditer(text):
             line = match.group()
             if line.startswith('>') or line.startswith('+'):
+                if not insertions:
+                    code_block_start = match.start()
                 # Colorize the prompt as such,
                 # then put rest of line into current_code_block
                 insertions.append((len(current_code_block),
@@ -49,10 +50,11 @@ class RConsoleLexer(Lexer):
             else:
                 # We have reached a non-prompt line!
                 # If we have stored prompt lines, need to process them first.
-                if current_code_block:
+                if insertions:
                     # Weave together the prompts and highlight code.
-                    yield from do_insertions(
-                        insertions, slexer.get_tokens_unprocessed(current_code_block))
+                    for index, token, value in do_insertions(
+                            insertions, slexer.get_tokens_unprocessed(current_code_block)):
+                        yield code_block_start + index, token, value
                     # Reset vars for next code block.
                     current_code_block = ''
                     insertions = []
@@ -62,9 +64,10 @@ class RConsoleLexer(Lexer):
         # If we happen to end on a code block with nothing after it, need to
         # process the last code block. This is neither elegant nor DRY so
         # should be changed.
-        if current_code_block:
-            yield from do_insertions(
-                insertions, slexer.get_tokens_unprocessed(current_code_block))
+        if insertions:
+            for index, token, value in do_insertions(
+                    insertions, slexer.get_tokens_unprocessed(current_code_block)):
+                yield code_block_start + index, token, value
 
 
 class SLexer(RegexLexer):
@@ -89,7 +92,7 @@ class SLexer(RegexLexer):
             (valid_name, Name),
         ],
         'function_name': [
-            (rf'({valid_name})\s*(?=\()', Name.Function),
+            (rf'({valid_name})\s*(?=\()', Name.Function.Call),
         ],
         'punctuation': [
             (r'\[{1,2}|\]{1,2}|\(|\)|;|,', Punctuation),
@@ -135,7 +138,7 @@ class SLexer(RegexLexer):
             # calls:
             include('statements'),
             # blocks:
-            (r'\{|\}', Punctuation),
+            (r'[{}]', Punctuation),
             # (r'\{', Punctuation, 'block'),
             (r'.', Text),
         ],
@@ -146,9 +149,12 @@ class SLexer(RegexLexer):
         # ],
         'string_squote': [
             (r'([^\'\\]|\\.)*\'', String, '#pop'),
+            # a string without its closing quote goes to the end of the text
+            (r'(?s)(?:[^\'\\]|\\(?:.|\Z))+', String),
         ],
         'string_dquote': [
             (r'([^"\\]|\\.)*"', String, '#pop'),
+            (r'(?s)(?:[^"\\]|\\(?:.|\Z))+', String),
         ],
     }
 
