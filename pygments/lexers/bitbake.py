@@ -11,7 +11,8 @@
 
 import re
 
-from pygments.lexer import RegexLexer, bygroups, include, using, words
+from pygments.lexer import RegexLexer, bygroups, default, include, using, \
+    words
 from pygments.lexers.python import PythonLexer
 from pygments.lexers.shell import BashLexer
 from pygments.token import Comment, Keyword, Name, Operator, Punctuation, \
@@ -141,6 +142,7 @@ class BitBakeLexer(RegexLexer):
             (r'"', String.Double, '#pop'),
             include('interp'),
             (r'[^"\\$]+', String.Double),
+            (r'\$', String.Double),
         ],
 
         'string-single': [
@@ -149,14 +151,21 @@ class BitBakeLexer(RegexLexer):
             (r"'", String.Single, '#pop'),
             include('interp'),
             (r"[^'\\$]+", String.Single),
+            (r'\$', String.Single),
         ],
 
         'interp': [
             # ``${@ python expression }`` evaluated by BitBake at parse time.
             (r'\$\{@', String.Interpol, 'py-interp'),
-            # ``${VAR}`` variable expansion.
-            (r'(\$\{)([A-Za-z0-9_\-:.+/]+)(\})',
-             bygroups(String.Interpol, Name.Variable, String.Interpol)),
+            # ``${VAR}`` variable expansion, which can nest: ``${A:${B}}``.
+            (r'\$\{(?=[A-Za-z0-9_\-:.+/$])', String.Interpol, 'var-interp'),
+        ],
+
+        'var-interp': [
+            (r'\}', String.Interpol, '#pop'),
+            include('interp'),
+            (r'[A-Za-z0-9_\-:.+/]+', Name.Variable),
+            default('#pop'),
         ],
 
         'py-interp': [

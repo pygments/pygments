@@ -213,6 +213,9 @@ Version 2.22.0
   * Bash Session: Recognize BusyBox path prompts (``/var/log # ls``) and
     prompts that follow a ``[...]`` prefix without a space (#3194)
   * BibTeX: Add a ``startinline`` option for field-only snippets (#1805, #3530)
+  * BitBake: A ``$`` in a string that does not start an expansion, such as in
+    ``"^(qemuarm|qemuarm64)$"``, and a nested expansion such as
+    ``${A:${B}}`` are no longer errors (#3284, #3812)
   * Boa, HSAIL, Minecraft schema, Sieve, Slash, X++: Support block comments
     that span several lines
   * C, C++: A comment in a function parameter list, such as ``// )``, no longer

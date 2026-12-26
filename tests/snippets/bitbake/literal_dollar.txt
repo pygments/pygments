@@ -1,0 +1,29 @@
+---input---
+COMPATIBLE_MACHINE = "^(qemuarm|qemuarm64)$"
+SED_EXPR = 's/$/ ${PN}/'
+
+---tokens---
+'COMPATIBLE_MACHINE' Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'^(qemuarm|qemuarm64)' Literal.String.Double
+'$'           Literal.String.Double
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'SED_EXPR'    Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'"           Literal.String.Single
+'s/'          Literal.String.Single
+'$'           Literal.String.Single
+'/ '          Literal.String.Single
+'${'          Literal.String.Interpol
+'PN'          Name.Variable
+'}'           Literal.String.Interpol
+'/'           Literal.String.Single
+"'"           Literal.String.Single
+'\n'          Text.Whitespace
