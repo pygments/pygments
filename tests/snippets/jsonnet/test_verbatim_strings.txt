@@ -1,0 +1,85 @@
+A doubled quote does not end a verbatim string, and a string can have several
+lines and does not go on to the last quote of its line.
+
+---input---
+{
+  paths: [@'C:\a\', @"C:\b\"],
+  quotes: @'it''s' + 'a' + @"say ""b""" + "c",
+  empty: @'' + @"",
+  lines: @'two
+lines',
+  @'a ''name''': 1,
+  @"a ""name""": 2,
+}
+
+---tokens---
+'{'           Punctuation
+'\n  '        Text.Whitespace
+''            Text
+'paths'       Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+"@'C:\\a\\'"  Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'@"C:\\b\\"'  Literal.String
+']'           Punctuation
+','           Punctuation
+'\n  '        Text.Whitespace
+''            Text
+'quotes'      Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+"@'it''s'"    Literal.String
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+"'"           Literal.String
+'a'           Literal.String
+"'"           Literal.String
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'@"say ""b"""' Literal.String
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'"'           Literal.String
+'c'           Literal.String
+'"'           Literal.String
+','           Punctuation
+'\n  '        Text.Whitespace
+''            Text
+'empty'       Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+"@''"         Literal.String
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'@""'         Literal.String
+','           Punctuation
+'\n  '        Text.Whitespace
+''            Text
+'lines'       Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+"@'two\nlines'" Literal.String
+','           Punctuation
+'\n  '        Text.Whitespace
+"@'a ''name'''" Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Float
+','           Punctuation
+'\n  '        Text.Whitespace
+'@"a ""name"""' Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'2'           Literal.Number.Float
+','           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
