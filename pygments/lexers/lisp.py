@@ -227,7 +227,7 @@ class SchemeLexer(RegexLexer):
             (r'"', String, 'string'),
             (r"'" + valid_name, String.Symbol, "#pop"),
             (r'#:' + valid_name, Keyword.Declaration, '#pop'),
-            (r"#\\([()/'\"._!§$%& ?=+-]|[a-zA-Z0-9]+)", String.Char, "#pop"),
+            (r"#\\([a-zA-Z0-9]+|.)", String.Char, "#pop"),
 
             # constants
             (r'#t|#f', Name.Constant, '#pop'),
