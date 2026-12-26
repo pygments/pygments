@@ -1,0 +1,53 @@
+---input---
+try:
+    pass
+except* ExceptionGroup:
+    raise BaseExceptionGroup("x", [PythonFinalizationError()])
+err = custom.ExceptionGroup + MyExceptionGroup
+
+---tokens---
+'try'         Keyword
+':'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text
+'pass'        Keyword
+'\n'          Text.Whitespace
+
+'except'      Keyword
+'*'           Operator
+' '           Text
+'ExceptionGroup' Name.Exception
+':'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text
+'raise'       Keyword
+' '           Text
+'BaseExceptionGroup' Name.Exception
+'('           Punctuation
+'"'           Literal.String.Double
+'x'           Literal.String.Double
+'"'           Literal.String.Double
+','           Punctuation
+' '           Text
+'['           Punctuation
+'PythonFinalizationError' Name.Exception
+'('           Punctuation
+')'           Punctuation
+']'           Punctuation
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'err'         Name
+' '           Text
+'='           Operator
+' '           Text
+'custom'      Name
+'.'           Operator
+'ExceptionGroup' Name
+' '           Text
+'+'           Operator
+' '           Text
+'MyExceptionGroup' Name
+'\n'          Text.Whitespace

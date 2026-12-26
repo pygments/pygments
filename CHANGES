@@ -412,6 +412,8 @@ Version 2.22.0
     import or a shebang (#2855, #3485)
   * Python: Lex an imaginary number such as ``1j``, ``1.5J`` or ``1_000j`` as
     one number, and not as a number and a name (#3454)
+  * Python: Highlight the built-in exceptions ``BaseExceptionGroup``,
+    ``ExceptionGroup`` and ``PythonFinalizationError`` (#3455)
   * RawTokenLexer: Reject token names that are not identifiers, since the
     formatters copy them unescaped into their output (HTML class attributes,
     the LaTeX ``\PY{...}`` argument) (#3590)
