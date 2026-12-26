@@ -435,6 +435,9 @@ Version 2.22.0
   * SQL: Recognize the MIME type ``application/sql`` (#3603)
   * Swift: Lex the backslash of a key path, such as ``\.name`` or
     ``\Person.name``, as punctuation and not as an error
+  * Swift: Lex a keyword that is used as an argument label, such as ``for`` in
+    ``devices(for: .audio)`` and ``in`` in ``func move(in x: Int)``, as a name
+    and not as a keyword (#1079, #3399)
   * SystemVerilog: Fix lexing of DPI imports such as ``import "DPI-C"`` (#2765)
   * Tcl: Allow any character except ``}`` in ``${name}`` variables (#965,
     #3398)
