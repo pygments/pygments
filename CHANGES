@@ -530,6 +530,9 @@ Version 2.22.0
     and ``d`` were highlighted as types instead
   * YAML: Highlight block plain scalars as strings; they used the style-less
     ``Literal.Scalar.Plain`` (#2149, #3443)
+  * YAML: Lex an anchor or alias name that contains punctuation, such as
+    ``&foo.bar`` or ``*foo/bar``, as one name, ending at white space or a flow
+    indicator (``[]{},``) (#3465)
 
 - Fixed superlinear regex blowup bugs and infinite loops:
 
