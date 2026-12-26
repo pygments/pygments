@@ -1,0 +1,49 @@
+---input---
+SELECT ?entity WHERE {
+  ?entity wdt:P734?/(skos:altLabel|rdfs:label) ?alias .
+  FILTER (?left || $right)
+}
+
+---tokens---
+'SELECT'      Keyword
+' '           Text
+'?entity'     Name.Variable
+' '           Text
+'WHERE'       Keyword
+' '           Text
+'{'           Punctuation
+'\n  '        Text
+'?entity'     Name.Variable
+' '           Text
+'wdt'         Name.Namespace
+':'           Punctuation
+'P734'        Name.Tag
+'?'           Operator
+'/'           Operator
+'('           Punctuation
+'skos'        Name.Namespace
+':'           Punctuation
+'altLabel'    Name.Tag
+'|'           Operator
+'rdfs'        Name.Namespace
+':'           Punctuation
+'label'       Name.Tag
+')'           Punctuation
+' '           Text
+'?alias'      Name.Variable
+' '           Text
+'.'           Punctuation
+'\n  '        Text
+'FILTER'      Keyword
+' '           Text
+'('           Punctuation
+'?left'       Name.Variable
+' '           Text
+'||'          Operator
+' '           Text
+'$right'      Name.Variable
+')'           Punctuation
+'\n'          Text
+
+'}'           Punctuation
+'\n'          Text

@@ -658,6 +658,7 @@ Version 2.22.0
     that starts on its own line (#911, #3495)
   * SPARQL, Turtle, ShExC: End a triple-quoted string at its closing quotes,
     and not at the end of the text (#1108, #3481)
+  * SPARQL: Recognize the property path operators ``?`` and ``|`` (#1903, #3340)
   * SQL: Recognize the MIME type ``application/sql`` (#3603)
   * SQL: Recognize floats such as ``1.5``, ``.5`` and ``1e-3`` (#3775)
   * SQLite console: Yield the offsets of the tokens of a command from the
