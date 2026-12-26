@@ -1,0 +1,98 @@
+---input---
+CONDENSE word NO-GAPS.
+condense word no-gaps.
+WRITE: / a NO-GAP, b.
+CLASS zcl_test DEFINITION PUBLIC FINAL CREATE PUBLIC.
+class zcl_test definition public final create public.
+FINAL(value) = 1.
+final_value = no-gaps_extra.
+text = 'FINAL NO-GAPS'. " FINAL NO-GAPS
+
+---tokens---
+'CONDENSE'    Keyword
+' '           Text.Whitespace
+'word'        Name.Variable
+' '           Text.Whitespace
+'NO-GAPS'     Keyword
+'.'           Punctuation
+'\n'          Text.Whitespace
+
+'condense'    Keyword
+' '           Text.Whitespace
+'word'        Name.Variable
+' '           Text.Whitespace
+'no-gaps'     Keyword
+'.'           Punctuation
+'\n'          Text.Whitespace
+
+'WRITE'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'/'           Punctuation
+' '           Text.Whitespace
+'a'           Name.Variable
+' '           Text.Whitespace
+'NO-GAP'      Keyword
+','           Punctuation
+' '           Text.Whitespace
+'b'           Name.Variable
+'.'           Punctuation
+'\n'          Text.Whitespace
+
+'CLASS'       Keyword
+' '           Text.Whitespace
+'zcl_test'    Name.Variable
+' '           Text.Whitespace
+'DEFINITION'  Keyword
+' '           Text.Whitespace
+'PUBLIC'      Keyword
+' '           Text.Whitespace
+'FINAL'       Keyword
+' '           Text.Whitespace
+'CREATE PUBLIC' Keyword
+'.'           Punctuation
+'\n'          Text.Whitespace
+
+'class'       Keyword
+' '           Text.Whitespace
+'zcl_test'    Name.Variable
+' '           Text.Whitespace
+'definition'  Keyword
+' '           Text.Whitespace
+'public'      Keyword
+' '           Text.Whitespace
+'final'       Keyword
+' '           Text.Whitespace
+'create public' Keyword
+'.'           Punctuation
+'\n'          Text.Whitespace
+
+'FINAL'       Keyword
+'('           Punctuation
+'value'       Name.Variable
+')'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'.'           Punctuation
+'\n'          Text.Whitespace
+
+'final_value' Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'no'          Name.Variable
+'-'           Operator
+'gaps_extra'  Name.Variable
+'.'           Punctuation
+'\n'          Text.Whitespace
+
+'text'        Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'FINAL NO-GAPS'" Literal.String.Single
+'.'           Punctuation
+' '           Text.Whitespace
+'" FINAL NO-GAPS\n' Comment.Single
