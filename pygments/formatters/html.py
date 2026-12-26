@@ -709,9 +709,9 @@ class HtmlFormatter(Formatter):
 
             if nocls:
                 if special_line:
-                    style = f' style="{self._linenos_special_style}"'
+                    style = f' style="{html_escape(self._linenos_special_style)}"'
                 else:
-                    style = f' style="{self._linenos_style}"'
+                    style = f' style="{html_escape(self._linenos_style)}"'
             else:
                 if special_line:
                     style = ' class="special"'
@@ -768,9 +768,9 @@ class HtmlFormatter(Formatter):
 
             if nocls:
                 if special_line:
-                    style = f' style="{self._linenos_special_style}"'
+                    style = f' style="{html_escape(self._linenos_special_style)}"'
                 else:
-                    style = f' style="{self._linenos_style}"'
+                    style = f' style="{html_escape(self._linenos_style)}"'
             else:
                 if special_line:
                     style = ' class="linenos special"'
@@ -815,7 +815,8 @@ class HtmlFormatter(Formatter):
         style = []
         if (self.noclasses and not self.nobackground and
                 self._global_colors.background_color is not None):
-            style.append(f'background: {self._global_colors.background_color}')
+            style.append('background: ' + html_escape(
+                self._global_colors.background_color))
         if self.cssstyles:
             style.append(self.cssstyles)
         style = '; '.join(style)
@@ -881,7 +882,7 @@ class HtmlFormatter(Formatter):
                     css_style = self._get_css_inline_styles(ttype)
                     if css_style:
                         css_style = self.class2style[css_style][0]
-                        cspan = f'<span style="{css_style}"{title}>'
+                        cspan = f'<span style="{html_escape(css_style)}"{title}>'
                     else:
                         cspan = ''
                 else:
@@ -970,7 +971,8 @@ class HtmlFormatter(Formatter):
                 if self.noclasses:
                     style = ''
                     if self._global_colors.highlight_color is not None:
-                        style = (f' style="background-color: {self._global_colors.highlight_color}"')
+                        color = html_escape(self._global_colors.highlight_color)
+                        style = f' style="background-color: {color}"'
                     yield 1, f'<span{style}>{value}</span>'
                 else:
                     yield 1, f'<span class="hll">{value}</span>'

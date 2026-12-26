@@ -110,6 +110,8 @@ Version 2.22.0
   * HTML: Write ``font-weight: normal`` and ``font-style: normal`` for a token
     that a style gives ``nobold`` or ``noitalic``, so that it is not bold or
     italic inside an element that is (#968, #3507)
+  * HTML: Escape the style attributes of the ``noclasses`` output, so that a
+    quote in a style color cannot end the attribute (#3548)
   * RTF: Look up the style of each token type only once
 
 - Updated filters:
