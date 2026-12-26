@@ -154,6 +154,8 @@ Version 2.22.0
 
   * ABAP: Fix lexing field symbols (#3587)
   * ABAP: Highlight the keywords ``FINAL`` and ``NO-GAPS?`` (#2604, #3389)
+  * ABAP: Recognize escaped delimiters in string templates, such as ``|A\|B|``
+    and ``|\{x\}|`` (#3546)
   * AMPL, Elpi, Erlang, F#, Func, JSLT, Jsonnet, Mosel, Nit, Opa, Rocq, Scheme,
     WebAssembly, Zeek: Fix number literal lexing
   * Angular2, Django/Jinja, Handlebars, Smarty, Twig: Lex complete numeric

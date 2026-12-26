@@ -443,7 +443,9 @@ class ABAPLexer(RegexLexer):
             (r'[=\-]>|[?*<>=\-+&]', Operator),
             (r"'(''|[^'])*'", String.Single),
             (r"`([^`])*`", String.Single),
-            (r"([|}])([^{}|]*?)([|{])",
+            # string template, which ends at the end of its line if it has no
+            # closing delimiter
+            (r"([|}])((?:[^{}|\\\n]|\\.)*\\?)([|{]|$)",
              bygroups(Punctuation, String.Single, Punctuation)),
             (r'[/;:()\[\],.]', Punctuation),
             (r'(!)(\w+)', bygroups(Operator, Name)),
