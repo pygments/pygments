@@ -107,6 +107,9 @@ Version 2.22.0
     column in table layout, like the source column, so that HTML parsers do
     not collapse a leading blank line (#1168, #3719)
   * RTF: Look up the style of each token type only once
+  * Terminal, Terminal256, IRC and Groff: Restart line numbers at 1 when a
+    formatter instance is reused for another ``format()`` call, instead of
+    continuing from the previous output
 
 - Styles: The new methods ``token_style()``, ``iter_styles()`` and
   ``global_colors()`` return the style of a token, of all tokens and the colors
