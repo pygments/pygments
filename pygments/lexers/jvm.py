@@ -961,10 +961,14 @@ class ClojureLexer(RegexLexer):
             (r'\s+', Whitespace),
 
             # numbers
-            (r'-?\d+\.\d+', Number.Float),
-            (r'-?\d+/\d+', Number),
-            (r'-?\d+', Number.Integer),
-            (r'0x-?[abcdef\d]+', Number.Hex),
+            (r'[+-]?0[xX][\da-fA-F]+N?', Number.Hex),
+            # with a radix from 2 to 36
+            (r'[+-]?[1-9]\d?[rR][\da-zA-Z]+', Number.Integer),
+            (r'[+-]?\d+(?:\.\d*(?:[eE][+-]?\d+)?M?|[eE][+-]?\d+M?|M)',
+             Number.Float),
+            (r'[+-]?\d+/\d+', Number),
+            (r'[+-]?0[0-7]+N?', Number.Oct),
+            (r'[+-]?\d+N?', Number.Integer),
 
             # strings, symbols and characters
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
