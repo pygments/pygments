@@ -529,6 +529,9 @@ Version 2.22.0
   * Swift: Lex raw strings with extended delimiters, such as ``#"a "b" c"#``
     and ``##"""..."""##``, as strings, with interpolation and escapes for the
     delimiter ``#`` (#3734)
+  * Swift: Lex regex literals with extended delimiters, such as
+    ``#/(\d+)-"x"/#``, ``##/.../##`` and the multi-line form, as regular
+    expressions, with up to three ``#`` (#3750)
   * SystemVerilog: Fix lexing of DPI imports such as ``import "DPI-C"`` (#2765)
   * Tcl: Allow any character except ``}`` in ``${name}`` variables (#965,
     #3398)
