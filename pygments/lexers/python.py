@@ -148,6 +148,7 @@ class PythonLexer(RegexLexer):
             (r'!=|==|<<|>>|:=|[-~+/*%=<>&^|.@]', Operator),
             (r'[]{}:(),;[]', Punctuation),
             (r'(in|is|and|or|not)\b', Operator.Word),
+            (r'\?\?(?!=)', Operator.Word),
             # raw f-strings and t-strings
             ('(?i)(r[ft]|[ft]r)(""")',
              bygroups(String.Affix, String.Double),

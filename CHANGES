@@ -419,6 +419,8 @@ Version 2.22.0
     field, as in ``"{:.{}f}"``, as part of the format field (#1690, #3655)
   * Python: Highlight the built-in functions ``anext``, ``ascii``, ``exec`` and
     ``help`` (#3407)
+  * Python: Highlight the ``??`` None-coalescing operator of Python 3.16
+    (PEP 824) as an operator word, like ``and`` and ``or`` (#3505)
   * Python: Guess Python for a text that has a ``def`` line, also without an
     import or a shebang (#2855, #3485)
   * Python: Lex an imaginary number such as ``1j``, ``1.5J`` or ``1_000j`` as
