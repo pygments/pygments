@@ -738,7 +738,10 @@ class LessCssLexer(CssLexer):
             (r'//.*\n', Comment.Single),
             (r'/\*[\s\S]*?\*/', Comment.Multiline),
             (r'@\{[\w-]+\}', Name.Variable),
+            (r'\\[\\@]', String.Escape),
             (r'@@?[\w-]+', Name.Variable),
+            # Stop CSS operator runs before comments and Less variables.
+            (r'(?:[~^*!%&<>|+=:.?-]|/(?![/*]))+(?=/[/*]|@)', Operator),
             # the nested properties of `font: { family: fantasy }`
             (r'\{', Punctuation, ('#pop', 'content')),
             inherit,
@@ -746,6 +749,7 @@ class LessCssLexer(CssLexer):
         'function-start': [
             (r'//.*\n', Comment.Single),
             (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'\\[\\@]', String.Escape),
             (r'@@?[\w-]+', Name.Variable),
             # `&:extend(.a all)`
             (r'(\.)([a-zA-Z_-][\w-]*)', bygroups(Punctuation, Name.Class.Ref)),

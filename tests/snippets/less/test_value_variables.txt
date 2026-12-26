@@ -1,0 +1,116 @@
+---input---
+.paint {
+    background-color: @primary-color;
+    border-color: darken(@primary-color, 10%);
+    margin: 0 @_gap2;
+    font: 16px/@line-height Arial;
+    padding: 1px+/*@block*/@offset;
+    width: 1px+//@line
+        @offset;
+    content: "@literal"; // @remark
+    --accent: @primary-color;
+    --escaped: foo\@ghost, foo\\@offset, foo\@@offset;
+}
+
+---tokens---
+'.'           Punctuation
+'paint'       Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'background-color' Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'@primary-color' Name.Variable
+';'           Punctuation
+'\n    '      Text.Whitespace
+'border-color' Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'darken'      Name.Function
+'('           Punctuation
+'@primary-color' Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'10'          Literal.Number.Integer
+'%'           Keyword.Type
+')'           Punctuation
+';'           Punctuation
+'\n    '      Text.Whitespace
+'margin'      Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+' '           Text.Whitespace
+'@_gap2'      Name.Variable
+';'           Punctuation
+'\n    '      Text.Whitespace
+'font'        Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'16'          Literal.Number.Integer
+'px'          Keyword.Type
+'/'           Operator
+'@line-height' Name.Variable
+' '           Text.Whitespace
+'Arial'       Name
+';'           Punctuation
+'\n    '      Text.Whitespace
+'padding'     Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'px'          Keyword.Type
+'+'           Operator
+'/*@block*/'  Comment.Multiline
+'@offset'     Name.Variable
+';'           Punctuation
+'\n    '      Text.Whitespace
+'width'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'px'          Keyword.Type
+'+'           Operator
+'//@line\n'   Comment.Single
+
+'        '    Text.Whitespace
+'@offset'     Name.Variable
+';'           Punctuation
+'\n    '      Text.Whitespace
+'content'     Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'"@literal"'  Literal.String.Double
+';'           Punctuation
+' '           Text.Whitespace
+'// @remark\n' Comment.Single
+
+'    '        Text.Whitespace
+'--accent'    Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'@primary-color' Name.Variable
+';'           Punctuation
+'\n    '      Text.Whitespace
+'--escaped'   Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'foo'         Name
+'\\@'         Literal.String.Escape
+'ghost'       Name
+','           Punctuation
+' '           Text.Whitespace
+'foo'         Name
+'\\\\'        Literal.String.Escape
+'@offset'     Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'foo'         Name
+'\\@'         Literal.String.Escape
+'@offset'     Name.Variable
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
