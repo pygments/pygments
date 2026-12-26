@@ -586,7 +586,7 @@ class MaqlLexer(RegexLexer):
             # IDENTITY
             (r'IDENTIFIER\b', Name.Builtin),
             # IDENTIFIER
-            (r'\{[^}]+\}', Name.Variable),
+            (r'\{[^{}]+\}', Name.Variable),
             # NUMBER
             (r'[0-9]+(?:\.[0-9]+)?(?:e[+-]?[0-9]{1,3})?', Number),
             # STRING
@@ -597,7 +597,7 @@ class MaqlLexer(RegexLexer):
             # :=
             (r':=', Operator),
             # OBJECT
-            (r'\[[^]]+\]', Name.Variable.Class),
+            (r'\[[^\[\]]+\]', Name.Variable.Class),
             # keywords
             (words((
                 'DIMENSION', 'DIMENSIONS', 'BOTTOM', 'METRIC', 'COUNT', 'OTHER',

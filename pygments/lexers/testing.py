@@ -99,7 +99,7 @@ class GherkinLexer(RegexLexer):
             (r"\s|.", Text),
         ],
         'table_vars': [
-            (r'<[^>]+>', Name.Variable),
+            (r'<[^<>]+>', Name.Variable),
         ],
         'numbers': [
             (r'(\d+\.?\d*|\d*\.\d+)([eE][+-]?[0-9]+)?', Number),

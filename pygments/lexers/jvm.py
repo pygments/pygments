@@ -753,7 +753,7 @@ class IokeLexer(RegexLexer):
 
             # Symbols
             (r':[\w!:?]+', String.Symbol),
-            (r'[\w!:?]+:(?![\w!?])', String.Other),
+            (r'(?<![\w!:?])[\w!:?]+:(?![\w!?])', String.Other),
             (r':"(\\\\|\\[^\\]|[^"\\])*"', String.Symbol),
 
             # Documentation
@@ -1207,7 +1207,7 @@ class KotlinLexer(RegexLexer):
             # Keywords
             (r'as\?', Keyword),
             (r'(as|break|by|catch|constructor|continue|do|dynamic|else|finally|'
-             r'get|for|if|init|[!]*in|[!]*is|out|reified|return|set|super|this|'
+             r'get|for|if|init|!?in|!?is|out|reified|return|set|super|this|'
              r'throw|try|typealias|typeof|vararg|when|where|while)\b', Keyword),
             (r'it\b', Name.Builtin),
             # Built-in types

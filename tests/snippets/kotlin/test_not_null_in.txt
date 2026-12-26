@@ -1,0 +1,45 @@
+---input---
+if (index!!in range) println(name!! is String)
+if (index !in range) println(name !is String)
+
+---tokens---
+'if'          Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'index'       Name
+'!!'          Operator
+'in'          Keyword
+' '           Text.Whitespace
+'range'       Name
+')'           Punctuation
+' '           Text.Whitespace
+'println'     Name
+'('           Punctuation
+'name'        Name
+'!!'          Operator
+' '           Text.Whitespace
+'is'          Keyword
+' '           Text.Whitespace
+'String'      Keyword.Type
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'if'          Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'index'       Name
+' '           Text.Whitespace
+'!in'         Keyword
+' '           Text.Whitespace
+'range'       Name
+')'           Punctuation
+' '           Text.Whitespace
+'println'     Name
+'('           Punctuation
+'name'        Name
+' '           Text.Whitespace
+'!is'         Keyword
+' '           Text.Whitespace
+'String'      Keyword.Type
+')'           Punctuation
+'\n'          Text.Whitespace
