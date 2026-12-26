@@ -88,9 +88,7 @@ class NimrodLexer(RegexLexer):
                                           Text.Whitespace), 'casebranch'),
 
             # Strings
-            (r'(?:[\w]+)"', String, 'rdqs'),
-            (r'"""', String.Double, 'tdqs'),
-            ('"', String, 'dqs'),
+            include('string-start'),
 
             # Char
             ("'", String.Char, 'chars'),
@@ -110,7 +108,7 @@ class NimrodLexer(RegexLexer):
             (r'\b((?![_\d])\w)(((?!_)\w)|(_(?!_)\w))*', Name),
 
             # Numbers
-            (r'[0-9][0-9_]*(?=([e.]|\'f(32|64)))',
+            (r'[0-9][0-9_]*(?=[e.]|\'?(?:f(?:32|64)?|d)\b)',
              Number.Float, ('float-suffix', 'float-number')),
             (r'0x[a-f0-9][a-f0-9_]*', Number.Hex, 'int-suffix'),
             (r'0b[01][01_]*', Number.Bin, 'int-suffix'),
@@ -126,6 +124,11 @@ class NimrodLexer(RegexLexer):
             (r"'", String.Char, '#pop'),
             (r"[^\n'\\]+", String.Char),
             (r".", String.Char)
+        ],
+        'string-start': [
+            (r'\w*"""', String.Double, 'tdqs'),
+            (r'\w+"', String, 'rdqs'),
+            ('"', String, 'dqs'),
         ],
         'strings': [
             (r'(?<!\$)\$(\d+|#|\w+)+', String.Interpol),
@@ -160,7 +163,8 @@ class NimrodLexer(RegexLexer):
             include('strings')
         ],
         'tdqs': [
-            (r'"""', String.Double, '#pop'),
+            # quotes right before the closing ones belong to the string
+            (r'"""(?!")', String.Double, '#pop'),
             include('strings'),
             (r'\n', String.Double)
         ],
@@ -177,12 +181,17 @@ class NimrodLexer(RegexLexer):
             default('#pop')
         ],
         'float-suffix': [
-            (r'\'f(32|64)', Number.Float),
+            (r'\'?(?:f(?:32|64)?|d)\b', Number.Float),
+            # user-defined suffix
+            (r'\'(?!\d)\w+', Number.Float),
             default('#pop')
         ],
         'int-suffix': [
-            (r'\'i(32|64)', Number.Integer.Long),
-            (r'\'i(8|16)', Number.Integer),
+            (r'\'?[iu](?:32|64)\b', Number.Integer.Long),
+            (r'\'?(?:[iu](?:8|16)|u)\b', Number.Integer),
+            (r'\'?(?:f(?:32|64)?|d)\b', Number.Float),
+            # user-defined suffix
+            (r'\'(?!\d)\w+', Number.Integer),
             default('#pop')
         ],
         'casebranch': [
@@ -193,8 +202,9 @@ class NimrodLexer(RegexLexer):
         ],
         'pragma': [
             (r'[:,]', Text),
-            (r'[\n ]+', Text.Whitespace),
-            (r'\.\}', String.Other, '#pop'),
-            (r'\w+|\W+|[^.}]', String.Other),
+            (r'\s+', Text.Whitespace),
+            (r'\.?\}', String.Other, '#pop'),
+            include('string-start'),
+            (r'\w+|[^\w\s]', String.Other),
         ],
     }

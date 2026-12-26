@@ -1,0 +1,104 @@
+A pragma ends at its closing brace, also right after a string.
+
+---input---
+proc puts(s: cstring) {.importc: "puts", header: "<stdio.h>".}
+{.warning: "careful, not {.done.} yet".}
+{.push raises: [].}
+{.emit: """
+int x = 1;
+""".}
+proc old() {.deprecated: "use puts"} = discard
+let x = 1
+
+---tokens---
+'proc'        Keyword
+' '           Text.Whitespace
+'puts'        Name.Function
+'('           Punctuation
+'s'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'cstring'     Name
+')'           Punctuation
+' '           Text.Whitespace
+'{.'          Literal.String.Other
+'importc'     Literal.String.Other
+':'           Text
+' '           Text.Whitespace
+'"'           Literal.String
+'puts'        Literal.String
+'"'           Literal.String
+','           Text
+' '           Text.Whitespace
+'header'      Literal.String.Other
+':'           Text
+' '           Text.Whitespace
+'"'           Literal.String
+'<stdio.h>'   Literal.String
+'"'           Literal.String
+'.}'          Literal.String.Other
+'\n'          Text.Whitespace
+
+'{.'          Literal.String.Other
+'warning'     Literal.String.Other
+':'           Text
+' '           Text.Whitespace
+'"'           Literal.String
+'careful, not {.done.} yet' Literal.String
+'"'           Literal.String
+'.}'          Literal.String.Other
+'\n'          Text.Whitespace
+
+'{.'          Literal.String.Other
+'push'        Literal.String.Other
+' '           Text.Whitespace
+'raises'      Literal.String.Other
+':'           Text
+' '           Text.Whitespace
+'['           Literal.String.Other
+']'           Literal.String.Other
+'.}'          Literal.String.Other
+'\n'          Text.Whitespace
+
+'{.'          Literal.String.Other
+'emit'        Literal.String.Other
+':'           Text
+' '           Text.Whitespace
+'"""'         Literal.String.Double
+'\n'          Literal.String.Double
+
+'int x = 1;'  Literal.String
+'\n'          Literal.String.Double
+
+'"""'         Literal.String.Double
+'.}'          Literal.String.Other
+'\n'          Text.Whitespace
+
+'proc'        Keyword
+' '           Text.Whitespace
+'old'         Name.Function
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{.'          Literal.String.Other
+'deprecated'  Literal.String.Other
+':'           Text
+' '           Text.Whitespace
+'"'           Literal.String
+'use puts'    Literal.String
+'"'           Literal.String
+'}'           Literal.String.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'discard'     Keyword
+'\n'          Text.Whitespace
+
+'let'         Keyword
+' '           Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace
