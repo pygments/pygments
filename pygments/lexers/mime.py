@@ -31,7 +31,7 @@ class MIMELexer(RegexLexer):
 
     `MIME-max-level`
         Max recursion level for nested MIME structure. Any negative number
-        would treated as unlimited. (default: -1)
+        would treated as unlimited. (default: 50)
 
     `Content-Type`
         Treat the data as a specific content type. Useful when header is
@@ -61,7 +61,7 @@ class MIMELexer(RegexLexer):
         self.boundary = options.get("Multipart-Boundary")
         self.content_transfer_encoding = options.get("Content_Transfer_Encoding")
         self.content_type = options.get("Content_Type", "text/plain")
-        self.max_nested_level = get_int_opt(options, "MIME-max-level", -1)
+        self.max_nested_level = get_int_opt(options, "MIME-max-level", 50)
 
     def get_header_tokens(self, match):
         field = match.group(1)

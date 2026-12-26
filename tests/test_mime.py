@@ -44,3 +44,21 @@ def test_http_boundary_is_not_kept_for_the_next_text():
         '--part\nContent-Type: application/json\n\n{"a": 1}\n--part--\n'))
     tokens = list(lexer.get_tokens('HTTP/1.1 200 OK\nX-Other: a\n\n--part\n'))
     assert tokens[-1] == (Text, '--part\n')
+
+
+def nested_parts(depth):
+    text = 'Content-Type: multipart/mixed; boundary=b0\n\n--b0\n'
+    for i in range(1, depth + 1):
+        text += f'Content-Type: multipart/mixed; boundary=b{i}\n\n--b{i}\n'
+    text += 'Content-Type: text/plain\n\nx\n'
+    return text + ''.join(f'--b{i}--\n' for i in reversed(range(depth + 1)))
+
+
+@pytest.mark.parametrize('lexer', [MIMELexer, HttpLexer])
+def test_deeply_nested_parts(lexer):
+    # the nesting is limited, so that the lexing does not exceed the recursion limit
+    text = nested_parts(3000)
+    if lexer is HttpLexer:
+        text = 'HTTP/1.1 200 OK\n' + text
+    tokens = list(lexer().get_tokens(text))
+    assert ''.join(value for _, value in tokens) == text
