@@ -150,8 +150,8 @@ from `tail -f`. Usage is as follows::
     $ tail -f sql.log | pygmentize -s -l sql
 
 
-Custom Lexers and Formatters
-----------------------------
+Custom Lexers, Formatters, Styles and Filters
+---------------------------------------------
 
 .. versionadded:: 2.2
 
@@ -167,6 +167,18 @@ You can also specify the name of your class with a colon::
 
 For more information, see :doc:`the Pygments documentation on Lexer development
 <lexerdevelopment>`.
+
+.. versionadded:: 2.22
+
+Styles and filters can be loaded in the same way. The default class names are
+CustomStyle and CustomFilter::
+
+    $ pygmentize -O style=your_style.py -F your_filter.py -x test.py
+    $ pygmentize -S your_style.py:SomeStyle -f html -x
+
+Options for a filter follow after another colon::
+
+    $ pygmentize -F your_filter.py:SomeFilter:option=value -x test.py
 
 
 Getting help
