@@ -458,6 +458,9 @@ Version 2.22.0
   * RPM Spec: Highlight ``%autosetup``, ``%autopatch`` and ``%patch`` without a
     number, and highlight a macro such as ``%doc`` or ``%dir`` only as a whole
     word, so that it is not found at the start of ``%documentation`` (#3498)
+  * RPM Spec: Highlight the conditionals ``%elif``, ``%elifarch``, ``%elifos``,
+    ``%ifos`` and ``%ifnos``, also in ``%description`` and ``%changelog``, and
+    only at the start of a line and as whole words (#3489)
   * Ruby: Lex floats such as ``1.5`` and ``1e3`` as one number and not as
     several, and rational and imaginary numbers such as ``3r``, ``2.5i`` and
     ``1.5ri``, and accept uppercase prefixes and ``0o`` and ``0d``
