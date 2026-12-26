@@ -261,6 +261,9 @@ Version 2.22.0
   * Debian Sourcelist: Lex the URI after an options block such as
     ``[trusted=yes]`` as a string instead of a component, and end a line
     without a URI at the line end (#2695, #3431)
+  * Dart: Highlight the class modifiers ``base``, ``interface`` and ``sealed``
+    of Dart 3 before ``class`` and ``mixin``, ``mixin class``, and
+    ``extension type`` declarations (#3752)
   * Docker: Recognize the ``--platform`` option of ``FROM`` before the base
     image (#3622)
   * Dylan session, Elixir iex session, Erlang erl session, Literate Agda,
