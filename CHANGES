@@ -115,6 +115,9 @@ Version 2.22.0
   * whitespace: The new option ``trailing`` shows only the spaces and tabs at
     the end of a line, as in ``-F whitespace:spaces=True,trailing=True``
     (#3493)
+  * codetagify: Support tags with punctuation, such as ``TODO:`` and
+    ``@todo``; the longest tag wins, and an empty ``codetags`` list does
+    nothing (#3565)
 
 - Styles: The new methods ``token_style()``, ``iter_styles()`` and
   ``global_colors()`` return the style of a token, of all tokens and the colors

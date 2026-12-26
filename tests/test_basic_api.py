@@ -586,6 +586,19 @@ class TestFilters:
         tokens = list(lx.get_tokens(text))
         assert '# DEBUG: text' == tokens[0][1]
 
+    def test_codetag_punctuation(self):
+        # the longest tag wins, and a tag does not start after a word character
+        lx = lexers.PythonLexer()
+        lx.add_filter('codetagify', codetags=['TODO', 'TODO:', '@todo'])
+        tokens = list(lx.get_tokens('# TODO:fix me@todo.org @todo'))
+        assert [v for t, v in tokens if t is Token.Comment.Special] == \
+            ['TODO:', '@todo']
+
+    def test_codetag_empty(self):
+        lx = lexers.PythonLexer()
+        lx.add_filter('codetagify', codetags=[])
+        assert Token.Comment.Special not in [t[0] for t in lx.get_tokens('# x')]
+
     def test_symbols(self):
         lx = lexers.IsabelleLexer()
         lx.add_filter('symbols')
