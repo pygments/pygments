@@ -17,7 +17,7 @@ from os.path import basename
 from pygments.lexers._mapping import LEXERS
 from pygments.modeline import get_filetype_from_buffer
 from pygments.plugin import find_plugin_lexers
-from pygments.util import ClassNotFound, guess_decode
+from pygments.util import ClassNotFound, decode_text, guess_decode
 
 COMPAT = {
     'Python3Lexer': 'PythonLexer',
@@ -342,10 +342,7 @@ def guess_lexer(_text, **options):
 
     if not isinstance(_text, str):
         inencoding = options.get('inencoding', options.get('encoding'))
-        if inencoding and inencoding != 'guess':
-            _text = _text.decode(inencoding)
-        else:
-            _text, _ = guess_decode(_text)
+        _text = decode_text(_text, inencoding or 'guess')
 
     # a byte order mark is not part of the text, and would hide a leading
     # shebang line or XML declaration from the analysers

@@ -307,6 +307,39 @@ def guess_decode(text):
             return text, 'latin1'
 
 
+_encoding_map = [(b'\xef\xbb\xbf', 'utf-8'),
+                 (b'\xff\xfe\0\0', 'utf-32'),
+                 (b'\0\0\xfe\xff', 'utf-32be'),
+                 (b'\xff\xfe', 'utf-16'),
+                 (b'\xfe\xff', 'utf-16be')]
+
+
+def decode_text(text, encoding):
+    """Decode the bytes *text* with the encoding option *encoding*.
+
+    Besides the name of a codec, *encoding* can be ``'guess'``, which uses
+    :func:`guess_decode`, or ``'chardet'``, which uses the chardet library
+    unless the text starts with a byte order mark.
+    """
+    if encoding == 'guess':
+        return guess_decode(text)[0]
+    if encoding == 'chardet':
+        try:
+            import chardet
+        except ImportError as e:
+            raise ImportError('To enable chardet encoding guessing, '
+                              'please install the chardet library '
+                              'from http://chardet.feedparser.org/') from e
+        # check for BOM first
+        for bom, bom_encoding in _encoding_map:
+            if text.startswith(bom):
+                return text[len(bom):].decode(bom_encoding, 'replace')
+        # no BOM found, so use chardet
+        enc = chardet.detect(text[:1024])  # Guess using first 1KB
+        return text.decode(enc.get('encoding') or 'utf-8', 'replace')
+    return text.decode(encoding)
+
+
 def guess_decode_from_terminal(text, term):
     """Decode *text* coming from terminal *term*.
 

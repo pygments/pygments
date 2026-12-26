@@ -39,10 +39,19 @@ def test_lexer_instantiate_all(name):
 
 
 @pytest.mark.parametrize('option', ['encoding', 'inencoding'])
-def test_guess_lexer_with_explicit_guess_encoding(option):
+@pytest.mark.parametrize('encoding', ['guess', 'chardet'])
+def test_guess_lexer_with_pseudo_encoding(option, encoding):
+    if encoding == 'chardet':
+        pytest.importorskip('chardet')
     code = '#!/usr/bin/perl\n# música\n'.encode()
-    lexer = lexers.guess_lexer(code, **{option: 'guess'})
+    lexer = lexers.guess_lexer(code, **{option: encoding})
     assert isinstance(lexer, lexers.PerlLexer)
+
+
+def test_lexer_chardet_encoding():
+    pytest.importorskip('chardet')
+    lexer = lexers.PythonLexer(encoding='chardet')
+    assert ''.join(v for _, v in lexer.get_tokens(b'x = 1\n')) == 'x = 1\n'
 
 
 major, minor, micro = (int(x) for x in __version__.split("."))

@@ -17,7 +17,7 @@ from pygments.filter import apply_filters, Filter
 from pygments.filters import get_filter_by_name
 from pygments.token import Error, Text, Other, Whitespace, _TokenType
 from pygments.util import get_bool_opt, get_int_opt, get_list_opt, \
-    make_analysator, Future, guess_decode
+    make_analysator, Future, decode_text
 from pygments.regexopt import regex_opt
 from pygments._firstchar import TokenDefs, state_dispatch
 
@@ -29,12 +29,6 @@ line_re = re.compile('.*?\n')
 # The lines of a text, including a last line that does not end with a newline,
 # which `line_re` does not match.
 all_lines_re = re.compile(r'.*\n|.+\Z')
-
-_encoding_map = [(b'\xef\xbb\xbf', 'utf-8'),
-                 (b'\xff\xfe\0\0', 'utf-32'),
-                 (b'\0\0\xfe\xff', 'utf-32be'),
-                 (b'\xff\xfe', 'utf-16'),
-                 (b'\xfe\xff', 'utf-16be')]
 
 _default_analyse = staticmethod(lambda x: 0.0)
 
@@ -215,29 +209,7 @@ class Lexer(metaclass=LexerMeta):
         """Apply preprocessing such as decoding the input, removing BOM and normalizing newlines."""
 
         if not isinstance(text, str):
-            if self.encoding == 'guess':
-                text, _ = guess_decode(text)
-            elif self.encoding == 'chardet':
-                try:
-                    import chardet
-                except ImportError as e:
-                    raise ImportError('To enable chardet encoding guessing, '
-                                      'please install the chardet library '
-                                      'from http://chardet.feedparser.org/') from e
-                # check for BOM first
-                decoded = None
-                for bom, encoding in _encoding_map:
-                    if text.startswith(bom):
-                        decoded = text[len(bom):].decode(encoding, 'replace')
-                        break
-                # no BOM found, so use chardet
-                if decoded is None:
-                    enc = chardet.detect(text[:1024])  # Guess using first 1KB
-                    decoded = text.decode(enc.get('encoding') or 'utf-8',
-                                          'replace')
-                text = decoded
-            else:
-                text = text.decode(self.encoding)
+            text = decode_text(text, self.encoding)
 
         # A byte order mark is part of the encoding, not of the source code,
         # so it is dropped for all input types and encodings.

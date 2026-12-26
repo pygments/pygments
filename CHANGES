@@ -604,8 +604,8 @@ Version 2.22.0
   * RegexLexer: Make the lazy processing of the token definitions thread-safe,
     so that using a lexer class from several threads can no longer produce
     wrong token tables (#3346)
-  * ``guess_lexer()`` and ``pygmentize -C``: Accept ``guess`` as the input
-    encoding of bytes (#3575)
+  * ``guess_lexer()`` and ``pygmentize -C``: Accept ``guess`` and ``chardet``
+    as the input encoding of bytes, as the lexers do (#3575)
   * LaTeX formatter: Escape ``Token.Escape`` tokens unless the
     ``escapeinside`` option is set, since lexers (APDL, LDIF) also use that
     token type for their own escape syntax and so could inject LaTeX into the
