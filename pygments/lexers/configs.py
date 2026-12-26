@@ -857,6 +857,7 @@ class TerraformLexer(ExtendedRegexLexer):
             # before they fail on it, so matching a run of dashes keeps a
             # long run from being re-scanned at every position.
             (r'-+', Operator),
+            (r'&&|\|\||=>|[=!<>]=|[!<>+*/%]', Operator),
 
             # Strings
             (r'(".*")', bygroups(String.Double)),
@@ -888,12 +889,13 @@ class TerraformLexer(ExtendedRegexLexer):
              bygroups(Whitespace, Name.Builtin, Whitespace, Operator, Whitespace, Punctuation)),
 
             # Assignment with attributes, e.g. something = ...
-            (r'(\s*)([0-9a-zA-Z-_]+)(\s*)(=)(\s*)',
+            # (but not ``something == ...`` or ``something => ...``)
+            (r'(\s*)([0-9a-zA-Z-_]+)(\s*)(=)(?![=>])(\s*)',
              bygroups(Whitespace, Name.Attribute, Whitespace, Operator, Whitespace)),
 
             # Assignment with environment variables and similar, e.g. "something" = ...
             # or key value assignment, e.g. "SlotName" : ...
-            (r'(\s*)("\S+")(\s*)([=:])(\s*)',
+            (r'(\s*)("\S+")(\s*)([=:])(?![=>])(\s*)',
              bygroups(Whitespace, Literal.String.Double, Whitespace, Operator, Whitespace)),
 
             # Functions, e.g. jsonencode(element("value"))
