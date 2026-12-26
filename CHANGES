@@ -179,12 +179,11 @@ Version 2.22.0
     not as two
   * Archetype (cADL): Lex the tilde operator ``∼`` (U+223C); a typo in the
     escape made the rule match a control character followed by ``C``
-  * Arturo, Mathematica, Modula-2, MQL, Qlik, Tera Term: Separate the words and
-    operators in the lists that had a comma missing between two of them, which
-    made ``block?``, ``char?``, ``!=``, ``==``, ``REASON_PROGRAM``,
-    ``LINEST_B``, ``recvfile``, ``setspeed`` and more not match (#3534)
-  * Arturo: Highlight the predicates ``floating?`` and ``symbol?``, which had
-    their first letter cut off (#3534)
+  * Arturo, Mathematica, MQL, Qlik, Tera Term: Highlight the predicates
+    ``block?``, ``char?``, ``floating?`` and ``symbol?`` of Arturo, the
+    operators ``!=`` and ``==`` of Mathematica, ``REASON_PROGRAM`` of MQL,
+    ``LINEST_B`` of Qlik and five commands of Tera Term, such as ``setspeed``
+    (#3534)
   * Awk: Lex the two-way pipe ``|&`` of gawk as an operator (#1450, reported by
     idnsunset)
   * Bash: End a comment inside backticks at the closing backtick (#983, #3518)
@@ -469,7 +468,7 @@ Version 2.22.0
     an operator and not as an error (#3434)
   * RPM Spec: Highlight ``%autosetup``, ``%autopatch`` and ``%patch`` without a
     number, and highlight a macro such as ``%doc`` or ``%dir`` only as a whole
-    word, so that it is not found at the start of ``%documentation`` (#3498)
+    word (#3498)
   * RPM Spec: Highlight the conditionals ``%elif``, ``%elifarch``, ``%elifos``,
     ``%ifos`` and ``%ifnos``, also in ``%description`` and ``%changelog``, and
     only at the start of a line and as whole words (#3489)
