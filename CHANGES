@@ -596,6 +596,8 @@ Version 2.22.0
     definitions with ``-S`` (#1769, #3509)
   * RTF formatter: Fix a ``KeyError`` for token types that the style does not
     know, such as ``Token.Pitch`` in the LilyPond lexer (#3662, #3663)
+  * RTF formatter: Close the highlighted last line of a text without a final
+    newline (#3577)
   * Man page: Document the ``-v``, ``-s``, ``-x`` and ``--json`` options of
     ``pygmentize`` (#1004, #3472)
   * Lexers no longer use ``Token.Escape``, which is reserved for the verbatim
