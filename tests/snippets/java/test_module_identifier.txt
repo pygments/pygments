@@ -1,0 +1,39 @@
+---input---
+Module module = getClass().getModule();
+module.addOpens(pkg, other);
+return module;
+
+---tokens---
+'Module'      Name
+' '           Text.Whitespace
+'module'      Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'getClass'    Name
+'('           Punctuation
+')'           Punctuation
+'.'           Punctuation
+'getModule'   Name.Attribute
+'('           Punctuation
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'module'      Name
+'.'           Punctuation
+'addOpens'    Name.Attribute
+'('           Punctuation
+'pkg'         Name
+','           Punctuation
+' '           Text.Whitespace
+'other'       Name
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'return'      Keyword
+' '           Text.Whitespace
+'module'      Name
+';'           Punctuation
+'\n'          Text.Whitespace

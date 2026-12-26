@@ -421,6 +421,8 @@ class CppLexer(CFamilyLexer):
             inherit,
         ],
         'root': [
+            (r'(public|protected|private)(' + CFamilyLexer._possible_comments + r')(:)(?!:)',
+             bygroups(Keyword, using(this, state='whitespace'), Operator)),
             inherit,
             # C++ Microsoft-isms
             (words(('virtual_inheritance', 'uuidof', 'super', 'extends', 'single_inheritance',

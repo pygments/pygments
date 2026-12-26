@@ -114,6 +114,14 @@ Version 2.22.0
   so that for example the body of an HTTP response with
   ``Content-Type: Application/JSON`` is highlighted (#3555)
 
+- ``get_lexer_for_filename`` and ``find_lexer_class_for_filename`` now take the
+  ``priority`` of the lexers into account when the code is given and the
+  ``analyse_text()`` of the lexers rate it the same, as
+  ``guess_lexer_for_filename`` does. The result for such a file is a lexer of a
+  higher priority and not the one that is last in the alphabet: ``*.sql`` is
+  SQL and not Transact-SQL, ``*.h`` is C and not Objective-C, ``*.hh`` is C++,
+  and ``*.asm`` is NASM and not TASM (#2405, #3621)
+
 - A UTF-8 byte order mark at the start of byte string input is now removed
   with the default ``encoding='guess'``, instead of being lexed as an error
   token, and ``guess_lexer`` ignores it, so that it does not hide a shebang
@@ -168,6 +176,8 @@ Version 2.22.0
   * C, C++ and the other lexers of the C family: Lex the newline that ends a
     preprocessor directive as whitespace and not as part of the directive
     (#2284, #3720)
+  * C++: Highlight the first method after an access specifier such as
+    ``public:`` as a function; it was a plain name (#791, #3632)
   * C#: Lex the ``#nullable`` directive as a preprocessor directive, and not
     as an error (#3724)
   * ca65: Fix detection of ca65 assembly in ``*.s`` files; the analyser took a
@@ -264,17 +274,27 @@ Version 2.22.0
     (``?.``, ``+.``, ``{:``, ``{::``, ``&.:``) as one operator (#1149, #3412)
   * Java: Lex octal escapes such as ``'\123'`` in character literals, and
     Unicode escapes with more than one ``u`` (``'\uuuu0041'``) (#3713)
+  * Java: Lex ``module`` as a name unless it starts a module declaration, with
+    a name and a ``{`` after it, possibly with comments between them, so that
+    a variable such as ``Module module = ...`` has no error tokens (#3625)
   * JavaScript, TypeScript, JSX: Highlight escape sequences in strings and
     template literals as ``String.Escape`` (#1781, #3607)
   * JavaScript, TypeScript, JSX: End the expression ``${...}`` of a template
     literal at its own ``}``, and not at the first one, so that an object such
     as ``${format({id: 1}).trim()}`` is part of the expression; a ``}`` in a
     string, a comment or a regex in it does not end it either (#3584)
+  * JavaScript, TypeScript, JSX: Lex private names with a ``$`` or with
+    non-ASCII letters, such as ``#$count``, ``#π`` and ``#total$``, as one
+    name; the ``#`` of the first two was an error (#3610)
   * JavaScript, TypeScript, JSX, QML, Objective-J, Awk: Lex a ``/`` after ``++``
     or ``--``, as in ``i++ / 2``, as the division operator, not as the start of
     a regular expression
   * JSON5: Lex numbers such as ``3.14159``, ``1e+5`` and ``-NaN`` as one
     token, and recognize unquoted keys that start with ``$``
+  * Julia console, MATLAB session: Keep the text in its order and do not lose
+    it: a ``help?>`` or ``shell>`` prompt of Julia came before the code of
+    the prompt before it, a ``???`` error line of MATLAB came after the output
+    that follows it, and a final ``julia>`` prompt was dropped (#3598, #3600)
   * Kotlin: Support nested block comments (#3613)
   * Kotlin: Lex hexadecimal, binary, float and unsigned number literals with
     ``_`` separators and suffixes as single tokens (#2961)

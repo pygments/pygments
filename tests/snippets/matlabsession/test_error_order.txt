@@ -1,0 +1,36 @@
+---input---
+??? First
+??? Second
+out
+>> x = 1;
+>> x + 1
+??? Third
+out
+
+---tokens---
+'??? First\n' Generic.Traceback
+
+'??? Second\n' Generic.Traceback
+
+'out\n'       Generic.Output
+
+'>> '         Generic.Prompt
+'x'           Name
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'>> '         Generic.Prompt
+'x'           Name
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'??? Third\n' Generic.Traceback
+
+'out\n'       Generic.Output
