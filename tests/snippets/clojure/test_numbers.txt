@@ -1,0 +1,78 @@
+---input---
+[42 -3 +5 42N 1/2 -1/2]
+[0x1F -0x1F 0XffN 017 2r1010 36rZZ]
+[1.5 -1.5 1. 1.5e10 1e-3 1.5M 42M]
+(+ 1 (- x 2))
+(+x -y a-1 x1)
+
+---tokens---
+'['           Punctuation
+'42'          Literal.Number.Integer
+' '           Text.Whitespace
+'-3'          Literal.Number.Integer
+' '           Text.Whitespace
+'+5'          Literal.Number.Integer
+' '           Text.Whitespace
+'42N'         Literal.Number.Integer
+' '           Text.Whitespace
+'1/2'         Literal.Number
+' '           Text.Whitespace
+'-1/2'        Literal.Number
+']'           Punctuation
+'\n'          Text.Whitespace
+
+'['           Punctuation
+'0x1F'        Literal.Number.Hex
+' '           Text.Whitespace
+'-0x1F'       Literal.Number.Hex
+' '           Text.Whitespace
+'0XffN'       Literal.Number.Hex
+' '           Text.Whitespace
+'017'         Literal.Number.Oct
+' '           Text.Whitespace
+'2r1010'      Literal.Number.Integer
+' '           Text.Whitespace
+'36rZZ'       Literal.Number.Integer
+']'           Punctuation
+'\n'          Text.Whitespace
+
+'['           Punctuation
+'1.5'         Literal.Number.Float
+' '           Text.Whitespace
+'-1.5'        Literal.Number.Float
+' '           Text.Whitespace
+'1.'          Literal.Number.Float
+' '           Text.Whitespace
+'1.5e10'      Literal.Number.Float
+' '           Text.Whitespace
+'1e-3'        Literal.Number.Float
+' '           Text.Whitespace
+'1.5M'        Literal.Number.Float
+' '           Text.Whitespace
+'42M'         Literal.Number.Float
+']'           Punctuation
+'\n'          Text.Whitespace
+
+'('           Punctuation
+'+ '          Name.Builtin
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'('           Punctuation
+'- '          Name.Builtin
+'x'           Name.Variable
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+')'           Punctuation
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'('           Punctuation
+'+x'          Name.Function.Call
+' '           Text.Whitespace
+'-y'          Name.Variable
+' '           Text.Whitespace
+'a-1'         Name.Variable
+' '           Text.Whitespace
+'x1'          Name.Variable
+')'           Punctuation
+'\n'          Text.Whitespace
