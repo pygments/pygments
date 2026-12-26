@@ -1,0 +1,30 @@
+---input---
+let rec go = HashSet.with 0x1Fn 0o755 0b1010 1.5e-3 3.0f32 42u8 7n
+
+---tokens---
+'let'         Keyword
+' '           Text.Whitespace
+'rec'         Keyword
+' '           Text.Whitespace
+'go'          Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'HashSet'     Keyword.Type
+'.'           Operator
+'with'        Name.Attribute
+' '           Text.Whitespace
+'0x1Fn'       Literal.Number.Hex
+' '           Text.Whitespace
+'0o755'       Literal.Number.Oct
+' '           Text.Whitespace
+'0b1010'      Literal.Number.Bin
+' '           Text.Whitespace
+'1.5e-3'      Literal.Number.Float
+' '           Text.Whitespace
+'3.0f32'      Literal.Number.Float
+' '           Text.Whitespace
+'42u8'        Literal.Number.Integer
+' '           Text.Whitespace
+'7n'          Literal.Number.Integer
+'\n'          Text.Whitespace

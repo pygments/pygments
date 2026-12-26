@@ -1,0 +1,45 @@
+---input---
+let field : 'name -> Char = 'x'
+let chars = ['a', '\n', '\u{1F600}']
+
+---tokens---
+'let'         Keyword
+' '           Text.Whitespace
+'field'       Name
+' '           Text.Whitespace
+':'           Operator
+' '           Text.Whitespace
+"'name"       Name.Label
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'Char'        Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'x'"         Literal.String.Char
+'\n'          Text.Whitespace
+
+'let'         Keyword
+' '           Text.Whitespace
+'chars'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'['           Punctuation
+"'a'"         Literal.String.Char
+','           Operator
+' '           Text.Whitespace
+"'\\n'"       Literal.String.Char
+','           Operator
+' '           Text.Whitespace
+"'"           Text
+'\\'          Text
+'u'           Name
+'{'           Punctuation
+'1'           Literal.Number.Integer
+'F600'        Keyword.Type
+'}'           Punctuation
+"'"           Text
+']'           Punctuation
+'\n'          Text.Whitespace

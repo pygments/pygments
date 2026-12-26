@@ -1,0 +1,57 @@
+---input---
+let paths = [r"C:\temp", r#"say "hi""#, "a\"b"]
+let message = "total: \{show total} for \{name}"
+let block = """
+  raw "" text
+  """
+
+---tokens---
+'let'         Keyword
+' '           Text.Whitespace
+'paths'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'['           Punctuation
+'r"C:\\temp"' Literal.String
+','           Operator
+' '           Text.Whitespace
+'r#"say "hi""#' Literal.String
+','           Operator
+' '           Text.Whitespace
+'"'           Literal.String
+'a'           Literal.String
+'\\"'         Literal.String.Escape
+'b'           Literal.String
+'"'           Literal.String
+']'           Punctuation
+'\n'          Text.Whitespace
+
+'let'         Keyword
+' '           Text.Whitespace
+'message'     Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"'           Literal.String
+'total: '     Literal.String
+'\\{'         Literal.String.Interpol
+'show'        Name
+' '           Text.Whitespace
+'total'       Name
+'}'           Literal.String.Interpol
+' for '       Literal.String
+'\\{'         Literal.String.Interpol
+'name'        Name
+'}'           Literal.String.Interpol
+'"'           Literal.String
+'\n'          Text.Whitespace
+
+'let'         Keyword
+' '           Text.Whitespace
+'block'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"""\n  raw "" text\n  """' Literal.String
+'\n'          Text.Whitespace

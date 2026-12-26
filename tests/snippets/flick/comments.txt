@@ -1,0 +1,34 @@
+---input---
+/// Doc comment on a definition.
+//// A comment that only looks like a doc comment.
+// A line comment.
+/* A block /* comment that nests */ and continues. */
+let answer = 42
+
+---tokens---
+'/// Doc comment on a definition.' Comment.Special
+'\n'          Text.Whitespace
+
+'//// A comment that only looks like a doc comment.' Comment.Single
+'\n'          Text.Whitespace
+
+'// A line comment.' Comment.Single
+'\n'          Text.Whitespace
+
+'/*'          Comment.Multiline
+' A block '   Comment.Multiline
+'/*'          Comment.Multiline
+' comment that nests ' Comment.Multiline
+'*/'          Comment.Multiline
+' and continues. ' Comment.Multiline
+'*/'          Comment.Multiline
+'\n'          Text.Whitespace
+
+'let'         Keyword
+' '           Text.Whitespace
+'answer'      Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'42'          Literal.Number.Integer
+'\n'          Text.Whitespace
