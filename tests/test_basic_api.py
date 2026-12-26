@@ -38,6 +38,13 @@ def test_lexer_instantiate_all(name):
     getattr(lexers, name)
 
 
+@pytest.mark.parametrize('option', ['encoding', 'inencoding'])
+def test_guess_lexer_with_explicit_guess_encoding(option):
+    code = '#!/usr/bin/perl\n# música\n'.encode()
+    lexer = lexers.guess_lexer(code, **{option: 'guess'})
+    assert isinstance(lexer, lexers.PerlLexer)
+
+
 major, minor, micro = (int(x) for x in __version__.split("."))
 
 @pytest.mark.parametrize('cls', tuple(lexers._iter_lexerclasses(plugins=False)))
