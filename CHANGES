@@ -671,6 +671,8 @@ Version 2.22.0
     ``a[href$=".pdf"]`` (#3800)
   * SCSS: Recognize ``//`` comments in a selector, and ``url(...)`` there as a
     string (#2852, #3336)
+  * Scala: Lex a semicolon after an ``import``, ``export`` or ``package``
+    clause, and the comma between several imports, as punctuation (#3806)
   * Scala: Recognize numbers with underscores (``1_000``), binary literals
     (``0b1010``) and the ``L`` suffix of hexadecimal ones (#3761)
   * scdoc: Guess scdoc only for a text that starts with the mandatory header of

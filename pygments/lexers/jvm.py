@@ -383,6 +383,8 @@ class ScalaLexer(RegexLexer):
         ],
         'import-path': [
             (r'(?<=[\n;:])', Text, '#pop'),
+            (r';', Punctuation, '#pop'),
+            (r',', Punctuation),
             include('comments'),
             (r'\b(given)\b', Keyword),
             include('qualified-name'),
@@ -400,6 +402,8 @@ class ScalaLexer(RegexLexer):
         ],
         'export-path': [
             (r'(?<=[\n;:])', Text, '#pop'),
+            (r';', Punctuation, '#pop'),
+            (r',', Punctuation),
             include('comments'),
             include('qualified-name'),
             (r'\{', Punctuation, 'export-path-curly-brace'),
@@ -414,7 +418,7 @@ class ScalaLexer(RegexLexer):
         ],
         'package': [
             (r'(?<=[\n;])', Text, '#pop'),
-            (r':', Punctuation, '#pop'),
+            (r'[:;]', Punctuation, '#pop'),
             include('comments'),
             include('qualified-name'),
         ],
