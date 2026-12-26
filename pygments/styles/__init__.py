@@ -53,6 +53,37 @@ def get_style_by_name(name):
         raise ClassNotFound(f"Could not find style class {cls!r} in style module.")
 
 
+def load_style_from_file(filename, stylename="CustomStyle"):
+    """
+    Return a style class loaded from the provided file, relative to the current
+    directory.
+
+    The file is expected to contain a Style class named ``stylename`` (by
+    default, CustomStyle). Users should be very careful with the input, because
+    this method is equivalent to running ``eval()`` on the input file.
+
+    Will raise :exc:`pygments.util.ClassNotFound` if there are any errors
+    loading the style.
+
+    .. versionadded:: 2.22
+    """
+    try:
+        # This empty dict will contain the namespace for the exec'd file
+        custom_namespace = {}
+        with open(filename, 'rb') as f:
+            exec(f.read(), custom_namespace)
+        # Retrieve the class `stylename` from that namespace
+        if stylename not in custom_namespace:
+            raise ClassNotFound(f'no valid {stylename} class found in {filename}')
+        return custom_namespace[stylename]
+    except OSError as err:
+        raise ClassNotFound(f'cannot read {filename}: {err}')
+    except ClassNotFound:
+        raise
+    except Exception as err:
+        raise ClassNotFound(f'error when loading custom style: {err}')
+
+
 def get_all_styles():
     """Return a generator for all styles by name, both builtin and plugin."""
     for v in STYLES.values():

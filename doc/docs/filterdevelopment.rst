@@ -73,3 +73,8 @@ way that you would have instantiated the previous filter by calling
 `uncolor` is a class which subclasses an internal filter class. The class
 `uncolor` uses the decorated function as a method for filtering.  (That's why
 there is a `self` argument that you probably won't end up using in the method.)
+
+To try out a filter without registering it as a plugin, give its file to
+``pygmentize``::
+
+    $ pygmentize -x -F your_filter.py:UncolorFilter:classtoo=1 test.py
