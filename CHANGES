@@ -407,6 +407,9 @@ Version 2.22.0
   * R console: Report the offsets of the tokens of code blocks as offsets in
     the whole text, and not relative to the start of the block, also after a
     banner or output lines (#3707, #3709)
+  * reg: Lex a ``hex:`` or ``hex(n):`` value that continues on the next line
+    after a ``\`` as one value, and not as an error after the first line
+    (#3486)
   * Rexx: Lex a hex or binary string such as ``'0A'x`` or ``'0110 0001'b`` as
     the string and its suffix, and not as a string and a name, and lex ``;`` as
     an operator and not as an error (#3434)
