@@ -526,6 +526,8 @@ Version 2.22.0
   * scdoc: Guess scdoc only for a text that starts with the mandatory header of
     a document, and not for any text that has a ``_`` or a ``*`` in it, such as
     a short Python snippet (#2855, #3409)
+  * Scheme: Lex a character literal with any character after ``#\``, such as
+    ``#\;``, ``#\#`` and ``#\λ``, as one character (#3744)
   * SCSS: Lex a declaration such as ``color: #000000`` as a property and
     its value, not as a selector, so a hex color is no longer an ID selector
     (#1028, #3671)
