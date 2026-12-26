@@ -1,0 +1,140 @@
+---input---
+f(X) ->
+    maybe
+        {ok, A} ?= g(X),
+        A
+    else
+        error -> ?MODULE
+    end.
+
+g(L, M) -> [{X, Y} || X <- L && Y <:- M].
+h(B) -> << <<X>> || <<X>> <= B, <<X>> <:= B >>.
+
+---tokens---
+'f'           Name.Function
+'('           Punctuation
+'X'           Name.Variable
+')'           Punctuation
+' '           Text.Whitespace
+'-'           Operator
+'>'           Operator
+'\n    '      Text.Whitespace
+'maybe'       Keyword
+'\n        '  Text.Whitespace
+'{'           Punctuation
+'ok'          Name
+','           Punctuation
+' '           Text.Whitespace
+'A'           Name.Variable
+'}'           Punctuation
+' '           Text.Whitespace
+'?='          Operator
+' '           Text.Whitespace
+'g'           Name
+'('           Punctuation
+'X'           Name.Variable
+')'           Punctuation
+','           Punctuation
+'\n        '  Text.Whitespace
+'A'           Name.Variable
+'\n    '      Text.Whitespace
+'else'        Keyword
+'\n        '  Text.Whitespace
+'error'       Name
+' '           Text.Whitespace
+'-'           Operator
+'>'           Operator
+' '           Text.Whitespace
+'?'           Operator
+'MODULE'      Name.Variable
+'\n    '      Text.Whitespace
+'end'         Keyword
+'.'           Punctuation
+'\n\n'        Text.Whitespace
+
+'g'           Name.Function
+'('           Punctuation
+'L'           Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'M'           Name.Variable
+')'           Punctuation
+' '           Text.Whitespace
+'-'           Operator
+'>'           Operator
+' '           Text.Whitespace
+'['           Punctuation
+'{'           Punctuation
+'X'           Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'Y'           Name.Variable
+'}'           Punctuation
+' '           Text.Whitespace
+'|'           Punctuation
+'|'           Punctuation
+' '           Text.Whitespace
+'X'           Name.Variable
+' '           Text.Whitespace
+'<'           Operator
+'-'           Operator
+' '           Text.Whitespace
+'L'           Name.Variable
+' '           Text.Whitespace
+'&&'          Operator
+' '           Text.Whitespace
+'Y'           Name.Variable
+' '           Text.Whitespace
+'<:-'         Operator
+' '           Text.Whitespace
+'M'           Name.Variable
+']'           Punctuation
+'.'           Punctuation
+'\n'          Text.Whitespace
+
+'h'           Name.Function
+'('           Punctuation
+'B'           Name.Variable
+')'           Punctuation
+' '           Text.Whitespace
+'-'           Operator
+'>'           Operator
+' '           Text.Whitespace
+'<'           Operator
+'<'           Operator
+' '           Text.Whitespace
+'<'           Operator
+'<'           Operator
+'X'           Name.Variable
+'>'           Operator
+'>'           Operator
+' '           Text.Whitespace
+'|'           Punctuation
+'|'           Punctuation
+' '           Text.Whitespace
+'<'           Operator
+'<'           Operator
+'X'           Name.Variable
+'>'           Operator
+'>'           Operator
+' '           Text.Whitespace
+'<'           Operator
+'='           Operator
+' '           Text.Whitespace
+'B'           Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'<'           Operator
+'<'           Operator
+'X'           Name.Variable
+'>'           Operator
+'>'           Operator
+' '           Text.Whitespace
+'<:='         Operator
+' '           Text.Whitespace
+'B'           Name.Variable
+' '           Text.Whitespace
+'>'           Operator
+'>'           Operator
+'.'           Punctuation
+'\n'          Text.Whitespace
