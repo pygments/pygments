@@ -443,6 +443,9 @@ Version 2.22.0
     quoted text without an end runs to the end of the text (#3729)
   * Properties: Lex a line that starts with ``//`` as a key and its value, as
     only ``#`` and ``!`` start a comment in the format of Java (#3390)
+  * Properties: Treat only spaces, tabs and form feeds as whitespace, as Java
+    does, so that a non-breaking space or another Unicode space is part of a key
+    or a value (#3748)
   * Protocol Buffer: Lex strings with escaped quotes as one token, and a
     string without an end up to the end of the line
   * Python: Highlight ``type`` statements, with ``type`` as a keyword and the
