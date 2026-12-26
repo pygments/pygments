@@ -69,8 +69,9 @@ class CELLexer(RegexLexer):
             (r'(?:0[xX][0-9a-fA-F]+|0|[1-9][0-9]*)[uU]', Number.Integer),
             # float_literal: the grammar requires digits on both sides of the
             # decimal point for the dotted form — `1.` is not valid CEL.
-            (r'(?:[0-9]+\.[0-9]+(?:[eE][+-]?[0-9]+)?'
-             r'|[0-9]+[eE][+-]?[0-9]+'
+            # A run of digits is only looked at from its start.
+            (r'(?:(?<![0-9])[0-9]+\.[0-9]+(?:[eE][+-]?[0-9]+)?'
+             r'|(?<![0-9])[0-9]+[eE][+-]?[0-9]+'
              r'|\.[0-9]+(?:[eE][+-]?[0-9]+)?)',
              Number.Float),
             # int_literal: hex or decimal.

@@ -247,12 +247,15 @@ Version 2.22.0
   * C#: End an attribute at the ``]`` after its arguments, and not at one
     inside a string argument, such as ``[Route("api/[controller]")]``
     (#1993, #3375)
+  * C#: Recognize the ``required`` modifier of a member, such as
+    ``public required string Name`` (#3804)
   * Clojure: Recognize all number literals, such as ``0x1F``, ``42N``, ``1.5M``,
     ``1e-3``, ``2r1010``, ``017`` and ``+5`` (#3758)
   * CMake: Do not end a quoted argument at an escaped quote, such as
     ``"say \"hello\""`` (#3437)
   * COBOL: Lex a name that starts with digits, such as ``800-CURRENT-DATE`` or
     ``88-Switch-Is-Good``, as a name, in fixed and free format (#1926, #3513)
+  * Common Lisp: Recognize the form after ``#+nil`` as a comment (#3808)
   * Crystal, Terraform: Don't duplicate the body of an unterminated heredoc;
     Terraform: Keep the whitespace between ``<<`` and the heredoc delimiter
     (#3316)
@@ -329,6 +332,8 @@ Version 2.22.0
   * Fortran: Lex a backslash in a string as an ordinary character, as GNU
     Fortran does by default, and add the ``backslash_escapes`` option for code
     compiled with ``-fbackslash`` (#1508, #3370)
+  * GAP session: Keep a prompt without code at the end of the text, and give
+    the positions of the tokens in the whole text (#3807)
   * GAP: Recognize integers, floats such as ``1.5``, ``2e3`` and ``1_000.5``,
     ranges such as ``[1..5]``, and the operators ``->``, ``<>``, ``<=`` and
     ``>=``; lex ``,`` and ``;`` as punctuation (#2896)
@@ -443,6 +448,8 @@ Version 2.22.0
     ``'\u0041'`` (#3452)
   * Kotlin: Support nested type arguments in the bounds of the type parameters
     of a function, such as ``fun <T : Comparable<T>> maximum()`` (#1155, #3522)
+  * Kotlin: Recognize ``!!`` and ``in`` in ``a!!in b`` as an operator and a
+    keyword (#3808)
   * Kuin: Don't accept a colon before the exponent of a float literal
     (``1.5:e+3``)
   * Kusto: Lex ``$left`` and ``$right``, ``in~`` and ``!in~`` and more string
@@ -477,6 +484,8 @@ Version 2.22.0
   * Mako: Add ``*.mako`` as a file name pattern (#1047, #3400)
   * Markdown: Support fenced code blocks with four or more backticks, and with
     languages such as ``c++``, ``vb.net`` or ``{note}`` (#3749, #3743)
+  * Markdown: Recognize a link definition on every line, also when its name
+    starts with markup, such as ``[`name`]: https://example.com`` (#3808)
   * Mathematica: Recognize numbers with a base, a precision or an exponent,
     such as ``16^^FF``, ``1.5`20`` and ``1.5*^3``, strings with escaped quotes
     or on more than one line, and nested comments (#3784)
@@ -519,6 +528,7 @@ Version 2.22.0
   * Org Mode: Lex a target such as ``<<target>>`` as a target
   * Org Mode: End a link at the first closing brackets, and not at those of a
     later link
+  * Org Mode: Recognize radio targets such as ``<<<target>>>`` (#3808)
   * PDDL: Support the keywords of axioms (``:axiom``, ``:vars``,
     ``:context``, ``:implies``) and of older versions of PDDL, such as
     ``:action-expansions`` and ``:ucpop``, and the requirement
@@ -527,6 +537,8 @@ Version 2.22.0
     of the class
   * Perl: Lex the modulus operators ``%`` and ``%=`` as operators and not as the
     sigil of a hash, and recognize all special variables such as ``$^V``
+  * Perl: Recognize octal numbers with the ``0o`` prefix and hexadecimal
+    floating point numbers such as ``0x1.8p3`` (#3805)
   * Perl: Support escaped delimiters in quote-like operators, such as
     ``q(a \) b)`` and ``q/a\/b/``, and indented here-documents (``<<~EOT``)
     (#3764)
@@ -653,6 +665,8 @@ Version 2.22.0
   * Rust: Highlight C string literals (``c"..."``) and raw C strings
     (``cr#"..."#``) (#3447)
   * Rust: Recognize a character literal after ``:`` or ``->``  (#3273)
+  * Rust: Recognize raw identifiers such as ``r#type``, also as the name of a
+    function, type or module (#3803)
   * Rust: Support non-ASCII identifiers, lifetimes and labels (#3278)
   * SAS: Highlight ``data``, ``run``, ``quit`` and ``proc`` at the start of the
     text and right after a ``;`` (#2680, #3439)
@@ -665,6 +679,8 @@ Version 2.22.0
     ``a[href$=".pdf"]`` (#3800)
   * SCSS: Recognize ``//`` comments in a selector, and ``url(...)`` there as a
     string (#2852, #3336)
+  * Scala: Lex a semicolon after an ``import``, ``export`` or ``package``
+    clause, and the comma between several imports, as punctuation (#3806)
   * Scala: Recognize numbers with underscores (``1_000``), binary literals
     (``0b1010``) and the ``L`` suffix of hexadecimal ones (#3761)
   * scdoc: Guess scdoc only for a text that starts with the mandatory header of
@@ -888,6 +904,12 @@ Version 2.22.0
     limited to 1000 characters
   * ASP.NET: Fix quadratic running time on many ``<%`` without a ``%>``; such
     a directive runs to the end of the text
+  * AMDGPU, Arturo, Augeas, Bdd, CEL, Common Lisp, DTD, Easytrieve, Gherkin,
+    Ioke, Koka, Kotlin, MAQL, Org Mode, Smali, tiddler, VGL, WebGPU Shading
+    Language, Zeek: Fix quadratic running time on many repetitions of one
+    character, such as ``0``, ``_``, ``<``, ``&`` or a capital letter (#3808)
+  * Mako, Markdown, scdoc: Fix quadratic running time on many blank lines
+    (#3808)
 
 - Other fixed bugs:
 

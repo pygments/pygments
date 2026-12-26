@@ -157,10 +157,10 @@ class RustLexer(RegexLexer):
             (r'[{}()\[\],.;]', Punctuation),
             (r'[+\-*/%&|<>^!~@=:?]', Operator),
 
+            # Raw identifiers (before plain identifiers, which would take the r)
+            (r'r#' + ident, Name),
             # Identifiers
             (ident, Name),
-            # Raw identifiers
-            (r'r#' + ident, Name),
 
             # Attributes
             (r'#!?\[', Comment.Preproc, 'attribute['),
@@ -184,7 +184,7 @@ class RustLexer(RegexLexer):
         ],
         'modname': [
             (r'\s+', Whitespace),
-            (ident, Name.Namespace, '#pop'),
+            (r'(?:r#)?' + ident, Name.Namespace, '#pop'),
             default('#pop'),
         ],
         'use-path': [
@@ -208,7 +208,7 @@ class RustLexer(RegexLexer):
         ],
         'funcname': [
             (r'\s+', Whitespace),
-            (ident, Name.Function, '#pop'),
+            (r'(?:r#)?' + ident, Name.Function, '#pop'),
             default('#pop'),
         ],
         'typename': [
@@ -221,7 +221,7 @@ class RustLexer(RegexLexer):
             (r"'", Operator, 'lifetime'),
             builtin_funcs_types,
             keyword_types,
-            (ident, Name.Class, '#pop'),
+            (r'(?:r#)?' + ident, Name.Class, '#pop'),
             default('#pop'),
         ],
         'type-reference': [

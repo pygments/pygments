@@ -1,0 +1,20 @@
+---input---
+A <<target>> and a <<<radio target>>>, 1 < 2.
+
+---tokens---
+'A '          Text
+'<<'          Punctuation
+'target'      Name.Attribute
+'>>'          Punctuation
+' and a '     Text
+'<<<'         Punctuation
+'radio target' Name.Attribute
+'>>>'         Punctuation
+', '          Text
+'1'           Text
+' '           Text
+'<'           Text
+' '           Text
+'2'           Text
+'.'           Text
+'\n'          Text

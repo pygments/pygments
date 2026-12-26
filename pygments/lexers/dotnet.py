@@ -144,6 +144,12 @@ class CSharpLexer(RegexLexer):
                 (r'file(?=\s+(?:record|class|struct|interface|enum|delegate|'
                  r'abstract|new|partial|readonly|ref|sealed|static|unsafe)\b)',
                  Keyword),
+                # 'required' is a member modifier (C# 11) only when a type or
+                # another modifier follows it, and no word that can follow an
+                # expression, as in `required is null`
+                (r'required(?=\s+(?!(?:is|as|in|and|or|not|when|with|switch|'
+                 r'into|on|equals|by|select|where|orderby|group|join|let)\b)'
+                 r'@?\w)', Keyword),
                 (r'(global)(::)', bygroups(Keyword, Punctuation)),
                 (r'(bool|byte|char|decimal|double|dynamic|float|int|long|object|'
                  r'sbyte|short|string|uint|ulong|ushort|var)\b\??', Keyword.Type),
