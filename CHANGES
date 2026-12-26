@@ -255,6 +255,7 @@ Version 2.22.0
     ``"say \"hello\""`` (#3437)
   * COBOL: Lex a name that starts with digits, such as ``800-CURRENT-DATE`` or
     ``88-Switch-Is-Good``, as a name, in fixed and free format (#1926, #3513)
+  * Common Lisp: Recognize the form after ``#+nil`` as a comment (#3808)
   * Crystal, Terraform: Don't duplicate the body of an unterminated heredoc;
     Terraform: Keep the whitespace between ``<<`` and the heredoc delimiter
     (#3316)
@@ -447,6 +448,8 @@ Version 2.22.0
     ``'\u0041'`` (#3452)
   * Kotlin: Support nested type arguments in the bounds of the type parameters
     of a function, such as ``fun <T : Comparable<T>> maximum()`` (#1155, #3522)
+  * Kotlin: Recognize ``!!`` and ``in`` in ``a!!in b`` as an operator and a
+    keyword (#3808)
   * Kuin: Don't accept a colon before the exponent of a float literal
     (``1.5:e+3``)
   * Kusto: Lex ``$left`` and ``$right``, ``in~`` and ``!in~`` and more string
@@ -481,6 +484,8 @@ Version 2.22.0
   * Mako: Add ``*.mako`` as a file name pattern (#1047, #3400)
   * Markdown: Support fenced code blocks with four or more backticks, and with
     languages such as ``c++``, ``vb.net`` or ``{note}`` (#3749, #3743)
+  * Markdown: Recognize a link definition on every line, also when its name
+    starts with markup, such as ``[`name`]: https://example.com`` (#3808)
   * Mathematica: Recognize numbers with a base, a precision or an exponent,
     such as ``16^^FF``, ``1.5`20`` and ``1.5*^3``, strings with escaped quotes
     or on more than one line, and nested comments (#3784)
@@ -523,6 +528,7 @@ Version 2.22.0
   * Org Mode: Lex a target such as ``<<target>>`` as a target
   * Org Mode: End a link at the first closing brackets, and not at those of a
     later link
+  * Org Mode: Recognize radio targets such as ``<<<target>>>`` (#3808)
   * PDDL: Support the keywords of axioms (``:axiom``, ``:vars``,
     ``:context``, ``:implies``) and of older versions of PDDL, such as
     ``:action-expansions`` and ``:ucpop``, and the requirement
@@ -898,6 +904,12 @@ Version 2.22.0
     limited to 1000 characters
   * ASP.NET: Fix quadratic running time on many ``<%`` without a ``%>``; such
     a directive runs to the end of the text
+  * AMDGPU, Arturo, Augeas, Bdd, CEL, Common Lisp, DTD, Easytrieve, Gherkin,
+    Ioke, Koka, Kotlin, MAQL, Org Mode, Smali, tiddler, VGL, WebGPU Shading
+    Language, Zeek: Fix quadratic running time on many repetitions of one
+    character, such as ``0``, ``_``, ``<``, ``&`` or a capital letter (#3808)
+  * Mako, Markdown, scdoc: Fix quadratic running time on many blank lines
+    (#3808)
 
 - Other fixed bugs:
 

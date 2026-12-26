@@ -147,7 +147,7 @@ class DtdLexer(RegexLexer):
 
         'common': [
             (r'\s+', Text),
-            (r'[%&][^;]*;', Name.Entity),
+            (r'[%&][^%&;\s]*;', Name.Entity),
             ('<!--', Comment, 'comment'),
             (r'[(|)*,?+]', Operator),
             (r'"[^"]*"', String.Double),

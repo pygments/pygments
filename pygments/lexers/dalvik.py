@@ -11,8 +11,8 @@
 import re
 
 from pygments.lexer import RegexLexer, include, bygroups, default
-from pygments.token import Keyword, Text, Comment, Name, String, Number, \
-    Punctuation, Whitespace
+from pygments.token import Error, Keyword, Text, Comment, Name, String, \
+    Number, Punctuation, Whitespace
 
 __all__ = ['SmaliLexer']
 
@@ -105,6 +105,9 @@ class SmaliLexer(RegexLexer):
             # treated as 'Text'
             (r'(L)((?:[\w$]+/)*)([\w$]+)(;)',
                 bygroups(Keyword.Type, Text, Name.Class.Ref, Text)),
+            # a word that is no class is taken at once, and not looked at
+            # again from each `L` in it
+            (r'L[\w$/]*', Error),
         ],
         'punctuation': [
             (r'->', Punctuation),

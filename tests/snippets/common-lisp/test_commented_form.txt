@@ -1,0 +1,35 @@
+---input---
+#+nil (print "never read")
+#+nil
+(foo (bar 1))
+(print "read")
+#+sbcl (foo)
+
+---tokens---
+'#+nil ('     Comment.Preproc
+'print "never read"' Comment.Preproc
+')'           Comment.Preproc
+'\n'          Text.Whitespace
+
+'#+nil\n('    Comment.Preproc
+'foo '        Comment.Preproc
+'('           Comment.Preproc
+'bar 1'       Comment.Preproc
+')'           Comment.Preproc
+')'           Comment.Preproc
+'\n'          Text.Whitespace
+
+'('           Punctuation
+'print'       Name.Builtin
+' '           Text.Whitespace
+'"read"'      Literal.String
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'#+'          Operator
+'sbcl'        Name.Variable
+' '           Text.Whitespace
+'('           Punctuation
+'foo'         Name.Variable
+')'           Punctuation
+'\n'          Text.Whitespace

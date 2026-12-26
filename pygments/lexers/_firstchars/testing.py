@@ -1,7 +1,6 @@
 DATA = {
     '01a07019dcd17df0': '\t\t  @@',
     '0a4ef4bce5ec0ffc': '\t\t  AHKKMPRTWWZZ\u041a\u041a\u041e\u0422\u05e8\u05e8\u05ea\u05ea\u0627\u0627\u0633\u0633\u30b7\u30b7\u30c6\u30c6\u5267\u5267\u5287\u5287\u573a\u573a\u5834\u5834\u80cc\u80cc\ubc30\ubc30\uc2dc\uc2dc',
-    '17c8e6f68d5c5d2b': '<<',
     '2293172067e15e47': '  TT',
     '27a07dc553eaf7f7': None,
     '3084f4e4899a2454': '  BB',
@@ -17,6 +16,7 @@ DATA = {
     '79cc866ffce43690': '""',
     '7a1ad6f15d4a46d8': None,
     '868814e0b360651b': '  oo',
+    '875b47e3de4f3a4a': '<<',
     'a0bcd3554f0608f9': None,
     'a11e26674a18bb66': None,
     'a3fd9d0365ed4737': None,

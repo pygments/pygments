@@ -360,12 +360,13 @@ class WgslLexer(RegexLexer):
             (r'0[fh]', Number.Float),
             # Other decimal integer, with type-specifying suffix.
             (r'[1-9][0-9]*[fh]', Number.Float),
+            # A run of digits is only looked at from its start.
             #    Has decimal point, at least one digit after decimal.
-            (r'[0-9]*\.[0-9]+([eE][+-]?[0-9]+)?[fh]?', Number.Float),
+            (r'(?:(?<![0-9])[0-9]+)?\.[0-9]+([eE][+-]?[0-9]+)?[fh]?', Number.Float),
             #    Has decimal point, at least one digit before decimal.
-            (r'[0-9]+\.[0-9]*([eE][+-]?[0-9]+)?[fh]?', Number.Float),
+            (r'(?<![0-9])[0-9]+\.[0-9]*([eE][+-]?[0-9]+)?[fh]?', Number.Float),
             #    Has at least one digit, and has an exponent.
-            (r'[0-9]+[eE][+-]?[0-9]+[fh]?', Number.Float),
+            (r'(?<![0-9])[0-9]+[eE][+-]?[0-9]+[fh]?', Number.Float),
 
             # Hex float literals
             # https://www.w3.org/TR/WGSL/#syntax-hex_float_literal

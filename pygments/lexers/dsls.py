@@ -293,7 +293,7 @@ class ZeekLexer(RegexLexer):
             # Not the greatest match for patterns, but generally helps
             # disambiguate between start of a pattern and just a division
             # operator.
-            (r'/(?=.*/)', String.Regex, 'regex'),
+            (r'/(?=[^/\n]*/)', String.Regex, 'regex'),
 
             (r'[TF]\b', Keyword.Constant),
 
@@ -580,7 +580,8 @@ class VGLLexer(RegexLexer):
 
     tokens = {
         'root': [
-            (r'\{[^}]*\}', Comment.Multiline),
+            # a comment without its end goes to the end of the text
+            (r'\{[^}]*\}?', Comment.Multiline),
             (r'declare', Keyword.Constant),
             (r'(if|then|else|endif|while|do|endwhile|and|or|prompt|object'
              r'|create|on|line|with|global|routine|value|endroutine|constant'
