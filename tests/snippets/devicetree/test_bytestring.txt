@@ -1,0 +1,83 @@
+---input---
+/ {
+	a = [00 11 BE EF];
+	b = [0011BEEF];
+	c = [FOO_BYTE 0F BAR];
+	d = [00 /* comment */ 01
+	     02];
+};
+
+---tokens---
+'/'           Name.Function
+' '           Comment.Multiline
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'\t'          Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'['           Punctuation
+'00'          Literal.Number.Hex
+' '           Text.Whitespace
+'11'          Literal.Number.Hex
+' '           Text.Whitespace
+'BE'          Literal.Number.Hex
+' '           Text.Whitespace
+'EF'          Literal.Number.Hex
+']'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'\t'          Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'['           Punctuation
+'00'          Literal.Number.Hex
+'11'          Literal.Number.Hex
+'BE'          Literal.Number.Hex
+'EF'          Literal.Number.Hex
+']'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'\t'          Text.Whitespace
+'c'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'['           Punctuation
+'FOO_BYTE'    Name.Attribute
+' '           Text.Whitespace
+'0F'          Literal.Number.Hex
+' '           Text.Whitespace
+'BAR'         Name.Attribute
+']'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'\t'          Text.Whitespace
+'d'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'['           Punctuation
+'00'          Literal.Number.Hex
+' '           Text.Whitespace
+'/* comment */' Comment.Multiline
+' '           Text.Whitespace
+'01'          Literal.Number.Hex
+'\n'          Text.Whitespace
+
+'\t     '     Text.Whitespace
+'02'          Literal.Number.Hex
+']'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
