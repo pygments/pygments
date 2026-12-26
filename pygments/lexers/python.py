@@ -12,7 +12,7 @@ import keyword
 import re
 
 from pygments.lexer import DelegatingLexer, RegexLexer, include, \
-    bygroups, using, default, words, combined, this
+    bygroups, using, default, words, combined
 from pygments.util import get_bool_opt, shebang_matches
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Generic, Other, Error, Whitespace
@@ -104,6 +104,13 @@ class PythonLexer(RegexLexer):
             # newlines are an error (use "nl" state)
         ]
 
+    # `match` and `case` are no keywords when followed by characters and
+    # keywords that mean this isn't pattern matching (but None/True/False is ok)
+    soft_keyword_guard = (
+        r'\b(?![ \t]*(?:'
+        r'[:,;=^&|@~)\]}]|(?:' + _LOWERCASE_PYTHON_KEYWORDS + r')\b))'
+    )
+
     tokens = {
         'root': [
             (r'\n', Whitespace),
@@ -115,6 +122,7 @@ class PythonLexer(RegexLexer):
             (r'#.*$', Comment.Single),
             (r'\\\n', Text),
             (r'\\', Text),
+            (r'(^[ \t\f]*)(@' + uni_name + r')', bygroups(Text, Name.Decorator)),
             include('keywords'),
             include('soft-keywords'),
             (r'(def)((?:\s|\\\s)+)', bygroups(Keyword, Whitespace), 'funcname'),
@@ -134,7 +142,7 @@ class PythonLexer(RegexLexer):
         'expr': [
             (r'[^\S\n]+', Text),
             include('numbers'),
-            (r'!=|==|<<|>>|:=|[-~+/*%=<>&^|.]', Operator),
+            (r'!=|==|<<|>>|:=|[-~+/*%=<>&^|.@]', Operator),
             (r'[]{}:(),;[]', Punctuation),
             (r'(in|is|and|or|not)\b', Operator.Word),
             # raw f-strings and t-strings
@@ -232,14 +240,12 @@ class PythonLexer(RegexLexer):
             (words(('True', 'False', 'None'), suffix=r'\b'), Keyword.Constant),
         ],
         'soft-keywords': [
-            # `match`, `case` and `_` soft keywords
-            (r'(^[ \t]*)'              # at beginning of line + possible indentation
-             r'(match|case)\b'         # a possible keyword
-             r'(?![ \t]*(?:'           # not followed by...
-             r'[:,;=^&|@~)\]}]|(?:' +  # characters and keywords that mean this isn't
-                                       # pattern matching (but None/True/False is ok)
-             _LOWERCASE_PYTHON_KEYWORDS + r')\b))',
-             bygroups(Text, Keyword), 'soft-keywords-inner'),
+            # `match` and `case` soft keywords, at the beginning of a line
+            # after the indentation; `_` and `as` are keywords in the pattern
+            (r'(^[ \t]*)(match)' + soft_keyword_guard,
+             bygroups(Text, Keyword)),
+            (r'(^[ \t]*)(case)' + soft_keyword_guard,
+             bygroups(Text, Keyword), 'case-pattern'),
             # `type` soft keyword
             (r'(^[ \t]*)'                     # beginning of line + indentation
              r'(type)\b'                      # the keyword 'type' followed by
@@ -250,10 +256,25 @@ class PythonLexer(RegexLexer):
              r'(' + uni_name + r')',          # the type alias name
              bygroups(Text, Keyword, Text, Name.Class)),
         ],
-        'soft-keywords-inner': [
-            # optional `_` keyword
-            (r'(\s+)([^\n_]*)(_\b)', bygroups(Whitespace, using(this), Keyword)),
-            default('#pop')
+        'case-pattern': [
+            (r':', Punctuation, '#pop'),
+            (r'if\b', Keyword, '#pop'),
+            # a pattern goes on after a line break only in brackets
+            (r'\n', Whitespace, '#pop'),
+            include('case-pattern-inner'),
+        ],
+        'case-pattern-inner': [
+            (r'[{([]', Punctuation, 'case-pattern-nested'),
+            (r'as\b', Keyword),
+            (r'_\b', Keyword),
+            (r'#.*$', Comment.Single),
+            (r'\\\n', Text),
+            (r'\n', Whitespace),
+            include('expr'),
+        ],
+        'case-pattern-nested': [
+            (r'[])}]', Punctuation, '#pop'),
+            include('case-pattern-inner'),
         ],
         'builtins': [
             (words((
@@ -293,7 +314,8 @@ class PythonLexer(RegexLexer):
                 'PermissionError', 'ProcessLookupError', 'TimeoutError',
                 # others new in Python 3
                 'StopAsyncIteration', 'ModuleNotFoundError', 'RecursionError',
-                'EncodingWarning'),
+                'EncodingWarning', 'BaseExceptionGroup', 'ExceptionGroup',
+                'PythonFinalizationError'),
                 prefix=r'(?<!\.)', suffix=r'\b'),
              Name.Exception),
         ],
@@ -333,16 +355,15 @@ class PythonLexer(RegexLexer):
         ],
         'numbers': [
             (r'(\d(?:_?\d)*\.(?:\d(?:_?\d)*)?|(?:\d(?:_?\d)*)?\.\d(?:_?\d)*)'
-             r'([eE][+-]?\d(?:_?\d)*)?', Number.Float),
-            (r'\d(?:_?\d)*[eE][+-]?\d(?:_?\d)*j?', Number.Float),
+             r'([eE][+-]?\d(?:_?\d)*)?[jJ]?', Number.Float),
+            (r'\d(?:_?\d)*[eE][+-]?\d(?:_?\d)*[jJ]?', Number.Float),
+            (r'\d(?:_?\d)*[jJ]', Number.Float),
             (r'0[oO](?:_?[0-7])+', Number.Oct),
             (r'0[bB](?:_?[01])+', Number.Bin),
             (r'0[xX](?:_?[a-fA-F0-9])+', Number.Hex),
             (r'\d(?:_?\d)*', Number.Integer),
         ],
         'name': [
-            (r'@' + uni_name, Name.Decorator),
-            (r'@', Operator),  # new matrix multiplication operator
             (uni_name, Name),
         ],
         'funcname': [

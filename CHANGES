@@ -106,6 +106,10 @@ Version 2.22.0
   * HTML: Put an empty ``<span></span>`` at the start of the line number
     column in table layout, like the source column, so that HTML parsers do
     not collapse a leading blank line (#1168, #3719)
+  * HTML: With the ``cssclass`` option, ``get_style_defs()`` without an
+    argument writes the rule for the background of the container, like the
+    rules of the tokens, for the ``cssclass`` and not only for an explicit
+    selector (#2735, #3480)
   * RTF: Look up the style of each token type only once
 
 - Styles: The new methods ``token_style()``, ``iter_styles()`` and
@@ -334,6 +338,8 @@ Version 2.22.0
   * Kotlin: Highlight the names of named arguments, as in
     ``execute(context = Context(), str = "string")``, as variables (#2833,
     #3393)
+  * Kotlin: Lex a character literal with a Unicode escape, such as
+    ``'\u0041'``, as one token and not as an error (#3452)
   * Kuin: Don't accept a colon before the exponent of a float literal
     (``1.5:e+3``)
   * Kusto: Lex ``$left`` and ``$right``, ``in~`` and ``!in~`` and more string
@@ -388,6 +394,9 @@ Version 2.22.0
   * PowerShell: Lex the membership operators ``-in``, ``-notin`` and their
     case-sensitive and case-insensitive forms (``-cin``, ``-iin``, ...) as
     operators (#3487)
+  * PowerShell: End a here-string at its closing ``'@`` or ``"@`` at the start
+    of a line, so that an empty one such as ``@'`` followed by ``'@`` is lexed
+    as such, and a ``'@`` in the middle of a line does not end it (#3461)
   * Prolog: Lex the dot after an integer as the end of the clause and not as
     part of the number, and lex escaped quotes in quoted atoms, escapes in
     character codes such as ``0'\n``, backquoted strings and digit groups;
@@ -406,12 +415,26 @@ Version 2.22.0
     field, as in ``"{:.{}f}"``, as part of the format field (#1690, #3655)
   * Python: Guess Python for a text that has a ``def`` line, also without an
     import or a shebang (#2855, #3485)
+  * Python: Lex an imaginary number such as ``1j``, ``1.5J`` or ``1_000j`` as
+    one number, and not as a number and a name (#3454)
+  * Python: Highlight the built-in exceptions ``BaseExceptionGroup``,
+    ``ExceptionGroup`` and ``PythonFinalizationError`` (#3455)
+  * Python: Lex ``@`` as the matrix multiplication operator also when it is
+    directly followed by a name, as in ``a@b``, and as a decorator only at the
+    start of a line (#3471)
+  * Python: Lex the patterns of a ``case`` statement as expressions, so that a
+    ``"_"`` in a string is no longer a keyword and the wildcard ``_`` is one
+    anywhere in a pattern, and so that a pattern may be spread over several
+    lines in brackets (#3456)
   * RawTokenLexer: Reject token names that are not identifiers, since the
     formatters copy them unescaped into their output (HTML class attributes,
     the LaTeX ``\PY{...}`` argument) (#3590)
   * R console: Report the offsets of the tokens of code blocks as offsets in
     the whole text, and not relative to the start of the block, also after a
     banner or output lines (#3707, #3709)
+  * R console: Keep a prompt line without any code, such as a lone ``>``, in
+    its place before the output that follows it, and not after that output
+    (#3460)
   * reg: Lex a ``hex:`` or ``hex(n):`` value that continues on the next line
     after a ``\`` as one value, and not as an error after the first line
     (#3486)
@@ -445,7 +468,13 @@ Version 2.22.0
     (#1028, #3671)
   * SML, Wikitext: Make the patterns that are made from sets of names the same
     on every run (#3262)
+  * SPARQL, Turtle, ShExC: End a triple-quoted string at its closing quotes,
+    and not at the end of the text (or, in Turtle, at the last ``"""`` in the
+    text), so that the statements after it are lexed (#1108, #3481)
   * SQL: Recognize the MIME type ``application/sql`` (#3603)
+  * Stan: Highlight the names of user-defined functions, whose rule could not
+    match because of a stray ``]``, and lex a number without a decimal point or
+    an exponent, such as ``3``, as an integer and not as a float (#3469)
   * Swift: Lex the backslash of a key path, such as ``\.name`` or
     ``\Person.name``, as punctuation and not as an error
   * Swift: Lex a keyword that is used as an argument label, such as ``for`` in
@@ -507,6 +536,9 @@ Version 2.22.0
     and ``d`` were highlighted as types instead
   * YAML: Highlight block plain scalars as strings; they used the style-less
     ``Literal.Scalar.Plain`` (#2149, #3443)
+  * YAML: Lex an anchor or alias name that contains punctuation, such as
+    ``&foo.bar`` or ``*foo/bar``, as one name, ending at white space or a flow
+    indicator (``[]{},``) (#3465)
 
 - Fixed superlinear regex blowup bugs and infinite loops:
 
@@ -588,6 +620,8 @@ Version 2.22.0
     not as an error (#3695, #3618)
   * Batch: Fix exponential running time on an unterminated ``'`` or `` ` ``
     string of ``for /f`` with many ``%%`` or variables (#3696)
+  * PowerShell: Fix quadratic running time on many unterminated ``@'``
+    here-strings (#3461)
 
 - Other fixed bugs:
 

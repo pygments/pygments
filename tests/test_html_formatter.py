@@ -258,6 +258,13 @@ def test_get_background_style_defs_uses_multiple_css_prefixes():
     assert lines[1].startswith(".foo , .bar {")
 
 
+def test_get_style_defs_scopes_background_to_cssclass():
+    formatter = HtmlFormatter(cssclass="foo")
+
+    assert ".foo { background:" in formatter.get_style_defs()
+    assert formatter.get_style_defs() == formatter.get_style_defs(".foo")
+
+
 def test_unicode_options():
     fmt = HtmlFormatter(title='Föö',
                         cssclass='bär',

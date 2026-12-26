@@ -1,0 +1,36 @@
+---input---
+1j 1J 01j 1_000j 1.5j .5J 1.j 1e3j 1.5e-3J 1_2.3_4e+5_6J
+1 j j 0x1 1.5
+
+---tokens---
+'1j'          Literal.Number.Float
+' '           Text
+'1J'          Literal.Number.Float
+' '           Text
+'01j'         Literal.Number.Float
+' '           Text
+'1_000j'      Literal.Number.Float
+' '           Text
+'1.5j'        Literal.Number.Float
+' '           Text
+'.5J'         Literal.Number.Float
+' '           Text
+'1.j'         Literal.Number.Float
+' '           Text
+'1e3j'        Literal.Number.Float
+' '           Text
+'1.5e-3J'     Literal.Number.Float
+' '           Text
+'1_2.3_4e+5_6J' Literal.Number.Float
+'\n'          Text.Whitespace
+
+'1'           Literal.Number.Integer
+' '           Text
+'j'           Name
+' '           Text
+'j'           Name
+' '           Text
+'0x1'         Literal.Number.Hex
+' '           Text
+'1.5'         Literal.Number.Float
+'\n'          Text.Whitespace
