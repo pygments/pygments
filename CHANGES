@@ -414,6 +414,9 @@ Version 2.22.0
     one number, and not as a number and a name (#3454)
   * Python: Highlight the built-in exceptions ``BaseExceptionGroup``,
     ``ExceptionGroup`` and ``PythonFinalizationError`` (#3455)
+  * Python: Lex ``@`` as the matrix multiplication operator also when it is
+    directly followed by a name, as in ``a@b``, and as a decorator only at the
+    start of a line (#3471)
   * RawTokenLexer: Reject token names that are not identifiers, since the
     formatters copy them unescaped into their output (HTML class attributes,
     the LaTeX ``\PY{...}`` argument) (#3590)
