@@ -10,7 +10,7 @@
 
 from pygments.style import Style
 from pygments.token import Keyword, Name, Comment, String, Error, \
-     Number, Operator, Literal
+     Number, Operator, Literal, Generic
 
 
 __all__ = ['XcodeStyle']
@@ -45,6 +45,8 @@ class XcodeStyle(Style):
         Name.Variable:          '#000000',
         Name.Tag:               '#000000',
         Name.Decorator:         '#000000',
+        Generic.Heading:        'bold #3F6E75',
+        Generic.Subheading:     '#3F6E75',
         # Workaround for a BUG here: lexer treats multiline method signatres as labels
         Name.Label:             '#000000',
 

@@ -104,6 +104,7 @@ class NoClownFiestaStyle(Style):
         Generic.Deleted: ERROR,
         Generic.Inserted: CYAN,
         Generic.Error: f"bold {ERROR}",
+        Generic.Heading: f"bold {BLUE}",
         Generic.Output: LIGHT_GRAY,
         Generic.Prompt: BLUE,
         Generic.Subheading: BLUE,

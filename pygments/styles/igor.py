@@ -9,7 +9,7 @@
 """
 
 from pygments.style import Style
-from pygments.token import Keyword, Name, Comment, String
+from pygments.token import Keyword, Name, Comment, String, Generic
 
 
 __all__ = ['IgorStyle']
@@ -30,5 +30,7 @@ class IgorStyle(Style):
         Name.Decorator:         '#CC00A3',
         Name.Class:             '#007575',
         Name.Class.Ref:         'noinherit',
+        Generic.Heading:        'bold #C34E00',
+        Generic.Subheading:     '#C34E00',
         String:                 '#009C00'
     }

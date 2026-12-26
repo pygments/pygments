@@ -76,7 +76,8 @@
 ' My detailed scenario #string' Generic.Subheading
 '\n'          Text
 
-'  Given '    Keyword
+'  '          Text
+'Given '      Keyword
 'T'           Text
 'h'           Text
 'a'           Text
@@ -138,10 +139,12 @@
 ':'           Keyword
 '\n'          Text
 
-'    |'       Keyword
+'    '        Text
+'|'           Keyword
 ' '           Name.Variable
 'x'           Name.Variable
-'    |'       Keyword
+'    '        Text
+'|'           Keyword
 ' '           Name.Variable
 's'           Name.Variable
 'u'           Name.Variable
@@ -151,7 +154,8 @@
 'a'           Name.Variable
 'c'           Name.Variable
 't'           Name.Variable
-' |'          Keyword
+' '           Text
+'|'           Keyword
 ' '           Name.Variable
 'r'           Name.Variable
 'e'           Name.Variable
@@ -163,43 +167,53 @@
 'd'           Name.Variable
 'e'           Name.Variable
 'r'           Name.Variable
-' |'          Keyword
+' '           Text
+'|'           Keyword
 '\n'          Text
 
-'    |'       Keyword
+'    '        Text
+'|'           Keyword
 ' '           Literal.String
 '1'           Literal.String
 '2'           Literal.String
-'   |'        Keyword
+'   '         Text
+'|'           Keyword
 ' '           Literal.String
 '5'           Literal.String
 '\\|'         Literal.String
 '3'           Literal.String
-'     |'      Keyword
+'     '       Text
+'|'           Keyword
 ' '           Literal.String
 ' '           Literal.String
 '#'           Literal.String
 '7'           Literal.String
 '3'           Literal.String
-'       |'    Keyword
+'       '     Text
+'|'           Keyword
 '\n'          Text
 
-'    |'       Keyword
+'    '        Text
+'|'           Keyword
 ' '           Literal.String
 '#'           Literal.String
 't'           Literal.String
 'h'           Literal.String
 'e'           Literal.String
-' |'          Keyword
+' '           Text
+'|'           Keyword
 ' '           Literal.String
 '1'           Literal.String
 '0'           Literal.String
-'       |'    Keyword
+'       '     Text
+'|'           Keyword
 ' '           Literal.String
 ' '           Literal.String
 '1'           Literal.String
 '5'           Literal.String
-'        |\n' Keyword
+'        '    Text
+'|'           Keyword
+'\n'          Text
 
 '\n'          Text
 
@@ -214,7 +228,8 @@
 ' an example is a scenario' Generic.Subheading
 '\n'          Text
 
-'    Given '  Keyword
+'    '        Text
+'Given '      Keyword
 'a'           Text
 ' '           Text
 'p'           Text
@@ -266,7 +281,8 @@
 ' template with an examples table' Generic.Subheading
 '\n'          Text
 
-'    Given '  Keyword
+'    '        Text
+'Given '      Keyword
 'a'           Text
 ' '           Text
 '<thing>'     Name.Variable
@@ -290,28 +306,35 @@
 ':'           Keyword
 '\n'          Text
 
-'      |'     Keyword
+'      '      Text
+'|'           Keyword
 ' '           Name.Variable
 't'           Name.Variable
 'h'           Name.Variable
 'i'           Name.Variable
 'n'           Name.Variable
 'g'           Name.Variable
-' |'          Keyword
+' '           Text
+'|'           Keyword
 ' '           Name.Variable
 's'           Name.Variable
 't'           Name.Variable
 'a'           Name.Variable
 't'           Name.Variable
 'e'           Name.Variable
-' |'          Keyword
+' '           Text
+'|'           Keyword
 '\n'          Text
 
-'      |'     Keyword
+'      '      Text
+'|'           Keyword
 ' '           Literal.String
 'x'           Literal.String
-'     |'      Keyword
+'     '       Text
+'|'           Keyword
 ' '           Literal.String
 'o'           Literal.String
 'k'           Literal.String
-'    |\n'     Keyword
+'    '        Text
+'|'           Keyword
+'\n'          Text

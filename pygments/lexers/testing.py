@@ -41,7 +41,7 @@ class GherkinLexer(RegexLexer):
             (r'^[ \t]*#.*$', Comment),
         ],
         'feature_elements': [
-            (step_keywords, Keyword, "step_content_stack"),
+            (step_keywords, bygroups(Text, Keyword), "step_content_stack"),
             # A `Rule` groups scenarios, so scenario and examples keywords
             # may nest inside a scenario section.
             include('scenario_sections_on_stack'),
@@ -49,22 +49,24 @@ class GherkinLexer(RegexLexer):
             (r"\s|.", Text),
         ],
         'feature_elements_on_stack': [
-            (step_keywords, Keyword, "#pop:2"),
+            (step_keywords, bygroups(Text, Keyword), "#pop:2"),
             include('scenario_sections_on_stack'),
             include('comments'),
             (r"\s|.", Text),
         ],
         'examples_table': [
-            (blank_run_start + blank + r"+\|", Keyword,
-             'examples_table_header'),
+            (blank_run_start + '(' + blank + r'+)(\|)',
+             bygroups(Text, Keyword), 'examples_table_header'),
             include('comments'),
             (r"\s|.", Text),
         ],
         'examples_table_header': [
-            (blank_run_start + blank + r"+\|\s*$", Keyword, "#pop:2"),
+            (blank_run_start + '(' + blank + r'+)(\|)(\s*$)',
+             bygroups(Text, Keyword, Text), "#pop:2"),
             include('comments'),
             (r"\\\|", Name.Variable),
-            (blank_run_start + blank + r"*\|", Keyword),
+            (blank_run_start + '(' + blank + r'*)(\|)',
+             bygroups(Text, Keyword)),
             (r"[^|]", Name.Variable),
         ],
         'scenario_sections_on_stack': [
@@ -112,10 +114,12 @@ class GherkinLexer(RegexLexer):
             (r'\s|.', Text),
         ],
         'table_content': [
-            (blank_run_start + blank + r"+\|\s*$", Keyword, "#pop"),
+            (blank_run_start + '(' + blank + r'+)(\|)(\s*$)',
+             bygroups(Text, Keyword, Text), "#pop"),
             include('comments'),
             (r"\\\|", String),
-            (blank_run_start + blank + r"*\|", Keyword),
+            (blank_run_start + '(' + blank + r'*)(\|)',
+             bygroups(Text, Keyword)),
             include('string'),
         ],
         'double_string': [
@@ -126,7 +130,8 @@ class GherkinLexer(RegexLexer):
             (r'\n', Text),
             include('comments'),
             (r'"""', Keyword, "py_string"),
-            (blank_run_start + blank + r'+\|', Keyword, 'table_content'),
+            (blank_run_start + '(' + blank + r'+)(\|)',
+             bygroups(Text, Keyword), 'table_content'),
             (r'"', String, "double_string"),
             include('table_vars'),
             include('numbers'),
