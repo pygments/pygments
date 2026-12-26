@@ -411,11 +411,17 @@ class OcamlLexer(RegexLexer):
 
             (r"[^\W\d][\w']*", Name),
 
-            (r'-?\d[\d_]*(\.[\d_]*)?([eE][+\-]?\d[\d_]*)', Number.Float),
-            (r'0[xX][\da-fA-F][\da-fA-F_]*', Number.Hex),
-            (r'0[oO][0-7][0-7_]*', Number.Oct),
-            (r'0[bB][01][01_]*', Number.Bin),
-            (r'\d[\d_]*', Number.Integer),
+            # The letter at the end is l, L or n for the other integer types, or
+            # one that a preprocessor handles.
+            (r'0[xX][\da-fA-F][\da-fA-F_]*'
+             r'(?:\.[\da-fA-F_]*(?:[pP][+\-]?\d[\d_]*)?|[pP][+\-]?\d[\d_]*)'
+             r'(?:[g-zG-Z]\b)?', Number.Float),
+            (r'\d[\d_]*(?:\.[\d_]*(?:[eE][+\-]?\d[\d_]*)?|[eE][+\-]?\d[\d_]*)'
+             r'(?:[g-zG-Z]\b)?', Number.Float),
+            (r'0[xX][\da-fA-F][\da-fA-F_]*(?:[g-zG-Z]\b)?', Number.Hex),
+            (r'0[oO][0-7][0-7_]*(?:[g-zG-Z]\b)?', Number.Oct),
+            (r'0[bB][01][01_]*(?:[g-zG-Z]\b)?', Number.Bin),
+            (r'\d[\d_]*(?:[g-zG-Z]\b)?', Number.Integer),
 
             (r"'(?:(\\[\\\"'ntbr ])|(\\[0-9]{3})|(\\o[0-3][0-7]{2})|"
              r"(\\x[0-9a-fA-F]{2}))'",
@@ -828,11 +834,17 @@ class ReasonLexer(RegexLexer):
 
             (r"[^\W\d][\w']*", Name),
 
-            (r'-?\d[\d_]*(\.[\d_]*)?([eE][+\-]?\d[\d_]*)', Number.Float),
-            (r'0[xX][\da-fA-F][\da-fA-F_]*', Number.Hex),
-            (r'0[oO][0-7][0-7_]*', Number.Oct),
-            (r'0[bB][01][01_]*', Number.Bin),
-            (r'\d[\d_]*', Number.Integer),
+            # The letter at the end is l, L or n for the other integer types, or
+            # one that a preprocessor handles.
+            (r'0[xX][\da-fA-F][\da-fA-F_]*'
+             r'(?:\.[\da-fA-F_]*(?:[pP][+\-]?\d[\d_]*)?|[pP][+\-]?\d[\d_]*)'
+             r'(?:[g-zG-Z]\b)?', Number.Float),
+            (r'\d[\d_]*(?:\.[\d_]*(?:[eE][+\-]?\d[\d_]*)?|[eE][+\-]?\d[\d_]*)'
+             r'(?:[g-zG-Z]\b)?', Number.Float),
+            (r'0[xX][\da-fA-F][\da-fA-F_]*(?:[g-zG-Z]\b)?', Number.Hex),
+            (r'0[oO][0-7][0-7_]*(?:[g-zG-Z]\b)?', Number.Oct),
+            (r'0[bB][01][01_]*(?:[g-zG-Z]\b)?', Number.Bin),
+            (r'\d[\d_]*(?:[g-zG-Z]\b)?', Number.Integer),
 
             (r"'(?:(\\[\\\"'ntbr ])|(\\[0-9]{3})|(\\x[0-9a-fA-F]{2}))'",
              String.Char),

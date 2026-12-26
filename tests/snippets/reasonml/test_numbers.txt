@@ -1,0 +1,46 @@
+---input---
+let floats = [1.5, 1., 1e5, 0x1.8p3];
+let ints = [42, 1_000, 0xFF, 42L];
+
+---tokens---
+'let'         Keyword
+' '           Text
+'floats'      Name
+' '           Text
+'='           Operator.Word
+' '           Text
+'['           Operator.Word
+'1.5'         Literal.Number.Float
+','           Operator.Word
+' '           Text
+'1.'          Literal.Number.Float
+','           Operator.Word
+' '           Text
+'1e5'         Literal.Number.Float
+','           Operator.Word
+' '           Text
+'0x1.8p3'     Literal.Number.Float
+']'           Operator.Word
+';'           Operator.Word
+'\n'          Text
+
+'let'         Keyword
+' '           Text
+'ints'        Name
+' '           Text
+'='           Operator.Word
+' '           Text
+'['           Operator.Word
+'42'          Literal.Number.Integer
+','           Operator.Word
+' '           Text
+'1_000'       Literal.Number.Integer
+','           Operator.Word
+' '           Text
+'0xFF'        Literal.Number.Hex
+','           Operator.Word
+' '           Text
+'42L'         Literal.Number.Integer
+']'           Operator.Word
+';'           Operator.Word
+'\n'          Text
