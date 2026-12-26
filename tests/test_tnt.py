@@ -246,3 +246,16 @@ def test_error_recovery_progress(monkeypatch, text):
     monkeypatch.setattr(lexer, 'error_till_line_end', bounded_error)
     tokens = list(lexer.get_tokens(text))
     assert ''.join(value for _, value in tokens) == text
+
+
+@pytest.mark.parametrize('text, rule', (
+    ('a=a premise\n', 'premise'),
+    ('1 a=a premise\n', 'premise'),
+    ('a=a premise\nb=b premise\n', 'premise'),
+    ('Aa:a=a axiom 1\n', 'axiom '),
+))
+def test_rule_of_the_last_line_is_kept(lexer, text, rule):
+    """A rule at the end of the text, without a line marker after it, is lexed."""
+    tokens = list(lexer.get_tokens(text))
+    assert ''.join(value for _, value in tokens) == text
+    assert (Keyword, rule) in tokens

@@ -535,6 +535,9 @@ Version 2.22.0
     ``one``, ``plantimestamp``, ``timecmp``, ``sensitive``, ``issensitive``,
     ``nonsensitive`` and ``ephemeralasnull`` as functions and not as errors
     (#3589)
+  * TNT: Keep the rule of the last line of a text, such as ``premise`` in
+    ``a=a premise``, when no line marker follows it; the rule was dropped from
+    the output
   * TOML: Keep up to two quotes before the closing delimiter of a multiline
     string inside the string, so that a following comment or key is no longer
     swallowed (#3633)

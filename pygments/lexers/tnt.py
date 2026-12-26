@@ -252,7 +252,7 @@ class TNTLexer(Lexer):
                 # skip whitespace after rule
                 start = end = self.whitespace(end, text)
                 # line marker
-                if text[start] == '(':
+                if start < len(text) and text[start] == '(':
                     orig = len(self.cur)
                     try:
                         start = end = self.lineno(start, text)
