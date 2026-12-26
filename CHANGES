@@ -117,6 +117,9 @@ Version 2.22.0
     argument writes the rule for the background of the container, like the
     rules of the tokens, for the ``cssclass`` and not only for an explicit
     selector (#2735, #3480)
+  * HTML: Write ``font-weight: normal`` and ``font-style: normal`` for a token
+    that a style gives ``nobold`` or ``noitalic``, so that it is not bold or
+    italic inside an element that is (#968, #3507)
   * RTF: Look up the style of each token type only once
 
 - Updated filters:
