@@ -493,6 +493,9 @@ Version 2.22.0
     manual and user-defined ones, such as ``255'u8`` and ``12'big`` (#2875)
   * Nit: Lex strings with lexer states; lex the operators ``&``, ``|``,
     ``^`` and ``~``
+  * Node.js REPL console: Give the tokens their positions in the whole
+    session, so that ``escapeinside`` of the LaTeX formatter works (#2666,
+    #3337)
   * NSIS: Recognize all compile-time commands of the manual, such as
     ``!tempfile``, ``!delfile``, ``!assert``, ``!finalize`` and ``!pragma``
     (#3796)
