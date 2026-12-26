@@ -21,6 +21,9 @@ __all__ = ['BashLexer', 'BashSessionLexer', 'TcshLexer', 'BatchLexer',
            'PowerShellSessionLexer', 'TcshSessionLexer', 'FishShellLexer',
            'ExeclineLexer']
 
+# Text in which parentheses are balanced, nested at most two deep.
+_balanced = r'[^()]*(?:\([^()]*(?:\([^()]*\)[^()]*)*\)[^()]*)*'
+
 
 class BashLexer(RegexLexer):
     """
@@ -71,6 +74,10 @@ class BashLexer(RegexLexer):
             (r'(?<!\[)!(?:[!$*^%#]|-\d+|\d+|\?(?:[^?\\\n]|\\.)*\??)',
              String.Interpol),
             (r'(\b\w+)(\s*)(\+?=)', bygroups(Name.Variable, Whitespace, Operator)),
+            # An arithmetic command, where a command can start. Without a matching
+            # ``))`` it is two subshells.
+            (r'(?:(?<![^\s;|&(){`])|(?<=for)|(?<=if)|(?<=while)|(?<=until))'
+             rf'\(\((?={_balanced}\)\))', Keyword, 'arithmetic'),
             (r'[\[\]{}()=]', Operator),
             (r'<<<', Operator),  # here-string
             # a here-document without its delimiter line extends to the end
@@ -112,6 +119,7 @@ class BashLexer(RegexLexer):
         ],
         'math': [
             (r'\)\)', Keyword, '#pop'),
+            (r'\(', Operator),  # ``((`` is no arithmetic command here
             (r'\*\*|\|\||<<|>>|[-+*/%^|&<>]', Operator),
             (r'\d+#[\da-zA-Z]+', Number),
             (r'\d+#(?! )', Number),
@@ -119,6 +127,19 @@ class BashLexer(RegexLexer):
             (r'\d+', Number),
             (r'[a-zA-Z_]\w*', Name.Variable),  # user variable
             include('root'),
+        ],
+        'arithmetic': [
+            (r'\)\)', Keyword, '#pop'),
+            # here a single ``)`` means that it was not arithmetic after all
+            include('arithmetic_group'),
+        ],
+        'arithmetic_group': [
+            (r'\(', Operator, 'arithmetic_group'),
+            (r'\)', Operator, '#pop'),
+            # only in a ``[[ ]]`` over several lines
+            (r'(?<=\s)#(?:(?!\)\)).)*', Comment.Single),
+            (r'[!#]', Operator),
+            include('math'),
         ],
         'backticks': [
             (r'`', String.Backtick, '#pop'),
