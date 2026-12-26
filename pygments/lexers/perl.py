@@ -123,7 +123,11 @@ class PerlLexer(RegexLexer):
             # modulus, not the sigil of a hash
             (r'%=|%(?=\s)|(?<=[)\]}\d])%', Operator),
             (r'[$@%#]+', Name.Variable, 'varname'),
+            (r'0o[0-7]+(?:_[0-7]+)*', Number.Oct),
             (r'0_?[0-7]+(_[0-7]+)*', Number.Oct),
+            # hexadecimal floating point: the binary exponent is required
+            (r'0x[0-9A-Fa-f]+(?:_[0-9A-Fa-f]+)*(?:\.[0-9A-Fa-f]*(?:_[0-9A-Fa-f]+)*)?'
+             r'[pP][+-]?\d+', Number.Float),
             (r'0x[0-9A-Fa-f]+(_[0-9A-Fa-f]+)*', Number.Hex),
             (r'0b[01]+(_[01]+)*', Number.Bin),
             (r'(?i)(\d*(_\d*)*\.\d+(_\d*)*|\d+(_\d*)*\.\d+(_\d*)*)(e[+-]?\d+)?',
