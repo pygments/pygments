@@ -84,7 +84,9 @@
 '\\\n'        Literal.String.Escape
 
 '  '          Text.Whitespace
-'= value'     Literal.String
+'='           Operator
+' '           Text.Whitespace
+'value'       Literal.String
 '\n'          Text.Whitespace
 
 '\n'          Text.Whitespace

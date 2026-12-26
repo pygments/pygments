@@ -263,14 +263,16 @@ class PropertiesLexer(RegexLexer):
             (r'[^\\:= \t\f\n]+', Name.Attribute),
             # escapes
             include('escapes'),
-            # separator is the first non-escaped whitespace or colon or '=' on the line;
-            # if it's whitespace, = and : are gobbled after it
-            (r'([ \t\f]*)([:=])([ \t\f]*)',
-             bygroups(Whitespace, Operator, Whitespace),
-             ('#pop', 'value')),
-            (r'[ \t\f]+', Whitespace, ('#pop', 'value')),
+            (r'[ \t\f]+', Whitespace, ('#pop', 'value-separator')),
             # maybe we got no value after all
             (r'\n', Whitespace, '#pop'),
+            default(('#pop', 'value-separator')),
+        ],
+        'value-separator': [
+            # An optional ':' or '=' can follow whitespace on a continued line.
+            include('continuation'),
+            (r'([:=])([ \t\f]*)', bygroups(Operator, Whitespace), ('#pop', 'value')),
+            default(('#pop', 'value')),
         ],
         'value': [
             # non-escaped value characters
@@ -280,9 +282,12 @@ class PropertiesLexer(RegexLexer):
             # end the value on an unescaped newline
             (r'\n', Whitespace, '#pop'),
         ],
-        'escapes': [
+        'continuation': [
             # line continuations; these gobble whitespace at the beginning of the next line
             (r'(\\\n)([ \t\f]*)', bygroups(String.Escape, Whitespace)),
+        ],
+        'escapes': [
+            include('continuation'),
             # other escapes
             (r'\\([\s\S])', String.Escape),
         ],

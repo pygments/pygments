@@ -594,6 +594,7 @@ Version 2.22.0
     only ``#`` and ``!`` start a comment in the format of Java (#3390)
   * Properties: Treat only space, tab and form feed as whitespace, as Java
     does (#3748)
+  * Properties: Recognize a key/value separator after a line continuation.
   * Protocol Buffer: Lex strings with escaped quotes as one token, and a
     string without an end up to the end of the line
   * Python: Highlight ``type`` statements (#3117)
