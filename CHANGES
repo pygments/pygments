@@ -326,6 +326,10 @@ Version 2.22.0
   * Mako: Add ``*.mako`` as a file name pattern (#1047, #3400)
   * Markdown: Support fenced code blocks with four or more backticks, and with
     languages such as ``c++``, ``vb.net`` or ``{note}`` (#3749, #3743)
+  * Nim: Lex triple-quoted strings after an identifier (``fmt"""..."""``) and
+    end pragmas right after a string (``{.importc: "x".}``), which both turned
+    the rest of the file into a string; support unsigned, ``'f``, ``'d`` and
+    user-defined number suffixes (#2875)
   * Nit: Lex strings with lexer states; lex the operators ``&``, ``|``,
     ``^`` and ``~``
   * OCaml: Lex quoted strings (``{|...|}``, ``{id|...|id}``, ``{%ext|...|}``),
