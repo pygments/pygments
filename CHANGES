@@ -417,6 +417,8 @@ Version 2.22.0
     as permitted since Python 3.12 (#3271)
   * Python: Lex a replacement field as the width or the precision of a format
     field, as in ``"{:.{}f}"``, as part of the format field (#1690, #3655)
+  * Python: Highlight the built-in functions ``anext``, ``ascii``, ``exec`` and
+    ``help`` (#3407)
   * Python: Guess Python for a text that has a ``def`` line, also without an
     import or a shebang (#2855, #3485)
   * Python: Lex an imaginary number such as ``1j``, ``1.5J`` or ``1_000j`` as
