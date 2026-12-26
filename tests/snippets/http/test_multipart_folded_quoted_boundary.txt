@@ -1,0 +1,63 @@
+---input---
+POST /upload HTTP/1.1
+X-Other: a
+ boundary=wrong
+Content-Type: multipart/mixed;
+ boundary="part"
+
+--part
+Content-Type: text/plain
+
+plain
+--part--
+
+---tokens---
+'POST'        Keyword
+' '           Text
+'/upload'     Name.Entity
+' '           Text
+'HTTP'        Keyword.Reserved
+'/'           Operator
+'1.1'         Literal.Number
+'\n'          Text
+
+'X-Other'     Name.Attribute
+''            Text
+':'           Operator
+' '           Text
+'a'           Literal
+'\n'          Text
+
+' '           Text
+'boundary=wrong' Literal
+'\n'          Text
+
+'Content-Type' Name.Attribute
+''            Text
+':'           Operator
+' '           Text
+'multipart/mixed;' Literal
+'\n'          Text
+
+' '           Text
+'boundary="part"' Literal
+'\n'          Text
+
+'\n'          Text
+
+''            Text
+'--part\n'    Literal.String.Delimiter
+
+'Content-Type:' Name.Tag
+' '           Text.Whitespace
+''            Text.Whitespace
+'text'        Name.Label
+'/'           Literal.String.Delimiter
+'plain'       Name.Label
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'plain\n'     Text
+
+'--part--\n'  Literal.String.Delimiter
