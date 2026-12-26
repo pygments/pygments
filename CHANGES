@@ -223,6 +223,8 @@ Version 2.22.0
   * ca65: Fix detection of ca65 assembly in ``*.s`` files; the analyser took a
     stray ``self`` argument and always scored 0 (#3595, #3605, reported by
     eseifert)
+  * COBOL: Lex a name that starts with digits, such as ``800-CURRENT-DATE`` or
+    ``88-Switch-Is-Good``, as one name, in fixed and free format (#1926, #3513)
   * Crystal, Terraform: Don't duplicate the body of an unterminated heredoc;
     Terraform: Keep the whitespace between ``<<`` and the heredoc delimiter
     (#3316)

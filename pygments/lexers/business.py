@@ -46,6 +46,7 @@ class CobolLexer(RegexLexer):
         'root': [
             include('comment'),
             include('strings'),
+            (r'(?<![\w.-])\d[\w-]*[a-z_][\w-]*', Name.Variable),
             include('core'),
             include('nums'),
             (r'[a-z0-9]([\w\-]*[a-z0-9]+)?', Name.Variable),
