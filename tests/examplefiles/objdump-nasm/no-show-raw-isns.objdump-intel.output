@@ -25,14 +25,14 @@
 '   '         Text.Whitespace
 '0:'          Name.Label
 '\t'          Text.Whitespace
-'endbr64'     Name.Function
+'endbr64'     Name.Builtin
 ' '           Text.Whitespace
 '\n'          Text.Whitespace
 
 '   '         Text.Whitespace
 '4:'          Name.Label
 '\t'          Text.Whitespace
-'push'        Name.Function
+'push'        Name.Builtin
 '   '         Text.Whitespace
 'rbp'         Name.Builtin
 '\n'          Text.Whitespace
@@ -40,7 +40,7 @@
 '   '         Text.Whitespace
 '5:'          Name.Label
 '\t'          Text.Whitespace
-'mov'         Name.Function
+'mov'         Name.Builtin
 '    '        Text.Whitespace
 'rbp'         Name.Builtin
 ','           Punctuation
@@ -50,7 +50,7 @@
 '   '         Text.Whitespace
 '8:'          Name.Label
 '\t'          Text.Whitespace
-'sub'         Name.Function
+'sub'         Name.Builtin
 '    '        Text.Whitespace
 'rsp'         Name.Builtin
 ','           Punctuation
@@ -60,7 +60,7 @@
 '   '         Text.Whitespace
 'c:'          Name.Label
 '\t'          Text.Whitespace
-'mov'         Name.Function
+'mov'         Name.Builtin
 '    '        Text.Whitespace
 'DWORD'       Keyword.Type
 ' '           Text.Whitespace
@@ -77,7 +77,7 @@
 '   '         Text.Whitespace
 'f:'          Name.Label
 '\t'          Text.Whitespace
-'lea'         Name.Function
+'lea'         Name.Builtin
 '    '        Text.Whitespace
 'rdi'         Name.Builtin
 ',['          Punctuation
@@ -92,7 +92,7 @@
 '  '          Text.Whitespace
 '16:'         Name.Label
 '\t'          Text.Whitespace
-'call'        Name.Function
+'call'        Name.Builtin
 '   '         Text.Whitespace
 '1b'          Literal.Number.Bin
 ' '           Text.Whitespace
@@ -106,7 +106,7 @@
 '  '          Text.Whitespace
 '1b:'         Name.Label
 '\t'          Text.Whitespace
-'mov'         Name.Function
+'mov'         Name.Builtin
 '    '        Text.Whitespace
 'eax'         Name.Builtin
 ','           Punctuation
@@ -116,13 +116,13 @@
 '  '          Text.Whitespace
 '20:'         Name.Label
 '\t'          Text.Whitespace
-'leave'       Name.Function
+'leave'       Name.Builtin
 '  '          Text.Whitespace
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
 '21:'         Name.Label
 '\t'          Text.Whitespace
-'ret'         Name.Function
+'ret'         Name.Builtin
 '   '         Text.Whitespace
 '\n'          Text.Whitespace

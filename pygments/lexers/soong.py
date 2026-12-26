@@ -33,7 +33,7 @@ class SoongLexer(RegexLexer):
 
             # A top-level module
             (r'(\w*)(\s*)(\{)',
-             bygroups(Name.Function, Whitespace, Punctuation),
+             bygroups(Name.Tag, Whitespace, Punctuation),
              'in-rule'),
 
             # Everything else

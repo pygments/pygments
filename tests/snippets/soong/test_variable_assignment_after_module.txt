@@ -10,7 +10,7 @@ module_name {
 some_var = 42
 
 ---tokens---
-'module_name' Name.Function
+'module_name' Name.Tag
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n    '      Text.Whitespace

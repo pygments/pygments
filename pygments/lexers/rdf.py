@@ -120,7 +120,7 @@ class SparqlLexer(RegexLexer):
              r'sha512|coalesce|if|strlang|strdt|sameterm|isiri|isuri|isblank|'
              r'isliteral|isnumeric|regex|substr|replace|exists|not\s+exists|'
              r'count|sum|min|max|avg|sample|group_concat|separator)\b',
-             Name.Function),
+             Name.Builtin),
             # boolean literals ::
             (r'true|false', Keyword.Constant),
             # double literals ::
@@ -172,7 +172,7 @@ class SparqlLexer(RegexLexer):
         ],
         'end-of-string': [
             (r'(@)([a-zA-Z]+(?:-[a-zA-Z0-9]+)*)',
-             bygroups(Operator, Name.Function), '#pop:2'),
+             bygroups(Operator, String.Affix), '#pop:2'),
             (r'\^\^', Operator, '#pop:2'),
             default('#pop:2'),
         ],
@@ -473,7 +473,7 @@ class ShExCLexer(RegexLexer):
         ],
         'end-of-string': [
             (r'(@)([a-zA-Z]+(?:-[a-zA-Z0-9]+)*)',
-             bygroups(Operator, Name.Function), '#pop:2'),
+             bygroups(Operator, String.Affix), '#pop:2'),
             (r'\^\^', Operator, '#pop:2'),
             default('#pop:2'),
         ],

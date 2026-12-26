@@ -92,7 +92,7 @@
 'javascript_semantics' Keyword.Declaration
 '\n'          Text.Whitespace
 
-'string'      Name.Function
+'string'      Keyword.Type
 ' '           Text.Whitespace
 'pe'          Text
 ','           Operator
@@ -101,9 +101,9 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'iff'         Name.Function
+'iff'         Name.Builtin
 '('           Operator
-'platform'    Name.Function
+'platform'    Name.Builtin
 '('           Operator
 ')'           Operator
 '=='          Operator
@@ -144,7 +144,7 @@
 'ifdef'       Keyword.Declaration
 ' \n'         Text.Whitespace
 
-'printf'      Name.Function
+'printf'      Name.Builtin
 '('           Operator
 '1'           Text
 ','           Operator
@@ -161,11 +161,11 @@
 '-- the ; is entirely optional' Comment.Single
 '\n'          Text.Whitespace
 
-'assert'      Name.Function
+'assert'      Name.Builtin
 '('           Operator
 '"\\n\\r\\b\\t\\\\\\"\\\'\\0\\e"' Literal.String.Other
 '='           Operator
-'join'        Name.Function
+'join'        Name.Builtin
 '('           Operator
 '{'           Operator
 '""'          Literal.String.Other
@@ -199,7 +199,7 @@
 ')'           Operator
 '\n'          Text.Whitespace
 
-'assert'      Name.Function
+'assert'      Name.Builtin
 '('           Operator
 '"\\#42\\x43\\u4445\\U00105678"' Literal.String.Other
 '='           Operator
@@ -251,7 +251,7 @@
 '"this\\nstring\\\\thing"' Literal.String.Other
 '\n'          Text.Whitespace
 
-'assert'      Name.Function
+'assert'      Name.Builtin
 '('           Operator
 'tqs'         Text
 '=='          Operator
@@ -277,7 +277,7 @@
 ')'           Operator
 '\n'          Text.Whitespace
 
-'assert'      Name.Function
+'assert'      Name.Builtin
 '('           Operator
 'x'           Text
 '"1 2 34 5678_AbC"' Literal.String.Other
@@ -316,7 +316,7 @@
 ' '           Text.Whitespace
 'merge_sort'  Text
 '('           Operator
-'sequence'    Name.Function
+'sequence'    Keyword.Type
 ' '           Text.Whitespace
 'x'           Text
 ')'           Operator
@@ -325,7 +325,7 @@
 '\n     '     Text.Whitespace
 'if'          Keyword.Declaration
 ' '           Text.Whitespace
-'length'      Name.Function
+'length'      Name.Builtin
 '('           Operator
 'x'           Text
 ')'           Operator
@@ -345,15 +345,15 @@
 ' '           Text.Whitespace
 'if'          Keyword.Declaration
 '\n     '     Text.Whitespace
-'integer'     Name.Function
+'integer'     Keyword.Type
 ' '           Text.Whitespace
 'midpoint'    Text
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'floor'       Name.Function
+'floor'       Name.Builtin
 '('           Operator
-'length'      Name.Function
+'length'      Name.Builtin
 '('           Operator
 'x'           Text
 ')'           Operator
@@ -361,7 +361,7 @@
 '2'           Text
 ')'           Operator
 '\n     '     Text.Whitespace
-'sequence'    Name.Function
+'sequence'    Keyword.Type
 ' '           Text.Whitespace
 'merged'      Text
 ' '           Text.Whitespace
@@ -408,7 +408,7 @@
 '\n     '     Text.Whitespace
 'while'       Keyword.Declaration
 ' '           Text.Whitespace
-'length'      Name.Function
+'length'      Name.Builtin
 '('           Operator
 'first_half'  Text
 ')'           Operator
@@ -417,7 +417,7 @@
 ' \n       '  Text.Whitespace
 'and'         Keyword.Declaration
 ' '           Text.Whitespace
-'length'      Name.Function
+'length'      Name.Builtin
 '('           Operator
 'second_half' Text
 ')'           Operator
@@ -445,7 +445,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'append'      Name.Function
+'append'      Name.Builtin
 '('           Operator
 'merged'      Text
 ','           Operator
@@ -474,7 +474,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'append'      Name.Function
+'append'      Name.Builtin
 '('           Operator
 'merged'      Text
 ','           Operator
@@ -600,7 +600,7 @@
 '-- [the same 1..10 but with extra weirdness]' Comment.Single
 '\n\n'        Text.Whitespace
 
-'wait_key'    Name.Function
+'wait_key'    Name.Builtin
 '('           Operator
 ')'           Operator
 '\n'          Text.Whitespace

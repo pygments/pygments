@@ -52,7 +52,7 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -91,7 +91,7 @@
 '\n\n'        Text.Whitespace
 
 '.'           Punctuation
-'syntaxheader' Name.Class
+'syntaxheader' Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -139,7 +139,7 @@
 '\n\n'        Text.Whitespace
 
 '.'           Punctuation
-'linenos'     Name.Class
+'linenos'     Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -159,7 +159,7 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'linenos'     Name.Class
+'linenos'     Name.Class.Ref
 ' '           Text.Whitespace
 'pre'         Name.Tag
 ' '           Text.Whitespace
@@ -190,7 +190,7 @@
 
 'pre'         Name.Tag
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -212,10 +212,10 @@
 '\n\n'        Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'cm'          Name.Class
+'cm'          Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -237,10 +237,10 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'cm-proc'     Name.Class
+'cm-proc'     Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -262,10 +262,10 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'kw'          Name.Class
+'kw'          Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -287,10 +287,10 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'kw-pseudo'   Name.Class
+'kw-pseudo'   Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -306,10 +306,10 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'op'          Name.Class
+'op'          Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -325,10 +325,10 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'op-word'     Name.Class
+'op-word'     Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -350,10 +350,10 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'bn'          Name.Class
+'bn'          Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -369,10 +369,10 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'fun'         Name.Class
+'fun'         Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -388,10 +388,10 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'cls'         Name.Class
+'cls'         Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -413,10 +413,10 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'exc'         Name.Class
+'exc'         Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -432,10 +432,10 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'var'         Name.Class
+'var'         Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -451,10 +451,10 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'const'       Name.Class
+'const'       Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -470,10 +470,10 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'entity'      Name.Class
+'entity'      Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -495,10 +495,10 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'attr'        Name.Class
+'attr'        Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -514,10 +514,10 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'tag'         Name.Class
+'tag'         Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -539,10 +539,10 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'deco'        Name.Class
+'deco'        Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -564,10 +564,10 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'st'          Name.Class
+'st'          Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -583,10 +583,10 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'st-int'      Name.Class
+'st-int'      Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -608,10 +608,10 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'st-esc'      Name.Class
+'st-esc'      Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -633,10 +633,10 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'st-re'       Name.Class
+'st-re'       Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -652,10 +652,10 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'st-sym'      Name.Class
+'st-sym'      Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -671,10 +671,10 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'st-oth'      Name.Class
+'st-oth'      Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -690,10 +690,10 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'nb'          Name.Class
+'nb'          Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -709,10 +709,10 @@
 '\n\n'        Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'gen-hd'      Name.Class
+'gen-hd'      Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -734,10 +734,10 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'gen-sh'      Name.Class
+'gen-sh'      Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -759,10 +759,10 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'gen-del'     Name.Class
+'gen-del'     Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -778,10 +778,10 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'gen-ins'     Name.Class
+'gen-ins'     Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -797,10 +797,10 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'gen-em'      Name.Class
+'gen-em'      Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -816,10 +816,10 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'gen-sr'      Name.Class
+'gen-sr'      Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -835,10 +835,10 @@
 '\n\n'        Text.Whitespace
 
 '.'           Punctuation
-'syntax'      Name.Class
+'syntax'      Name.Class.Ref
 ' '           Text.Whitespace
 '.'           Punctuation
-'err'         Name.Class
+'err'         Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace

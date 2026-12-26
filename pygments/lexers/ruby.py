@@ -12,7 +12,7 @@ import re
 
 from pygments.lexer import Lexer, RegexLexer, ExtendedRegexLexer, include, \
     bygroups, default, LexerContext, do_insertions, words, line_re, \
-    all_lines_re
+    all_lines_re, this, using
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Error, Generic, Whitespace
 from pygments.util import shebang_matches
@@ -496,6 +496,10 @@ class FancyLexer(RegexLexer):
             # DoubleQuotedString
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
             # keywords
+            (r'(def)(\s+)([a-zA-Z](?:\w|[-+?!=*/^><%]){0,99}:)',
+             bygroups(Keyword, Whitespace, Name.Function), 'fancy-signature'),
+            (r'(def)(\s+)(?:(self|[A-Z]\w*)(\s+))?([a-zA-Z_]\w*)(?=\s*\{)',
+             bygroups(Keyword, Whitespace, using(this), Whitespace, Name.Function)),
             (r'(def|class|try|catch|finally|retry|return|return_local|match|'
              r'case|->|=>)\b', Keyword),
             # constants
@@ -511,7 +515,7 @@ class FancyLexer(RegexLexer):
             # functions
             # the bound keeps the attempt at a long word that does not end in
             # a colon from scanning all of it again at each of its characters
-            (r'[a-zA-Z](?:\w|[-+?!=*/^><%]){0,99}:', Name.Function),
+            (r'[a-zA-Z](?:\w|[-+?!=*/^><%]){0,99}:', Name.Function.Call),
             # operators, must be below functions
             (r'[-+*/~,<>=&!?%^\[\].$]+', Operator),
             (r'[A-Z]\w*', Name.Constant),
@@ -531,5 +535,10 @@ class FancyLexer(RegexLexer):
              bygroups(Number.Integer, Whitespace, Operator)),
             (r'\d+([eE][+-]?[0-9]+)|\d+\.\d+([eE][+-]?[0-9]+)?', Number.Float),
             (r'\d+', Number.Integer)
-        ]
+        ],
+        'fancy-signature': [
+            (r'\{', Punctuation, '#pop'),
+            (r'[a-zA-Z](?:\w|[-+?!=*/^><%]){0,99}:', Name.Function),
+            include('root'),
+        ],
     }

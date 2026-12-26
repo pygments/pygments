@@ -120,7 +120,7 @@ class ECLLexer(RegexLexer):
                 'TOUNICODE', 'TRANSFER', 'TRIM', 'TRUNCATE', 'TYPEOF', 'UNGROUP',
                 'UNICODEORDER', 'VARIANCE', 'WHICH', 'WORKUNIT', 'XMLDECODE',
                 'XMLENCODE', 'XMLTEXT', 'XMLUNICODE'), suffix=r'\b'),
-             Name.Function),
+             Name.Builtin),
         ],
         'string': [
             (r'"', String, '#pop'),

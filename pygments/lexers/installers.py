@@ -210,7 +210,7 @@ class RPMSpecLexer(RegexLexer):
              bygroups(Comment.Preproc, Text)),
         ],
         'interpol': [
-            (r'%\{?__[a-z_]+\}?', Name.Function),
+            (r'%\{?__[a-z_]+\}?', Name.Builtin),
             (r'%\{?_([a-z_]+dir|[a-z_]+path|prefix)\}?', Keyword.Pseudo),
             (r'%\{\?\w+\}', Name.Variable),
             (r'\$\{?RPM_[A-Z0-9_]+\}?', Name.Variable.Global),
@@ -349,7 +349,7 @@ class DebianControlLexer(RegexLexer):
             (r'\n\s', Whitespace),
             (r'\n', Whitespace, '#pop'),
             (r'[,\s]', Text),
-            (r'[+.a-zA-Z0-9-]+', Name.Function),
+            (r'[+.a-zA-Z0-9-]+', Name.Entity),
             (r'(\[)(!?)(.*?)(\])', bygroups(Punctuation, Operator, Name.Entity, Punctuation)),
         ],
         'package_list_vers': [

@@ -403,10 +403,10 @@ class Cfengine3Lexer(RegexLexer):
             (r'(\S{1,100})(\s*)(=>)(\s*)',
              bygroups(Keyword.Reserved, Whitespace, Operator, Text)),
             (r'"', String, 'string'),
-            (r'(\w+)(\()', bygroups(Name.Function, Punctuation)),
+            (r'(\w+)(\()', bygroups(Name.Function.Call, Punctuation)),
             # the class expression is bounded, since the rule is tried again
             # from each position of a long word
-            (r'([\w.!&|()]{1,200})(::)', bygroups(Name.Class, Punctuation)),
+            (r'([\w.!&|()]{1,200})(::)', bygroups(Name, Punctuation)),
             (r'(\w+)(:)', bygroups(Keyword.Declaration, Punctuation)),
             (r'@[{(][^)}]+[})]', Name.Variable),
             (r'[(){},;]', Punctuation),
@@ -414,7 +414,7 @@ class Cfengine3Lexer(RegexLexer):
             (r'->', Operator),
             (r'\d+\.\d+', Number.Float),
             (r'\d+', Number.Integer),
-            (r'\w+', Name.Function),
+            (r'\w+', Name),
             (r'\s+', Whitespace),
         ],
         'string': [
@@ -874,7 +874,7 @@ class TerraformLexer(ExtendedRegexLexer):
              bygroups(Whitespace, Literal.String.Double, Whitespace, Operator, Whitespace)),
 
             # Functions, e.g. jsonencode(element("value"))
-            (builtins_re + r'(\()', bygroups(Name.Function, Punctuation)),
+            (builtins_re + r'(\()', bygroups(Name.Builtin, Punctuation)),
 
             # List of attributes, e.g. ignore_changes = [last_modified, filename]
             (r'(\[)([a-z_,\s]+)(\])', bygroups(Punctuation, Name.Builtin, Punctuation)),

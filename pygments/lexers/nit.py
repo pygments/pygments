@@ -8,7 +8,7 @@
     :license: BSD, see LICENSE for details.
 """
 
-from pygments.lexer import RegexLexer, include, words
+from pygments.lexer import RegexLexer, bygroups, include, words
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation
 
@@ -28,6 +28,8 @@ class NitLexer(RegexLexer):
     tokens = {
         'root': [
             (r'#[^\n]*$', Comment.Single),
+            (r'(class|interface|enum|type)([ \t]+)([A-Z]\w*)',
+             bygroups(Keyword, Text, Name.Class)),
             (words((
                 'package', 'module', 'import', 'class', 'abstract', 'interface',
                 'universal', 'enum', 'end', 'fun', 'type', 'init', 'redef',
@@ -38,7 +40,7 @@ class NitLexer(RegexLexer):
                 'new', 'is', 'once', 'super', 'self', 'true', 'false', 'nullable',
                 'null', 'as', 'isset', 'label', '__debug__'), suffix=r'(?=[\r\n\t( ])'),
              Keyword),
-            (r'[A-Z]\w*', Name.Class),
+            (r'[A-Z]\w*', Name.Class.Ref),
             (r'"""', String, 'long-string'),
             (r"'''", String, 'long-string-alt'),
             (r'"', String, 'string'),

@@ -5,7 +5,7 @@ from pygments.formatters import HtmlFormatter
 from pygments.lexers import get_lexer_by_name
 from pygments.styles import get_style_by_name
 from pygments.style import Style
-from pygments.token import Keyword, Name
+from pygments.token import Keyword, Name, Operator, Punctuation
 import pytest
 
 
@@ -476,3 +476,173 @@ def test_tsql_builtin_types_and_functions():
     tokens = list(lex('DECLARE @x INT; SELECT ABS(@x);', get_lexer_by_name('tsql')))
     assert (Keyword.Type, 'INT') in tokens
     assert (Name.Builtin, 'ABS') in tokens
+
+
+@pytest.mark.parametrize('language', ['clojure', 'clojurescript', 'hy'])
+def test_lisp_defn_and_calls(language):
+    tokens = list(lex('(defn foo [x] (bar x)) (foo 1)', get_lexer_by_name(language)))
+    assert (Name.Function, 'foo') in tokens
+    assert (Name.Function.Call, 'foo') in tokens
+    assert (Name.Function.Call, 'bar') in tokens
+
+
+@pytest.mark.parametrize('language', ['clojure', 'clojurescript', 'hy'])
+def test_quoted_lisp_list_is_not_a_call(language):
+    tokens = list(lex("'(foo bar)", get_lexer_by_name(language)))
+    assert (Name.Variable, 'foo') in tokens
+
+
+@pytest.mark.parametrize(('language', 'source', 'name'), [
+    ('actionscript', 'parseInt("1")', 'parseInt'),
+    ('autohotkey', 'StrLen("x")', 'StrLen'),
+    ('autoit', 'Abs(1)', 'Abs'),
+    ('apl', '⎕IO', '⎕IO'),
+    ('mysql', 'MAX(x)', 'MAX'),
+    ('googlesql', 'COUNT(x)', 'COUNT'),
+    ('terraform', 'x = length(var.x)', 'length'),
+    ('thingsdb', 'x.len()', 'len'),
+])
+def test_builtin_functions_are_not_definitions(language, source, name):
+    assert (Name.Builtin, name) in list(lex(source, get_lexer_by_name(language)))
+
+
+def test_cfengine_bundle_definition_and_call():
+    tokens = list(lex('bundle agent test(x) { foo(); }', get_lexer_by_name('cfengine3')))
+    assert (Name.Function, 'test') in tokens
+    assert (Name.Function.Call, 'foo') in tokens
+
+
+@pytest.mark.parametrize('language', ['ambienttalk', 'fancy'])
+def test_keyword_message_definition_and_call(language):
+    tokens = list(lex('def foo: x bar: y { x }\nobj foo: 1', get_lexer_by_name(language)))
+    assert (Name.Function, 'foo:') in tokens
+    assert (Name.Function, 'bar:') in tokens
+    assert (Name.Function.Call, 'foo:') in tokens
+
+
+def test_fancy_unary_method_definition():
+    tokens = list(lex('def to_s {}\ndef self class_method {}', get_lexer_by_name('fancy')))
+    assert (Name.Function, 'to_s') in tokens
+    assert (Name.Function, 'class_method') in tokens
+
+
+def test_bst_function_definition_and_reference():
+    tokens = list(lex("FUNCTION {foo} { 'bar }", get_lexer_by_name('bst')))
+    assert (Name.Function, 'foo') in tokens
+    assert (Name.Function.Call, "'bar") in tokens
+
+
+def test_mcfunction_calls_and_other_resource_names():
+    source = ('function demo:foo\nexecute as @s run function demo:bar\n'
+              'loot give @s loot demo:loot\n')
+    tokens = list(lex(source, get_lexer_by_name('mcfunction')))
+    assert (Name.Function.Call, 'demo:foo') in tokens
+    assert (Name.Function.Call, 'demo:bar') in tokens
+    assert (Name.Entity, 'demo:loot') in tokens
+
+
+def test_nit_class_definition_and_type_reference():
+    tokens = list(lex('class Child\n var x: Parent\nend', get_lexer_by_name('nit')))
+    assert (Name.Class, 'Child') in tokens
+    assert (Name.Class.Ref, 'Parent') in tokens
+
+
+def test_trafficscript_definitions_calls_and_names():
+    tokens = list(lex('sub foo() { bar(); value; }', get_lexer_by_name('rts')))
+    assert (Name.Function, 'foo') in tokens
+    assert (Name.Function.Call, 'bar') in tokens
+    assert (Name, 'value') in tokens
+
+
+def test_css_class_and_id_selectors():
+    tokens = list(lex('.active #target {}', get_lexer_by_name('css')))
+    assert (Name.Class.Ref, 'active') in tokens
+    assert (Name.Attribute, 'target') in tokens
+
+
+@pytest.mark.parametrize(('language', 'source', 'class_name', 'id_name'), [
+    ('haml', '%div.card#main', '.card', '#main'),
+    ('scss', '.card #main {}', 'card', 'main'),
+])
+def test_markup_selectors(language, source, class_name, id_name):
+    tokens = list(lex(source, get_lexer_by_name(language)))
+    assert (Name.Class.Ref, class_name) in tokens
+    assert (Name.Attribute, id_name) in tokens
+
+
+@pytest.mark.parametrize('language', ['livescript', 'coffee', 'earl-grey'])
+def test_anonymous_function_arrow_is_operator(language):
+    tokens = list(lex('(x) -> x', get_lexer_by_name(language)))
+    assert (Operator, '->') in tokens
+
+
+def test_devicetree_nodes_and_overlay_labels():
+    tokens = list(lex('/ { serial@0 { }; };\n&uart0 { };',
+                      get_lexer_by_name('devicetree')))
+    assert (Name.Tag, 'serial') in tokens
+    assert (Name.Label, 'uart0') in tokens
+
+
+def test_tal_labels_and_calls():
+    tokens = list(lex('@start !exit ?skip action', get_lexer_by_name('tal')))
+    for label in ('@start', '!exit', '?skip'):
+        assert (Name.Label, label) in tokens
+    assert (Name.Function.Call, 'action') in tokens
+
+
+def test_make_target_is_a_label():
+    assert (Name.Label, 'target') in list(lex('target: dep\n', get_lexer_by_name('make')))
+
+
+@pytest.mark.parametrize(('language', 'source'), [
+    ('smarty', '{function name="foo"}body{/function} {foo}'),
+    ('velocity', '#macro(foo $x) x #end #foo(1)'),
+])
+def test_template_macro_definition_and_call(language, source):
+    tokens = list(lex(source, get_lexer_by_name(language)))
+    assert (Name.Function, 'foo') in tokens
+    assert (Name.Function.Call, 'foo') in tokens
+
+
+def test_vhdl_design_units_and_labels():
+    source = ('library ieee;\nuse ieee.std_logic_1164.all;\n'
+              'entity Top is end Top;\narchitecture rtl of Top is\n'
+              'begin\nlabel1: process end process label1;\nend rtl;')
+    tokens = list(lex(source, get_lexer_by_name('vhdl')))
+    assert (Name.Namespace, 'ieee.std_logic_1164.') in tokens
+    assert (Name.Class, 'Top') in tokens
+    assert (Name.Class.Ref, 'Top') in tokens
+    assert (Name.Label, 'label1') in tokens
+
+
+@pytest.mark.parametrize('language', ['haskell', 'purescript'])
+def test_haskell_style_imports_and_lambda(language):
+    source = 'import Data.Foo (bar, value)\nf x = \\y -> x\n'
+    tokens = list(lex(source, get_lexer_by_name(language)))
+    assert (Name.Namespace, 'Data.Foo') in tokens
+    assert (Name, 'bar') in tokens
+    assert (Name.Function, 'f') in tokens
+    assert (Operator, '\\') in tokens
+
+
+@pytest.mark.parametrize('declaration', [
+    'declare function local:foo() { 1 };',
+    'declare %private function local:foo() { 1 };',
+])
+def test_xquery_function_declarations_and_references(declaration):
+    tokens = list(lex(declaration + ' local:foo(1), local:foo#1',
+                      get_lexer_by_name('xquery')))
+    assert (Name.Function, 'local:foo') in tokens
+    assert tokens.count((Name.Function.Call, 'local:foo')) == 2
+
+
+def test_factor_definitions_references_and_stack_effect():
+    tokens = list(lex(': foo ( x -- y ) ;\nM: widget foo ( x -- y ) ;\n'
+                      'FORGET: foo\nTUPLE: child < parent ;',
+                      get_lexer_by_name('factor')))
+    assert (Name.Function, 'foo') in tokens
+    assert (Name.Function.Call, 'foo') in tokens
+    assert (Name.Class.Ref, 'widget') in tokens
+    assert (Name.Class, 'child') in tokens
+    assert (Name.Class.Ref, 'parent') in tokens
+    assert (Punctuation, '--') in tokens

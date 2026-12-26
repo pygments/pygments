@@ -101,7 +101,7 @@
 'Ignore'      Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 "'"           Literal.String
 "'"           Literal.String
 '\n'          Text.Whitespace
@@ -133,7 +133,7 @@
 ')'           Name.Label
 '\n'          Text.Whitespace
 
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 "'"           Literal.String
 "'"           Literal.String
 '\n'          Text.Whitespace
@@ -388,7 +388,7 @@
 'setfiles'    Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'ADDCFG'      Name.Variable
@@ -873,7 +873,7 @@
 'getnames'    Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'select.'     Name.Label
@@ -995,7 +995,7 @@
 'curtailcaption' Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'idx'         Name.Variable
@@ -1047,7 +1047,7 @@
 'deltree'     Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'try.'        Name.Label
@@ -1096,7 +1096,7 @@
 'fixjal'      Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'if.'         Name.Label
@@ -1277,7 +1277,7 @@
 'fixjal2'     Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'if.'         Name.Label
@@ -1327,7 +1327,7 @@
 'fixjsp'      Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'if.'         Name.Label
@@ -1463,7 +1463,7 @@
 'fixlib'      Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'msk'         Name.Variable
@@ -1560,7 +1560,7 @@
 'fixlibs'     Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'if.'         Name.Label
@@ -1757,7 +1757,7 @@
 'fixrev'      Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 '{.'          Operator
@@ -1783,7 +1783,7 @@
 'fixupd'      Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 '_1'          Literal.Number.Integer
@@ -1807,7 +1807,7 @@
 'fixver'      Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'if.'         Name.Label
@@ -1870,7 +1870,7 @@
 'fixvers'     Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 's'           Name.Variable
@@ -1932,7 +1932,7 @@
 'fmtjal'      Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'if.'         Name.Label
@@ -2025,7 +2025,7 @@
 'fmtjal2'     Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'if.'         Name.Label
@@ -2078,7 +2078,7 @@
 'fmtdep'      Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 '}.'          Operator
@@ -2111,7 +2111,7 @@
 'fmtjsp'      Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'if.'         Name.Label
@@ -2204,7 +2204,7 @@
 'fmtlib'      Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 ','           Operator
@@ -2226,7 +2226,7 @@
 'fmtver'      Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'if.'         Name.Label
@@ -2285,7 +2285,7 @@
 'fmtverlib'   Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'fmtver'      Name.Variable
@@ -2299,7 +2299,7 @@
 'fixzips'     Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'if.'         Name.Label
@@ -2862,7 +2862,7 @@
 'fwritenew'   Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'4 : 0'       Name.Function
+'4 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'if.'         Name.Label
@@ -2898,7 +2898,7 @@
 'platformparent' Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 '('           Punctuation
@@ -2956,7 +2956,7 @@
 'plural'      Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'4 : 0'       Name.Function
+'4 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'y'           Name.Decorator
@@ -2978,7 +2978,7 @@
 'sizefmt'     Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'select.'     Name.Label
@@ -3154,7 +3154,7 @@
 'shellcmd'    Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'if.'         Name.Label
@@ -3184,7 +3184,7 @@
 'subdir'      Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'if.'         Name.Label
@@ -3302,7 +3302,7 @@
 'testaccess'  Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'f'           Name.Variable
@@ -3349,7 +3349,7 @@
 'toupper1'    Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'if.'         Name.Label
@@ -3390,7 +3390,7 @@
 'unzip'       Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 "'"           Literal.String
@@ -3746,7 +3746,7 @@
 'zipext'      Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'y'           Name.Decorator
@@ -3816,7 +3816,7 @@
 'checkaccess' Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'if.'         Name.Label
@@ -3886,7 +3886,7 @@
 'checkaddonsdir' Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'd'           Name.Variable
@@ -3972,7 +3972,7 @@
 'getonline'   Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'ONLINE'      Name.Variable
@@ -3995,7 +3995,7 @@
 'getserver'   Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 "'"           Literal.String
@@ -4070,7 +4070,7 @@
 'checkonline' Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'select.'     Name.Label
@@ -4272,7 +4272,7 @@
 'checkstatus' Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'if.'         Name.Label
@@ -4623,7 +4623,7 @@
 'write_lastupdate' Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'txt'         Name.Variable
@@ -4656,7 +4656,7 @@
 'checklastupdate' Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'if.'         Name.Label
@@ -4707,7 +4707,7 @@
 'getdepend'   Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'if.'         Name.Label
@@ -4767,7 +4767,7 @@
 'getdepend_console' Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'if.'         Name.Label
@@ -4928,7 +4928,7 @@
 'httpget'     Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 "'"           Literal.String
@@ -5561,7 +5561,7 @@
 'httpgetr'    Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'res'         Name.Variable
@@ -5620,7 +5620,7 @@
 'install'     Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'dat'         Name.Variable
@@ -5739,7 +5739,7 @@
 'install_console' Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n  '        Text.Whitespace
 'if.'         Name.Label
 ' '           Text.Whitespace
@@ -5942,7 +5942,7 @@
 'upgrade_console' Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n  '        Text.Whitespace
 'if.'         Name.Label
 ' '           Text.Whitespace
@@ -6045,7 +6045,7 @@
 'installdo'   Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'msk'         Name.Variable
@@ -6098,7 +6098,7 @@
 'install_addon' Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'ndx'         Name.Variable
@@ -6281,7 +6281,7 @@
 'install_addins' Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 :0'        Name.Function
+'3 :0'        Keyword.Declaration
 '\n'          Text.Whitespace
 
 'fl'          Name.Variable
@@ -6380,7 +6380,7 @@
 'install_config' Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'ADDLABS'     Name.Variable
@@ -6419,7 +6419,7 @@
 'install_labs' Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'labs'        Name.Variable
@@ -6664,7 +6664,7 @@
 'install_library' Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'log'         Name.Variable
@@ -6744,7 +6744,7 @@
 'write_config' Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'txt'         Name.Variable
@@ -6790,7 +6790,7 @@
 'show_console' Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'4 : 0'       Name.Function
+'4 : 0'       Keyword.Declaration
 '\n  '        Text.Whitespace
 'if.'         Name.Label
 ' '           Text.Whitespace
@@ -7209,7 +7209,7 @@
 'showfiles_console' Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'4 : 0'       Name.Function
+'4 : 0'       Keyword.Declaration
 '\n  '        Text.Whitespace
 'if.'         Name.Label
 ' '           Text.Whitespace
@@ -7424,7 +7424,7 @@
 'remove_console' Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n  '        Text.Whitespace
 'if.'         Name.Label
 ' '           Text.Whitespace
@@ -7609,7 +7609,7 @@
 'remove_addon' Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n  '        Text.Whitespace
 'log'         Name.Variable
 ' '           Text.Whitespace
@@ -7768,7 +7768,7 @@
 'remove_addins' Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 :0'        Name.Function
+'3 :0'        Keyword.Declaration
 '\n  '        Text.Whitespace
 'fl'          Name.Variable
 '=.'          Operator
@@ -7826,7 +7826,7 @@
 'remove_config' Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n  '        Text.Whitespace
 'ADDLABS'     Name.Variable
 '=:'          Operator
@@ -7861,7 +7861,7 @@
 'remove_labs' Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n  '        Text.Whitespace
 'txt'         Name.Variable
 '=.'          Operator
@@ -7925,7 +7925,7 @@
 'log'         Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'if.'         Name.Label
@@ -7947,7 +7947,7 @@
 'logstatus'   Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'if.'         Name.Label
@@ -7972,7 +7972,7 @@
 'readlin'     Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'LIN'         Name.Variable
@@ -7999,7 +7999,7 @@
 'readlocal'   Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'readlin'     Name.Variable
@@ -8108,7 +8108,7 @@
 'readtree'    Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'f'           Name.Variable
@@ -8180,7 +8180,7 @@
 'writetree'   Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'y'           Name.Decorator
@@ -8200,7 +8200,7 @@
 'refreshweb'  Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'if.'         Name.Label
@@ -8236,7 +8236,7 @@
 'refreshaddins' Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'ADDLABS'     Name.Variable
@@ -8476,7 +8476,7 @@
 'refreshjal'  Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 "'"           Literal.String
@@ -8582,7 +8582,7 @@
 'updatejal'   Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n  '        Text.Whitespace
 'log'         Name.Variable
 ' '           Text.Whitespace
@@ -8652,7 +8652,7 @@
 'prelib'      Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'old'         Name.Variable
@@ -8756,7 +8756,7 @@
 'switchlibrary' Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 "'"           Literal.String
@@ -8796,7 +8796,7 @@
 'masklib'     Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 '('           Punctuation
@@ -8821,7 +8821,7 @@
 'pkglater'    Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'dat'         Name.Variable
@@ -8922,7 +8922,7 @@
 'pkgnew'      Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'dat'         Name.Variable
@@ -8998,7 +8998,7 @@
 'pkgsearch'   Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n  '        Text.Whitespace
 '+.'          Operator
 '/'           Operator
@@ -9037,7 +9037,7 @@
 'pkgshow'     Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n  '        Text.Whitespace
 'y'           Name.Decorator
 ' '           Text.Whitespace
@@ -9059,7 +9059,7 @@
 'setshowall'  Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'PKGDATA'     Name.Variable
@@ -9092,7 +9092,7 @@
 'setshownew'  Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'ndx'         Name.Variable
@@ -9136,7 +9136,7 @@
 'setshowups'  Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'ndx'         Name.Variable
@@ -9180,7 +9180,7 @@
 'splitlib'    Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'if.'         Name.Label
@@ -9236,7 +9236,7 @@
 'pacman_init' Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'dat'         Name.Variable
@@ -9504,7 +9504,7 @@
 'init_console' Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n  '        Text.Whitespace
 'if.'         Name.Label
 ' '           Text.Whitespace
@@ -9639,7 +9639,7 @@
 'jpkg'        Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'4 : 0'       Name.Function
+'4 : 0'       Keyword.Declaration
 '\n  '        Text.Whitespace
 'select.'     Name.Label
 ' '           Text.Whitespace
@@ -9793,7 +9793,7 @@
 'do_install'  Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'if.'         Name.Label
@@ -9942,7 +9942,7 @@
 'do_getqtbin' Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n'          Text.Whitespace
 
 'smoutput'    Name.Variable
@@ -10775,7 +10775,7 @@
 'jpkg_z_'     Name.Variable
 '=:'          Operator
 ' '           Text.Whitespace
-'3 : 0'       Name.Function
+'3 : 0'       Keyword.Declaration
 '\n  '        Text.Whitespace
 "'"           Literal.String
 'help'        Literal.String

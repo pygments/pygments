@@ -60,7 +60,7 @@
 ' '           Text
 'nullable'    Keyword
 ' '           Text
-'Float'       Name.Class
+'Float'       Name.Class.Ref
 ' '           Text
 '='           Operator
 ' '           Text
@@ -74,7 +74,7 @@
 ' '           Text
 'nullable'    Keyword
 ' '           Text
-'Char'        Name.Class
+'Char'        Name.Class.Ref
 ' '           Text
 '='           Operator
 ' '           Text
@@ -88,7 +88,7 @@
 ' '           Text
 'nullable'    Keyword
 ' '           Text
-'Float'       Name.Class
+'Float'       Name.Class.Ref
 ' '           Text
 '='           Operator
 ' '           Text
@@ -102,7 +102,7 @@
 ' '           Text
 'nullable'    Keyword
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ' '           Text
 '='           Operator
 ' '           Text
@@ -117,7 +117,7 @@
 ' '           Text
 ':'           Punctuation
 ' '           Text
-'Char'        Name.Class
+'Char'        Name.Class.Ref
 ' '           Text
 ')'           Punctuation
 '\n\t'        Text
@@ -186,7 +186,7 @@
 ' '           Text
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ' '           Text
 ')'           Punctuation
 '\n\t'        Text
@@ -537,7 +537,7 @@
 '\n\t'        Text
 'super'       Keyword
 ' '           Text
-'GtkCallable' Name.Class
+'GtkCallable' Name.Class.Ref
 '\n\n\t'      Text
 'var'         Keyword
 ' '           Text
@@ -545,7 +545,7 @@
 ' '           Text
 ':'           Punctuation
 ' '           Text
-'GtkWindow'   Name.Class
+'GtkWindow'   Name.Class.Ref
 '\n\t'        Text
 'var'         Keyword
 ' '           Text
@@ -553,7 +553,7 @@
 ' '           Text
 ':'           Punctuation
 ' '           Text
-'GtkGrid'     Name.Class
+'GtkGrid'     Name.Class.Ref
 '\n\n\t'      Text
 'var'         Keyword
 ' '           Text
@@ -561,7 +561,7 @@
 ' '           Text
 ':'           Punctuation
 ' '           Text
-'GtkLabel'    Name.Class
+'GtkLabel'    Name.Class.Ref
 '\n\t'        Text
 'var'         Keyword
 ' '           Text
@@ -569,7 +569,7 @@
 ' '           Text
 ':'           Punctuation
 ' '           Text
-'GtkButton'   Name.Class
+'GtkButton'   Name.Class.Ref
 '\n\t'        Text
 'var'         Keyword
 ' '           Text
@@ -577,7 +577,7 @@
 ' '           Text
 ':'           Punctuation
 ' '           Text
-'GtkButton'   Name.Class
+'GtkButton'   Name.Class.Ref
 '\n\n\t'      Text
 'var'         Keyword
 ' '           Text
@@ -587,7 +587,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'CalculatorContext' Name.Class
+'CalculatorContext' Name.Class.Ref
 '\n\n\t'      Text
 'redef'       Keyword
 ' '           Text
@@ -651,7 +651,7 @@
 ' '           Text
 'isa'         Keyword
 ' '           Text
-'Char'        Name.Class
+'Char'        Name.Class.Ref
 ' '           Text
 'then'        Keyword
 ' '           Text
@@ -744,7 +744,7 @@
 ' '           Text
 'nullable'    Keyword
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ' '           Text
 '='           Operator
 ' '           Text
@@ -904,7 +904,7 @@
 ' '           Text
 'isa'         Keyword
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ' '           Text
 'then'        Keyword
 ' '           Text
@@ -958,7 +958,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'GtkWindow'   Name.Class
+'GtkWindow'   Name.Class.Ref
 '('           Punctuation
 ' '           Text
 '0'           Literal.Number.Integer
@@ -971,7 +971,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'GtkGrid'     Name.Class
+'GtkGrid'     Name.Class.Ref
 '('           Punctuation
 '5'           Literal.Number.Integer
 ','           Punctuation
@@ -995,7 +995,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'GtkLabel'    Name.Class
+'GtkLabel'    Name.Class.Ref
 '('           Punctuation
 ' '           Text
 '"'           Literal.String
@@ -1049,7 +1049,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'GtkButton'   Name.Class
+'GtkButton'   Name.Class.Ref
 '.'           Punctuation
 'with_label'  Name
 '('           Punctuation
@@ -1199,7 +1199,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'GtkButton'   Name.Class
+'GtkButton'   Name.Class.Ref
 '.'           Punctuation
 'with_label'  Name
 '('           Punctuation
@@ -1275,7 +1275,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'GtkButton'   Name.Class
+'GtkButton'   Name.Class.Ref
 '.'           Punctuation
 'with_label'  Name
 '('           Punctuation
@@ -1344,7 +1344,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'GtkButton'   Name.Class
+'GtkButton'   Name.Class.Ref
 '.'           Punctuation
 'with_label'  Name
 '('           Punctuation
@@ -1415,7 +1415,7 @@
 '  '          Text
 'new'         Keyword
 ' '           Text
-'GtkButton'   Name.Class
+'GtkButton'   Name.Class.Ref
 '.'           Punctuation
 'with_label'  Name
 '('           Punctuation
@@ -1495,7 +1495,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'CalculatorContext' Name.Class
+'CalculatorContext' Name.Class.Ref
 '\n'          Text
 
 'context'     Name
@@ -1609,7 +1609,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'CalculatorContext' Name.Class
+'CalculatorContext' Name.Class.Ref
 '\n'          Text
 
 'context'     Name
@@ -1789,7 +1789,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'CalculatorContext' Name.Class
+'CalculatorContext' Name.Class.Ref
 '\n'          Text
 
 'context'     Name
@@ -1899,7 +1899,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'CalculatorContext' Name.Class
+'CalculatorContext' Name.Class.Ref
 '\n'          Text
 
 'context'     Name
@@ -2029,7 +2029,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'CalculatorContext' Name.Class
+'CalculatorContext' Name.Class.Ref
 '\n'          Text
 
 'context'     Name
@@ -2162,7 +2162,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'CalculatorGui' Name.Class
+'CalculatorGui' Name.Class.Ref
 '\n\t'        Text
 'run_gtk'     Name
 '\n'          Text
@@ -2237,7 +2237,7 @@
 '\n\t'        Text
 'super'       Keyword
 ' '           Text
-'MonkeyActionCallable' Name.Class
+'MonkeyActionCallable' Name.Class.Ref
 '\n\n\t'      Text
 'fun'         Keyword
 ' '           Text
@@ -2253,7 +2253,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Monkey'      Name.Class
+'Monkey'      Name.Class.Ref
 '\n\t\t'      Text
 'print'       Name
 ' '           Text
@@ -2294,12 +2294,12 @@
 ' '           Text
 'sender'      Name
 ':'           Punctuation
-'Monkey'      Name.Class
+'Monkey'      Name.Class.Ref
 ','           Punctuation
 ' '           Text
 'message'     Name
 ':'           Punctuation
-'Object'      Name.Class
+'Object'      Name.Class.Ref
 ' '           Text
 ')'           Punctuation
 '\n\t'        Text
@@ -2323,7 +2323,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Chimpanze'   Name.Class
+'Chimpanze'   Name.Class.Ref
 '\n'          Text
 
 'm'           Name
@@ -2425,13 +2425,13 @@
 ' '           Text
 'sender'      Name
 ':'           Punctuation
-'Monkey'      Name.Class
+'Monkey'      Name.Class.Ref
 ','           Punctuation
 ' '           Text
 'message'     Name
 ':'           Punctuation
 ' '           Text
-'Object'      Name.Class
+'Object'      Name.Class.Ref
 ')'           Punctuation
 ' '           Text
 'is'          Keyword
@@ -2473,13 +2473,13 @@
 'toCall'      Name
 ':'           Punctuation
 ' '           Text
-'MonkeyActionCallable' Name.Class
+'MonkeyActionCallable' Name.Class.Ref
 ','           Punctuation
 ' '           Text
 'message'     Name
 ':'           Punctuation
 ' '           Text
-'Object'      Name.Class
+'Object'      Name.Class.Ref
 ' '           Text
 ')'           Punctuation
 ' '           Text
@@ -2489,7 +2489,7 @@
 ' '           Text
 'import'      Keyword
 ' '           Text
-'MonkeyActionCallable' Name.Class
+'MonkeyActionCallable' Name.Class.Ref
 '.'           Punctuation
 'wokeUp'      Name
 ' '           Text
@@ -2558,16 +2558,16 @@
 ' '           Text
 'CircularList' Name.Class
 '['           Punctuation
-'E'           Name.Class
+'E'           Name.Class.Ref
 ']'           Punctuation
 '\n\t'        Text
 '# Like standard Array or LinkedList, CircularList is a Sequence.' Comment.Single
 '\n\t'        Text
 'super'       Keyword
 ' '           Text
-'Sequence'    Name.Class
+'Sequence'    Name.Class.Ref
 '['           Punctuation
-'E'           Name.Class
+'E'           Name.Class.Ref
 ']'           Punctuation
 '\n\n\t'      Text
 '# The first node of the list if any' Comment.Single
@@ -2583,9 +2583,9 @@
 ' '           Text
 'nullable'    Keyword
 ' '           Text
-'CLNode'      Name.Class
+'CLNode'      Name.Class.Ref
 '['           Punctuation
-'E'           Name.Class
+'E'           Name.Class.Ref
 ']'           Punctuation
 ' '           Text
 '='           Operator
@@ -2604,9 +2604,9 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'CircularListIterator' Name.Class
+'CircularListIterator' Name.Class.Ref
 '['           Punctuation
-'E'           Name.Class
+'E'           Name.Class.Ref
 ']'           Punctuation
 '('           Punctuation
 'self'        Name
@@ -2647,9 +2647,9 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'CLNode'      Name.Class
+'CLNode'      Name.Class.Ref
 '['           Punctuation
-'E'           Name.Class
+'E'           Name.Class.Ref
 ']'           Punctuation
 '('           Punctuation
 'e'           Name
@@ -2948,7 +2948,7 @@
 'step'        Name
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ')'           Punctuation
 '\n\t'        Text
 'do'          Keyword
@@ -2961,9 +2961,9 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'CircularList' Name.Class
+'CircularList' Name.Class.Ref
 '['           Punctuation
-'E'           Name.Class
+'E'           Name.Class.Ref
 ']'           Punctuation
 '\n\t\t'      Text
 'while'       Keyword
@@ -3042,7 +3042,7 @@
 ' '           Text
 'CLNode'      Name.Class
 '['           Punctuation
-'E'           Name.Class
+'E'           Name.Class.Ref
 ']'           Punctuation
 '\n\t'        Text
 '# The current item' Comment.Single
@@ -3052,7 +3052,7 @@
 'item'        Name
 ':'           Punctuation
 ' '           Text
-'E'           Name.Class
+'E'           Name.Class.Ref
 '\n\n\t'      Text
 '# The next item in the circular list.' Comment.Single
 '\n\t'        Text
@@ -3065,9 +3065,9 @@
 'next'        Name
 ':'           Punctuation
 ' '           Text
-'CLNode'      Name.Class
+'CLNode'      Name.Class.Ref
 '['           Punctuation
-'E'           Name.Class
+'E'           Name.Class.Ref
 ']'           Punctuation
 ' '           Text
 '='           Operator
@@ -3085,9 +3085,9 @@
 'prev'        Name
 ':'           Punctuation
 ' '           Text
-'CLNode'      Name.Class
+'CLNode'      Name.Class.Ref
 '['           Punctuation
-'E'           Name.Class
+'E'           Name.Class.Ref
 ']'           Punctuation
 ' '           Text
 '='           Operator
@@ -3107,14 +3107,14 @@
 ' '           Text
 'CircularListIterator' Name.Class
 '['           Punctuation
-'E'           Name.Class
+'E'           Name.Class.Ref
 ']'           Punctuation
 '\n\t'        Text
 'super'       Keyword
 ' '           Text
-'IndexedIterator' Name.Class
+'IndexedIterator' Name.Class.Ref
 '['           Punctuation
-'E'           Name.Class
+'E'           Name.Class.Ref
 ']'           Punctuation
 '\n\n\t'      Text
 'redef'       Keyword
@@ -3124,7 +3124,7 @@
 'index'       Name
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 '\n\n\t'      Text
 '# The current node pointed.' Comment.Single
 '\n\t'        Text
@@ -3137,9 +3137,9 @@
 ' '           Text
 'nullable'    Keyword
 ' '           Text
-'CLNode'      Name.Class
+'CLNode'      Name.Class.Ref
 '['           Punctuation
-'E'           Name.Class
+'E'           Name.Class.Ref
 ']'           Punctuation
 '\n\n\t'      Text
 '# The list iterated.' Comment.Single
@@ -3149,9 +3149,9 @@
 'list'        Name
 ':'           Punctuation
 ' '           Text
-'CircularList' Name.Class
+'CircularList' Name.Class.Ref
 '['           Punctuation
-'E'           Name.Class
+'E'           Name.Class.Ref
 ']'           Punctuation
 '\n\n\t'      Text
 'redef'       Keyword
@@ -3256,9 +3256,9 @@
 'list'        Name
 ':'           Punctuation
 ' '           Text
-'CircularList' Name.Class
+'CircularList' Name.Class.Ref
 '['           Punctuation
-'E'           Name.Class
+'E'           Name.Class.Ref
 ']'           Punctuation
 ')'           Punctuation
 '\n\t'        Text
@@ -3304,9 +3304,9 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'CircularList' Name.Class
+'CircularList' Name.Class.Ref
 '['           Punctuation
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ']'           Punctuation
 '\n'          Text
 
@@ -3484,7 +3484,7 @@
 '\n\t'        Text
 'super'       Keyword
 ' '           Text
-'Comparable'  Name.Class
+'Comparable'  Name.Class.Ref
 '\n\n\t'      Text
 '# Comparaison of a clock make only sense with an other clock' Comment.Single
 '\n\t'        Text
@@ -3495,7 +3495,7 @@
 'OTHER'       Name.Class
 ':'           Punctuation
 ' '           Text
-'Clock'       Name.Class
+'Clock'       Name.Class.Ref
 '\n\n\t'      Text
 'redef'       Keyword
 ' '           Text
@@ -3538,7 +3538,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Clock'       Name.Class
+'Clock'       Name.Class.Ref
 '('           Punctuation
 '8'           Literal.Number.Integer
 ','           Punctuation
@@ -3555,7 +3555,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Clock'       Name.Class
+'Clock'       Name.Class.Ref
 '('           Punctuation
 '8'           Literal.Number.Integer
 ','           Punctuation
@@ -3572,7 +3572,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Clock'       Name.Class
+'Clock'       Name.Class.Ref
 '('           Punctuation
 '9'           Literal.Number.Integer
 ','           Punctuation
@@ -4035,7 +4035,7 @@
 'total_minutes' Name
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 '\n\t'        Text
 '# Note: only the read acces is public, the write access is private.' Comment.Single
 '\n\n\t'      Text
@@ -4046,7 +4046,7 @@
 'minutes'     Name
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ' '           Text
 'do'          Keyword
 ' '           Text
@@ -4072,7 +4072,7 @@
 'm'           Name
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ')'           Punctuation
 ' '           Text
 'do'          Keyword
@@ -4102,7 +4102,7 @@
 'hours'       Name
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ' '           Text
 'do'          Keyword
 ' '           Text
@@ -4128,7 +4128,7 @@
 'h'           Name
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ')'           Punctuation
 ' '           Text
 'do'          Keyword
@@ -4156,7 +4156,7 @@
 'hour_pos'    Name
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ' '           Text
 'do'          Keyword
 ' '           Text
@@ -4180,7 +4180,7 @@
 'h'           Name
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ')'           Punctuation
 ' '           Text
 'do'          Keyword
@@ -4227,7 +4227,7 @@
 'minutes'     Name
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ')'           Punctuation
 ' '           Text
 'do'          Keyword
@@ -4254,7 +4254,7 @@
 'minutes'     Name
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ')'           Punctuation
 ' '           Text
 'do'          Keyword
@@ -4292,7 +4292,7 @@
 ' '           Text
 'isa'         Keyword
 ' '           Text
-'Clock'       Name.Class
+'Clock'       Name.Class.Ref
 ' '           Text
 'and'         Keyword
 ' '           Text
@@ -4320,7 +4320,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Clock'       Name.Class
+'Clock'       Name.Class.Ref
 '('           Punctuation
 '10'          Literal.Number.Integer
 ','           Punctuation
@@ -4412,7 +4412,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Clock'       Name.Class
+'Clock'       Name.Class.Ref
 '('           Punctuation
 '9'           Literal.Number.Integer
 ','           Punctuation
@@ -4550,21 +4550,21 @@
 '\n\t'        Text
 'super'       Keyword
 ' '           Text
-'CurlCallbacks' Name.Class
+'CurlCallbacks' Name.Class.Ref
 '\n\n\t'      Text
 'var'         Keyword
 ' '           Text
 'curl'        Name
 ':'           Punctuation
 ' '           Text
-'Curl'        Name.Class
+'Curl'        Name.Class.Ref
 '\n\t'        Text
 'var'         Keyword
 ' '           Text
 'our_body'    Name
 ':'           Punctuation
 ' '           Text
-'String'      Name.Class
+'String'      Name.Class.Ref
 ' '           Text
 '='           Operator
 ' '           Text
@@ -4576,7 +4576,7 @@
 'curl'        Name
 ':'           Punctuation
 ' '           Text
-'Curl'        Name.Class
+'Curl'        Name.Class.Ref
 ')'           Punctuation
 ' '           Text
 'do'          Keyword
@@ -4614,7 +4614,7 @@
 'line'        Name
 ':'           Punctuation
 ' '           Text
-'String'      Name.Class
+'String'      Name.Class.Ref
 ')'           Punctuation
 ' '           Text
 'do'          Keyword
@@ -4636,7 +4636,7 @@
 'line'        Name
 ':'           Punctuation
 ' '           Text
-'String'      Name.Class
+'String'      Name.Class.Ref
 ')'           Punctuation
 ' '           Text
 'do'          Keyword
@@ -4669,19 +4669,19 @@
 'buffer'      Name
 ':'           Punctuation
 ' '           Text
-'String'      Name.Class
+'String'      Name.Class.Ref
 ','           Punctuation
 ' '           Text
 'size'        Name
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ','           Punctuation
 ' '           Text
 'count'       Name
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ')'           Punctuation
 ' '           Text
 'do'          Keyword
@@ -4739,7 +4739,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Curl'        Name.Class
+'Curl'        Name.Class.Ref
 '\n\t'        Text
 'var'         Keyword
 ' '           Text
@@ -4760,7 +4760,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'CurlHTTPRequest' Name.Class
+'CurlHTTPRequest' Name.Class.Ref
 '('           Punctuation
 'url'         Name
 ','           Punctuation
@@ -4809,7 +4809,7 @@
 ' '           Text
 'isa'         Keyword
 ' '           Text
-'CurlResponseSuccess' Name.Class
+'CurlResponseSuccess' Name.Class.Ref
 ' '           Text
 'then'        Keyword
 '\n\t\t\t'    Text
@@ -4843,7 +4843,7 @@
 ' '           Text
 'isa'         Keyword
 ' '           Text
-'CurlResponseFailed' Name.Class
+'CurlResponseFailed' Name.Class.Ref
 ' '           Text
 'then'        Keyword
 '\n\t\t\t'    Text
@@ -4898,7 +4898,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'MyHttpFetcher' Name.Class
+'MyHttpFetcher' Name.Class.Ref
 '('           Punctuation
 'curl'        Name
 ')'           Punctuation
@@ -4919,7 +4919,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'HeaderMap'   Name.Class
+'HeaderMap'   Name.Class.Ref
 '\n\t\t'      Text
 'postDatas'   Name
 '['           Punctuation
@@ -5005,7 +5005,7 @@
 ' '           Text
 'isa'         Keyword
 ' '           Text
-'CurlResponseSuccess' Name.Class
+'CurlResponseSuccess' Name.Class.Ref
 ' '           Text
 'then'        Keyword
 '\n\t\t\t'    Text
@@ -5047,7 +5047,7 @@
 ' '           Text
 'isa'         Keyword
 ' '           Text
-'CurlResponseFailed' Name.Class
+'CurlResponseFailed' Name.Class.Ref
 ' '           Text
 'then'        Keyword
 '\n\t\t\t'    Text
@@ -5102,7 +5102,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'HeaderMap'   Name.Class
+'HeaderMap'   Name.Class.Ref
 '\n\t\t'      Text
 'headers'     Name
 '['           Punctuation
@@ -5152,7 +5152,7 @@
 ' '           Text
 'isa'         Keyword
 ' '           Text
-'CurlFileResponseSuccess' Name.Class
+'CurlFileResponseSuccess' Name.Class.Ref
 ' '           Text
 'then'        Keyword
 '\n\t\t\t'    Text
@@ -5192,7 +5192,7 @@
 ' '           Text
 'isa'         Keyword
 ' '           Text
-'CurlResponseFailed' Name.Class
+'CurlResponseFailed' Name.Class.Ref
 ' '           Text
 'then'        Keyword
 '\n\t\t\t'    Text
@@ -5302,7 +5302,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Curl'        Name.Class
+'Curl'        Name.Class.Ref
 '\n'          Text
 
 'var'         Keyword
@@ -5313,7 +5313,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'CurlMailRequest' Name.Class
+'CurlMailRequest' Name.Class.Ref
 '('           Punctuation
 'curl'        Name
 ')'           Punctuation
@@ -5354,7 +5354,7 @@
 ' '           Text
 'isa'         Keyword
 ' '           Text
-'CurlResponseFailed' Name.Class
+'CurlResponseFailed' Name.Class.Ref
 ' '           Text
 'then'        Keyword
 '\n\t'        Text
@@ -5441,7 +5441,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'HeaderMap'   Name.Class
+'HeaderMap'   Name.Class.Ref
 '\n'          Text
 
 'headers_body' Name
@@ -5539,7 +5539,7 @@
 ' '           Text
 'isa'         Keyword
 ' '           Text
-'CurlResponseFailed' Name.Class
+'CurlResponseFailed' Name.Class.Ref
 ' '           Text
 'then'        Keyword
 '\n\t'        Text
@@ -5574,7 +5574,7 @@
 ' '           Text
 'isa'         Keyword
 ' '           Text
-'CurlMailResponseSuccess' Name.Class
+'CurlMailResponseSuccess' Name.Class.Ref
 ' '           Text
 'then'        Keyword
 '\n\t'        Text
@@ -5661,7 +5661,7 @@
 'n_chars'     Name
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ' '           Text
 '`{'          Text
 '\n\t\tint c;\n\t\tif ( abs(recv) >= 10 )\n\t\t\tc = 1+(int)log10f( (float)abs(recv) );\n\t\telse\n\t\t\tc = 1;\n\t\tif ( recv < 0 ) c ++;\n\t\treturn c;\n\t' Text
@@ -5687,11 +5687,11 @@
 'b'           Name
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ')'           Punctuation
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 '\n\t'        Text
 'do'          Keyword
 '\n\t\t'      Text
@@ -5794,7 +5794,7 @@
 'override_dispc' Name
 ':'           Punctuation
 ' '           Text
-'Bool'        Name.Class
+'Bool'        Name.Class.Ref
 '\n\t'        Text
 'do'          Keyword
 '\n\t\t'      Text
@@ -5847,13 +5847,13 @@
 's'           Name
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ')'           Punctuation
 ':'           Punctuation
 ' '           Text
-'Array'       Name.Class
+'Array'       Name.Class.Ref
 '['           Punctuation
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 ']'           Punctuation
 '\n\t'        Text
 'do'          Keyword
@@ -5873,11 +5873,11 @@
 '['           Punctuation
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -5896,11 +5896,11 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 's'           Name
 '/'           Operator
@@ -5936,11 +5936,11 @@
 '['           Punctuation
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -5977,9 +5977,9 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Array'       Name.Class
+'Array'       Name.Class.Ref
 '['           Punctuation
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 ']'           Punctuation
 '\n\t\t\t'    Text
 'for'         Keyword
@@ -6005,11 +6005,11 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '1'           Literal.Number.Integer
 ','           Punctuation
@@ -6051,11 +6051,11 @@
 '['           Punctuation
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 's'           Name
 '-'           Operator
@@ -6107,11 +6107,11 @@
 '['           Punctuation
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 's'           Name
 '-'           Operator
@@ -6151,12 +6151,12 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 ' '           Text
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -6174,12 +6174,12 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 ' '           Text
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 's'           Name
 '-'           Operator
@@ -6227,11 +6227,11 @@
 '['           Punctuation
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 's'           Name
 '/'           Operator
@@ -6250,11 +6250,11 @@
 ','           Punctuation
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -6273,12 +6273,12 @@
 '\n\t\t\t\t'  Text
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 ' '           Text
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 's'           Name
 '/'           Operator
@@ -6315,11 +6315,11 @@
 '['           Punctuation
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -6336,11 +6336,11 @@
 ','           Punctuation
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 's'           Name
 '-'           Operator
@@ -6361,12 +6361,12 @@
 '\n\t\t\t\t'  Text
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 ' '           Text
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -6385,12 +6385,12 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 ' '           Text
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -6412,12 +6412,12 @@
 '\n\t\t\t\t'  Text
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 ' '           Text
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -6452,11 +6452,11 @@
 '['           Punctuation
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -6473,11 +6473,11 @@
 ','           Punctuation
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 's'           Name
 '-'           Operator
@@ -6496,12 +6496,12 @@
 '\n\t\t\t\t'  Text
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 ' '           Text
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -6520,12 +6520,12 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 ' '           Text
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -6560,11 +6560,11 @@
 '['           Punctuation
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 's'           Name
 '-'           Operator
@@ -6583,12 +6583,12 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 ' '           Text
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -6608,12 +6608,12 @@
 '\n\t\t\t\t'  Text
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 ' '           Text
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -6648,11 +6648,11 @@
 '['           Punctuation
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -6669,11 +6669,11 @@
 ','           Punctuation
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 's'           Name
 '-'           Operator
@@ -6696,12 +6696,12 @@
 '\n\t\t\t\t'  Text
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 ' '           Text
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -6720,12 +6720,12 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 ' '           Text
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -6745,12 +6745,12 @@
 '\n\t\t\t\t'  Text
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 ' '           Text
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -6785,11 +6785,11 @@
 '['           Punctuation
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -6806,11 +6806,11 @@
 ','           Punctuation
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 's'           Name
 '-'           Operator
@@ -6833,12 +6833,12 @@
 '\n\t\t\t\t'  Text
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 ' '           Text
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -6857,12 +6857,12 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 ' '           Text
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -6880,12 +6880,12 @@
 '\n\t\t\t\t'  Text
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 ' '           Text
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -6923,7 +6923,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -6938,7 +6938,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 's'           Name
 '-'           Operator
@@ -6952,7 +6952,7 @@
 '['           Punctuation
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 'tl'          Name
 ','           Punctuation
@@ -6967,7 +6967,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 'tr'          Name
 ','           Punctuation
@@ -6997,11 +6997,11 @@
 '['           Punctuation
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -7018,11 +7018,11 @@
 ','           Punctuation
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 's'           Name
 '-'           Operator
@@ -7041,12 +7041,12 @@
 '\n\t\t\t\t'  Text
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 ' '           Text
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -7065,12 +7065,12 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 ' '           Text
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -7088,12 +7088,12 @@
 '\n\t\t\t\t'  Text
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 ' '           Text
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -7128,11 +7128,11 @@
 '['           Punctuation
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -7149,11 +7149,11 @@
 ','           Punctuation
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 's'           Name
 '-'           Operator
@@ -7172,12 +7172,12 @@
 '\n\t\t\t\t'  Text
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 ' '           Text
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -7196,12 +7196,12 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 ' '           Text
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -7221,12 +7221,12 @@
 '\n\t\t\t\t'  Text
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 ' '           Text
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -7261,11 +7261,11 @@
 '['           Punctuation
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -7282,11 +7282,11 @@
 ','           Punctuation
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 's'           Name
 '-'           Operator
@@ -7305,12 +7305,12 @@
 '\n\t\t\t\t'  Text
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 ' '           Text
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -7329,12 +7329,12 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 '('           Punctuation
 ' '           Text
 'new'         Keyword
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -7356,9 +7356,9 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Array'       Name.Class
+'Array'       Name.Class.Ref
 '['           Punctuation
-'Line'        Name.Class
+'Line'        Name.Class.Ref
 ']'           Punctuation
 '\n\t'        Text
 'end'         Keyword
@@ -7377,7 +7377,7 @@
 ' '           Text
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 '\n\t'        Text
 'var'         Keyword
 ' '           Text
@@ -7385,7 +7385,7 @@
 ' '           Text
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 '\n'          Text
 
 'end'         Keyword
@@ -7406,7 +7406,7 @@
 'dispc'       Name
 ':'           Punctuation
 ' '           Text
-'Char'        Name.Class
+'Char'        Name.Class.Ref
 ','           Punctuation
 ' '           Text
 'size'        Name
@@ -7415,13 +7415,13 @@
 'gap'         Name
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ','           Punctuation
 ' '           Text
 'hack'        Name
 ':'           Punctuation
 ' '           Text
-'Bool'        Name.Class
+'Bool'        Name.Class.Ref
 ')'           Punctuation
 '\n\t'        Text
 'do'          Keyword
@@ -7463,11 +7463,11 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Array'       Name.Class
+'Array'       Name.Class.Ref
 '['           Punctuation
-'Array'       Name.Class
+'Array'       Name.Class.Ref
 '['           Punctuation
-'Char'        Name.Class
+'Char'        Name.Class.Ref
 ']'           Punctuation
 ']'           Punctuation
 '\n\t\t'      Text
@@ -7494,9 +7494,9 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Array'       Name.Class
+'Array'       Name.Class.Ref
 '['           Punctuation
-'Char'        Name.Class
+'Char'        Name.Class.Ref
 ']'           Punctuation
 '.'           Punctuation
 'filled_with' Name
@@ -7851,7 +7851,7 @@
 ' '           Text
 ':'           Punctuation
 ' '           Text
-'P'           Name.Class
+'P'           Name.Class.Ref
 '\n\t'        Text
 'var'         Keyword
 ' '           Text
@@ -7859,7 +7859,7 @@
 ' '           Text
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 '\n\t'        Text
 'var'         Keyword
 ' '           Text
@@ -7867,7 +7867,7 @@
 ' '           Text
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 '\n\t'        Text
 'var'         Keyword
 ' '           Text
@@ -7875,7 +7875,7 @@
 ' '           Text
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 '\n'          Text
 
 'end'         Keyword
@@ -8505,7 +8505,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'OptionContext' Name.Class
+'OptionContext' Name.Class.Ref
 '\n'          Text
 
 'var'         Keyword
@@ -8516,7 +8516,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'OptionUserAndGroup' Name.Class
+'OptionUserAndGroup' Name.Class.Ref
 '.'           Punctuation
 'for_dropping_privileges' Name
 '\n'          Text
@@ -8727,7 +8727,7 @@
 ' '           Text
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ' '           Text
 'import'      Keyword
 ' '           Text
@@ -8758,13 +8758,13 @@
 ' '           Text
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ' '           Text
 ')'           Punctuation
 ' '           Text
 ':'           Punctuation
 ' '           Text
-'Float'       Name.Class
+'Float'       Name.Class.Ref
 ' '           Text
 '`{'          Text
 '\n\t\treturn atan2( recv, x );\n\t' Text
@@ -8797,7 +8797,7 @@
 'to_s'        Name
 ','           Punctuation
 ' '           Text
-'String'      Name.Class
+'String'      Name.Class.Ref
 '.'           Punctuation
 'to_cstring'  Name
 ' '           Text
@@ -8937,7 +8937,7 @@
 'fibonacci'   Name
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 '\n\t'        Text
 'do'          Keyword
 '\n\t\t'      Text
@@ -9098,7 +9098,7 @@
 '\n\t'        Text
 'super'       Keyword
 ' '           Text
-'HTMLPage'    Name.Class
+'HTMLPage'    Name.Class.Ref
 '\n\n\t'      Text
 'redef'       Keyword
 ' '           Text
@@ -10016,7 +10016,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'NitHomepage' Name.Class
+'NitHomepage' Name.Class.Ref
 '\n'          Text
 
 'page'        Name
@@ -10115,7 +10115,7 @@
 ' '           Text
 'nullable'    Keyword
 ' '           Text
-'ISNode'      Name.Class
+'ISNode'      Name.Class.Ref
 ' '           Text
 '='           Operator
 ' '           Text
@@ -10130,7 +10130,7 @@
 'val'         Name
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ')'           Punctuation
 '\n\t'        Text
 'do'          Keyword
@@ -10143,7 +10143,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'ISNode'      Name.Class
+'ISNode'      Name.Class.Ref
 '('           Punctuation
 'val'         Name
 ','           Punctuation
@@ -10166,7 +10166,7 @@
 ' '           Text
 'nullable'    Keyword
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 '\n\t'        Text
 'do'          Keyword
 '\n\t\t'      Text
@@ -10233,7 +10233,7 @@
 'sumall'      Name
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 '\n\t'        Text
 'do'          Keyword
 '\n\t\t'      Text
@@ -10318,7 +10318,7 @@
 'val'         Name
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 '\n\n\t'      Text
 '# The next node, if any.' Comment.Single
 '\n\t'        Text
@@ -10329,7 +10329,7 @@
 ' '           Text
 'nullable'    Keyword
 ' '           Text
-'ISNode'      Name.Class
+'ISNode'      Name.Class.Ref
 '\n\n\t'      Text
 '# Note: A free constructor "init(val: Int, next: nullable ISNode)" is' Comment.Single
 '\n\t'        Text
@@ -10347,7 +10347,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'IntStack'    Name.Class
+'IntStack'    Name.Class.Ref
 '\n'          Text
 
 'l'           Name
@@ -10610,7 +10610,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'SDLDisplay'  Name.Class
+'SDLDisplay'  Name.Class.Ref
 '('           Punctuation
 'window_width' Name
 ','           Punctuation
@@ -10627,7 +10627,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'SDLSystemWindowManagerInfo' Name.Class
+'SDLSystemWindowManagerInfo' Name.Class.Ref
 '\n'          Text
 
 'var'         Keyword
@@ -10693,7 +10693,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'EGLDisplay'  Name.Class
+'EGLDisplay'  Name.Class.Ref
 '('           Punctuation
 'x_display'   Name
 ')'           Punctuation
@@ -10804,7 +10804,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'EGLConfigChooser' Name.Class
+'EGLConfigChooser' Name.Class.Ref
 '\n'          Text
 
 '#config_chooser.surface_type_egl' Comment.Single
@@ -11267,7 +11267,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'GLProgram'   Name.Class
+'GLProgram'   Name.Class.Ref
 '\n'          Text
 
 'if'          Keyword
@@ -11319,7 +11319,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'GLVertexShader' Name.Class
+'GLVertexShader' Name.Class.Ref
 '\n'          Text
 
 'assert'      Keyword
@@ -11399,7 +11399,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'GLFragmentShader' Name.Class
+'GLFragmentShader' Name.Class.Ref
 '\n'          Text
 
 'assert'      Keyword
@@ -11567,7 +11567,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'VertexArray' Name.Class
+'VertexArray' Name.Class.Ref
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -11696,21 +11696,21 @@
 '('           Punctuation
 'new'         Keyword
 ' '           Text
-'EGLSurface'  Name.Class
+'EGLSurface'  Name.Class.Ref
 '.'           Punctuation
 'none'        Name
 ','           Punctuation
 ' '           Text
 'new'         Keyword
 ' '           Text
-'EGLSurface'  Name.Class
+'EGLSurface'  Name.Class.Ref
 '.'           Punctuation
 'none'        Name
 ','           Punctuation
 ' '           Text
 'new'         Keyword
 ' '           Text
-'EGLContext'  Name.Class
+'EGLContext'  Name.Class.Ref
 '.'           Punctuation
 'none'        Name
 ')'           Punctuation
@@ -11889,14 +11889,14 @@
 'a'           Name
 ':'           Punctuation
 ' '           Text
-'Array'       Name.Class
+'Array'       Name.Class.Ref
 '['           Punctuation
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ']'           Punctuation
 ')'           Punctuation
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 '\n'          Text
 
 'do'          Keyword
@@ -11952,14 +11952,14 @@
 'a'           Name
 ':'           Punctuation
 ' '           Text
-'Array'       Name.Class
+'Array'       Name.Class.Ref
 '['           Punctuation
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ']'           Punctuation
 ')'           Punctuation
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 '\n'          Text
 
 'do'          Keyword
@@ -12156,7 +12156,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Socket'      Name.Class
+'Socket'      Name.Class.Ref
 '.'           Punctuation
 'client'      Name
 '('           Punctuation
@@ -12360,7 +12360,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Socket'      Name.Class
+'Socket'      Name.Class.Ref
 '.'           Punctuation
 'server'      Name
 '('           Punctuation
@@ -12398,9 +12398,9 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Array'       Name.Class
+'Array'       Name.Class.Ref
 '['           Punctuation
-'Socket'      Name.Class
+'Socket'      Name.Class.Ref
 ']'           Punctuation
 '\n'          Text
 
@@ -12423,7 +12423,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'SocketObserver' Name.Class
+'SocketObserver' Name.Class.Ref
 '('           Punctuation
 'true'        Name
 ','           Punctuation
@@ -12642,7 +12642,7 @@
 '\n\t'        Text
 'super'       Keyword
 ' '           Text
-'Template'    Name.Class
+'Template'    Name.Class.Ref
 '\n\n\t'      Text
 '# Short list of composers' Comment.Single
 '\n\t'        Text
@@ -12654,9 +12654,9 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Array'       Name.Class
+'Array'       Name.Class.Ref
 '['           Punctuation
-'TmplComposer' Name.Class
+'TmplComposer' Name.Class.Ref
 ']'           Punctuation
 '\n\n\t'      Text
 '# Detailled list of composers' Comment.Single
@@ -12669,9 +12669,9 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'Array'       Name.Class
+'Array'       Name.Class.Ref
 '['           Punctuation
-'TmplComposerDetail' Name.Class
+'TmplComposerDetail' Name.Class.Ref
 ']'           Punctuation
 '\n\n\t'      Text
 '# Add a composer in both lists' Comment.Single
@@ -12686,7 +12686,7 @@
 'lastname'    Name
 ':'           Punctuation
 ' '           Text
-'String'      Name.Class
+'String'      Name.Class.Ref
 ','           Punctuation
 ' '           Text
 'birth'       Name
@@ -12695,7 +12695,7 @@
 'death'       Name
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ')'           Punctuation
 '\n\t'        Text
 'do'          Keyword
@@ -12706,7 +12706,7 @@
 '('           Punctuation
 'new'         Keyword
 ' '           Text
-'TmplComposer' Name.Class
+'TmplComposer' Name.Class.Ref
 '('           Punctuation
 'lastname'    Name
 ')'           Punctuation
@@ -12718,7 +12718,7 @@
 '('           Punctuation
 'new'         Keyword
 ' '           Text
-'TmplComposerDetail' Name.Class
+'TmplComposerDetail' Name.Class.Ref
 '('           Punctuation
 'firstname'   Name
 ','           Punctuation
@@ -12780,7 +12780,7 @@
 '\n\t'        Text
 'super'       Keyword
 ' '           Text
-'Template'    Name.Class
+'Template'    Name.Class.Ref
 '\n\n\t'      Text
 '# Short name' Comment.Single
 '\n\t'        Text
@@ -12789,14 +12789,14 @@
 'name'        Name
 ':'           Punctuation
 ' '           Text
-'String'      Name.Class
+'String'      Name.Class.Ref
 '\n\n\t'      Text
 'init'        Keyword
 '('           Punctuation
 'name'        Name
 ':'           Punctuation
 ' '           Text
-'String'      Name.Class
+'String'      Name.Class.Ref
 ')'           Punctuation
 ' '           Text
 'do'          Keyword
@@ -12840,35 +12840,35 @@
 '\n\t'        Text
 'super'       Keyword
 ' '           Text
-'Template'    Name.Class
+'Template'    Name.Class.Ref
 '\n\n\t'      Text
 'var'         Keyword
 ' '           Text
 'firstname'   Name
 ':'           Punctuation
 ' '           Text
-'String'      Name.Class
+'String'      Name.Class.Ref
 '\n\t'        Text
 'var'         Keyword
 ' '           Text
 'lastname'    Name
 ':'           Punctuation
 ' '           Text
-'String'      Name.Class
+'String'      Name.Class.Ref
 '\n\t'        Text
 'var'         Keyword
 ' '           Text
 'birth'       Name
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 '\n\t'        Text
 'var'         Keyword
 ' '           Text
 'death'       Name
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 '\n\n\t'      Text
 'init'        Keyword
 '('           Punctuation
@@ -12878,7 +12878,7 @@
 'lastname'    Name
 ':'           Punctuation
 ' '           Text
-'String'      Name.Class
+'String'      Name.Class.Ref
 ','           Punctuation
 ' '           Text
 'birth'       Name
@@ -12887,7 +12887,7 @@
 'death'       Name
 ':'           Punctuation
 ' '           Text
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ')'           Punctuation
 ' '           Text
 'do'          Keyword
@@ -12972,7 +12972,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'TmplComposers' Name.Class
+'TmplComposers' Name.Class.Ref
 '\n'          Text
 
 'f'           Name
@@ -13112,7 +13112,7 @@
 ' '           Text
 'new'         Keyword
 ' '           Text
-'WebSocket'   Name.Class
+'WebSocket'   Name.Class.Ref
 '('           Punctuation
 '8088'        Literal.Number.Integer
 ','           Punctuation
@@ -13126,7 +13126,7 @@
 'msg'         Name
 ':'           Punctuation
 ' '           Text
-'String'      Name.Class
+'String'      Name.Class.Ref
 '\n\n'        Text
 
 'if'          Keyword

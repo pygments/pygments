@@ -27,7 +27,7 @@ Variable definitions and references, also as mixin parameters.
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'mixin'       Name.Class
+'mixin'       Name.Class.Ref
 '('           Operator
 '@a'          Name.Variable
 ':'           Punctuation
@@ -55,7 +55,7 @@ Variable definitions and references, also as mixin parameters.
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'box'         Name.Class
+'box'         Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace

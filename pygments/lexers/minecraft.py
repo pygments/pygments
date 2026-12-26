@@ -129,6 +129,10 @@ class MCFunctionLexer(RegexLexer):
             # The start of a command (either beginning of line OR after the run keyword)
             #  We don't encode a list of keywords since mods, plugins, or even pre-processors
             #  may add new commands, so we have a 'close-enough' regex which catches them.
+            (r"^(\s*)(function)(\s+)(#?[a-z_][a-z0-9_./:-]*)",
+             bygroups(Whitespace, Name.Builtin, Whitespace, Name.Function.Call)),
+            (r"(?<=run)(\s+)(function)(\s+)(#?[a-z_][a-z0-9_./:-]*)",
+             bygroups(Whitespace, Name.Builtin, Whitespace, Name.Function.Call)),
             (r"^(\s*)([a-z_]+)", bygroups(Whitespace, Name.Builtin)),
             (r"(?<=run)\s+[a-z_]+", Name.Builtin),
 
@@ -143,13 +147,13 @@ class MCFunctionLexer(RegexLexer):
 
         "resource-name": [
             # resource names have to be lowercase
-            (r"#?[a-z_][a-z_.-]*:[a-z0-9_./-]+", Name.Function),
+            (r"#?[a-z_][a-z_.-]*:[a-z0-9_./-]+", Name.Entity),
             # similar to above except optional `:``
             #  a `/` must be present "somewhere"
             # only at the start of a word, so that a long word without a
             # `/` is not scanned again from each of its characters
             (r"(?<![a-z0-9_.\-])#?[a-z0-9_\.\-]+/[a-z0-9_\.\-/]+",
-             Name.Function),
+             Name.Entity),
         ],
 
         "whitespace": [

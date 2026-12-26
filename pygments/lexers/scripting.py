@@ -1051,12 +1051,15 @@ class AppleScriptLexer(RegexLexer):
              bygroups(Keyword, Name.Builtin)),
             (r'-|\*|\+|&|≠|>=?|<=?|=|≥|≤|/|÷|\^', Operator),
             (r"\b({})\b".format('|'.join(Operators)), Operator.Word),
-            (r'^(\s*(?:on|end)\s+)'
+            (r'^(\s*on\s+)'
              r'({})'.format('|'.join(StudioEvents[::-1])),
              bygroups(Keyword, Name.Function)),
+            (r'^(\s*end\s+)'
+             r'({})'.format('|'.join(StudioEvents[::-1])),
+             bygroups(Keyword, Name)),
             (r'^(\s*)(in|on|script|to)(\s+)', bygroups(Text, Keyword, Text)),
             (r'\b(as )({})\b'.format('|'.join(Classes)),
-             bygroups(Keyword, Name.Class)),
+             bygroups(Keyword, Keyword.Type)),
             (r'\b({})\b'.format('|'.join(Literals)), Name.Constant),
             (r'\b({})\b'.format('|'.join(Commands)), Name.Builtin),
             (r'\b({})\b'.format('|'.join(Control)), Keyword),

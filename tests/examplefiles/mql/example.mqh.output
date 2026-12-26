@@ -648,7 +648,7 @@
 '      '      Text.Whitespace
 'if'          Keyword
 '('           Punctuation
-'FileWriteLong' Name.Function
+'FileWriteLong' Keyword.Type
 '('           Punctuation
 'file_handle' Name
 ','           Punctuation
@@ -673,7 +673,7 @@
 '         '   Text.Whitespace
 'if'          Keyword
 '('           Punctuation
-'FileWriteInteger' Name.Function
+'FileWriteInteger' Keyword.Type
 '('           Punctuation
 'file_handle' Name
 ','           Punctuation
@@ -766,7 +766,7 @@
 '      '      Text.Whitespace
 'if'          Keyword
 '('           Punctuation
-'FileReadLong' Name.Function
+'FileReadLong' Keyword.Type
 '('           Punctuation
 'file_handle' Name
 ')'           Punctuation
@@ -786,7 +786,7 @@
 '         '   Text.Whitespace
 'if'          Keyword
 '('           Punctuation
-'FileReadInteger' Name.Function
+'FileReadInteger' Keyword.Type
 '('           Punctuation
 'file_handle' Name
 ','           Punctuation

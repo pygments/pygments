@@ -16,7 +16,7 @@
 'main'        Text
 '\n'          Text.Whitespace
 
-'main:'       Name.Function
+'main:'       Name.Label
 '\n    '      Text.Whitespace
 '# Register assignments' Comment
 '\n    '      Text.Whitespace
@@ -156,7 +156,7 @@
 '# Typical function operation is:' Comment
 '\n\n'        Text.Whitespace
 
-'fun:'        Name.Function
+'fun:'        Name.Label
 '    '        Text.Whitespace
 '# This function overwrites $s0 and $s1' Comment
 '\n    '      Text.Whitespace
@@ -305,21 +305,21 @@
 '.data'       Name.Entity
 '\n'          Text.Whitespace
 
-'x:'          Name.Function
+'x:'          Name.Label
 '  '          Text.Whitespace
 '.word'       Name.Entity
 ' '           Text.Whitespace
 '5'           Keyword.Constant
 '\n'          Text.Whitespace
 
-'y:'          Name.Function
+'y:'          Name.Label
 '  '          Text.Whitespace
 '.word'       Name.Entity
 ' '           Text.Whitespace
 '0'           Keyword.Constant
 '\n'          Text.Whitespace
 
-'msg1:'       Name.Function
+'msg1:'       Name.Label
 '   '         Text.Whitespace
 '.asciiz'     Name.Entity
 ' '           Text.Whitespace
@@ -328,7 +328,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'lf:'         Name.Function
+'lf:'         Name.Label
 '     '       Text.Whitespace
 '.asciiz'     Name.Entity
 ' '           Text.Whitespace

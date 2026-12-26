@@ -65,7 +65,7 @@ class RebolLexer(RegexLexer):
             r'seventh|eighth|ninth|tenth|last|path|find|select|make|to|copy\*|'
             r'insert|remove|change|poke|clear|trim|sort|min|max|abs|cp|'
             r'copy)$', word):
-            yield match.start(), Name.Function, word
+            yield match.start(), Name.Builtin, word
         elif re.match(
             r'(error|source|input|license|help|install|echo|Usage|with|func|'
             r'throw-on-error|function|does|has|context|probe|\?\?|as-pair|'
@@ -271,7 +271,7 @@ class RedLexer(RegexLexer):
                       r'length\?|next|pick|poke|remove|reverse|select|sort|skip|swap|tail|tail\?|'
                       r'take|trim|create|close|delete|modify|open|open\?|query|read|rename|'
                       r'update|write)$', word):
-            yield match.start(), Name.Function, word
+            yield match.start(), Name.Builtin, word
         elif re.match(r'(yes|on|no|off|true|false|tab|cr|lf|newline|escape|slash|sp|space|null|'
                       r'none|crlf|dot|null-byte)$', word):
             yield match.start(), Name.Builtin.Pseudo, word

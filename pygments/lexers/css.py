@@ -198,8 +198,8 @@ class CssLexer(RegexLexer):
             (r'/\*[\s\S]*?\*/', Comment),
             (r'\{', Punctuation, 'content'),
             (r'(:{1,2})([\w-]+)', bygroups(Punctuation, Name.Decorator)),
-            (r'(\.)([\w-]+)', bygroups(Punctuation, Name.Class)),
-            (r'(#)([\w-]+)', bygroups(Punctuation, Name.Namespace)),
+            (r'(\.)([\w-]+)', bygroups(Punctuation, Name.Class.Ref)),
+            (r'(#)([\w-]+)', bygroups(Punctuation, Name.Attribute)),
             # at-rules whose block holds declarations, like a rule does
             (r'(@)(font-face|property|counter-style|font-palette-values|'
              r'position-try|view-transition)\b',
@@ -400,9 +400,9 @@ common_sass_tokens = {
     'selector': [
         (r'[ \t]+', Whitespace),
         (r':', Name.Decorator, 'pseudo-class'),
-        (r'\.', Name.Class, 'class'),
+        (r'\.', Punctuation, 'class'),
         (r'#\{', String.Interpol, 'interpolation'),
-        (r'#', Name.Namespace, 'id'),
+        (r'#', Punctuation, 'id'),
         (r'[\w-]+', Name.Tag),
         (r'\$[\w-]+', Name.Variable),
         (r'&', Keyword),
@@ -436,13 +436,13 @@ common_sass_tokens = {
     ],
 
     'class': [
-        (r'[\w-]+', Name.Class),
+        (r'[\w-]+', Name.Class.Ref),
         (r'#\{', String.Interpol, 'interpolation'),
         default('#pop'),
     ],
 
     'id': [
-        (r'[\w-]+', Name.Namespace),
+        (r'[\w-]+', Name.Attribute),
         (r'#\{', String.Interpol, 'interpolation'),
         default('#pop'),
     ],
@@ -720,7 +720,8 @@ class LessCssLexer(CssLexer):
             (r'\s+', Whitespace),
             (r'//.*\n', Comment.Single),
             (r'/\*[\s\S]*?\*/', Comment.Multiline),
-            (r'([.#])([\w-]+)', bygroups(Punctuation, Name.Class)),
+            (r'(\.)([\w-]+)', bygroups(Punctuation, Name.Class.Ref)),
+            (r'(#)([\w-]+)', bygroups(Punctuation, Name.Attribute)),
             (r'\(', Punctuation, 'function-start'),
             (r'!important', Comment.Preproc),
             (r'[&>:+~]', Operator),
@@ -747,7 +748,7 @@ class LessCssLexer(CssLexer):
             (r'/\*[\s\S]*?\*/', Comment.Multiline),
             (r'@@?[\w-]+', Name.Variable),
             # `&:extend(.a all)`
-            (r'(\.)([a-zA-Z_-][\w-]*)', bygroups(Punctuation, Name.Class)),
+            (r'(\.)([a-zA-Z_-][\w-]*)', bygroups(Punctuation, Name.Class.Ref)),
             # separates the arguments of a mixin call, which can be named
             (r'[;:]', Punctuation),
             inherit,

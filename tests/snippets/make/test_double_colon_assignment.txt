@@ -26,7 +26,7 @@ target:: prereq
 ')'           Keyword
 '\n'          Text.Whitespace
 
-'target'      Name.Function
+'target'      Name.Label
 '::'          Operator
 ' '           Text.Whitespace
 'prereq'      Name

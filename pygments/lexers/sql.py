@@ -792,7 +792,7 @@ class MySqlLexer(RegexLexer):
             (words(_mysql_builtins.MYSQL_KEYWORDS, prefix=r'\b', suffix=r'\b'),
              Keyword),
             (words(_mysql_builtins.MYSQL_FUNCTIONS, prefix=r'\b', suffix=r'\b(\s*)(\()'),
-             bygroups(Name.Function, Whitespace, Punctuation)),
+             bygroups(Name.Builtin, Whitespace, Punctuation)),
 
             # Schema object names
             #
@@ -973,7 +973,7 @@ class GoogleSqlLexer(RegexLexer):
             (words(_googlesql_builtins.types, prefix=r'\b', suffix=r'\b'), Keyword.Type),
             (words(_googlesql_builtins.keywords, prefix=r'\b', suffix=r'\b'), Keyword),
             (words(_googlesql_builtins.functionnames, prefix=r'\b', suffix=r'\b(\s*)(\()'),
-             bygroups(Name.Function, Whitespace, Punctuation)),
+             bygroups(Name.Builtin, Whitespace, Punctuation)),
             (words(_googlesql_builtins.operators, prefix=r'\b', suffix=r'\b'), Operator),
 
             # Schema object names

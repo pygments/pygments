@@ -82,7 +82,7 @@ class BlueprintLexer(RegexLexer):
              Keyword),
             # Translated strings
             (r"(C?_)(\s*)(\()",
-             bygroups(Name.Function.Builtin, Whitespace, Punctuation),
+             bygroups(Name.Builtin, Whitespace, Punctuation),
              "paren-content"),
             # Cast expressions
             (r"(as)(\s*)(<)", bygroups(Keyword, Whitespace, Punctuation), "typeof"),

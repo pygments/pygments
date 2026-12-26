@@ -750,7 +750,7 @@
 ' '           Text
 '+'           Operator
 ' '           Text
-'length?'     Name.Function
+'length?'     Name.Builtin
 ' '           Text
 'line'        Name.Variable
 '\n'          Text
@@ -793,7 +793,7 @@
 '\n    '      Text
 'list:'       Generic.Subheading
 ' '           Text
-'copy'        Name.Function
+'copy'        Name.Builtin
 ' '           Text
 '['           Generic.Strong
 '0'           Literal.Number
@@ -971,7 +971,7 @@
 '\n    '      Text
 'buffer:'     Generic.Subheading
 ' '           Text
-'make'        Name.Function
+'make'        Name.Builtin
 ' '           Text
 'string!'     Keyword.Type
 ' '           Text
@@ -1088,7 +1088,7 @@
 '\n        \n        ' Text
 'unless'      Name.Builtin
 ' '           Text
-'tail?'       Name.Function
+'tail?'       Name.Builtin
 ' '           Text
 'code'        Name.Variable
 ' '           Text
@@ -1117,11 +1117,11 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'length?'     Name.Function
+'length?'     Name.Builtin
 ' '           Text
 'result:'     Generic.Subheading
 ' '           Text
-'mold'        Name.Function
+'mold'        Name.Builtin
 '/part'       Name.Attribute
 ' '           Text
 ':result'     Generic.Subheading
@@ -1133,15 +1133,15 @@
 ';-- optimized for width = 72\n' Comment
 
 '                    ' Text
-'clear'       Name.Function
+'clear'       Name.Builtin
 ' '           Text
-'back'        Name.Function
+'back'        Name.Builtin
 ' '           Text
-'tail'        Name.Function
+'tail'        Name.Builtin
 ' '           Text
 'result'      Name.Variable
 '\n                    ' Text
-'append'      Name.Function
+'append'      Name.Builtin
 ' '           Text
 'result'      Name.Variable
 ' '           Text
@@ -1165,7 +1165,7 @@
 '\n        '  Text
 ']'           Generic.Strong
 '\n        '  Text
-'clear'       Name.Function
+'clear'       Name.Builtin
 ' '           Text
 'buffer'      Name.Variable
 '\n    '      Text
@@ -1180,7 +1180,7 @@
 '\n        '  Text
 'unless'      Name.Builtin
 ' '           Text
-'tail?'       Name.Function
+'tail?'       Name.Builtin
 ' '           Text
 'line:'       Generic.Subheading
 ' '           Text
@@ -1190,7 +1190,7 @@
 ' '           Text
 '['           Generic.Strong
 '\n            ' Text
-'append'      Name.Function
+'append'      Name.Builtin
 ' '           Text
 'buffer'      Name.Variable
 ' '           Text
@@ -1208,11 +1208,11 @@
 ' '           Text
 '['           Generic.Strong
 '\n                ' Text
-'remove'      Name.Function
+'remove'      Name.Builtin
 ' '           Text
-'skip'        Name.Function
+'skip'        Name.Builtin
 ' '           Text
-'tail'        Name.Function
+'tail'        Name.Builtin
 ' '           Text
 'buffer'      Name.Variable
 ' '           Text
@@ -1224,7 +1224,7 @@
 ']'           Generic.Strong
 '['           Generic.Strong
 '\n                ' Text
-'append'      Name.Function
+'append'      Name.Builtin
 ' '           Text
 'buffer'      Name.Variable
 ' '           Text
@@ -1374,7 +1374,7 @@
 '\n        '  Text
 'do'          Name.Exception
 ' '           Text
-'skip'        Name.Function
+'skip'        Name.Builtin
 ' '           Text
 'script'      Name.Variable
 ' '           Text

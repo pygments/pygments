@@ -22,7 +22,7 @@ limit = min(10, 20)
 '  '          Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'file'        Name.Function
+'file'        Name.Builtin
 '('           Punctuation
 '"path.txt"'  Literal.String.Double
 ')'           Punctuation
@@ -45,9 +45,9 @@ limit = min(10, 20)
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'jsonencode'  Name.Function
+'jsonencode'  Name.Builtin
 '('           Punctuation
-'element'     Name.Function
+'element'     Name.Builtin
 '('           Punctuation
 '"value"'     Literal.String.Double
 ')'           Punctuation

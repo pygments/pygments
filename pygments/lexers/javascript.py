@@ -276,7 +276,7 @@ class KalLexer(RegexLexer):
             (r'\b(and|or|isnt|is|not|but|bitwise|mod|\^|xor|exists|'
              r'doesnt\s+exist)\b', Operator.Word),
             (r'(\([^()]+\))?(\s*)(>)',
-                bygroups(Name.Function, Whitespace, Punctuation)),
+                bygroups(using(this), Whitespace, Punctuation)),
             (r'[{(]', Punctuation),
             (r'\[', Punctuation, 'listcomprehension'),
             (r'[})\].,]', Punctuation),
@@ -399,8 +399,9 @@ class LiveScriptLexer(RegexLexer):
             include('commentsandwhitespace'),
             # the length of what precedes a backcall is bounded, since the rule
             # is tried at each position of a line
-            (r'(?:\([^()]+\))?[ ]*[~-]{1,2}>|'
-             r'(?:\(?[^()\n]{1,200}\)?)?[ ]*<[~-]{1,2}', Name.Function),
+            (r'((?:\([^()]+\))?[ ]*)([~-]{1,2}>)|'
+             r'((?:\(?[^()\n]{1,200}\)?)?[ ]*)(<[~-]{1,2})',
+             bygroups(using(this), Operator, using(this), Operator)),
             (r'\+\+|&&|(?<![.$])\b(?:and|x?or|is|isnt|not)\b|\?|:|=|'
              r'\|\||\\(?=\n)|(<<|>>>?|==?|!=?|'
              r'~(?!~?>)|-(?!\-?>)|<(?!\[)|(?<!\])>|'
@@ -1131,7 +1132,8 @@ class CoffeeScriptLexer(RegexLexer):
             include('commentsandwhitespace'),
             (r'\A(?=[\s/])', Text, 'slashstartsregex'),
             (_operator_re, Operator, 'slashstartsregex'),
-            (r'(?:\([^()]*\))?\s*[=-]>', Name.Function, 'slashstartsregex'),
+            (r'(\([^()]*\))?(\s*)([=-]>)',
+             bygroups(using(this), Whitespace, Operator), 'slashstartsregex'),
             (r'[{(\[;,]', Punctuation, 'slashstartsregex'),
             (r'[})\].]', Punctuation),
             (r'(?<![.$])(for|own|in|of|while|until|'
@@ -1225,7 +1227,7 @@ class MaskLexer(RegexLexer):
             (r'"', String, 'string-double'),
             (r'[\w-]+', Name.Tag, 'node'),
             (r'[^.#;{>\s]+', Name.Class, 'node'),
-            (r'#[\w-]+', Name.Function, 'node'),
+            (r'#[\w-]+', Name.Attribute, 'node'),
             (r'\.[\w-]+', Name.Variable.Class, 'node')
         ],
         'string-base': [
@@ -1262,7 +1264,7 @@ class MaskLexer(RegexLexer):
         'node': [
             (r'\s+', Whitespace),
             (r'\.', Name.Variable.Class, 'node-class'),
-            (r'#', Name.Function, 'node-id'),
+            (r'#', Punctuation, 'node-id'),
             (r'(style)([ \t]*)(=)',
                 bygroups(Name.Attribute, Whitespace, Operator),
                 'node-attr-style-value'),
@@ -1278,7 +1280,7 @@ class MaskLexer(RegexLexer):
             default('#pop')
         ],
         'node-id': [
-            (r'[\w-]+', Name.Function),
+            (r'[\w-]+', Name.Attribute),
             (r'~\[', String.Interpol, 'interpolation'),
             default('#pop')
         ],
@@ -1348,7 +1350,7 @@ class EarlGreyLexer(RegexLexer):
                 'as', 'of', 'is'),
                 prefix=r'(?<=\s|\[)', suffix=r'(?![\w$\-])'),
              Operator.Word),
-            (r'[*@]?->', Name.Function),
+            (r'[*@]?->', Operator),
             # the bound keeps the attempt at a long run of operator
             # characters from scanning all of it again at each of them
             (r'[+\-*/~^<>%&|?!@#.]{0,3}=', Operator.Word),
@@ -1364,7 +1366,7 @@ class EarlGreyLexer(RegexLexer):
                 (?=.*%)
                 (?:()([a-zA-Z$_](?:[\w$\-]*[\w$])?)|
                    (?<=[\s{\[(])(\.)([a-zA-Z$_](?:[\w$\-]*[\w$])?))''',
-             bygroups(Punctuation, Name.Tag, Punctuation, Name.Class.Start), 'dbs'),
+             bygroups(Punctuation, Name.Tag, Punctuation, Name.Class.Ref.Start), 'dbs'),
             (r'[rR]?`', String.Backtick, 'bt'),
             (r'[rR]?```', String.Backtick, 'tbt'),
             (r'(?<=[\s\[{(,;])\.([a-zA-Z$_](?:[\w$\-]*[\w$])?)'
@@ -1380,7 +1382,7 @@ class EarlGreyLexer(RegexLexer):
         ],
         'dbs': [
             (r'(\.)([a-zA-Z$_](?:[\w$\-]*[\w$])?)(?=[.\[\s])',
-             bygroups(Punctuation, Name.Class.DBS)),
+             bygroups(Punctuation, Name.Class.Ref.DBS)),
             (r'(\[)([\^#][a-zA-Z$_](?:[\w$\-]*[\w$])?)(\])',
              bygroups(Punctuation, Name.Entity.DBS, Punctuation)),
             (r'\s+', Whitespace),
@@ -1436,7 +1438,7 @@ class EarlGreyLexer(RegexLexer):
                 (?<=[\w$\]})])(\.)
                 ([a-zA-Z$_](?:[\w$-]*[\w$])?)
                 (?=\s+with\s)''',
-             bygroups(Punctuation, Name.Function)),
+             bygroups(Punctuation, Name.Function.Call)),
             (r'''(?x)
                 (?<!\s)(\.)
                 ([a-zA-Z$_](?:[\w$-]*[\w$])?)
@@ -1446,7 +1448,7 @@ class EarlGreyLexer(RegexLexer):
                 (?<=[\w$\]})])(\.)
                 ([a-zA-Z$_](?:[\w$-]*[\w$])?)
                 (?=[\[{(:])''',
-             bygroups(Punctuation, Name.Function)),
+             bygroups(Punctuation, Name.Function.Call)),
         ],
         'keywords': [
             (words((

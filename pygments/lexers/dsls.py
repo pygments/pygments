@@ -486,7 +486,7 @@ class RslLexer(RegexLexer):
             (r'\{!.*?!\}', Comment),
             (r'/\*.*?\*/', Comment),
             (r'^([ \t]*)([\w]+)([ \t]*)(:[^:])', bygroups(Whitespace,
-                Name.Function, Whitespace, Name.Function)),
+                Name.Function, Whitespace, Text)),
             (r'(^[ \t]*)([\w]+)([ \t]*)(\([\w\s,]*\))([ \t]*)(is|as)',
              bygroups(Whitespace, Name.Function, Whitespace, Text,
                  Whitespace, Keyword)),

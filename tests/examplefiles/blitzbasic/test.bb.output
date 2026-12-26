@@ -175,7 +175,7 @@
 ' '           Text.Whitespace
 'bb'          Name.Variable
 '.'           Punctuation
-'TBlarf'      Name.Class
+'TBlarf'      Name.Class.Ref
 ' '           Text.Whitespace
 ','           Punctuation
 ' '           Text.Whitespace
@@ -188,7 +188,7 @@
 'be'          Name.Variable
 '.'           Punctuation
 ' '           Text.Whitespace
-'TFooBar'     Name.Class
+'TFooBar'     Name.Class.Ref
 ','           Punctuation
 'ff'          Name.Variable
 ' '           Text.Whitespace
@@ -263,7 +263,7 @@
 ' '           Text.Whitespace
 'myinst'      Name.Variable
 '.'           Punctuation
-'MyClass'     Name.Class
+'MyClass'     Name.Class.Ref
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
@@ -286,13 +286,13 @@
 ' '           Text.Whitespace
 'm_foo'       Name.Variable
 '.'           Punctuation
-'MyClass'     Name.Class
+'MyClass'     Name.Class.Ref
 '\n\t'        Text.Whitespace
 'Field'       Keyword.Declaration
 ' '           Text.Whitespace
 'm_bar'       Name.Variable
 '.'           Punctuation
-'MyClass'     Name.Class
+'MyClass'     Name.Class.Ref
 '\n\t\n'      Text.Whitespace
 
 ';\tabc\n'    Comment.Single
@@ -310,7 +310,7 @@
 '('           Punctuation
 'self'        Name.Variable
 '.'           Punctuation
-'MyClass'     Name.Class
+'MyClass'     Name.Class.Ref
 ')'           Punctuation
 ' '           Text.Whitespace
 '; foobar\n'  Comment.Single
@@ -365,7 +365,7 @@
 '('           Punctuation
 'self'        Name.Variable
 '.'           Punctuation
-'MyClass'     Name.Class
+'MyClass'     Name.Class.Ref
 ')'           Punctuation
 '\n\t'        Text.Whitespace
 'Print'       Name.Function.Call

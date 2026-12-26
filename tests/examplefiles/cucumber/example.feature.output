@@ -1,142 +1,142 @@
 '# First comment' Comment
-'\n'          Name.Function
+'\n'          Text
 
 'Feature'     Keyword
 ':'           Keyword
-' My amazing feature' Name.Function
-'\n'          Name.Function
+' My amazing feature' Generic.Heading
+'\n'          Text
 
-' '           Name.Function
-' '           Name.Function
-'F'           Name.Function
-'e'           Name.Function
-'a'           Name.Function
-'t'           Name.Function
-'u'           Name.Function
-'r'           Name.Function
-'e'           Name.Function
-' '           Name.Function
-'d'           Name.Function
-'e'           Name.Function
-'s'           Name.Function
-'c'           Name.Function
-'r'           Name.Function
-'i'           Name.Function
-'p'           Name.Function
-'t'           Name.Function
-'i'           Name.Function
-'o'           Name.Function
-'n'           Name.Function
-' '           Name.Function
-'l'           Name.Function
-'i'           Name.Function
-'n'           Name.Function
-'e'           Name.Function
-' '           Name.Function
-'1'           Name.Function
-'\n'          Name.Function
+' '           Text
+' '           Text
+'F'           Text
+'e'           Text
+'a'           Text
+'t'           Text
+'u'           Text
+'r'           Text
+'e'           Text
+' '           Text
+'d'           Text
+'e'           Text
+'s'           Text
+'c'           Text
+'r'           Text
+'i'           Text
+'p'           Text
+'t'           Text
+'i'           Text
+'o'           Text
+'n'           Text
+' '           Text
+'l'           Text
+'i'           Text
+'n'           Text
+'e'           Text
+' '           Text
+'1'           Text
+'\n'          Text
 
-' '           Name.Function
-' '           Name.Function
-'F'           Name.Function
-'e'           Name.Function
-'a'           Name.Function
-'t'           Name.Function
-'u'           Name.Function
-'r'           Name.Function
-'e'           Name.Function
-' '           Name.Function
-'d'           Name.Function
-'e'           Name.Function
-'s'           Name.Function
-'c'           Name.Function
-'r'           Name.Function
-'i'           Name.Function
-'p'           Name.Function
-'t'           Name.Function
-'i'           Name.Function
-'o'           Name.Function
-'n'           Name.Function
-' '           Name.Function
-'l'           Name.Function
-'i'           Name.Function
-'n'           Name.Function
-'e'           Name.Function
-' '           Name.Function
-'2'           Name.Function
-'\n'          Name.Function
+' '           Text
+' '           Text
+'F'           Text
+'e'           Text
+'a'           Text
+'t'           Text
+'u'           Text
+'r'           Text
+'e'           Text
+' '           Text
+'d'           Text
+'e'           Text
+'s'           Text
+'c'           Text
+'r'           Text
+'i'           Text
+'p'           Text
+'t'           Text
+'i'           Text
+'o'           Text
+'n'           Text
+' '           Text
+'l'           Text
+'i'           Text
+'n'           Text
+'e'           Text
+' '           Text
+'2'           Text
+'\n'          Text
 
-'\n'          Name.Function
+'\n'          Text
 
 '#comment'    Comment
-'\n'          Name.Function
+'\n'          Text
 
 'Scenario Outline' Keyword
 ':'           Keyword
-' My detailed scenario #string' Name.Function
-'\n'          Name.Function
+' My detailed scenario #string' Generic.Subheading
+'\n'          Text
 
 '  Given '    Keyword
-'T'           Name.Function
-'h'           Name.Function
-'a'           Name.Function
-'t'           Name.Function
-' '           Name.Function
+'T'           Text
+'h'           Text
+'a'           Text
+'t'           Text
+' '           Text
 '<x>'         Name.Variable
-' '           Name.Function
-'i'           Name.Function
-'s'           Name.Function
-' '           Name.Function
-'s'           Name.Function
-'e'           Name.Function
-'t'           Name.Function
-'\n'          Name.Function
+' '           Text
+'i'           Text
+'s'           Text
+' '           Text
+'s'           Text
+'e'           Text
+'t'           Text
+'\n'          Text
 
-'  '          Name.Function
+'  '          Text
 'When '       Keyword
-'W'           Name.Function
-'h'           Name.Function
-'e'           Name.Function
-'n'           Name.Function
-' '           Name.Function
-'I'           Name.Function
-' '           Name.Function
+'W'           Text
+'h'           Text
+'e'           Text
+'n'           Text
+' '           Text
+'I'           Text
+' '           Text
 '<subtract>'  Name.Variable
 ''            Keyword
-'\n'          Name.Function
+'\n'          Text
 
-'  '          Name.Function
+'  '          Text
 'Then '       Keyword
-'I'           Name.Function
-' '           Name.Function
-'s'           Name.Function
-'h'           Name.Function
-'o'           Name.Function
-'u'           Name.Function
-'l'           Name.Function
-'d'           Name.Function
-' '           Name.Function
-'g'           Name.Function
-'e'           Name.Function
-'t'           Name.Function
-' '           Name.Function
-'t'           Name.Function
-'h'           Name.Function
-'e'           Name.Function
-' '           Name.Function
+'I'           Text
+' '           Text
+'s'           Text
+'h'           Text
+'o'           Text
+'u'           Text
+'l'           Text
+'d'           Text
+' '           Text
+'g'           Text
+'e'           Text
+'t'           Text
+' '           Text
+'t'           Text
+'h'           Text
+'e'           Text
+' '           Text
 '<remain#der>' Name.Variable
 ''            Keyword
-'\n'          Name.Function
+'\n'          Text
 
-'\n'          Name.Function
+'\n'          Text
 
 '  # indented comment' Comment
-'\n'          Name.Function
+'\n'          Text
 
-'  '          Name.Function
+'  '          Text
 'Examples'    Keyword
 ':'           Keyword
-'\n'          Name.Function
+'\n'          Text
 
 '    |'       Keyword
 ' '           Name.Variable
@@ -164,7 +164,7 @@
 'e'           Name.Variable
 'r'           Name.Variable
 ' |'          Keyword
-'\n'          Name.Function
+'\n'          Text
 
 '    |'       Keyword
 ' '           Literal.String
@@ -182,7 +182,7 @@
 '7'           Literal.String
 '3'           Literal.String
 '       |'    Keyword
-'\n'          Name.Function
+'\n'          Text
 
 '    |'       Keyword
 ' '           Literal.String

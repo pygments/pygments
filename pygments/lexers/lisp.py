@@ -465,7 +465,7 @@ class CommonLispLexer(RegexLexer):
             (r'#[.,]', Operator),
 
             # function shorthand
-            (r'#\'', Name.Function),
+            (r'#\'', Operator),
 
             # binary rational
             (r'#b[+-]?[01]+(/[01]+)?', Number.Bin),
@@ -606,6 +606,9 @@ class HyLexer(RegexLexer):
             # highlight the special forms
             (_multi_escape(special_forms), Keyword),
 
+            (r'(?<=\()(defn|defun|defmacro)(\s+)(' + valid_name + r')',
+             bygroups(Keyword.Declaration, Whitespace, Name.Function)),
+
             # Technically, only the special forms are 'keywords'. The problem
             # is that only treating them as keywords means that things like
             # 'defn' and 'ns' need to be highlighted as builtins. This is ugly
@@ -617,7 +620,8 @@ class HyLexer(RegexLexer):
             (_multi_escape(builtins), Name.Builtin),
 
             # the remaining functions
-            (r'(?<=\()' + valid_name, Name.Function),
+            (r"(?<='\()" + valid_name, Name.Variable),
+            (r'(?<=\()' + valid_name, Name.Function.Call),
 
             # find the remaining variables
             (valid_name, Name.Variable),
@@ -2299,7 +2303,7 @@ class EmacsLispLexer(RegexLexer):
             (r'#\^\^?', Operator),
 
             # function shorthand
-            (r'#\'', Name.Function),
+            (r'#\'', Operator),
 
             # binary rational
             (r'#[bB][+-]?[01]+(/[01]+)?', Number.Bin),
@@ -2454,7 +2458,7 @@ class ShenLexer(RegexLexer):
         opening_paren = False
         for index, token, value in tokens:
             if opening_paren and token in (Literal, Name.Variable):
-                token = self.MAPPINGS.get(value, Name.Function)
+                token = self.MAPPINGS.get(value, Name.Function.Call)
             elif token == Literal and value in self.BUILTINS_ANYWHERE:
                 token = Name.Builtin
             opening_paren = value == '(' and token == Punctuation
@@ -2503,7 +2507,7 @@ class ShenLexer(RegexLexer):
             if token == Literal and value == '}':
                 yield index, Punctuation, value
                 return
-            elif token in (Literal, Name.Function):
+            elif token in (Literal, Name.Function.Call):
                 token = Name.Variable if value.istitle() else Keyword.Type
             yield index, token, value
 
@@ -2575,7 +2579,7 @@ class CPSALexer(RegexLexer):
             (words(_builtins, prefix=r'(?<=\()', suffix=r'\b'), Name.Builtin),
 
             # the remaining functions
-            (r'(?<=\()' + valid_name, Name.Function),
+            (r'(?<=\()' + valid_name, Name.Function.Call),
             # find the remaining variables
             (valid_name, Name.Variable),
 
@@ -2700,14 +2704,14 @@ class XtlangLexer(RegexLexer):
             (r'\)', Punctuation, '#pop'),
 
             (r'(?<=bind-func\s)' + valid_xtlang_name, Name.Function),
-            (r'(?<=bind-val\s)' + valid_xtlang_name, Name.Function),
-            (r'(?<=bind-type\s)' + valid_xtlang_name, Name.Function),
-            (r'(?<=bind-alias\s)' + valid_xtlang_name, Name.Function),
+            (r'(?<=bind-val\s)' + valid_xtlang_name, Name.Variable),
+            (r'(?<=bind-type\s)' + valid_xtlang_name, Keyword.Type),
+            (r'(?<=bind-alias\s)' + valid_xtlang_name, Name),
             (r'(?<=bind-poly\s)' + valid_xtlang_name, Name.Function),
-            (r'(?<=bind-lib\s)' + valid_xtlang_name, Name.Function),
-            (r'(?<=bind-dylib\s)' + valid_xtlang_name, Name.Function),
+            (r'(?<=bind-lib\s)' + valid_xtlang_name, Name.Namespace),
+            (r'(?<=bind-dylib\s)' + valid_xtlang_name, Name.Namespace),
             (r'(?<=bind-lib-func\s)' + valid_xtlang_name, Name.Function),
-            (r'(?<=bind-lib-val\s)' + valid_xtlang_name, Name.Function),
+            (r'(?<=bind-lib-val\s)' + valid_xtlang_name, Name.Variable),
 
             # type annotations
             (r':' + valid_xtlang_type, Keyword.Type),
@@ -2721,7 +2725,7 @@ class XtlangLexer(RegexLexer):
             (words(xtlang_keywords, prefix=r'(?<=\()'), Keyword),
 
             # builtins
-            (words(xtlang_functions, prefix=r'(?<=\()'), Name.Function),
+            (words(xtlang_functions, prefix=r'(?<=\()'), Name.Builtin),
 
             include('common'),
 
@@ -2742,7 +2746,7 @@ class XtlangLexer(RegexLexer):
             (words(scheme_keywords, prefix=r'(?<=\()'), Keyword),
 
             # builtins
-            (words(scheme_functions, prefix=r'(?<=\()'), Name.Function),
+            (words(scheme_functions, prefix=r'(?<=\()'), Name.Builtin),
 
             include('common'),
 
@@ -2774,7 +2778,7 @@ class XtlangLexer(RegexLexer):
             (words(common_keywords, prefix=r'(?<=\()'), Keyword),
 
             # builtins
-            (words(common_functions, prefix=r'(?<=\()'), Name.Function),
+            (words(common_functions, prefix=r'(?<=\()'), Name.Builtin),
 
             # the famous parentheses!
             (r'[()]', Punctuation),

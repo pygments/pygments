@@ -132,7 +132,7 @@
 ' '           Text.Whitespace
 'w'           Name.Variable
 '='           Operator
-'DeviceWidth' Name.Function
+'DeviceWidth' Name
 '/'           Operator
 '2'           Literal.Number.Integer
 '\n        '  Text.Whitespace
@@ -169,7 +169,7 @@
 '+'           Operator
 'i'           Name.Variable
 '*'           Operator
-'Sin'         Name.Function
+'Sin'         Name.Function.Call
 '('           Punctuation
 'i'           Name.Variable
 '*'           Operator
@@ -184,7 +184,7 @@
 '+'           Operator
 'i'           Name.Variable
 '*'           Operator
-'Cos'         Name.Function
+'Cos'         Name.Function.Call
 '('           Punctuation
 'i'           Name.Variable
 '*'           Operator
@@ -193,7 +193,7 @@
 'clock'       Name.Variable
 ')'           Punctuation
 '\n            ' Text.Whitespace
-'DrawRect'    Name.Function
+'DrawRect'    Name
 '  '          Text.Whitespace
 'x'           Name.Variable
 ','           Punctuation
@@ -207,7 +207,7 @@
 '\n        '  Text.Whitespace
 'hitbox'      Name.Variable
 '.'           Punctuation
-'Collide'     Name.Function
+'Collide'     Name.Function.Call
 '('           Punctuation
 'event'       Name.Variable
 '.'           Punctuation
@@ -226,13 +226,13 @@
 '('           Punctuation
 ')'           Punctuation
 '\n        '  Text.Whitespace
-'Print'       Name.Function
+'Print'       Name
 ' '           Text.Whitespace
 '"'           Literal.String.Double
 'spiral'      Literal.String.Double
 '"'           Literal.String.Double
 '\n\n        ' Text.Whitespace
-'SetUpdateRate' Name.Function
+'SetUpdateRate' Name
 ' '           Text.Whitespace
 '60'          Literal.Number.Integer
 '\n    '      Text.Whitespace
@@ -256,13 +256,13 @@
 '('           Punctuation
 ')'           Punctuation
 '\n        '  Text.Whitespace
-'Cls'         Name.Function
+'Cls'         Name
 '\n        '  Text.Whitespace
-'DrawSpiral'  Name.Function
+'DrawSpiral'  Name
 ' '           Text.Whitespace
 'updateCount' Name.Variable
 '\n        '  Text.Whitespace
-'DrawSpiral'  Name.Function
+'DrawSpiral'  Name
 ' '           Text.Whitespace
 'updateCount' Name.Variable
 '*'           Operator
@@ -320,7 +320,7 @@
 ' '           Text.Whitespace
 'currentNode' Name.Variable
 ':'           Punctuation
-'list.'       Name.Namespace
+'list.'       Name.Namespace.Ref
 'Node'        Name.Class.Ref
 '<'           Punctuation
 'Vector2D'    Name.Class.Ref
@@ -333,7 +333,7 @@
 '('           Punctuation
 ')'           Punctuation
 '\n        '  Text.Whitespace
-'Print'       Name.Function
+'Print'       Name
 ' '           Text.Whitespace
 '"'           Literal.String.Double
 "B'oss, he-- he killed me, b'oss!" Literal.String.Double
@@ -503,7 +503,7 @@
 ' '           Text.Whitespace
 'worstCase'   Name.Variable
 ':'           Punctuation
-'worst.'      Name.Namespace
+'worst.'      Name.Namespace.Ref
 'List'        Name.Class.Ref
 '<'           Punctuation
 'String'      Keyword.Type
@@ -601,27 +601,27 @@
 "' string pseudofunctions" Comment
 '\n'          Text.Whitespace
 
-'Print'       Name.Function
+'Print'       Name
 ' '           Text.Whitespace
 '"'           Literal.String.Double
 '  Hello World  ' Literal.String.Double
 '~n'          Literal.String.Escape
 '"'           Literal.String.Double
 '.'           Punctuation
-'Trim'        Name.Function
+'Trim'        Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '    '        Text.Whitespace
 '\' prints "Hello World"' Comment
 '\n'          Text.Whitespace
 
-'Print'       Name.Function
+'Print'       Name
 ' '           Text.Whitespace
 '"'           Literal.String.Double
 'Hello World' Literal.String.Double
 '"'           Literal.String.Double
 '.'           Punctuation
-'ToUpper'     Name.Function
+'ToUpper'     Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '       '     Text.Whitespace
@@ -721,7 +721,7 @@
 '"'           Literal.String.Double
 '\n'          Text.Whitespace
 
-'DoStuff'     Name.Function
+'DoStuff'     Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -737,7 +737,7 @@
 '"'           Literal.String.Double
 '\n'          Text.Whitespace
 
-'DoOtherStuff' Name.Function
+'DoOtherStuff' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace

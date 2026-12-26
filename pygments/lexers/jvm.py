@@ -970,6 +970,10 @@ class ClojureLexer(RegexLexer):
             # highlight the special forms
             (words(special_forms, suffix=' '), Keyword),
 
+            (r'(?<=\()(defn-?|defmacro|defmulti|definline)(\s+)('
+             + valid_name + r')',
+             bygroups(Keyword.Declaration, Whitespace, Name.Function)),
+
             # Technically, only the special forms are 'keywords'. The problem
             # is that only treating them as keywords means that things like
             # 'defn' and 'ns' need to be highlighted as builtins. This is ugly
@@ -981,7 +985,8 @@ class ClojureLexer(RegexLexer):
             (words(builtins, suffix=' '), Name.Builtin),
 
             # the remaining functions
-            (r'(?<=\()' + valid_name, Name.Function),
+            (r"(?<='\()" + valid_name, Name.Variable),
+            (r'(?<=\()' + valid_name, Name.Function.Call),
 
             # find the remaining variables
             (valid_name, Name.Variable),

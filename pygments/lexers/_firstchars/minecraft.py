@@ -48,6 +48,7 @@ DATA = {
     'a11e26674a18bb66': None,
     'a275a77dd9362e73': '..',
     'a3fd9d0365ed4737': None,
+    'a485287fdfdbd598': '\t\r\x1c \U0010ffff\U0010ffff',
     'a5c5a537c9eaee7f': '++--09\U0010ffff\U0010ffff',
     'aa6b18fe992b19ef': '##__az',
     'adabc774c417e756': None,
@@ -66,4 +67,5 @@ DATA = {
     'f36e1903a3946292': '""',
     'f3a2338501d4cde1': None,
     'f3a857074af7985b': '//',
+    'f4791fd2bf9219ab': '\t\r\x1c ff\U0010ffff\U0010ffff',
 }

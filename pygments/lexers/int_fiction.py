@@ -134,7 +134,7 @@ class Inform6Lexer(RegexLexer):
             (rf'(#g\$)({_name})',
              bygroups(Operator, Name.Variable.Global), '#pop'),
             (r'#[nw]\$', Operator, ('#pop', 'obsolete-dictionary-word')),
-            (rf'(#r\$)({_name})', bygroups(Operator, Name.Function), '#pop'),
+            (rf'(#r\$)({_name})', bygroups(Operator, Name.Function.Call), '#pop'),
             (r'#', Name.Builtin, ('#pop', 'system-constant')),
             # System functions
             (words((
@@ -459,7 +459,7 @@ class Inform6Lexer(RegexLexer):
             (r'(a|A|an|address|char|name|number|object|property|string|the|'
              rf'The)\b(?=(\s|(![^{_newline}]*(?![^{_newline}])))*\))', Keyword.Pseudo,
              '#pop'),
-            (rf'{_name}(?=(\s|(![^{_newline}]*(?![^{_newline}])))*\))', Name.Function,
+            (rf'{_name}(?=(\s|(![^{_newline}]*(?![^{_newline}])))*\))', Name,
              '#pop'),
             default('#pop')
         ],

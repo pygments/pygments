@@ -311,8 +311,8 @@ class HamlLexer(ExtendedRegexLexer):
         ],
 
         'css': [
-            (r'\.[\w:-]+', Name.Class, 'tag'),
-            (r'#[\w:-]+', Name.Function, 'tag'),
+            (r'\.[\w:-]+', Name.Class.Ref, 'tag'),
+            (r'#[\w:-]+', Name.Attribute, 'tag'),
         ],
 
         'eval-or-plain': [
@@ -420,8 +420,8 @@ class ScamlLexer(ExtendedRegexLexer):
         ],
 
         'css': [
-            (r'\.[\w:-]+', Name.Class, 'tag'),
-            (r'#[\w:-]+', Name.Function, 'tag'),
+            (r'\.[\w:-]+', Name.Class.Ref, 'tag'),
+            (r'#[\w:-]+', Name.Attribute, 'tag'),
         ],
 
         'eval-or-plain': [
@@ -530,8 +530,8 @@ class PugLexer(ExtendedRegexLexer):
         ],
 
         'css': [
-            (r'\.[\w:-]+', Name.Class, 'tag'),
-            (r'#[\w:-]+', Name.Function, 'tag'),
+            (r'\.[\w:-]+', Name.Class.Ref, 'tag'),
+            (r'#[\w:-]+', Name.Attribute, 'tag'),
         ],
 
         'eval-or-plain': [

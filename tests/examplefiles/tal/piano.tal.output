@@ -5,7 +5,7 @@
 
 '|00'         Keyword.Declaration
 ' '           Text.Whitespace
-'@System'     Name.Function
+'@System'     Name.Label
 ' '           Text.Whitespace
 '&vector'     Name.Label
 ' '           Text.Whitespace
@@ -46,7 +46,7 @@
 
 '|10'         Keyword.Declaration
 ' '           Text.Whitespace
-'@Console'    Name.Function
+'@Console'    Name.Label
 ' '           Text.Whitespace
 '&vector'     Name.Label
 ' '           Text.Whitespace
@@ -71,7 +71,7 @@
 
 '|20'         Keyword.Declaration
 ' '           Text.Whitespace
-'@Screen'     Name.Function
+'@Screen'     Name.Label
 ' '           Text.Whitespace
 '&vector'     Name.Label
 ' '           Text.Whitespace
@@ -116,7 +116,7 @@
 
 '|30'         Keyword.Declaration
 ' '           Text.Whitespace
-'@Audio0'     Name.Function
+'@Audio0'     Name.Label
 ' '           Text.Whitespace
 '&vector'     Name.Label
 ' '           Text.Whitespace
@@ -157,7 +157,7 @@
 
 '|40'         Keyword.Declaration
 ' '           Text.Whitespace
-'@Audio1'     Name.Function
+'@Audio1'     Name.Label
 ' '           Text.Whitespace
 '&vector'     Name.Label
 ' '           Text.Whitespace
@@ -198,7 +198,7 @@
 
 '|80'         Keyword.Declaration
 ' '           Text.Whitespace
-'@Controller' Name.Function
+'@Controller' Name.Label
 ' '           Text.Whitespace
 '&vector'     Name.Label
 ' '           Text.Whitespace
@@ -215,7 +215,7 @@
 
 '|90'         Keyword.Declaration
 ' '           Text.Whitespace
-'@Mouse'      Name.Function
+'@Mouse'      Name.Label
 ' '           Text.Whitespace
 '&vector'     Name.Label
 ' '           Text.Whitespace
@@ -259,11 +259,11 @@
 
 '|0000'       Keyword.Declaration
 '\n\n\t'      Text.Whitespace
-'@octave'     Name.Function
+'@octave'     Name.Label
 ' '           Text.Whitespace
 '$1'          Keyword.Declaration
 '\n\t'        Text.Whitespace
-'@center'     Name.Function
+'@center'     Name.Label
 ' '           Text.Whitespace
 '&x'          Name.Label
 ' '           Text.Whitespace
@@ -273,7 +273,7 @@
 ' '           Text.Whitespace
 '$2'          Keyword.Declaration
 '\n\t'        Text.Whitespace
-'@adsr-view'  Name.Function
+'@adsr-view'  Name.Label
 ' '           Text.Whitespace
 '&x1'         Name.Label
 ' '           Text.Whitespace
@@ -291,7 +291,7 @@
 ' '           Text.Whitespace
 '$2'          Keyword.Declaration
 '\n\t'        Text.Whitespace
-'@wave-view'  Name.Function
+'@wave-view'  Name.Label
 ' '           Text.Whitespace
 '&x1'         Name.Label
 ' '           Text.Whitespace
@@ -309,7 +309,7 @@
 ' '           Text.Whitespace
 '$2'          Keyword.Declaration
 '\n\t'        Text.Whitespace
-'@octave-view' Name.Function
+'@octave-view' Name.Label
 ' '           Text.Whitespace
 '&x1'         Name.Label
 ' '           Text.Whitespace
@@ -554,11 +554,11 @@
 '\n\t'        Text.Whitespace
 '#041c'       Literal.Number.Hex
 ' '           Text.Whitespace
-'set-env'     Name.Function
+'set-env'     Name.Function.Call
 '\n\t'        Text.Whitespace
 '#dd'         Literal.Number.Hex
 ' '           Text.Whitespace
-'set-vol'     Name.Function
+'set-vol'     Name.Function.Call
 '\n\t'        Text.Whitespace
 ';sin-pcm'    Name.Variable.Global
 ' '           Text.Whitespace
@@ -588,11 +588,11 @@
 ' inital drawing ' Comment.Multiline
 ')'           Comment.Multiline
 '\n\t'        Text.Whitespace
-'draw-octave' Name.Function
+'draw-octave' Name.Function.Call
 '\n\t'        Text.Whitespace
-'draw-adsr'   Name.Function
+'draw-adsr'   Name.Function.Call
 '\n\t'        Text.Whitespace
-'draw-wave'   Name.Function
+'draw-wave'   Name.Function.Call
 '\n\t'        Text.Whitespace
 '('           Comment.Multiline
 ' unlock '    Comment.Multiline
@@ -631,7 +631,7 @@
 ')'           Comment.Multiline
 '\n\n'        Text.Whitespace
 
-'@on-frame'   Name.Function
+'@on-frame'   Name.Label
 ' '           Text.Whitespace
 '('           Comment.Multiline
 ' -> '        Comment.Multiline
@@ -641,7 +641,7 @@
 ' '           Text.Whitespace
 'DEI'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&skip-sft'  Name.Function
+'?&skip-sft'  Name.Label
 '\n\t'        Text.Whitespace
 '['           Punctuation
 ' '           Text.Whitespace
@@ -657,9 +657,9 @@
 ' '           Text.Whitespace
 'EQUk'        Keyword.Reserved
 ' '           Text.Whitespace
-'?&no-soft'   Name.Function
+'?&no-soft'   Name.Label
 '\n\t\t'      Text.Whitespace
-'soften'      Name.Function
+'soften'      Name.Function.Call
 '\n\t\t'      Text.Whitespace
 'DUP'         Keyword.Reserved
 ' '           Text.Whitespace
@@ -693,7 +693,7 @@
 ' '           Text.Whitespace
 'NEQk'        Keyword.Reserved
 ' '           Text.Whitespace
-'?&changed'   Name.Function
+'?&changed'   Name.Label
 '\n\t\t'      Text.Whitespace
 'POP2'        Keyword.Reserved
 ' '           Text.Whitespace
@@ -811,7 +811,7 @@
 ' '           Text.Whitespace
 'GTHk'        Keyword.Reserved
 ' '           Text.Whitespace
-'?&loop'      Name.Function
+'?&loop'      Name.Label
 '\n\t'        Text.Whitespace
 'POP2'        Keyword.Reserved
 '\n\n'        Text.Whitespace
@@ -819,7 +819,7 @@
 'BRK'         Keyword.Reserved
 '\n\n'        Text.Whitespace
 
-'@on-control' Name.Function
+'@on-control' Name.Label
 ' '           Text.Whitespace
 '('           Comment.Multiline
 ' -> '        Comment.Multiline
@@ -845,7 +845,7 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&no-c'      Name.Function
+'?&no-c'      Name.Label
 ' '           Text.Whitespace
 '#30'         Literal.Number.Hex
 ' '           Text.Whitespace
@@ -859,7 +859,7 @@
 ' '           Text.Whitespace
 'ADD'         Keyword.Reserved
 ' '           Text.Whitespace
-'play'        Name.Function
+'play'        Name.Function.Call
 ' '           Text.Whitespace
 '&no-c'       Name.Label
 '\n\t'        Text.Whitespace
@@ -875,7 +875,7 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&no-c#'     Name.Function
+'?&no-c#'     Name.Label
 ' '           Text.Whitespace
 '#31'         Literal.Number.Hex
 ' '           Text.Whitespace
@@ -889,7 +889,7 @@
 ' '           Text.Whitespace
 'ADD'         Keyword.Reserved
 ' '           Text.Whitespace
-'play'        Name.Function
+'play'        Name.Function.Call
 ' '           Text.Whitespace
 '&no-c#'      Name.Label
 '\n\t'        Text.Whitespace
@@ -905,7 +905,7 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&no-d'      Name.Function
+'?&no-d'      Name.Label
 ' '           Text.Whitespace
 '#32'         Literal.Number.Hex
 ' '           Text.Whitespace
@@ -919,7 +919,7 @@
 ' '           Text.Whitespace
 'ADD'         Keyword.Reserved
 ' '           Text.Whitespace
-'play'        Name.Function
+'play'        Name.Function.Call
 ' '           Text.Whitespace
 '&no-d'       Name.Label
 '\n\t'        Text.Whitespace
@@ -935,7 +935,7 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&no-d#'     Name.Function
+'?&no-d#'     Name.Label
 ' '           Text.Whitespace
 '#33'         Literal.Number.Hex
 ' '           Text.Whitespace
@@ -949,7 +949,7 @@
 ' '           Text.Whitespace
 'ADD'         Keyword.Reserved
 ' '           Text.Whitespace
-'play'        Name.Function
+'play'        Name.Function.Call
 ' '           Text.Whitespace
 '&no-d#'      Name.Label
 '\n\t'        Text.Whitespace
@@ -965,7 +965,7 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&no-e'      Name.Function
+'?&no-e'      Name.Label
 ' '           Text.Whitespace
 '#34'         Literal.Number.Hex
 ' '           Text.Whitespace
@@ -979,7 +979,7 @@
 ' '           Text.Whitespace
 'ADD'         Keyword.Reserved
 ' '           Text.Whitespace
-'play'        Name.Function
+'play'        Name.Function.Call
 ' '           Text.Whitespace
 '&no-e'       Name.Label
 '\n\t'        Text.Whitespace
@@ -995,7 +995,7 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&no-f'      Name.Function
+'?&no-f'      Name.Label
 ' '           Text.Whitespace
 '#35'         Literal.Number.Hex
 ' '           Text.Whitespace
@@ -1009,7 +1009,7 @@
 ' '           Text.Whitespace
 'ADD'         Keyword.Reserved
 ' '           Text.Whitespace
-'play'        Name.Function
+'play'        Name.Function.Call
 ' '           Text.Whitespace
 '&no-f'       Name.Label
 '\n\t'        Text.Whitespace
@@ -1025,7 +1025,7 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&no-f#'     Name.Function
+'?&no-f#'     Name.Label
 ' '           Text.Whitespace
 '#36'         Literal.Number.Hex
 ' '           Text.Whitespace
@@ -1039,7 +1039,7 @@
 ' '           Text.Whitespace
 'ADD'         Keyword.Reserved
 ' '           Text.Whitespace
-'play'        Name.Function
+'play'        Name.Function.Call
 ' '           Text.Whitespace
 '&no-f#'      Name.Label
 '\n\t'        Text.Whitespace
@@ -1055,7 +1055,7 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&no-g'      Name.Function
+'?&no-g'      Name.Label
 ' '           Text.Whitespace
 '#37'         Literal.Number.Hex
 ' '           Text.Whitespace
@@ -1069,7 +1069,7 @@
 ' '           Text.Whitespace
 'ADD'         Keyword.Reserved
 ' '           Text.Whitespace
-'play'        Name.Function
+'play'        Name.Function.Call
 ' '           Text.Whitespace
 '&no-g'       Name.Label
 '\n\t'        Text.Whitespace
@@ -1085,7 +1085,7 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&no-g#'     Name.Function
+'?&no-g#'     Name.Label
 ' '           Text.Whitespace
 '#38'         Literal.Number.Hex
 ' '           Text.Whitespace
@@ -1099,7 +1099,7 @@
 ' '           Text.Whitespace
 'ADD'         Keyword.Reserved
 ' '           Text.Whitespace
-'play'        Name.Function
+'play'        Name.Function.Call
 ' '           Text.Whitespace
 '&no-g#'      Name.Label
 '\n\t'        Text.Whitespace
@@ -1115,7 +1115,7 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&no-a'      Name.Function
+'?&no-a'      Name.Label
 ' '           Text.Whitespace
 '#39'         Literal.Number.Hex
 ' '           Text.Whitespace
@@ -1129,7 +1129,7 @@
 ' '           Text.Whitespace
 'ADD'         Keyword.Reserved
 ' '           Text.Whitespace
-'play'        Name.Function
+'play'        Name.Function.Call
 ' '           Text.Whitespace
 '&no-a'       Name.Label
 '\n\t'        Text.Whitespace
@@ -1145,7 +1145,7 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&no-a#'     Name.Function
+'?&no-a#'     Name.Label
 ' '           Text.Whitespace
 '#3a'         Literal.Number.Hex
 ' '           Text.Whitespace
@@ -1159,7 +1159,7 @@
 ' '           Text.Whitespace
 'ADD'         Keyword.Reserved
 ' '           Text.Whitespace
-'play'        Name.Function
+'play'        Name.Function.Call
 ' '           Text.Whitespace
 '&no-a#'      Name.Label
 '\n\t'        Text.Whitespace
@@ -1175,7 +1175,7 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&no-b'      Name.Function
+'?&no-b'      Name.Label
 ' '           Text.Whitespace
 '#3b'         Literal.Number.Hex
 ' '           Text.Whitespace
@@ -1189,7 +1189,7 @@
 ' '           Text.Whitespace
 'ADD'         Keyword.Reserved
 ' '           Text.Whitespace
-'play'        Name.Function
+'play'        Name.Function.Call
 ' '           Text.Whitespace
 '&no-b'       Name.Label
 '\n\t'        Text.Whitespace
@@ -1205,7 +1205,7 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&no-c2'     Name.Function
+'?&no-c2'     Name.Label
 ' '           Text.Whitespace
 '#3c'         Literal.Number.Hex
 ' '           Text.Whitespace
@@ -1219,7 +1219,7 @@
 ' '           Text.Whitespace
 'ADD'         Keyword.Reserved
 ' '           Text.Whitespace
-'play'        Name.Function
+'play'        Name.Function.Call
 ' '           Text.Whitespace
 '&no-c2'      Name.Label
 '\n\t'        Text.Whitespace
@@ -1239,7 +1239,7 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&no-dec'    Name.Function
+'?&no-dec'    Name.Label
 ' '           Text.Whitespace
 '.octave'     Name.Variable.Magic
 ' '           Text.Whitespace
@@ -1267,7 +1267,7 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&no-inc'    Name.Function
+'?&no-inc'    Name.Label
 ' '           Text.Whitespace
 '.octave'     Name.Variable.Magic
 ' '           Text.Whitespace
@@ -1291,9 +1291,9 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&no-esc'    Name.Function
+'?&no-esc'    Name.Label
 ' '           Text.Whitespace
-'HALT'        Name.Function
+'HALT'        Name.Function.Call
 ' '           Text.Whitespace
 '&no-esc'     Name.Label
 '\n\t'        Text.Whitespace
@@ -1323,11 +1323,11 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&cu'        Name.Function
+'?&cu'        Name.Label
 ' '           Text.Whitespace
 '#3c'         Literal.Number.Hex
 ' '           Text.Whitespace
-'play'        Name.Function
+'play'        Name.Function.Call
 ' '           Text.Whitespace
 '&cu'         Name.Label
 '\n\t'        Text.Whitespace
@@ -1341,11 +1341,11 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&cd'        Name.Function
+'?&cd'        Name.Label
 ' '           Text.Whitespace
 '#3d'         Literal.Number.Hex
 ' '           Text.Whitespace
-'play'        Name.Function
+'play'        Name.Function.Call
 ' '           Text.Whitespace
 '&cd'         Name.Label
 '\n\t'        Text.Whitespace
@@ -1359,11 +1359,11 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&cl'        Name.Function
+'?&cl'        Name.Label
 ' '           Text.Whitespace
 '#3e'         Literal.Number.Hex
 ' '           Text.Whitespace
-'play'        Name.Function
+'play'        Name.Function.Call
 ' '           Text.Whitespace
 '&cl'         Name.Label
 '\n\t'        Text.Whitespace
@@ -1377,11 +1377,11 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&cr'        Name.Function
+'?&cr'        Name.Label
 ' '           Text.Whitespace
 '#3f'         Literal.Number.Hex
 ' '           Text.Whitespace
-'play'        Name.Function
+'play'        Name.Function.Call
 ' '           Text.Whitespace
 '&cr'         Name.Label
 '\n\t'        Text.Whitespace
@@ -1395,11 +1395,11 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&au'        Name.Function
+'?&au'        Name.Label
 ' '           Text.Whitespace
 '#40'         Literal.Number.Hex
 ' '           Text.Whitespace
-'play'        Name.Function
+'play'        Name.Function.Call
 ' '           Text.Whitespace
 '&au'         Name.Label
 '\n\t'        Text.Whitespace
@@ -1413,11 +1413,11 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&ad'        Name.Function
+'?&ad'        Name.Label
 ' '           Text.Whitespace
 '#41'         Literal.Number.Hex
 ' '           Text.Whitespace
-'play'        Name.Function
+'play'        Name.Function.Call
 ' '           Text.Whitespace
 '&ad'         Name.Label
 '\n\t'        Text.Whitespace
@@ -1431,11 +1431,11 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&al'        Name.Function
+'?&al'        Name.Label
 ' '           Text.Whitespace
 '#42'         Literal.Number.Hex
 ' '           Text.Whitespace
-'play'        Name.Function
+'play'        Name.Function.Call
 ' '           Text.Whitespace
 '&al'         Name.Label
 '\n\t'        Text.Whitespace
@@ -1449,11 +1449,11 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&ar'        Name.Function
+'?&ar'        Name.Label
 ' '           Text.Whitespace
 '#43'         Literal.Number.Hex
 ' '           Text.Whitespace
-'play'        Name.Function
+'play'        Name.Function.Call
 ' '           Text.Whitespace
 '&ar'         Name.Label
 '\n\t'        Text.Whitespace
@@ -1467,11 +1467,11 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&su'        Name.Function
+'?&su'        Name.Label
 ' '           Text.Whitespace
 '#44'         Literal.Number.Hex
 ' '           Text.Whitespace
-'play'        Name.Function
+'play'        Name.Function.Call
 ' '           Text.Whitespace
 '&su'         Name.Label
 '\n\t'        Text.Whitespace
@@ -1485,11 +1485,11 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&sd'        Name.Function
+'?&sd'        Name.Label
 ' '           Text.Whitespace
 '#45'         Literal.Number.Hex
 ' '           Text.Whitespace
-'play'        Name.Function
+'play'        Name.Function.Call
 ' '           Text.Whitespace
 '&sd'         Name.Label
 '\n\t'        Text.Whitespace
@@ -1503,11 +1503,11 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&sl'        Name.Function
+'?&sl'        Name.Label
 ' '           Text.Whitespace
 '#46'         Literal.Number.Hex
 ' '           Text.Whitespace
-'play'        Name.Function
+'play'        Name.Function.Call
 ' '           Text.Whitespace
 '&sl'         Name.Label
 '\n\t'        Text.Whitespace
@@ -1521,23 +1521,23 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&sr'        Name.Function
+'?&sr'        Name.Label
 ' '           Text.Whitespace
 '#47'         Literal.Number.Hex
 ' '           Text.Whitespace
-'play'        Name.Function
+'play'        Name.Function.Call
 ' '           Text.Whitespace
 '&sr'         Name.Label
 '\n\t'        Text.Whitespace
 'POP'         Keyword.Reserved
 '\n\n\t'      Text.Whitespace
-'draw-octave' Name.Function
+'draw-octave' Name.Function.Call
 '\n\n'        Text.Whitespace
 
 'BRK'         Keyword.Reserved
 '\n\n'        Text.Whitespace
 
-'@on-message' Name.Function
+'@on-message' Name.Label
 ' '           Text.Whitespace
 '('           Comment.Multiline
 ' -> '        Comment.Multiline
@@ -1547,15 +1547,15 @@
 ' '           Text.Whitespace
 'DEI'         Keyword.Reserved
 ' '           Text.Whitespace
-'play'        Name.Function
+'play'        Name.Function.Call
 '\n\t'        Text.Whitespace
-'draw-octave' Name.Function
+'draw-octave' Name.Function.Call
 '\n\n'        Text.Whitespace
 
 'BRK'         Keyword.Reserved
 '\n\n'        Text.Whitespace
 
-'@on-mouse'   Name.Function
+'@on-mouse'   Name.Label
 ' '           Text.Whitespace
 '('           Comment.Multiline
 ' -> '        Comment.Multiline
@@ -1575,19 +1575,19 @@
 ' '           Text.Whitespace
 ';cursor-icn' Name.Variable.Global
 ' '           Text.Whitespace
-'update-cursor' Name.Function
+'update-cursor' Name.Function.Call
 '\n\n\t'      Text.Whitespace
 '.Mouse/state' Name.Variable.Magic
 ' '           Text.Whitespace
 'DEI'         Keyword.Reserved
 ' '           Text.Whitespace
-'?on-mouse-touch' Name.Function
+'?on-mouse-touch' Name.Label
 '\n\n'        Text.Whitespace
 
 'BRK'         Keyword.Reserved
 '\n\n'        Text.Whitespace
 
-'@on-mouse-touch' Name.Function
+'@on-mouse-touch' Name.Label
 ' '           Text.Whitespace
 '('           Comment.Multiline
 ' -> '        Comment.Multiline
@@ -1603,9 +1603,9 @@
 ' '           Text.Whitespace
 '.wave-view'  Name.Variable.Magic
 ' '           Text.Whitespace
-'within-rect' Name.Function
+'within-rect' Name.Function.Call
 '\n\t\t'      Text.Whitespace
-'?on-touch-wave-view' Name.Function
+'?on-touch-wave-view' Name.Label
 '\n\t'        Text.Whitespace
 '.Mouse/x'    Name.Variable.Magic
 ' '           Text.Whitespace
@@ -1617,9 +1617,9 @@
 ' '           Text.Whitespace
 '.adsr-view'  Name.Variable.Magic
 ' '           Text.Whitespace
-'within-rect' Name.Function
+'within-rect' Name.Function.Call
 '\n\t\t'      Text.Whitespace
-'?on-touch-knobs-view' Name.Function
+'?on-touch-knobs-view' Name.Label
 '\n\t'        Text.Whitespace
 '.Mouse/x'    Name.Variable.Magic
 ' '           Text.Whitespace
@@ -1631,15 +1631,15 @@
 ' '           Text.Whitespace
 '.octave-view' Name.Variable.Magic
 ' '           Text.Whitespace
-'within-rect' Name.Function
+'within-rect' Name.Function.Call
 '\n\t\t'      Text.Whitespace
-'?on-touch-octave-view' Name.Function
+'?on-touch-octave-view' Name.Label
 '\n\n'        Text.Whitespace
 
 'BRK'         Keyword.Reserved
 '\n\n'        Text.Whitespace
 
-'@on-touch-wave-view' Name.Function
+'@on-touch-wave-view' Name.Label
 ' '           Text.Whitespace
 '('           Comment.Multiline
 ' -> '        Comment.Multiline
@@ -1653,7 +1653,7 @@
 ' '           Text.Whitespace
 'GTH'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&paint'     Name.Function
+'?&paint'     Name.Label
 '\n\t'        Text.Whitespace
 '.Mouse/x'    Name.Variable.Magic
 ' '           Text.Whitespace
@@ -1683,7 +1683,7 @@
 ' '           Text.Whitespace
 ']'           Punctuation
 ' '           Text.Whitespace
-'set-length'  Name.Function
+'set-length'  Name.Function.Call
 '\n\n'        Text.Whitespace
 
 'BRK'         Keyword.Reserved
@@ -1727,7 +1727,7 @@
 ' '           Text.Whitespace
 'STA'         Keyword.Reserved
 '\n\t'        Text.Whitespace
-'draw-wave'   Name.Function
+'draw-wave'   Name.Function.Call
 '\n\t'        Text.Whitespace
 '#10'         Literal.Number.Hex
 ' '           Text.Whitespace
@@ -1739,7 +1739,7 @@
 'BRK'         Keyword.Reserved
 '\n\n'        Text.Whitespace
 
-'@on-touch-octave-view' Name.Function
+'@on-touch-octave-view' Name.Label
 ' '           Text.Whitespace
 '('           Comment.Multiline
 ' -> '        Comment.Multiline
@@ -1765,7 +1765,7 @@
 ' '           Text.Whitespace
 'NEQ'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&no-mod'    Name.Function
+'?&no-mod'    Name.Label
 '\n\t\t'      Text.Whitespace
 '.Mouse/y'    Name.Variable.Magic
 ' '           Text.Whitespace
@@ -1793,7 +1793,7 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&no-incr'   Name.Function
+'?&no-incr'   Name.Label
 '\n\t\t\t'    Text.Whitespace
 '.octave'     Name.Variable.Magic
 ' '           Text.Whitespace
@@ -1803,7 +1803,7 @@
 ' '           Text.Whitespace
 'EQU'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&no-incr'   Name.Function
+'?&no-incr'   Name.Label
 '\n\t\t\t'    Text.Whitespace
 '.octave'     Name.Variable.Magic
 ' '           Text.Whitespace
@@ -1827,7 +1827,7 @@
 ' '           Text.Whitespace
 'NIP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&no-decr'   Name.Function
+'?&no-decr'   Name.Label
 '\n\t\t\t'    Text.Whitespace
 '.octave'     Name.Variable.Magic
 ' '           Text.Whitespace
@@ -1837,7 +1837,7 @@
 ' '           Text.Whitespace
 'EQU'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&no-decr'   Name.Function
+'?&no-decr'   Name.Label
 '\n\t\t\t'    Text.Whitespace
 '.octave'     Name.Variable.Magic
 ' '           Text.Whitespace
@@ -1865,7 +1865,7 @@
 ' '           Text.Whitespace
 'DEO'         Keyword.Reserved
 '\n\t\t'      Text.Whitespace
-'draw-octave' Name.Function
+'draw-octave' Name.Function.Call
 '\n\t\t'      Text.Whitespace
 'BRK'         Keyword.Reserved
 '\n\t'        Text.Whitespace
@@ -1891,7 +1891,7 @@
 ' '           Text.Whitespace
 'GTH'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&no-key'    Name.Function
+'?&no-key'    Name.Label
 '\n\t\t'      Text.Whitespace
 '.Mouse/x'    Name.Variable.Magic
 ' '           Text.Whitespace
@@ -1923,7 +1923,7 @@
 ' '           Text.Whitespace
 'ADD'         Keyword.Reserved
 ' '           Text.Whitespace
-'play'        Name.Function
+'play'        Name.Function.Call
 '\n\t\t'      Text.Whitespace
 '('           Comment.Multiline
 ' release '   Comment.Multiline
@@ -1935,7 +1935,7 @@
 ' '           Text.Whitespace
 'DEO'         Keyword.Reserved
 '\n\t\t'      Text.Whitespace
-'draw-octave' Name.Function
+'draw-octave' Name.Function.Call
 '\n\t'        Text.Whitespace
 '&no-key'     Name.Label
 '\n\n'        Text.Whitespace
@@ -1943,7 +1943,7 @@
 'BRK'         Keyword.Reserved
 '\n\n'        Text.Whitespace
 
-'@on-touch-knobs-view' Name.Function
+'@on-touch-knobs-view' Name.Label
 ' '           Text.Whitespace
 '('           Comment.Multiline
 ' -> '        Comment.Multiline
@@ -1987,7 +1987,7 @@
 ' '           Text.Whitespace
 'LTH'         Keyword.Reserved
 ' '           Text.Whitespace
-'?on-touch-adsr' Name.Function
+'?on-touch-adsr' Name.Label
 '\n\t'        Text.Whitespace
 'OVR'         Keyword.Reserved
 ' '           Text.Whitespace
@@ -1995,7 +1995,7 @@
 ' '           Text.Whitespace
 'GTH'         Keyword.Reserved
 ' '           Text.Whitespace
-'?on-touch-vol' Name.Function
+'?on-touch-vol' Name.Label
 '\n\t'        Text.Whitespace
 'POP2'        Keyword.Reserved
 '\n\n'        Text.Whitespace
@@ -2003,7 +2003,7 @@
 'BRK'         Keyword.Reserved
 '\n\n'        Text.Whitespace
 
-'@on-touch-adsr' Name.Function
+'@on-touch-adsr' Name.Label
 ' '           Text.Whitespace
 '('           Comment.Multiline
 ' knob value -> ' Comment.Multiline
@@ -2083,13 +2083,13 @@
 ' '           Text.Whitespace
 'ORA2'        Keyword.Reserved
 '\n\t'        Text.Whitespace
-'set-env'     Name.Function
+'set-env'     Name.Function.Call
 '\n\n'        Text.Whitespace
 
 'BRK'         Keyword.Reserved
 '\n\n'        Text.Whitespace
 
-'@on-touch-vol' Name.Function
+'@on-touch-vol' Name.Label
 ' '           Text.Whitespace
 '('           Comment.Multiline
 ' knob value -> ' Comment.Multiline
@@ -2173,7 +2173,7 @@
 ' '           Text.Whitespace
 'ORA'         Keyword.Reserved
 '\n\t'        Text.Whitespace
-'set-vol'     Name.Function
+'set-vol'     Name.Function.Call
 '\n\n'        Text.Whitespace
 
 'BRK'         Keyword.Reserved
@@ -2184,7 +2184,7 @@
 ')'           Comment.Multiline
 '\n\n'        Text.Whitespace
 
-'@play'       Name.Function
+'@play'       Name.Label
 ' '           Text.Whitespace
 '('           Comment.Multiline
 ' pitch -- '  Comment.Multiline
@@ -2222,7 +2222,7 @@
 'JMP2r'       Keyword.Reserved
 '\n\n'        Text.Whitespace
 
-'@set-length' Name.Function
+'@set-length' Name.Label
 ' '           Text.Whitespace
 '('           Comment.Multiline
 ' length* -- ' Comment.Multiline
@@ -2239,10 +2239,10 @@
 'DEO2'        Keyword.Reserved
 '\n\n'        Text.Whitespace
 
-'!draw-wave'  Name.Function
+'!draw-wave'  Name.Label
 '\n\n'        Text.Whitespace
 
-'@set-vol'    Name.Function
+'@set-vol'    Name.Label
 ' '           Text.Whitespace
 '('           Comment.Multiline
 ' vol -- '    Comment.Multiline
@@ -2259,10 +2259,10 @@
 'DEO'         Keyword.Reserved
 '\n\n'        Text.Whitespace
 
-'!draw-adsr'  Name.Function
+'!draw-adsr'  Name.Label
 '\n\n'        Text.Whitespace
 
-'@set-env'    Name.Function
+'@set-env'    Name.Label
 ' '           Text.Whitespace
 '('           Comment.Multiline
 ' adsr* -- '  Comment.Multiline
@@ -2279,10 +2279,10 @@
 'DEO2'        Keyword.Reserved
 '\n\n'        Text.Whitespace
 
-'!draw-adsr'  Name.Function
+'!draw-adsr'  Name.Label
 '\n\n'        Text.Whitespace
 
-'@soften'     Name.Function
+'@soften'     Name.Label
 ' '           Text.Whitespace
 '('           Comment.Multiline
 ' -- '        Comment.Multiline
@@ -2300,7 +2300,7 @@
 ' '           Text.Whitespace
 'ADD2'        Keyword.Reserved
 ' '           Text.Whitespace
-'get-average' Name.Function
+'get-average' Name.Function.Call
 ' '           Text.Whitespace
 'SWP2'        Keyword.Reserved
 ' '           Text.Whitespace
@@ -2312,19 +2312,19 @@
 ' '           Text.Whitespace
 'GTH2k'       Keyword.Reserved
 ' '           Text.Whitespace
-'?&l'         Name.Function
+'?&l'         Name.Label
 '\n\t'        Text.Whitespace
 'POP2'        Keyword.Reserved
 ' '           Text.Whitespace
 'POP2'        Keyword.Reserved
 '\n\t'        Text.Whitespace
-'draw-wave'   Name.Function
+'draw-wave'   Name.Function.Call
 '\n\n'        Text.Whitespace
 
 'JMP2r'       Keyword.Reserved
 '\n\n'        Text.Whitespace
 
-'@get-average' Name.Function
+'@get-average' Name.Label
 ' '           Text.Whitespace
 '('           Comment.Multiline
 ' addr* -- addr* average* ' Comment.Multiline
@@ -2368,7 +2368,7 @@
 ' '           Text.Whitespace
 'GTH2k'       Keyword.Reserved
 ' '           Text.Whitespace
-'?&l'         Name.Function
+'?&l'         Name.Label
 '\n\t'        Text.Whitespace
 'POP2'        Keyword.Reserved
 ' '           Text.Whitespace
@@ -2409,7 +2409,7 @@
 ')'           Comment.Multiline
 '\n\n'        Text.Whitespace
 
-'@update-cursor' Name.Function
+'@update-cursor' Name.Label
 ' '           Text.Whitespace
 '('           Comment.Multiline
 ' color addr* -- ' Comment.Multiline
@@ -2429,7 +2429,7 @@
 '\n\t'        Text.Whitespace
 '#40'         Literal.Number.Hex
 ' '           Text.Whitespace
-'draw-cursor' Name.Function
+'draw-cursor' Name.Function.Call
 '\n\t'        Text.Whitespace
 '.Mouse/x'    Name.Variable.Magic
 ' '           Text.Whitespace
@@ -2452,7 +2452,7 @@
 'DEO2'        Keyword.Reserved
 '\n\n'        Text.Whitespace
 
-'@draw-cursor' Name.Function
+'@draw-cursor' Name.Label
 ' '           Text.Whitespace
 '('           Comment.Multiline
 ' color -- '  Comment.Multiline
@@ -2494,7 +2494,7 @@
 'JMP2r'       Keyword.Reserved
 '\n\n'        Text.Whitespace
 
-'@draw-octave' Name.Function
+'@draw-octave' Name.Label
 ' '           Text.Whitespace
 '('           Comment.Multiline
 ' -- '        Comment.Multiline
@@ -2660,7 +2660,7 @@
 ' '           Text.Whitespace
 'INC'         Keyword.Reserved
 ' '           Text.Whitespace
-'draw-key'    Name.Function
+'draw-key'    Name.Function.Call
 '\n\t'        Text.Whitespace
 ';keys-middle-icns' Name.Variable.Global
 ' '           Text.Whitespace
@@ -2672,7 +2672,7 @@
 ' '           Text.Whitespace
 'INC'         Keyword.Reserved
 ' '           Text.Whitespace
-'draw-key'    Name.Function
+'draw-key'    Name.Function.Call
 '\n\t'        Text.Whitespace
 ';keys-right-icns' Name.Variable.Global
 ' '           Text.Whitespace
@@ -2684,7 +2684,7 @@
 ' '           Text.Whitespace
 'INC'         Keyword.Reserved
 ' '           Text.Whitespace
-'draw-key'    Name.Function
+'draw-key'    Name.Function.Call
 '\n\t'        Text.Whitespace
 ';keys-left-icns' Name.Variable.Global
 ' '           Text.Whitespace
@@ -2696,7 +2696,7 @@
 ' '           Text.Whitespace
 'INC'         Keyword.Reserved
 ' '           Text.Whitespace
-'draw-key'    Name.Function
+'draw-key'    Name.Function.Call
 '\n\t'        Text.Whitespace
 ';keys-middle-icns' Name.Variable.Global
 ' '           Text.Whitespace
@@ -2708,7 +2708,7 @@
 ' '           Text.Whitespace
 'INC'         Keyword.Reserved
 ' '           Text.Whitespace
-'draw-key'    Name.Function
+'draw-key'    Name.Function.Call
 '\n\t'        Text.Whitespace
 ';keys-middle-icns' Name.Variable.Global
 ' '           Text.Whitespace
@@ -2720,7 +2720,7 @@
 ' '           Text.Whitespace
 'INC'         Keyword.Reserved
 ' '           Text.Whitespace
-'draw-key'    Name.Function
+'draw-key'    Name.Function.Call
 '\n\t'        Text.Whitespace
 ';keys-right-icns' Name.Variable.Global
 ' '           Text.Whitespace
@@ -2738,7 +2738,7 @@
 ')'           Comment.Multiline
 '\n\n'        Text.Whitespace
 
-'@draw-key'   Name.Function
+'@draw-key'   Name.Label
 ' '           Text.Whitespace
 '('           Comment.Multiline
 ' addr* color -- ' Comment.Multiline
@@ -2784,7 +2784,7 @@
 'JMP2r'       Keyword.Reserved
 '\n\n'        Text.Whitespace
 
-'@draw-adsr'  Name.Function
+'@draw-adsr'  Name.Label
 ' '           Text.Whitespace
 '('           Comment.Multiline
 ' -- '        Comment.Multiline
@@ -2810,7 +2810,7 @@
 ' '           Text.Whitespace
 'SFT'         Keyword.Reserved
 ' '           Text.Whitespace
-'draw-knob'   Name.Function
+'draw-knob'   Name.Function.Call
 '\n\t'        Text.Whitespace
 '.adsr-view/x1' Name.Variable.Magic
 ' '           Text.Whitespace
@@ -2832,7 +2832,7 @@
 ' '           Text.Whitespace
 'AND'         Keyword.Reserved
 ' '           Text.Whitespace
-'draw-knob'   Name.Function
+'draw-knob'   Name.Function.Call
 '\n\t'        Text.Whitespace
 '.adsr-view/x1' Name.Variable.Magic
 ' '           Text.Whitespace
@@ -2856,7 +2856,7 @@
 ' '           Text.Whitespace
 'SFT'         Keyword.Reserved
 ' '           Text.Whitespace
-'draw-knob'   Name.Function
+'draw-knob'   Name.Function.Call
 '\n\t'        Text.Whitespace
 '.adsr-view/x1' Name.Variable.Magic
 ' '           Text.Whitespace
@@ -2880,7 +2880,7 @@
 ' '           Text.Whitespace
 'AND'         Keyword.Reserved
 ' '           Text.Whitespace
-'draw-knob'   Name.Function
+'draw-knob'   Name.Function.Call
 '\n\t'        Text.Whitespace
 '('           Comment.Multiline
 ' volume '    Comment.Multiline
@@ -2906,7 +2906,7 @@
 ' '           Text.Whitespace
 'SFT'         Keyword.Reserved
 ' '           Text.Whitespace
-'draw-knob'   Name.Function
+'draw-knob'   Name.Function.Call
 '\n\t'        Text.Whitespace
 '.adsr-view/x2' Name.Variable.Magic
 ' '           Text.Whitespace
@@ -2929,10 +2929,10 @@
 'AND'         Keyword.Reserved
 '\n\n'        Text.Whitespace
 
-'!draw-knob'  Name.Function
+'!draw-knob'  Name.Label
 '\n\n'        Text.Whitespace
 
-'@draw-wave'  Name.Function
+'@draw-wave'  Name.Label
 ' '           Text.Whitespace
 '('           Comment.Multiline
 ' -- '        Comment.Multiline
@@ -3002,7 +3002,7 @@
 ' '           Text.Whitespace
 'DUP'         Keyword.Reserved
 ' '           Text.Whitespace
-'?&lbg'       Name.Function
+'?&lbg'       Name.Label
 '\n\t'        Text.Whitespace
 'POP'         Keyword.Reserved
 '\n\t'        Text.Whitespace
@@ -3110,7 +3110,7 @@
 ' '           Text.Whitespace
 'GTH2k'       Keyword.Reserved
 ' '           Text.Whitespace
-'?&loop'      Name.Function
+'?&loop'      Name.Label
 '\n\t'        Text.Whitespace
 'POP2'        Keyword.Reserved
 ' '           Text.Whitespace
@@ -3217,10 +3217,10 @@
 'DEI2'        Keyword.Reserved
 '\n\n'        Text.Whitespace
 
-'!draw-short' Name.Function
+'!draw-short' Name.Label
 '\n\n'        Text.Whitespace
 
-'@draw-knob'  Name.Function
+'@draw-knob'  Name.Label
 ' '           Text.Whitespace
 '('           Comment.Multiline
 ' x* y* value -- ' Comment.Multiline
@@ -3410,7 +3410,7 @@
 'JMP2r'       Keyword.Reserved
 '\n\n'        Text.Whitespace
 
-'@draw-short' Name.Function
+'@draw-short' Name.Label
 ' '           Text.Whitespace
 '('           Comment.Multiline
 ' short* -- ' Comment.Multiline
@@ -3418,10 +3418,10 @@
 '\n\n\t'      Text.Whitespace
 'SWP'         Keyword.Reserved
 ' '           Text.Whitespace
-'draw-byte'   Name.Function
+'draw-byte'   Name.Function.Call
 '\n\n'        Text.Whitespace
 
-'@draw-byte'  Name.Function
+'@draw-byte'  Name.Label
 ' '           Text.Whitespace
 '('           Comment.Multiline
 ' byte -- '   Comment.Multiline
@@ -3433,14 +3433,14 @@
 ' '           Text.Whitespace
 'SFT'         Keyword.Reserved
 ' '           Text.Whitespace
-'draw-hex'    Name.Function
+'draw-hex'    Name.Function.Call
 ' '           Text.Whitespace
 '#0f'         Literal.Number.Hex
 ' '           Text.Whitespace
 'AND'         Keyword.Reserved
 '\n\n'        Text.Whitespace
 
-'@draw-hex'   Name.Function
+'@draw-hex'   Name.Label
 ' '           Text.Whitespace
 '('           Comment.Multiline
 ' char -- '   Comment.Multiline
@@ -3478,7 +3478,7 @@
 'JMP2r'       Keyword.Reserved
 '\n\n'        Text.Whitespace
 
-'@within-rect' Name.Function
+'@within-rect' Name.Label
 ' '           Text.Whitespace
 '('           Comment.Multiline
 ' x* y* rect -- flag ' Comment.Multiline
@@ -3502,7 +3502,7 @@
 ' '           Text.Whitespace
 'LTH2'        Keyword.Reserved
 ' '           Text.Whitespace
-'?&skip'      Name.Function
+'?&skip'      Name.Label
 '\n\t'        Text.Whitespace
 '('           Comment.Multiline
 ' y > rect.y2 ' Comment.Multiline
@@ -3520,7 +3520,7 @@
 ' '           Text.Whitespace
 'GTH2'        Keyword.Reserved
 ' '           Text.Whitespace
-'?&skip'      Name.Function
+'?&skip'      Name.Label
 '\n\t'        Text.Whitespace
 'SWP2'        Keyword.Reserved
 '\n\t'        Text.Whitespace
@@ -3536,7 +3536,7 @@
 ' '           Text.Whitespace
 'LTH2'        Keyword.Reserved
 ' '           Text.Whitespace
-'?&skip'      Name.Function
+'?&skip'      Name.Label
 '\n\t'        Text.Whitespace
 '('           Comment.Multiline
 ' x > rect.x2 ' Comment.Multiline
@@ -3554,7 +3554,7 @@
 ' '           Text.Whitespace
 'GTH2'        Keyword.Reserved
 ' '           Text.Whitespace
-'?&skip'      Name.Function
+'?&skip'      Name.Label
 '\n\t'        Text.Whitespace
 'POP2'        Keyword.Reserved
 ' '           Text.Whitespace
@@ -3581,7 +3581,7 @@
 'JMP2r'       Keyword.Reserved
 '\n\n'        Text.Whitespace
 
-'@phex'       Name.Function
+'@phex'       Name.Label
 ' '           Text.Whitespace
 '('           Comment.Multiline
 ' short* -- ' Comment.Multiline
@@ -3589,7 +3589,7 @@
 ' '           Text.Whitespace
 'SWP'         Keyword.Reserved
 ' '           Text.Whitespace
-'phex/b'      Name.Function
+'phex/b'      Name.Function.Call
 ' '           Text.Whitespace
 '&b'          Name.Label
 ' '           Text.Whitespace
@@ -3599,7 +3599,7 @@
 ' '           Text.Whitespace
 'SFT'         Keyword.Reserved
 ' '           Text.Whitespace
-'phex/c'      Name.Function
+'phex/c'      Name.Function.Call
 ' '           Text.Whitespace
 '&c'          Name.Label
 ' '           Text.Whitespace
@@ -3635,7 +3635,7 @@
 ')'           Comment.Multiline
 '\n\n'        Text.Whitespace
 
-'@notes-lut'  Name.Function
+'@notes-lut'  Name.Label
 ' '           Text.Whitespace
 '['           Punctuation
 '\n\t'        Text.Whitespace
@@ -3658,7 +3658,7 @@
 ']'           Punctuation
 '\n\n'        Text.Whitespace
 
-'@dotted-icn' Name.Function
+'@dotted-icn' Name.Label
 ' '           Text.Whitespace
 '['           Punctuation
 '\n\t'        Text.Whitespace
@@ -3729,7 +3729,7 @@
 ']'           Punctuation
 '\n'          Text.Whitespace
 
-'@line-icn'   Name.Function
+'@line-icn'   Name.Label
 ' '           Text.Whitespace
 '['           Punctuation
 '\n\t'        Text.Whitespace
@@ -3744,7 +3744,7 @@
 ']'           Punctuation
 '\n'          Text.Whitespace
 
-'@fill-icn'   Name.Function
+'@fill-icn'   Name.Label
 ' '           Text.Whitespace
 '['           Punctuation
 '\n\t'        Text.Whitespace
@@ -3759,7 +3759,7 @@
 ']'           Punctuation
 '\n'          Text.Whitespace
 
-'@cursor-icn' Name.Function
+'@cursor-icn' Name.Label
 ' '           Text.Whitespace
 '['           Punctuation
 '\n\t'        Text.Whitespace
@@ -3774,7 +3774,7 @@
 ']'           Punctuation
 '\n'          Text.Whitespace
 
-'@arrow-icns' Name.Function
+'@arrow-icns' Name.Label
 ' '           Text.Whitespace
 '['           Punctuation
 '\n\t'        Text.Whitespace
@@ -3800,7 +3800,7 @@
 ']'           Punctuation
 '\n'          Text.Whitespace
 
-'@keys-left-icns' Name.Function
+'@keys-left-icns' Name.Label
 ' '           Text.Whitespace
 '['           Punctuation
 '\n\t'        Text.Whitespace
@@ -3831,7 +3831,7 @@
 ']'           Punctuation
 '\n'          Text.Whitespace
 
-'@keys-middle-icns' Name.Function
+'@keys-middle-icns' Name.Label
 ' '           Text.Whitespace
 '['           Punctuation
 '\n\t'        Text.Whitespace
@@ -3862,7 +3862,7 @@
 ']'           Punctuation
 '\n'          Text.Whitespace
 
-'@keys-right-icns' Name.Function
+'@keys-right-icns' Name.Label
 ' '           Text.Whitespace
 '['           Punctuation
 '\n\t'        Text.Whitespace
@@ -3893,7 +3893,7 @@
 ']'           Punctuation
 '\n'          Text.Whitespace
 
-'@knob-icns'  Name.Function
+'@knob-icns'  Name.Label
 ' '           Text.Whitespace
 '['           Punctuation
 '\n\t'        Text.Whitespace
@@ -3942,7 +3942,7 @@
 ']'           Punctuation
 '\n'          Text.Whitespace
 
-'@knob-offsetx' Name.Function
+'@knob-offsetx' Name.Label
 ' '           Text.Whitespace
 '['           Punctuation
 '\n\t'        Text.Whitespace
@@ -3981,7 +3981,7 @@
 ']'           Punctuation
 '\n'          Text.Whitespace
 
-'@knob-offsety' Name.Function
+'@knob-offsety' Name.Label
 ' '           Text.Whitespace
 '['           Punctuation
 '\n\t'        Text.Whitespace
@@ -4020,7 +4020,7 @@
 ']'           Punctuation
 '\n'          Text.Whitespace
 
-'@font-hex'   Name.Function
+'@font-hex'   Name.Label
 ' '           Text.Whitespace
 '['           Punctuation
 '\n\t'        Text.Whitespace
@@ -4168,7 +4168,7 @@
 ']'           Punctuation
 '\n'          Text.Whitespace
 
-'@sin-pcm'    Name.Function
+'@sin-pcm'    Name.Label
 ' '           Text.Whitespace
 '['           Punctuation
 '\n\t'        Text.Whitespace

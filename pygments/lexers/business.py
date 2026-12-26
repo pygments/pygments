@@ -194,7 +194,7 @@ class CobolLexer(RegexLexer):
              r'STANDARD-DEVIATION|STORED-CHAR-LENGTH|SUBSTITUTE(?:-CASE)?|'
              r'SUM|TAN|TEST-DATE-YYYYMMDD|TEST-DAY-YYYYDDD|TRIM|'
              r'UPPER-CASE|VARIANCE|WHEN-COMPILED|YEAR-TO-YYYY)\s*'
-             r'($|(?=[^\w\-]))', Name.Function),
+             r'($|(?=[^\w\-]))', Name.Builtin),
 
             # Booleans
             (r'(^|(?<=[^\w\-]))(true|false)\s*($|(?=[^\w\-]))', Name.Builtin),
@@ -539,7 +539,7 @@ class GoodDataCLLexer(RegexLexer):
             # Comments
             (r'#.*', Comment.Single),
             # Function call
-            (r'[a-z]\w*', Name.Function),
+            (r'[a-z]\w*', Name.Function.Call),
             # Argument list
             (r'\(', Punctuation, 'args-list'),
             # Punctuation
@@ -611,7 +611,8 @@ class MaqlLexer(RegexLexer):
                 suffix=r'\b'),
              Keyword),
             # FUNCNAME
-            (r'[a-z]\w*\b', Name.Function),
+            (r'[a-z]\w*\b(?=\s*\()', Name.Function.Call),
+            (r'[a-z]\w*\b', Name),
             # Comments
             (r'#.*', Comment.Single),
             # Punctuation

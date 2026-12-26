@@ -42,7 +42,7 @@ class DuelLexer(RegexLexer):
             (r'(<%[@=#!:]?)(.*?)(%>)',
              bygroups(Name.Tag, using(JavascriptLexer), Name.Tag)),
             (r'(<%\$)(.*?)(:)(.*?)(%>)',
-             bygroups(Name.Tag, Name.Function, Punctuation, String, Name.Tag)),
+             bygroups(Name.Tag, Name.Namespace, Punctuation, String, Name.Tag)),
             (r'(<%--)(.*?)(--%>)',
              bygroups(Name.Tag, Comment.Multiline, Name.Tag)),
             (r'(<script.*?>)(.*?)(</script>)',
@@ -433,7 +433,7 @@ class XQueryLexer(ExtendedRegexLexer):
             (r'(\s+)(variable)(\s+)(\$)',
              bygroups(Text, Keyword.Declaration, Text, Name.Variable), 'varname'),
             (r'(\s+)(function)(\s+)',
-             bygroups(Text, Keyword.Declaration, Text), 'root')
+             bygroups(Text, Keyword.Declaration, Text), ('root', 'function-declaration'))
         ],
         'varname': [
             (r'\(:', Comment, 'comment'),
@@ -619,6 +619,12 @@ class XQueryLexer(ExtendedRegexLexer):
             (r'(\{)', pushstate_operator_root_callback),
             (r'\(', Punctuation, 'root'),
         ],
+        'function-declaration': [
+            include('whitespace'),
+            (r'\(:', Comment, 'comment'),
+            (qname, Name.Function, ('#pop', 'qname_braren')),
+            default('#pop'),
+        ],
         'element_qname': [
             (qname, Name.Variable, 'root'),
         ],
@@ -738,7 +744,8 @@ class XQueryLexer(ExtendedRegexLexer):
              'operator'),
 
             (r'(declare|define)(\s+)(function)',
-             bygroups(Keyword.Declaration, Whitespace, Keyword.Declaration)),
+             bygroups(Keyword.Declaration, Whitespace, Keyword.Declaration),
+             'function-declaration'),
 
             (r'([{\[])', pushstate_operator_root_callback),
 
@@ -801,8 +808,8 @@ class XQueryLexer(ExtendedRegexLexer):
 
             # STANDALONE QNAMES
             (qname + r'(?=\s*\{)', Name.Tag, 'qname_braren'),
-            (qname + r'(?=\s*\([^:])', Name.Function, 'qname_braren'),
-            (r'(' + qname + ')(#)([0-9]+)', bygroups(Name.Function, Keyword.Type, Number.Integer)),
+            (qname + r'(?=\s*\([^:])', Name.Function.Call, 'qname_braren'),
+            (r'(' + qname + ')(#)([0-9]+)', bygroups(Name.Function.Call, Keyword.Type, Number.Integer)),
             (qname, Name.Tag, 'operator'),
         ]
     }
@@ -958,8 +965,8 @@ class SlimLexer(ExtendedRegexLexer):
         ],
 
         'css': [
-            (r'\.[\w:-]+', Name.Class, 'tag'),
-            (r'#[\w:-]+', Name.Function, 'tag'),
+            (r'\.[\w:-]+', Name.Class.Ref, 'tag'),
+            (r'#[\w:-]+', Name.Attribute, 'tag'),
         ],
 
         'eval-or-plain': [

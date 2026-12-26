@@ -322,7 +322,7 @@ class CudaLexer(CppLexer):
                 elif value in self.function_qualifiers:
                     token = Keyword.Reserved
                 elif value in self.functions:
-                    token = Name.Function
+                    token = Name.Builtin
             yield index, token, value
 
 
@@ -345,7 +345,7 @@ class SwigLexer(CppLexer):
         ],
         'statements': [
             # SWIG directives
-            (r'%[a-z_][a-z0-9_]*', Name.Function),
+            (r'%[a-z_][a-z0-9_]*', Keyword),
             # Special variables
             (r'\$\**&?\w+', Name),
             # Stringification / additional preprocessor directives
@@ -406,7 +406,7 @@ class MqlLexer(CppLexer):
         'statements': [
             (words(_mql_builtins.keywords, suffix=r'\b'), Keyword),
             (words(_mql_builtins.c_types, suffix=r'\b'), Keyword.Type),
-            (words(_mql_builtins.types, suffix=r'\b'), Name.Function),
+            (words(_mql_builtins.types, suffix=r'\b'), Keyword.Type),
             (words(_mql_builtins.constants, suffix=r'\b'), Name.Constant),
             (words(_mql_builtins.colors, prefix='(clr)?', suffix=r'\b'),
              Name.Constant),
@@ -534,8 +534,8 @@ class ArduinoLexer(CppLexer):
                 yield index, Keyword.Reserved, value
             elif value in self.suppress_highlight:
                 yield index, Name, value
-            elif value in self.functions:
-                yield index, Name.Function, value
+            elif token is Name and value in self.functions:
+                yield index, Name.Builtin, value
             else:
                 yield index, token, value
 
@@ -703,7 +703,7 @@ class PromelaLexer(CLexer):
             (words((
                 'assert', 'get_priority', 'printf', 'printm', 'set_priority'),
                 suffix=r'\b'),
-             Name.Function),
+             Name.Builtin),
             # Embedded C Code
             (words((
                 'c_code', 'c_decl', 'c_expr', 'c_state', 'c_track'),
@@ -718,7 +718,7 @@ class PromelaLexer(CLexer):
             (words((
                 'empty', 'enabled', 'eval', 'full', 'len', 'nempty', 'nfull',
                 'pc_value'), suffix=r'\b'),
-             Name.Function),
+             Name.Builtin),
             # Predefined (operators)
             (r'run\b', Operator.Word),
             # Declarators

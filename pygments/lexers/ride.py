@@ -8,8 +8,8 @@
     :license: BSD, see LICENSE for details.
 """
 
-from pygments.lexer import RegexLexer, words, include
-from pygments.token import Comment, Keyword, Name, Number, Punctuation, \
+from pygments.lexer import RegexLexer, bygroups, words, include
+from pygments.token import Comment, Keyword, Name, Number, Operator, Punctuation, \
     String, Text
 
 __all__ = ['RideLexer']
@@ -92,6 +92,8 @@ class RideLexer(RegexLexer):
             (r'utf8\'', String, 'utf8quote'),
             (r'base(58|64|16)\'', String, 'singlequote'),
             # Keywords
+            (r'(func)(\s+)(' + validName + r')',
+             bygroups(Keyword.Reserved, Text, Name.Function)),
             (reservedWords, Keyword.Reserved),
             (r'\{-#.*?#-\}', Keyword.Reserved),
             (r'FOLD<\d+>', Keyword.Reserved),
@@ -100,11 +102,11 @@ class RideLexer(RegexLexer):
             # Main
             # (specialName, Keyword.Reserved),
             # Prefix Operators
-            (words(builtinOps, prefix=r'\(', suffix=r'\)'), Name.Function),
+            (words(builtinOps, prefix=r'\(', suffix=r'\)'), Operator),
             # Infix Operators
-            (words(builtinOps), Name.Function),
-            (words(globalVariablesName), Name.Function),
-            (words(functionsName), Name.Function),
+            (words(builtinOps), Operator),
+            (words(globalVariablesName), Name.Builtin),
+            (words(functionsName), Name.Builtin),
             # Numbers
             include('numbers'),
             # Variable Names

@@ -131,7 +131,7 @@
 
 '\n'          Text.Whitespace
 
-'default alldep all' Name.Function
+'default alldep all' Name.Label
 '::'          Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -1517,7 +1517,7 @@
 
 '\n'          Text.Whitespace
 
-'default'     Name.Function
+'default'     Name.Label
 '::'          Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -1609,7 +1609,7 @@
 
 '# Build pseudo-external modules first when export is explicitly called\n' Comment
 
-'export'      Name.Function
+'export'      Name.Label
 '::'          Operator
 '\n'          Text.Whitespace
 
@@ -1674,7 +1674,7 @@
 
 '\n'          Text.Whitespace
 
-'install'     Name.Function
+'install'     Name.Label
 '::'          Operator
 '\n'          Text.Whitespace
 
@@ -1816,7 +1816,7 @@
 
 '# Clean up after pseudo-external modules\n' Comment
 
-'clean clobber realclean clobber_all distclean' Name.Function
+'clean clobber realclean clobber_all distclean' Name.Label
 '::'          Operator
 '\n'          Text.Whitespace
 
@@ -1858,7 +1858,7 @@
 
 'ifdef MOZ_ENABLE_LIBXUL\n' Comment.Preproc
 
-'tier_50'     Name.Function
+'tier_50'     Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -2010,7 +2010,7 @@
 
 '\n'          Text.Whitespace
 
-'tier_%'      Name.Function
+'tier_%'      Name.Label
 ':'           Operator
 '\n'          Text.Whitespace
 
@@ -2081,7 +2081,7 @@
 
 '#\n'         Comment
 
-'boehm'       Name.Function
+'boehm'       Name.Label
 ':'           Operator
 '\n'          Text.Whitespace
 
@@ -2101,7 +2101,7 @@
 
 '\n'          Text.Whitespace
 
-'nspr'        Name.Function
+'nspr'        Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 'boehm'       Name
@@ -2123,7 +2123,7 @@
 
 '\n'          Text.Whitespace
 
-'ldap'        Name.Function
+'ldap'        Name.Label
 ':'           Operator
 '\n'          Text.Whitespace
 
@@ -2143,7 +2143,7 @@
 
 '\n'          Text.Whitespace
 
-'distclean'   Name.Function
+'distclean'   Name.Label
 '::'          Operator
 '\n'          Text.Whitespace
 
@@ -2175,7 +2175,7 @@
 
 'ifeq ($(OS_ARCH),WINNT)\n' Comment.Preproc
 
-'rebase'      Name.Function
+'rebase'      Name.Label
 ':'           Operator
 '\n'          Text.Whitespace
 
@@ -2227,7 +2227,7 @@
 
 '\n'          Text.Whitespace
 
-'splitsymbols' Name.Function
+'splitsymbols' Name.Label
 ':'           Operator
 '\n'          Text.Whitespace
 
@@ -2503,7 +2503,7 @@
 
 '\n'          Text.Whitespace
 
-'signnss'     Name.Function
+'signnss'     Name.Label
 ':'           Operator
 '\n'          Text.Whitespace
 
@@ -2571,7 +2571,7 @@
 ')'           Keyword
 '\n'          Text.Whitespace
 
-'deliver'     Name.Function
+'deliver'     Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 'splitsymbols' Name

@@ -177,7 +177,7 @@ class HttpLexer(RegexLexer):
         'root': [
             (r'([a-zA-Z][-_a-zA-Z]+)( +)([^ ]+)( +)'
              r'(HTTP)(/)(1\.[01]|2(?:\.0)?|3)(\r?\n|\Z)',
-             bygroups(Name.Function, Text, Name.Namespace, Text,
+             bygroups(Keyword, Text, Name.Entity, Text,
                       Keyword.Reserved, Operator, Number, Text),
              'headers'),
             (r'(HTTP)(/)(1\.[01]|2(?:\.0)?|3)( +)(\d{3})(?:( +)([^\r\n]*))?(\r?\n|\Z)',

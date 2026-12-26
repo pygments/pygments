@@ -3,7 +3,7 @@
 
 '\n'          Text.Whitespace
 
-'%include'    Name.Function
+'%include'    Keyword
 ' '           Text.Whitespace
 '<'           Operator
 'javahead'    Name
@@ -22,7 +22,7 @@
 '/* Fragments */' Comment.Multiline
 '\n'          Text.Whitespace
 
-'%fragment'   Name.Function
+'%fragment'   Keyword
 '('           Punctuation
 '"'           Literal.String
 'SWIG_PackData' Literal.String
@@ -242,7 +242,7 @@
 
 '\n'          Text.Whitespace
 
-'%fragment'   Name.Function
+'%fragment'   Keyword
 '('           Punctuation
 '"'           Literal.String
 'SWIG_UnPackData' Literal.String
@@ -689,7 +689,7 @@
 '/* Primitive types */' Comment.Multiline
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -708,7 +708,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -727,7 +727,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -750,7 +750,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -773,7 +773,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -792,7 +792,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -815,7 +815,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -834,7 +834,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -857,7 +857,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -876,7 +876,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -899,7 +899,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -922,7 +922,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -949,7 +949,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -968,7 +968,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -987,7 +987,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -1001,7 +1001,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -1020,7 +1020,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -1039,7 +1039,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -1062,7 +1062,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -1085,7 +1085,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -1104,7 +1104,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -1127,7 +1127,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -1146,7 +1146,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -1169,7 +1169,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -1188,7 +1188,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -1211,7 +1211,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -1234,7 +1234,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -1261,7 +1261,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -1280,7 +1280,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -1299,7 +1299,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -1313,7 +1313,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -1332,7 +1332,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -1351,7 +1351,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -1374,7 +1374,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -1397,7 +1397,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -1416,7 +1416,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -1439,7 +1439,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -1458,7 +1458,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -1481,7 +1481,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -1500,7 +1500,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -1523,7 +1523,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -1546,7 +1546,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -1573,7 +1573,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -1592,7 +1592,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -1611,7 +1611,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -1625,7 +1625,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -1656,7 +1656,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -1687,7 +1687,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -1723,7 +1723,7 @@
 '/* JNI types */' Comment.Multiline
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -1735,7 +1735,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -1747,7 +1747,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -1759,7 +1759,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -1771,7 +1771,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -1783,7 +1783,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -1795,7 +1795,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -1807,7 +1807,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -1819,7 +1819,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -1831,7 +1831,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -1843,7 +1843,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -1855,7 +1855,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -1867,7 +1867,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -1879,7 +1879,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -1891,7 +1891,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -1903,7 +1903,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -1915,7 +1915,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -1927,7 +1927,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -1939,7 +1939,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -1953,7 +1953,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -1965,7 +1965,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -1977,7 +1977,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -1989,7 +1989,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -2001,7 +2001,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -2013,7 +2013,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -2025,7 +2025,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -2037,7 +2037,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -2049,7 +2049,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -2061,7 +2061,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -2073,7 +2073,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -2085,7 +2085,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -2097,7 +2097,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -2109,7 +2109,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -2121,7 +2121,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -2133,7 +2133,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -2145,7 +2145,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -2157,7 +2157,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -2169,7 +2169,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -2183,7 +2183,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -2195,7 +2195,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -2207,7 +2207,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -2219,7 +2219,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -2231,7 +2231,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -2243,7 +2243,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -2255,7 +2255,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -2267,7 +2267,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -2279,7 +2279,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -2291,7 +2291,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -2303,7 +2303,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -2315,7 +2315,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -2327,7 +2327,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -2339,7 +2339,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -2351,7 +2351,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -2363,7 +2363,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -2375,7 +2375,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -2387,7 +2387,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -2399,7 +2399,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -2416,7 +2416,7 @@
 '/* Non primitive types */' Comment.Multiline
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -2428,7 +2428,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -2440,7 +2440,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -2454,7 +2454,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -2469,7 +2469,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -2484,7 +2484,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -2501,7 +2501,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -2515,7 +2515,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -2529,7 +2529,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -2545,7 +2545,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -2559,7 +2559,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -2573,7 +2573,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -2592,7 +2592,7 @@
 '/* pointer to a class member */' Comment.Multiline
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -2611,7 +2611,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -2630,7 +2630,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -2659,7 +2659,7 @@
 '/* primitive types */' Comment.Multiline
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'in'          Name
 ')'           Punctuation
@@ -2691,7 +2691,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorout' Name
 ')'           Punctuation
@@ -2723,7 +2723,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javadirectorin' Name
 ')'           Punctuation
@@ -2735,7 +2735,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javadirectorout' Name
 ')'           Punctuation
@@ -2749,7 +2749,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'in'          Name
 ')'           Punctuation
@@ -2854,7 +2854,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorout' Name
 ')'           Punctuation
@@ -2959,7 +2959,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -2978,7 +2978,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -2997,7 +2997,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -3018,7 +3018,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -3039,7 +3039,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -3058,7 +3058,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -3079,7 +3079,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -3098,7 +3098,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -3119,7 +3119,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -3138,7 +3138,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -3159,7 +3159,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -3180,7 +3180,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -3199,7 +3199,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -3220,7 +3220,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javadirectorin' Name
 ')'           Punctuation
@@ -3314,7 +3314,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javadirectorout' Name
 ')'           Punctuation
@@ -3408,7 +3408,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -3432,7 +3432,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -3456,7 +3456,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -3482,7 +3482,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -3508,7 +3508,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -3532,7 +3532,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -3558,7 +3558,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -3582,7 +3582,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -3608,7 +3608,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -3632,7 +3632,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -3658,7 +3658,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -3684,7 +3684,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -3708,7 +3708,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -3740,7 +3740,7 @@
 '/* Convert from BigInteger using the toByteArray member function */' Comment.Multiline
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'in'          Name
 ')'           Punctuation
@@ -4037,7 +4037,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorout' Name
 ')'           Punctuation
@@ -4339,7 +4339,7 @@
 "/* Convert to BigInteger - byte array holds number in 2's complement big endian format */" Comment.Multiline
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -4593,7 +4593,7 @@
 '/* Convert to BigInteger (see out typemap) */' Comment.Multiline
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -4861,7 +4861,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javadirectorin' Name
 ')'           Punctuation
@@ -4877,7 +4877,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javadirectorout' Name
 ')'           Punctuation
@@ -4898,7 +4898,7 @@
 '/* char * - treat as String */' Comment.Multiline
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'in'          Name
 ','           Punctuation
@@ -4981,7 +4981,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorout' Name
 ','           Punctuation
@@ -5069,7 +5069,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -5160,7 +5160,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'freearg'     Name
 ','           Punctuation
@@ -5207,7 +5207,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ','           Punctuation
@@ -5255,7 +5255,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javadirectorin' Name
 ')'           Punctuation
@@ -5269,7 +5269,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javadirectorout' Name
 ')'           Punctuation
@@ -5288,7 +5288,7 @@
 '/* char *& - treat as String */' Comment.Multiline
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'in'          Name
 ','           Punctuation
@@ -5390,7 +5390,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'freearg'     Name
 ','           Punctuation
@@ -5445,7 +5445,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ','           Punctuation
@@ -5498,7 +5498,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -5509,7 +5509,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javadirectorin' Name
 ')'           Punctuation
@@ -5521,7 +5521,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javadirectorout' Name
 ')'           Punctuation
@@ -5533,7 +5533,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -5556,7 +5556,7 @@
 '/* primitive types by reference */' Comment.Multiline
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'in'          Name
 ')'           Punctuation
@@ -5609,7 +5609,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorout' Name
 ','           Punctuation
@@ -5669,7 +5669,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javadirectorin' Name
 ')'           Punctuation
@@ -5685,7 +5685,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javadirectorout' Name
 ')'           Punctuation
@@ -5703,7 +5703,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'in'          Name
 ')'           Punctuation
@@ -5939,7 +5939,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorout' Name
 ','           Punctuation
@@ -6105,7 +6105,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -6128,7 +6128,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -6151,7 +6151,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -6176,7 +6176,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -6201,7 +6201,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -6224,7 +6224,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -6249,7 +6249,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -6272,7 +6272,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -6297,7 +6297,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -6320,7 +6320,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -6345,7 +6345,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -6370,7 +6370,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -6393,7 +6393,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -6418,7 +6418,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javadirectorin' Name
 ')'           Punctuation
@@ -6632,7 +6632,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javadirectorout' Name
 ')'           Punctuation
@@ -6848,7 +6848,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -6877,7 +6877,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -6906,7 +6906,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -6937,7 +6937,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -6968,7 +6968,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -6997,7 +6997,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -7028,7 +7028,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -7057,7 +7057,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -7088,7 +7088,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -7117,7 +7117,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -7148,7 +7148,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -7179,7 +7179,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -7208,7 +7208,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -7245,7 +7245,7 @@
 '/* Similar to unsigned long long */' Comment.Multiline
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'in'          Name
 ')'           Punctuation
@@ -7562,7 +7562,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorout' Name
 ','           Punctuation
@@ -7886,7 +7886,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -8142,7 +8142,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javadirectorin' Name
 ')'           Punctuation
@@ -8162,7 +8162,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javadirectorout' Name
 ')'           Punctuation
@@ -8187,7 +8187,7 @@
 '/* Default handling. Object passed by value. Convert to a pointer */' Comment.Multiline
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'in'          Name
 ')'           Punctuation
@@ -8272,7 +8272,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorout' Name
 ')'           Punctuation
@@ -8357,7 +8357,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -8472,7 +8472,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -8519,7 +8519,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javadirectorin' Name
 ')'           Punctuation
@@ -8531,7 +8531,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javadirectorout' Name
 ')'           Punctuation
@@ -8548,7 +8548,7 @@
 '/* Generic pointers and references */' Comment.Multiline
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'in'          Name
 ')'           Punctuation
@@ -8576,7 +8576,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'in'          Name
 ','           Punctuation
@@ -8690,7 +8690,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'in'          Name
 ')'           Punctuation
@@ -8756,7 +8756,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -8786,7 +8786,7 @@
 ' '           Text.Whitespace
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ','           Punctuation
@@ -8888,7 +8888,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -8920,7 +8920,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorout' Name
 ','           Punctuation
@@ -8954,7 +8954,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorout' Name
 ','           Punctuation
@@ -8995,7 +8995,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -9036,7 +9036,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -9084,7 +9084,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorout' Name
 ','           Punctuation
@@ -9156,7 +9156,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -9198,7 +9198,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javadirectorin' Name
 ')'           Punctuation
@@ -9222,7 +9222,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javadirectorin' Name
 ')'           Punctuation
@@ -9236,7 +9236,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javadirectorout' Name
 ')'           Punctuation
@@ -9270,7 +9270,7 @@
 '/* Default array handling */' Comment.Multiline
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'in'          Name
 ')'           Punctuation
@@ -9299,7 +9299,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -9329,7 +9329,7 @@
 ' '           Text.Whitespace
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'freearg'     Name
 ')'           Punctuation
@@ -9355,7 +9355,7 @@
 '/* char arrays - treat as String */' Comment.Multiline
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'in'          Name
 ','           Punctuation
@@ -9444,7 +9444,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorout' Name
 ','           Punctuation
@@ -9533,7 +9533,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -9630,7 +9630,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'argout'      Name
 ')'           Punctuation
@@ -9649,7 +9649,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'freearg'     Name
 ','           Punctuation
@@ -9702,7 +9702,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ','           Punctuation
@@ -9756,7 +9756,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javadirectorin' Name
 ')'           Punctuation
@@ -9776,7 +9776,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javadirectorout' Name
 ')'           Punctuation
@@ -9801,7 +9801,7 @@
 '/* JNI types */' Comment.Multiline
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'in'          Name
 ')'           Punctuation
@@ -9915,7 +9915,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorout' Name
 ')'           Punctuation
@@ -10029,7 +10029,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -10143,7 +10143,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -10161,7 +10161,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -10179,7 +10179,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -10197,7 +10197,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -10215,7 +10215,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -10233,7 +10233,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -10251,7 +10251,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -10269,7 +10269,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -10287,7 +10287,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -10305,7 +10305,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -10329,7 +10329,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -10347,7 +10347,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -10365,7 +10365,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -10383,7 +10383,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -10401,7 +10401,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -10419,7 +10419,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -10437,7 +10437,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -10455,7 +10455,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -10473,7 +10473,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -10499,7 +10499,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javadirectorin' Name
 ')'           Punctuation
@@ -10605,7 +10605,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javadirectorout' Name
 ')'           Punctuation
@@ -10716,7 +10716,7 @@
 
 '\n'          Text.Whitespace
 
-'%typecheck'  Name.Function
+'%typecheck'  Keyword
 '('           Punctuation
 'SWIG_TYPECHECK_BOOL' Name
 ')'           Punctuation
@@ -10749,7 +10749,7 @@
 
 '\n'          Text.Whitespace
 
-'%typecheck'  Name.Function
+'%typecheck'  Keyword
 '('           Punctuation
 'SWIG_TYPECHECK_CHAR' Name
 ')'           Punctuation
@@ -10783,7 +10783,7 @@
 
 '\n'          Text.Whitespace
 
-'%typecheck'  Name.Function
+'%typecheck'  Keyword
 '('           Punctuation
 'SWIG_TYPECHECK_INT8' Name
 ')'           Punctuation
@@ -10820,7 +10820,7 @@
 
 '\n'          Text.Whitespace
 
-'%typecheck'  Name.Function
+'%typecheck'  Keyword
 '('           Punctuation
 'SWIG_TYPECHECK_INT16' Name
 ')'           Punctuation
@@ -10874,7 +10874,7 @@
 
 '\n'          Text.Whitespace
 
-'%typecheck'  Name.Function
+'%typecheck'  Keyword
 '('           Punctuation
 'SWIG_TYPECHECK_INT32' Name
 ')'           Punctuation
@@ -10944,7 +10944,7 @@
 
 '\n'          Text.Whitespace
 
-'%typecheck'  Name.Function
+'%typecheck'  Keyword
 '('           Punctuation
 'SWIG_TYPECHECK_INT64' Name
 ')'           Punctuation
@@ -11022,7 +11022,7 @@
 
 '\n'          Text.Whitespace
 
-'%typecheck'  Name.Function
+'%typecheck'  Keyword
 '('           Punctuation
 'SWIG_TYPECHECK_INT128' Name
 ')'           Punctuation
@@ -11058,7 +11058,7 @@
 
 '\n'          Text.Whitespace
 
-'%typecheck'  Name.Function
+'%typecheck'  Keyword
 '('           Punctuation
 'SWIG_TYPECHECK_FLOAT' Name
 ')'           Punctuation
@@ -11091,7 +11091,7 @@
 
 '\n'          Text.Whitespace
 
-'%typecheck'  Name.Function
+'%typecheck'  Keyword
 '('           Punctuation
 'SWIG_TYPECHECK_DOUBLE' Name
 ')'           Punctuation
@@ -11124,7 +11124,7 @@
 
 '\n'          Text.Whitespace
 
-'%typecheck'  Name.Function
+'%typecheck'  Keyword
 '('           Punctuation
 'SWIG_TYPECHECK_STRING' Name
 ')'           Punctuation
@@ -11174,7 +11174,7 @@
 
 '\n'          Text.Whitespace
 
-'%typecheck'  Name.Function
+'%typecheck'  Keyword
 '('           Punctuation
 'SWIG_TYPECHECK_BOOL_ARRAY' Name
 ')'           Punctuation
@@ -11193,7 +11193,7 @@
 
 '\n'          Text.Whitespace
 
-'%typecheck'  Name.Function
+'%typecheck'  Keyword
 '('           Punctuation
 'SWIG_TYPECHECK_CHAR_ARRAY' Name
 ')'           Punctuation
@@ -11212,7 +11212,7 @@
 
 '\n'          Text.Whitespace
 
-'%typecheck'  Name.Function
+'%typecheck'  Keyword
 '('           Punctuation
 'SWIG_TYPECHECK_INT8_ARRAY' Name
 ')'           Punctuation
@@ -11231,7 +11231,7 @@
 
 '\n'          Text.Whitespace
 
-'%typecheck'  Name.Function
+'%typecheck'  Keyword
 '('           Punctuation
 'SWIG_TYPECHECK_INT16_ARRAY' Name
 ')'           Punctuation
@@ -11250,7 +11250,7 @@
 
 '\n'          Text.Whitespace
 
-'%typecheck'  Name.Function
+'%typecheck'  Keyword
 '('           Punctuation
 'SWIG_TYPECHECK_INT32_ARRAY' Name
 ')'           Punctuation
@@ -11269,7 +11269,7 @@
 
 '\n'          Text.Whitespace
 
-'%typecheck'  Name.Function
+'%typecheck'  Keyword
 '('           Punctuation
 'SWIG_TYPECHECK_INT64_ARRAY' Name
 ')'           Punctuation
@@ -11288,7 +11288,7 @@
 
 '\n'          Text.Whitespace
 
-'%typecheck'  Name.Function
+'%typecheck'  Keyword
 '('           Punctuation
 'SWIG_TYPECHECK_FLOAT_ARRAY' Name
 ')'           Punctuation
@@ -11307,7 +11307,7 @@
 
 '\n'          Text.Whitespace
 
-'%typecheck'  Name.Function
+'%typecheck'  Keyword
 '('           Punctuation
 'SWIG_TYPECHECK_DOUBLE_ARRAY' Name
 ')'           Punctuation
@@ -11326,7 +11326,7 @@
 
 '\n'          Text.Whitespace
 
-'%typecheck'  Name.Function
+'%typecheck'  Keyword
 '('           Punctuation
 'SWIG_TYPECHECK_OBJECT_ARRAY' Name
 ')'           Punctuation
@@ -11345,7 +11345,7 @@
 
 '\n'          Text.Whitespace
 
-'%typecheck'  Name.Function
+'%typecheck'  Keyword
 '('           Punctuation
 'SWIG_TYPECHECK_POINTER' Name
 ')'           Punctuation
@@ -11418,7 +11418,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'throws'      Keyword
 ')'           Punctuation
@@ -11516,7 +11516,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'throws'      Keyword
 ')'           Punctuation
@@ -11585,7 +11585,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'throws'      Keyword
 ')'           Punctuation
@@ -11633,7 +11633,7 @@
 '/* The javain typemap is used for converting function parameter types from the type \n * used in the proxy, module or type wrapper class to the type used in the JNI class. */' Comment.Multiline
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javain'      Name
 ')'           Punctuation
@@ -11842,7 +11842,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javain'      Name
 ')'           Punctuation
@@ -11873,7 +11873,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javain'      Name
 ')'           Punctuation
@@ -11977,7 +11977,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javain'      Name
 ')'           Punctuation
@@ -11989,7 +11989,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javain'      Name
 ')'           Punctuation
@@ -12014,7 +12014,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javain'      Name
 ')'           Punctuation
@@ -12038,7 +12038,7 @@
 '/* The javaout typemap is used for converting function return types from the return type\n * used in the JNI class to the type returned by the proxy, module or type wrapper class. */' Comment.Multiline
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javaout'     Name
 ')'           Punctuation
@@ -12254,7 +12254,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javaout'     Name
 ')'           Punctuation
@@ -12294,7 +12294,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javaout'     Name
 ')'           Punctuation
@@ -12405,7 +12405,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javaout'     Name
 ')'           Punctuation
@@ -12424,7 +12424,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javaout'     Name
 ')'           Punctuation
@@ -12453,7 +12453,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javaout'     Name
 ')'           Punctuation
@@ -12484,7 +12484,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javaout'     Name
 ')'           Punctuation
@@ -12547,7 +12547,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javaout'     Name
 ')'           Punctuation
@@ -12614,7 +12614,7 @@
 '/* Pointer reference typemaps */' Comment.Multiline
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -12630,7 +12630,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -12646,7 +12646,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -12662,7 +12662,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javain'      Name
 ')'           Punctuation
@@ -12678,7 +12678,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javaout'     Name
 ')'           Punctuation
@@ -12737,7 +12737,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'in'          Name
 ')'           Punctuation
@@ -12791,7 +12791,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'out'         Name
 ')'           Punctuation
@@ -12829,7 +12829,7 @@
 '/* Typemaps used for the generation of proxy and type wrapper class code */' Comment.Multiline
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javabase'    Name
 ')'           Punctuation
@@ -12866,7 +12866,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javaclassmodifiers' Name
 ')'           Punctuation
@@ -12904,7 +12904,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javacode'    Name
 ')'           Punctuation
@@ -12941,7 +12941,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javaimports' Name
 ')'           Punctuation
@@ -12978,7 +12978,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javainterfaces' Name
 ')'           Punctuation
@@ -13022,7 +13022,7 @@
 
 '\n'          Text.Whitespace
 
-'%define'     Name.Function
+'%define'     Keyword
 ' '           Text.Whitespace
 'SWIG_JAVABODY_METHODS' Name
 '('           Punctuation
@@ -13049,13 +13049,13 @@
 'TYPE'        Name
 ')'           Punctuation
 ' '           Text.Whitespace
-'%enddef'     Name.Function
+'%enddef'     Keyword
 ' '           Text.Whitespace
 '// legacy name\n' Comment.Single
 
 '\n'          Text.Whitespace
 
-'%define'     Name.Function
+'%define'     Keyword
 ' '           Text.Whitespace
 'SWIG_JAVABODY_PROXY' Name
 '('           Punctuation
@@ -13074,7 +13074,7 @@
 
 '// Base proxy classes\n' Comment.Single
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javabody'    Name
 ')'           Punctuation
@@ -13200,7 +13200,7 @@
 
 '// Derived proxy classes\n' Comment.Single
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javabody_derived' Name
 ')'           Punctuation
@@ -13320,12 +13320,12 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%enddef'     Name.Function
+'%enddef'     Keyword
 '\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
-'%define'     Name.Function
+'%define'     Keyword
 ' '           Text.Whitespace
 'SWIG_JAVABODY_TYPEWRAPPER' Name
 '('           Punctuation
@@ -13347,7 +13347,7 @@
 
 '// Typewrapper classes\n' Comment.Single
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javabody'    Name
 ')'           Punctuation
@@ -13491,7 +13491,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javabody'    Name
 ')'           Punctuation
@@ -13612,7 +13612,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%enddef'     Name.Function
+'%enddef'     Keyword
 '\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
@@ -13649,7 +13649,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javafinalize' Name
 ')'           Punctuation
@@ -13694,7 +13694,7 @@
 
 '\n'          Text.Whitespace
 
-'%define'     Name.Function
+'%define'     Keyword
 ' '           Text.Whitespace
 'SWIG_PROXY_CONSTRUCTOR' Name
 '('           Punctuation
@@ -13711,7 +13711,7 @@
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javaconstruct' Name
 ','           Punctuation
@@ -13744,12 +13744,12 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%enddef'     Name.Function
+'%enddef'     Keyword
 '\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
-'%define'     Name.Function
+'%define'     Keyword
 ' '           Text.Whitespace
 'SWIG_DIRECTOR_OWNED' Name
 '('           Punctuation
@@ -13772,7 +13772,7 @@
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'%enddef'     Name.Function
+'%enddef'     Keyword
 '\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
@@ -13793,7 +13793,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javadestruct' Name
 ','           Punctuation
@@ -13879,7 +13879,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javadestruct_derived' Name
 ','           Punctuation
@@ -13974,7 +13974,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directordisconnect' Name
 ','           Punctuation
@@ -14028,7 +14028,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorowner_release' Name
 ','           Punctuation
@@ -14082,7 +14082,7 @@
 
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorowner_take' Name
 ','           Punctuation
@@ -14169,7 +14169,7 @@
 
 '\n'          Text.Whitespace
 
-'%pragma'     Name.Function
+'%pragma'     Keyword
 '('           Punctuation
 'java'        Name
 ')'           Punctuation
@@ -14181,7 +14181,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%pragma'     Name.Function
+'%pragma'     Keyword
 '('           Punctuation
 'java'        Name
 ')'           Punctuation
@@ -14200,7 +14200,7 @@
 
 '\n'          Text.Whitespace
 
-'%apply'      Name.Function
+'%apply'      Keyword
 ' '           Text.Whitespace
 'unsigned'    Keyword.Type
 ' '           Text.Whitespace
@@ -14214,7 +14214,7 @@
 ';'           Punctuation
 '\n'          Text.Whitespace
 
-'%apply'      Name.Function
+'%apply'      Keyword
 ' '           Text.Whitespace
 'const'       Keyword
 ' '           Text.Whitespace
@@ -14241,7 +14241,7 @@
 '/* Array reference typemaps */' Comment.Multiline
 '\n'          Text.Whitespace
 
-'%apply'      Name.Function
+'%apply'      Keyword
 ' '           Text.Whitespace
 'SWIGTYPE'    Name
 ' '           Text.Whitespace
@@ -14268,7 +14268,7 @@
 '/* const pointers */' Comment.Multiline
 '\n'          Text.Whitespace
 
-'%apply'      Name.Function
+'%apply'      Keyword
 ' '           Text.Whitespace
 'SWIGTYPE'    Name
 ' '           Text.Whitespace
@@ -14289,7 +14289,7 @@
 '/* String & length */' Comment.Multiline
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jni'         Name
 ')'           Punctuation
@@ -14311,7 +14311,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jtype'       Name
 ')'           Punctuation
@@ -14333,7 +14333,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'jstype'      Name
 ')'           Punctuation
@@ -14355,7 +14355,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'javain'      Name
 ')'           Punctuation
@@ -14377,7 +14377,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'freearg'     Name
 ')'           Punctuation
@@ -14398,7 +14398,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'in'          Name
 ')'           Punctuation
@@ -14510,7 +14510,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'argout'      Name
 ')'           Punctuation
@@ -14564,7 +14564,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorin'  Name
 ','           Punctuation
@@ -14649,7 +14649,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%typemap'    Name.Function
+'%typemap'    Keyword
 '('           Punctuation
 'directorargout' Name
 ')'           Punctuation
@@ -14698,7 +14698,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'%apply'      Name.Function
+'%apply'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
 'char'        Keyword.Type
@@ -14734,7 +14734,7 @@
 '/* java keywords */' Comment.Multiline
 '\n'          Text.Whitespace
 
-'%include'    Name.Function
+'%include'    Keyword
 ' '           Text.Whitespace
 '<'           Operator
 'javakw'      Name
@@ -14747,7 +14747,7 @@
 
 '// Default enum handling\n' Comment.Single
 
-'%include'    Name.Function
+'%include'    Keyword
 ' '           Text.Whitespace
 '<'           Operator
 'enumtypesafe' Name

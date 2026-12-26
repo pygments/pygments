@@ -172,17 +172,17 @@
 
 'function'    Name.Builtin
 ' '           Text.Whitespace
-'#mypack:hooks/raycast/begin' Name.Function
+'#mypack:hooks/raycast/begin' Name.Function.Call
 '\n\n'        Text.Whitespace
 
 'function'    Name.Builtin
 ' '           Text.Whitespace
-'mypack:raycast/loop' Name.Function
+'mypack:raycast/loop' Name.Function.Call
 '\n\n'        Text.Whitespace
 
 'function'    Name.Builtin
 ' '           Text.Whitespace
-'#mypack:hooks/raycast/end' Name.Function
+'#mypack:hooks/raycast/end' Name.Function.Call
 '\n\n'        Text.Whitespace
 
 '# this is a comment' Comment.Single
@@ -209,7 +209,7 @@
 ' '           Text.Whitespace
 '@s'          Name.Variable
 ' '           Text.Whitespace
-'minecraft:night_vision' Name.Function
+'minecraft:night_vision' Name.Entity
 ' '           Text.Whitespace
 '999999'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -224,7 +224,7 @@
 ' '           Text.Whitespace
 '@s'          Name.Variable
 ' '           Text.Whitespace
-'minecraft:night_vision' Name.Function
+'minecraft:night_vision' Name.Entity
 ' '           Text.Whitespace
 '999999'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -466,34 +466,36 @@
 '-10'         Literal.Number.Float
 ' '           Text.Whitespace
 'run'         Keyword.Constant
-'\n\nfunction' Name.Builtin
+'\n\n'        Text.Whitespace
+
+'function'    Name.Builtin
 ' '           Text.Whitespace
-'mypack:foo'  Name.Function
+'mypack:foo'  Name.Function.Call
 '\n'          Text.Whitespace
 
 'function'    Name.Builtin
 ' '           Text.Whitespace
-'mypack:foo/bar' Name.Function
+'mypack:foo/bar' Name.Function.Call
 '\n'          Text.Whitespace
 
 'function'    Name.Builtin
 ' '           Text.Whitespace
-'mypack:foo/bar/baz' Name.Function
+'mypack:foo/bar/baz' Name.Function.Call
 '\n'          Text.Whitespace
 
 'function'    Name.Builtin
 ' '           Text.Whitespace
-'#mypack:foo' Name.Function
+'#mypack:foo' Name.Function.Call
 '\n'          Text.Whitespace
 
 'function'    Name.Builtin
 ' '           Text.Whitespace
-'#mypack:foo/bar' Name.Function
+'#mypack:foo/bar' Name.Function.Call
 '\n'          Text.Whitespace
 
 'function'    Name.Builtin
 ' '           Text.Whitespace
-'#mypack:foo/bar/baz' Name.Function
+'#mypack:foo/bar/baz' Name.Function.Call
 '\n\n'        Text.Whitespace
 
 'execute'     Name.Builtin
@@ -508,7 +510,7 @@
 ' '           Text.Whitespace
 '~'           Operator
 ' '           Text.Whitespace
-'minecraft:oak_log' Name.Function
+'minecraft:oak_log' Name.Entity
 '['           Punctuation
 'axis'        Name.Attribute
 '='           Punctuation
@@ -528,7 +530,7 @@
 ' '           Text.Whitespace
 '~'           Operator
 ' '           Text.Whitespace
-'minecraft:oak_leaves' Name.Function
+'minecraft:oak_leaves' Name.Entity
 '['           Punctuation
 'distance'    Name.Attribute
 '='           Punctuation
@@ -548,7 +550,7 @@
 ' '           Text.Whitespace
 '~'           Operator
 ' '           Text.Whitespace
-'minecraft:oak_leaves' Name.Function
+'minecraft:oak_leaves' Name.Entity
 '['           Punctuation
 'persistent'  Name.Attribute
 '='           Punctuation
@@ -568,7 +570,7 @@
 ' '           Text.Whitespace
 '~'           Operator
 ' '           Text.Whitespace
-'minecraft:oak_leaves' Name.Function
+'minecraft:oak_leaves' Name.Entity
 '['           Punctuation
 'persistent'  Name.Attribute
 '='           Punctuation
@@ -588,7 +590,7 @@
 ' '           Text.Whitespace
 '~'           Operator
 ' '           Text.Whitespace
-'minecraft:oak_leaves' Name.Function
+'minecraft:oak_leaves' Name.Entity
 '['           Punctuation
 'distance'    Name.Attribute
 '='           Punctuation
@@ -612,7 +614,7 @@
 ' '           Text.Whitespace
 '~'           Operator
 ' '           Text.Whitespace
-'#minecraft:leaves' Name.Function
+'#minecraft:leaves' Name.Entity
 '['           Punctuation
 'distance'    Name.Attribute
 '='           Punctuation
@@ -632,7 +634,7 @@
 ' '           Text.Whitespace
 '~'           Operator
 ' '           Text.Whitespace
-'#minecraft:leaves' Name.Function
+'#minecraft:leaves' Name.Entity
 '['           Punctuation
 'distance'    Name.Attribute
 '='           Punctuation
@@ -652,7 +654,7 @@
 ' '           Text.Whitespace
 '~'           Operator
 ' '           Text.Whitespace
-'mypack:foo'  Name.Function
+'mypack:foo'  Name.Entity
 '{'           Punctuation
 'foo'         Name.Attribute
 ':'           Punctuation
@@ -670,7 +672,7 @@
 ' '           Text.Whitespace
 '~'           Operator
 ' '           Text.Whitespace
-'mypack:foo'  Name.Function
+'mypack:foo'  Name.Entity
 '{'           Punctuation
 'foo'         Name.Attribute
 ':'           Punctuation
@@ -689,7 +691,7 @@
 ' '           Text.Whitespace
 '~'           Operator
 ' '           Text.Whitespace
-'mypack:foo'  Name.Function
+'mypack:foo'  Name.Entity
 '['           Punctuation
 'facing'      Name.Attribute
 '='           Punctuation
@@ -713,7 +715,7 @@
 ' '           Text.Whitespace
 '~'           Operator
 ' '           Text.Whitespace
-'mypack:foo'  Name.Function
+'mypack:foo'  Name.Entity
 '['           Punctuation
 'facing'      Name.Attribute
 ' '           Text.Whitespace
@@ -739,7 +741,7 @@
 ' '           Text.Whitespace
 '~'           Operator
 ' '           Text.Whitespace
-'minecraft:dispenser' Name.Function
+'minecraft:dispenser' Name.Entity
 '['           Punctuation
 'facing'      Name.Attribute
 '='           Punctuation
@@ -1858,7 +1860,7 @@
 ' '           Text.Whitespace
 '@s'          Name.Variable
 ' '           Text.Whitespace
-'minecraft:diamond_sword' Name.Function
+'minecraft:diamond_sword' Name.Entity
 '{'           Punctuation
 'display'     Name.Attribute
 ':'           Punctuation

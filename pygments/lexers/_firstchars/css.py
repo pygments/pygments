@@ -168,7 +168,6 @@ DATA = {
     'f2ad8910a76b9f14': 'ajlprxzz',
     'f3147b86106c2a1e': '##',
     'f3f353dd7062439c': '--09AZ__az\U0010ffff\U0010ffff',
-    'f653c7d0d6be1218': '##..',
     'f86c347c181ef401': '-.09\U0010ffff\U0010ffff',
     'fe0421832e0960c3': 'HHQQcgiikmptvvxx',
 }

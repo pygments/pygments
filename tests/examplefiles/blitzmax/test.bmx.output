@@ -89,9 +89,9 @@
 '?Not Debug'  Comment.Preproc
 '\n'          Text.Whitespace
 
-'Print'       Name.Function
+'Print'       Name.Function.Call
 '('           Punctuation
-'_name123'    Name.Function
+'_name123'    Name.Function.Call
 '('           Punctuation
 'ga'          Name.Variable
 ','           Punctuation
@@ -290,7 +290,7 @@
 '?Win32'      Comment.Preproc
 '\n'          Text.Whitespace
 
-'abc'         Name.Function
+'abc'         Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -298,7 +298,7 @@
 '?Linux'      Comment.Preproc
 '\n'          Text.Whitespace
 
-'abc'         Name.Function
+'abc'         Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -364,7 +364,7 @@
 ' '           Text.Whitespace
 'MyClass'     Name.Class.Ref
 '.'           Literal.Number.Float
-'TestMethod'  Name.Function
+'TestMethod'  Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -374,7 +374,7 @@
 'MyClass'     Name.Class.Ref
 ')'           Punctuation
 '.'           Literal.Number.Float
-'TestMethod'  Name.Function
+'TestMethod'  Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -394,7 +394,7 @@
 
 'myinst'      Name.Variable
 '.'           Literal.Number.Float
-'TestMethod'  Name.Function
+'TestMethod'  Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n\n'        Text.Whitespace
@@ -452,7 +452,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'MyClass'     Name.Function
+'MyClass'     Name.Function.Call
 '('           Punctuation
 'm_foo'       Name.Variable
 ')'           Punctuation
@@ -465,7 +465,7 @@
 '.'           Literal.Number.Float
 'm_bar'       Name.Variable
 '.'           Literal.Number.Float
-'Yell'        Name.Function
+'Yell'        Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n\t'        Text.Whitespace
@@ -479,7 +479,7 @@
 '('           Punctuation
 ')'           Punctuation
 '\n\t\t'      Text.Whitespace
-'Print'       Name.Function
+'Print'       Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'huzzah!'     Literal.String.Double
@@ -557,7 +557,7 @@
 'Extern'      Keyword.Reserved
 '\n\n'        Text.Whitespace
 
-'Print'       Name.Function
+'Print'       Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'blah '       Literal.String.Double
@@ -587,7 +587,7 @@
 
 'Try'         Keyword.Reserved
 '\n\t'        Text.Whitespace
-'Throw'       Name.Function
+'Throw'       Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'blar!'       Literal.String.Double
@@ -601,7 +601,7 @@
 ':'           Punctuation
 'String'      Name.Class.Ref
 '\n\t'        Text.Whitespace
-'Print'       Name.Function
+'Print'       Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'Caught: '    Literal.String.Double
@@ -638,7 +638,7 @@
 ' '           Text.Whitespace
 '1'           Literal.Number.Integer
 '\n\t'        Text.Whitespace
-'Print'       Name.Function
+'Print'       Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'Index: '     Literal.String.Double
@@ -704,7 +704,7 @@
 ' '           Text.Whitespace
 'array'       Name.Variable
 '\n\t'        Text.Whitespace
-'Print'       Name.Function
+'Print'       Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'Value: '     Literal.String.Double
