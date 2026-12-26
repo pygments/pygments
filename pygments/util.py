@@ -269,9 +269,9 @@ def duplicates_removed(it, already_seen=()):
     Order is preserved.
     """
     lst = []
-    seen = set()
+    seen = set(already_seen)
     for i in it:
-        if i in seen or i in already_seen:
+        if i in seen:
             continue
         lst.append(i)
         seen.add(i)
