@@ -283,6 +283,8 @@ Version 2.22.0
     ``1_000`` and ``16#FF_FF``, as one number (#3746)
   * F#: Lex hexadecimal, octal and binary literals such as ``0xFF`` as one
     number and not as ``0`` and a name (#3699)
+  * F#: Lex the escapes ``\uXXXX``, ``\UXXXXXXXX``, ``\a``, ``\f`` and ``\v`` in
+    character literals, as in ``'\u0041'`` (#3745)
   * G-code: Recognize decimal command numbers such as ``G38.2`` and ``G90.1``
     (#3657)
   * GDScript: Lex the annotations of Godot 4 (``@export``, ``@onready``) as
