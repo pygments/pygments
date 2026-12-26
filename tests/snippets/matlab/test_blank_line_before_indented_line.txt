@@ -8,6 +8,10 @@ classdef Account < handle
         balance
     end
 
+    properties (Constant)
+        Minimum = 0
+    end
+
     methods
         function deposit(obj, x)
             obj.balance = [1 0
@@ -15,6 +19,10 @@ classdef Account < handle
         end
 
         function withdraw(obj, x)
+
+            properties(obj)
+            properties('Foo')
+            if x, return; end
         end  
         function reset(obj)
         end
@@ -41,6 +49,27 @@ end
 ')'           Punctuation
 '\n        '  Text.Whitespace
 'balance'     Name
+'\n    '      Text.Whitespace
+'end'         Keyword
+'\n\n    '    Text.Whitespace
+'properties'  Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'C'           Text
+'o'           Text
+'n'           Text
+'s'           Text
+'t'           Text
+'a'           Text
+'n'           Text
+'t'           Text
+')'           Punctuation
+'\n        '  Text.Whitespace
+'Minimum'     Name
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
 '\n    '      Text.Whitespace
 'end'         Keyword
 '\n\n    '    Text.Whitespace
@@ -78,6 +107,27 @@ end
 '('           Punctuation
 'obj, x'      Text
 ')'           Punctuation
+'\n\n            ' Text.Whitespace
+'properties'  Name.Builtin
+'('           Punctuation
+'obj'         Name
+')'           Punctuation
+'\n            ' Text.Whitespace
+'properties'  Name.Builtin
+'('           Punctuation
+"'"           Literal.String
+"Foo'"        Literal.String
+')'           Punctuation
+'\n            ' Text.Whitespace
+'if'          Keyword
+' '           Text.Whitespace
+'x'           Name
+','           Punctuation
+' '           Text.Whitespace
+'return'      Keyword
+';'           Punctuation
+' '           Text.Whitespace
+'end'         Keyword
 '\n        '  Text.Whitespace
 'end'         Keyword
 '  \n        ' Text.Whitespace

@@ -97,10 +97,14 @@ class MatlabLexer(RegexLexer):
             # whitespace rule would consume the indentation along with them.
             (r'(^[^\S\n]*|\s*\n[^\S\n]*)(function)\b',
              bygroups(Whitespace, Keyword), 'deffunc'),
-            (r'(^[^\S\n]*|\s*\n[^\S\n]*)(properties)(\s+)(\()',
+            # A properties block can have attributes. The expression
+            # properties(obj) calls the built-in function.
+            (r'(^[^\S\n]*|\s*\n[^\S\n]*)(properties)([ \t]*)(\()'
+             r'(?=[ \t]*(?:\w+[ \t]*[=,]|\.\.\.|$|(?:AbortSet|Abstract|Constant|'
+             r'Dependent|GetObservable|Hidden|NonCopyable|SetObservable|Transient|WeakHandle)[ \t]*\)))',
              bygroups(Whitespace, Keyword, Whitespace, Punctuation),
              ('defprops', 'propattrs')),
-            (r'(^[^\S\n]*|\s*\n[^\S\n]*)(properties)\b',
+            (r'(^[^\S\n]*|\s*\n[^\S\n]*)(properties)(?=[^\S\n]*(?:$|[%,;]|\.\.\.))',
              bygroups(Whitespace, Keyword), 'defprops'),
 
             # from 'iskeyword' on version 9.4 (R2018a):
