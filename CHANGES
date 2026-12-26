@@ -7,8 +7,6 @@ Version 2.22.0
 --------------
 (not released yet)
 
-- Python traceback: highlight Unicode exception names without a message (#3553).
-
 - **Potential breakage:**
   HtmlFormatter, SvgFormatter: HTML-escape all string options that are put
   into the output (``title``, ``classprefix``, ``prestyles``, ``cssfile``,
