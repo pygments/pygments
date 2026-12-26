@@ -106,6 +106,10 @@ Version 2.22.0
   * HTML: Put an empty ``<span></span>`` at the start of the line number
     column in table layout, like the source column, so that HTML parsers do
     not collapse a leading blank line (#1168, #3719)
+  * HTML: With the ``cssclass`` option, ``get_style_defs()`` without an
+    argument writes the rule for the background of the container, like the
+    rules of the tokens, for the ``cssclass`` and not only for an explicit
+    selector (#2735, #3480)
   * RTF: Look up the style of each token type only once
 
 - Styles: The new methods ``token_style()``, ``iter_styles()`` and
