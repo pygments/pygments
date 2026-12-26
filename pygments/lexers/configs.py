@@ -861,7 +861,7 @@ class TerraformLexer(ExtendedRegexLexer):
 
             # e.g. terraform {
             # e.g. egress {
-            (r'(\s*)([0-9a-zA-Z-_]+)(\s*)(=?)(\s*)(\{)',
+            (r'(\s*)([0-9a-zA-Z-_]+)(?=\s*(?:=\s*)?\{)(\s*)(=?)(\s*)(\{)',
              bygroups(Whitespace, Name.Builtin, Whitespace, Operator, Whitespace, Punctuation)),
 
             # Assignment with attributes, e.g. something = ...

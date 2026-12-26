@@ -74,7 +74,8 @@ class AmbientTalkLexer(RegexLexer):
             include('root'),
         ],
         'annotations': [
-            (r"(.*?)\]", Name.Decorator, '#pop')
+            (r'[^\]]*\]', Name.Decorator, '#pop'),
+            (r'[^\]]+', Name.Decorator),
         ],
         'arglist': [
             (r'\|', Punctuation, '#pop'),

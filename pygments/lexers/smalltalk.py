@@ -105,7 +105,7 @@ class SmalltalkLexer(RegexLexer):
              Name.Builtin, '#pop'),
             (r'\b(new\b(?!:))', Name.Builtin),
             (r':=|_', Operator, '#pop'),
-            (r'\b[a-zA-Z]+\w*:', Name.Function.Call, '#pop'),
+            (r'\b(?=\w+:)[a-zA-Z]+\w*:', Name.Function.Call, '#pop'),
             (r'\b[a-zA-Z]+\w*', Name.Function.Call),
             (r'\w+:?|[-+*/\\~<>=|&!?,@%]+', Name.Function.Call, '#pop'),
             (r'\.', Punctuation, '#pop'),

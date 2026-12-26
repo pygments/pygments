@@ -425,6 +425,9 @@ Version 2.22.0
 
 - Fixed superlinear regex blowup bugs and infinite loops:
 
+  * AmbientTalk, Smalltalk and Terraform: Avoid quadratic lexing time on
+    unterminated annotations, long message names and long runs of whitespace
+    in incomplete block declarations
   * Fix quadratic running time of the DOCTYPE lookup used for guessing the
     lexer (HTML, XML and many template lexers) on text without a closing
     ``>`` (#3626)
