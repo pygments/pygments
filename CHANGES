@@ -404,6 +404,8 @@ Version 2.22.0
     as permitted since Python 3.12 (#3271)
   * Python: Lex a replacement field as the width or the precision of a format
     field, as in ``"{:.{}f}"``, as part of the format field (#1690, #3655)
+  * Python: Guess Python for a text that has a ``def`` line, also without an
+    import or a shebang (#2855, #3485)
   * RawTokenLexer: Reject token names that are not identifiers, since the
     formatters copy them unescaped into their output (HTML class attributes,
     the LaTeX ``\PY{...}`` argument) (#3590)

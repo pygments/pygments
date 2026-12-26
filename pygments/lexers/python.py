@@ -9,6 +9,7 @@
 """
 
 import keyword
+import re
 
 from pygments.lexer import DelegatingLexer, RegexLexer, include, \
     bygroups, using, default, words, combined, this
@@ -434,6 +435,10 @@ class PythonLexer(RegexLexer):
             return 1.0
         if shebang_matches(text, r'pythonw?(3(\.\d)?)?'):
             return 1.0
+        # a function header, whole or the first line of a longer one
+        if re.search(r'^(?:async )?def \w+(?:\(.*)?[:(,]$', text[:1000],
+                     re.MULTILINE):
+            return 0.4
         return 0.0
 
 

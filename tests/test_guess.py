@@ -401,3 +401,8 @@ def test_scdoc_preamble_confidence(text, score):
 def test_python_underscore_is_not_scdoc():
     text = 'def my_func(param1, param2):\n  print(f"{param1} {param2}")'
     assert not isinstance(guess_lexer(text), ScdocLexer)
+
+
+def test_guess_python_function_header():
+    text = 'def my_func(param1, param2):\n  print(f"{param1} {param2}")'
+    assert guess_lexer(text).name == 'Python'
