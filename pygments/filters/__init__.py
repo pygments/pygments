@@ -105,13 +105,17 @@ class CodeTagFilter(Filter):
        A list of strings that are flagged as code tags.  The default is to
        highlight ``XXX``, ``TODO``, ``FIXME``, ``BUG`` and ``NOTE``.
 
-    .. versionchanged:: 2.13
-       Now recognizes ``FIXME`` by default.
-
     Tags match literally and cannot start immediately after a word character.
     At the same position the longest matching tag wins. A tag ending in a
     word character needs a word boundary, so ``@todo`` does not match
     ``@todos``, but ``TODO:`` matches ``TODO:fix``.
+
+    .. versionchanged:: 2.13
+       Now recognizes ``FIXME`` by default.
+
+    .. versionchanged:: 2.22
+       Tags with punctuation, such as ``TODO:`` and ``@todo``, are matched,
+       and the longest tag wins.
     """
 
     def __init__(self, **options):
