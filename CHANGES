@@ -349,6 +349,8 @@ Version 2.22.0
     case-sensitive and case-insensitive forms (#3487)
   * PowerShell: End a here-string at its closing ``'@`` or ``"@`` at the start
     of a line (#3461)
+  * PowerShell: Support the ``local:`` and ``using:`` scope modifiers in
+    variables, such as ``$using:name`` (#3572)
   * Prolog: Lex the dot after an integer as the end of the clause and not as
     part of the number, and lex escaped quotes in quoted atoms, escapes in
     character codes such as ``0'\n``, backquoted strings and digit groups;
