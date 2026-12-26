@@ -432,6 +432,9 @@ Version 2.22.0
   * R console: Report the offsets of the tokens of code blocks as offsets in
     the whole text, and not relative to the start of the block, also after a
     banner or output lines (#3707, #3709)
+  * R console: Keep a prompt line without any code, such as a lone ``>``, in
+    its place before the output that follows it, and not after that output
+    (#3460)
   * reg: Lex a ``hex:`` or ``hex(n):`` value that continues on the next line
     after a ``\`` as one value, and not as an error after the first line
     (#3486)
