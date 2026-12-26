@@ -290,6 +290,8 @@ Version 2.22.0
   * JavaScript, TypeScript, JSX: Lex private names with a ``$`` or with
     non-ASCII letters, such as ``#$count``, ``#π`` and ``#total$``, as one
     name; the ``#`` of the first two was an error (#3610)
+  * JavaScript, TypeScript, JSX: Lex regular expression literals with the ``v``
+    flag, such as ``/[\p{L}--[a-z]]/v``, as one token (#3380)
   * JavaScript, TypeScript, JSX, QML, Objective-J, Awk: Lex a ``/`` after ``++``
     or ``--``, as in ``i++ / 2``, as the division operator, not as the start of
     a regular expression
