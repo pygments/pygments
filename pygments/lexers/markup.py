@@ -587,21 +587,22 @@ class MarkdownLexer(RegexLexer):
             bygroups(Whitespace, Keyword, using(this, state='inline'))),
             # quote
             (r'^([^\S\n]*>\s)(.+\n)', bygroups(Keyword, Generic.Emph)),
-            # code block fenced by 3 backticks
-            (r'^([^\S\n]*```\n[\w\W]*?(?:^[ \t]*```+[ \t]*(?:\n|\Z)|\Z))',
+            # A closing fence needs at least as many backticks as the opener.
+            (r'^[^\S\n]*(?P<fence>`{3,})\n[\w\W]*?'
+             r'(?:^[ \t]*(?P=fence)`*[ \t]*(?:\n|\Z)|\Z)',
              String.Backtick),
             # code block with language
             # Some tools include extra stuff after the language name, just
             # highlight that as text. For example: https://docs.enola.dev/use/execmd
             (r'''(?x)
-              ^(?P<initial>[^\S\n]*```)
+              ^(?P<initial>[^\S\n]*(?P<fence>`{3,}))
               (?P<lang>[\w\-]+)
               (?P<afterlang>
                  (?P<whitespace>[^\S\n]+)
                  (?P<extra>.*))?
               (?P<newline>\n)
               (?P<code>([\s\S])*?)
-              (?P<terminator>^[ \t]*```+[ \t]*(?:\n|\Z)|\Z)
+              (?P<terminator>^[ \t]*(?P=fence)`*[ \t]*(?:\n|\Z)|\Z)
               ''',
              _handle_codeblock),
 

@@ -1,0 +1,53 @@
+---input---
+````
+```python
+import this
+```
+# Still code
+````
+# Outside
+
+  ````python
+s = """
+```
+"""
+`````
+# Outside
+
+`````
+````
+# Still code
+
+---tokens---
+'````\n```python\nimport this\n```\n# Still code\n````\n' Literal.String.Backtick
+
+'# Outside'   Generic.Heading
+'\n'          Text
+
+'\n'          Text.Whitespace
+
+'  ````'      Literal.String.Backtick
+'python'      Literal.String.Backtick
+'\n'          Text.Whitespace
+
+'s'           Name
+' '           Text
+'='           Operator
+' '           Text
+'"""'         Literal.String.Double
+'\n'          Literal.String.Double
+
+'```'         Literal.String.Double
+'\n'          Literal.String.Double
+
+'"""'         Literal.String.Double
+'\n'          Text.Whitespace
+
+'`````\n'     Literal.String.Backtick
+
+'# Outside'   Generic.Heading
+'\n'          Text
+
+'\n'          Text.Whitespace
+
+'`````\n````\n# Still code\n' Literal.String.Backtick
