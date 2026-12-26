@@ -456,6 +456,9 @@ Version 2.22.0
     as permitted since Python 3.12 (#3271)
   * Python: Lex a replacement field as the width or the precision of a format
     field, as in ``"{:.{}f}"``, as part of the format field (#1690, #3655)
+  * Python: Lex the digit grouping option ``_`` of a format field, as in
+    ``{:_d}``, and the grouping of the fractional part of Python 3.14, as in
+    ``{:.,f}``, as part of the field (#3747)
   * Python: Highlight the built-in functions ``anext``, ``ascii``, ``exec`` and
     ``help`` (#3407)
   * Python: Highlight the ``??`` None-coalescing operator of Python 3.16
