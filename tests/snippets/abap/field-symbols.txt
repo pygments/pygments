@@ -7,7 +7,7 @@ WRITE <row>-field.
 ---tokens---
 'cl_demo'     Name.Variable
 '=>'          Operator
-'run'         Name.Function
+'run'         Name.Function.Call
 '('           Punctuation
 ' '           Text.Whitespace
 ')'           Punctuation
@@ -16,7 +16,7 @@ WRITE <row>-field.
 
 '<node>'      Name.Variable
 '->'          Operator
-'get_name'    Name.Function
+'get_name'    Name.Function.Call
 '('           Punctuation
 ' '           Text.Whitespace
 ')'           Punctuation
