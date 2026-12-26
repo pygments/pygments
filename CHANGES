@@ -897,6 +897,8 @@ Version 2.22.0
     or ``(*``; such a comment runs to the end of the text
   * Haml, Scaml, Pug, Slim: Fix quadratic running time on many ``#{`` without
     a ``}``; such an interpolation runs to the end of the line
+  * CMake: Lex the escape sequences in arguments without quotes, such as
+    ``-DNAME=\"text\"``, where the quote started a string (#3813)
   * LDIF: Fix values with blanks at the end of the line, which were errors and
     took quadratic time, and empty values, which took the next line (#3813)
   * Boogie, Silver, YARA, Handlebars, Org Mode, Red, REBOL, tiddler, Wikitext:

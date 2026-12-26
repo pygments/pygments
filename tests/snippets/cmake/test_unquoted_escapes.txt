@@ -1,0 +1,33 @@
+Escape sequences outside of quotes.
+
+---input---
+add_definitions(-DVERSION=\"1.0\" -DNAME="x")
+set(LIST a\;b \${c} \()
+
+---tokens---
+'add_definitions' Name.Builtin
+'('           Punctuation
+'-DVERSION='  Literal.String
+'\\"'         Literal.String.Escape
+'1.0'         Literal.String
+'\\"'         Literal.String.Escape
+' '           Text.Whitespace
+'-DNAME='     Literal.String
+'"x"'         Literal.String.Double
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'set'         Name.Builtin
+'('           Punctuation
+'LIST'        Literal.String
+' '           Text.Whitespace
+'a'           Literal.String
+'\\;'         Literal.String.Escape
+'b'           Literal.String
+' '           Text.Whitespace
+'\\$'         Literal.String.Escape
+'{c}'         Literal.String
+' '           Text.Whitespace
+'\\('         Literal.String.Escape
+')'           Punctuation
+'\n'          Text.Whitespace

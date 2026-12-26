@@ -200,9 +200,10 @@ class CMakeLexer(RegexLexer):
             (r'(\$ENV\{)(.+?)(\})', bygroups(Operator, Name.Variable, Operator)),
             (r'(\$<)(.+?)(>)', bygroups(Operator, Name.Variable, Operator)),
             (r'(?s)"(?:\\.|[^"\\])*"', String.Double),
-            (r'\\\S+', String),
+            # an escape sequence outside of quotes, such as -DNAME=\"text\"
+            (r'\\[^\n]?', String.Escape),
             (r'\[(?P<level>=*)\[[\w\W]*?\](?P=level)\]', String.Multiline),
-            (r'[^)$"# \t\n]+', String),
+            (r'[^)$"# \t\n\\]+', String),
             (r'\n', Whitespace),  # explicitly legal
             include('keywords'),
             include('ws')
