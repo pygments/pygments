@@ -214,6 +214,9 @@ Version 2.22.0
   * C, C++ and the other lexers of the C family: Lex the newline that ends a
     preprocessor directive as whitespace and not as part of the directive
     (#2284, #3720)
+  * C, C++: Lex the extended floating-point suffixes ``f16``, ``f32``, ``f64``,
+    ``f128`` and ``bf16`` of C++23, also in upper case, as part of the number
+    (#3751)
   * C++: Highlight the first method after an access specifier such as
     ``public:`` as a function; it was a plain name (#791, #3632)
   * C#: Lex the ``#nullable`` directive as a preprocessor directive, and not

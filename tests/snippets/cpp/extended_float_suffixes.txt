@@ -1,0 +1,79 @@
+---input---
+auto a = 1.0f16;
+auto b = 2.5F32;
+auto c = 1e-3f64;
+auto d = .5f128;
+auto e = 3.bf16;
+auto f = 1.5BF16;
+auto g = 1.0f;
+
+---tokens---
+'auto'        Keyword
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1.0f16'      Literal.Number.Float
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'auto'        Keyword
+' '           Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'2.5F32'      Literal.Number.Float
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'auto'        Keyword
+' '           Text.Whitespace
+'c'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1e-3f64'     Literal.Number.Float
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'auto'        Keyword
+' '           Text.Whitespace
+'d'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'.5f128'      Literal.Number.Float
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'auto'        Keyword
+' '           Text.Whitespace
+'e'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'3.bf16'      Literal.Number.Float
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'auto'        Keyword
+' '           Text.Whitespace
+'f'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1.5BF16'     Literal.Number.Float
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'auto'        Keyword
+' '           Text.Whitespace
+'g'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1.0f'        Literal.Number.Float
+';'           Punctuation
+'\n'          Text.Whitespace
