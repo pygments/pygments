@@ -473,6 +473,9 @@ Version 2.22.0
     punctuation (#3690)
   * VHDL: Add the VHDL-2019 keywords ``view`` and ``private`` (#3104, #3235,
     reported by Paebbels)
+  * VHDL: Lex a tool directive, a line that starts with a grave accent, as for
+    conditional analysis, as a preprocessor comment, and not as an error
+    followed by code, also between ``end`` and the name of the block (#3436)
   * VimL: Add the aliases ``vimscript`` and ``viml`` (#3193)
   * Vue: Lex the ``#`` shorthand for ``v-slot`` (``#header``,
     ``#default="props"``, ``#[name]``) like ``:`` and ``@``, and fix quadratic
