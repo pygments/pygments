@@ -119,6 +119,11 @@ Version 2.22.0
     selector (#2735, #3480)
   * RTF: Look up the style of each token type only once
 
+- Updated filters:
+
+  * whitespace: The new option ``trailing`` shows only the spaces and tabs at
+    the end of a line, as in ``-F whitespace:spaces=True,trailing=True`` (#3493)
+
 - Styles: The new methods ``token_style()``, ``iter_styles()`` and
   ``global_colors()`` return the style of a token, of all tokens and the colors
   of the style as a whole as named tuples, with RGB colors as ``#rrggbb``. A
