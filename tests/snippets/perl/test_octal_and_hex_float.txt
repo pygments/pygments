@@ -1,0 +1,50 @@
+---input---
+my $mode = 0o755;
+my $big = 0o1_777;
+my $tenth = 0x1.999ap-4;
+my $forty = 0xAp+2;
+
+---tokens---
+'my'          Keyword
+' '           Text.Whitespace
+'$'           Name.Variable
+'mode'        Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0o755'       Literal.Number.Oct
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'my'          Keyword
+' '           Text.Whitespace
+'$'           Name.Variable
+'big'         Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0o1_777'     Literal.Number.Oct
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'my'          Keyword
+' '           Text.Whitespace
+'$'           Name.Variable
+'tenth'       Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0x1.999ap-4' Literal.Number.Float
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'my'          Keyword
+' '           Text.Whitespace
+'$'           Name.Variable
+'forty'       Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0xAp+2'      Literal.Number.Float
+';'           Punctuation
+'\n'          Text.Whitespace

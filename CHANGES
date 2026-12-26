@@ -529,6 +529,8 @@ Version 2.22.0
     of the class
   * Perl: Lex the modulus operators ``%`` and ``%=`` as operators and not as the
     sigil of a hash, and recognize all special variables such as ``$^V``
+  * Perl: Recognize octal numbers with the ``0o`` prefix and hexadecimal
+    floating point numbers such as ``0x1.8p3`` (#3805)
   * Perl: Support escaped delimiters in quote-like operators, such as
     ``q(a \) b)`` and ``q/a\/b/``, and indented here-documents (``<<~EOT``)
     (#3764)
