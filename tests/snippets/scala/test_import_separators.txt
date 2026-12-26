@@ -1,0 +1,38 @@
+---input---
+package a.b; import c.d, e.f; export g.h; val x = 1
+
+---tokens---
+'package'     Keyword
+' '           Text.Whitespace
+'a'           Name.Namespace
+'.'           Punctuation
+'b'           Name
+';'           Punctuation
+' '           Text.Whitespace
+'import'      Keyword
+' '           Text.Whitespace
+'c'           Name.Namespace
+'.'           Punctuation
+'d'           Name
+','           Punctuation
+' '           Text.Whitespace
+'e'           Name.Namespace
+'.'           Punctuation
+'f'           Name
+';'           Punctuation
+' '           Text.Whitespace
+'export'      Keyword
+' '           Text.Whitespace
+'g'           Name.Namespace
+'.'           Punctuation
+'h'           Name
+';'           Punctuation
+' '           Text.Whitespace
+'val'         Keyword.Declaration
+' '           Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace
