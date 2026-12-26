@@ -487,6 +487,8 @@ Version 2.22.0
   * RawTokenLexer: Reject token names that are not identifiers, since the
     formatters copy them unescaped into their output (HTML class attributes,
     the LaTeX ``\PY{...}`` argument) (#3590)
+  * R: Lex the raw strings of R 4.0, such as ``r"(C:\new)"``, ``R'[a"b]'`` and
+    ``r"--{x}--"``, as strings (#3741)
   * R console: Report the offsets of the tokens of code blocks as offsets in
     the whole text, and not relative to the start of the block, also after a
     banner or output lines (#3707, #3709)
