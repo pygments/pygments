@@ -124,6 +124,10 @@ class SLexer(RegexLexer):
             include('comments'),
             # whitespaces
             (r'\s+', Whitespace),
+            # raw strings; without the closing part, they go to the end of the text
+            (r'(?s)[rR](["\'])(-*)'
+             r'(?:\(.*?(?:\)\2\1|\Z)|\[.*?(?:\]\2\1|\Z)|\{.*?(?:\}\2\1|\Z))',
+             String),
             (r'\'', String, 'string_squote'),
             (r'\"', String, 'string_dquote'),
             include('builtin_symbols'),
