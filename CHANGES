@@ -381,6 +381,8 @@ Version 2.22.0
     (#3585)
   * HTTP: Lex a text that starts with headers, without a request or response
     line, as headers and a body (#938, #3512)
+  * HTTP: Lex the parts of a ``multipart`` body, with the boundary from the
+    ``Content-Type`` header (#1292, #3342)
   * HTTP: Recognize the pseudo-header names of HTTP/2, such as ``:authority``
     (#1523, #3351)
   * IDL: Highlight comments that follow code (#1173, #3388)
@@ -475,7 +477,8 @@ Version 2.22.0
     Octave, double-quoted strings with an escaped quote (#3772)
   * Meson: Recognize the integer ``0`` and binary integers such as ``0b1010``
     (#3795)
-  * MIME: Do not fail on an empty ``boundary`` parameter (#3343)
+  * MIME: Support messages with CRLF line endings, and do not fail on an empty
+    ``boundary`` parameter (#3342, #3343)
   * Nginx: Lex an address or a name that starts with digits, such as
     ``192.0.0.1`` or ``10.0.0.0/8``, as one token (#1118, #3372)
   * Nim: Support triple-quoted strings after an identifier (``fmt"""..."""``),
