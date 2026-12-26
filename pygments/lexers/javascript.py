@@ -87,7 +87,7 @@ class JavascriptLexer(RegexLexer):
             (r'~|\?\?=?|\?|:|\\(?=\n)|'
              r'(<<|>>>?|==?|!=?|(?:\*\*|\|\||&&|[-<>+*%&|^/]))=?', Operator, 'slashstartsregex'),
             (r'[{(\[;,]', Punctuation, 'slashstartsregex'),
-            (r'(\.)(' + JS_IDENT + r')(?=[ \t]*\()',
+            (r'(\.)(' + JS_IDENT_LOOSE + r')(?=[ \t]*\()',
              bygroups(Punctuation, Name.Function.Call)),
             (r'[})\].]', Punctuation),
 
@@ -132,7 +132,7 @@ class JavascriptLexer(RegexLexer):
             (r"'(?=(?:[^'\\\n]|\\.)*')", String.Single, 'string-single'),
             (r'`', String.Backtick, 'interp'),
             # private identifier
-            (r'#' + JS_IDENT, Name),
+            (r'#' + JS_IDENT_LOOSE, Name),
         ],
         # a string does not continue after an unescaped newline
         'string-double': [

@@ -1233,7 +1233,7 @@ class KotlinLexer(RegexLexer):
             (r'((?:(?:' + modifiers + r')\s+)*)(fun)(\s+)',
              bygroups(using(this, state='modifiers'), Keyword.Declaration, Whitespace), 'function'),
             # Named call arguments (declaration parameters have a type after ':').
-            (r'([,(])(\s*)' + kt_id + r'(\s*)(=)(?!=)',
+            (r'([,(])(\s*)(@?[^\W\d]\w*|`[^`\n]+`)(\s*)(=)(?!=)',
              bygroups(Punctuation, Whitespace, Name.Variable, Whitespace, Operator)),
             # Operators
             (r'::|!!|\?[:.]', Operator),
