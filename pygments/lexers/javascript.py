@@ -11,7 +11,7 @@
 import re
 
 from pygments.lexer import bygroups, combined, default, do_insertions, include, \
-    inherit, Lexer, RegexLexer, this, using, words, line_re
+    inherit, Lexer, RegexLexer, this, using, words, all_lines_re
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Other, Generic, Whitespace
 from pygments.util import get_bool_opt
@@ -28,6 +28,9 @@ JS_IDENT_PART = ('(?:[$' + uni.combine('Lu', 'Ll', 'Lt', 'Lm', 'Lo', 'Nl',
                                        'Mn', 'Mc', 'Nd', 'Pc') +
                  '\u200c\u200d]|\\\\u[a-fA-F0-9]{4})')
 JS_IDENT = JS_IDENT_START + '(?:' + JS_IDENT_PART + ')*'
+# Takes every non-ASCII character for a part of a name.  This compiles in a
+# fraction of the time, so it is for rules that have more than a name in them.
+JS_IDENT_LOOSE = r'(?!\d)(?:[$a-zA-Z0-9_]|[^\x00-\x7f\s]|\\u[a-fA-F0-9]{4})+'
 JS_ESCAPE = r'\\(?:x[0-9a-fA-F]{2}|u(?:[0-9a-fA-F]{4}|\{[0-9a-fA-F]+\})|\r\n|.)'
 
 
@@ -56,7 +59,7 @@ class JavascriptLexer(RegexLexer):
         'slashstartsregex': [
             include('commentsandwhitespace'),
             (r'/(\\.|[^[/\\\n]|\[(\\.|[^\]\\\n])*])+/'
-             r'([gimuysd]+\b|\B)', String.Regex, '#pop'),
+             r'([gimuysdv]+\b|\B)', String.Regex, '#pop'),
             (r'(?=/)', Text, ('#pop', 'badregex')),
             default('#pop')
         ],
@@ -79,9 +82,13 @@ class JavascriptLexer(RegexLexer):
             (r'(\.[0-9]+|[0-9]+\.[0-9]*|[0-9]+)([eE][-+]?[0-9]+)?', Number.Float),
 
             (r'\.\.\.|=>', Punctuation),
-            (r'\+\+|--|~|\?\?=?|\?|:|\\(?=\n)|'
+            # after x++ or x--, a slash is a division
+            (r'\+\+|--', Operator),
+            (r'~|\?\?=?|\?|:|\\(?=\n)|'
              r'(<<|>>>?|==?|!=?|(?:\*\*|\|\||&&|[-<>+*%&|^/]))=?', Operator, 'slashstartsregex'),
             (r'[{(\[;,]', Punctuation, 'slashstartsregex'),
+            (r'(\.)(' + JS_IDENT + r')(?=[ \t]*\()',
+             bygroups(Punctuation, Name.Function.Call)),
             (r'[})\].]', Punctuation),
 
             (r'(typeof|instanceof|in|void|delete|new)\b', Operator.Word, 'slashstartsregex'),
@@ -125,7 +132,7 @@ class JavascriptLexer(RegexLexer):
             (r"'(?=(?:[^'\\\n]|\\.)*')", String.Single, 'string-single'),
             (r'`', String.Backtick, 'interp'),
             # private identifier
-            (r'#[a-zA-Z_]\w*', Name),
+            (r'#' + JS_IDENT, Name),
         ],
         # a string does not continue after an unescaped newline
         'string-double': [
@@ -141,13 +148,17 @@ class JavascriptLexer(RegexLexer):
         'interp': [
             (r'`', String.Backtick, '#pop'),
             (JS_ESCAPE, String.Escape),
-            (r'\$\{', String.Interpol, 'interp-inside'),
+            (r'\$\{', String.Interpol, ('interp-inside', 'slashstartsregex')),
             (r'\$', String.Backtick),
             (r'[^`\\$]+', String.Backtick),
         ],
         'interp-inside': [
-            # TODO: should this include single-line comments and allow nesting strings?
             (r'\}', String.Interpol, '#pop'),
+            include('interp-brace'),
+        ],
+        'interp-brace': [
+            (r'\{', Punctuation, ('interp-brace', 'slashstartsregex')),
+            (r'\}', Punctuation, '#pop'),
             include('root'),
         ],
     }
@@ -183,14 +194,37 @@ class TypeScriptLexer(JavascriptLexer):
             # are not mis-tokenized as the contextual namespace keyword.
             (r'\b(module)(\s+)([\w?.$]+)(\s*)',
              bygroups(Keyword.Reserved, Whitespace, Name.Other, Whitespace), 'slashstartsregex'),
+            # A variable initializer introduces a value, unlike "type T = {...}".
+            (r'(const|let|var)(\s+)(' + JS_IDENT_LOOSE + r')(\s*)(=)(\s*)(\{)',
+             bygroups(Keyword.Declaration, Whitespace, Name.Other, Whitespace,
+                      Operator, Whitespace, Punctuation), ('object', 'object-key')),
             # Match stuff like: (function: return type)
             (r'([\w?.$]{1,100})(\s*)(:)(\s*)([\w?.$]+)',
              bygroups(Name.Other, Whitespace, Operator, Whitespace, Keyword.Type)),
             # Match stuff like: Decorators
-            (r'@' + JS_IDENT, Keyword.Declaration),
+            (r'@' + JS_IDENT_LOOSE, Keyword.Declaration),
             inherit,
-            # private identifier
-            (r'#[a-zA-Z_]\w*', Name),
+        ],
+        'object-key': [
+            include('commentsandwhitespace'),
+            # Consume the key and colon before the type annotation rule can
+            # take the value. Let the normal rules classify the expression.
+            (r'(' + JS_IDENT_LOOSE + r')(\s*)(:)', bygroups(Name.Other, Whitespace, Operator),
+             ('#pop', 'slashstartsregex')),
+            default('#pop'),
+        ],
+        'object': [
+            (r',', Punctuation, 'object-key'),
+            (r'\{', Punctuation, ('#push', 'object-key')),
+            (r'\}', Punctuation, '#pop'),
+            (r'[(\[]', Punctuation, ('object-group', 'slashstartsregex')),
+            include('root'),
+        ],
+        'object-group': [
+            # A comma in a parameter list does not introduce a property.
+            (r'[(\[]', Punctuation, ('#push', 'slashstartsregex')),
+            (r'[)\]]', Punctuation, '#pop'),
+            include('root'),
         ],
     }
 
@@ -245,7 +279,7 @@ class KalLexer(RegexLexer):
             (r'\b(and|or|isnt|is|not|but|bitwise|mod|\^|xor|exists|'
              r'doesnt\s+exist)\b', Operator.Word),
             (r'(\([^()]+\))?(\s*)(>)',
-                bygroups(Name.Function, Whitespace, Punctuation)),
+                bygroups(using(this), Whitespace, Punctuation)),
             (r'[{(]', Punctuation),
             (r'\[', Punctuation, 'listcomprehension'),
             (r'[})\].,]', Punctuation),
@@ -282,7 +316,11 @@ class KalLexer(RegexLexer):
                 'isFinite', 'isNaN', 'isSafeInteger', 'parseFloat', 'parseInt',
                 'document', 'window', 'globalThis', 'Symbol', 'print'),
                 suffix=r'\b'), Name.Builtin),
-            (r'([$a-zA-Z_][\w.$]*)(\s*)(:|[+\-*/]?\=)?\b',
+            (r'([a-zA-Z_][\w.$]*)(\s*)(:|[+\-*/]?=)?\b',
+                bygroups(Name.Variable, Whitespace, Operator)),
+            # A name that starts with `$` and has no word character after it
+            # has no word boundary: it is tried once for a run of `$` and `.`.
+            (r'((?<!\$)(?<![$.]\.)\$[\w.$]*)(\s*)(:|[+\-*/]?=)?\b',
                 bygroups(Name.Variable, Whitespace, Operator)),
             (r'[0-9][0-9]*\.[0-9]+([eE][0-9]+)?[fd]?', Number.Float),
             (r'0x[0-9a-fA-F]+', Number.Hex),
@@ -360,15 +398,16 @@ class LiveScriptLexer(RegexLexer):
             default('#pop'),
         ],
         'root': [
-            (r'\A(?=\s|/)', Text, 'slashstartsregex'),
+            (r'\A(?=[\s/])', Text, 'slashstartsregex'),
             include('commentsandwhitespace'),
             # the length of what precedes a backcall is bounded, since the rule
             # is tried at each position of a line
-            (r'(?:\([^()]+\))?[ ]*[~-]{1,2}>|'
-             r'(?:\(?[^()\n]{1,200}\)?)?[ ]*<[~-]{1,2}', Name.Function),
+            (r'((?:\([^()]+\))?[ ]*)([~-]{1,2}>)|'
+             r'((?:\(?[^()\n]{1,200}\)?)?[ ]*)(<[~-]{1,2})',
+             bygroups(using(this), Operator, using(this), Operator)),
             (r'\+\+|&&|(?<![.$])\b(?:and|x?or|is|isnt|not)\b|\?|:|=|'
              r'\|\||\\(?=\n)|(<<|>>>?|==?|!=?|'
-             r'~(?!\~?>)|-(?!\-?>)|<(?!\[)|(?<!\])>|'
+             r'~(?!~?>)|-(?!\-?>)|<(?!\[)|(?<!\])>|'
              r'[+*`%&|^/])=?',
              Operator, 'slashstartsregex'),
             (r'[{(\[;,]', Punctuation, 'slashstartsregex'),
@@ -454,6 +493,9 @@ class DartLexer(RegexLexer):
 
     flags = re.MULTILINE | re.DOTALL
 
+    _digits = r'[0-9](?:_*[0-9])*'
+    _exponent = rf'[eE][+-]?{_digits}'
+
     tokens = {
         'root': [
             include('string_literal'),
@@ -463,26 +505,41 @@ class DartLexer(RegexLexer):
             (r'[^\S\n]+', Whitespace),
             (r'(//.*?)(\n)', bygroups(Comment.Single, Whitespace)),
             (r'/\*.*?\*/', Comment.Multiline),
+            (r'\b(mixin)(\s+)(class)\b(\s+)',
+             bygroups(Keyword.Declaration, Whitespace, Keyword.Declaration,
+                      Whitespace), 'class'),
+            (r'\b(extension)(\s+)(type)\b(\s+)(?:(const)\b(\s+))?',
+             bygroups(Keyword.Declaration, Whitespace, Keyword.Declaration,
+                      Whitespace, Keyword, Whitespace), 'class'),
             (r'\b(class|extension|mixin)\b(\s+)',
              bygroups(Keyword.Declaration, Whitespace), 'class'),
+            # class modifiers (Dart 3), only before a class or mixin
+            (r'\b(?:base|interface|sealed)\b(?=\s+(?:class|mixin)\b)',
+             Keyword.Declaration),
             (r'\b(as|assert|break|case|catch|const|continue|default|do|else|finally|'
              r'for|if|in|is|new|rethrow|return|super|switch|this|throw|try|while)\b',
              Keyword),
             (r'\b(abstract|async|await|const|covariant|extends|external|factory|final|'
              r'get|implements|late|native|on|operator|required|set|static|sync|typedef|'
              r'var|with|yield)\b', Keyword.Declaration),
+            # Symbol literals: #name, #qualified.name or #operator
+            (r'#(?:unary-|[a-zA-Z_$][\w$]*(?:\.[a-zA-Z_$][\w$]*)*|'
+             r'\[\]=?|==|~/|>>>|<<|>>|[<>]=?|[~*/%+\-&^|])', String.Symbol),
             (r'\b(bool|double|dynamic|int|num|Function|Never|Null|Object|String|void)\b',
              Keyword.Type),
             (r'\b(false|null|true)\b', Keyword.Constant),
             (r'[~!%^&*+=|?:<>/-]|as\b', Operator),
             (r'@[a-zA-Z_$]\w*', Name.Decorator),
             (r'[a-zA-Z_$]\w*:', Name.Label),
+            # A type-qualified name can also be a named constructor declaration.
+            (r'([A-Z]\w*)(\.)([a-zA-Z_$]\w*)(?=[ \t]*\()',
+             bygroups(Name, Punctuation, Name)),
+            (r'(?<=\.)[a-zA-Z_$]\w*(?=[ \t]*\()', Name.Function.Call),
             (r'[a-zA-Z_$]\w*', Name),
+            (r'0[xX][0-9a-fA-F](?:_*[0-9a-fA-F])*', Number.Hex),
+            (rf'{_digits}(?:\.{_digits})?(?:{_exponent})?', Number),
+            (rf'\.{_digits}(?:{_exponent})?', Number),
             (r'[(){}\[\],.;]', Punctuation),
-            (r'0[xX][0-9a-fA-F]+', Number.Hex),
-            # DIGIT+ (‘.’ DIGIT*)? EXPONENT?
-            (r'\d+(\.\d*)?([eE][+-]?\d+)?', Number),
-            (r'\.\d+([eE][+-]?\d+)?', Number),  # ‘.’ DIGIT+ EXPONENT?
             (r'\n', Whitespace)
             # pseudo-keyword negate intentionally left out
         ],
@@ -494,8 +551,8 @@ class DartLexer(RegexLexer):
             (r'\s+', Whitespace),
             (r'\b(as|deferred|show|hide)\b', Keyword),
             (r'[a-zA-Z_$]\w*', Name),
-            (r'\,', Punctuation),
-            (r'\;', Punctuation, '#pop')
+            (r',', Punctuation),
+            (r';', Punctuation, '#pop')
         ],
         'string_literal': [
             # Raw strings.
@@ -513,8 +570,19 @@ class DartLexer(RegexLexer):
             (r"\\(x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|u\{[0-9A-Fa-f]*\}|[a-z'\"$\\])",
              String.Escape),
             (r'(\$)([a-zA-Z_]\w*)', bygroups(String.Interpol, Name)),
-            (r'(\$\{)(.*?)(\})',
-             bygroups(String.Interpol, using(this), String.Interpol))
+            (r'\$\{', String.Interpol, 'interpolation')
+        ],
+        'interpolation': [
+            (r'\}', String.Interpol, '#pop'),
+            include('interpolated_code')
+        ],
+        'interpolation_braces': [
+            (r'\}', Punctuation, '#pop'),
+            include('interpolated_code')
+        ],
+        'interpolated_code': [
+            (r'\{', Punctuation, 'interpolation_braces'),
+            include('root')
         ],
         'string_double': [
             (r'"', String.Double, '#pop'),
@@ -526,7 +594,7 @@ class DartLexer(RegexLexer):
             (r'"""', String.Double, '#pop'),
             (r'[^"$\\]+', String.Double),
             include('string_common'),
-            (r'(\$|\")+', String.Double)
+            (r'[$"]+', String.Double)
         ],
         'string_single': [
             (r"'", String.Single, '#pop'),
@@ -538,7 +606,7 @@ class DartLexer(RegexLexer):
             (r"'''", String.Single, '#pop'),
             (r'[^\'$\\]+', String.Single),
             include('string_common'),
-            (r'(\$|\')+', String.Single)
+            (r"[$']+", String.Single)
         ]
     }
 
@@ -572,7 +640,7 @@ class LassoLexer(RegexLexer):
     tokens = {
         'root': [
             (r'^#![ \S]+lasso9\b', Comment.Preproc, 'lasso'),
-            (r'(?=\[|<)', Other, 'delimiters'),
+            (r'(?=[\[<])', Other, 'delimiters'),
             (r'\s+', Whitespace),
             default(('delimiters', 'lassofile')),
         ],
@@ -741,8 +809,8 @@ class LassoLexer(RegexLexer):
             include('lasso'),
         ],
         'requiresection': [
-            (r'(([a-z_][\w.]*=?|[-+*/%])(?=\s*\())', Name, 'requiresignature'),
-            (r'(([a-z_][\w.]*=?|[-+*/%])(?=(\s*::\s*[\w.]+)?\s*,))', Name),
+            (r'([a-z_][\w.]*=?|[-+*/%])(?=\s*\()', Name, 'requiresignature'),
+            (r'([a-z_][\w.]*=?|[-+*/%])(?=(\s*::\s*[\w.]+)?\s*,)', Name),
             (r'[a-z_][\w.]*=?|[-+*/%]', Name, '#pop'),
             (r'(::)(\s*)([a-z_][\w.]*)',
                 bygroups(Punctuation, Whitespace, Name.Label)),
@@ -750,7 +818,7 @@ class LassoLexer(RegexLexer):
             include('whitespacecomments'),
         ],
         'requiresignature': [
-            (r'(\)(?=(\s*::\s*[\w.]+)?\s*,))', Punctuation, '#pop'),
+            (r'\)(?=(\s*::\s*[\w.]+)?\s*,)', Punctuation, '#pop'),
             (r'\)', Punctuation, '#pop:2'),
             (r'-?[a-z_][\w.]*', Name.Attribute),
             (r'(::)(\s*)([a-z_][\w.]*)',
@@ -889,7 +957,9 @@ class ObjectiveJLexer(RegexLexer):
 
             (r'^(?=\s|/|<!--)', Text, 'slashstartsregex'),
 
-            (r'\+\+|--|~|&&|\?|:|\|\||\\(?=\n)|'
+            # after x++ or x--, a slash is a division
+            (r'\+\+|--', Operator),
+            (r'~|&&|\?|:|\|\||\\(?=\n)|'
              r'(<<|>>>?|==?|!=?|[-<>+*%&|^/])=?',
              Operator, 'slashstartsregex'),
             (r'[{(\[;,]', Punctuation, 'slashstartsregex'),
@@ -899,6 +969,8 @@ class ObjectiveJLexer(RegexLexer):
              r'else|throw|try|catch|finally|new|delete|typeof|instanceof|void|'
              r'prototype|__proto__)\b', Keyword, 'slashstartsregex'),
 
+            (r'(function)(\s+)([$a-zA-Z_]\w*)(?=\s*\()',
+             bygroups(Keyword.Declaration, Whitespace, Name.Function)),
             (r'(var|with|function)\b', Keyword.Declaration, 'slashstartsregex'),
 
             (r'(@selector|@private|@protected|@public|@encode|'
@@ -924,7 +996,7 @@ class ObjectiveJLexer(RegexLexer):
              r'window|globalThis|Symbol)\b', Name.Builtin),
 
             (r'([$a-zA-Z_]\w*)(' + _ws + r')(?=\()',
-             bygroups(Name.Function, using(this))),
+             bygroups(Name.Function.Call, using(this))),
 
             (r'[$a-zA-Z_]\w*', Name),
         ],
@@ -932,12 +1004,12 @@ class ObjectiveJLexer(RegexLexer):
             # interface definition that inherits
             (r'([a-zA-Z_]\w*)(' + _ws + r':' + _ws +
              r')([a-zA-Z_]\w*)?',
-             bygroups(Name.Class, using(this), Name.Class), '#pop'),
+             bygroups(Name.Class, using(this), Name.Class.Ref), '#pop'),
             # interface definition for a category
             (r'([a-zA-Z_]\w*)(' + _ws + r'\()([a-zA-Z_]\w*)(\))',
              bygroups(Name.Class, using(this), Name.Label, Text), '#pop'),
             # simple interface / implementation
-            (r'([a-zA-Z_]\w*)', Name.Class, '#pop'),
+            (r'[a-zA-Z_]\w*', Name.Class, '#pop'),
         ],
         'forward_classname': [
             (r'([a-zA-Z_]\w*)(\s*)(,)(\s*)',
@@ -989,18 +1061,18 @@ class ObjectiveJLexer(RegexLexer):
              Name.Function),
 
             # smallest possible selector piece
-            (r'(:)', Name.Function),
+            (r':', Name.Function),
 
             # var args
             (r'(,' + _ws + r'\.\.\.)', using(this)),
 
             # param name
-            (r'([$a-zA-Z_]\w+)', Text),
+            (r'[$a-zA-Z_]\w+', Text),
         ],
         'expression': [
-            (r'([$a-zA-Z_]\w*)(\()', bygroups(Name.Function,
+            (r'([$a-zA-Z_]\w*)(\()', bygroups(Name.Function.Call,
                                               Punctuation)),
-            (r'(\))', Punctuation, "#pop"),
+            (r'\)', Punctuation, "#pop"),
         ],
         'string': [
             (r'"', String, '#pop'),
@@ -1074,9 +1146,10 @@ class CoffeeScriptLexer(RegexLexer):
         ],
         'root': [
             include('commentsandwhitespace'),
-            (r'\A(?=\s|/)', Text, 'slashstartsregex'),
+            (r'\A(?=[\s/])', Text, 'slashstartsregex'),
             (_operator_re, Operator, 'slashstartsregex'),
-            (r'(?:\([^()]*\))?\s*[=-]>', Name.Function, 'slashstartsregex'),
+            (r'(\([^()]*\))?(\s*)([=-]>)',
+             bygroups(using(this), Whitespace, Operator), 'slashstartsregex'),
             (r'[{(\[;,]', Punctuation, 'slashstartsregex'),
             (r'[})\].]', Punctuation),
             (r'(?<![.$])(for|own|in|of|while|until|'
@@ -1168,10 +1241,10 @@ class MaskLexer(RegexLexer):
             (r'"""', String, 'string-trpl-double'),
             (r"'", String, 'string-single'),
             (r'"', String, 'string-double'),
-            (r'([\w-]+)', Name.Tag, 'node'),
-            (r'([^.#;{>\s]+)', Name.Class, 'node'),
-            (r'(#[\w-]+)', Name.Function, 'node'),
-            (r'(\.[\w-]+)', Name.Variable.Class, 'node')
+            (r'[\w-]+', Name.Tag, 'node'),
+            (r'[^.#;{>\s]+', Name.Class, 'node'),
+            (r'#[\w-]+', Name.Attribute, 'node'),
+            (r'\.[\w-]+', Name.Variable.Class, 'node')
         ],
         'string-base': [
             (r'\\.', String.Escape),
@@ -1207,7 +1280,7 @@ class MaskLexer(RegexLexer):
         'node': [
             (r'\s+', Whitespace),
             (r'\.', Name.Variable.Class, 'node-class'),
-            (r'\#', Name.Function, 'node-id'),
+            (r'#', Punctuation, 'node-id'),
             (r'(style)([ \t]*)(=)',
                 bygroups(Name.Attribute, Whitespace, Operator),
                 'node-attr-style-value'),
@@ -1223,7 +1296,7 @@ class MaskLexer(RegexLexer):
             default('#pop')
         ],
         'node-id': [
-            (r'[\w-]+', Name.Function),
+            (r'[\w-]+', Name.Attribute),
             (r'~\[', String.Interpol, 'interpolation'),
             default('#pop')
         ],
@@ -1293,19 +1366,23 @@ class EarlGreyLexer(RegexLexer):
                 'as', 'of', 'is'),
                 prefix=r'(?<=\s|\[)', suffix=r'(?![\w$\-])'),
              Operator.Word),
-            (r'[*@]?->', Name.Function),
-            (r'[+\-*/~^<>%&|?!@#.]*=', Operator.Word),
+            (r'[*@]?->', Operator),
+            # the bound keeps the attempt at a long run of operator
+            # characters from scanning all of it again at each of them
+            (r'[+\-*/~^<>%&|?!@#.]{0,3}=', Operator.Word),
             (r'\.{2,3}', Operator.Word),  # Range Operator
             (r'([+*/~^<>&|?!]+)|([#\-](?=\s))|@@+(?=\s)|=+', Operator),
             (r'(?<![\w$\-])(var|let)(?:[^\w$])', Keyword.Declaration),
             include('keywords'),
             include('builtins'),
             include('assignment'),
+            # A name never contains a '%', so looking for one before the name
+            # finds the same lines and scans the rest of the line only once.
             (r'''(?x)
+                (?=.*%)
                 (?:()([a-zA-Z$_](?:[\w$\-]*[\w$])?)|
-                   (?<=[\s{\[(])(\.)([a-zA-Z$_](?:[\w$\-]*[\w$])?))
-                (?=.*%)''',
-             bygroups(Punctuation, Name.Tag, Punctuation, Name.Class.Start), 'dbs'),
+                   (?<=[\s{\[(])(\.)([a-zA-Z$_](?:[\w$\-]*[\w$])?))''',
+             bygroups(Punctuation, Name.Tag, Punctuation, Name.Class.Ref.Start), 'dbs'),
             (r'[rR]?`', String.Backtick, 'bt'),
             (r'[rR]?```', String.Backtick, 'tbt'),
             (r'(?<=[\s\[{(,;])\.([a-zA-Z$_](?:[\w$\-]*[\w$])?)'
@@ -1321,19 +1398,21 @@ class EarlGreyLexer(RegexLexer):
         ],
         'dbs': [
             (r'(\.)([a-zA-Z$_](?:[\w$\-]*[\w$])?)(?=[.\[\s])',
-             bygroups(Punctuation, Name.Class.DBS)),
+             bygroups(Punctuation, Name.Class.Ref.DBS)),
             (r'(\[)([\^#][a-zA-Z$_](?:[\w$\-]*[\w$])?)(\])',
              bygroups(Punctuation, Name.Entity.DBS, Punctuation)),
             (r'\s+', Whitespace),
             (r'%', Operator.DBS, '#pop'),
         ],
         'import_paths': [
-            (r'(?<=[\s:;,])(\.{1,3}(?:[\w\-]*/)*)(\w(?:[\w\-]*\w)*)(?=[\s;,])',
+            # A '/' is not part of a path component, so the directories and
+            # the final component can be split in only one way.
+            (r'(?<=[\s:;,])(\.{1,3}(?:[\w\-]*/)*)(\w(?:[\w\-]*\w)?)(?=[\s;,])',
              bygroups(Text.Whitespace, Text)),
         ],
         'assignment': [
             (r'(\.)?([a-zA-Z$_](?:[\w$\-]*[\w$])?)'
-             r'(?=\s+[+\-*/~^<>%&|?!@#.]*\=\s)',
+             r'(?=\s+[+\-*/~^<>%&|?!@#.]*=\s)',
              bygroups(Punctuation, Name.Variable))
         ],
         'errors': [
@@ -1374,8 +1453,8 @@ class EarlGreyLexer(RegexLexer):
             (r'''(?x)
                 (?<=[\w$\]})])(\.)
                 ([a-zA-Z$_](?:[\w$-]*[\w$])?)
-                (?=\s+with(?:\s|\n))''',
-             bygroups(Punctuation, Name.Function)),
+                (?=\s+with\s)''',
+             bygroups(Punctuation, Name.Function.Call)),
             (r'''(?x)
                 (?<!\s)(\.)
                 ([a-zA-Z$_](?:[\w$-]*[\w$])?)
@@ -1385,7 +1464,7 @@ class EarlGreyLexer(RegexLexer):
                 (?<=[\w$\]})])(\.)
                 ([a-zA-Z$_](?:[\w$-]*[\w$])?)
                 (?=[\[{(:])''',
-             bygroups(Punctuation, Name.Function)),
+             bygroups(Punctuation, Name.Function.Call)),
         ],
         'keywords': [
             (words((
@@ -1512,7 +1591,7 @@ class JuttleLexer(RegexLexer):
             (r'\n', Text, '#pop')
         ],
         'root': [
-            (r'^(?=\s|/)', Text, 'slashstartsregex'),
+            (r'^(?=[\s/])', Text, 'slashstartsregex'),
             include('commentsandwhitespace'),
             (r':\d{2}:\d{2}:\d{2}(\.\d*)?:', String.Moment),
             (r':(now|beginning|end|forever|yesterday|today|tomorrow|'
@@ -1576,7 +1655,7 @@ class NodeConsoleLexer(Lexer):
         curcode = ''
         insertions = []
 
-        for match in line_re.finditer(text):
+        for match in all_lines_re.finditer(text):
             line = match.group()
             if line.startswith('> '):
                 insertions.append((len(curcode),
@@ -1604,6 +1683,6 @@ class NodeConsoleLexer(Lexer):
                 yield from do_insertions([],
                     jslexer.get_tokens_unprocessed(line))
 
-        if curcode:
+        if curcode or insertions:
             yield from do_insertions(insertions,
                 jslexer.get_tokens_unprocessed(curcode))

@@ -41,7 +41,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'End'         Name.Function
+'End'         Name.Function.Call
 ' '           Text.Whitespace
 'Value'       Name.Variable
 ')'           Punctuation
@@ -49,20 +49,20 @@
 'Zero'        Name.Variable
 '\n      '    Text.Whitespace
 '('           Punctuation
-'Combine'     Name.Function
+'Combine'     Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
-'Action'      Name.Function
+'Action'      Name.Function.Call
 ' '           Text.Whitespace
 'Value'       Name.Variable
 ')'           Punctuation
 '\n               ' Text.Whitespace
 '('           Punctuation
-'super'       Name.Function
+'super'       Name.Function.Call
 ' '           Text.Whitespace
 '['           Punctuation
 '('           Punctuation
-'Succ'        Name.Function
+'Succ'        Name.Function.Call
 ' '           Text.Whitespace
 'Value'       Name.Variable
 ')'           Punctuation
@@ -95,7 +95,7 @@
 '->'          Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'super'       Name.Function
+'super'       Name.Function.Call
 ' '           Text.Whitespace
 'Stream'      Name.Variable
 ' '           Text.Whitespace
@@ -124,7 +124,7 @@
 '->'          Punctuation
 '\n  '        Text.Whitespace
 '('           Punctuation
-'super'       Name.Function
+'super'       Name.Function.Call
 ' '           Text.Whitespace
 'Stream'      Name.Variable
 '\n         ' Text.Whitespace
@@ -137,7 +137,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'Condition'   Name.Function
+'Condition'   Name.Function.Call
 ' '           Text.Whitespace
 'Val'         Name.Variable
 ')'           Punctuation
@@ -162,7 +162,7 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'for'         Name.Function
+'for'         Name.Function.Call
 ' '           Text.Whitespace
 '['           Punctuation
 '0'           Literal.Number.Integer
@@ -189,7 +189,7 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'filter'      Name.Function
+'filter'      Name.Function.Call
 ' '           Text.Whitespace
 '['           Punctuation
 '0'           Literal.Number.Integer
@@ -270,7 +270,7 @@
 '->'          Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'typed-map-h' Name.Function
+'typed-map-h' Name.Function.Call
 ' '           Text.Whitespace
 'F'           Name.Variable
 ' '           Text.Whitespace
@@ -353,7 +353,7 @@
 '->'          Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'typed-map-h' Name.Function
+'typed-map-h' Name.Function.Call
 ' '           Text.Whitespace
 'F'           Name.Variable
 ' '           Text.Whitespace
@@ -361,7 +361,7 @@
 ' '           Text.Whitespace
 '['           Punctuation
 '('           Punctuation
-'F'           Name.Function
+'F'           Name.Function.Call
 ' '           Text.Whitespace
 'X'           Name.Variable
 ')'           Punctuation
@@ -463,7 +463,7 @@
 ':='          Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'package-macro' Name.Function
+'package-macro' Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
 'macroexpand' Name.Builtin
@@ -806,7 +806,7 @@
 '<--'         Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'show'        Name.Function
+'show'        Name.Function.Call
 ' '           Text.Whitespace
 '['           Punctuation
 'X'           Name.Variable
@@ -838,7 +838,7 @@
 'fwhen'       Name.Builtin
 ' '           Text.Whitespace
 '('           Punctuation
-'typedf?'     Name.Function
+'typedf?'     Name.Function.Call
 ' '           Text.Whitespace
 'X'           Name.Variable
 ')'           Punctuation
@@ -850,7 +850,7 @@
 'F'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'sigf'        Name.Function
+'sigf'        Name.Function.Call
 ' '           Text.Whitespace
 'X'           Name.Variable
 ')'           Punctuation
@@ -884,7 +884,7 @@
 '<--'         Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'th*'         Name.Function
+'th*'         Name.Function.Call
 ' '           Text.Whitespace
 'F'           Name.Variable
 ' '           Text.Whitespace
@@ -923,7 +923,7 @@
 '<--'         Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'th*'         Name.Function
+'th*'         Name.Function.Call
 ' '           Text.Whitespace
 'X'           Name.Variable
 ' '           Text.Whitespace
@@ -933,7 +933,7 @@
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'th*'         Name.Function
+'th*'         Name.Function.Call
 ' '           Text.Whitespace
 'Y'           Name.Variable
 ' '           Text.Whitespace
@@ -968,7 +968,7 @@
 '<--'         Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'th*'         Name.Function
+'th*'         Name.Function.Call
 ' '           Text.Whitespace
 'X'           Name.Variable
 ' '           Text.Whitespace
@@ -978,7 +978,7 @@
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'th*'         Name.Function
+'th*'         Name.Function.Call
 ' '           Text.Whitespace
 'Y'           Name.Variable
 ' '           Text.Whitespace
@@ -1022,7 +1022,7 @@
 'X&&'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'placeholder' Name.Function
+'placeholder' Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 ' \n                                           ' Text.Whitespace
@@ -1032,7 +1032,7 @@
 'Z'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'ebr'         Name.Function
+'ebr'         Name.Function.Call
 ' '           Text.Whitespace
 'X&&'         Name.Variable
 ' '           Text.Whitespace
@@ -1043,7 +1043,7 @@
 ')'           Punctuation
 '\n                                           ' Text.Whitespace
 '('           Punctuation
-'th*'         Name.Function
+'th*'         Name.Function.Call
 ' '           Text.Whitespace
 'Z'           Name.Variable
 ' '           Text.Whitespace
@@ -1096,7 +1096,7 @@
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'th*'         Name.Function
+'th*'         Name.Function.Call
 ' '           Text.Whitespace
 'X'           Name.Variable
 ' '           Text.Whitespace

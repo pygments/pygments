@@ -6,7 +6,7 @@
 
 '\n'          Text.Whitespace
 
-'%include'    Name.Function
+'%include'    Keyword
 ' '           Text.Whitespace
 '<'           Operator
 'std_container' Name
@@ -21,9 +21,9 @@
 
 '\n'          Text.Whitespace
 
-'%define'     Name.Function
+'%define'     Keyword
 ' '           Text.Whitespace
-'%std_vector_methods' Name.Function
+'%std_vector_methods' Keyword
 '('           Punctuation
 'vector'      Name
 '.'           Punctuation
@@ -33,58 +33,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'%std_sequence_methods' Name.Function
-'('           Punctuation
-'vector'      Name
-')'           Punctuation
-'\n'          Text.Whitespace
-
-'  '          Text.Whitespace
-'\n'          Text.Whitespace
-
-'  '          Text.Whitespace
-'void'        Keyword.Type
-' '           Text.Whitespace
-'reserve'     Name
-'('           Punctuation
-'size_type'   Name
-' '           Text.Whitespace
-'n'           Name
-')'           Punctuation
-';'           Punctuation
-'\n'          Text.Whitespace
-
-'  '          Text.Whitespace
-'size_type'   Name
-' '           Text.Whitespace
-'capacity'    Name.Function
-'('           Punctuation
-')'           Punctuation
-' '           Text.Whitespace
-'const'       Keyword
-';'           Punctuation
-'\n'          Text.Whitespace
-
-'%enddef'     Name.Function
-'\n'          Text.Whitespace
-
-'\n'          Text.Whitespace
-
-'\n'          Text.Whitespace
-
-'%define'     Name.Function
-' '           Text.Whitespace
-'%std_vector_methods_val' Name.Function
-'('           Punctuation
-'vector'      Name
-'.'           Punctuation
-'.'           Punctuation
-'.'           Punctuation
-')'           Punctuation
-'\n'          Text.Whitespace
-
-'  '          Text.Whitespace
-'%std_sequence_methods_val' Name.Function
+'%std_sequence_methods' Keyword
 '('           Punctuation
 'vector'      Name
 ')'           Punctuation
@@ -116,7 +65,58 @@
 ';'           Punctuation
 '\n'          Text.Whitespace
 
-'%enddef'     Name.Function
+'%enddef'     Keyword
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'%define'     Keyword
+' '           Text.Whitespace
+'%std_vector_methods_val' Keyword
+'('           Punctuation
+'vector'      Name
+'.'           Punctuation
+'.'           Punctuation
+'.'           Punctuation
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'%std_sequence_methods_val' Keyword
+'('           Punctuation
+'vector'      Name
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'void'        Keyword.Type
+' '           Text.Whitespace
+'reserve'     Name
+'('           Punctuation
+'size_type'   Name
+' '           Text.Whitespace
+'n'           Name
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'size_type'   Name
+' '           Text.Whitespace
+'capacity'    Name.Function
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'const'       Keyword
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'%enddef'     Keyword
 '\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
@@ -181,7 +181,7 @@
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<vector>'    Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '%'           Operator
 '}'           Punctuation
@@ -325,7 +325,7 @@
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'%traits_swigtype' Name.Function
+'%traits_swigtype' Keyword
 '('           Punctuation
 '_Tp'         Name
 ')'           Punctuation
@@ -333,7 +333,7 @@
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'%traits_enum' Name.Function
+'%traits_enum' Keyword
 '('           Punctuation
 '_Tp'         Name
 ')'           Punctuation
@@ -343,11 +343,11 @@
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'%fragment'   Name.Function
+'%fragment'   Keyword
 '('           Punctuation
 'SWIG_Traits_frag' Name
 '('           Punctuation
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -406,7 +406,7 @@
 ' '           Text.Whitespace
 'traits'      Name.Class
 '<'           Operator
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -488,12 +488,12 @@
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'%typemap_traits_ptr' Name.Function
+'%typemap_traits_ptr' Keyword
 '('           Punctuation
 'SWIG_TYPECHECK_VECTOR' Name
 ','           Punctuation
 ' '           Text.Whitespace
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -512,15 +512,15 @@
 
 '#'           Comment.Preproc
 'ifdef %swig_vector_methods' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '    '        Text.Whitespace
 '// Add swig/language extra methods\n' Comment.Single
 
 '    '        Text.Whitespace
-'%swig_vector_methods' Name.Function
+'%swig_vector_methods' Keyword
 '('           Punctuation
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -537,13 +537,13 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '  '          Text.Whitespace
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'%std_vector_methods' Name.Function
+'%std_vector_methods' Keyword
 '('           Punctuation
 'vector'      Name
 ')'           Punctuation
@@ -686,7 +686,7 @@
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'%traits_swigtype' Name.Function
+'%traits_swigtype' Keyword
 '('           Punctuation
 '_Tp'         Name
 ')'           Punctuation
@@ -696,11 +696,11 @@
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'%fragment'   Name.Function
+'%fragment'   Keyword
 '('           Punctuation
 'SWIG_Traits_frag' Name
 '('           Punctuation
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -760,7 +760,7 @@
 ' '           Text.Whitespace
 'traits'      Name.Class
 '<'           Operator
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -843,12 +843,12 @@
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'%typemap_traits_ptr' Name.Function
+'%typemap_traits_ptr' Keyword
 '('           Punctuation
 'SWIG_TYPECHECK_VECTOR' Name
 ','           Punctuation
 ' '           Text.Whitespace
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -868,15 +868,15 @@
 
 '#'           Comment.Preproc
 'ifdef %swig_vector_methods_val' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '    '        Text.Whitespace
 '// Add swig/language extra methods\n' Comment.Single
 
 '    '        Text.Whitespace
-'%swig_vector_methods_val' Name.Function
+'%swig_vector_methods_val' Keyword
 '('           Punctuation
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -894,12 +894,12 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'%std_vector_methods_val' Name.Function
+'%std_vector_methods_val' Keyword
 '('           Punctuation
 'vector'      Name
 ')'           Punctuation
@@ -1045,7 +1045,7 @@
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'%traits_swigtype' Name.Function
+'%traits_swigtype' Keyword
 '('           Punctuation
 '_Tp'         Name
 ')'           Punctuation
@@ -1055,11 +1055,11 @@
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'%fragment'   Name.Function
+'%fragment'   Keyword
 '('           Punctuation
 'SWIG_Traits_frag' Name
 '('           Punctuation
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -1121,7 +1121,7 @@
 ' '           Text.Whitespace
 'traits'      Name.Class
 '<'           Operator
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -1206,12 +1206,12 @@
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'%typemap_traits_ptr' Name.Function
+'%typemap_traits_ptr' Keyword
 '('           Punctuation
 'SWIG_TYPECHECK_VECTOR' Name
 ','           Punctuation
 ' '           Text.Whitespace
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -1233,15 +1233,15 @@
 
 '#'           Comment.Preproc
 'ifdef %swig_vector_methods_val' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '    '        Text.Whitespace
 '// Add swig/language extra methods\n' Comment.Single
 
 '    '        Text.Whitespace
-'%swig_vector_methods_val' Name.Function
+'%swig_vector_methods_val' Keyword
 '('           Punctuation
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -1261,12 +1261,12 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'%std_vector_methods_val' Name.Function
+'%std_vector_methods_val' Keyword
 '('           Punctuation
 'vector'      Name
 ')'           Punctuation
@@ -1401,7 +1401,7 @@
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'%traits_swigtype' Name.Function
+'%traits_swigtype' Keyword
 '('           Punctuation
 'bool'        Keyword.Type
 ')'           Punctuation
@@ -1411,11 +1411,11 @@
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'%fragment'   Name.Function
+'%fragment'   Keyword
 '('           Punctuation
 'SWIG_Traits_frag' Name
 '('           Punctuation
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -1474,7 +1474,7 @@
 ' '           Text.Whitespace
 'traits'      Name.Class
 '<'           Operator
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -1544,12 +1544,12 @@
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'%typemap_traits_ptr' Name.Function
+'%typemap_traits_ptr' Keyword
 '('           Punctuation
 'SWIG_TYPECHECK_VECTOR' Name
 ','           Punctuation
 ' '           Text.Whitespace
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -1570,15 +1570,15 @@
 
 '#'           Comment.Preproc
 'ifdef %swig_vector_methods_val' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '    '        Text.Whitespace
 '// Add swig/language extra methods\n' Comment.Single
 
 '    '        Text.Whitespace
-'%swig_vector_methods_val' Name.Function
+'%swig_vector_methods_val' Keyword
 '('           Punctuation
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -1595,12 +1595,12 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'%std_vector_methods_val' Name.Function
+'%std_vector_methods_val' Keyword
 '('           Punctuation
 'vector'      Name
 ')'           Punctuation
@@ -1611,7 +1611,7 @@
 
 '#'           Comment.Preproc
 'if defined(SWIG_STD_MODERN_STL) && !defined(SWIG_STD_NOMODERN_STL) ' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '    '        Text.Whitespace
 'void'        Keyword.Type
@@ -1624,7 +1624,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 

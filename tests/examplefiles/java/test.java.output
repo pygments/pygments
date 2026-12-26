@@ -201,7 +201,7 @@
 '('           Punctuation
 'System'      Name
 '.'           Punctuation
-'getProperty' Name.Attribute
+'getProperty' Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'user.home'   Literal.String
@@ -215,7 +215,7 @@
 '"'           Literal.String
 ')'           Punctuation
 '.'           Punctuation
-'getPath'     Name.Attribute
+'getPath'     Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -337,7 +337,7 @@
 '            ' Text.Whitespace
 'class_mon'   Name
 '.'           Punctuation
-'enter'       Name.Attribute
+'enter'       Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -377,7 +377,7 @@
 '        \t'  Text.Whitespace
 'Logger'      Name
 '.'           Punctuation
-'log'         Name.Attribute
+'log'         Name.Function.Call
 '('           Punctuation
 'new'         Keyword
 ' '           Text.Whitespace
@@ -420,7 +420,7 @@
 '            ' Text.Whitespace
 'class_mon'   Name
 '.'           Punctuation
-'exit'        Name.Attribute
+'exit'        Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -455,7 +455,7 @@
 '        '    Text.Whitespace
 'capabilitySet' Name
 '.'           Punctuation
-'add'         Name.Attribute
+'add'         Name.Function.Call
 '('           Punctuation
 'PlatformManagerCapabilities' Name
 '.'           Punctuation
@@ -467,7 +467,7 @@
 '        '    Text.Whitespace
 'capabilitySet' Name
 '.'           Punctuation
-'add'         Name.Attribute
+'add'         Name.Function.Call
 '('           Punctuation
 'PlatformManagerCapabilities' Name
 '.'           Punctuation
@@ -479,7 +479,7 @@
 '        '    Text.Whitespace
 'capabilitySet' Name
 '.'           Punctuation
-'add'         Name.Attribute
+'add'         Name.Function.Call
 '('           Punctuation
 'PlatformManagerCapabilities' Name
 '.'           Punctuation
@@ -491,7 +491,7 @@
 '        '    Text.Whitespace
 'capabilitySet' Name
 '.'           Punctuation
-'add'         Name.Attribute
+'add'         Name.Function.Call
 '('           Punctuation
 'PlatformManagerCapabilities' Name
 '.'           Punctuation
@@ -503,7 +503,7 @@
 '        '    Text.Whitespace
 'capabilitySet' Name
 '.'           Punctuation
-'add'         Name.Attribute
+'add'         Name.Function.Call
 '('           Punctuation
 'PlatformManagerCapabilities' Name
 '.'           Punctuation
@@ -515,7 +515,7 @@
 '        '    Text.Whitespace
 'capabilitySet' Name
 '.'           Punctuation
-'add'         Name.Attribute
+'add'         Name.Function.Call
 '('           Punctuation
 'PlatformManagerCapabilities' Name
 '.'           Punctuation
@@ -527,7 +527,7 @@
 '        '    Text.Whitespace
 'capabilitySet' Name
 '.'           Punctuation
-'add'         Name.Attribute
+'add'         Name.Function.Call
 '('           Punctuation
 'PlatformManagerCapabilities' Name
 '.'           Punctuation
@@ -545,7 +545,7 @@
 '('           Punctuation
 'OSXAccess'   Name
 '.'           Punctuation
-'isLoaded'    Name.Attribute
+'isLoaded'    Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -556,7 +556,7 @@
 '\t        '  Text.Whitespace
 'capabilitySet' Name
 '.'           Punctuation
-'add'         Name.Attribute
+'add'         Name.Function.Call
 '('           Punctuation
 'PlatformManagerCapabilities' Name
 '.'           Punctuation
@@ -635,7 +635,7 @@
 '!'           Operator
 'OSXAccess'   Name
 '.'           Punctuation
-'isLoaded'    Name.Attribute
+'isLoaded'    Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -669,7 +669,7 @@
 ' '           Text.Whitespace
 'OSXAccess'   Name
 '.'           Punctuation
-'getVersion'  Name.Attribute
+'getVersion'  Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -879,7 +879,7 @@
 ' '           Text.Whitespace
 'System'      Name
 '.'           Punctuation
-'getProperty' Name.Attribute
+'getProperty' Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'user.dir'    Literal.String
@@ -894,7 +894,7 @@
 ' '           Text.Whitespace
 'SystemProperties' Name
 '.'           Punctuation
-'getApplicationName' Name.Attribute
+'getApplicationName' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -924,7 +924,7 @@
 ' '           Text.Whitespace
 ')'           Punctuation
 '.'           Punctuation
-'getAbsoluteFile' Name.Attribute
+'getAbsoluteFile' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -940,7 +940,7 @@
 '!'           Operator
 'osx_app_bundle' Name
 '.'           Punctuation
-'exists'      Name.Attribute
+'exists'      Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -963,7 +963,7 @@
 '+'           Operator
 'osx_app_bundle' Name
 '.'           Punctuation
-'toString'    Name.Attribute
+'toString'    Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '+'           Operator
@@ -979,7 +979,7 @@
 '.'           Punctuation
 'out'         Name.Attribute
 '.'           Punctuation
-'println'     Name.Attribute
+'println'     Name.Function.Call
 '('           Punctuation
 ' '           Text.Whitespace
 'msg'         Name
@@ -994,7 +994,7 @@
 '('           Punctuation
 'Logger'      Name
 '.'           Punctuation
-'isEnabled'   Name.Attribute
+'isEnabled'   Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -1003,7 +1003,7 @@
 '\t\t\t\t\t'  Text.Whitespace
 'Logger'      Name
 '.'           Punctuation
-'log'         Name.Attribute
+'log'         Name.Function.Call
 '('           Punctuation
 'new'         Keyword
 ' '           Text.Whitespace
@@ -1051,7 +1051,7 @@
 '+'           Operator
 'osx_app_bundle' Name
 '.'           Punctuation
-'toString'    Name.Attribute
+'toString'    Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '+'           Operator
@@ -1089,7 +1089,7 @@
 '\t\t\t'      Text.Whitespace
 't'           Name
 '.'           Punctuation
-'printStackTrace' Name.Attribute
+'printStackTrace' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -1401,7 +1401,7 @@
 '('           Punctuation
 'cmd'         Name
 '.'           Punctuation
-'split'       Name.Attribute
+'split'       Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 ' '           Literal.String
@@ -1503,7 +1503,7 @@
 '!'           Operator
 'file'        Name
 '.'           Punctuation
-'exists'      Name.Attribute
+'exists'      Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -1519,7 +1519,7 @@
 '('           Punctuation
 'Logger'      Name
 '.'           Punctuation
-'isEnabled'   Name.Attribute
+'isEnabled'   Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -1528,7 +1528,7 @@
 '\t\t\t\t\t\t\t' Text.Whitespace
 'Logger'      Name
 '.'           Punctuation
-'log'         Name.Attribute
+'log'         Name.Function.Call
 '('           Punctuation
 'new'         Keyword
 ' '           Text.Whitespace
@@ -1552,7 +1552,7 @@
 ' '           Text.Whitespace
 'file'        Name
 '.'           Punctuation
-'getName'     Name.Attribute
+'getName'     Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -1581,11 +1581,11 @@
 '!'           Operator
 'NativeInvocationBridge' Name
 '.'           Punctuation
-'sharedInstance' Name.Attribute
+'sharedInstance' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '.'           Punctuation
-'isEnabled'   Name.Attribute
+'isEnabled'   Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -1595,11 +1595,11 @@
 '!'           Operator
 'NativeInvocationBridge' Name
 '.'           Punctuation
-'sharedInstance' Name.Attribute
+'sharedInstance' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '.'           Punctuation
-'performRecoverableFileDelete' Name.Attribute
+'performRecoverableFileDelete' Name.Function.Call
 '('           Punctuation
 'file'        Name
 ')'           Punctuation
@@ -1645,7 +1645,7 @@
 '                ' Text.Whitespace
 'sb'          Name
 '.'           Punctuation
-'append'      Name.Attribute
+'append'      Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'tell application ' Literal.String
@@ -1658,7 +1658,7 @@
 '                ' Text.Whitespace
 'sb'          Name
 '.'           Punctuation
-'append'      Name.Attribute
+'append'      Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'Finder'      Literal.String
@@ -1670,7 +1670,7 @@
 '                ' Text.Whitespace
 'sb'          Name
 '.'           Punctuation
-'append'      Name.Attribute
+'append'      Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 '\\"'         Literal.String
@@ -1684,7 +1684,7 @@
 '                ' Text.Whitespace
 'sb'          Name
 '.'           Punctuation
-'append'      Name.Attribute
+'append'      Name.Function.Call
 '('           Punctuation
 'path'        Name
 ')'           Punctuation
@@ -1694,7 +1694,7 @@
 '                ' Text.Whitespace
 'sb'          Name
 '.'           Punctuation
-'append'      Name.Attribute
+'append'      Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 '\\"'         Literal.String
@@ -1789,7 +1789,7 @@
 ' '           Text.Whitespace
 'capabilitySet' Name
 '.'           Punctuation
-'contains'    Name.Attribute
+'contains'    Name.Function.Call
 '('           Punctuation
 'capability'  Name
 ')'           Punctuation
@@ -1823,11 +1823,11 @@
 '        '    Text.Whitespace
 'NativeInvocationBridge' Name
 '.'           Punctuation
-'sharedInstance' Name.Attribute
+'sharedInstance' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '.'           Punctuation
-'dispose'     Name.Attribute
+'dispose'     Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -1992,7 +1992,7 @@
 '!'           Operator
 'file'        Name
 '.'           Punctuation
-'exists'      Name.Attribute
+'exists'      Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -2008,7 +2008,7 @@
 '('           Punctuation
 'Logger'      Name
 '.'           Punctuation
-'isEnabled'   Name.Attribute
+'isEnabled'   Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -2017,7 +2017,7 @@
 '        \t\t' Text.Whitespace
 'Logger'      Name
 '.'           Punctuation
-'log'         Name.Attribute
+'log'         Name.Function.Call
 '('           Punctuation
 'new'         Keyword
 ' '           Text.Whitespace
@@ -2041,7 +2041,7 @@
 ' '           Text.Whitespace
 'file'        Name
 '.'           Punctuation
-'getName'     Name.Attribute
+'getName'     Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -2156,7 +2156,7 @@
 '('           Punctuation
 'Logger'      Name
 '.'           Punctuation
-'isEnabled'   Name.Attribute
+'isEnabled'   Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -2165,7 +2165,7 @@
 '        \t\t' Text.Whitespace
 'Logger'      Name
 '.'           Punctuation
-'log'         Name.Attribute
+'log'         Name.Function.Call
 '('           Punctuation
 'new'         Keyword
 ' '           Text.Whitespace
@@ -2192,7 +2192,7 @@
 '        \t'  Text.Whitespace
 'Logger'      Name
 '.'           Punctuation
-'log'         Name.Attribute
+'log'         Name.Function.Call
 '('           Punctuation
 'new'         Keyword
 ' '           Text.Whitespace
@@ -2252,11 +2252,11 @@
 '!'           Operator
 'NativeInvocationBridge' Name
 '.'           Punctuation
-'sharedInstance' Name.Attribute
+'sharedInstance' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '.'           Punctuation
-'isEnabled'   Name.Attribute
+'isEnabled'   Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -2266,11 +2266,11 @@
 '!'           Operator
 'NativeInvocationBridge' Name
 '.'           Punctuation
-'sharedInstance' Name.Attribute
+'sharedInstance' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '.'           Punctuation
-'showInFinder' Name.Attribute
+'showInFinder' Name.Function.Call
 '('           Punctuation
 'path'        Name
 ')'           Punctuation
@@ -2308,7 +2308,7 @@
 '            ' Text.Whitespace
 'sb'          Name
 '.'           Punctuation
-'append'      Name.Attribute
+'append'      Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'tell application ' Literal.String
@@ -2321,7 +2321,7 @@
 '            ' Text.Whitespace
 'sb'          Name
 '.'           Punctuation
-'append'      Name.Attribute
+'append'      Name.Function.Call
 '('           Punctuation
 'getFileBrowserName' Name
 '('           Punctuation
@@ -2333,7 +2333,7 @@
 '            ' Text.Whitespace
 'sb'          Name
 '.'           Punctuation
-'append'      Name.Attribute
+'append'      Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 '\\"'         Literal.String
@@ -2347,7 +2347,7 @@
 '            ' Text.Whitespace
 'sb'          Name
 '.'           Punctuation
-'append'      Name.Attribute
+'append'      Name.Function.Call
 '('           Punctuation
 'path'        Name
 ')'           Punctuation
@@ -2357,7 +2357,7 @@
 '            ' Text.Whitespace
 'sb'          Name
 '.'           Punctuation
-'append'      Name.Attribute
+'append'      Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 '\\"'         Literal.String
@@ -2406,7 +2406,7 @@
 '                ' Text.Whitespace
 'Logger'      Name
 '.'           Punctuation
-'log'         Name.Attribute
+'log'         Name.Function.Call
 '('           Punctuation
 'new'         Keyword
 ' '           Text.Whitespace
@@ -2427,7 +2427,7 @@
 
 '\t\t\t\t\t\t' Text.Whitespace
 '.'           Punctuation
-'getMessage'  Name.Attribute
+'getMessage'  Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -2516,7 +2516,7 @@
 '('           Punctuation
 'path'        Name
 '.'           Punctuation
-'isFile'      Name.Attribute
+'isFile'      Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -2533,7 +2533,7 @@
 ' '           Text.Whitespace
 'path'        Name
 '.'           Punctuation
-'getParentFile' Name.Attribute
+'getParentFile' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -2561,7 +2561,7 @@
 ' '           Text.Whitespace
 'path'        Name
 '.'           Punctuation
-'isDirectory' Name.Attribute
+'isDirectory' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -2589,7 +2589,7 @@
 '            ' Text.Whitespace
 'sb'          Name
 '.'           Punctuation
-'append'      Name.Attribute
+'append'      Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'tell application ' Literal.String
@@ -2602,7 +2602,7 @@
 '            ' Text.Whitespace
 'sb'          Name
 '.'           Punctuation
-'append'      Name.Attribute
+'append'      Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'Terminal'    Literal.String
@@ -2614,7 +2614,7 @@
 '            ' Text.Whitespace
 'sb'          Name
 '.'           Punctuation
-'append'      Name.Attribute
+'append'      Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 '\\"'         Literal.String
@@ -2629,15 +2629,15 @@
 '            ' Text.Whitespace
 'sb'          Name
 '.'           Punctuation
-'append'      Name.Attribute
+'append'      Name.Function.Call
 '('           Punctuation
 'path'        Name
 '.'           Punctuation
-'getAbsolutePath' Name.Attribute
+'getAbsolutePath' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '.'           Punctuation
-'replaceAll'  Name.Attribute
+'replaceAll'  Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 ' '           Literal.String
@@ -2656,7 +2656,7 @@
 '            ' Text.Whitespace
 'sb'          Name
 '.'           Punctuation
-'append'      Name.Attribute
+'append'      Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 '\\"'         Literal.String
@@ -2704,7 +2704,7 @@
 '                ' Text.Whitespace
 'Logger'      Name
 '.'           Punctuation
-'log'         Name.Attribute
+'log'         Name.Function.Call
 '('           Punctuation
 'new'         Keyword
 ' '           Text.Whitespace
@@ -2725,7 +2725,7 @@
 
 '\t\t\t\t\t\t' Text.Whitespace
 '.'           Punctuation
-'getMessage'  Name.Attribute
+'getMessage'  Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -2755,7 +2755,7 @@
 '('           Punctuation
 'Logger'      Name
 '.'           Punctuation
-'isEnabled'   Name.Attribute
+'isEnabled'   Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -2764,7 +2764,7 @@
 '        \t\t' Text.Whitespace
 'Logger'      Name
 '.'           Punctuation
-'log'         Name.Attribute
+'log'         Name.Function.Call
 '('           Punctuation
 'new'         Keyword
 ' '           Text.Whitespace
@@ -2788,7 +2788,7 @@
 ' '           Text.Whitespace
 'path'        Name
 '.'           Punctuation
-'getName'     Name.Attribute
+'getName'     Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -2900,7 +2900,7 @@
 ' '           Text.Whitespace
 'System'      Name
 '.'           Punctuation
-'currentTimeMillis' Name.Attribute
+'currentTimeMillis' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -2909,7 +2909,7 @@
 '        '    Text.Whitespace
 'Debug'       Name
 '.'           Punctuation
-'outNoStack'  Name.Attribute
+'outNoStack'  Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'Executing OSAScript: ' Literal.String
@@ -2953,7 +2953,7 @@
 '            ' Text.Whitespace
 'Debug'       Name
 '.'           Punctuation
-'outNoStack'  Name.Attribute
+'outNoStack'  Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 '\\'          Literal.String
@@ -3090,7 +3090,7 @@
 ' '           Text.Whitespace
 'String'      Name
 '.'           Punctuation
-'valueOf'     Name.Attribute
+'valueOf'     Name.Function.Call
 '('           Punctuation
 'cmds'        Name
 '['           Operator
@@ -3113,7 +3113,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'performRuntimeExec' Name
+'performRuntimeExec' Name.Function.Call
 '('           Punctuation
 'cmdargs'     Name
 ')'           Punctuation
@@ -3137,7 +3137,7 @@
 '('           Punctuation
 'osaProcess'  Name
 '.'           Punctuation
-'getInputStream' Name.Attribute
+'getInputStream' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -3154,7 +3154,7 @@
 ' '           Text.Whitespace
 'reader'      Name
 '.'           Punctuation
-'readLine'    Name.Attribute
+'readLine'    Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -3163,7 +3163,7 @@
 '        '    Text.Whitespace
 'reader'      Name
 '.'           Punctuation
-'close'       Name.Attribute
+'close'       Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -3172,7 +3172,7 @@
 '        '    Text.Whitespace
 'Debug'       Name
 '.'           Punctuation
-'outNoStack'  Name.Attribute
+'outNoStack'  Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'OSAScript Output: ' Literal.String
@@ -3202,7 +3202,7 @@
 '('           Punctuation
 'osaProcess'  Name
 '.'           Punctuation
-'getErrorStream' Name.Attribute
+'getErrorStream' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -3219,7 +3219,7 @@
 ' '           Text.Whitespace
 'reader'      Name
 '.'           Punctuation
-'readLine'    Name.Attribute
+'readLine'    Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -3228,7 +3228,7 @@
 '        '    Text.Whitespace
 'reader'      Name
 '.'           Punctuation
-'close'       Name.Attribute
+'close'       Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -3239,7 +3239,7 @@
 '        '    Text.Whitespace
 'Debug'       Name
 '.'           Punctuation
-'outNoStack'  Name.Attribute
+'outNoStack'  Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'OSAScript Error (if any): ' Literal.String
@@ -3257,11 +3257,11 @@
 '        '    Text.Whitespace
 'Debug'       Name
 '.'           Punctuation
-'outNoStack'  Name.Attribute
+'outNoStack'  Name.Function.Call
 '('           Punctuation
 'MessageFormat' Name
 '.'           Punctuation
-'format'      Name.Attribute
+'format'      Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'OSAScript execution ended ({0}ms)' Literal.String
@@ -3276,11 +3276,11 @@
 '{'           Punctuation
 'String'      Name
 '.'           Punctuation
-'valueOf'     Name.Attribute
+'valueOf'     Name.Function.Call
 '('           Punctuation
 'System'      Name
 '.'           Punctuation
-'currentTimeMillis' Name.Attribute
+'currentTimeMillis' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -3380,7 +3380,7 @@
 ' '           Text.Whitespace
 'System'      Name
 '.'           Punctuation
-'currentTimeMillis' Name.Attribute
+'currentTimeMillis' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -3389,7 +3389,7 @@
 '        '    Text.Whitespace
 'Debug'       Name
 '.'           Punctuation
-'outNoStack'  Name.Attribute
+'outNoStack'  Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'Executing OSAScript from file: ' Literal.String
@@ -3399,7 +3399,7 @@
 ' '           Text.Whitespace
 'script'      Name
 '.'           Punctuation
-'getPath'     Name.Attribute
+'getPath'     Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -3415,7 +3415,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'performRuntimeExec' Name
+'performRuntimeExec' Name.Function.Call
 '('           Punctuation
 'new'         Keyword
 ' '           Text.Whitespace
@@ -3430,7 +3430,7 @@
 ' '           Text.Whitespace
 'script'      Name
 '.'           Punctuation
-'getPath'     Name.Attribute
+'getPath'     Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '}'           Punctuation
@@ -3455,7 +3455,7 @@
 '('           Punctuation
 'osaProcess'  Name
 '.'           Punctuation
-'getInputStream' Name.Attribute
+'getInputStream' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -3472,7 +3472,7 @@
 ' '           Text.Whitespace
 'reader'      Name
 '.'           Punctuation
-'readLine'    Name.Attribute
+'readLine'    Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -3481,7 +3481,7 @@
 '        '    Text.Whitespace
 'reader'      Name
 '.'           Punctuation
-'close'       Name.Attribute
+'close'       Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -3490,7 +3490,7 @@
 '        '    Text.Whitespace
 'Debug'       Name
 '.'           Punctuation
-'outNoStack'  Name.Attribute
+'outNoStack'  Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'OSAScript Output: ' Literal.String
@@ -3520,7 +3520,7 @@
 '('           Punctuation
 'osaProcess'  Name
 '.'           Punctuation
-'getErrorStream' Name.Attribute
+'getErrorStream' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -3537,7 +3537,7 @@
 ' '           Text.Whitespace
 'reader'      Name
 '.'           Punctuation
-'readLine'    Name.Attribute
+'readLine'    Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -3546,7 +3546,7 @@
 '        '    Text.Whitespace
 'reader'      Name
 '.'           Punctuation
-'close'       Name.Attribute
+'close'       Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -3557,7 +3557,7 @@
 '        '    Text.Whitespace
 'Debug'       Name
 '.'           Punctuation
-'outNoStack'  Name.Attribute
+'outNoStack'  Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'OSAScript Error (if any): ' Literal.String
@@ -3575,11 +3575,11 @@
 '        '    Text.Whitespace
 'Debug'       Name
 '.'           Punctuation
-'outNoStack'  Name.Attribute
+'outNoStack'  Name.Function.Call
 '('           Punctuation
 'MessageFormat' Name
 '.'           Punctuation
-'format'      Name.Attribute
+'format'      Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'OSAScript execution ended ({0}ms)' Literal.String
@@ -3594,11 +3594,11 @@
 '{'           Punctuation
 'String'      Name
 '.'           Punctuation
-'valueOf'     Name.Attribute
+'valueOf'     Name.Function.Call
 '('           Punctuation
 'System'      Name
 '.'           Punctuation
-'currentTimeMillis' Name.Attribute
+'currentTimeMillis' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -3755,7 +3755,7 @@
 ' '           Text.Whitespace
 'System'      Name
 '.'           Punctuation
-'currentTimeMillis' Name.Attribute
+'currentTimeMillis' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -3764,7 +3764,7 @@
 '        '    Text.Whitespace
 'Debug'       Name
 '.'           Punctuation
-'outNoStack'  Name.Attribute
+'outNoStack'  Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'Compiling OSAScript: ' Literal.String
@@ -3774,7 +3774,7 @@
 ' '           Text.Whitespace
 'destination' Name
 '.'           Punctuation
-'getPath'     Name.Attribute
+'getPath'     Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -3816,7 +3816,7 @@
 '            ' Text.Whitespace
 'Debug'       Name
 '.'           Punctuation
-'outNoStack'  Name.Attribute
+'outNoStack'  Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 '\\'          Literal.String
@@ -3953,7 +3953,7 @@
 ' '           Text.Whitespace
 'String'      Name
 '.'           Punctuation
-'valueOf'     Name.Attribute
+'valueOf'     Name.Function.Call
 '('           Punctuation
 'cmds'        Name
 '['           Operator
@@ -4005,7 +4005,7 @@
 ' '           Text.Whitespace
 'destination' Name
 '.'           Punctuation
-'getPath'     Name.Attribute
+'getPath'     Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -4035,7 +4035,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'performRuntimeExec' Name
+'performRuntimeExec' Name.Function.Call
 '('           Punctuation
 'cmdargs'     Name
 ')'           Punctuation
@@ -4061,7 +4061,7 @@
 '('           Punctuation
 'osaProcess'  Name
 '.'           Punctuation
-'getErrorStream' Name.Attribute
+'getErrorStream' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -4076,7 +4076,7 @@
 ' '           Text.Whitespace
 'reader'      Name
 '.'           Punctuation
-'readLine'    Name.Attribute
+'readLine'    Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -4085,7 +4085,7 @@
 '            ' Text.Whitespace
 'reader'      Name
 '.'           Punctuation
-'close'       Name.Attribute
+'close'       Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -4112,7 +4112,7 @@
 '            ' Text.Whitespace
 'Debug'       Name
 '.'           Punctuation
-'outNoStack'  Name.Attribute
+'outNoStack'  Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'OSACompile Execution Failed: ' Literal.String
@@ -4122,7 +4122,7 @@
 ' '           Text.Whitespace
 'e'           Name
 '.'           Punctuation
-'getMessage'  Name.Attribute
+'getMessage'  Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -4132,7 +4132,7 @@
 '            ' Text.Whitespace
 'Debug'       Name
 '.'           Punctuation
-'printStackTrace' Name.Attribute
+'printStackTrace' Name.Function.Call
 '('           Punctuation
 'e'           Name
 ')'           Punctuation
@@ -4155,7 +4155,7 @@
 '        '    Text.Whitespace
 'Debug'       Name
 '.'           Punctuation
-'outNoStack'  Name.Attribute
+'outNoStack'  Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'OSACompile Error (if any): ' Literal.String
@@ -4173,11 +4173,11 @@
 '        '    Text.Whitespace
 'Debug'       Name
 '.'           Punctuation
-'outNoStack'  Name.Attribute
+'outNoStack'  Name.Function.Call
 '('           Punctuation
 'MessageFormat' Name
 '.'           Punctuation
-'format'      Name.Attribute
+'format'      Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'OSACompile execution ended ({0}ms)' Literal.String
@@ -4192,11 +4192,11 @@
 '{'           Punctuation
 'String'      Name
 '.'           Punctuation
-'valueOf'     Name.Attribute
+'valueOf'     Name.Function.Call
 '('           Punctuation
 'System'      Name
 '.'           Punctuation
-'currentTimeMillis' Name.Attribute
+'currentTimeMillis' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -4274,11 +4274,11 @@
 ' '           Text.Whitespace
 'Runtime'     Name
 '.'           Punctuation
-'getRuntime'  Name.Attribute
+'getRuntime'  Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '.'           Punctuation
-'exec'        Name.Attribute
+'exec'        Name.Function.Call
 '('           Punctuation
 'cmdargs'     Name
 ')'           Punctuation
@@ -4306,7 +4306,7 @@
 '            ' Text.Whitespace
 'Logger'      Name
 '.'           Punctuation
-'log'         Name.Attribute
+'log'         Name.Function.Call
 '('           Punctuation
 'new'         Keyword
 ' '           Text.Whitespace
@@ -4319,7 +4319,7 @@
 ' '           Text.Whitespace
 'e'           Name
 '.'           Punctuation
-'getMessage'  Name.Attribute
+'getMessage'  Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ','           Punctuation
@@ -4387,7 +4387,7 @@
 'true'        Literal.String
 '"'           Literal.String
 '.'           Punctuation
-'equalsIgnoreCase' Name.Attribute
+'equalsIgnoreCase' Name.Function.Call
 '('           Punctuation
 'performOSAScript' Name
 '('           Punctuation
@@ -4413,7 +4413,7 @@
 '                ' Text.Whitespace
 'Debug'       Name
 '.'           Punctuation
-'outNoStack'  Name.Attribute
+'outNoStack'  Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'Path Finder is running' Literal.String
@@ -4479,7 +4479,7 @@
 '            ' Text.Whitespace
 'Debug'       Name
 '.'           Punctuation
-'printStackTrace' Name.Attribute
+'printStackTrace' Name.Function.Call
 '('           Punctuation
 'e'           Name
 ')'           Punctuation
@@ -4489,7 +4489,7 @@
 '            ' Text.Whitespace
 'Logger'      Name
 '.'           Punctuation
-'log'         Name.Attribute
+'log'         Name.Function.Call
 '('           Punctuation
 'new'         Keyword
 ' '           Text.Whitespace
@@ -4500,7 +4500,7 @@
 ' '           Text.Whitespace
 'e'           Name
 '.'           Punctuation
-'getMessage'  Name.Attribute
+'getMessage'  Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ','           Punctuation

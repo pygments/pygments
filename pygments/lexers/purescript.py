@@ -37,7 +37,7 @@ class PureScriptLexer(RegexLexer):
             # Whitespace
             (r'\s+', Whitespace),
             # Single-line comments
-            (r'--.*?$', Comment.Single),
+            (r'--[^\n]*$', Comment.Single),
             # Multi-line comments
             (r'\{-', Comment.Multiline, 'comment'),
             # Lexemes:
@@ -57,7 +57,7 @@ class PureScriptLexer(RegexLexer):
             (r'`', Punctuation),
             #  Operators
             (r'\\(?![' + uni.Sm + uni.So + uni.Sc +
-             r':!#%&*.\\/?@^-]+)', Name.Function),  # lambda
+             r':!#%&*.\\/?@^-]+)', Operator),  # lambda
             # Unicode operators
             (r'[∀→←⇒∷]', Operator.Word),
             (r'(<-|::|->|=>|=)(?![' + uni.Sm + uni.So + uni.Sc +
@@ -112,8 +112,8 @@ class PureScriptLexer(RegexLexer):
              bygroups(Keyword.Reserved, Whitespace, Name.Namespace)),
             (r"\b(class|type)(?!')\b", Keyword.Reserved),
             (r'[' + uni.Lu + r']\w*', Keyword.Type),
-            (r'(_[\w\']+|[' + uni.Ll + r'][\w\']*)', Name.Function),
-            (r'--.*?$', Comment.Single),
+            (r'(_[\w\']+|[' + uni.Ll + r'][\w\']*)', Name),
+            (r'--[^\n]*$', Comment.Single),
             (r'\{-', Comment.Multiline, 'comment'),
             (r',', Punctuation),
             (r'\.\.', Punctuation),

@@ -21,7 +21,7 @@
 'vars'        Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'a'           Name.Function
+'a'           Name.Function.Call
 ' '           Text.Whitespace
 'b'           Name.Variable
 ' '           Text.Whitespace
@@ -31,7 +31,7 @@
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'n-a'         Name.Function
+'n-a'         Name.Function.Call
 ' '           Text.Whitespace
 'n-b'         Name.Variable
 ' '           Text.Whitespace
@@ -39,7 +39,7 @@
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'k'           Name.Function
+'k'           Name.Function.Call
 ' '           Text.Whitespace
 'skey'        Keyword
 ')'           Punctuation
@@ -107,7 +107,7 @@
 'vars'        Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'b'           Name.Function
+'b'           Name.Function.Call
 ' '           Text.Whitespace
 'a'           Name.Variable
 ' '           Text.Whitespace
@@ -117,7 +117,7 @@
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'n-a'         Name.Function
+'n-a'         Name.Function.Call
 ' '           Text.Whitespace
 'n-b'         Name.Variable
 ' '           Text.Whitespace
@@ -125,7 +125,7 @@
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'k'           Name.Function
+'k'           Name.Function.Call
 ' '           Text.Whitespace
 'skey'        Keyword
 ')'           Punctuation
@@ -217,7 +217,7 @@
 'vars'        Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'c'           Name.Function
+'c'           Name.Function.Call
 ' '           Text.Whitespace
 'a'           Name.Variable
 ' '           Text.Whitespace
@@ -227,7 +227,7 @@
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'n-a'         Name.Function
+'n-a'         Name.Function.Call
 ' '           Text.Whitespace
 'n-b'         Name.Variable
 ' '           Text.Whitespace
@@ -235,7 +235,7 @@
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'k'           Name.Function
+'k'           Name.Function.Call
 ' '           Text.Whitespace
 'skey'        Keyword
 ')'           Punctuation
@@ -335,7 +335,7 @@
 'vars'        Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'a'           Name.Function
+'a'           Name.Function.Call
 ' '           Text.Whitespace
 'b'           Name.Variable
 ' '           Text.Whitespace
@@ -345,7 +345,7 @@
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'n-b'         Name.Function
+'n-b'         Name.Function.Call
 ' '           Text.Whitespace
 'text'        Keyword
 ')'           Punctuation
@@ -359,25 +359,25 @@
 '4'           Literal.Number.Integer
 ' '           Text.Whitespace
 '('           Punctuation
-'a'           Name.Function
+'a'           Name.Function.Call
 ' '           Text.Whitespace
 'a'           Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'b'           Name.Function
+'b'           Name.Function.Call
 ' '           Text.Whitespace
 'b'           Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'c'           Name.Function
+'c'           Name.Function.Call
 ' '           Text.Whitespace
 'c'           Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'n-b'         Name.Function
+'n-b'         Name.Function.Call
 ' '           Text.Whitespace
 'n-b'         Name.Variable
 ')'           Punctuation
@@ -423,7 +423,7 @@
 'vars'        Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'a'           Name.Function
+'a'           Name.Function.Call
 ' '           Text.Whitespace
 'b'           Name.Variable
 ' '           Text.Whitespace
@@ -433,13 +433,13 @@
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'n-b'         Name.Function
+'n-b'         Name.Function.Call
 ' '           Text.Whitespace
 'text'        Keyword
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'k'           Name.Function
+'k'           Name.Function.Call
 ' '           Text.Whitespace
 'skey'        Keyword
 ')'           Punctuation
@@ -453,31 +453,31 @@
 '4'           Literal.Number.Integer
 ' '           Text.Whitespace
 '('           Punctuation
-'a'           Name.Function
+'a'           Name.Function.Call
 ' '           Text.Whitespace
 'a'           Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'b'           Name.Function
+'b'           Name.Function.Call
 ' '           Text.Whitespace
 'b'           Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'c'           Name.Function
+'c'           Name.Function.Call
 ' '           Text.Whitespace
 'c'           Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'n-b'         Name.Function
+'n-b'         Name.Function.Call
 ' '           Text.Whitespace
 'n-b'         Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'k'           Name.Function
+'k'           Name.Function.Call
 ' '           Text.Whitespace
 'k'           Name.Variable
 ')'           Punctuation

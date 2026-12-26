@@ -1,0 +1,59 @@
+---input---
+```c++
+int x;
+```
+# After c++
+
+```vb.net
+Dim x As Integer
+```
+# After vb.net
+
+```c++ example```
+# After a code span
+
+---tokens---
+'```'         Literal.String.Backtick
+'c++'         Literal.String.Backtick
+'\n'          Text.Whitespace
+
+'int'         Keyword.Type
+' '           Text.Whitespace
+'x'           Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'```\n'       Literal.String.Backtick
+
+'# After c++' Generic.Heading
+'\n'          Text
+
+'\n'          Text.Whitespace
+
+'```'         Literal.String.Backtick
+'vb.net'      Literal.String.Backtick
+'\n'          Text.Whitespace
+
+'Dim'         Keyword
+' '           Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+'As'          Operator.Word
+' '           Text.Whitespace
+'Integer'     Keyword.Type
+'\n'          Text.Whitespace
+
+'```\n'       Literal.String.Backtick
+
+'# After vb.net' Generic.Heading
+'\n'          Text
+
+'\n'          Text.Whitespace
+
+'```c++'      Text
+' '           Text
+'example```'  Text
+'\n'          Text.Whitespace
+
+'# After a code span' Generic.Heading
+'\n'          Text

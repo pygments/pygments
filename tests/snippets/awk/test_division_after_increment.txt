@@ -1,0 +1,44 @@
+---input---
+{ x = n++ / 2; y = n-- / a / b }
+++c ~ /re/
+
+---tokens---
+'{'           Punctuation
+' '           Text
+'x'           Name.Other
+' '           Text
+'='           Operator
+' '           Text
+'n'           Name.Other
+'++'          Operator
+' '           Text
+'/'           Operator
+' '           Text
+'2'           Literal.Number.Integer
+';'           Punctuation
+' '           Text
+'y'           Name.Other
+' '           Text
+'='           Operator
+' '           Text
+'n'           Name.Other
+'--'          Operator
+' '           Text
+'/'           Operator
+' '           Text
+'a'           Name.Other
+' '           Text
+'/'           Operator
+' '           Text
+'b'           Name.Other
+' '           Text
+'}'           Punctuation
+'\n'          Text
+
+'++'          Operator
+'c'           Name.Other
+' '           Text
+'~'           Operator
+' '           Text
+'/re/'        Literal.String.Regex
+'\n'          Text

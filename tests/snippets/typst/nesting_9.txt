@@ -58,9 +58,9 @@
 '\n    '      Text.Whitespace
 '}'           Punctuation
 '\n    '      Text.Whitespace
-'do-smth'     Name.Function
+'do-smth'     Name.Function.Call
 '('           Punctuation
-'my-fn'       Name.Function
+'my-fn'       Name.Function.Call
 '('           Punctuation
 'arg'         Name.Variable
 ':'           Punctuation
@@ -69,18 +69,18 @@
 ')'           Punctuation
 ')'           Punctuation
 '\n    '      Text.Whitespace
-'do-smth'     Name.Function
+'do-smth'     Name.Function.Call
 '('           Punctuation
 '{'           Punctuation
 '\n        '  Text.Whitespace
 'set'         Keyword.Declaration
 ' '           Text.Whitespace
-'text'        Name.Function
+'text'        Name.Function.Call
 '('           Punctuation
 'red'         Name.Variable
 ')'           Punctuation
 '\n        '  Text.Whitespace
-'my-fn'       Name.Function
+'my-fn'       Name.Function.Call
 '('           Punctuation
 'arg'         Name.Variable
 ':'           Punctuation

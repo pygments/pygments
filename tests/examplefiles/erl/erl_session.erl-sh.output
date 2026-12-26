@@ -1,8 +1,8 @@
 '1>'          Generic.Prompt
 ' '           Text.Whitespace
-'io'          Name.Namespace
+'io'          Name.Namespace.Ref
 ':'           Punctuation
-'format'      Name.Function
+'format'      Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'Hello'       Literal.String

@@ -39,7 +39,7 @@
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
-'recv_internal' Name.Function
+'recv_internal' Name
 '('           Punctuation
 'int'         Keyword.Type
 ' '           Text.Whitespace
@@ -75,7 +75,7 @@
 ' '           Text.Whitespace
 'in_msg_full' Name.Variable
 '.'           Punctuation
-'begin_parse' Name.Function
+'begin_parse' Name
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -90,7 +90,7 @@
 ' '           Text.Whitespace
 'cs'          Name.Variable
 '~'           Punctuation
-'load_uint'   Name.Function
+'load_uint'   Name
 '('           Punctuation
 '0x4_1_0'     Literal.Number
 ')'           Punctuation
@@ -144,7 +144,7 @@
 ' '           Text.Whitespace
 'cs'          Name.Variable
 '~'           Punctuation
-'load_msg_addr' Name.Function
+'load_msg_addr' Name
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -177,14 +177,14 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'begin_cell'  Name.Function
+'begin_cell'  Name
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
 
 '        '    Text.Whitespace
 '.'           Punctuation
-'store_uint'  Name.Function
+'store_uint'  Name
 '('           Punctuation
 '0x18'        Literal.Number
 ','           Punctuation
@@ -195,7 +195,7 @@
 
 '        '    Text.Whitespace
 '.'           Punctuation
-'store_slice' Name.Function
+'store_slice' Name
 '('           Punctuation
 'sender_address' Name.Variable
 ')'           Punctuation
@@ -203,7 +203,7 @@
 
 '        '    Text.Whitespace
 '.'           Punctuation
-'store_coins' Name.Function
+'store_coins' Name
 '('           Punctuation
 '0'           Literal.Number
 ')'           Punctuation
@@ -211,7 +211,7 @@
 
 '        '    Text.Whitespace
 '.'           Punctuation
-'store_uint'  Name.Function
+'store_uint'  Name
 '('           Punctuation
 '0'           Literal.Number
 ','           Punctuation
@@ -246,7 +246,7 @@
 
 '        '    Text.Whitespace
 '.'           Punctuation
-'store_slice' Name.Function
+'store_slice' Name
 '('           Punctuation
 '"Hello, world!"s' Literal.String
 ')'           Punctuation
@@ -254,7 +254,7 @@
 
 '        '    Text.Whitespace
 '.'           Punctuation
-'end_cell'    Name.Function
+'end_cell'    Name
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -263,7 +263,7 @@
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'send_raw_message' Name.Function
+'send_raw_message' Name
 '('           Punctuation
 'message'     Name.Variable
 ','           Punctuation
@@ -286,11 +286,11 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'get_data'    Name.Function
+'get_data'    Name
 '('           Punctuation
 ')'           Punctuation
 '.'           Punctuation
-'begin_parse' Name.Function
+'begin_parse' Name
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -305,7 +305,7 @@
 ' '           Text.Whitespace
 'data'        Name.Variable
 '~'           Punctuation
-'load_uint'   Name.Function
+'load_uint'   Name
 '('           Punctuation
 '32'          Literal.Number
 ')'           Punctuation
@@ -315,19 +315,19 @@
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'store_data'  Name.Function
+'store_data'  Name
 '('           Punctuation
 '\n'          Text.Whitespace
 
 '        '    Text.Whitespace
-'begin_cell'  Name.Function
+'begin_cell'  Name
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
 '.'           Punctuation
-'store_uint'  Name.Function
+'store_uint'  Name
 '('           Punctuation
 'counter'     Name.Variable
 ' '           Text.Whitespace
@@ -342,7 +342,7 @@
 
 '        '    Text.Whitespace
 '.'           Punctuation
-'end_cell'    Name.Function
+'end_cell'    Name
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -360,7 +360,7 @@
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
-'recv_external' Name.Function
+'recv_external' Name
 '('           Punctuation
 'slice'       Keyword.Type
 ' '           Text.Whitespace
@@ -373,7 +373,7 @@
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'throw'       Name.Function
+'throw'       Name
 '('           Punctuation
 '0xffff'      Literal.Number
 ')'           Punctuation
@@ -387,7 +387,7 @@
 
 'int'         Keyword.Type
 ' '           Text.Whitespace
-'counter'     Name.Function
+'counter'     Name
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -403,11 +403,11 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'get_data'    Name.Function
+'get_data'    Name
 '('           Punctuation
 ')'           Punctuation
 '.'           Punctuation
-'begin_parse' Name.Function
+'begin_parse' Name
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -418,7 +418,7 @@
 ' '           Text.Whitespace
 'data'        Name.Variable
 '~'           Punctuation
-'load_uint'   Name.Function
+'load_uint'   Name
 '('           Punctuation
 '32'          Literal.Number
 ')'           Punctuation

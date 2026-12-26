@@ -63,7 +63,7 @@
 
 'end'         Keyword
 ' '           Text.Whitespace
-'top_testbench' Name.Class
+'top_testbench' Name.Label
 ';'           Punctuation
 ' '           Text.Whitespace
 '-- test'     Comment.Single
@@ -75,7 +75,7 @@
 ' '           Text.Whitespace
 'of'          Keyword
 ' '           Text.Whitespace
-'top_testbench' Name.Class
+'top_testbench' Name.Class.Ref
 ' '           Text.Whitespace
 'is'          Keyword
 '  \n\n    '  Text.Whitespace
@@ -715,7 +715,7 @@
 
 'end'         Keyword
 ' '           Text.Whitespace
-'top_testbench_arch' Name.Class
+'top_testbench_arch' Name.Label
 ';'           Punctuation
 '\n\n\n'      Text.Whitespace
 
@@ -725,7 +725,7 @@
 ' '           Text.Whitespace
 'of'          Keyword
 ' '           Text.Whitespace
-'top_testbench' Name.Class
+'top_testbench' Name.Class.Ref
 ' '           Text.Whitespace
 'is'          Keyword
 '\n\t'        Text.Whitespace
@@ -745,7 +745,7 @@
 ' '           Text.Whitespace
 'entity'      Keyword
 ' '           Text.Whitespace
-'work'        Name.Namespace
+'work'        Name.Namespace.Ref
 '.'           Punctuation
 'top'         Name
 '('           Punctuation
@@ -766,7 +766,7 @@
 
 'end'         Keyword
 ' '           Text.Whitespace
-'testbench_for_top' Name.Class
+'testbench_for_top' Name.Label
 ';'           Punctuation
 '\n\n\n'      Text.Whitespace
 
@@ -905,7 +905,7 @@
 
 'end'         Keyword
 ' '           Text.Whitespace
-'compare'     Name.Class
+'compare'     Name.Label
 ';'           Punctuation
 '\n\n\n'      Text.Whitespace
 
@@ -1026,7 +1026,7 @@
 
 'end'         Keyword
 ' '           Text.Whitespace
-'print'       Name.Class
+'print'       Name.Label
 ';'           Punctuation
 '\n\n\n'      Text.Whitespace
 
@@ -1146,7 +1146,7 @@
 
 'end'         Keyword
 ' '           Text.Whitespace
-'add32csa'    Name.Class
+'add32csa'    Name.Label
 ';'           Punctuation
 '\n\n\n'      Text.Whitespace
 
@@ -1156,7 +1156,7 @@
 ' '           Text.Whitespace
 'of'          Keyword
 ' '           Text.Whitespace
-'add32csa'    Name.Class
+'add32csa'    Name.Class.Ref
 ' '           Text.Whitespace
 'IS'          Keyword
 '\n  '        Text.Whitespace
@@ -1260,7 +1260,7 @@
 ' '           Text.Whitespace
 'comPonent'   Keyword
 ' '           Text.Whitespace
-'fadd'        Name.Class
+'fadd'        Name.Label
 ';'           Punctuation
 '\n  \n'      Text.Whitespace
 
@@ -1292,7 +1292,7 @@
 'ns'          Name
 ';'           Punctuation
 '\n  '        Text.Whitespace
-'stage'       Name.Class
+'stage'       Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 'for'         Keyword
@@ -1354,7 +1354,7 @@
 ' '           Text.Whitespace
 'generate'    Keyword
 ' '           Text.Whitespace
-'stage'       Name.Class
+'stage'       Name.Label
 ';'           Punctuation
 '  \n'        Text.Whitespace
 
@@ -1362,7 +1362,7 @@
 ' '           Text.Whitespace
 'architecture' Keyword
 ' '           Text.Whitespace
-'circuits'    Name.Class
+'circuits'    Name.Label
 ';'           Punctuation
 ' '           Text.Whitespace
 '-- of add32csa' Comment.Single

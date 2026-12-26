@@ -85,6 +85,11 @@ func7 /* @# why a comment here?  */ (
   return b[a];
 }
 
+void func8(
+    // ) int ignored;
+    int value
+) {}
+
 ---tokens---
 'int'         Keyword.Type
 ' '           Text.Whitespace
@@ -405,5 +410,28 @@ func7 /* @# why a comment here?  */ (
 ';'           Punctuation
 '\n'          Text.Whitespace
 
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'void'        Keyword.Type
+' '           Text.Whitespace
+'func8'       Name.Function
+'('           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'// ) int ignored;\n' Comment.Single
+
+'    '        Text.Whitespace
+'int'         Keyword.Type
+' '           Text.Whitespace
+'value'       Name
+'\n'          Text.Whitespace
+
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
 '}'           Punctuation
 '\n'          Text.Whitespace

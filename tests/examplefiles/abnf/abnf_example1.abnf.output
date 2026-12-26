@@ -4,11 +4,11 @@
 '   '         Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'name-part'   Name.Class
+'name-part'   Name.Class.Ref
 ' '           Text.Whitespace
-'street'      Name.Class
+'street'      Name.Class.Ref
 ' '           Text.Whitespace
-'zip-part'    Name.Class
+'zip-part'    Name.Class.Ref
 '\n\n    '    Text.Whitespace
 'name-part'   Name.Class
 '        '    Text.Whitespace
@@ -16,17 +16,17 @@
 ' '           Text.Whitespace
 '*'           Operator
 '('           Punctuation
-'personal-part' Name.Class
+'personal-part' Name.Class.Ref
 ' '           Text.Whitespace
 'SP'          Keyword
 ')'           Punctuation
 ' '           Text.Whitespace
-'last-name'   Name.Class
+'last-name'   Name.Class.Ref
 ' '           Text.Whitespace
 '['           Punctuation
 'SP'          Keyword
 ' '           Text.Whitespace
-'suffix'      Name.Class
+'suffix'      Name.Class.Ref
 ']'           Punctuation
 ' '           Text.Whitespace
 'CRLF'        Keyword
@@ -35,7 +35,7 @@
 '        '    Text.Whitespace
 '=/'          Operator
 ' '           Text.Whitespace
-'personal-part' Name.Class
+'personal-part' Name.Class.Ref
 ' '           Text.Whitespace
 'CRLF'        Keyword
 '\n\n    '    Text.Whitespace
@@ -43,12 +43,12 @@
 '    '        Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'first-name'  Name.Class
+'first-name'  Name.Class.Ref
 ' '           Text.Whitespace
 '/'           Operator
 ' '           Text.Whitespace
 '('           Punctuation
-'initial'     Name.Class
+'initial'     Name.Class.Ref
 ' '           Text.Whitespace
 '"."'         Literal
 ')'           Punctuation
@@ -105,16 +105,16 @@
 '='           Operator
 ' '           Text.Whitespace
 '['           Punctuation
-'apt'         Name.Class
+'apt'         Name.Class.Ref
 ' '           Text.Whitespace
 'SP'          Keyword
 ']'           Punctuation
 ' '           Text.Whitespace
-'house-num'   Name.Class
+'house-num'   Name.Class.Ref
 ' '           Text.Whitespace
 'SP'          Keyword
 ' '           Text.Whitespace
-'street-name' Name.Class
+'street-name' Name.Class.Ref
 ' '           Text.Whitespace
 'CRLF'        Keyword
 '\n    '      Text.Whitespace
@@ -149,18 +149,18 @@
 '         '   Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'town-name'   Name.Class
+'town-name'   Name.Class.Ref
 ' '           Text.Whitespace
 '","'         Literal
 ' '           Text.Whitespace
 'SP'          Keyword
 ' '           Text.Whitespace
-'state'       Name.Class
+'state'       Name.Class.Ref
 ' '           Text.Whitespace
 '1*2'         Operator
 'SP'          Keyword
 ' '           Text.Whitespace
-'zip-code'    Name.Class
+'zip-code'    Name.Class.Ref
 ' '           Text.Whitespace
 'CRLF'        Keyword
 '\n    '      Text.Whitespace

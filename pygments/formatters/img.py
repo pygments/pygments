@@ -397,11 +397,9 @@ class ImageFormatter(Formatter):
         Formatter.__init__(self, **options)
         self.encoding = 'latin1'  # let pygments.format() do the right thing
         # Read the style
-        self.styles = dict(self.style)
-        if self.style.background_color is None:
-            self.background_color = '#fff'
-        else:
-            self.background_color = self.style.background_color
+        self.styles = dict(self.style.iter_styles())
+        global_colors = self.style.global_colors()
+        self.background_color = global_colors.background_color or '#fff'
         # Image options
         self.image_format = get_choice_opt(
             options, 'image_format', ['png', 'jpeg', 'gif', 'bmp'],
@@ -439,8 +437,8 @@ class ImageFormatter(Formatter):
                 self.hl_lines.append(int(line))
             except ValueError:
                 pass
-        self.hl_color = options.get('hl_color',
-                                    self.style.highlight_color) or '#f90'
+        self.hl_color = (options.get('hl_color')
+                         or global_colors.highlight_color or '#f90')
         self.drawables = []
 
     def get_style_defs(self, arg=''):
@@ -487,27 +485,19 @@ class ImageFormatter(Formatter):
         """
         Get the correct color for the token from the style.
         """
-        if style['color'] is not None:
-            fill = '#' + style['color']
-        else:
-            fill = '#000'
-        return fill
+        return style.color or '#000'
 
     def _get_text_bg_color(self, style):
         """
         Get the correct background color for the token from the style.
         """
-        if style['bgcolor'] is not None:
-            bg_color = '#' + style['bgcolor']
-        else:
-            bg_color = None
-        return bg_color
+        return style.bgcolor
 
     def _get_style_font(self, style):
         """
         Get the correct font for the style.
         """
-        return self.fonts.get_font(style['bold'], style['italic'])
+        return self.fonts.get_font(style.bold, style.italic)
 
     def _get_image_size(self, maxlinelength, maxlineno):
         """

@@ -10,7 +10,7 @@
 
 import re
 
-from pygments.lexer import RegexLexer, ExtendedRegexLexer, include, default, \
+from pygments.lexer import RegexLexer, ExtendedRegexLexer, bygroups, include, default, \
     words
 from pygments.token import Name, Comment, String, Error, Number, Keyword, \
     Punctuation, Whitespace
@@ -72,7 +72,7 @@ class BibTeXLexer(ExtendedRegexLexer):
         ],
         'command-body': [
             include('whitespace'),
-            (r'[^\s\,\}]+', Name.Label, ('#pop', 'fields')),
+            (r'[^\s,\}]+', Name.Label, ('#pop', 'fields')),
         ],
         'fields': [
             include('whitespace'),
@@ -129,6 +129,9 @@ class BSTLexer(RegexLexer):
         'root': [
             include('whitespace'),
             (words(['read', 'sort']), Keyword),
+            (r'(function)(\s*)(\{)(\s*)([^#"{}\s]+)(\s*)(\})',
+             bygroups(Keyword, Whitespace, Punctuation, Whitespace, Name.Function,
+                      Whitespace, Punctuation), 'group'),
             (words(['execute', 'integers', 'iterate', 'reverse', 'strings']),
              Keyword, ('group')),
             (words(['function', 'macro']), Keyword, ('group', 'group')),
@@ -144,7 +147,7 @@ class BSTLexer(RegexLexer):
         ],
         'body': [
             include('whitespace'),
-            (r"\'[^#\"\{\}\s]+", Name.Function),
+            (r"\'[^#\"\{\}\s]+", Name.Function.Call),
             (r'[^#\"\{\}\s]+\$', Name.Builtin),
             (r'[^#\"\{\}\s]+', Name.Variable),
             (r'"[^\"]*"', String),
@@ -154,6 +157,6 @@ class BSTLexer(RegexLexer):
         ],
         'whitespace': [
             (r'\s+', Whitespace),
-            ('%.*?$', Comment.Single),
+            (r'%[^\n]*$', Comment.Single),
         ],
     }

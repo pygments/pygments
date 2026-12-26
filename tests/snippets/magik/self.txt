@@ -3,12 +3,12 @@ _self
 _self.new()
 
 ---tokens---
-'_self'       Name.Class
+'_self'       Name.Builtin.Pseudo
 '\n'          Text.Whitespace
 
-'_self'       Name.Class
+'_self'       Name.Builtin.Pseudo
 '.'           Punctuation
-'new'         Name
+'new'         Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace

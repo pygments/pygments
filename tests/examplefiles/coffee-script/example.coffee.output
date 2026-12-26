@@ -5,7 +5,7 @@
 
 'methodA'     Name.Other
 ':'           Operator
-'->'          Name.Function
+'->'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String
 'A'           Literal.String
@@ -14,7 +14,7 @@
 
 'methodB'     Name.Other
 ':'           Operator
-'=>'          Name.Function
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String
 'B'           Literal.String
@@ -23,7 +23,9 @@
 
 'methodC'     Name.Other
 ':'           Operator
-'()=>'        Name.Function
+'('           Punctuation
+')'           Punctuation
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String
 'C'           Literal.String
@@ -32,7 +34,9 @@
 
 'methodD'     Name.Other
 ':'           Operator
-'()->'        Name.Function
+'('           Punctuation
+')'           Punctuation
+'->'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String
 'D'           Literal.String
@@ -41,7 +45,12 @@
 
 'methodE'     Name.Other
 ':'           Operator
-'(a,b)->'     Name.Function
+'('           Punctuation
+'a'           Name.Other
+','           Punctuation
+'b'           Name.Other
+')'           Punctuation
+'->'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String
 'E'           Literal.String
@@ -50,21 +59,26 @@
 
 'methodF'     Name.Other
 ':'           Operator
-'(c,d)->'     Name.Function
+'('           Punctuation
+'c'           Name.Other
+','           Punctuation
+'d'           Name.Other
+')'           Punctuation
+'->'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String
 'F'           Literal.String
 "'"           Literal.String
 '\n'          Text.Whitespace
 
-'->'          Name.Function
+'->'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String
 'G'           Literal.String
 "'"           Literal.String
 '\n'          Text.Whitespace
 
-'=>'          Name.Function
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String
 'H'           Literal.String
@@ -72,7 +86,7 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'->'          Name.Function
+'->'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String
 'I'           Literal.String
@@ -81,7 +95,7 @@
 '\n'          Text.Whitespace
 
 '('           Punctuation
-'=>'          Name.Function
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String
 'J'           Literal.String

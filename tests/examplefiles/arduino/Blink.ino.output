@@ -35,7 +35,7 @@
 '// initialize the digital pin as an output.\n' Comment.Single
 
 '  '          Text.Whitespace
-'pinMode'     Name.Function
+'pinMode'     Name.Builtin
 '('           Punctuation
 'led'         Name
 ','           Punctuation
@@ -63,7 +63,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'digitalWrite' Name.Function
+'digitalWrite' Name.Builtin
 '('           Punctuation
 'led'         Name
 ','           Punctuation
@@ -75,7 +75,7 @@
 '// turn the LED on (HIGH is the voltage level)\n' Comment.Single
 
 '  '          Text.Whitespace
-'delay'       Name.Function
+'delay'       Name.Builtin
 '('           Punctuation
 '1000'        Literal.Number.Integer
 ')'           Punctuation
@@ -84,7 +84,7 @@
 '// wait for a second\n' Comment.Single
 
 '  '          Text.Whitespace
-'digitalWrite' Name.Function
+'digitalWrite' Name.Builtin
 '('           Punctuation
 'led'         Name
 ','           Punctuation
@@ -96,7 +96,7 @@
 '// turn the LED off by making the voltage LOW\n' Comment.Single
 
 '  '          Text.Whitespace
-'delay'       Name.Function
+'delay'       Name.Builtin
 '('           Punctuation
 '1000'        Literal.Number.Integer
 ')'           Punctuation

@@ -1,0 +1,86 @@
+---input---
+BEGIN {
+    cmd = "sort"
+    print "b" |& cmd
+    close(cmd, "to")
+    while ((cmd |& getline line) > 0)
+        print line | "cat"
+    if (a || b && c) "date" | getline
+}
+
+---tokens---
+'BEGIN'       Name.Builtin
+' '           Text
+'{'           Punctuation
+'\n    '      Text
+'cmd'         Name.Other
+' '           Text
+'='           Operator
+' '           Text
+'"sort"'      Literal.String.Double
+'\n    '      Text
+'print'       Keyword.Reserved
+' '           Text
+'"b"'         Literal.String.Double
+' '           Text
+'|&'          Operator
+' '           Text
+'cmd'         Name.Other
+'\n    '      Text
+'close'       Keyword.Reserved
+'('           Punctuation
+'cmd'         Name.Other
+','           Punctuation
+' '           Text
+'"to"'        Literal.String.Double
+')'           Punctuation
+'\n    '      Text
+'while'       Keyword
+' '           Text
+'('           Punctuation
+'('           Punctuation
+'cmd'         Name.Other
+' '           Text
+'|&'          Operator
+' '           Text
+'getline'     Keyword.Reserved
+' '           Text
+'line'        Name.Other
+')'           Punctuation
+' '           Text
+'>'           Operator
+' '           Text
+'0'           Literal.Number.Integer
+')'           Punctuation
+'\n        '  Text
+'print'       Keyword.Reserved
+' '           Text
+'line'        Name.Other
+' '           Text
+'|'           Operator
+' '           Text
+'"cat"'       Literal.String.Double
+'\n    '      Text
+'if'          Keyword
+' '           Text
+'('           Punctuation
+'a'           Name.Other
+' '           Text
+'||'          Operator
+' '           Text
+'b'           Name.Other
+' '           Text
+'&&'          Operator
+' '           Text
+'c'           Name.Other
+')'           Punctuation
+' '           Text
+'"date"'      Literal.String.Double
+' '           Text
+'|'           Operator
+' '           Text
+'getline'     Keyword.Reserved
+'\n'          Text
+
+'}'           Punctuation
+'\n'          Text

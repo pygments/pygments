@@ -66,7 +66,11 @@
 'wrapper'     Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(obj) ->'    Name.Function
+'('           Punctuation
+'obj'         Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'this'        Keyword
 '.'           Punctuation
@@ -117,7 +121,11 @@
 'root._'      Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(obj) ->'    Name.Function
+'('           Punctuation
+'obj'         Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 ' '           Text.Whitespace
 'new'         Keyword
 ' '           Text.Whitespace
@@ -220,7 +228,17 @@
 '_.each'      Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(obj, iterator, context) ->' Name.Function
+'('           Punctuation
+'obj'         Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'iterator'    Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'context'     Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'index'       Name.Variable
 ':'           Operator
@@ -358,7 +376,17 @@
 '_.map'       Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(obj, iterator, context) ->' Name.Function
+'('           Punctuation
+'obj'         Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'iterator'    Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'context'     Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
@@ -402,7 +430,17 @@
 'obj'         Name.Other
 ','           Punctuation
 ' '           Text.Whitespace
-'(value, index, list) ->' Name.Function
+'('           Punctuation
+'value'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'index'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'list'        Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n      '    Text.Whitespace
 'results'     Name.Other
 '.'           Punctuation
@@ -438,7 +476,20 @@
 '_.reduce'    Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(obj, memo, iterator, context) ->' Name.Function
+'('           Punctuation
+'obj'         Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'memo'        Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'iterator'    Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'context'     Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
@@ -484,7 +535,17 @@
 'obj'         Name.Other
 ','           Punctuation
 ' '           Text.Whitespace
-'(value, index, list) ->' Name.Function
+'('           Punctuation
+'value'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'index'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'list'        Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n      '    Text.Whitespace
 'memo'        Name.Variable
 ':'           Operator
@@ -521,7 +582,20 @@
 '_.reduceRight' Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(obj, memo, iterator, context) ->' Name.Function
+'('           Punctuation
+'obj'         Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'memo'        Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'iterator'    Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'context'     Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
@@ -581,7 +655,14 @@
 ')'           Punctuation
 ','           Punctuation
 ' '           Text.Whitespace
-'(value, index) ->' Name.Function
+'('           Punctuation
+'value'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'index'       Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n      '    Text.Whitespace
 'memo'        Name.Variable
 ':'           Operator
@@ -614,7 +695,17 @@
 '_.detect'    Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(obj, iterator, context) ->' Name.Function
+'('           Punctuation
+'obj'         Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'iterator'    Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'context'     Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'result'      Name.Variable
 ':'           Operator
@@ -628,7 +719,17 @@
 'obj'         Name.Other
 ','           Punctuation
 ' '           Text.Whitespace
-'(value, index, list) ->' Name.Function
+'('           Punctuation
+'value'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'index'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'list'        Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n      '    Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
@@ -672,7 +773,17 @@
 '_.select'    Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(obj, iterator, context) ->' Name.Function
+'('           Punctuation
+'obj'         Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'iterator'    Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'context'     Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
@@ -716,7 +827,17 @@
 'obj'         Name.Other
 ','           Punctuation
 ' '           Text.Whitespace
-'(value, index, list) ->' Name.Function
+'('           Punctuation
+'value'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'index'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'list'        Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n      '    Text.Whitespace
 'results'     Name.Other
 '.'           Punctuation
@@ -752,7 +873,17 @@
 '_.reject'    Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(obj, iterator, context) ->' Name.Function
+'('           Punctuation
+'obj'         Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'iterator'    Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'context'     Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'results'     Name.Variable
 ':'           Operator
@@ -767,7 +898,17 @@
 'obj'         Name.Other
 ','           Punctuation
 ' '           Text.Whitespace
-'(value, index, list) ->' Name.Function
+'('           Punctuation
+'value'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'index'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'list'        Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n      '    Text.Whitespace
 'results'     Name.Other
 '.'           Punctuation
@@ -809,7 +950,17 @@
 '_.all'       Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(obj, iterator, context) ->' Name.Function
+'('           Punctuation
+'obj'         Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'iterator'    Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'context'     Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'iterator'    Name.Other
 ' '           Text.Whitespace
@@ -859,7 +1010,17 @@
 'obj'         Name.Other
 ','           Punctuation
 ' '           Text.Whitespace
-'(value, index, list) ->' Name.Function
+'('           Punctuation
+'value'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'index'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'list'        Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n      '    Text.Whitespace
 '_'           Name.Other
 '.'           Punctuation
@@ -907,7 +1068,17 @@
 '_.any'       Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(obj, iterator, context) ->' Name.Function
+'('           Punctuation
+'obj'         Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'iterator'    Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'context'     Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'iterator'    Name.Other
 ' '           Text.Whitespace
@@ -957,7 +1128,17 @@
 'obj'         Name.Other
 ','           Punctuation
 ' '           Text.Whitespace
-'(value, index, list) ->' Name.Function
+'('           Punctuation
+'value'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'index'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'list'        Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n      '    Text.Whitespace
 '_'           Name.Other
 '.'           Punctuation
@@ -1001,7 +1182,14 @@
 '_.include'   Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(obj, target) ->' Name.Function
+'('           Punctuation
+'obj'         Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'target'      Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
@@ -1061,7 +1249,14 @@
 '_.invoke'    Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(obj, method) ->' Name.Function
+'('           Punctuation
+'obj'         Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'method'      Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'args'        Name.Variable
 ':'           Operator
@@ -1116,7 +1311,14 @@
 '_.pluck'     Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(obj, key) ->' Name.Function
+'('           Punctuation
+'obj'         Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'key'         Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 '_'           Name.Other
 '.'           Punctuation
@@ -1126,7 +1328,11 @@
 ','           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'(val) ->'    Name.Function
+'('           Punctuation
+'val'         Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 ' '           Text.Whitespace
 'val'         Name.Other
 '['           Punctuation
@@ -1142,7 +1348,17 @@
 '_.max'       Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(obj, iterator, context) ->' Name.Function
+'('           Punctuation
+'obj'         Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'iterator'    Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'context'     Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
@@ -1191,7 +1407,17 @@
 'obj'         Name.Other
 ','           Punctuation
 ' '           Text.Whitespace
-'(value, index, list) ->' Name.Function
+'('           Punctuation
+'value'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'index'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'list'        Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n      '    Text.Whitespace
 'computed'    Name.Variable
 ':'           Operator
@@ -1261,7 +1487,17 @@
 '_.min'       Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(obj, iterator, context) ->' Name.Function
+'('           Punctuation
+'obj'         Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'iterator'    Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'context'     Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
@@ -1309,7 +1545,17 @@
 'obj'         Name.Other
 ','           Punctuation
 ' '           Text.Whitespace
-'(value, index, list) ->' Name.Function
+'('           Punctuation
+'value'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'index'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'list'        Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n      '    Text.Whitespace
 'computed'    Name.Variable
 ':'           Operator
@@ -1379,7 +1625,17 @@
 '_.sortBy'    Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(obj, iterator, context) ->' Name.Function
+'('           Punctuation
+'obj'         Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'iterator'    Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'context'     Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 '_'           Name.Other
 '.'           Punctuation
@@ -1394,7 +1650,17 @@
 'obj'         Name.Other
 ','           Punctuation
 ' '           Text.Whitespace
-'(value, index, list) ->' Name.Function
+'('           Punctuation
+'value'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'index'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'list'        Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n      '    Text.Whitespace
 '{'           Punctuation
 'value'       Name.Variable
@@ -1427,7 +1693,14 @@
 '.'           Punctuation
 'sort'        Name.Other
 '('           Punctuation
-'(left, right) ->' Name.Function
+'('           Punctuation
+'left'        Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'right'       Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n      '    Text.Whitespace
 'a'           Name.Variable
 ':'           Operator
@@ -1495,7 +1768,17 @@
 '_.sortedIndex' Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(array, obj, iterator) ->' Name.Function
+'('           Punctuation
+'array'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'obj'         Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'iterator'    Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'iterator'    Name.Other
 ' '           Text.Whitespace
@@ -1586,7 +1869,11 @@
 '_.toArray'   Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(iterable) ->' Name.Function
+'('           Punctuation
+'iterable'    Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
@@ -1665,7 +1952,11 @@
 '_.size'      Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(obj) ->'    Name.Function
+'('           Punctuation
+'obj'         Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 ' '           Text.Whitespace
 '_'           Name.Other
 '.'           Punctuation
@@ -1695,7 +1986,17 @@
 '_.first'     Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(array, n, guard) ->' Name.Function
+'('           Punctuation
+'array'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'n'           Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'guard'       Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
@@ -1748,7 +2049,17 @@
 '_.rest'      Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(array, index, guard) ->' Name.Function
+'('           Punctuation
+'array'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'index'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'guard'       Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'slice'       Name.Other
 '.'           Punctuation
@@ -1786,7 +2097,11 @@
 '_.last'      Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(array) ->'  Name.Function
+'('           Punctuation
+'array'       Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 ' '           Text.Whitespace
 'array'       Name.Other
 '['           Punctuation
@@ -1806,7 +2121,11 @@
 '_.compact'   Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(array) ->'  Name.Function
+'('           Punctuation
+'array'       Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 ' '           Text.Whitespace
 'array'       Name.Other
 '['           Punctuation
@@ -1843,7 +2162,11 @@
 '_.flatten'   Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(array) ->'  Name.Function
+'('           Punctuation
+'array'       Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 '_'           Name.Other
 '.'           Punctuation
@@ -1856,7 +2179,14 @@
 ']'           Punctuation
 ','           Punctuation
 ' '           Text.Whitespace
-'(memo, value) ->' Name.Function
+'('           Punctuation
+'memo'        Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'value'       Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n      '    Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
@@ -1897,7 +2227,11 @@
 '_.without'   Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(array) ->'  Name.Function
+'('           Punctuation
+'array'       Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'values'      Name.Variable
 ':'           Operator
@@ -1949,7 +2283,14 @@
 '_.uniq'      Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(array, isSorted) ->' Name.Function
+'('           Punctuation
+'array'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'isSorted'    Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'memo'        Name.Variable
 ':'           Operator
@@ -2040,7 +2381,11 @@
 '_.intersect' Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(array) ->'  Name.Function
+'('           Punctuation
+'array'       Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'rest'        Name.Variable
 ':'           Operator
@@ -2064,7 +2409,11 @@
 ')'           Punctuation
 ','           Punctuation
 ' '           Text.Whitespace
-'(item) ->'   Name.Function
+'('           Punctuation
+'item'        Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n      '    Text.Whitespace
 '_'           Name.Other
 '.'           Punctuation
@@ -2073,7 +2422,11 @@
 'rest'        Name.Other
 ','           Punctuation
 ' '           Text.Whitespace
-'(other) ->'  Name.Function
+'('           Punctuation
+'other'       Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n        '  Text.Whitespace
 '_'           Name.Other
 '.'           Punctuation
@@ -2100,7 +2453,7 @@
 '_.zip'       Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'->'          Name.Function
+'->'          Operator
 '\n    '      Text.Whitespace
 'length'      Name.Variable
 ':'           Operator
@@ -2182,7 +2535,14 @@
 '_.indexOf'   Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(array, item) ->' Name.Function
+'('           Punctuation
+'array'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'item'        Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
@@ -2256,7 +2616,14 @@
 '_.lastIndexOf' Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(array, item) ->' Name.Function
+'('           Punctuation
+'array'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'item'        Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
@@ -2325,7 +2692,17 @@
 '_.range'     Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(start, stop, step) ->' Name.Function
+'('           Punctuation
+'start'       Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'stop'        Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'step'        Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'a'           Name.Variable
 ':'           Operator
@@ -2518,7 +2895,14 @@
 '_.bind'      Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(func, obj) ->' Name.Function
+'('           Punctuation
+'func'        Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'obj'         Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'args'        Name.Variable
 ':'           Operator
@@ -2526,7 +2910,14 @@
 '_'           Name.Other
 '.'           Punctuation
 'rest'        Name.Other
-'(arguments, 2)\n    ->' Name.Function
+'('           Punctuation
+'arguments'   Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+')'           Punctuation
+'\n    '      Text.Whitespace
+'->'          Operator
 ' '           Text.Whitespace
 'func'        Name.Other
 '.'           Punctuation
@@ -2558,7 +2949,11 @@
 '_.bindAll'   Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(obj) ->'    Name.Function
+'('           Punctuation
+'obj'         Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'funcs'       Name.Variable
 ':'           Operator
@@ -2598,7 +2993,11 @@
 'funcs'       Name.Other
 ','           Punctuation
 ' '           Text.Whitespace
-'(f) ->'      Name.Function
+'('           Punctuation
+'f'           Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 ' '           Text.Whitespace
 'obj'         Name.Other
 '['           Punctuation
@@ -2633,7 +3032,14 @@
 '_.delay'     Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(func, wait) ->' Name.Function
+'('           Punctuation
+'func'        Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'wait'        Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'args'        Name.Variable
 ':'           Operator
@@ -2651,7 +3057,7 @@
 'setTimeout'  Name.Other
 '('           Punctuation
 '('           Punctuation
-'->'          Name.Function
+'->'          Operator
 ' '           Text.Whitespace
 'func'        Name.Other
 '.'           Punctuation
@@ -2679,7 +3085,11 @@
 '_.defer'     Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(func) ->'   Name.Function
+'('           Punctuation
+'func'        Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 '_'           Name.Other
 '.'           Punctuation
@@ -2723,9 +3133,16 @@
 '_.wrap'      Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(func, wrapper) ->' Name.Function
+'('           Punctuation
+'func'        Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'wrapper'     Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
-'->'          Name.Function
+'->'          Operator
 ' '           Text.Whitespace
 'wrapper'     Name.Other
 '.'           Punctuation
@@ -2755,14 +3172,14 @@
 '_.compose'   Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'->'          Name.Function
+'->'          Operator
 '\n    '      Text.Whitespace
 'funcs'       Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
 'arguments'   Name.Other
 '\n    '      Text.Whitespace
-'->'          Name.Function
+'->'          Operator
 '\n      '    Text.Whitespace
 'args'        Name.Variable
 ':'           Operator
@@ -2824,7 +3241,11 @@
 '_.keys'      Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(obj) ->'    Name.Function
+'('           Punctuation
+'obj'         Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
@@ -2869,7 +3290,11 @@
 '_.values'    Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(obj) ->'    Name.Function
+'('           Punctuation
+'obj'         Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 '_'           Name.Other
 '.'           Punctuation
@@ -2890,7 +3315,11 @@
 '_.functions' Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(obj) ->'    Name.Function
+'('           Punctuation
+'obj'         Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 '_'           Name.Other
 '.'           Punctuation
@@ -2904,7 +3333,11 @@
 ')'           Punctuation
 ','           Punctuation
 ' '           Text.Whitespace
-'(key) ->'    Name.Function
+'('           Punctuation
+'key'         Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 ' '           Text.Whitespace
 '_'           Name.Other
 '.'           Punctuation
@@ -2928,7 +3361,14 @@
 '_.extend'    Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(destination, source) ->' Name.Function
+'('           Punctuation
+'destination' Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'source'      Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'for'         Keyword
 ' '           Text.Whitespace
@@ -2958,7 +3398,11 @@
 '_.clone'     Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(obj) ->'    Name.Function
+'('           Punctuation
+'obj'         Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
@@ -3000,7 +3444,14 @@
 '_.tap'       Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(obj, interceptor) ->' Name.Function
+'('           Punctuation
+'obj'         Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'interceptor' Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'interceptor' Name.Other
 '('           Punctuation
@@ -3016,7 +3467,14 @@
 '_.isEqual'   Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(a, b) ->'   Name.Function
+'('           Punctuation
+'a'           Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'b'           Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 '# Check object identity.' Comment.Single
 '\n'          Text.Whitespace
@@ -3378,7 +3836,11 @@
 '_.isEmpty'   Name.Variable
 ':'           Operator
 '      '      Text.Whitespace
-'(obj) ->'    Name.Function
+'('           Punctuation
+'obj'         Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 ' '           Text.Whitespace
 '_'           Name.Other
 '.'           Punctuation
@@ -3400,7 +3862,11 @@
 '_.isElement' Name.Variable
 ':'           Operator
 '    '        Text.Whitespace
-'(obj) ->'    Name.Function
+'('           Punctuation
+'obj'         Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 ' '           Text.Whitespace
 'obj'         Name.Other
 ' '           Text.Whitespace
@@ -3421,7 +3887,11 @@
 '_.isArray'   Name.Variable
 ':'           Operator
 '      '      Text.Whitespace
-'(obj) ->'    Name.Function
+'('           Punctuation
+'obj'         Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 ' '           Text.Whitespace
 '!'           Operator
 '!'           Operator
@@ -3448,7 +3918,11 @@
 '_.isArguments' Name.Variable
 ':'           Operator
 '  '          Text.Whitespace
-'(obj) ->'    Name.Function
+'('           Punctuation
+'obj'         Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 ' '           Text.Whitespace
 'obj'         Name.Other
 ' '           Text.Whitespace
@@ -3510,7 +3984,11 @@
 '_.isFunction' Name.Variable
 ':'           Operator
 '   '         Text.Whitespace
-'(obj) ->'    Name.Function
+'('           Punctuation
+'obj'         Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 ' '           Text.Whitespace
 '!'           Operator
 '!'           Operator
@@ -3543,7 +4021,11 @@
 '_.isString'  Name.Variable
 ':'           Operator
 '     '       Text.Whitespace
-'(obj) ->'    Name.Function
+'('           Punctuation
+'obj'         Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 ' '           Text.Whitespace
 '!'           Operator
 '!'           Operator
@@ -3581,7 +4063,11 @@
 '_.isNumber'  Name.Variable
 ':'           Operator
 '     '       Text.Whitespace
-'(obj) ->'    Name.Function
+'('           Punctuation
+'obj'         Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
 'obj'         Name.Other
@@ -3614,7 +4100,11 @@
 '_.isDate'    Name.Variable
 ':'           Operator
 '       '     Text.Whitespace
-'(obj) ->'    Name.Function
+'('           Punctuation
+'obj'         Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 ' '           Text.Whitespace
 '!'           Operator
 '!'           Operator
@@ -3641,7 +4131,11 @@
 '_.isRegExp'  Name.Variable
 ':'           Operator
 '     '       Text.Whitespace
-'(obj) ->'    Name.Function
+'('           Punctuation
+'obj'         Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 ' '           Text.Whitespace
 '!'           Operator
 '!'           Operator
@@ -3684,7 +4178,11 @@
 '_.isNaN'     Name.Variable
 ':'           Operator
 '        '    Text.Whitespace
-'(obj) ->'    Name.Function
+'('           Punctuation
+'obj'         Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 ' '           Text.Whitespace
 '_'           Name.Other
 '.'           Punctuation
@@ -3709,7 +4207,11 @@
 '_.isNull'    Name.Variable
 ':'           Operator
 '       '     Text.Whitespace
-'(obj) ->'    Name.Function
+'('           Punctuation
+'obj'         Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 ' '           Text.Whitespace
 'obj'         Name.Other
 ' '           Text.Whitespace
@@ -3724,7 +4226,11 @@
 '_.isUndefined' Name.Variable
 ':'           Operator
 '  '          Text.Whitespace
-'(obj) ->'    Name.Function
+'('           Punctuation
+'obj'         Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 ' '           Text.Whitespace
 'typeof'      Keyword
 ' '           Text.Whitespace
@@ -3751,7 +4257,7 @@
 '_.noConflict' Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'->'          Name.Function
+'->'          Operator
 '\n    '      Text.Whitespace
 'root._'      Name.Variable
 ':'           Operator
@@ -3767,7 +4273,11 @@
 '_.identity'  Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(value) ->'  Name.Function
+'('           Punctuation
+'value'       Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 ' '           Text.Whitespace
 'value'       Name.Other
 '\n\n\n  '    Text.Whitespace
@@ -3778,7 +4288,7 @@
 '_.breakLoop' Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'->'          Name.Function
+'->'          Operator
 ' '           Text.Whitespace
 'throw'       Keyword
 ' '           Text.Whitespace
@@ -3800,7 +4310,11 @@
 '_.uniqueId'  Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(prefix) ->' Name.Function
+'('           Punctuation
+'prefix'      Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 '('           Punctuation
 'prefix'      Name.Other
@@ -3865,7 +4379,14 @@
 '_.template'  Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(str, data) ->' Name.Function
+'('           Punctuation
+'str'         Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'data'        Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'c'           Name.Variable
 ':'           Operator
@@ -4136,7 +4657,14 @@
 'result'      Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'(obj, chain) ->' Name.Function
+'('           Punctuation
+'obj'         Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'chain'       Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
@@ -4173,7 +4701,11 @@
 ')'           Punctuation
 ','           Punctuation
 ' '           Text.Whitespace
-'(name) ->'   Name.Function
+'('           Punctuation
+'name'        Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'method'      Name.Variable
 ':'           Operator
@@ -4191,7 +4723,7 @@
 ']'           Punctuation
 ':'           Operator
 ' '           Text.Whitespace
-'->'          Name.Function
+'->'          Operator
 '\n      '    Text.Whitespace
 'unshift'     Name.Other
 '.'           Punctuation
@@ -4268,7 +4800,11 @@
 ']'           Punctuation
 ','           Punctuation
 ' '           Text.Whitespace
-'(name) ->'   Name.Function
+'('           Punctuation
+'name'        Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'method'      Name.Variable
 ':'           Operator
@@ -4288,7 +4824,7 @@
 ']'           Punctuation
 ':'           Operator
 ' '           Text.Whitespace
-'->'          Name.Function
+'->'          Operator
 '\n      '    Text.Whitespace
 'method'      Name.Other
 '.'           Punctuation
@@ -4339,7 +4875,11 @@
 ']'           Punctuation
 ','           Punctuation
 ' '           Text.Whitespace
-'(name) ->'   Name.Function
+'('           Punctuation
+'name'        Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
 '\n    '      Text.Whitespace
 'method'      Name.Variable
 ':'           Operator
@@ -4359,7 +4899,7 @@
 ']'           Punctuation
 ':'           Operator
 ' '           Text.Whitespace
-'->'          Name.Function
+'->'          Operator
 '\n      '    Text.Whitespace
 'result'      Name.Other
 '('           Punctuation
@@ -4388,7 +4928,7 @@
 'wrapper::chain' Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'->'          Name.Function
+'->'          Operator
 '\n    '      Text.Whitespace
 'this'        Keyword
 '.'           Punctuation
@@ -4406,7 +4946,7 @@
 'wrapper::value' Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'->'          Name.Function
+'->'          Operator
 ' '           Text.Whitespace
 'this'        Keyword
 '.'           Punctuation

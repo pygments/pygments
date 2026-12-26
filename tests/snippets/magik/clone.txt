@@ -3,12 +3,12 @@ _clone
 _clone.init()
 
 ---tokens---
-'_clone'      Name.Class
+'_clone'      Name.Builtin.Pseudo
 '\n'          Text.Whitespace
 
-'_clone'      Name.Class
+'_clone'      Name.Builtin.Pseudo
 '.'           Punctuation
-'init'        Name
+'init'        Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace

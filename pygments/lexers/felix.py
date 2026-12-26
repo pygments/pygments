@@ -222,7 +222,7 @@ class FelixLexer(RegexLexer):
         ],
         'modulename2': [
             include('whitespace'),
-            (r'([a-zA-Z_]\w*)', Name.Namespace, '#pop:2'),
+            (r'[a-zA-Z_]\w*', Name.Namespace, '#pop:2'),
         ],
         'tvarlist': [
             include('whitespace'),

@@ -14,6 +14,7 @@ import pytest
 from pygments.lexers import (
     _fn_matches,
     find_lexer_class_by_name,
+    find_lexer_class_for_filename,
     get_lexer_by_name,
     get_lexer_for_filename,
     guess_lexer,
@@ -21,6 +22,7 @@ from pygments.lexers import (
 )
 from pygments.lexers.basic import CbmBasicV2Lexer
 from pygments.lexers.ecl import ECLLexer
+from pygments.lexers.scdoc import ScdocLexer
 
 TESTDIR = Path(__file__).resolve().parent
 
@@ -64,6 +66,29 @@ def get_input(lexer, filename):
     return Path(TESTDIR, 'examplefiles', lexer, filename).read_text(encoding='utf-8')
 
 
+@pytest.mark.parametrize(('filename', 'alias'), [
+    ('src/.py', 'python'),                # '*' can match an empty stem
+    ('templates/page.html.j2', 'html+django'),
+    ('Dockerfile', 'docker'),             # exact basename
+    ('not.Dockerfile', None),             # same suffix as an exact basename
+    ('demo.xbm', 'c'),                    # character class in the suffix
+    ('Kconfig.board', 'kconfig'),         # wildcard spanning a dot
+    ('py', None),                         # '*.py' needs a literal dot
+])
+def test_find_lexer_by_filename_pattern(filename, alias):
+    expected = find_lexer_class_by_name(alias) if alias else None
+    assert find_lexer_class_for_filename(filename) is expected
+
+
+@pytest.mark.parametrize(('code', 'alias'), [
+    ('#!/usr/bin/python3\n', 'python'),
+    ('all: $(OBJECTS)\n', 'make'),
+])
+def test_find_lexer_by_filename_with_competing_patterns(code, alias):
+    # Makefile.* and *.py must both participate in content-based ranking.
+    assert find_lexer_class_for_filename('Makefile.py', code) is find_lexer_class_by_name(alias)
+
+
 @pytest.mark.skip(reason="This is identified as T-SQL")
 def test_guess_lexer_fsharp():
     lx = guess_lexer(get_input('fsharp', 'Deflate.fs'))
@@ -73,6 +98,17 @@ def test_guess_lexer_fsharp():
 def test_guess_lexer_brainfuck():
     lx = guess_lexer('>>[-]<<[->>+<<]')
     assert lx.__class__.__name__ == 'BrainfuckLexer'
+
+
+@pytest.mark.parametrize('header', ['#compdef xcodebuild', '#compdef\t-k complete-word ^X'])
+def test_guess_zsh_completion(header):
+    lexer = guess_lexer(f'{header}\n_arguments "*:file:_files"\n')
+    assert type(lexer) is find_lexer_class_by_name('zsh')
+
+
+@pytest.mark.parametrize('text', ['#compdefinition xcodebuild', '# comment\n#compdef xcodebuild'])
+def test_zsh_completion_requires_initial_directive(text):
+    assert not get_lexer_by_name('zsh').analyse_text(text)
 
 
 def test_guess_lexer_singularity():
@@ -244,6 +280,27 @@ def test_guess_carbon_lexer():
     lexer = guess_lexer(code)
     assert lexer.__class__.__name__ == 'CarbonLexer'
 
+
+@pytest.mark.parametrize(
+    'filename, code, expected',
+    [
+        # Both lexers claim "*.pl", so only analyse_text() can tell them apart.
+        ('example.pl', "#!/usr/bin/perl\nprint 'Hello';\n", 'PerlLexer'),
+        # Likewise for "*.bas".
+        ('example.bas', '10 PRINT "HELLO"\n20 GOTO 10\n', 'CbmBasicV2Lexer'),
+    ],
+)
+def test_lexer_for_filename_bytes_code(filename, code, expected):
+    """The *code* argument of the filename based lexer APIs may be given as
+    bytes.  It must be decoded before it reaches ``analyse_text()``, which
+    always expects a string, otherwise content based disambiguation silently
+    stops working.
+    """
+    assert get_lexer_for_filename(filename, code).__class__.__name__ == expected
+    assert get_lexer_for_filename(filename, code.encode()).__class__.__name__ == expected
+    assert find_lexer_class_for_filename(filename, code.encode()).__name__ == expected
+
+
 def test_cbmbasicv2_analyse_text():
     text = "10 PRINT \"PART 1\""
     res = CbmBasicV2Lexer.analyse_text(text)
@@ -338,3 +395,37 @@ def test_objc_file():
 def test_mumps_file():
     lx = guess_lexer(get_input('mumps', 'EXAMPLE.m'))
     assert lx.__class__.__name__ == 'MumpsLexer'
+
+
+@pytest.mark.parametrize('text', [
+    '',
+    'some_underlined_text',
+    '*bold* _underlined_',
+    'tool(0)\n_underlined_',
+    'tool(8)\n*bold*',
+    'tool(1) trailing text\n_underlined_',
+    '\ntool(1)\n_underlined_',
+])
+def test_scdoc_needs_a_preamble(text):
+    assert ScdocLexer.analyse_text(text) == 0
+
+
+@pytest.mark.parametrize('text, score', [
+    ('tool(1)', 0.5),
+    ('tool(7) "left footer"\n*bold*', 0.51),
+    ('tool(1) "left footer" "center header"\n_underlined_', 0.51),
+    ('tool(1)\n*bold* _underlined_', 0.52),
+])
+def test_scdoc_preamble_confidence(text, score):
+    assert ScdocLexer.analyse_text(text) == pytest.approx(score)
+    assert isinstance(guess_lexer(text), ScdocLexer)
+
+
+def test_python_underscore_is_not_scdoc():
+    text = 'def my_func(param1, param2):\n  print(f"{param1} {param2}")'
+    assert not isinstance(guess_lexer(text), ScdocLexer)
+
+
+def test_guess_python_function_header():
+    text = 'def my_func(param1, param2):\n  print(f"{param1} {param2}")'
+    assert guess_lexer(text).name == 'Python'

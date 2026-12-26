@@ -1,0 +1,112 @@
+---input---
+`row: ${format({meta: {id: 1}}).trim()}!`
+`value: ${items.map(x => { return `${x}`; }).join(",")}`
+`string: ${"}"} comment: ${x /* } */}!`
+`value: ${/}/.test("}")}`
+`ratio: ${a / b}`
+
+---tokens---
+'`'           Literal.String.Backtick
+'row: '       Literal.String.Backtick
+'${'          Literal.String.Interpol
+'format'      Name.Other
+'('           Punctuation
+'{'           Punctuation
+'meta'        Name.Other
+':'           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+'id'          Name.Other
+':'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Float
+'}'           Punctuation
+'}'           Punctuation
+')'           Punctuation
+'.'           Punctuation
+'trim'        Name.Function.Call
+'('           Punctuation
+')'           Punctuation
+'}'           Literal.String.Interpol
+'!'           Literal.String.Backtick
+'`'           Literal.String.Backtick
+'\n'          Text.Whitespace
+
+'`'           Literal.String.Backtick
+'value: '     Literal.String.Backtick
+'${'          Literal.String.Interpol
+'items'       Name.Other
+'.'           Punctuation
+'map'         Name.Function.Call
+'('           Punctuation
+'x'           Name.Other
+' '           Text.Whitespace
+'=>'          Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'return'      Keyword
+' '           Text.Whitespace
+'`'           Literal.String.Backtick
+'${'          Literal.String.Interpol
+'x'           Name.Other
+'}'           Literal.String.Interpol
+'`'           Literal.String.Backtick
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+')'           Punctuation
+'.'           Punctuation
+'join'        Name.Function.Call
+'('           Punctuation
+'"'           Literal.String.Double
+','           Literal.String.Double
+'"'           Literal.String.Double
+')'           Punctuation
+'}'           Literal.String.Interpol
+'`'           Literal.String.Backtick
+'\n'          Text.Whitespace
+
+'`'           Literal.String.Backtick
+'string: '    Literal.String.Backtick
+'${'          Literal.String.Interpol
+'"'           Literal.String.Double
+'}'           Literal.String.Double
+'"'           Literal.String.Double
+'}'           Literal.String.Interpol
+' comment: '  Literal.String.Backtick
+'${'          Literal.String.Interpol
+'x'           Name.Other
+' '           Text.Whitespace
+'/* } */'     Comment.Multiline
+'}'           Literal.String.Interpol
+'!'           Literal.String.Backtick
+'`'           Literal.String.Backtick
+'\n'          Text.Whitespace
+
+'`'           Literal.String.Backtick
+'value: '     Literal.String.Backtick
+'${'          Literal.String.Interpol
+'/}/'         Literal.String.Regex
+'.'           Punctuation
+'test'        Name.Function.Call
+'('           Punctuation
+'"'           Literal.String.Double
+'}'           Literal.String.Double
+'"'           Literal.String.Double
+')'           Punctuation
+'}'           Literal.String.Interpol
+'`'           Literal.String.Backtick
+'\n'          Text.Whitespace
+
+'`'           Literal.String.Backtick
+'ratio: '     Literal.String.Backtick
+'${'          Literal.String.Interpol
+'a'           Name.Other
+' '           Text.Whitespace
+'/'           Operator
+' '           Text.Whitespace
+'b'           Name.Other
+'}'           Literal.String.Interpol
+'`'           Literal.String.Backtick
+'\n'          Text.Whitespace

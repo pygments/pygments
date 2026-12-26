@@ -79,12 +79,12 @@ class BoaLexer(RegexLexer):
 
     tokens = {
         'root': [
-            (r'#.*?$', Comment.Single),
+            (r'#[^\n]*$', Comment.Single),
             (r'/\*.*?\*/', Comment.Multiline),
             (reserved, Keyword.Reserved),
-            (built_in_functions, Name.Function),
+            (built_in_functions, Name.Builtin),
             (keywords, Keyword.Type),
-            (classes, Name.Classes),
+            (classes, Name.Builtin),
             (words(operators), Operator),
             (r'[][(),;{}\\.]', Punctuation),
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),

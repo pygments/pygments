@@ -52,7 +52,7 @@ class NSISLexer(RegexLexer):
             (r'\b([_a-z]\w*)(::)([a-z][a-z0-9]*)\b',
              bygroups(Keyword.Namespace, Punctuation, Name.Function)),
             (r'\b([_a-z]\w*)(:)', bygroups(Name.Label, Punctuation)),
-            (r'(\b[ULS]|\B)([!<>=]?=|\<\>?|\>)\B', Operator),
+            (r'(\b[ULS]|\B)([!<>=]?=|<>?|>)\B', Operator),
             (r'[|+-]', Operator),
             (r'\\', Punctuation),
             (r'\b(Abort|Add(?:BrandingImage|Size)|'
@@ -111,7 +111,7 @@ class NSISLexer(RegexLexer):
              r'true|try|user|zlib)\b', Name.Constant),
         ],
         'macro': [
-            (r'\!(addincludedir(?:dir)?|addplugindir|appendfile|cd|define|'
+            (r'!(addincludedir(?:dir)?|addplugindir|appendfile|cd|define|'
              r'delfilefile|echo(?:message)?|else|endif|error|execute|'
              r'if(?:macro)?n?(?:def)?|include|insertmacro|macro(?:end)?|packhdr|'
              r'search(?:parse|replace)|system|tempfilesymbol|undef|verbose|'
@@ -161,16 +161,18 @@ class RPMSpecLexer(RegexLexer):
 
     tokens = {
         'root': [
-            (r'#.*$', Comment),
+            include('conditionals'),
             include('basic'),
         ],
         'description': [
+            include('conditionals'),
             (r'^(%' + _directives + ')(.*)$',
              bygroups(Name.Decorator, Text), '#pop'),
             (r'\s+', Whitespace),
             (r'.', Text),
         ],
         'changelog': [
+            include('conditionals'),
             (r'\*.*$', Generic.Subheading),
             (r'^(%' + _directives + ')(.*)$',
              bygroups(Name.Decorator, Text), '#pop'),
@@ -185,17 +187,18 @@ class RPMSpecLexer(RegexLexer):
             (r'.', String.Double),
         ],
         'basic': [
+            (r'#.*$', Comment),
             include('macro'),
             (r'(?i)^(Name|Version|Release|Epoch|Summary|Group|License|Packager|'
              r'Vendor|Icon|URL|Distribution|Prefix|Patch[0-9]*|Source[0-9]*|'
              r'Requires\(?[a-z]*\)?|[a-z]+Req|Obsoletes|Suggests|Provides|Conflicts|'
              r'Build[a-z]+|[a-z]+Arch|Auto[a-z]+)(:)(.*)$',
-             bygroups(Generic.Heading, Punctuation, using(this))),
+             bygroups(Generic.Heading, Punctuation, using(this, state='basic'))),
             (r'^%description', Name.Decorator, 'description'),
             (r'^%changelog', Name.Decorator, 'changelog'),
             (r'^(%' + _directives + ')(.*)$', bygroups(Name.Decorator, Text)),
-            (r'%(attr|defattr|dir|doc(?:dir)?|setup|config(?:ure)?|'
-             r'make(?:install)|ghost|patch[0-9]+|find_lang|exclude|verify)',
+            (r'%(attr|defattr|dir|doc(?:dir)?|(?:auto)?setup|autopatch|config(?:ure)?|'
+             r'make(?:install)|ghost|patch[0-9]*|find_lang|exclude|verify)\b',
              Keyword),
             include('interpol'),
             (r"'.*?'", String.Single),
@@ -203,14 +206,18 @@ class RPMSpecLexer(RegexLexer):
             (r'\s+', Whitespace),
             (r'.', Text),
         ],
+        'conditionals': [
+            # Consume leading whitespace here so indentation after a newline is preserved.
+            (r'((?:\s*\n|^)[ \t]*)(%(?:if(?:n?(?:arch|os))?|elif(?:arch|os)?|elseif)'
+             r'(?=[ \t]|$)|%(?:else|endif)(?=[ \t#]|$))(.*)$',
+             bygroups(Whitespace, Comment.Preproc, Text)),
+        ],
         'macro': [
             (r'%define.*$', Comment.Preproc),
-            (r'%\{\!\?.*%define.*\}', Comment.Preproc),
-            (r'(%(?:if(?:n?arch)?|else(?:if)?|endif))(.*)$',
-             bygroups(Comment.Preproc, Text)),
+            (r'%\{!\?.*%define.*\}', Comment.Preproc),
         ],
         'interpol': [
-            (r'%\{?__[a-z_]+\}?', Name.Function),
+            (r'%\{?__[a-z_]+\}?', Name.Builtin),
             (r'%\{?_([a-z_]+dir|[a-z_]+path|prefix)\}?', Keyword.Pseudo),
             (r'%\{\?\w+\}', Name.Variable),
             (r'\$\{?RPM_[A-Z0-9_]+\}?', Name.Variable.Global),
@@ -258,12 +265,12 @@ class SourcesListLexer(RegexLexer):
     tokens = {
         'root': [
             (r'\s+', Whitespace),
-            (r'#.*?$', Comment),
+            (r'#[^\n]*$', Comment),
             (r'^(deb(?:-src)?)(\s+)',
              bygroups(Keyword, Whitespace), 'distribution')
         ],
         'distribution': [
-            (r'#.*?$', Comment, '#pop'),
+            (r'#[^\n]*$', Comment, '#pop'),
             (r'\$\(ARCH\)', Name.Variable),
             (r'[^\s$[]+', String),
             (r'\[', String.Other, 'escaped-distribution'),
@@ -283,7 +290,7 @@ class SourcesListLexer(RegexLexer):
             default('#pop'),
         ],
         'components': [
-            (r'#.*?$', Comment, '#pop:2'),
+            (r'#[^\n]*$', Comment, '#pop:2'),
             (r'$', Text, '#pop:2'),
             (r'\s+', Whitespace),
             (r'\S+', Keyword.Pseudo),
@@ -349,7 +356,7 @@ class DebianControlLexer(RegexLexer):
             (r'\n\s', Whitespace),
             (r'\n', Whitespace, '#pop'),
             (r'[,\s]', Text),
-            (r'[+.a-zA-Z0-9-]+', Name.Function),
+            (r'[+.a-zA-Z0-9-]+', Name.Entity),
             (r'(\[)(!?)(.*?)(\])', bygroups(Punctuation, Operator, Name.Entity, Punctuation)),
         ],
         'package_list_vers': [

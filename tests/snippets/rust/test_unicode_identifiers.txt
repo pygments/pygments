@@ -1,0 +1,39 @@
+---input---
+mod модуль;
+fn größe<'життя>(привіт: &'життя Їжак) -> u8 { 1 }
+
+---tokens---
+'mod'         Keyword
+' '           Text.Whitespace
+'модуль'      Name.Namespace
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'fn'          Keyword
+' '           Text.Whitespace
+'größe'       Name.Function
+'<'           Operator
+"'"           Operator
+'життя'       Name.Attribute
+'>'           Operator
+'('           Punctuation
+'привіт'      Name
+':'           Punctuation
+' '           Text.Whitespace
+'&'           Keyword.Pseudo
+"'"           Operator
+'життя'       Name.Attribute
+' '           Text.Whitespace
+'Їжак'        Name.Class.Ref
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Punctuation
+' '           Text.Whitespace
+'u8'          Keyword.Type
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace

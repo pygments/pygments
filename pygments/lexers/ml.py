@@ -112,8 +112,8 @@ class SMLLexer(RegexLexer):
             # the `|' is resolved - is it a case/handle expression, or function
             # definition by cases? (This is not how the Definition works, but
             # it's how MLton behaves, see http://mlton.org/SMLNJDeviations)
-            (r'\(|\[|\{', Punctuation, 'main'),
-            (r'\)|\]|\}', Punctuation, '#pop'),
+            (r'[(\[{]', Punctuation, 'main'),
+            (r'[)\]}]', Punctuation, '#pop'),
             (r'\b(let|if|local)\b(?!\')', Keyword.Reserved, ('main', 'main')),
             (r'\b(struct|sig|while)\b(?!\')', Keyword.Reserved, 'main'),
             (r'\b(do|else|end|in|then)\b(?!\')', Keyword.Reserved, '#pop'),
@@ -121,7 +121,8 @@ class SMLLexer(RegexLexer):
 
         'core': [
             # Punctuation that doesn't overlap symbolic identifiers
-            (r'({})'.format('|'.join(re.escape(z) for z in nonid_reserved)),
+            (r'({})'.format('|'.join(re.escape(z)
+                                     for z in sorted(nonid_reserved))),
              Punctuation),
 
             # Special constants: strings, floats, numbers in decimal and hex
@@ -208,7 +209,7 @@ class SMLLexer(RegexLexer):
         'string': stringy(String.Double),
 
         'breakout': [
-            (r'(?=\b({})\b(?!\'))'.format('|'.join(alphanumid_reserved)), Text, '#pop'),
+            (r'(?=\b({})\b(?!\'))'.format('|'.join(sorted(alphanumid_reserved))), Text, '#pop'),
         ],
 
         # Dealing with what comes after module system keywords
@@ -388,8 +389,9 @@ class OcamlLexer(RegexLexer):
 
     tokens = {
         'escape-sequence': [
-            (r'\\[\\"\'ntbr]', String.Escape),
+            (r'\\[\\"\'ntbr ]', String.Escape),
             (r'\\[0-9]{3}', String.Escape),
+            (r'\\o[0-3][0-7]{2}', String.Escape),
             (r'\\x[0-9a-fA-F]{2}', String.Escape),
         ],
         'root': [
@@ -399,6 +401,9 @@ class OcamlLexer(RegexLexer):
             (r'\b([A-Z][\w\']*)', Name.Class),
             (r'\(\*(?![)])', Comment, 'comment'),
             (r'\b({})\b'.format('|'.join(keywords)), Keyword),
+            # quoted strings, an unterminated one goes to the end
+            (r'(?s)\{(?:%%?[\w.]+(?:\s+|(?=\|)))?([a-z_]*)\|.*?(?:\|\1\}|\Z)',
+             String),
             (r'({})'.format('|'.join(keyopts[::-1])), Operator),
             (rf'({infix_syms}|{prefix_syms})?{operators}', Operator),
             (r'\b({})\b'.format('|'.join(word_operators)), Operator.Word),
@@ -412,7 +417,8 @@ class OcamlLexer(RegexLexer):
             (r'0[bB][01][01_]*', Number.Bin),
             (r'\d[\d_]*', Number.Integer),
 
-            (r"'(?:(\\[\\\"'ntbr ])|(\\[0-9]{3})|(\\x[0-9a-fA-F]{2}))'",
+            (r"'(?:(\\[\\\"'ntbr ])|(\\[0-9]{3})|(\\o[0-3][0-7]{2})|"
+             r"(\\x[0-9a-fA-F]{2}))'",
              String.Char),
             (r"'.'", String.Char),
             (r"'", Keyword),  # a stray quote is another syntax element
@@ -430,6 +436,7 @@ class OcamlLexer(RegexLexer):
         'string': [
             (r'[^\\"]+', String.Double),
             include('escape-sequence'),
+            (r'\\u\{[0-9a-fA-F]{1,6}\}', String.Escape),
             (r'\\\n', String.Double),
             (r'"', String.Double, '#pop'),
         ],
@@ -484,7 +491,7 @@ class OpaLexer(RegexLexer):
         # factorizing these rules, because they are inserted many times
         'comments': [
             (r'/\*', Comment, 'nested-comment'),
-            (r'//.*?$', Comment),
+            (r'//[^\n]*$', Comment),
         ],
         'comments-and-spaces': [
             include('comments'),
@@ -811,8 +818,8 @@ class ReasonLexer(RegexLexer):
             (r'false|true|\(\)|\[\]', Name.Builtin.Pseudo),
             (r'\b([A-Z][\w\']*)(?=\s*\.)', Name.Namespace, 'dotted'),
             (r'\b([A-Z][\w\']*)', Name.Class),
-            (r'//.*?\n', Comment.Single),
-            (r'\/\*(?!/)', Comment.Multiline, 'comment'),
+            (r'//[^\n]*\n', Comment.Single),
+            (r'/\*(?!/)', Comment.Multiline, 'comment'),
             (r'\b({})\b'.format('|'.join(keywords)), Keyword),
             (r'({})'.format('|'.join(keyopts[::-1])), Operator.Word),
             (rf'({infix_syms}|{prefix_syms})?{operators}', Operator),
@@ -838,8 +845,8 @@ class ReasonLexer(RegexLexer):
         ],
         'comment': [
             (r'[^/*]+', Comment.Multiline),
-            (r'\/\*', Comment.Multiline, '#push'),
-            (r'\*\/', Comment.Multiline, '#pop'),
+            (r'/\*', Comment.Multiline, '#push'),
+            (r'\*/', Comment.Multiline, '#pop'),
             (r'\*', Comment.Multiline),
         ],
         'string': [
@@ -909,7 +916,7 @@ class FStarLexer(RegexLexer):
             (r'\b([A-Z][\w\']*)(?=\s*\.)', Name.Namespace, 'dotted'),
             (r'\b([A-Z][\w\']*)', Name.Class),
             (r'\(\*(?![)])', Comment, 'comment'),
-            (r'\/\/.+$', Comment),
+            (r'//.+$', Comment),
             (r'\b({})\b'.format('|'.join(keywords)), Keyword),
             (r'\b({})\b'.format('|'.join(assume_keywords)), Name.Exception),
             (r'\b({})\b'.format('|'.join(decl_keywords)), Keyword.Declaration),
@@ -929,8 +936,8 @@ class FStarLexer(RegexLexer):
              String.Char),
             (r"'.'", String.Char),
             (r"'", Keyword),  # a stray quote is another syntax element
-            (r"\`([\w\'.]+)\`", Operator.Word),  # for infix applications
-            (r"\`", Keyword),  # for quoting
+            (r"`([\w\'.]+)`", Operator.Word),  # for infix applications
+            (r"`", Keyword),  # for quoting
             (r'"', String.Double, 'string'),
 
             (r'[~?][a-z][\w\']*:', Name.Variable),

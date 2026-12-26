@@ -5,47 +5,47 @@ Given 1.25 and 2e3
 
 ---tokens---
 'When '       Keyword
-'I'           Name.Function
-' '           Name.Function
-'e'           Name.Function
-'n'           Name.Function
-'t'           Name.Function
-'e'           Name.Function
-'r'           Name.Function
-' '           Name.Function
+'I'           Text
+' '           Text
+'e'           Text
+'n'           Text
+'t'           Text
+'e'           Text
+'r'           Text
+' '           Text
 '4589'        Literal.Number
 ''            Keyword
-'\n'          Name.Function
+'\n'          Text
 
 'Then '       Keyword
-'I'           Name.Function
-' '           Name.Function
-'s'           Name.Function
-'e'           Name.Function
-'e'           Name.Function
-' '           Name.Function
-'"'           Name.Function
+'I'           Text
+' '           Text
+'s'           Text
+'e'           Text
+'e'           Text
+' '           Text
+'"'           Literal.String
 '4'           Literal.String
 '5'           Literal.String
 '8'           Literal.String
 '9'           Literal.String
-'"'           Name.Function
-' '           Name.Function
-'a'           Name.Function
-'n'           Name.Function
-'d'           Name.Function
-' '           Name.Function
+'"'           Literal.String
+' '           Text
+'a'           Text
+'n'           Text
+'d'           Text
+' '           Text
 '<total>'     Name.Variable
 ''            Keyword
-'\n'          Name.Function
+'\n'          Text
 
 'Given '      Keyword
 '1.25'        Literal.Number
-' '           Name.Function
-'a'           Name.Function
-'n'           Name.Function
-'d'           Name.Function
-' '           Name.Function
+' '           Text
+'a'           Text
+'n'           Text
+'d'           Text
+' '           Text
 '2e3'         Literal.Number
 ''            Keyword
-'\n'          Name.Function
+'\n'          Text

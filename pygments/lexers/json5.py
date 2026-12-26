@@ -42,19 +42,20 @@ class Json5Lexer(RegexLexer):
     tokens = {
         '_comments': [
             (r'(//|#).*\n', Comment.Single),
-            (r'/\*\*([^/]|/(?!\*))*\*/', String.Doc),
-            (r'/\*([^/]|/(?!\*))*\*/', Comment),
+            # a comment without an end runs to the end of the text
+            (r'/\*\*(?!/)(?s:.*?)(?:\*/|\Z)', String.Doc),
+            (r'/\*(?s:.*?)(?:\*/|\Z)', Comment),
         ],
         'root': [
             include('_comments'),
             (r"'", String, 'singlestring'),
             (r'"', String, 'doublestring'),
             (r'[+-]?0[xX][0-9a-fA-F]+', Number.Hex),
-            (r'[+-.]?[0-9]+[.]?[0-9]?([eE][-]?[0-9]+)?', Number.Float),
+            (r'[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?', Number.Float),
             (r'\{', Punctuation, 'object'),
             (r'\[', Punctuation, 'array'),
             (words(['false', 'Infinity', '+Infinity', '-Infinity', 'NaN',
-                    'null', 'true',], suffix=r'\b'), Keyword),
+                    '+NaN', '-NaN', 'null', 'true',], suffix=r'\b'), Keyword),
             (r'\s+', Whitespace),
             (r':', Punctuation),
         ],
@@ -68,7 +69,7 @@ class Json5Lexer(RegexLexer):
         'object': [
             (r'\s+', Whitespace),
             (r'\}', Punctuation, '#pop'),
-            (r'\b([^:]+)', Name.Variable, 'object_value'),
+            (r'[\w$\\][^:]*', Name.Variable, 'object_value'),
             (r'"', Name.Variable, 'double_field_name'),
             (r"'", Name.Variable, 'single_field_name'),
             include('_comments'),

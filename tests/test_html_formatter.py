@@ -197,19 +197,19 @@ def test_get_style_defs_contains_style_specific_line_numbers_styles():
 
     assert style_defs[1] == (
         'td.linenos .normal '
-        '{ color: #ff0000; background-color: #0000ff; padding-left: 5px; padding-right: 5px; }'
+        '{ color: #F00; background-color: #00F; padding-left: 5px; padding-right: 5px; }'
     )
     assert style_defs[2] == (
         'span.linenos '
-        '{ color: #ff0000; background-color: #0000ff; padding-left: 5px; padding-right: 5px; }'
+        '{ color: #F00; background-color: #00F; padding-left: 5px; padding-right: 5px; }'
     )
     assert style_defs[3] == (
         'td.linenos .special '
-        '{ color: #00ff00; background-color: #ffffff; padding-left: 5px; padding-right: 5px; }'
+        '{ color: #0F0; background-color: #FFF; padding-left: 5px; padding-right: 5px; }'
     )
     assert style_defs[4] == (
         'span.linenos.special '
-        '{ color: #00ff00; background-color: #ffffff; padding-left: 5px; padding-right: 5px; }'
+        '{ color: #0F0; background-color: #FFF; padding-left: 5px; padding-right: 5px; }'
     )
 
 
@@ -219,10 +219,10 @@ def test_get_style_defs_allows_transparent_color():
             Name: 'transparent bg:transparent border:transparent',
         }
 
-    ndef = TransparentStyle.style_for_token(Name)
-    assert ndef['color'] == 'transparent'
-    assert ndef['bgcolor'] == 'transparent'
-    assert ndef['border'] == 'transparent'
+    ndef = TransparentStyle.token_style(Name, css_colors=True)
+    assert ndef.color == 'transparent'
+    assert ndef.bgcolor == 'transparent'
+    assert ndef.border == 'transparent'
 
     assert (
         '.n { color: transparent; background-color: transparent; '
@@ -256,6 +256,13 @@ def test_get_background_style_defs_uses_multiple_css_prefixes():
     lines = formatter.get_background_style_defs([".foo", ".bar"])
     assert lines[0].startswith(".foo .hll, .bar .hll {")
     assert lines[1].startswith(".foo , .bar {")
+
+
+def test_get_style_defs_scopes_background_to_cssclass():
+    formatter = HtmlFormatter(cssclass="foo")
+
+    assert ".foo { background:" in formatter.get_style_defs()
+    assert formatter.get_style_defs() == formatter.get_style_defs(".foo")
 
 
 def test_unicode_options():
@@ -452,3 +459,93 @@ def test_token_type_names_are_always_escaped(options):
     assert '<b y=' not in html
     assert 'class="n n-Weird&quot;&gt;&lt;b y=&quot;"' in html
     assert 'title="Name.Weird&quot;&gt;&lt;b y=&quot;"' in html
+
+
+@pytest.mark.parametrize('noclasses', [False, True])
+def test_explicit_normal_font_styles(noclasses):
+    class NormalStyle(Style):
+        styles = {Name: 'nobold noitalic', Name.Function: '#123456'}
+
+    formatter = HtmlFormatter(style=NormalStyle, nowrap=True,
+                              noclasses=noclasses)
+    output = StringIO()
+    formatter.format([(Name.Function, 'function')], output)
+    styles = output.getvalue() if noclasses else formatter.get_style_defs()
+    assert 'font-weight: normal' in styles
+    assert 'font-style: normal' in styles
+    inherited_styles = formatter.class2style['nf'][0]
+    assert 'font-weight: normal' in inherited_styles
+    assert 'font-style: normal' in inherited_styles
+
+
+def test_unspecified_font_styles_do_not_reset():
+    class UnspecifiedStyle(Style):
+        styles = {Name: '#123456'}
+
+    styles = HtmlFormatter(style=UnspecifiedStyle).get_style_defs()
+    assert 'font-weight: normal' not in styles
+    assert 'font-style: normal' not in styles
+
+
+def test_positive_font_styles_override_inherited_resets():
+    class PositiveStyle(Style):
+        styles = {Name: 'nobold noitalic', Name.Function: 'bold italic'}
+
+    styles = HtmlFormatter(style=PositiveStyle).class2style['nf'][0]
+    assert 'font-weight: bold' in styles
+    assert 'font-style: italic' in styles
+    assert 'normal' not in styles
+
+
+def test_noinherit_stops_font_resets():
+    class NoInheritStyle(Style):
+        styles = {Name: 'nobold noitalic', Name.Function: 'noinherit #123456'}
+
+    styles = HtmlFormatter(style=NoInheritStyle).class2style['nf'][0]
+    assert 'normal' not in styles
+
+
+def test_noinherit_preserves_root_font_resets():
+    class RootStyle(Style):
+        styles = {Token: 'nobold noitalic', Name.Function: 'noinherit #123456'}
+
+    styles = HtmlFormatter(style=RootStyle).class2style['nf'][0]
+    assert 'font-weight: normal' in styles
+    assert 'font-style: normal' in styles
+
+
+@pytest.mark.parametrize(('definition', 'expected', 'absent'), [
+    ('nobold', 'font-weight: normal', 'font-style: normal'),
+    ('noitalic', 'font-style: normal', 'font-weight: normal'),
+])
+def test_font_resets_are_independent(definition, expected, absent):
+    class ResetStyle(Style):
+        styles = {Name: definition}
+
+    styles = HtmlFormatter(style=ResetStyle).class2style['n'][0]
+    assert expected in styles
+    assert absent not in styles
+
+
+def test_font_reset_order_uses_resolved_style():
+    class OrderedStyle(Style):
+        styles = {Name: 'nobold bold noitalic italic'}
+
+    styles = HtmlFormatter(style=OrderedStyle).class2style['n'][0]
+    assert 'font-weight: bold' in styles
+    assert 'font-style: italic' in styles
+    assert 'normal' not in styles
+
+
+@pytest.mark.parametrize('noclasses', [False, True])
+def test_explicit_font_resets_override_bold_parent(noclasses):
+    class ParentStyle(Style):
+        styles = {Name: 'bold italic', Name.Function: 'nobold noitalic'}
+
+    formatter = HtmlFormatter(style=ParentStyle, noclasses=noclasses,
+                              nowrap=True)
+    output = StringIO()
+    formatter.format([(Name.Function, 'function')], output)
+    styles = output.getvalue() if noclasses else formatter.class2style['nf'][0]
+    assert 'font-weight: normal' in styles
+    assert 'font-style: normal' in styles

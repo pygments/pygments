@@ -11,7 +11,7 @@
 import re
 
 from pygments.lexer import RegexLexer, include, bygroups, inherit, words, \
-    default
+    default, using
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Whitespace
 
@@ -20,7 +20,7 @@ from pygments.lexers import _mql_builtins
 
 __all__ = ['PikeLexer', 'NesCLexer', 'ClayLexer', 'ECLexer', 'ValaLexer',
            'CudaLexer', 'SwigLexer', 'MqlLexer', 'ArduinoLexer', 'CharmciLexer',
-           'OmgIdlLexer', 'PromelaLexer']
+           'OmgIdlLexer', 'PromelaLexer', 'FlexLexer']
 
 
 class PikeLexer(CppLexer):
@@ -105,7 +105,7 @@ class ClayLexer(RegexLexer):
     tokens = {
         'root': [
             (r'\s+', Whitespace),
-            (r'//.*?$', Comment.Single),
+            (r'//[^\n]*$', Comment.Single),
             (r'/(\\\n)?[*][\s\S]*?[*](\\\n)?/', Comment.Multiline),
             (words(('public', 'private', 'import', 'as', 'record', 'variant',
                     'instance', 'define', 'overload', 'default',
@@ -268,7 +268,7 @@ class ValaLexer(RegexLexer):
             (r'^\s*#if.*?(?<!\\)\n', Comment.Preproc, '#push'),
             (r'^\s*#el(?:se|if).*\n', Comment.Preproc, '#pop'),
             (r'^\s*#endif.*?(?<!\\)\n', Comment.Preproc, '#pop'),
-            (r'.*?\n', Comment),
+            (r'[^\n]*\n', Comment),
         ],
         'class': [
             (r'[a-zA-Z_]\w*', Name.Class, '#pop')
@@ -322,7 +322,7 @@ class CudaLexer(CppLexer):
                 elif value in self.function_qualifiers:
                     token = Keyword.Reserved
                 elif value in self.functions:
-                    token = Name.Function
+                    token = Name.Builtin
             yield index, token, value
 
 
@@ -340,14 +340,14 @@ class SwigLexer(CppLexer):
     tokens = {
         'root': [
             # Match it here so it won't be matched as a function in the rest of root
-            (r'\$\**\&?\w+', Name),
+            (r'\$\**&?\w+', Name),
             inherit
         ],
         'statements': [
             # SWIG directives
-            (r'(%[a-z_][a-z0-9_]*)', Name.Function),
+            (r'%[a-z_][a-z0-9_]*', Keyword),
             # Special variables
-            (r'\$\**\&?\w+', Name),
+            (r'\$\**&?\w+', Name),
             # Stringification / additional preprocessor directives
             (r'##*[a-zA-Z_]\w*', Comment.Preproc),
             inherit,
@@ -406,7 +406,7 @@ class MqlLexer(CppLexer):
         'statements': [
             (words(_mql_builtins.keywords, suffix=r'\b'), Keyword),
             (words(_mql_builtins.c_types, suffix=r'\b'), Keyword.Type),
-            (words(_mql_builtins.types, suffix=r'\b'), Name.Function),
+            (words(_mql_builtins.types, suffix=r'\b'), Keyword.Type),
             (words(_mql_builtins.constants, suffix=r'\b'), Name.Constant),
             (words(_mql_builtins.colors, prefix='(clr)?', suffix=r'\b'),
              Name.Constant),
@@ -440,16 +440,14 @@ class ArduinoLexer(CppLexer):
         'DIGITAL_MESSAGE', 'FIRMATA_STRING', 'ANALOG_MESSAGE', 'REPORT_DIGITAL',
         'REPORT_ANALOG', 'INPUT_PULLUP', 'SET_PIN_MODE', 'INTERNAL2V56', 'SYSTEM_RESET',
         'LED_BUILTIN', 'INTERNAL1V1', 'SYSEX_START', 'INTERNAL', 'EXTERNAL', 'HIGH',
-        'LOW', 'INPUT', 'OUTPUT', 'INPUT_PULLUP', 'LED_BUILTIN', 'true', 'false',
+        'LOW', 'INPUT', 'OUTPUT', 'true', 'false',
         'void', 'boolean', 'char', 'unsigned char', 'byte', 'int', 'unsigned int',
         'word', 'long', 'unsigned long', 'short', 'float', 'double', 'string', 'String',
-        'array', 'static', 'volatile', 'const', 'boolean', 'byte', 'word', 'string',
-        'String', 'array', 'int', 'float', 'private', 'char', 'virtual', 'operator',
+        'array', 'static', 'volatile', 'const', 'private', 'virtual', 'operator',
         'sizeof', 'uint8_t', 'uint16_t', 'uint32_t', 'uint64_t', 'int8_t', 'int16_t',
-        'int32_t', 'int64_t', 'dynamic_cast', 'typedef', 'const_cast', 'const',
-        'struct', 'static_cast', 'union', 'unsigned', 'long', 'volatile', 'static',
-        'protected', 'bool', 'public', 'friend', 'auto', 'void', 'enum', 'extern',
-        'class', 'short', 'reinterpret_cast', 'double', 'register', 'explicit',
+        'int32_t', 'int64_t', 'dynamic_cast', 'typedef', 'const_cast', 'struct',
+        'static_cast', 'union', 'unsigned', 'protected', 'bool', 'public', 'friend',
+        'auto', 'enum', 'extern', 'class', 'reinterpret_cast', 'register', 'explicit',
         'signed', 'inline', 'delete', '_Bool', 'complex', '_Complex', '_Imaginary',
         'atomic_bool', 'atomic_char', 'atomic_schar', 'atomic_uchar', 'atomic_short',
         'atomic_ushort', 'atomic_int', 'atomic_uint', 'atomic_long', 'atomic_ulong',
@@ -497,7 +495,7 @@ class ArduinoLexer(CppLexer):
         'mouseMoved', 'background', 'getXChange', 'getYChange', 'answerCall',
         'getResult', 'voiceCall', 'endPacket', 'constrain', 'getSocket', 'writeJSON',
         'getButton', 'available', 'connected', 'findUntil', 'readBytes', 'exitValue',
-        'readGreen', 'writeBlue', 'startLoop', 'IPAddress', 'isPressed', 'sendSysex',
+        'readGreen', 'writeBlue', 'startLoop', 'isPressed', 'sendSysex',
         'pauseMode', 'gatewayIP', 'setCursor', 'getOemKey', 'tuneWrite', 'noDisplay',
         'loadImage', 'switchPIN', 'onRequest', 'onReceive', 'changePIN', 'playFile',
         'noBuffer', 'parseInt', 'overflow', 'checkPIN', 'knobRead', 'beginTFT',
@@ -536,8 +534,8 @@ class ArduinoLexer(CppLexer):
                 yield index, Keyword.Reserved, value
             elif value in self.suppress_highlight:
                 yield index, Name, value
-            elif value in self.functions:
-                yield index, Name.Function, value
+            elif token is Name and value in self.functions:
+                yield index, Name.Builtin, value
             else:
                 yield index, token, value
 
@@ -599,7 +597,7 @@ class OmgIdlLexer(CLexer):
             (r'(?i)[+-]?0x[0-9a-f]+', Number.Hex),
             (r'[+-]?[1-9]\d*', Number.Integer),
             (r'[+-]?0[0-7]*', Number.Oct),
-            (r'[\+\-\*\/%^&\|~]', Operator),
+            (r'[\+\-\*/%^&\|~]', Operator),
             (words(('<<', '>>')), Operator),
             (scoped_name, Name),
             (r'[{};:,<>\[\]]', Punctuation),
@@ -683,7 +681,7 @@ class PromelaLexer(CLexer):
 
     tokens = {
         'statements': [
-            (r'(\[\]|<>|/\\|\\/)|(U|W|V)\b', Operator), # LTL Operators
+            (r'(\[\]|<>|/\\|\\/)|[UWV]\b', Operator), # LTL Operators
             (r'@', Punctuation), #remoterefs
             (r'(\.)([a-zA-Z_]\w*)', bygroups(Operator, Name.Attribute)),
             inherit
@@ -705,7 +703,7 @@ class PromelaLexer(CLexer):
             (words((
                 'assert', 'get_priority', 'printf', 'printm', 'set_priority'),
                 suffix=r'\b'),
-             Name.Function),
+             Name.Builtin),
             # Embedded C Code
             (words((
                 'c_code', 'c_decl', 'c_expr', 'c_state', 'c_track'),
@@ -720,7 +718,7 @@ class PromelaLexer(CLexer):
             (words((
                 'empty', 'enabled', 'eval', 'full', 'len', 'nempty', 'nfull',
                 'pc_value'), suffix=r'\b'),
-             Name.Function),
+             Name.Builtin),
             # Predefined (operators)
             (r'run\b', Operator.Word),
             # Declarators
@@ -739,5 +737,159 @@ class PromelaLexer(CLexer):
              Keyword.Declaration),
             # MetaTerms (keywords)
             (r'skip\b', Keyword),
+        ],
+    }
+
+
+class FlexLexer(RegexLexer):
+    """
+    Lexer for `Flex <https://github.com/westes/flex>`_ scanner definitions.
+    """
+
+    name = 'Flex'
+    aliases = ['flex']
+    filenames = ['*.lex', '*.l']
+    mimetypes = ['text/x-lex']
+    url = 'https://github.com/westes/flex'
+    version_added = '2.22'
+
+    tokens = {
+        'root': [
+            (r'^%%[ \t]*(?:\r?\n|$)', Comment.Preproc, 'rules'),
+            (r'^%\{[^\S\n]*(?:\n|$)', Comment.Preproc, 'verbatim'),
+            (r'^(%top)([ \t]*)(\{)',
+             bygroups(Keyword, Whitespace, Punctuation), 'c-block'),
+            (r'^(%option|%s|%x|%array|%pointer)\b', Keyword, 'directive'),
+            (r'^([a-zA-Z_][\w-]*)([ \t]+)',
+             bygroups(Name.Constant, Whitespace), 'definition-pattern'),
+            (r'^[ \t]+[^\n]*', using(CLexer)),
+            (r'/\*', Comment.Multiline, 'comment'),
+            (r'[ \t\r]+|\n', Whitespace),
+            (r'\S+', Text),
+        ],
+        'directive': [
+            (r'\n', Whitespace, '#pop'),
+            (r'[ \t]+', Whitespace),
+            (r'"(?:\\.|[^"\\\n])*"', String),
+            (r'[\w-]+', Name.Attribute),
+            (r'=', Operator),
+            (r'[^\s\w=-]+', Text),
+        ],
+        # Flex copies everything in %{ ... %} to the generated C source.
+        'verbatim': [
+            (r'^%\}[^\S\n]*(?:\n|$)', Comment.Preproc, '#pop'),
+            (r'(?s:.+?)(?=^%\}[^\S\n]*(?:\n|$)|\Z)', using(CLexer)),
+        ],
+        'rules': [
+            (r'^%%[ \t]*(?:\r?\n|$)', Comment.Preproc, ('#pop', 'usercode')),
+            (r'^%\{[^\S\n]*(?:\n|$)', Comment.Preproc, 'verbatim'),
+            # Start condition scopes enclose rules, not C statements.
+            (r'^(<[^>\n]*>)([ \t]*)(\{)([ \t]*)(\n|$)',
+             bygroups(Name.Label, Whitespace, Punctuation, Whitespace, Whitespace)),
+            (r'^\}[ \t]*(?:\r?\n|$)', Punctuation),
+            (r'^[ \t]+[^\n]*', using(CLexer)),
+            (r'[ \t\r]+', Whitespace),
+            (r'\n', Whitespace),
+            default('rule-pattern'),
+        ],
+        'definition-pattern': [
+            (r'\n', Whitespace, '#pop'),
+            (r'[ \t]+', Whitespace, '#pop'),
+            include('pattern'),
+        ],
+        'rule-pattern': [
+            (r'[ \t]+', Whitespace, ('#pop', 'rule-action')),
+            (r'\n', Whitespace, '#pop'),
+            include('pattern'),
+        ],
+        'pattern': [
+            (r'\(\?#', Comment.Multiline, 'pattern-comment'),
+            (r'\(\?[is]*x[isx]*(?:-[isx]+)?:', Operator, 'extended-pattern'),
+            (r'<<EOF>>', Keyword),
+            (r'<[^>\n]*>', Name.Label),
+            (r'\{[a-zA-Z_][\w-]*\}', Name.Constant),
+            (r'\{\d+(?:,\d*)?\}', Number),
+            (r'\[\^?\]', String.Regex, 'character-class'),
+            (r'\[', String.Regex, 'character-class'),
+            (r'"', String, 'pattern-string'),
+            (r'\\[^\n]', String.Escape),
+            (r'[|/*+?^$.(){}-]', Operator),
+            (r'[^\s\["\\<>{}|/*+?^$.()-]+', String.Regex),
+            (r'.', String.Regex),
+        ],
+        'extended-pattern': [
+            (r'\s+', Whitespace),
+            (r'/\*', Comment.Multiline, 'comment'),
+            (r'\(\?#', Comment.Multiline, 'pattern-comment'),
+            (r'\(', Operator, '#push'),
+            (r'\)', Operator, '#pop'),
+            include('pattern'),
+        ],
+        'pattern-comment': [
+            (r'[^)]+', Comment.Multiline),
+            (r'\)', Comment.Multiline, '#pop'),
+        ],
+        'character-class': [
+            (r'\[:\^?[a-z]+:\]', String.Regex),
+            (r'\\[^\n]', String.Escape),
+            (r'\]', String.Regex, '#pop'),
+            (r'[^\]\\\n]+', String.Regex),
+            (r'\n', Whitespace, '#pop'),
+            (r'\\', String.Regex),
+        ],
+        'pattern-string': [
+            (r'\\[^\n]', String.Escape),
+            (r'"', String, '#pop'),
+            (r'[^"\\\n]+', String),
+            (r'\n', Whitespace, '#pop'),
+            (r'\\', String),
+        ],
+        'rule-action': [
+            (r'\{', Punctuation, ('#pop', 'c-block')),
+            default(('#pop', 'c-line')),
+        ],
+        'c-line': [
+            (r'/\*', Comment.Multiline, 'comment'),
+            (r'//[^\n]*', Comment.Single),
+            (r'"', String.Double, 'c-string'),
+            (r"'", String.Char, 'c-char'),
+            (r'\\\n', Whitespace),
+            (r'[^\'"/\n\\]+', using(CLexer)),
+            (r'[/\\]', using(CLexer)),
+            (r'\n', Whitespace, '#pop'),
+        ],
+        # Consume C strings and comments before braces so they cannot affect
+        # nesting. Other C fragments are delegated to the C lexer.
+        'c-block': [
+            (r'^[ \t]*\#(?:[^\n\\]|\\[^\n]|\\\n)*', using(CLexer)),
+            (r'/\*', Comment.Multiline, 'comment'),
+            (r'//[^\n]*', Comment.Single),
+            (r'"', String.Double, 'c-string'),
+            (r"'", String.Char, 'c-char'),
+            (r'\{', Punctuation, '#push'),
+            (r'\}', Punctuation, '#pop'),
+            (r'[^{}\'"/\n]+', using(CLexer)),
+            (r'\n', Whitespace),
+            (r'/', Operator),
+        ],
+        'c-string': [
+            (r'\\[\s\S]', String.Escape),
+            (r'"', String.Double, '#pop'),
+            (r'[^"\\]+', String.Double),
+            (r'\\', String.Double),
+        ],
+        'c-char': [
+            (r'\\[\s\S]', String.Escape),
+            (r"'", String.Char, '#pop'),
+            (r"[^'\\]+", String.Char),
+            (r'\\', String.Char),
+        ],
+        'comment': [
+            (r'[^*]+', Comment.Multiline),
+            (r'\*/', Comment.Multiline, '#pop'),
+            (r'\*', Comment.Multiline),
+        ],
+        'usercode': [
+            (r'[\s\S]+', using(CLexer)),
         ],
     }

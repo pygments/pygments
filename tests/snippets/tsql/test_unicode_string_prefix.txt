@@ -1,0 +1,71 @@
+---input---
+N'AString'
+N''
+N'it''s'
+N'你好'
+N'first
+second'
+n'text'
+N 'text'
+NameN'text'
+@N'text'
+#N'text'
+'plain',N'a''b',N''
+-- N'text'
+"N"
+
+---tokens---
+'N'           Literal.String.Affix
+"'AString'"   Literal.String.Single
+'\n'          Text.Whitespace
+
+'N'           Literal.String.Affix
+"''"          Literal.String.Single
+'\n'          Text.Whitespace
+
+'N'           Literal.String.Affix
+"'it''s'"     Literal.String.Single
+'\n'          Text.Whitespace
+
+'N'           Literal.String.Affix
+"'你好'"        Literal.String.Single
+'\n'          Text.Whitespace
+
+'N'           Literal.String.Affix
+"'first\nsecond'" Literal.String.Single
+'\n'          Text.Whitespace
+
+'n'           Name
+"'text'"      Literal.String.Single
+'\n'          Text.Whitespace
+
+'N'           Name
+' '           Text.Whitespace
+"'text'"      Literal.String.Single
+'\n'          Text.Whitespace
+
+'NameN'       Name
+"'text'"      Literal.String.Single
+'\n'          Text.Whitespace
+
+'@N'          Name.Variable
+"'text'"      Literal.String.Single
+'\n'          Text.Whitespace
+
+'#N'          Name
+"'text'"      Literal.String.Single
+'\n'          Text.Whitespace
+
+"'plain'"     Literal.String.Single
+','           Punctuation
+'N'           Literal.String.Affix
+"'a''b'"      Literal.String.Single
+','           Punctuation
+'N'           Literal.String.Affix
+"''"          Literal.String.Single
+'\n'          Text.Whitespace
+
+"-- N'text'\n" Comment.Single
+
+'"N"'         Literal.String.Symbol
+'\n'          Text.Whitespace

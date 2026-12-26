@@ -32,7 +32,9 @@ class BlackWhiteStyle(Style):
         Operator.Word:             "bold",
 
         Name.Class:                "bold",
+        Name.Class.Ref:            "nobold",
         Name.Namespace:            "bold",
+        Name.Namespace.Ref:        "nobold",
         Name.Exception:            "bold",
         Name.Entity:               "bold",
         Name.Tag:                  "bold",

@@ -1,0 +1,211 @@
+Parentheses inside a condition, blocks in braces and complex numbers (#1552)
+
+---input---
+if (!exists("outfile")) outfile='plot.eps'
+if (!exists("imageName")) {
+	set title "Comparison of histograms"
+} else {
+	set title "Histogram of " . imageName . " {/Symbol a}"
+}
+if (a) { reset } else if ((a + 1) * f(2, g(3)) \
+    > {0,1}) { print 1 } else { unset key }
+z = {1,2} * 3
+# neither of these is closed
+if (a(b(c
+z = {1,2
+plot sin(x)
+
+---tokens---
+'if'          Keyword
+' '           Text
+'('           Punctuation
+'!'           Operator
+'exists'      Name.Function.Call
+'('           Punctuation
+'"'           Literal.String
+'outfile'     Literal.String
+'"'           Literal.String
+')'           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'outfile'     Name.Variable
+'='           Operator
+"'"           Literal.String
+'plot.eps'    Literal.String
+"'"           Literal.String
+'\n'          Text.Whitespace
+
+'if'          Keyword
+' '           Text
+'('           Punctuation
+'!'           Operator
+'exists'      Name.Function.Call
+'('           Punctuation
+'"'           Literal.String
+'imageName'   Literal.String
+'"'           Literal.String
+')'           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'\t'          Text.Whitespace
+'set'         Keyword
+' '           Text.Whitespace
+'title'       Name.Builtin
+' '           Text.Whitespace
+'"'           Literal.String
+'Comparison of histograms' Literal.String
+'"'           Literal.String
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+' '           Text.Whitespace
+'else'        Keyword
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'\t'          Text.Whitespace
+'set'         Keyword
+' '           Text.Whitespace
+'title'       Name.Builtin
+' '           Text.Whitespace
+'"'           Literal.String
+'Histogram of ' Literal.String
+'"'           Literal.String
+' '           Text.Whitespace
+'.'           Operator
+' '           Text.Whitespace
+'imageName'   Name
+' '           Text.Whitespace
+'.'           Operator
+' '           Text.Whitespace
+'"'           Literal.String
+' {/Symbol a}' Literal.String
+'"'           Literal.String
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'if'          Keyword
+' '           Text
+'('           Punctuation
+'a'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'reset'       Keyword
+' '           Text.Whitespace
+'}'           Punctuation
+' '           Text.Whitespace
+'else'        Keyword
+' '           Text.Whitespace
+'if'          Keyword
+' '           Text
+'('           Punctuation
+'('           Punctuation
+'a'           Name
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+')'           Punctuation
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'f'           Name.Function.Call
+'('           Punctuation
+'2'           Literal.Number.Integer
+','           Operator
+' '           Text.Whitespace
+'g'           Name.Function.Call
+'('           Punctuation
+'3'           Literal.Number.Integer
+')'           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'\\'          Text
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'>'           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+'0'           Literal.Number.Integer
+','           Operator
+'1'           Literal.Number.Integer
+'}'           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'print'       Keyword
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'}'           Punctuation
+' '           Text.Whitespace
+'else'        Keyword
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'unset'       Keyword
+' '           Text.Whitespace
+'key'         Name.Builtin
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'z'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+'1'           Literal.Number.Integer
+','           Operator
+'2'           Literal.Number.Integer
+'}'           Punctuation
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'3'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'#'           Comment
+' neither of these is closed' Comment
+'\n'          Text.Whitespace
+
+'if'          Keyword
+' '           Text
+'('           Punctuation
+'a'           Name.Function.Call
+'('           Punctuation
+'b'           Name.Function.Call
+'('           Punctuation
+'c'           Name
+''            Text
+''            Text
+'\n'          Text.Whitespace
+
+'z'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+'1'           Literal.Number.Integer
+','           Operator
+'2'           Literal.Number.Integer
+''            Text
+'\n'          Text.Whitespace
+
+'plot'        Keyword
+' '           Text.Whitespace
+'sin'         Name.Function.Call
+'('           Punctuation
+'x'           Name
+')'           Punctuation
+'\n'          Text.Whitespace

@@ -24,7 +24,7 @@ export fn main() void = {
 ' '           Text.Whitespace
 'fn'          Keyword
 ' '           Text.Whitespace
-'main'        Name
+'main'        Name.Function
 '()'          Punctuation
 ' '           Text.Whitespace
 'void'        Keyword.Type
@@ -103,7 +103,7 @@ export fn main() void = {
 'fmt'         Name
 ':'           Operator
 ':'           Operator
-'println'     Name
+'println'     Name.Function.Call
 '('           Punctuation
 'greeting'    Name
 ')'           Punctuation

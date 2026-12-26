@@ -10,7 +10,7 @@
 
 import re
 
-from pygments.lexer import RegexLexer, include, bygroups
+from pygments.lexer import RegexLexer, include, bygroups, default
 from pygments.token import Keyword, Text, Comment, Name, String, Number, \
     Punctuation, Whitespace
 
@@ -45,6 +45,8 @@ class SmaliLexer(RegexLexer):
             include('whitespace')
         ],
         'directive': [
+            (r'^([ \t]*)(\.class)\b',
+             bygroups(Whitespace, Keyword), 'class-declaration'),
             (r'^([ \t]*)(\.(?:class|super|implements|field|subannotation|annotation|'
              r'enum|method|registers|locals|array-data|packed-switch|'
              r'sparse-switch|catchall|catch|line|parameter|local|prologue|'
@@ -54,6 +56,13 @@ class SmaliLexer(RegexLexer):
              bygroups(Whitespace, Keyword, Whitespace, Keyword)),
             (r'^([ \t]*)(\.restart)( )(local)',
              bygroups(Whitespace, Keyword, Whitespace, Keyword)),
+        ],
+        'class-declaration': [
+            include('whitespace'),
+            include('access-modifier'),
+            (r'(L)((?:[\w$]+/)*)([\w$]+)(;)',
+             bygroups(Keyword.Type, Text, Name.Class, Text), '#pop'),
+            default('#pop'),
         ],
         'access-modifier': [
             (r'(public|private|protected|static|final|synchronized|bridge|'
@@ -76,12 +85,15 @@ class SmaliLexer(RegexLexer):
             (r'[0-9]+L?', Number.Integer),
         ],
         'field': [
-            (r'(\$?\b)([\w$]*)(:)',
+            (r'(?<![\w$])(\$?\b)([\w$]*)(:)',
              bygroups(Punctuation, Name.Variable, Punctuation)),
         ],
         'method': [
+            (r'(?<=->)<(?:cl)?init>(?=\()', Name.Function.Call),
+            (r'(?<=->)(\$?[\w$]+)(\()',
+             bygroups(Name.Function.Call, Punctuation)),
             (r'<(?:cl)?init>', Name.Function),  # constructor
-            (r'(\$?\b)([\w$]*)(\()',
+            (r'(?<![\w$])(\$?\b)([\w$]*)(\()',
              bygroups(Punctuation, Name.Function, Punctuation)),
         ],
         'label': [
@@ -92,7 +104,7 @@ class SmaliLexer(RegexLexer):
             # I only want to color the ClassName part, so the namespace part is
             # treated as 'Text'
             (r'(L)((?:[\w$]+/)*)([\w$]+)(;)',
-                bygroups(Keyword.Type, Text, Name.Class, Text)),
+                bygroups(Keyword.Type, Text, Name.Class.Ref, Text)),
         ],
         'punctuation': [
             (r'->', Punctuation),
@@ -102,7 +114,7 @@ class SmaliLexer(RegexLexer):
             (r'[ZBSCIJFDV\[]+', Keyword.Type),
         ],
         'comment': [
-            (r'#.*?\n', Comment),
+            (r'#[^\n]*\n', Comment),
         ],
     }
 

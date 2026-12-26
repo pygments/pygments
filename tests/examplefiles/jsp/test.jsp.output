@@ -8,12 +8,12 @@
 '.'           Punctuation
 'util'        Name.Attribute
 '.'           Punctuation
-'Date'        Name.Attribute
+'Date'        Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
 '.'           Punctuation
-'toLocaleString' Name.Attribute
+'toLocaleString' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -105,7 +105,7 @@
 '('           Punctuation
 'request'     Name
 '.'           Punctuation
-'getParameter' Name.Attribute
+'getParameter' Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'name'        Literal.String
@@ -151,11 +151,11 @@
 '      '      Text.Whitespace
 'foo'         Name
 '.'           Punctuation
-'setName'     Name.Attribute
+'setName'     Name.Function.Call
 '('           Punctuation
 'request'     Name
 '.'           Punctuation
-'getParameter' Name.Attribute
+'getParameter' Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'name'        Literal.String
@@ -171,11 +171,11 @@
 '('           Punctuation
 'foo'         Name
 '.'           Punctuation
-'getName'     Name.Attribute
+'getName'     Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '.'           Punctuation
-'equalsIgnoreCase' Name.Attribute
+'equalsIgnoreCase' Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'integra'     Literal.String
@@ -201,7 +201,7 @@
 '('           Punctuation
 'name'        Name
 '.'           Punctuation
-'equalsIgnoreCase' Name.Attribute
+'equalsIgnoreCase' Name.Function.Call
 '('           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String

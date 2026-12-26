@@ -1,0 +1,40 @@
+---input---
+class Example {
+    def run(x) { x.matches(/abc/); x.value }
+}
+
+---tokens---
+'class'       Keyword.Declaration
+' '           Text.Whitespace
+'Example'     Name.Class
+' '           Text.Whitespace
+'{'           Operator
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'def'         Keyword.Type
+' '           Text.Whitespace
+'run'         Name
+'('           Operator
+'x'           Name
+')'           Operator
+' '           Text.Whitespace
+'{'           Operator
+' '           Text.Whitespace
+'x'           Name
+'.'           Operator
+'matches'     Name.Function.Call
+'('           Operator
+'/abc/'       Literal.String
+')'           Operator
+';'           Operator
+' '           Text.Whitespace
+'x'           Name
+'.'           Operator
+'value'       Name.Attribute
+' '           Text.Whitespace
+'}'           Operator
+'\n'          Text.Whitespace
+
+'}'           Operator
+'\n'          Text.Whitespace

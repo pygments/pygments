@@ -55,7 +55,7 @@ class PyPyLogLexer(RegexLexer):
 
     tokens = {
         "root": [
-            (r"\[\w+\] \{jit-log-.*?$", Keyword, "jit-log"),
+            (r"\[\w+\] \{jit-log-[^\n]*$", Keyword, "jit-log"),
             (r"\[\w+\] \{jit-backend-counts$", Keyword, "jit-backend-counts"),
             include("extra-stuff"),
         ],
@@ -68,12 +68,12 @@ class PyPyLogLexer(RegexLexer):
             (r"(\()(\w+(?:\.\w+)?)(\))",
              bygroups(Punctuation, Name.Builtin, Punctuation)),
             (r"[\[\]=,()]", Punctuation),
-            (r"(\d+\.\d+|inf|-inf)", Number.Float),
+            (r"\d+\.\d+|inf|-inf", Number.Float),
             (r"-?\d+", Number.Integer),
             (r"'.*'", String),
-            (r"(None|descr|ConstClass|ConstPtr|TargetToken)", Name),
+            (r"None|descr|ConstClass|ConstPtr|TargetToken", Name),
             (r"<.*?>+", Name.Builtin),
-            (r"(label|debug_merge_point|jump|finish)", Name.Class),
+            (r"label|debug_merge_point|jump|finish", Name.Class),
             (words(('int_add_ovf', 'int_add', 'int_sub_ovf', 'int_sub',
                     'int_mul_ovf', 'int_mul', 'int_floordiv',
                     'int_mod', 'int_lshift', 'int_rshift',
@@ -120,6 +120,6 @@ class PyPyLogLexer(RegexLexer):
         ],
         "extra-stuff": [
             (r"\s+", Whitespace),
-            (r"#.*?$", Comment),
+            (r"#[^\n]*$", Comment),
         ],
     }

@@ -18,7 +18,7 @@ from pygments import highlight
 from pygments.cmdline import main
 from pygments.formatters import LatexFormatter
 from pygments.formatters.latex import LatexEmbeddedLexer
-from pygments.lexers import JavaLexer, PythonLexer, PythonConsoleLexer
+from pygments.lexers import CppLexer, JavaLexer, PythonLexer, PythonConsoleLexer
 from pygments.token import Token
 
 TESTDIR = path.dirname(path.abspath(__file__))
@@ -191,6 +191,35 @@ def test_embedded_lexer_inherits_options():
 
     # An option passed explicitly to the wrapper still takes precedence.
     assert LatexEmbeddedLexer('|', '|', inner, stripnl=True).stripnl is True
+
+
+def test_texcomments_escapes_preprocessor_tokens():
+    out = highlight('#include <type_traits>\n', CppLexer(),
+                    LatexFormatter(texcomments=True))
+    assert r'\PYZlt{}type\PYZus{}traits\PYZgt{}' in out
+
+
+def test_texcomments_escapes_shebang():
+    out = highlight('#!/usr/bin/env python_3\n', PythonLexer(),
+                    LatexFormatter(texcomments=True))
+    assert r'python\PYZus{}3' in out
+
+
+def test_texcomments_keeps_comments_verbatim():
+    out = highlight('// a_b\n', CppLexer(), LatexFormatter(texcomments=True))
+    assert 'a_b' in out
+
+
+@pytest.mark.parametrize('options, src, expected', [
+    # math and escaped text in preprocessor directives are as in comments
+    ({'mathescape': True}, '#define F $x^2$ a_b\n', r'F $x^2$ a\PYZus{}b'),
+    ({'escapeinside': '||'}, '#define F |\\alpha| a_b\n', r'F \alpha a\PYZus{}b'),
+    ({'texcomments': True, 'mathescape': True}, '#define F $x^2$ a_b\n',
+     r'F $x^2$ a\PYZus{}b'),
+])
+def test_preprocessor_escapes_like_comments(options, src, expected):
+    out = highlight(src, CppLexer(), LatexFormatter(**options))
+    assert expected in out
 
 
 def test_docclassoptions(tmp_path):

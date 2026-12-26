@@ -40,7 +40,7 @@
 'Build-Depends' Keyword
 ':'           Punctuation
 ' '           Text.Whitespace
-'debhelper-compat' Name.Function
+'debhelper-compat' Name.Entity
 ' '           Text
 '('           Punctuation
 '='           Operator
@@ -49,31 +49,31 @@
 ')'           Punctuation
 ','           Text
 '\n '         Text.Whitespace
-'dh-python'   Name.Function
+'dh-python'   Name.Entity
 ','           Text
 '\n '         Text.Whitespace
-'otherbuilddependancies' Name.Function
+'otherbuilddependancies' Name.Entity
 '\n'          Text.Whitespace
 
 'Build-Depends-Indep' Keyword
 ':'           Punctuation
 '\n '         Text.Whitespace
-'p1'          Name.Function
+'p1'          Name.Entity
 ' '           Text
 '|'           Operator
 ' '           Text
-'p2'          Name.Function
+'p2'          Name.Entity
 ','           Text
 '\n'          Text.Whitespace
 
 'Build-Depends-Arch' Keyword
 ':'           Punctuation
 '\n '         Text.Whitespace
-'p1'          Name.Function
+'p1'          Name.Entity
 ' '           Text
 '|'           Operator
 ' '           Text
-'p2'          Name.Function
+'p2'          Name.Entity
 '\n'          Text.Whitespace
 
 'Rules-Requires-Root' Keyword
@@ -123,20 +123,20 @@
 'Pre-Depends' Keyword
 ':'           Punctuation
 '\n '         Text.Whitespace
-'p1'          Name.Function
+'p1'          Name.Entity
 ' '           Text
 '|'           Operator
 ' '           Text
-'p2'          Name.Function
+'p2'          Name.Entity
 '\n'          Text.Whitespace
 
 'Depends'     Keyword
 ':'           Punctuation
 '\n '         Text.Whitespace
-'python3-bar' Name.Function
+'python3-bar' Name.Entity
 ','           Text
 '\n '         Text.Whitespace
-'p1'          Name.Function
+'p1'          Name.Entity
 ' '           Text
 '['           Punctuation
 'amd64'       Name.Entity
@@ -144,7 +144,7 @@
 ' '           Text
 '|'           Operator
 ' '           Text
-'p2'          Name.Function
+'p2'          Name.Entity
 ' '           Text
 '['           Punctuation
 '!'           Operator
@@ -152,7 +152,7 @@
 ']'           Punctuation
 ','           Text
 '\n '         Text.Whitespace
-'otherdependancies' Name.Function
+'otherdependancies' Name.Entity
 ','           Text
 '\n '         Text.Whitespace
 '$'           Operator
@@ -166,52 +166,52 @@
 'Provides'    Keyword
 ':'           Punctuation
 ' '           Text.Whitespace
-'x-terminal-emulator' Name.Function
+'x-terminal-emulator' Name.Entity
 '\n'          Text.Whitespace
 
 'Recommends'  Keyword
 ':'           Punctuation
 '\n '         Text.Whitespace
-'p1'          Name.Function
+'p1'          Name.Entity
 ' '           Text
 '|'           Operator
 ' '           Text
-'p2'          Name.Function
+'p2'          Name.Entity
 ','           Text
 '\n '         Text.Whitespace
-'other-recommends' Name.Function
+'other-recommends' Name.Entity
 '\n'          Text.Whitespace
 
 'Suggests'    Keyword
 ':'           Punctuation
 '\n '         Text.Whitespace
-'p1'          Name.Function
+'p1'          Name.Entity
 ' '           Text
 '|'           Operator
 ' '           Text
-'p2'          Name.Function
+'p2'          Name.Entity
 '\n'          Text.Whitespace
 
 'Enhances'    Keyword
 ':'           Punctuation
 '\n '         Text.Whitespace
-'p1'          Name.Function
+'p1'          Name.Entity
 ' '           Text
 '|'           Operator
 ' '           Text
-'p2'          Name.Function
+'p2'          Name.Entity
 '\n'          Text.Whitespace
 
 'Conflicts'   Keyword
 ':'           Punctuation
 ' '           Text.Whitespace
-'p1'          Name.Function
+'p1'          Name.Entity
 ','           Text
 '\n '         Text.Whitespace
-'p2'          Name.Function
+'p2'          Name.Entity
 ','           Text
 '\n '         Text.Whitespace
-'p3'          Name.Function
+'p3'          Name.Entity
 ','           Text
 '\n'          Text.Whitespace
 

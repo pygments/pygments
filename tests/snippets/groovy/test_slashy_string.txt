@@ -1,0 +1,65 @@
+---input---
+def str1 = /String one/
+int num = 30 / 3
+num /= 10
+def str2 = /String two/
+println /slashy/
+foo(); /abc\/d/.matches(x)
+
+---tokens---
+'def'         Keyword.Type
+' '           Text.Whitespace
+'str1'        Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'/String one/' Literal.String
+'\n'          Text.Whitespace
+
+'int'         Keyword.Type
+' '           Text.Whitespace
+'num'         Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'30'          Literal.Number.Integer
+' '           Text.Whitespace
+'/'           Operator
+' '           Text.Whitespace
+'3'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'num'         Name
+' '           Text.Whitespace
+'/'           Operator
+'='           Operator
+' '           Text.Whitespace
+'10'          Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'def'         Keyword.Type
+' '           Text.Whitespace
+'str2'        Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'/String two/' Literal.String
+'\n'          Text.Whitespace
+
+'println'     Name
+' '           Text.Whitespace
+'/slashy/'    Literal.String
+'\n'          Text.Whitespace
+
+'foo'         Name
+'('           Operator
+')'           Operator
+';'           Operator
+' '           Text.Whitespace
+'/abc\\/d/'   Literal.String
+'.'           Operator
+'matches'     Name.Function.Call
+'('           Operator
+'x'           Name
+')'           Operator
+'\n'          Text.Whitespace

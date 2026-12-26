@@ -26,6 +26,17 @@ class GoLexer(RegexLexer):
     mimetypes = ['text/x-gosrc']
     version_added = '1.2'
 
+    # A hexadecimal float requires a binary exponent, even with a radix point.
+    _hex_digits = r'[0-9a-fA-F](?:_?[0-9a-fA-F])*'
+    _digits = r'[0-9](?:_?[0-9])*'
+    _hex_float = (rf'0[xX](?:_?{_hex_digits}(?:\.(?:{_hex_digits})?)?|\.{_hex_digits})'
+                  rf'[pP][+-]?{_digits}')
+    _exponent = rf'[eE][+-]?{_digits}'
+    _dec_float = (rf'(?:{_digits}(?:\.(?:{_digits})?(?:{_exponent})?|{_exponent})|'
+                  rf'\.{_digits}(?:{_exponent})?)')
+    _int_lit = (rf'(?:0[bB]_?[01](?:_?[01])*|0[oO]_?[0-7](?:_?[0-7])*|'
+                rf'0[xX]_?{_hex_digits}|{_digits})')
+
     tokens = {
         'root': [
             (r'\n', Whitespace),
@@ -55,14 +66,10 @@ class GoLexer(RegexLexer):
                 'string', 'bool', 'error', 'uintptr', 'any', 'comparable'), suffix=r'\b'),
              Keyword.Type),
             # imaginary_lit
-            (r'\d+i', Number),
-            (r'\d+\.\d*([Ee][-+]\d+)?i', Number),
-            (r'\.\d+([Ee][-+]\d+)?i', Number),
-            (r'\d+[Ee][-+]\d+i', Number),
+            (rf'(?:{_hex_float}|{_dec_float}|{_int_lit})i', Number),
             # float_lit
-            (r'\d+(\.\d+[eE][+\-]?\d+|'
-             r'\.\d*|[eE][+\-]?\d+)', Number.Float),
-            (r'\.\d+([eE][+\-]?\d+)?', Number.Float),
+            (_hex_float, Number.Float),
+            (_dec_float, Number.Float),
             # int_lit
             # -- binary_lit
             (r'0[bB](_?[01])+', Number.Bin),
@@ -71,7 +78,7 @@ class GoLexer(RegexLexer):
             # -- hex_lit
             (r'0[xX](_?[0-9a-fA-F])+', Number.Hex),
             # -- decimal_lit
-            (r'(0|[1-9](_?[0-9])*)', Number.Integer),
+            (r'0|[1-9](_?[0-9])*', Number.Integer),
             # char_lit
             (r"""'(\\['"\\abfnrtv]|\\x[0-9a-fA-F]{2}|\\[0-7]{1,3}"""
              r"""|\\u[0-9a-fA-F]{4}|\\U[0-9a-fA-F]{8}|[^\\])'""",
@@ -84,7 +91,7 @@ class GoLexer(RegexLexer):
             # Tokens
             (r'(<<=|>>=|<<|>>|<=|>=|&\^=|&\^|\+=|-=|\*=|/=|%=|&=|\|=|\^=|&&|\|\|'
              r'|<-|\+\+|--|==|!=|:=|[+\-*/%&!=<>|^])', Operator),
-            (r'(\.\.\.|[()\[\]{}.,;:~])', Punctuation),
+            (r'\.\.\.|[()\[\]{}.,;:~]', Punctuation),
             # identifier
             (r'[^\W\d]\w*', Name.Other),
         ]

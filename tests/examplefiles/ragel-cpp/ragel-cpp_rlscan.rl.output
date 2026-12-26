@@ -7,25 +7,25 @@
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<iostream>'  Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<stdlib.h>'  Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<stdio.h>'   Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<string.h>'  Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -1793,10 +1793,10 @@
 '\n'          Text.Whitespace
 
 '\t'          Text.Whitespace
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
-'ios'         Name
+'ios'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'sync_with_stdio' Name
@@ -2005,7 +2005,7 @@
 
 '#'           Comment.Preproc
 'define BUFSIZE 2048' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -2020,10 +2020,10 @@
 '\n'          Text.Whitespace
 
 '\t'          Text.Whitespace
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
-'ios'         Name
+'ios'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'sync_with_stdio' Name

@@ -33,7 +33,7 @@ endclass : Free
 ' '           Text.Whitespace
 ':'           Punctuation
 ' '           Text.Whitespace
-'Bar'         Name.Class
+'Bar'         Name.Class.Ref
 '\n\n'        Text.Whitespace
 
 'class'       Keyword.Declaration
@@ -42,7 +42,7 @@ endclass : Free
 ' '           Text.Whitespace
 'extends'     Keyword.Declaration
 ' '           Text.Whitespace
-'Buz'         Name.Class
+'Buz'         Name.Class.Ref
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -50,7 +50,7 @@ endclass : Free
 ' '           Text.Whitespace
 ':'           Punctuation
 ' '           Text.Whitespace
-'Fiz'         Name.Class
+'Fiz'         Name.Class.Ref
 '\n\n'        Text.Whitespace
 
 'class'       Keyword.Declaration
@@ -72,7 +72,7 @@ endclass : Free
 ' '           Text.Whitespace
 'extends'     Keyword.Declaration
 ' '           Text.Whitespace
-'Beer'        Name.Class
+'Beer'        Name.Class.Ref
 ' '           Text.Whitespace
 '#'           Punctuation
 '('           Punctuation
@@ -85,5 +85,5 @@ endclass : Free
 ' '           Text.Whitespace
 ':'           Punctuation
 ' '           Text.Whitespace
-'Free'        Name.Class
+'Free'        Name.Class.Ref
 '\n'          Text.Whitespace

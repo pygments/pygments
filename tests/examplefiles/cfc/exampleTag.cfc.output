@@ -118,7 +118,7 @@
 '<'           Operator
 'cfif'        Name.Variable
 ' '           Text
-'structKeyExists' Name.Function
+'structKeyExists' Name.Function.Call
 '('           Punctuation
 'arguments'   Name.Constant
 ','           Punctuation
@@ -132,7 +132,7 @@
 '<'           Operator
 'cfset'       Name.Variable
 ' '           Text
-'writeoutput' Name.Function
+'writeoutput' Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'Argument exists' Literal.String.Double

@@ -87,10 +87,10 @@ def objective(baselexer):
             'oc_classname': [
                 # interface definition that inherits
                 (r'([a-zA-Z$_][\w$]*)(\s*:\s*)([a-zA-Z$_][\w$]*)?(\s*)(\{)',
-                 bygroups(Name.Class, Text, Name.Class, Text, Punctuation),
+                 bygroups(Name.Class, Text, Name.Class.Ref, Text, Punctuation),
                  ('#pop', 'oc_ivars')),
                 (r'([a-zA-Z$_][\w$]*)(\s*:\s*)([a-zA-Z$_][\w$]*)?',
-                 bygroups(Name.Class, Text, Name.Class), '#pop'),
+                 bygroups(Name.Class, Text, Name.Class.Ref), '#pop'),
                 # interface definition for a category
                 (r'([a-zA-Z$_][\w$]*)(\s*)(\([a-zA-Z$_][\w$]*\))(\s*)(\{)',
                  bygroups(Name.Class, Text, Name.Label, Text, Punctuation),
@@ -181,7 +181,7 @@ def objective(baselexer):
 
             for index, token, value in \
                     baselexer.get_tokens_unprocessed(self, text, stack):
-                if token is Name or token is Name.Class:
+                if token in (Name, Name.Class, Name.Class.Ref):
                     if value in COCOA_INTERFACES or value in COCOA_PROTOCOLS \
                        or value in COCOA_PRIMITIVES:
                         token = Name.Builtin.Pseudo
@@ -249,13 +249,13 @@ class LogosLexer(ObjectiveCppLexer):
             (',', Punctuation, ('logos_init_directive', '#pop')),
             (r'([a-zA-Z$_][\w$]*)(\s*)(=)(\s*)([^);]*)',
              bygroups(Name.Class, Text, Punctuation, Text, Text)),
-            (r'([a-zA-Z$_][\w$]*)', Name.Class),
+            (r'[a-zA-Z$_][\w$]*', Name.Class),
             (r'\)', Punctuation, '#pop'),
         ],
         'logos_classname': [
             (r'([a-zA-Z$_][\w$]*)(\s*:\s*)([a-zA-Z$_][\w$]*)?',
              bygroups(Name.Class, Text, Name.Class), '#pop'),
-            (r'([a-zA-Z$_][\w$]*)', Name.Class, '#pop')
+            (r'[a-zA-Z$_][\w$]*', Name.Class, '#pop')
         ],
         'root': [
             (r'(%subclass)(\s+)', bygroups(Keyword, Text),
@@ -281,6 +281,38 @@ class LogosLexer(ObjectiveCppLexer):
         return 0
 
 
+def _swift_regex_literals(max_hashes=3):
+    """
+    Return the rules and the states for regex literals with extended
+    delimiters, such as ``#/.../#``.
+
+    The closing delimiter has as many ``#`` as the opening one.  A state cannot
+    know that count, so each count has states of its own, and a literal is
+    lexed in one pass even if its closing delimiter is missing.
+    """
+    rules, states = [], {}
+    for n in range(max_hashes, 0, -1):
+        hashes = '#' * n
+        rules += [
+            # in the multi-line form, the opening delimiter ends its line
+            (rf'(?<!#){hashes}/(?=[ \t]*\n)', String.Regex, f'regex-multi-{n}'),
+            (rf'(?<!#){hashes}/', String.Regex, f'regex-line-{n}'),
+        ]
+        states[f'regex-multi-{n}'] = [
+            (rf'^[ \t]*/{hashes}', String.Regex, '#pop'),
+            (r'[^\n]+|\n', String.Regex),
+        ]
+        states[f'regex-line-{n}'] = [
+            (f'/{hashes}', String.Regex, '#pop'),
+            (r'[^/\n]+|/', String.Regex),
+            default('#pop'),
+        ]
+    return rules, states
+
+
+_REGEX_LITERAL_RULES, _REGEX_LITERAL_STATES = _swift_regex_literals()
+
+
 class SwiftLexer(RegexLexer):
     """
     For Swift source.
@@ -300,6 +332,14 @@ class SwiftLexer(RegexLexer):
             (r'//', Comment.Single, 'comment-single'),
             (r'/\*', Comment.Multiline, 'comment-multi'),
             (r'#(if|elseif|else|endif|available)\b', Comment.Preproc, 'preproc'),
+
+            # Argument labels, which may be any keyword except `inout`, `var`
+            # and `let`: `f(for: x)`, `func f(in x: Int)`. Literals are left
+            # alone for dictionary keys such as `[true: 1, false: 0]`.
+            (r'([(,])(\s*)(?!(?:inout|var|let|true|false|nil)\b)'
+             r'([a-zA-Z]\w*|_\w+)'
+             r'(?=\s*:|\s+[a-zA-Z_]\w*\s*:)',
+             bygroups(Punctuation, Whitespace, Name)),
 
             # Keywords
             include('keywords'),
@@ -405,9 +445,16 @@ class SwiftLexer(RegexLexer):
             # String Literal
             (r'"""', String, 'string-multi'),
             (r'"', String, 'string'),
+            # Raw String Literal with extended delimiters, e.g. #"..."#
+            (r'(?s)(?<!#)(##+)""".*?"""\1', String),
+            (r'(?<!#)(##+)"[^\n]*?"\1', String),
+            (r'#"""', String, 'raw-string-multi'),
+            (r'#"', String, 'raw-string'),
+            # Regex Literal with extended delimiters, e.g. #/.../#
+            *_REGEX_LITERAL_RULES,
 
             # Operators and Punctuation
-            (r'[(){}\[\].,:;=@#`?]|->|[<&?](?=\w)|(?<=\w)[>!?]', Punctuation),
+            (r'[(){}\[\].,:;=@#`?\\]|->|[<&?](?=\w)|(?<=\w)[>!?]', Punctuation),
             (r'[/=\-+!*%<>&|^?~]+', Operator),
 
             # Identifier
@@ -442,7 +489,9 @@ class SwiftLexer(RegexLexer):
             (r'(class)(\s+)(var)(\s+)([a-zA-Z_]\w*)',
              bygroups(Keyword.Declaration, Whitespace, Keyword.Declaration,
                       Whitespace, Name.Variable)),
-            (r'(class|enum|extension|struct|protocol)(\s+)([a-zA-Z_]\w*)',
+            (r'(extension)(\s+)([a-zA-Z_]\w*)',
+             bygroups(Keyword.Declaration, Whitespace, Name.Class.Ref)),
+            (r'(class|enum|struct|protocol)(\s+)([a-zA-Z_]\w*)',
              bygroups(Keyword.Declaration, Whitespace, Name.Class)),
             (r'(func)(\s+)([a-zA-Z_]\w*)',
              bygroups(Keyword.Declaration, Whitespace, Name.Function)),
@@ -474,7 +523,7 @@ class SwiftLexer(RegexLexer):
         ],
         'module': [
             (r'\n', Whitespace, '#pop'),
-            (r'[a-zA-Z_]\w*', Name.Class),
+            (r'[a-zA-Z_]\w*', Name.Namespace),
             include('root')
         ],
         'preproc': [
@@ -498,11 +547,26 @@ class SwiftLexer(RegexLexer):
             (r'[^\\"]+', String),
             (r'\\', String)
         ],
+        'raw-string': [
+            (r'"#', String, '#pop'),
+            include('raw-string-common'),
+        ],
+        'raw-string-multi': [
+            (r'"""#', String, '#pop'),
+            include('raw-string-common'),
+        ],
+        'raw-string-common': [
+            (r'\\#\(', String.Interpol, 'string-intp'),
+            (r"""\\#(?:[0\\tnr"']|u\{[0-9a-fA-F]{1,8}\})""", String.Escape),
+            (r'[^\\"]+', String),
+            (r'[\\"]', String)
+        ],
         'string-intp': [
             (r'\(', String.Interpol, '#push'),
             (r'\)', String.Interpol, '#pop'),
             include('root')
-        ]
+        ],
+        **_REGEX_LITERAL_STATES,
     }
 
     def get_tokens_unprocessed(self, text):
@@ -511,7 +575,7 @@ class SwiftLexer(RegexLexer):
 
         for index, token, value in \
                 RegexLexer.get_tokens_unprocessed(self, text):
-            if token is Name or token is Name.Class:
+            if token in (Name, Name.Class, Name.Class.Ref):
                 if value in COCOA_INTERFACES or value in COCOA_PROTOCOLS \
                    or value in COCOA_PRIMITIVES:
                     token = Name.Builtin.Pseudo

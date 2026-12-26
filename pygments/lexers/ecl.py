@@ -38,7 +38,7 @@ class ECLLexer(RegexLexer):
         ],
         'whitespace': [
             (r'\s+', Whitespace),
-            (r'\/\/.*', Comment.Single),
+            (r'//.*', Comment.Single),
             (r'/(\\\n)?\*[\s\S]*?\*(\\\n)?/', Comment.Multiline),
         ],
         'statements': [
@@ -120,7 +120,7 @@ class ECLLexer(RegexLexer):
                 'TOUNICODE', 'TRANSFER', 'TRIM', 'TRUNCATE', 'TYPEOF', 'UNGROUP',
                 'UNICODEORDER', 'VARIANCE', 'WHICH', 'WORKUNIT', 'XMLDECODE',
                 'XMLENCODE', 'XMLTEXT', 'XMLUNICODE'), suffix=r'\b'),
-             Name.Function),
+             Name.Builtin),
         ],
         'string': [
             (r'"', String, '#pop'),

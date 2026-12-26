@@ -42,10 +42,10 @@ class HtmlLexer(RegexLexer):
     tokens = {
         'root': [
             ('[^<&]+', Text),
-            (r'&\S*?;', Name.Entity),
+            (r'&[^\s&;]*;', Name.Entity),
             # An unclosed construct extends to the end of the text, so the
             # search for its end is not repeated for each following opener.
-            (r'\<\!\[CDATA\[.*?(?:\]\]\>|\Z)', Comment.Preproc),
+            (r'<!\[CDATA\[.*?(?:\]\]>|\Z)', Comment.Preproc),
             (r'<!--.*?(?:-->|\Z)', Comment.Multiline),
             (r'<\?.*?(?:\?>|\Z)', Comment.Preproc),
             (r'<![^>]*(?:>|\Z)', Comment.Preproc),
@@ -57,11 +57,15 @@ class HtmlLexer(RegexLexer):
              ('style-content', 'tag')),
             # note: this allows tag names not used in HTML like <x:with-dash>,
             # this is to support yet-unknown template engines and the like
-            (r'(<)(\s*)([\w:.-]+)',
-             bygroups(Punctuation, Text, Name.Tag), 'tag'),
+            (r'(<)([a-z][\w:.-]*)',
+             bygroups(Punctuation, Name.Tag), 'tag'),
             (r'(<)(\s*)(/)(\s*)([\w:.-]+)(\s*)(>)',
              bygroups(Punctuation, Text, Punctuation, Text, Name.Tag, Text,
                       Punctuation)),
+            # a '<' that opens nothing is text, not an error
+            (r'<(?![!?/])', Text),
+            # and so is an '&' that starts no character reference
+            (r'&', Text),
         ],
         'tag': [
             (r'\s+', Text),
@@ -214,10 +218,10 @@ class XmlLexer(RegexLexer):
         'root': [
             (r'[^<&\s]+', Text),
             (r'[^<&\S]+', Whitespace),
-            (r'&\S*?;', Name.Entity),
+            (r'&[^\s&;]*;', Name.Entity),
             # An unclosed construct extends to the end of the text, so the
             # search for its end is not repeated for each following opener.
-            (r'\<\!\[CDATA\[.*?(?:\]\]\>|\Z)', Comment.Preproc),
+            (r'<!\[CDATA\[.*?(?:\]\]>|\Z)', Comment.Preproc),
             (r'<!--.*?(?:-->|\Z)', Comment.Multiline),
             (r'<\?.*?(?:\?>|\Z)', Comment.Preproc),
             (r'<![^>]*(?:>|\Z)', Comment.Preproc),
@@ -307,8 +311,8 @@ class HamlLexer(ExtendedRegexLexer):
         ],
 
         'css': [
-            (r'\.[\w:-]+', Name.Class, 'tag'),
-            (r'\#[\w:-]+', Name.Function, 'tag'),
+            (r'\.[\w:-]+', Name.Class.Ref, 'tag'),
+            (r'#[\w:-]+', Name.Attribute, 'tag'),
         ],
 
         'eval-or-plain': [
@@ -416,8 +420,8 @@ class ScamlLexer(ExtendedRegexLexer):
         ],
 
         'css': [
-            (r'\.[\w:-]+', Name.Class, 'tag'),
-            (r'\#[\w:-]+', Name.Function, 'tag'),
+            (r'\.[\w:-]+', Name.Class.Ref, 'tag'),
+            (r'#[\w:-]+', Name.Attribute, 'tag'),
         ],
 
         'eval-or-plain': [
@@ -526,8 +530,8 @@ class PugLexer(ExtendedRegexLexer):
         ],
 
         'css': [
-            (r'\.[\w:-]+', Name.Class, 'tag'),
-            (r'\#[\w:-]+', Name.Function, 'tag'),
+            (r'\.[\w:-]+', Name.Class.Ref, 'tag'),
+            (r'#[\w:-]+', Name.Attribute, 'tag'),
         ],
 
         'eval-or-plain': [

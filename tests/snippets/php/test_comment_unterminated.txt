@@ -1,0 +1,12 @@
+---input---
+<?php
+$a=/* one
+$b = 2; // two ?>
+
+---tokens---
+'<?php'       Comment.Preproc
+'\n'          Text
+
+'$a'          Name.Variable
+'='           Operator
+'/* one\n$b = 2; // two ?>\n' Comment.Multiline

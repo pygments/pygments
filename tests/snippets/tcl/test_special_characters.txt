@@ -1,0 +1,142 @@
+---input---
+# a comment
+upvar #0 $token state
+set id http#[incr n]
+if {$a} {	;# start
+    bind $c <Up> {;}
+}
+set quote '
+split $s '
+puts a ;# end
+set_property verilog_define {VAR_NAME=1} [current_fileset]
+set a=b
+set nested {outer {inner=value}}
+expr true==false
+expr true>=false
+
+---tokens---
+'#'           Comment
+' a comment\n' Comment
+
+'upvar'       Keyword
+' '           Text.Whitespace
+'#0'          Text
+' '           Text.Whitespace
+'$token'      Name.Variable
+' '           Text.Whitespace
+'state'       Text
+'\n'          Text
+
+'set'         Keyword
+' '           Text.Whitespace
+'id'          Text
+' '           Text.Whitespace
+'http#'       Text
+'['           Keyword
+'incr'        Name.Builtin
+' '           Text.Whitespace
+'n'           Text
+']'           Keyword
+'\n'          Text
+
+'if'          Keyword
+' '           Text.Whitespace
+'{'           Keyword
+'$a'          Name.Variable
+'}'           Keyword
+' '           Text.Whitespace
+'{'           Keyword
+'\t'          Text.Whitespace
+';'           Keyword
+'#'           Comment
+' start\n'    Comment
+
+'    '        Text.Whitespace
+'bind'        Name.Variable
+' '           Text.Whitespace
+'$c'          Name.Variable
+' '           Text.Whitespace
+'<'           Operator
+'Up'          Text
+'>'           Operator
+' '           Text.Whitespace
+'{'           Keyword
+';'           Keyword
+'}'           Keyword
+'\n'          Text
+
+'}'           Keyword
+'\n'          Text
+
+'set'         Keyword
+' '           Text.Whitespace
+'quote'       Text
+' '           Text.Whitespace
+"'"           Text
+'\n'          Text
+
+'split'       Name.Builtin
+' '           Text.Whitespace
+'$s'          Name.Variable
+' '           Text.Whitespace
+"'"           Text
+'\n'          Text
+
+'puts'        Name.Builtin
+' '           Text.Whitespace
+'a'           Text
+' '           Text.Whitespace
+';'           Keyword
+'#'           Comment
+' end\n'      Comment
+
+'set_property' Name.Variable
+' '           Text.Whitespace
+'verilog_define' Text
+' '           Text.Whitespace
+'{'           Keyword
+'VAR_NAME'    Name.Variable
+'='           Text
+'1'           Literal.Number.Integer
+'}'           Keyword
+' '           Text.Whitespace
+'['           Keyword
+'current_fileset' Name.Variable
+']'           Keyword
+'\n'          Text
+
+'set'         Keyword
+' '           Text.Whitespace
+'a'           Text
+'='           Text
+'b'           Text
+'\n'          Text
+
+'set'         Keyword
+' '           Text.Whitespace
+'nested'      Text
+' '           Text.Whitespace
+'{'           Keyword
+'outer'       Name.Variable
+' '           Text.Whitespace
+'{'           Keyword
+'inner'       Name.Variable
+'='           Text
+'value'       Text
+'}'           Keyword
+'}'           Keyword
+'\n'          Text
+
+'expr'        Keyword
+' '           Text.Whitespace
+'true'        Text
+'=='          Operator
+'false'       Text
+'\n'          Text
+
+'expr'        Keyword
+' '           Text.Whitespace
+'true'        Text
+'>='          Operator
+'false'       Text
+'\n'          Text

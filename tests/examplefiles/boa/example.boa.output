@@ -7,7 +7,7 @@
 'p'           Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'Project'     Name.Classes
+'Project'     Name.Builtin
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
@@ -50,7 +50,7 @@
 'n'           Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'CodeRepository' Name.Classes
+'CodeRepository' Name.Builtin
 ' '           Text.Whitespace
 '->'          Operator
 ' '           Text.Whitespace
@@ -60,7 +60,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'getsnapshot(' Name.Function
+'getsnapshot(' Name.Builtin
 'n'           Name.Variable
 ')'           Punctuation
 ';'           Punctuation
@@ -74,7 +74,7 @@
 'int'         Keyword.Type
 ';'           Punctuation
 ' '           Text.Whitespace
-'def('        Name.Function
+'def('        Name.Builtin
 'snapshot'    Name.Variable
 '['           Punctuation
 'i'           Name.Variable
@@ -101,7 +101,7 @@
 'node'        Name.Variable
 ':'           Operator
 ' '           Text.Whitespace
-'Declaration' Name.Classes
+'Declaration' Name.Builtin
 ' '           Text.Whitespace
 '->'          Operator
 '\n\t\t'      Text.Whitespace
@@ -115,7 +115,7 @@
 '='           Operator
 '='           Operator
 ' '           Text.Whitespace
-'TypeKind'    Name.Classes
+'TypeKind'    Name.Builtin
 '.'           Punctuation
 'CLASS'       Name.Variable
 ')'           Punctuation

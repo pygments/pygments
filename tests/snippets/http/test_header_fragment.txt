@@ -1,0 +1,43 @@
+---input---
+Host: example.org
+Content-Type: application/json
+X-Folded: a
+  b
+
+{"a": 1}
+
+---tokens---
+'Host'        Name.Attribute
+''            Text
+':'           Operator
+' '           Text
+'example.org' Literal
+'\n'          Text
+
+'Content-Type' Name.Attribute
+''            Text
+':'           Operator
+' '           Text
+'application/json' Literal
+'\n'          Text
+
+'X-Folded'    Name.Attribute
+''            Text
+':'           Operator
+' '           Text
+'a'           Literal
+'\n'          Text
+
+'  '          Text
+'b'           Literal
+'\n'          Text
+
+'\n'          Text
+
+'{'           Punctuation
+'"a"'         Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'}'           Punctuation
+'\n'          Text.Whitespace

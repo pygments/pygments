@@ -171,7 +171,7 @@
 
 '\n'          Text.Whitespace
 
-'nodes_info'  Name.Function
+'nodes_info'  Name.Builtin
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -183,8 +183,8 @@
 ';'           Punctuation
 '\n'          Text.Whitespace
 
-'.'           Name.Function
-'id'          Name.Function
+'.'           Punctuation
+'id'          Name.Builtin
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -234,8 +234,8 @@
 '\n'          Text.Whitespace
 
 '.users'      Name.Attribute
-'.'           Name.Function
-'map'         Name.Function
+'.'           Punctuation
+'map'         Name.Builtin
 '('           Punctuation
 '|'           Operator
 'user'        Name.Variable
@@ -263,8 +263,8 @@
 'x'           Name.Variable
 '.y'          Name.Attribute
 '.z'          Name.Attribute
-'.'           Name.Function
-'filter'      Name.Function
+'.'           Punctuation
+'filter'      Name.Builtin
 '('           Punctuation
 '|'           Operator
 '|'           Operator

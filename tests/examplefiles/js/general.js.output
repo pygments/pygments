@@ -29,7 +29,7 @@
 ' '           Text.Whitespace
 'evens'       Name.Other
 '.'           Punctuation
-'map'         Name.Other
+'map'         Name.Function.Call
 '('           Punctuation
 'v'           Name.Other
 ' '           Text.Whitespace
@@ -46,7 +46,7 @@
 
 'nums'        Name.Other
 '.'           Punctuation
-'forEach'     Name.Other
+'forEach'     Name.Function.Call
 '('           Punctuation
 'v'           Name.Other
 ' '           Text.Whitespace
@@ -70,7 +70,7 @@
 '\n       '   Text.Whitespace
 'fives'       Name.Other
 '.'           Punctuation
-'push'        Name.Other
+'push'        Name.Function.Call
 '('           Punctuation
 'v'           Name.Other
 ')'           Punctuation
@@ -333,7 +333,7 @@
 ' '           Text.Whitespace
 'console'     Name.Other
 '.'           Punctuation
-'log'         Name.Other
+'log'         Name.Function.Call
 '('           Punctuation
 'codepoint'   Name.Other
 ')'           Punctuation
@@ -544,7 +544,7 @@
 
 'Intl'        Name.Builtin
 '.'           Punctuation
-'DateTimeFormat' Name.Other
+'DateTimeFormat' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation

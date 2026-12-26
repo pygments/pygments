@@ -48,6 +48,13 @@ To add a lexer, you have to perform the following steps:
 
      $ tox -e mapfiles
 
+After a change to the patterns of a lexer, the data that makes it start up
+faster has to be regenerated. The tests tell you when this is needed.
+
+.. code-block:: console
+
+   $ tox -e firstchars
+
 How to test your lexer
 ======================
 

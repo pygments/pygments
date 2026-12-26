@@ -27,7 +27,7 @@
 ' '           Text.Whitespace
 ':'           Operator
 ' '           Text.Whitespace
-'CPEnumerator' Name.Class
+'CPEnumerator' Name.Class.Ref
 '\n'          Text.Whitespace
 
 '{'           Punctuation
@@ -170,7 +170,7 @@
 ' '           Text.Whitespace
 ':'           Operator
 ' '           Text.Whitespace
-'CPObject'    Name.Class
+'CPObject'    Name.Class.Ref
 '\n'          Text.Whitespace
 
 '{'           Punctuation
@@ -196,7 +196,7 @@
 ' '           Text.Whitespace
 'new'         Keyword
 ' '           Text.Whitespace
-'objj_dictionary' Name.Function
+'objj_dictionary' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -580,7 +580,7 @@
 ' '           Text.Whitespace
 'objj_msgSend' Name
 '.'           Punctuation
-'apply'       Name.Function
+'apply'       Name.Function.Call
 '('           Punctuation
 'this'        Name.Builtin
 ','           Punctuation
@@ -1114,9 +1114,9 @@
 '\n        '  Text.Whitespace
 'values'      Name
 '.'           Punctuation
-'push'        Name.Function
+'push'        Name.Function.Call
 '('           Punctuation
-'dictionary_getValue' Name.Function
+'dictionary_getValue' Name.Function.Call
 '('           Punctuation
 'self'        Name.Builtin
 ','           Punctuation
@@ -1471,7 +1471,7 @@
 
 '{'           Punctuation
 '\n    '      Text.Whitespace
-'dictionary_removeValue' Name.Function
+'dictionary_removeValue' Name.Function.Call
 '('           Punctuation
 'self'        Name.Builtin
 ','           Punctuation
@@ -1519,7 +1519,7 @@
 '--'          Operator
 ')'           Punctuation
 '\n        '  Text.Whitespace
-'dictionary_removeValue' Name.Function
+'dictionary_removeValue' Name.Function.Call
 '('           Punctuation
 'self'        Name.Builtin
 ','           Punctuation
@@ -1561,7 +1561,7 @@
 
 '{'           Punctuation
 '\n    '      Text.Whitespace
-'dictionary_setValue' Name.Function
+'dictionary_setValue' Name.Function.Call
 '('           Punctuation
 'self'        Name.Builtin
 ','           Punctuation
@@ -1908,7 +1908,7 @@
 ' '           Text.Whitespace
 ':'           Operator
 ' '           Text.Whitespace
-'CPDictionary' Name.Class
+'CPDictionary' Name.Class.Ref
 '\n\n'        Text.Whitespace
 
 '@end'        Keyword

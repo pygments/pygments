@@ -4,17 +4,17 @@
 'import <Foundation' Comment.Preproc
 '/'           Comment.Preproc
 'Foundation.h>' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 ' import <AppKit' Comment.Preproc
 '/'           Comment.Preproc
 'AppKit.h>'   Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'import "stdio.h"' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 '\\'          Comment.Preproc
@@ -24,7 +24,7 @@
 '\n'          Comment.Preproc
 
 '  "stdlib.h"' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 ' '           Comment.Preproc
@@ -59,22 +59,22 @@
 '\n'          Comment.Preproc
 
 '  if 1'      Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define TEST_NUMBER 3' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
 '// Empty preprocessor\n' Comment.Single
 
 '#'           Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -116,7 +116,7 @@
 ' '           Text
 'EmptyClass3' Name.Class
 ' : '         Text
-'EmptyClass2' Name.Class
+'EmptyClass2' Name.Class.Ref
 '\n'          Text
 
 '{'           Punctuation
@@ -297,7 +297,7 @@
 
 '#'           Comment.Preproc
 'pragma mark MyMarker' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 

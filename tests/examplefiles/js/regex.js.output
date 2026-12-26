@@ -114,7 +114,7 @@
 '+'           Operator
 'Math'        Name.Builtin
 '.'           Punctuation
-'sqrt'        Name.Other
+'sqrt'        Name.Function.Call
 '('           Punctuation
 'sum'         Name.Other
 ')'           Punctuation
@@ -128,7 +128,7 @@
 ' '           Text.Whitespace
 'Math'        Name.Builtin
 '.'           Punctuation
-'round'       Name.Other
+'round'       Name.Function.Call
 '('           Punctuation
 '('           Punctuation
 'num'         Name.Other

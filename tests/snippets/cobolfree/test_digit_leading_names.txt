@@ -1,0 +1,31 @@
+---input---
+01 800-CURRENT-DATE PIC X(24).
+MOVE 800-CURRENT-DATE TO TARGET.
+MOVE 12 TO N.
+
+---tokens---
+'01 '         Literal.Number.Integer
+'800-CURRENT-DATE' Name.Variable
+' '           Text.Whitespace
+'PIC X(24)'   Keyword.Type
+'.'           Punctuation
+'\n'          Text.Whitespace
+
+'MOVE'        Keyword.Reserved
+' '           Text.Whitespace
+'800-CURRENT-DATE' Name.Variable
+' '           Text.Whitespace
+'TO'          Keyword.Pseudo
+' '           Text.Whitespace
+'TARGET'      Name.Variable
+'.'           Punctuation
+'\n'          Text.Whitespace
+
+'MOVE'        Keyword.Reserved
+' '           Text.Whitespace
+'12 '         Literal.Number.Integer
+'TO'          Keyword.Pseudo
+' '           Text.Whitespace
+'N'           Name.Variable
+'.'           Punctuation
+'\n'          Text.Whitespace

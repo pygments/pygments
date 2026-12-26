@@ -301,34 +301,33 @@ class LatexFormatter(Formatter):
         def rgbcolor(col):
             if col:
                 return ','.join(['%.2f' % (int(col[i] + col[i + 1], 16) / 255.0)
-                                 for i in (0, 2, 4)])
+                                 for i in (1, 3, 5)])
             else:
                 return '1,1,1'
 
-        for ttype, ndef in self.style:
+        for ttype, ndef in self.style.iter_styles():
             name = _get_ttype_name(ttype)
             cmndef = ''
-            if ndef['bold']:
+            if ndef.bold:
                 cmndef += r'\let\$$@bf=\textbf'
-            if ndef['italic']:
+            if ndef.italic:
                 cmndef += r'\let\$$@it=\textit'
-            if ndef['underline']:
+            if ndef.underline:
                 cmndef += r'\let\$$@ul=\underline'
-            if ndef['roman']:
+            if ndef.roman:
                 cmndef += r'\let\$$@ff=\textrm'
-            if ndef['sans']:
+            if ndef.sans:
                 cmndef += r'\let\$$@ff=\textsf'
-            if ndef['mono']:
+            if ndef.mono:
                 cmndef += r'\let\$$@ff=\textsf'
-            if ndef['color']:
-                cmndef += (r'\def\$$@tc##1{{\textcolor[rgb]{{{}}}{{##1}}}}'.format(rgbcolor(ndef['color'])))
-            if ndef['border']:
-                cmndef += (r'\def\$$@bc##1{{{{\setlength{{\fboxsep}}{{\string -\fboxrule}}'
-                           r'\fcolorbox[rgb]{{{}}}{{{}}}{{\strut ##1}}}}}}'.format(rgbcolor(ndef['border']),
-                            rgbcolor(ndef['bgcolor'])))
-            elif ndef['bgcolor']:
-                cmndef += (r'\def\$$@bc##1{{{{\setlength{{\fboxsep}}{{0pt}}'
-                           r'\colorbox[rgb]{{{}}}{{\strut ##1}}}}}}'.format(rgbcolor(ndef['bgcolor'])))
+            if ndef.color:
+                cmndef += (rf'\def\$$@tc##1{{\textcolor[rgb]{{{rgbcolor(ndef.color)}}}{{##1}}}}')
+            if ndef.border:
+                cmndef += (r'\def\$$@bc##1{{\setlength{\fboxsep}{\string -\fboxrule}'
+                           rf'\fcolorbox[rgb]{{{rgbcolor(ndef.border)}}}{{{rgbcolor(ndef.bgcolor)}}}{{\strut ##1}}}}}}')
+            elif ndef.bgcolor:
+                cmndef += (r'\def\$$@bc##1{{\setlength{\fboxsep}{0pt}'
+                           rf'\colorbox[rgb]{{{rgbcolor(ndef.bgcolor)}}}{{\strut ##1}}}}}}')
             if cmndef == '':
                 continue
             cmndef = cmndef.replace('$$', cp)
@@ -372,7 +371,14 @@ class LatexFormatter(Formatter):
 
         for ttype, value in tokensource:
             if ttype in Token.Comment:
-                if self.texcomments:
+                # The text of a comment is LaTeX code with texcomments, but
+                # that of a preprocessor directive, a file name or a shebang
+                # line is not.
+                if self.texcomments and not (
+                        ttype in Token.Comment.Preproc
+                        or ttype in Token.Comment.PreprocFile
+                        or ttype in Token.Comment.Hashbang):
+
                     # Try to guess comment starting lexeme and escape it ...
                     start = value[0:1]
                     for i in range(1, len(value)):

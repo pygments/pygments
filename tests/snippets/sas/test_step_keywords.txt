@@ -1,0 +1,123 @@
+---input---
+data demo;
+a=1;run;
+  quit;
+proc print;
+PROC	PRINT;
+a=1;proc sort data=a; run;
+metadata;
+runner;
+quitter;
+procedure;
+"data;"
+'run;'
+/* quit; */
+* proc print;
+
+---tokens---
+'data'        Keyword.Reserved
+' '           Text
+'d'           Text
+'e'           Text
+'m'           Text
+'o'           Text
+';'           Text
+'\n'          Text.Whitespace
+
+'a'           Text
+'='           Text
+'1'           Literal.Number
+';'           Text
+'run'         Keyword.Reserved
+';'           Text
+'\n'          Text.Whitespace
+
+' '           Text
+' '           Text
+'quit'        Keyword.Reserved
+';'           Text
+'\n'          Text.Whitespace
+
+'proc print'  Keyword.Reserved
+';'           Text
+'\n'          Text.Whitespace
+
+'PROC\tPRINT' Keyword.Reserved
+';'           Text
+'\n'          Text.Whitespace
+
+'a'           Text
+'='           Text
+'1'           Literal.Number
+';'           Text
+'proc sort'   Keyword.Reserved
+' '           Text
+'d'           Text
+'a'           Text
+'t'           Text
+'a'           Text
+'='           Text
+'a'           Text
+';'           Text
+' '           Text
+'run'         Keyword.Reserved
+';'           Text
+'\n'          Text.Whitespace
+
+'m'           Text
+'e'           Text
+'t'           Text
+'a'           Text
+'d'           Text
+'a'           Text
+'t'           Text
+'a'           Text
+';'           Text
+'\n'          Text.Whitespace
+
+'r'           Text
+'u'           Text
+'n'           Text
+'n'           Text
+'e'           Text
+'r'           Text
+';'           Text
+'\n'          Text.Whitespace
+
+'q'           Text
+'u'           Text
+'i'           Text
+'t'           Text
+'t'           Text
+'e'           Text
+'r'           Text
+';'           Text
+'\n'          Text.Whitespace
+
+'p'           Text
+'r'           Text
+'o'           Text
+'c'           Text
+'e'           Text
+'d'           Text
+'u'           Text
+'r'           Text
+'e'           Text
+';'           Text
+'\n'          Text.Whitespace
+
+'"'           Literal.String
+'data;'       Literal.String
+'"'           Literal.String
+'\n'          Text.Whitespace
+
+"'"           Literal.String
+'run;'        Literal.String
+"'"           Literal.String
+'\n'          Text.Whitespace
+
+'/* quit; */' Comment
+'\n'          Text.Whitespace
+
+'* proc print;' Comment
+'\n'          Text.Whitespace

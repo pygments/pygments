@@ -9,9 +9,10 @@
 """
 
 import keyword
+import re
 
 from pygments.lexer import DelegatingLexer, RegexLexer, include, \
-    bygroups, using, default, words, combined, this
+    bygroups, using, default, words, combined
 from pygments.util import get_bool_opt, shebang_matches
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Generic, Other, Error, Whitespace
@@ -67,18 +68,24 @@ class PythonLexer(RegexLexer):
     version_added = '0.10'
 
     uni_name = f"[{uni.xid_start}][{uni.xid_continue}]*"
+    # Takes every non-ASCII character for a part of a name.  This compiles in a
+    # fraction of the time, so it is for rules that have more than a name in them.
+    loose_name = r'(?!\d)(?:[a-zA-Z0-9_]|[^\x00-\x7f\s])+'
 
     def innerstring_rules(ttype):
+        # Width and precision can themselves be replacement fields.
+        field = r'(?:\w+(?:\.\w+|\[[^\]]+\])*)?(?:![sra])?'
+        number = r'(?:\d+|\{' + field + r'\})'
+        # Python 3.14 also permits grouping after the decimal point.
+        precision = r'(?:' + number + r'[,_]?|[,_])'
         return [
             # the old style '%s' % (...) string formatting (still valid in Py3)
             (r'%(\(\w+\))?[-#0 +]*([0-9]+|[*])?(\.([0-9]+|[*]))?'
              '[hlL]?[E-GXc-giorsaux%]', String.Interpol),
             # the new style '{}'.format(...) string formatting
-            (r'\{'
-             r'((\w+)((\.\w+)|(\[[^\]]+\]))*)?'  # field name
-             r'(\![sra])?'                       # conversion
-             r'(\:(.?[<>=\^])?[-+ ]?#?0?(\d+)?,?(\.\d+)?[E-GXb-gnosx%]?)?'
-             r'\}', String.Interpol),
+            (r'\{' + field +
+             r'(?::(.?[<>=\^])?[-+ ]?#?0?' + number + r'?[,_]?'
+             r'(?:\.' + precision + r')?[E-GXb-gnosx%]?)?\}', String.Interpol),
 
             # backslashes, quotes and formatting signs must be parsed one at a time
             (r'[^\\\'"%{\n]+', ttype),
@@ -102,6 +109,13 @@ class PythonLexer(RegexLexer):
             # newlines are an error (use "nl" state)
         ]
 
+    # `match` and `case` are no keywords when followed by characters and
+    # keywords that mean this isn't pattern matching (but None/True/False is ok)
+    soft_keyword_guard = (
+        r'\b(?![ \t]*(?:'
+        r'[:,;=^&|@~)\]}]|(?:' + _LOWERCASE_PYTHON_KEYWORDS + r')\b))'
+    )
+
     tokens = {
         'root': [
             (r'\n', Whitespace),
@@ -113,6 +127,7 @@ class PythonLexer(RegexLexer):
             (r'#.*$', Comment.Single),
             (r'\\\n', Text),
             (r'\\', Text),
+            (r'(^[ \t\f]*)(@' + loose_name + r')', bygroups(Text, Name.Decorator)),
             include('keywords'),
             include('soft-keywords'),
             (r'(def)((?:\s|\\\s)+)', bygroups(Keyword, Whitespace), 'funcname'),
@@ -132,9 +147,10 @@ class PythonLexer(RegexLexer):
         'expr': [
             (r'[^\S\n]+', Text),
             include('numbers'),
-            (r'!=|==|<<|>>|:=|[-~+/*%=<>&^|.]', Operator),
+            (r'!=|==|<<|>>|:=|[-~+/*%=<>&^|.@]', Operator),
             (r'[]{}:(),;[]', Punctuation),
             (r'(in|is|and|or|not)\b', Operator.Word),
+            (r'\?\?(?!=)', Operator.Word),
             # raw f-strings and t-strings
             ('(?i)(r[ft]|[ft]r)(""")',
              bygroups(String.Affix, String.Double),
@@ -194,20 +210,22 @@ class PythonLexer(RegexLexer):
             (r'[{([]', Punctuation, 'expr-inside-fstring-inner'),
             # without format specifier
             (r'(=\s*)?'         # debug (https://bugs.python.org/issue36817)
-             r'(\![sraf])?'     # conversion
+             r'(![sraf]\s*)?'  # conversion (whitespace allowed since 3.12)
              r'\}', String.Interpol, '#pop'),
             # with format specifier
             # we'll catch the remaining '}' in the outer scope
             (r'(=\s*)?'         # debug (https://bugs.python.org/issue36817)
-             r'(\![sraf])?'     # conversion
+             r'(![sraf]\s*)?'  # conversion (whitespace allowed since 3.12)
              r':', String.Interpol, '#pop'),
             (r'\s+', Whitespace),  # allow new lines
+            (r'#.*$', Comment.Single),  # allowed since Python 3.12
             include('expr'),
         ],
         'expr-inside-fstring-inner': [
             (r'[{([]', Punctuation, 'expr-inside-fstring-inner'),
             (r'[])}]', Punctuation, '#pop'),
             (r'\s+', Whitespace),  # allow new lines
+            (r'#.*$', Comment.Single),  # allowed since Python 3.12
             include('expr'),
         ],
         'expr-keywords': [
@@ -228,14 +246,12 @@ class PythonLexer(RegexLexer):
             (words(('True', 'False', 'None'), suffix=r'\b'), Keyword.Constant),
         ],
         'soft-keywords': [
-            # `match`, `case` and `_` soft keywords
-            (r'(^[ \t]*)'              # at beginning of line + possible indentation
-             r'(match|case)\b'         # a possible keyword
-             r'(?![ \t]*(?:'           # not followed by...
-             r'[:,;=^&|@~)\]}]|(?:' +  # characters and keywords that mean this isn't
-                                       # pattern matching (but None/True/False is ok)
-             _LOWERCASE_PYTHON_KEYWORDS + r')\b))',
-             bygroups(Text, Keyword), 'soft-keywords-inner'),
+            # `match` and `case` soft keywords, at the beginning of a line
+            # after the indentation; `_` and `as` are keywords in the pattern
+            (r'(^[ \t]*)(match)' + soft_keyword_guard,
+             bygroups(Text, Keyword)),
+            (r'(^[ \t]*)(case)' + soft_keyword_guard,
+             bygroups(Text, Keyword), 'case-pattern'),
             # `type` soft keyword
             (r'(^[ \t]*)'                     # beginning of line + indentation
              r'(type)\b'                      # the keyword 'type' followed by
@@ -243,27 +259,42 @@ class PythonLexer(RegexLexer):
              r'(?!(?:' +                      # not a keyword, as in `type in x`
              r'|'.join(k for k in keyword.kwlist if k[0].islower()) +
              r')\b)'
-             r'(' + uni_name + r')',          # the type alias name
+             r'(' + loose_name + r')',        # the type alias name
              bygroups(Text, Keyword, Text, Name.Class)),
         ],
-        'soft-keywords-inner': [
-            # optional `_` keyword
-            (r'(\s+)([^\n_]*)(_\b)', bygroups(Whitespace, using(this), Keyword)),
-            default('#pop')
+        'case-pattern': [
+            (r':', Punctuation, '#pop'),
+            (r'if\b', Keyword, '#pop'),
+            # a pattern goes on after a line break only in brackets
+            (r'\n', Whitespace, '#pop'),
+            include('case-pattern-inner'),
+        ],
+        'case-pattern-inner': [
+            (r'[{([]', Punctuation, 'case-pattern-nested'),
+            (r'as\b', Keyword),
+            (r'_\b', Keyword),
+            (r'#.*$', Comment.Single),
+            (r'\\\n', Text),
+            (r'\n', Whitespace),
+            include('expr'),
+        ],
+        'case-pattern-nested': [
+            (r'[])}]', Punctuation, '#pop'),
+            include('case-pattern-inner'),
         ],
         'builtins': [
             (words((
-                '__import__', 'abs', 'aiter', 'all', 'any', 'bin', 'bool', 'bytearray',
-                'breakpoint', 'bytes', 'callable', 'chr', 'classmethod', 'compile',
-                'complex', 'delattr', 'dict', 'dir', 'divmod', 'enumerate', 'eval',
-                'filter', 'float', 'format', 'frozendict', 'frozenset', 'getattr',
-                'globals', 'hasattr', 'hash', 'hex', 'id', 'input', 'int',
-                'isinstance', 'issubclass', 'iter', 'len', 'list', 'locals', 'map',
-                'max', 'memoryview', 'min', 'next', 'object', 'oct', 'open', 'ord',
-                'pow', 'print', 'property', 'range', 'repr', 'reversed', 'round',
-                'sentinel', 'set', 'setattr', 'slice', 'sorted', 'staticmethod', 'str',
-                'sum', 'super', 'tuple', 'type', 'vars', 'zip'), prefix=r'(?<!\.)',
-                suffix=r'\b'),
+                '__import__', 'abs', 'aiter', 'all', 'anext', 'any', 'ascii', 'bin',
+                'bool', 'bytearray', 'breakpoint', 'bytes', 'callable', 'chr',
+                'classmethod', 'compile', 'complex', 'delattr', 'dict', 'dir',
+                'divmod', 'enumerate', 'eval', 'exec', 'filter', 'float', 'format',
+                'frozendict', 'frozenset', 'getattr', 'globals', 'hasattr', 'hash',
+                'help', 'hex', 'id', 'input', 'int', 'isinstance', 'issubclass',
+                'iter', 'len', 'list', 'locals', 'map', 'max', 'memoryview', 'min',
+                'next', 'object', 'oct', 'open', 'ord', 'pow', 'print', 'property',
+                'range', 'repr', 'reversed', 'round', 'sentinel', 'set', 'setattr',
+                'slice', 'sorted', 'staticmethod', 'str', 'sum', 'super', 'tuple',
+                'type', 'vars', 'zip'), prefix=r'(?<!\.)', suffix=r'\b'),
              Name.Builtin),
             (r'(?<!\.)(self|Ellipsis|NotImplemented|cls)\b', Name.Builtin.Pseudo),
             (words((
@@ -289,7 +320,8 @@ class PythonLexer(RegexLexer):
                 'PermissionError', 'ProcessLookupError', 'TimeoutError',
                 # others new in Python 3
                 'StopAsyncIteration', 'ModuleNotFoundError', 'RecursionError',
-                'EncodingWarning'),
+                'EncodingWarning', 'BaseExceptionGroup', 'ExceptionGroup',
+                'PythonFinalizationError'),
                 prefix=r'(?<!\.)', suffix=r'\b'),
              Name.Exception),
         ],
@@ -329,16 +361,15 @@ class PythonLexer(RegexLexer):
         ],
         'numbers': [
             (r'(\d(?:_?\d)*\.(?:\d(?:_?\d)*)?|(?:\d(?:_?\d)*)?\.\d(?:_?\d)*)'
-             r'([eE][+-]?\d(?:_?\d)*)?', Number.Float),
-            (r'\d(?:_?\d)*[eE][+-]?\d(?:_?\d)*j?', Number.Float),
+             r'([eE][+-]?\d(?:_?\d)*)?[jJ]?', Number.Float),
+            (r'\d(?:_?\d)*[eE][+-]?\d(?:_?\d)*[jJ]?', Number.Float),
+            (r'\d(?:_?\d)*[jJ]', Number.Float),
             (r'0[oO](?:_?[0-7])+', Number.Oct),
             (r'0[bB](?:_?[01])+', Number.Bin),
             (r'0[xX](?:_?[a-fA-F0-9])+', Number.Hex),
             (r'\d(?:_?\d)*', Number.Integer),
         ],
         'name': [
-            (r'@' + uni_name, Name.Decorator),
-            (r'@', Operator),  # new matrix multiplication operator
             (uni_name, Name),
         ],
         'funcname': [
@@ -431,6 +462,10 @@ class PythonLexer(RegexLexer):
             return 1.0
         if shebang_matches(text, r'pythonw?(3(\.\d)?)?'):
             return 1.0
+        # a function header, whole or the first line of a longer one
+        if re.search(r'^(?:async )?def \w+(?:\(.*)?[:(,]$', text[:1000],
+                     re.MULTILINE):
+            return 0.4
         return 0.0
 
 
@@ -770,21 +805,27 @@ class PythonTracebackLexer(RegexLexer):
              r'exception occurred:\n\n', Generic.Traceback),
             (r'^The above exception was the direct cause of the '
              r'following exception:\n\n', Generic.Traceback),
-            (r'^(?=  File "[^"]+", line \d+)', Generic.Traceback, 'intb'),
+            # Only match lines that `intb` consumes, since `intb` returns here
+            # without consuming anything otherwise.
+            (r'^(?=  File "[^"]+", line \d+(, in .+)?$)', Generic.Traceback, 'intb'),
             (r'^.*\n', Other),
+            # the last line of a text without a line end
+            (r'^.+', Other),
         ],
         'intb': [
-            (r'^(  File )("[^"]+")(, line )(\d+)(, in )(.+)(\n)',
+            # also at the end of the text, where 'root' would push this
+            # state again for the same line, forever
+            (r'^(  File )("[^"]+")(, line )(\d+)(, in )(.+)(\n|\Z)',
              bygroups(Text, Name.Builtin, Text, Number, Text, Name, Whitespace)),
-            (r'^(  File )("[^"]+")(, line )(\d+)(\n)',
+            (r'^(  File )("[^"]+")(, line )(\d+)(\n|\Z)',
              bygroups(Text, Name.Builtin, Text, Number, Whitespace)),
-            (r'^(    )(.+)(\n)',
+            (r'^(    )(.+)(\n|\Z)',
              bygroups(Whitespace, using(PythonLexer), Whitespace), 'markers'),
-            (r'^([ \t]*)(\.\.\.)(\n)',
+            (r'^([ \t]*)(\.\.\.)(\n|\Z)',
              bygroups(Whitespace, Comment, Whitespace)),  # for doctests...
-            (r'^([^:]+)(: )(.+)(\n)',
+            (r'^([^:]+)(: )(.+)(\n|\Z)',
              bygroups(Generic.Error, Text, Name, Whitespace), '#pop'),
-            (r'^([a-zA-Z_][\w.]*)(:?\n)',
+            (r'^([a-zA-Z_][\w.]*)(:?(?:\n|\Z))',
              bygroups(Generic.Error, Whitespace), '#pop'),
             default('#pop'),
         ],
@@ -792,7 +833,7 @@ class PythonTracebackLexer(RegexLexer):
             # Either `PEP 657 <https://www.python.org/dev/peps/pep-0657/>`
             # error locations in Python 3.11+, or single-caret markers
             # for syntax errors before that.
-            (r'^( {4,})([~^]+)(\n)',
+            (r'^( {4,})([~^]+)(\n|\Z)',
              bygroups(Whitespace, Punctuation.Marker, Whitespace),
              '#pop'),
             default('#pop'),
@@ -823,24 +864,26 @@ class Python2TracebackLexer(RegexLexer):
         'root': [
             # Cover both (most recent call last) and (innermost last)
             # The optional ^C allows us to catch keyboard interrupt signals.
-            (r'^(\^C)?(Traceback.*\n)',
+            (r'^(\^C)?(Traceback.*(?:\n|\Z))',
              bygroups(Text, Generic.Traceback), 'intb'),
             # SyntaxError starts with this.
             (r'^(?=  File "[^"]+", line \d+)', Generic.Traceback, 'intb'),
             (r'^.*\n', Other),
+            # the last line of a text without a line end
+            (r'^.+', Other),
         ],
         'intb': [
-            (r'^(  File )("[^"]+")(, line )(\d+)(, in )(.+)(\n)',
+            (r'^(  File )("[^"]+")(, line )(\d+)(, in )(.+)(\n|\Z)',
              bygroups(Text, Name.Builtin, Text, Number, Text, Name, Whitespace)),
-            (r'^(  File )("[^"]+")(, line )(\d+)(\n)',
+            (r'^(  File )("[^"]+")(, line )(\d+)(\n|\Z)',
              bygroups(Text, Name.Builtin, Text, Number, Whitespace)),
-            (r'^(    )(.+)(\n)',
+            (r'^(    )(.+)(\n|\Z)',
              bygroups(Text, using(Python2Lexer), Whitespace), 'marker'),
-            (r'^([ \t]*)(\.\.\.)(\n)',
+            (r'^([ \t]*)(\.\.\.)(\n|\Z)',
              bygroups(Text, Comment, Whitespace)),  # for doctests...
-            (r'^([^:]+)(: )(.+)(\n)',
+            (r'^([^:]+)(: )(.+)(\n|\Z)',
              bygroups(Generic.Error, Text, Name, Whitespace), '#pop'),
-            (r'^([a-zA-Z_]\w*)(:?\n)',
+            (r'^([a-zA-Z_]\w*)(:?(?:\n|\Z))',
              bygroups(Generic.Error, Whitespace), '#pop')
         ],
         'marker': [
@@ -1047,7 +1090,7 @@ class DgLexer(RegexLexer):
     tokens = {
         'root': [
             (r'\s+', Text),
-            (r'#.*?$', Comment.Single),
+            (r'#[^\n]*$', Comment.Single),
 
             (r'(?i)0b[01]+', Number.Bin),
             (r'(?i)0o[0-7]+', Number.Oct),

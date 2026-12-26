@@ -1,0 +1,111 @@
+---input---
+const obj = {
+    enabled: true, count: 1, name: myVar,
+    child: { missing: null },
+    run: (arg: User, id: number) => arg,
+    method() { const user: User = myVar; }
+};
+type Options = { name: User };
+
+---tokens---
+'const'       Keyword.Declaration
+' '           Text.Whitespace
+'obj'         Name.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'enabled'     Name.Other
+':'           Operator
+' '           Text.Whitespace
+'true'        Keyword.Constant
+','           Punctuation
+' '           Text.Whitespace
+'count'       Name.Other
+':'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'name'        Name.Other
+':'           Operator
+' '           Text.Whitespace
+'myVar'       Name.Other
+','           Punctuation
+'\n    '      Text.Whitespace
+'child'       Name.Other
+':'           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'missing'     Name.Other
+':'           Operator
+' '           Text.Whitespace
+'null'        Keyword.Constant
+' '           Text.Whitespace
+'}'           Punctuation
+','           Punctuation
+'\n    '      Text.Whitespace
+'run'         Name.Other
+':'           Operator
+' '           Text.Whitespace
+'('           Punctuation
+'arg'         Name.Other
+':'           Operator
+' '           Text.Whitespace
+'User'        Keyword.Type
+','           Punctuation
+' '           Text.Whitespace
+'id'          Name.Other
+':'           Operator
+' '           Text.Whitespace
+'number'      Keyword.Type
+')'           Punctuation
+' '           Text.Whitespace
+'=>'          Punctuation
+' '           Text.Whitespace
+'arg'         Name.Other
+','           Punctuation
+'\n    '      Text.Whitespace
+'method'      Name.Other
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'const'       Keyword.Declaration
+' '           Text.Whitespace
+'user'        Name.Other
+':'           Operator
+' '           Text.Whitespace
+'User'        Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'myVar'       Name.Other
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'type'        Keyword.Reserved
+' '           Text.Whitespace
+'Options'     Name.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'name'        Name.Other
+':'           Operator
+' '           Text.Whitespace
+'User'        Keyword.Type
+' '           Text.Whitespace
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace

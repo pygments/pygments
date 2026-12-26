@@ -32,7 +32,7 @@ class GAPLexer(RegexLexer):
         'root': [
             (r'#.*$', Comment.Single),
             (r'"(?:[^"\\]|\\.)*"', String),
-            (r'\(|\)|\[|\]|\{|\}', Punctuation),
+            (r'[()\[\]{}]', Punctuation),
             (r'''(?x)\b(?:
                 if|then|elif|else|fi|
                 for|while|do|od|
@@ -163,7 +163,7 @@ class MathematicaLexer(RegexLexer):
 
     # https://reference.wolfram.com/language/guide/Syntax.html
     operators = (
-        ";;", "=", "=.", "!=" "==", ":=", "->", ":>", "/.", "+", "-", "*", "/",
+        ";;", "=", "=.", "!=", "==", ":=", "->", ":>", "/.", "+", "-", "*", "/",
         "^", "&&", "||", "!", "<>", "|", "/;", "?", "@", "//", "/@", "@@",
         "@@@", "~~", "===", "&", "<", ">", "<=", ">=",
     )
@@ -180,10 +180,10 @@ class MathematicaLexer(RegexLexer):
             # Named character escapes, e.g. \[Nu], \[CapitalAlpha].
             (r'\\\[[A-Za-z][A-Za-z0-9]*\]', String.Escape),
 
-            (r'([a-zA-Z]+[A-Za-z0-9]*`)', Name.Namespace),
-            (r'([A-Za-z0-9]*_+[A-Za-z0-9]*)', Name.Variable),
+            (r'[a-zA-Z][A-Za-z0-9]*`', Name.Namespace),
+            (r'[A-Za-z0-9]*_+[A-Za-z0-9]*', Name.Variable),
             (r'#\d*', Name.Variable),
-            (r'([a-zA-Z]+[a-zA-Z0-9]*)', Name),
+            (r'[a-zA-Z]+[a-zA-Z0-9]*', Name),
 
             (r'-?\d+\.\d*', Number.Float),
             (r'-?\d*\.\d+', Number.Float),
@@ -210,10 +210,10 @@ class MuPADLexer(RegexLexer):
 
     tokens = {
         'root': [
-            (r'//.*?$', Comment.Single),
+            (r'//[^\n]*$', Comment.Single),
             (r'/\*', Comment.Multiline, 'comment'),
             (r'"(?:[^"\\]|\\.)*"', String),
-            (r'\(|\)|\[|\]|\{|\}', Punctuation),
+            (r'[()\[\]{}]', Punctuation),
             (r'''(?x)\b(?:
                 next|break|end|
                 axiom|end_axiom|category|end_category|domain|end_domain|inherits|
@@ -251,7 +251,7 @@ class MuPADLexer(RegexLexer):
             (r'''(?x)
               ((?:[a-zA-Z_#][\w#]*|`[^`]*`)
               (?:::[a-zA-Z_#][\w#]*|`[^`]*`)*)(\s*)([(])''',
-             bygroups(Name.Function, Text, Punctuation)),
+             bygroups(Name.Function.Call, Text, Punctuation)),
             (r'''(?x)
               (?:[a-zA-Z_#][\w#]*|`[^`]*`)
               (?:::[a-zA-Z_#][\w#]*|`[^`]*`)*''', Name.Variable),

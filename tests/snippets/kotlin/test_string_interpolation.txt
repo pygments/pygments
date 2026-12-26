@@ -27,7 +27,7 @@ val something = "something"
 '${'          Literal.String.Interpol
 'something'   Name
 '.'           Punctuation
-'toUpperList' Name.Attribute
+'toUpperList' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '}'           Literal.String.Interpol

@@ -1,6 +1,8 @@
 ---input---
 <syntaxhighlight. lang="foobar" <!--note --> print --x</syntaxhighlight>
 <score. lang="abc" <!--note --> x --y</score>
+<syntaxhighlight a--></syntaxhighlight>
+<score a--></score>
 
 ---tokens---
 '<'           Punctuation
@@ -38,6 +40,26 @@
 'x'           Name.Attribute
 ' '           Text.Whitespace
 '--y'         Name.Attribute
+'</'          Punctuation
+'score'       Name.Tag
+'>'           Punctuation
+'\n'          Text
+
+'<'           Punctuation
+'syntaxhighlight' Name.Tag
+' '           Text.Whitespace
+'a--'         Name.Attribute
+'>'           Error
+'</'          Punctuation
+'syntaxhighlight' Name.Tag
+'>'           Punctuation
+'\n'          Text
+
+'<'           Punctuation
+'score'       Name.Tag
+' '           Text.Whitespace
+'a--'         Name.Attribute
+'>'           Error
 '</'          Punctuation
 'score'       Name.Tag
 '>'           Punctuation

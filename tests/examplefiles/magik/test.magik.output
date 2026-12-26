@@ -10,7 +10,7 @@
 ' '           Text.Whitespace
 'attachment_editor' Name
 '.'           Punctuation
-'create_document_list' Name
+'create_document_list' Name.Function
 '('           Punctuation
 'container'   Name
 ')'           Punctuation
@@ -23,7 +23,7 @@
 ' '           Text.Whitespace
 'sw_container' Name
 '.'           Punctuation
-'new'         Name
+'new'         Name.Function.Call
 '('           Punctuation
 'container'   Name
 ','           Punctuation
@@ -67,7 +67,7 @@
 '\n\t\t'      Text.Whitespace
 'sw_table'    Name
 '.'           Punctuation
-'new'         Name
+'new'         Name.Function.Call
 '('           Punctuation
 'main'        Name
 ','           Punctuation
@@ -81,7 +81,7 @@
 ':model'      Literal.String.Symbol
 ','           Punctuation
 ' '           Text.Whitespace
-'_self'       Name.Class
+'_self'       Name.Builtin.Pseudo
 ','           Punctuation
 '\n\t\t\t'    Text.Whitespace
 ':aspect'     Literal.String.Symbol
@@ -143,7 +143,7 @@
 ' '           Text.Whitespace
 '_andif'      Operator
 '\n\t    '    Text.Whitespace
-'_self'       Name.Class
+'_self'       Name.Builtin.Pseudo
 '.'           Punctuation
 'toolbar_for_floating?' Name
 ' '           Text.Whitespace
@@ -171,7 +171,7 @@
 ' '           Text.Whitespace
 'sw_product'  Name
 '.'           Punctuation
-'requires?'   Name
+'requires?'   Name.Function
 '('           Punctuation
 'product_name' Name
 ')'           Punctuation
@@ -182,15 +182,15 @@
 '\n\n\t'      Text.Whitespace
 '>>'          Operator
 ' '           Text.Whitespace
-'_self'       Name.Class
+'_self'       Name.Builtin.Pseudo
 '.'           Punctuation
 'prerequisites' Name
 '.'           Punctuation
-'select'      Name
+'select'      Name.Function.Call
 '('           Punctuation
 'predicate'   Name
 '.'           Punctuation
-'using'       Name
+'using'       Name.Function.Call
 '('           Punctuation
 '\n\t\t'      Text.Whitespace
 '_proc'       Keyword
@@ -212,7 +212,7 @@
 '.'           Punctuation
 'first'       Name
 '.'           Punctuation
-'as_symbol'   Name
+'as_symbol'   Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -240,7 +240,7 @@
 
 'logger'      Name
 '.'           Punctuation
-'define_shared_constant' Name
+'define_shared_constant' Name.Function.Call
 '('           Punctuation
 ':log_levels' Literal.String.Symbol
 ','           Punctuation
@@ -282,7 +282,7 @@
 ' '           Text.Whitespace
 'logger'      Name
 '.'           Punctuation
-'log_level'   Name
+'log_level'   Name.Function
 ' '           Text.Whitespace
 '<<'          Operator
 ' '           Text.Whitespace
@@ -307,15 +307,15 @@
 ' '           Text.Whitespace
 '>>'          Operator
 ' '           Text.Whitespace
-'_self'       Name.Class
+'_self'       Name.Builtin.Pseudo
 '.'           Punctuation
-'get_log_level_from_system' Name
+'get_log_level_from_system' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n\t\t      ' Text.Whitespace
 '_endif'      Keyword
 '.'           Punctuation
-'default'     Name
+'default'     Name.Function.Call
 '('           Punctuation
 'log_level'   Name
 ')'           Punctuation

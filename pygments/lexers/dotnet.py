@@ -70,6 +70,7 @@ class CSharpLexer(RegexLexer):
 
     tokens = {}
     token_variants = True
+    cs_digits = r'[0-9](?:_*[0-9])*'
 
     for levelname, cs_ident in levels.items():
         tokens[levelname] = {
@@ -96,7 +97,7 @@ class CSharpLexer(RegexLexer):
                 (r'=~|!=|==|<<|>>|[-+/*%=<>&^|]', Operator),
                 (r'[()\[\];:,.]', Punctuation),
                 (r'[{}]', Punctuation),
-                (r'\$*"{3,}.*?"{3,}', String),
+                (r'(?<!\$)\$*"{3,}.*?"{3,}', String),
                 (r'(?:\$@|@\$)"(""|[^"])*"', String),
                 (r'@"(""|[^"])*"', String),
                 (r'\$?"(\\\\|\\[^\\]|[^"\\\n])*["\n]', String),
@@ -104,7 +105,7 @@ class CSharpLexer(RegexLexer):
                 (r"[0-9]+(\.[0-9]*)?([eE][+-][0-9]+)?"
                  r"[flFLdD]?|0[xX][0-9a-fA-F]+[Ll]?", Number),
                 (r'(#)([ \t]*)(if|endif|else|elif|define|undef|'
-                 r'line|error|warning|region|endregion|pragma)\b(.*?)(\n)',
+                 r'line|error|warning|region|endregion|pragma|nullable)\b(.*?)(\n)',
                  bygroups(Comment.Preproc, Whitespace, Comment.Preproc,
                           Comment.Preproc, Whitespace)),
                 (r'\b(extern)(\s+)(alias)\b', bygroups(Keyword, Whitespace,
@@ -140,15 +141,16 @@ class CSharpLexer(RegexLexer):
                 (cs_ident, Name),
             ],
             'numbers_int': [
-                (r"0[xX][0-9a-fA-F]+(([uU][lL]?)|[lL][uU]?)?", Number.Hex),
-                (r"0[bB][01]+(([uU][lL]?)|[lL][uU]?)?", Number.Bin),
-                (r"[0-9]+(([uU][lL]?)|[lL][uU]?)?", Number.Integer),
+                (r"0[xX]_*[0-9a-fA-F](?:_*[0-9a-fA-F])*"
+                 r"(([uU][lL]?)|[lL][uU]?)?", Number.Hex),
+                (r"0[bB]_*[01](?:_*[01])*(([uU][lL]?)|[lL][uU]?)?", Number.Bin),
+                (cs_digits + r"(([uU][lL]?)|[lL][uU]?)?", Number.Integer),
             ],
             'numbers_float': [
-                (r"([0-9]+\.[0-9]+([eE][+-]?[0-9]+)?[fFdDmM]?)|"
-                 r"(\.[0-9]+([eE][+-]?[0-9]+)?[fFdDmM]?)|"
-                 r"([0-9]+([eE][+-]?[0-9]+)[fFdDmM]?)|"
-                 r"([0-9]+[fFdDmM])", Number.Float),
+                (rf"({cs_digits}\.{cs_digits}([eE][+-]?{cs_digits})?[fFdDmM]?)|"
+                 rf"(\.{cs_digits}([eE][+-]?{cs_digits})?[fFdDmM]?)|"
+                 rf"({cs_digits}([eE][+-]?{cs_digits})[fFdDmM]?)|"
+                 rf"({cs_digits}[fFdDmM])", Number.Float),
             ],
             'numbers': [
                 include('numbers_float'),
@@ -454,7 +456,7 @@ class VbNetLexer(RegexLexer):
              r'#ExternalSource.*?\n|#End\s+ExternalSource|'
              r'#Region.*?\n|#End\s+Region|#ExternalChecksum',
              Comment.Preproc),
-            (r'[(){}!#,.:]', Punctuation),
+            (r'[(){}!#,.:?]', Punctuation),
             (r'(Option)(\s+)(Strict|Explicit|Compare)(\s+)'
              r'(On|Off|Binary|Text)',
              bygroups(Keyword.Declaration, Whitespace, Keyword.Declaration,
@@ -498,8 +500,11 @@ class VbNetLexer(RegexLexer):
             (r'&=|[*]=|/=|\\=|\^=|\+=|-=|<<=|>>=|<<|>>|:=|'
              r'<=|>=|<>|[-&*/\\^+=<>\[\]]',
              Operator),
+            (r'(\$)(")', bygroups(String.Affix, String), 'interpolated-string'),
             ('"', String, 'string'),
             (r'(_)(\n)', bygroups(Text, Whitespace)),  # Line continuation  (must be before Name)
+            (uni_name + r'(?=[ \t]*\([ \t]*' + uni_name + r'[ \t]*:=)',
+             Name.Function.Call),
             (uni_name + '[%&@!#$]?', Name),
             ('#.*?#', Literal.Date),
             (rf'({digits}\.(?:{digits})?|\.{digits})(F[+-]?[0-9]+)?', Number.Float),
@@ -509,6 +514,25 @@ class VbNetLexer(RegexLexer):
             (r'""', String),
             (r'"C?', String, '#pop'),
             (r'[^"]+', String),
+        ],
+        'interpolated-string': [
+            (r'""', String),
+            (r'"', String, '#pop'),
+            (r'\{\{|\}\}', String.Escape),
+            (r'\{', String.Interpol, 'interpolation'),
+            (r'[^"{}]+', String),
+            (r'\}', String),
+        ],
+        'interpolation': [
+            (r'\}', String.Interpol, '#pop'),
+            (r':[^"{}]*', String.Interpol),
+            (r'[({]', Punctuation, 'interpolation-brackets'),
+            include('root'),
+        ],
+        'interpolation-brackets': [
+            (r'[)}]', Punctuation, '#pop'),
+            (r'[({]', Punctuation, '#push'),
+            include('root'),
         ],
         'dim': [
             (uni_name, Name.Variable, '#pop'),
@@ -702,15 +726,16 @@ class FSharpLexer(RegexLexer):
 
             (r"[^\W\d][\w']*", Name),
 
+            (r'0[xX][\da-fA-F][\da-fA-F_]*[uU]?[yslLn]?[fF]?', Number.Hex),
+            (r'0[oO][0-7][0-7_]*[uU]?[yslLn]?', Number.Oct),
+            (r'0[bB][01][01_]*[uU]?[yslLn]?', Number.Bin),
             # `\.(?!\.)` keeps the dots of a range such as `1..5` out of the number
             (r'\d[\d_]*(\.(?!\.)[\d_]*([eE][+\-]?\d[\d_]*)?|[eE][+\-]?\d[\d_]*)'
              r'[fFmM]?', Number.Float),
             (r'\d[\d_]*[uU]?[yslLnQRZINGmM]?', Number.Integer),
-            (r'0[xX][\da-fA-F][\da-fA-F_]*[uU]?[yslLn]?[fF]?', Number.Hex),
-            (r'0[oO][0-7][0-7_]*[uU]?[yslLn]?', Number.Oct),
-            (r'0[bB][01][01_]*[uU]?[yslLn]?', Number.Bin),
 
-            (r"'(?:(\\[\\\"'ntbr ])|(\\[0-9]{3})|(\\x[0-9a-fA-F]{2}))'B?",
+            (r"'(?:(\\[\\\"'ntbrafv ])|(\\[0-9]{3})|(\\x[0-9a-fA-F]{2})|"
+             r"(\\u[0-9a-fA-F]{4})|(\\U[0-9a-fA-F]{8}))'B?",
              String.Char),
             (r"'.'", String.Char),
             (r"'", Keyword),  # a stray quote is another syntax element
@@ -858,9 +883,10 @@ class XppLexer(RegexLexer):
                 r"[flFLdD]?|0[xX][0-9a-fA-F]+[Ll]?", Number),
             (words(KEYWORDS, suffix=r'\b'), Keyword),
             (r'(boolean|int|int64|str|real|guid|date)\b\??', Keyword.Type),
-            (r'(class|struct|extends|implements)(\s+)', bygroups(Keyword, Whitespace), 'class'),
+            (r'(class|struct)(\s+)', bygroups(Keyword, Whitespace), 'class'),
+            (r'(extends|implements)(\s+)', bygroups(Keyword, Whitespace), 'class-reference'),
             (r'('+XPP_CHARS+')(::)', bygroups(Name.Variable.Class, Punctuation)),
-            (r'(\s*)(\w+)(\s+\w+(,|=)?[^\n]*;)', bygroups(Whitespace, Name.Variable.Class, using(this))), # declaration
+            (r'(\s*)(\w+)(\s+\w+([,=])?[^\n]*;)', bygroups(Whitespace, Name.Variable.Class, using(this))), # declaration
             # x++ specific function to get field should highlight the classname
             (r'(fieldNum\()('+XPP_CHARS+r')(\s*,\s*)('+XPP_CHARS+r')(\s*\))',
                 bygroups(using(this), Name.Variable.Class, using(this), Name.Property, using(this))),
@@ -873,6 +899,10 @@ class XppLexer(RegexLexer):
         ],
         'class': [
             (XPP_CHARS, Name.Class, '#pop'),
+            default('#pop'),
+        ],
+        'class-reference': [
+            (XPP_CHARS, Name.Class.Ref, '#pop'),
             default('#pop'),
         ],
         'namespace': [

@@ -110,7 +110,7 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'cell'        Name.Class
+'cell'        Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -136,7 +136,7 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'positive'    Name.Class
+'positive'    Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -149,7 +149,7 @@
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'negative'    Name.Class
+'negative'    Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
