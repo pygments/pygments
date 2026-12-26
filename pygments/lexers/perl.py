@@ -76,7 +76,7 @@ class PerlLexer(RegexLexer):
             (r's\((\\\\|\\[^\\]|[^\\)])*\)\s*', String.Regex,
                 'balanced-regex'),
 
-            (r'm?/(\\\\|\\[^\\]|[^\\/\n])*/[gcimosx]*', String.Regex),
+            (r'(?<!\\)m?/(\\\\|\\[^\\]|[^\\/\n])*/[gcimosx]*', String.Regex),
             (r'm(?=[/!\\{<\[(@%$])', String.Regex, 'balanced-regex'),
             (r'((?<==~)|(?<=\())\s*/(\\\\|\\[^\\]|[^\\/])*/[gcimosx]*',
                 String.Regex),
@@ -134,9 +134,14 @@ class PerlLexer(RegexLexer):
              Number.Float),
             (r'(?i)\d+(_\d*)*e[+-]?\d+(_\d*)*', Number.Float),
             (r'\d+(_\d+)*', Number.Integer),
-            (r"'(\\\\|\\[^\\]|[^'\\])*'", String),
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
-            (r'`(\\\\|\\[^\\]|[^`\\])*`', String.Backtick),
+            (r"(?<!\\)'(\\\\|\\[^\\]|[^'\\])*'", String),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String),
+            (r'(?<!\\)`(\\\\|\\[^\\]|[^`\\])*`', String.Backtick),
+            # A reference to a string, such as \"text". The number of escapes
+            # is limited, since each quote of a text with only escaped ones
+            # would need a look at the rest of the text.
+            (r"(?<=\\)'[^'\\]*(?:\\[\s\S][^'\\]*){0,100}'", String),
+            (r'(?<=\\)"[^"\\]*(?:\\[\s\S][^"\\]*){0,100}"', String),
             (r'<([^\s<>]+)>', String.Regex),
             (r'(q|qq|qw|qr|qx)\{', String.Other, 'cb-string'),
             (r'(q|qq|qw|qr|qx)\(', String.Other, 'rb-string'),
@@ -653,8 +658,8 @@ class Perl6Lexer(ExtendedRegexLexer):
             (r'<[^\s=].{0,500}?\S>', String),
             (_build_word_match(PERL6_OPERATORS), Operator),
             (r'\w' + PERL6_IDENTIFIER_RANGE + '*', Name),
-            (r"'(\\\\|\\[^\\]|[^'\\])*'", String),
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
+            (r"(?<!\\)'(\\\\|\\[^\\]|[^'\\])*'", String),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String),
         ],
         'root': [
             include('common'),

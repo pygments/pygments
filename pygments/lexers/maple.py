@@ -266,7 +266,7 @@ class MapleLexer(ExtendedRegexLexer):
         'root': [
             (r'#.*\n', Comment.Single),
             (r'\(\*', Comment.Multiline, 'comment'),
-            (r'"(?:\\[\s\S]|[^"\\])*"', String),
+            (r'(?<!\\)"(?:\\[\s\S]|[^"\\])*"', String),
             # The opening run of quotes is bounded, since every shorter run
             # is tried again together with a rescan of the text for its match.
             (r"('{1,16})(([\s\S])*?)\1", delayed_callback),

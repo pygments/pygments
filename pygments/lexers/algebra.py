@@ -31,7 +31,7 @@ class GAPLexer(RegexLexer):
     tokens = {
         'root': [
             (r'#.*$', Comment.Single),
-            (r'"(?:[^"\\]|\\.)*"', String),
+            (r'(?<!\\)"(?:[^"\\]|\\.)*"', String),
             (r'[()\[\]{},;]', Punctuation),
 
             # intercept range expressions first
@@ -246,7 +246,7 @@ class MuPADLexer(RegexLexer):
         'root': [
             (r'//[^\n]*$', Comment.Single),
             (r'/\*', Comment.Multiline, 'comment'),
-            (r'"(?:[^"\\]|\\.)*"', String),
+            (r'(?<!\\)"(?:[^"\\]|\\.)*"', String),
             (r'[()\[\]{}]', Punctuation),
             (r'''(?x)\b(?:
                 next|break|end|
@@ -316,7 +316,7 @@ class BCLexer(RegexLexer):
     tokens = {
         'root': [
             (r'/\*', Comment.Multiline, 'comment'),
-            (r'"(?:[^"\\]|\\.)*"', String),
+            (r'(?<!\\)"(?:[^"\\]|\\.)*"', String),
             (r'[{}();,]', Punctuation),
             (words(('if', 'else', 'while', 'for', 'break', 'continue',
                     'halt', 'return', 'define', 'auto', 'print', 'read',

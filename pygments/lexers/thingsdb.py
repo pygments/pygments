@@ -56,7 +56,7 @@ class ThingsDBLexer(RegexLexer):
              r'WPO|HID|IDX)\b', Name.Constant),
 
             # regular expressions
-            (r'/[^/\\]*(?:\\.[^/\\]*)*/i?', String.Regex),
+            (r'(?<!\\)/[^/\\]*(?:\\.[^/\\]*)*/i?', String.Regex),
 
             # name, assignments and functions
             include('names'),

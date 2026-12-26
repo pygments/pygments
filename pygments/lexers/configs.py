@@ -492,7 +492,7 @@ class ApacheConfLexer(RegexLexer):
              r'os|productonly|full|emerg|alert|crit|error|warn|'
              r'notice|info|debug|registry|script|inetd|standalone|'
              r'user|group)\b', Keyword),
-            (r'"([^"\\]*(?:\\([\s\S])[^"\\]*)*)"', String.Double),
+            (r'(?<!\\)"([^"\\]*(?:\\([\s\S])[^"\\]*)*)"', String.Double),
             (r'[^\s"\\]+', Text)
         ],
     }
@@ -694,7 +694,7 @@ class LighttpdConfLexer(RegexLexer):
             (r'=>|=~|\+=|==|=|\+', Operator),
             (r'\$[A-Z]+', Name.Builtin),
             (r'[(){}\[\],]', Punctuation),
-            (r'"([^"\\]*(?:\\.[^"\\]*)*)"', String.Double),
+            (r'(?<!\\)"([^"\\]*(?:\\.[^"\\]*)*)"', String.Double),
             (r'\s+', Whitespace),
         ],
 

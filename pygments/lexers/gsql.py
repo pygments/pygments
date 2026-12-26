@@ -85,7 +85,7 @@ class GSQLLexer(RegexLexer):
             (r'[.*{}\[\]<>_]', Punctuation),
         ],
         'strings': [
-            (r'"([^"\\]|\\.)*"', String),
+            (r'(?<!\\)"([^"\\]|\\.)*"', String),
             (r'@{1,2}\w+', Name.Variable),
         ],
         'whitespace': [

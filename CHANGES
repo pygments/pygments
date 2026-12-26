@@ -897,6 +897,10 @@ Version 2.22.0
     or ``(*``; such a comment runs to the end of the text
   * Haml, Scaml, Pug, Slim: Fix quadratic running time on many ``#{`` without
     a ``}``; such an interpolation runs to the end of the line
+  * 125 lexers, among them CSS, Django/Jinja, Groovy, JavaScript, Perl, Scala,
+    TypeScript and VimL: Fix quadratic running time on many escaped quotes
+    outside of a string, such as JSON in a line of a log file; in most of them
+    a quote after a backslash no longer starts a string (#3813)
   * CMake: Lex the escape sequences in arguments without quotes, such as
     ``-DNAME=\"text\"``, where the quote started a string (#3813)
   * LDIF: Fix values with blanks at the end of the line, which were errors and

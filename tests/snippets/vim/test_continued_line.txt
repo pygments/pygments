@@ -1,0 +1,34 @@
+The backslash of a continued line can stand directly before a string.
+
+---input---
+let d = {
+  \"a \"b\"": 1,
+  \'c': 2}
+
+---tokens---
+'let'         Keyword
+' '           Text
+'d'           Text
+' '           Text
+'='           Punctuation
+' '           Text
+'{'           Text
+'\n'          Text.Whitespace
+
+'  '          Text
+'\\'          Text
+'"a \\"b\\""' Literal.String.Double
+':'           Text
+' '           Text
+'1'           Literal.Number
+','           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text
+'\\'          Text
+"'c'"         Literal.String.Single
+':'           Text
+' '           Text
+'2'           Literal.Number
+'}'           Text
+'\n'          Text.Whitespace

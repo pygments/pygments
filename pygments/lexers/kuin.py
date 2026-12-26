@@ -299,7 +299,7 @@ class KuinLexer(RegexLexer):
 
             # String / Char
             (r'"', String.Double, 'string'),
-            (r"'(?:\\.|[^'\\\n])+?'", String.Char),
+            (r"(?<!\\)'(?:\\.|[^'\\\n])+?'", String.Char),
 
             # Operator
             (r'[-+!*/%^~&|?]', Operator),

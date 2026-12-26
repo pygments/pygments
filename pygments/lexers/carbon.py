@@ -58,7 +58,7 @@ class CarbonLexer(RegexLexer):
             (r'0x[0-9a-fA-F]+', Number.Hex),
             (r'[0-9]+', Number.Integer),
             # string literal
-            (r'"(\\.|[^"\\])*"', String),
+            (r'(?<!\\)"(\\.|[^"\\])*"', String),
             # char literal
             (r'\'(\\.|[^\'\\])\'', String.Char),
             # tokens
