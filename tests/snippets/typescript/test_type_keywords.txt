@@ -1,0 +1,270 @@
+---input---
+let a: Promise<unknown>, b: Record<string, any>[] = c as unknown as never;
+type D<T extends object = object> = T | bigint | symbol;
+type E<T> = T extends (infer U)[] ? keyof U : never;
+declare const f: unique symbol;
+function g(x: any): x is string { }
+const h = (x: unknown): asserts x is H => { };
+const i = { } satisfies I;
+namespace J { }
+
+// These are names
+const object = any(never.x);
+if (object && symbol.any) unknown(object);
+z.object({ never: 1, symbol }).unique(is, infer);
+
+---tokens---
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'a'           Name.Other
+':'           Operator
+' '           Text.Whitespace
+'Promise'     Keyword.Type
+'<'           Operator
+'unknown'     Keyword.Type
+'>'           Operator
+','           Punctuation
+' '           Text.Whitespace
+'b'           Name.Other
+':'           Operator
+' '           Text.Whitespace
+'Record'      Keyword.Type
+'<'           Operator
+'string'      Keyword.Type
+','           Punctuation
+' '           Text.Whitespace
+'any'         Keyword.Type
+'>'           Operator
+'['           Punctuation
+']'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'c'           Name.Other
+' '           Text.Whitespace
+'as'          Keyword.Reserved
+' '           Text.Whitespace
+'unknown'     Keyword.Type
+' '           Text.Whitespace
+'as'          Keyword.Reserved
+' '           Text.Whitespace
+'never'       Keyword.Type
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'type'        Keyword.Reserved
+' '           Text.Whitespace
+'D'           Name.Other
+'<'           Operator
+'T'           Name.Other
+' '           Text.Whitespace
+'extends'     Keyword
+' '           Text.Whitespace
+'object'      Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'object'      Keyword.Type
+'>'           Operator
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'T'           Name.Other
+' '           Text.Whitespace
+'|'           Operator
+' '           Text.Whitespace
+'bigint'      Keyword.Type
+' '           Text.Whitespace
+'|'           Operator
+' '           Text.Whitespace
+'symbol'      Keyword.Type
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'type'        Keyword.Reserved
+' '           Text.Whitespace
+'E'           Name.Other
+'<'           Operator
+'T'           Name.Other
+'>'           Operator
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'T'           Name.Other
+' '           Text.Whitespace
+'extends'     Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'infer'       Keyword
+' '           Text.Whitespace
+'U'           Name.Other
+')'           Punctuation
+'['           Punctuation
+']'           Punctuation
+' '           Text.Whitespace
+'?'           Operator
+' '           Text.Whitespace
+'keyof'       Keyword
+' '           Text.Whitespace
+'U'           Name.Other
+' '           Text.Whitespace
+':'           Operator
+' '           Text.Whitespace
+'never'       Keyword.Type
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'declare'     Keyword.Reserved
+' '           Text.Whitespace
+'const'       Keyword.Declaration
+' '           Text.Whitespace
+'f'           Name.Other
+':'           Operator
+' '           Text.Whitespace
+'unique'      Keyword.Type
+' '           Text.Whitespace
+'symbol'      Keyword.Type
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'function'    Keyword.Declaration
+' '           Text.Whitespace
+'g'           Name.Other
+'('           Punctuation
+'x'           Name.Other
+':'           Operator
+' '           Text.Whitespace
+'any'         Keyword.Type
+')'           Punctuation
+':'           Operator
+' '           Text.Whitespace
+'x'           Name.Other
+' '           Text.Whitespace
+'is'          Keyword
+' '           Text.Whitespace
+'string'      Keyword.Type
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'const'       Keyword.Declaration
+' '           Text.Whitespace
+'h'           Name.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'('           Punctuation
+'x'           Name.Other
+':'           Operator
+' '           Text.Whitespace
+'unknown'     Keyword.Type
+')'           Punctuation
+':'           Operator
+' '           Text.Whitespace
+'asserts'     Keyword
+' '           Text.Whitespace
+'x'           Name.Other
+' '           Text.Whitespace
+'is'          Keyword
+' '           Text.Whitespace
+'H'           Name.Other
+' '           Text.Whitespace
+'=>'          Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'const'       Keyword.Declaration
+' '           Text.Whitespace
+'i'           Name.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+' '           Text.Whitespace
+'satisfies'   Keyword
+' '           Text.Whitespace
+'I'           Name.Other
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'namespace'   Keyword.Reserved
+' '           Text.Whitespace
+'J'           Name.Other
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+''            Text
+'// These are names' Comment.Single
+'\n'          Text.Whitespace
+
+'const'       Keyword.Declaration
+' '           Text.Whitespace
+'object'      Name.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'any'         Name.Other
+'('           Punctuation
+'never'       Name.Other
+'.'           Punctuation
+'x'           Name.Other
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'if'          Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'object'      Name.Other
+' '           Text.Whitespace
+'&&'          Operator
+' '           Text.Whitespace
+'symbol'      Name.Other
+'.'           Punctuation
+'any'         Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'unknown'     Name.Other
+'('           Punctuation
+'object'      Name.Other
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'z'           Name.Other
+'.'           Punctuation
+'object'      Name.Function.Call
+'('           Punctuation
+'{'           Punctuation
+' '           Text.Whitespace
+'never'       Name.Other
+':'           Operator
+' '           Text.Whitespace
+'1'           Keyword.Type
+','           Punctuation
+' '           Text.Whitespace
+'symbol'      Name.Other
+' '           Text.Whitespace
+'}'           Punctuation
+')'           Punctuation
+'.'           Punctuation
+'unique'      Name.Function.Call
+'('           Punctuation
+'is'          Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'infer'       Name.Other
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
