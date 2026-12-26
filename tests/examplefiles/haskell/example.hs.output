@@ -23,10 +23,10 @@
 'Data.Char'   Name.Namespace
 ' '           Text.Whitespace
 '('           Punctuation
-'isControl'   Name.Function
+'isControl'   Name
 ','           Punctuation
 ' '           Text.Whitespace
-'isSpace'     Name.Function
+'isSpace'     Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -39,12 +39,12 @@
 'Data.Char'   Name.Namespace
 ' '           Text.Whitespace
 '('           Punctuation
-'isControl'   Name.Function
+'isControl'   Name
 ','           Punctuation
 ' '           Text.Whitespace
 '--isSpace)'  Comment.Single
 '\n '         Text.Whitespace
-'isSpace'     Name.Function
+'isSpace'     Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -57,12 +57,12 @@
 'Data.Char'   Name.Namespace
 ' '           Text.Whitespace
 '('           Punctuation
-'isControl'   Name.Function
+'isControl'   Name
 ','           Punctuation
 ' '           Text.Whitespace
 '-- isSpace)' Comment.Single
 '\n '         Text.Whitespace
-'isSpace'     Name.Function
+'isSpace'     Name
 ')'           Punctuation
 '\n\n'        Text.Whitespace
 

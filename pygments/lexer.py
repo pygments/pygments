@@ -19,12 +19,16 @@ from pygments.token import Error, Text, Other, Whitespace, _TokenType
 from pygments.util import get_bool_opt, get_int_opt, get_list_opt, \
     make_analysator, Future, guess_decode
 from pygments.regexopt import regex_opt
+from pygments._firstchar import TokenDefs, state_dispatch
 
 __all__ = ['Lexer', 'RegexLexer', 'ExtendedRegexLexer', 'DelegatingLexer',
            'LexerContext', 'include', 'inherit', 'bygroups', 'using', 'this',
-           'default', 'words', 'line_re']
+           'default', 'words', 'line_re', 'all_lines_re']
 
 line_re = re.compile('.*?\n')
+# The lines of a text, including a last line that does not end with a newline,
+# which `line_re` does not match.
+all_lines_re = re.compile(r'.*\n|.+\Z')
 
 _encoding_map = [(b'\xef\xbb\xbf', 'utf-8'),
                  (b'\xff\xfe\0\0', 'utf-32'),
@@ -127,9 +131,12 @@ class Lexer(metaclass=LexerMeta):
     alias_filenames = []
 
     #: A list of MIME types for content that can be lexed with this lexer.
+    #: They must be lowercase, since the lookup ignores the case of the
+    #: requested MIME type.
     mimetypes = []
 
-    #: Priority, should multiple lexers match and no content is provided
+    #: Priority, should multiple lexers match and no content is provided, or
+    #: the content is rated the same by all of them
     priority = 0
 
     #: URL of the language specification/definition. Used in the Pygments
@@ -231,11 +238,11 @@ class Lexer(metaclass=LexerMeta):
                 text = decoded
             else:
                 text = text.decode(self.encoding)
-                if text.startswith('\ufeff'):
-                    text = text[len('\ufeff'):]
-        else:
-            if text.startswith('\ufeff'):
-                text = text[len('\ufeff'):]
+
+        # A byte order mark is part of the encoding, not of the source code,
+        # so it is dropped for all input types and encodings.
+        if text.startswith('\ufeff'):
+            text = text[len('\ufeff'):]
 
         # text now *is* a unicode string
         text = text.replace('\r\n', '\n')
@@ -603,7 +610,7 @@ class RegexLexerMeta(LexerMeta):
     def process_tokendef(cls, name, tokendefs=None):
         """Preprocess a dictionary of token definitions."""
         with _tokendefs_lock:
-            processed = {}
+            processed = TokenDefs(module=cls.__module__)
             tokendefs = tokendefs or cls.tokens[name]
             for state in list(tokendefs):
                 cls._process_state(tokendefs, processed, state)
@@ -732,10 +739,16 @@ class RegexLexer(Lexer, metaclass=RegexLexerMeta):
         """
         pos = 0
         tokendefs = self._tokens
+        dispatch = state_dispatch(tokendefs)
         statestack = list(stack)
-        statetokens = tokendefs[statestack[-1]]
+        buckets, statetokens = dispatch[statestack[-1]]
+        tlen = len(text)
         while 1:
-            for rexmatch, action, new_state in statetokens:
+            if buckets is not None and pos < tlen:
+                rules = buckets.get(text[pos], statetokens)
+            else:
+                rules = statetokens
+            for rexmatch, action, new_state in rules:
                 m = rexmatch(text, pos)
                 if m:
                     if action is not None:
@@ -767,7 +780,7 @@ class RegexLexer(Lexer, metaclass=RegexLexerMeta):
                             statestack.append(statestack[-1])
                         else:
                             assert False, f"wrong state def: {new_state!r}"
-                        statetokens = tokendefs[statestack[-1]]
+                        buckets, statetokens = dispatch[statestack[-1]]
                     break
             else:
                 # We are here only if all state tokens have been considered
@@ -776,7 +789,7 @@ class RegexLexer(Lexer, metaclass=RegexLexerMeta):
                     if text[pos] == '\n':
                         # at EOL, reset state to "root"
                         statestack = ['root']
-                        statetokens = tokendefs['root']
+                        buckets, statetokens = dispatch['root']
                         yield pos, Whitespace, '\n'
                         pos += 1
                         continue
@@ -812,15 +825,20 @@ class ExtendedRegexLexer(RegexLexer):
         If ``context`` is given, use this lexer context instead.
         """
         tokendefs = self._tokens
+        dispatch = state_dispatch(tokendefs)
         if not context:
             ctx = LexerContext(text, 0)
-            statetokens = tokendefs['root']
+            buckets, statetokens = dispatch['root']
         else:
             ctx = context
-            statetokens = tokendefs[ctx.stack[-1]]
+            buckets, statetokens = dispatch[ctx.stack[-1]]
             text = ctx.text
         while 1:
-            for rexmatch, action, new_state in statetokens:
+            if buckets is not None and ctx.pos < ctx.end:
+                rules = buckets.get(text[ctx.pos], statetokens)
+            else:
+                rules = statetokens
+            for rexmatch, action, new_state in rules:
                 m = rexmatch(text, ctx.pos, ctx.end)
                 if m:
                     if action is not None:
@@ -831,7 +849,7 @@ class ExtendedRegexLexer(RegexLexer):
                             yield from action(self, m, ctx)
                             if not new_state:
                                 # altered the state stack?
-                                statetokens = tokendefs[ctx.stack[-1]]
+                                buckets, statetokens = dispatch[ctx.stack[-1]]
                     # CAUTION: callback must set ctx.pos!
                     if new_state is not None:
                         # state transition
@@ -854,7 +872,7 @@ class ExtendedRegexLexer(RegexLexer):
                             ctx.stack.append(ctx.stack[-1])
                         else:
                             assert False, f"wrong state def: {new_state!r}"
-                        statetokens = tokendefs[ctx.stack[-1]]
+                        buckets, statetokens = dispatch[ctx.stack[-1]]
                     break
             else:
                 try:
@@ -863,7 +881,7 @@ class ExtendedRegexLexer(RegexLexer):
                     if text[ctx.pos] == '\n':
                         # at EOL, reset state to "root"
                         ctx.stack = ['root']
-                        statetokens = tokendefs['root']
+                        buckets, statetokens = dispatch['root']
                         yield ctx.pos, Text, '\n'
                         ctx.pos += 1
                         continue

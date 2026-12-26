@@ -142,7 +142,7 @@ class MonteLexer(RegexLexer):
             (_identifier, Name),
 
             # Punctuation
-            (r'\(|\)|\{|\}|\[|\]|:|,', Punctuation),
+            (r'[(){}\[\]:,]', Punctuation),
 
             # Whitespace
             (' +', Whitespace),

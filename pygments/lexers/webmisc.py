@@ -42,7 +42,7 @@ class DuelLexer(RegexLexer):
             (r'(<%[@=#!:]?)(.*?)(%>)',
              bygroups(Name.Tag, using(JavascriptLexer), Name.Tag)),
             (r'(<%\$)(.*?)(:)(.*?)(%>)',
-             bygroups(Name.Tag, Name.Function, Punctuation, String, Name.Tag)),
+             bygroups(Name.Tag, Name.Namespace, Punctuation, String, Name.Tag)),
             (r'(<%--)(.*?)(--%>)',
              bygroups(Name.Tag, Comment.Multiline, Name.Tag)),
             (r'(<script.*?>)(.*?)(</script>)',
@@ -365,21 +365,21 @@ class XQueryLexer(ExtendedRegexLexer):
              bygroups(Keyword, Whitespace, Keyword, Whitespace, Keyword,
                       Whitespace, Name.Variable),
              'varname'),
-            # (r'\)|\?|\]', Punctuation, '#push'),
-            (r'\)|\?|\]', Punctuation),
+            # (r'[)?\]]', Punctuation, '#push'),
+            (r'[)?\]]', Punctuation),
             (r'(empty)(\s+)(greatest|least)',
              bygroups(Keyword, Whitespace, Keyword)),
             (r'ascending|descending|default', Keyword, '#push'),
             (r'(allowing)(\s+)(empty)',
              bygroups(Keyword, Whitespace, Keyword)),
             (r'external', Keyword),
-            (r'(start|when|end)', Keyword, 'root'),
+            (r'start|when|end', Keyword, 'root'),
             (r'(only)(\s+)(end)', bygroups(Keyword, Whitespace, Keyword),
              'root'),
             (r'collation', Keyword, 'uritooperator'),
 
             # eXist specific XQUF
-            (r'(into|following|preceding|with)', Keyword, 'root'),
+            (r'into|following|preceding|with', Keyword, 'root'),
 
             # support for current context on rhs of Simple Map Operator
             (r'\.', Operator),
@@ -424,16 +424,16 @@ class XQueryLexer(ExtendedRegexLexer):
             (qname, Name.Decorator),
             (r'(\()(' + stringdouble + ')', bygroups(Punctuation, String.Double)),
             (r'(\()(' + stringsingle + ')', bygroups(Punctuation, String.Single)),
-            (r'(\,)(\s+)(' + stringdouble + ')',
+            (r'(,)(\s+)(' + stringdouble + ')',
              bygroups(Punctuation, Text, String.Double)),
-            (r'(\,)(\s+)(' + stringsingle + ')',
+            (r'(,)(\s+)(' + stringsingle + ')',
              bygroups(Punctuation, Text, String.Single)),
             (r'\)', Punctuation),
-            (r'(\s+)(\%)', bygroups(Text, Name.Decorator), 'annotationname'),
+            (r'(\s+)(%)', bygroups(Text, Name.Decorator), 'annotationname'),
             (r'(\s+)(variable)(\s+)(\$)',
              bygroups(Text, Keyword.Declaration, Text, Name.Variable), 'varname'),
             (r'(\s+)(function)(\s+)',
-             bygroups(Text, Keyword.Declaration, Text), 'root')
+             bygroups(Text, Keyword.Declaration, Text), ('root', 'function-declaration'))
         ],
         'varname': [
             (r'\(:', Comment, 'comment'),
@@ -461,7 +461,7 @@ class XQueryLexer(ExtendedRegexLexer):
             (r'(item)(\s*)(\()(\s*)(\))(?=[*+?])',
              bygroups(Keyword, Text, Punctuation, Text, Punctuation),
              'occurrenceindicator'),
-            (r'(\(\#)(\s*)', bygroups(Punctuation, Text), 'pragma'),
+            (r'(\(#)(\s*)', bygroups(Punctuation, Text), 'pragma'),
             (r';', Punctuation, '#pop'),
             (r'then|else', Keyword, '#pop'),
             (r'(at)(\s+)(' + stringdouble + ')',
@@ -601,12 +601,12 @@ class XQueryLexer(ExtendedRegexLexer):
             (r'#\)', Punctuation, 'operator'),
             (r'\t|\r|\n|[\u0020-\uD7FF]|[\uE000-\uFFFD]|[\U00010000-\U0010FFFF]',
              Literal),
-            (r'(\s+)', Whitespace),
+            (r'\s+', Whitespace),
         ],
         'occurrenceindicator': [
             include('whitespace'),
             (r'\(:', Comment, 'comment'),
-            (r'\*|\?|\+', Operator, 'operator'),
+            (r'[*?+]', Operator, 'operator'),
             (r':=', Operator, 'root'),
             default('operator'),
         ],
@@ -617,7 +617,13 @@ class XQueryLexer(ExtendedRegexLexer):
         'qname_braren': [
             include('whitespace'),
             (r'(\{)', pushstate_operator_root_callback),
-            (r'(\()', Punctuation, 'root'),
+            (r'\(', Punctuation, 'root'),
+        ],
+        'function-declaration': [
+            include('whitespace'),
+            (r'\(:', Comment, 'comment'),
+            (qname, Name.Function, ('#pop', 'qname_braren')),
+            default('#pop'),
         ],
         'element_qname': [
             (qname, Name.Variable, 'root'),
@@ -633,9 +639,9 @@ class XQueryLexer(ExtendedRegexLexer):
             # order on numbers matters - handle most complex first
             (r'\d+(\.\d*)?[eE][+-]?\d+', Number.Float, 'operator'),
             (r'(\.\d+)[eE][+-]?\d+', Number.Float, 'operator'),
-            (r'(\.\d+|\d+\.\d*)', Number.Float, 'operator'),
-            (r'(\d+)', Number.Integer, 'operator'),
-            (r'(\.\.|\.|\))', Punctuation, 'operator'),
+            (r'\.\d+|\d+\.\d*', Number.Float, 'operator'),
+            (r'\d+', Number.Integer, 'operator'),
+            (r'\.\.|\.|\)', Punctuation, 'operator'),
             (r'(declare)(\s+)(construction)',
              bygroups(Keyword.Declaration, Text, Keyword.Declaration), 'operator'),
             (r'(declare)(\s+)(default)(\s+)(order)',
@@ -648,7 +654,7 @@ class XQueryLexer(ExtendedRegexLexer):
             (stringdouble, String.Double, 'operator'),
             (stringsingle, String.Single, 'operator'),
 
-            (r'(\}|\])', popstate_callback),
+            (r'([}\]])', popstate_callback),
 
             # NAMESPACE DECL
             (r'(declare)(\s+)(default)(\s+)(collation)',
@@ -687,7 +693,7 @@ class XQueryLexer(ExtendedRegexLexer):
              'varname'),
 
             # ANNOTATED GLOBAL VARIABLES AND FUNCTIONS
-            (r'(declare)(\s+)(\%)', bygroups(Keyword.Declaration, Whitespace,
+            (r'(declare)(\s+)(%)', bygroups(Keyword.Declaration, Whitespace,
                                              Name.Decorator),
              'annotationname'),
 
@@ -738,9 +744,10 @@ class XQueryLexer(ExtendedRegexLexer):
              'operator'),
 
             (r'(declare|define)(\s+)(function)',
-             bygroups(Keyword.Declaration, Whitespace, Keyword.Declaration)),
+             bygroups(Keyword.Declaration, Whitespace, Keyword.Declaration),
+             'function-declaration'),
 
-            (r'(\{|\[)', pushstate_operator_root_callback),
+            (r'([{\[])', pushstate_operator_root_callback),
 
             (r'(unordered|ordered)(\s*)(\{)',
              pushstate_operator_order_callback),
@@ -782,7 +789,7 @@ class XQueryLexer(ExtendedRegexLexer):
             # eXist specific XQUF
             (r'(update)(\s*)(insert|delete|replace|value|rename)',
              bygroups(Keyword, Whitespace, Keyword)),
-            (r'(into|following|preceding|with)', Keyword),
+            (r'into|following|preceding|with', Keyword),
 
             # Marklogic specific
             (r'(try)(\s*)', bygroups(Keyword, Whitespace), 'root'),
@@ -795,14 +802,14 @@ class XQueryLexer(ExtendedRegexLexer):
             (r'(@'+ncname+')', Name.Attribute, 'operator'),
             (r'@\*:'+ncname, Name.Attribute, 'operator'),
             (r'@\*', Name.Attribute, 'operator'),
-            (r'(@)', Name.Attribute, 'operator'),
+            (r'@', Name.Attribute, 'operator'),
 
             (r'//|/|\+|-|;|,|\(|\)', Punctuation),
 
             # STANDALONE QNAMES
             (qname + r'(?=\s*\{)', Name.Tag, 'qname_braren'),
-            (qname + r'(?=\s*\([^:])', Name.Function, 'qname_braren'),
-            (r'(' + qname + ')(#)([0-9]+)', bygroups(Name.Function, Keyword.Type, Number.Integer)),
+            (qname + r'(?=\s*\([^:])', Name.Function.Call, 'qname_braren'),
+            (r'(' + qname + ')(#)([0-9]+)', bygroups(Name.Function.Call, Keyword.Type, Number.Integer)),
             (qname, Name.Tag, 'operator'),
         ]
     }
@@ -846,7 +853,9 @@ class QmlLexer(RegexLexer):
         'root': [
             (r'^(?=\s|/|<!--)', Text, 'slashstartsregex'),
             include('commentsandwhitespace'),
-            (r'\+\+|--|~|&&|\?|:|\|\||\\(?=\n)|'
+            # after x++ or x--, a slash is a division
+            (r'\+\+|--', Operator),
+            (r'~|&&|\?|:|\|\||\\(?=\n)|'
              r'(<<|>>>?|==?|!=?|[-<>+*%&|^/])=?', Operator, 'slashstartsregex'),
             (r'[{(\[;,]', Punctuation, 'slashstartsregex'),
             (r'[})\].]', Punctuation),
@@ -910,8 +919,8 @@ class CirruLexer(RegexLexer):
             (r'.', String.Escape, '#pop'),
         ],
         'function': [
-            (r'\,', Operator, '#pop'),
-            (r'[^\s"()]+', Name.Function, '#pop'),
+            (r',', Operator, '#pop'),
+            (r'[^\s"()]+', Name.Function.Call, '#pop'),
             (r'\)', Operator, '#pop'),
             (r'(?=\n)', Text, '#pop'),
             (r'\(', Operator, '#push'),
@@ -956,8 +965,8 @@ class SlimLexer(ExtendedRegexLexer):
         ],
 
         'css': [
-            (r'\.[\w:-]+', Name.Class, 'tag'),
-            (r'\#[\w:-]+', Name.Function, 'tag'),
+            (r'\.[\w:-]+', Name.Class.Ref, 'tag'),
+            (r'#[\w:-]+', Name.Attribute, 'tag'),
         ],
 
         'eval-or-plain': [

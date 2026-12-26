@@ -402,7 +402,7 @@ class MoselLexer(RegexLexer):
         'root': [
             (r'\n', Text),
             (r'\s+', Text.Whitespace),
-            (r'!.*?\n', Comment.Single),
+            (r'![^\n]*\n', Comment.Single),
             (r'\(![\s\S]*?!\)', Comment.Multiline),
             (words((
                 'and', 'as', 'break', 'case', 'count', 'declarations', 'do',
@@ -426,7 +426,7 @@ class MoselLexer(RegexLexer):
             (r'(\+|\-|\*|/|=|<=|>=|\||\^|<|>|<>|\.\.|\.|:=|::|:|in|mod|div)',
              Operator),
             (r'[()\[\]{},;]+', Punctuation),
-            (words(FUNCTIONS,  prefix=r'\b', suffix=r'\b'), Name.Function),
+            (words(FUNCTIONS,  prefix=r'\b', suffix=r'\b'), Name.Builtin),
             # a leading dot must not be the second dot of a range like `1..5`
             (r'(\d+\.(?!\.)\d*|(?<!\.)\.\d+)([eE][+-]?\d+)?', Number.Float),
             (r'\d+([eE][+-]?\d+)?', Number.Integer),
@@ -434,14 +434,14 @@ class MoselLexer(RegexLexer):
             (r'0[xX][0-9a-fA-F]+', Number),
             (r'"', String.Double, 'double_quote'),
             (r'\'', String.Single, 'single_quote'),
-            (r'(\w+|(\.(?!\.)))', Text),
+            (r'\w+|(\.(?!\.))', Text),
         ],
         'single_quote': [
             (r'\'', String.Single, '#pop'),
             (r'[^\']+', String.Single),
         ],
         'double_quote': [
-            (r'(\\"|\\[0-7]{1,3}\D|\\[abfnrtv]|\\\\)', String.Escape),
+            (r'\\"|\\[0-7]{1,3}\D|\\[abfnrtv]|\\\\', String.Escape),
             (r'\"', String.Double, '#pop'),
             (r'[^"\\]+', String.Double),
         ],

@@ -54,7 +54,7 @@ class TypoScriptCssDataLexer(RegexLexer):
             (r'\s+', Text),
             # comments
             (r'/\*(?:(?!\*/).)*\*/', Comment),
-            (r'(?<!(#|\'|"))(?:#(?!(?:[a-fA-F0-9]{6}|[a-fA-F0-9]{3}))[^\n#]+|//[^\n]*)',
+            (r'(?<![#\'"])(?:#(?!(?:[a-fA-F0-9]{6}|[a-fA-F0-9]{3}))[^\n#]+|//[^\n]*)',
              Comment),
             # other
             (r'[<>,:=.*%+|]', String),
@@ -76,7 +76,7 @@ class TypoScriptHtmlDataLexer(RegexLexer):
     tokens = {
         'root': [
             # INCLUDE_TYPOSCRIPT
-            (r'(INCLUDE_TYPOSCRIPT)', Name.Class),
+            (r'INCLUDE_TYPOSCRIPT', Name.Builtin),
             # Language label or extension resource FILE:... or LLL:... or EXT:...
             (r'(EXT|FILE|LLL):[^}\n"]*', String),
             # marker: ###MARK###
@@ -140,9 +140,9 @@ class TypoScriptLexer(RegexLexer):
             (r'(?=[\w\-])(HTMLparser|HTMLparser_tags|addParams|cache|encapsLines|'
              r'filelink|if|imageLinkWrap|imgResource|makelinks|numRows|numberFormat|'
              r'parseFunc|replacement|round|select|split|stdWrap|strPad|tableStyle|'
-             r'tags|textStyle|typolink)(?![\w\-])', Name.Function),
+             r'tags|textStyle|typolink)(?![\w\-])', Name.Builtin),
             # Toplevel objects and _*
-            (r'(?:(=?\s*<?\s+|^\s*))(cObj|field|config|content|constants|FEData|'
+            (r'(?:(=?(?:\s+|\s*<\s+)|^\s*))(cObj|field|config|content|constants|FEData|'
              r'file|frameset|includeLibs|lib|page|plugin|register|resources|sitemap|'
              r'sitetitle|styles|temp|tt_[^:.\s]*|types|xmlnews|INCLUDE_TYPOSCRIPT|'
              r'_CSS_DEFAULT_STYLE|_DEFAULT_PI_VARS|_LOCAL_LANG)(?![\w\-])',
@@ -152,32 +152,32 @@ class TypoScriptLexer(RegexLexer):
              r'CTABLE|EDITPANEL|FILE|FILES|FLUIDTEMPLATE|FORM|HMENU|HRULER|HTML|'
              r'IMAGE|IMGTEXT|IMG_RESOURCE|LOAD_REGISTER|MEDIA|MULTIMEDIA|OTABLE|'
              r'PAGE|QTOBJECT|RECORDS|RESTORE_REGISTER|SEARCHRESULT|SVG|SWFOBJECT|'
-             r'TEMPLATE|TEXT|USER|USER_INT)(?![\w\-])', Name.Class),
+             r'TEMPLATE|TEXT|USER|USER_INT)(?![\w\-])', Name.Builtin),
             # Menu states
             (r'(?=[\w\-])(ACTIFSUBRO|ACTIFSUB|ACTRO|ACT|CURIFSUBRO|CURIFSUB|CURRO|'
              r'CUR|IFSUBRO|IFSUB|NO|SPC|USERDEF1RO|USERDEF1|USERDEF2RO|USERDEF2|'
-             r'USRRO|USR)', Name.Class),
+             r'USRRO|USR)', Name.Builtin),
             # Menu objects
             (r'(?=[\w\-])(GMENU_FOLDOUT|GMENU_LAYERS|GMENU|IMGMENUITEM|IMGMENU|'
-             r'JSMENUITEM|JSMENU|TMENUITEM|TMENU_LAYERS|TMENU)', Name.Class),
+             r'JSMENUITEM|JSMENU|TMENUITEM|TMENU_LAYERS|TMENU)', Name.Builtin),
             # PHP objects
-            (r'(?=[\w\-])(PHP_SCRIPT(_EXT|_INT)?)', Name.Class),
-            (r'(?=[\w\-])(userFunc)(?![\w\-])', Name.Function),
+            (r'(?=[\w\-])(PHP_SCRIPT(_EXT|_INT)?)', Name.Builtin),
+            (r'(?=[\w\-])(userFunc)(?![\w\-])', Name.Builtin),
         ],
         'whitespace': [
             (r'\s+', Text),
         ],
         'html': [
-            (r'<\S[^\n>]*>', using(TypoScriptHtmlDataLexer)),
+            (r'<\S[^\n<>]*>', using(TypoScriptHtmlDataLexer)),
             (r'&[^;\n]*;', String),
             (r'(?s)(_CSS_DEFAULT_STYLE)(\s*)(\()(.*(?=\n\)))',
-             bygroups(Name.Class, Text, String.Symbol, using(TypoScriptCssDataLexer))),
+             bygroups(Name.Builtin, Text, String.Symbol, using(TypoScriptCssDataLexer))),
         ],
         'literal': [
             (r'0x[0-9A-Fa-f]+t?', Number.Hex),
             # (r'[0-9]*\.[0-9]+([eE][0-9]+)?[fd]?\s*(?:[^=])', Number.Float),
             (r'[0-9]+', Number.Integer),
-            (r'(###\w+###)', Name.Constant),
+            (r'###\w+###', Name.Constant),
         ],
         'label': [
             # Language label or extension resource FILE:... or LLL:... or EXT:...
@@ -206,13 +206,13 @@ class TypoScriptLexer(RegexLexer):
                 bygroups(String.Symbol, Name.Constant, Operator,
                          Name.Constant, String.Symbol)),  # constant
             # Hex color: #ff0077
-            (r'(#[a-fA-F0-9]{6}\b|#[a-fA-F0-9]{3}\b)', String.Char)
+            (r'#[a-fA-F0-9]{6}\b|#[a-fA-F0-9]{3}\b', String.Char)
         ],
         'comment': [
-            (r'(?<!(#|\'|"))(?:#(?!(?:[a-fA-F0-9]{6}|[a-fA-F0-9]{3}))[^\n#]+|//[^\n]*)',
+            (r'(?<![#\'"])(?:#(?!(?:[a-fA-F0-9]{6}|[a-fA-F0-9]{3}))[^\n#]+|//[^\n]*)',
              Comment),
             (r'/\*(?:(?!\*/).)*\*/', Comment),
-            (r'(\s*#\s*\n)', Comment),
+            (r'\s*#\s*\n', Comment),
         ],
         'other': [
             (r'[\w"\-!/&;]+', Text),

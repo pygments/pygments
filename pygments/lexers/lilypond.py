@@ -75,7 +75,7 @@ class LilyPondLexer(SchemeLexer):
     def get_tokens_unprocessed(self, text):
         """Highlight Scheme variables as LilyPond builtins when applicable."""
         for index, token, value in super().get_tokens_unprocessed(text):
-            if token is Token.Name.Function or token is Token.Name.Variable:
+            if token is Token.Name.Function.Call or token is Token.Name.Variable:
                 if value in scheme_functions:
                     token = Token.Name.Builtin.SchemeFunction
             elif token is Token.Name.Builtin:
@@ -100,6 +100,10 @@ class LilyPondLexer(SchemeLexer):
             # or $ (immediate). #@ and and $@ are the lesser known
             # "list splicing operators".
             (r"[#$]@?", Token.Punctuation, "value"),
+
+            # A bass figure starts with a number or placeholder, unlike
+            # a pitched chord. Keep << and >> as parallel music delimiters.
+            (r"(?<!<)<(?=\s*(?:\[\s*)?[\d_])", Token.Punctuation, "bass-figure"),
 
             # Any kind of punctuation:
             # - sequential music: { },
@@ -203,6 +207,14 @@ class LilyPondLexer(SchemeLexer):
             # a suffix that happens to be a builtin as a builtin (e.g., "myStaff").
             (r"([^\W\d]|-)+?" + NAME_END_RE, Token.Text),
             (r".", Token.Text),
+        ],
+        "bass-figure": [
+            (r"\s+", Token.Text.Whitespace),
+            (r"\d+|_", Token.Number),
+            (r"[\[\]]", Token.Punctuation),
+            (r"\\\\|\\\+|/|\+{1,2}|-{1,2}|!", Token.Name.Builtin.Articulation),
+            # Resume normal lexing at > or at any unfamiliar syntax.
+            default("#pop"),
         ],
         "string": [
             (r'"', Token.String, "#pop"),

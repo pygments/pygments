@@ -11,7 +11,7 @@
 import re
 
 from pygments.lexer import Lexer, RegexLexer, do_insertions, bygroups, \
-    include, default, this, using, words, line_re
+    include, default, this, using, words, all_lines_re
 from pygments.token import Punctuation, Whitespace, \
     Text, Comment, Operator, Keyword, Name, String, Number, Generic
 from pygments.util import shebang_matches
@@ -67,10 +67,17 @@ class BashLexer(RegexLexer):
             (r'\A#!.+\n', Comment.Hashbang),
             (r'#.*\n', Comment.Single),
             (r'\\[\w\W]', String.Escape),
+            # history expansion; not ``[!0-9]``, which negates a glob class
+            (r'(?<!\[)!(?:[!$*^%#]|-\d+|\d+|\?(?:[^?\\\n]|\\.)*\??)',
+             String.Interpol),
             (r'(\b\w+)(\s*)(\+?=)', bygroups(Name.Variable, Whitespace, Operator)),
             (r'[\[\]{}()=]', Operator),
             (r'<<<', Operator),  # here-string
-            (r'<<-?\s*(\'?)\\?(\w+)[\w\W]+?\2', String),
+            # a here-document without its delimiter line extends to the end
+            (r'<<-\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
+             r'(?:[\w\W]*?^\t*\2$|[\w\W]*)', String),
+            (r'<<\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
+             r'(?:[\w\W]*?^\2$|[\w\W]*)', String),
             (r'&&|\|\|', Operator),
         ],
         'data': [
@@ -115,6 +122,9 @@ class BashLexer(RegexLexer):
         ],
         'backticks': [
             (r'`', String.Backtick, '#pop'),
+            # A backtick closes the substitution even within a comment.
+            (r'#(?:\\[^\n]|[^`\\\n])*(?:\\?\n|(?=`))',
+             Comment.Single),
             include('root'),
         ],
     }
@@ -166,7 +176,7 @@ class ShellSessionBaseLexer(Lexer):
         insertions = []
         backslash_continuation = False
 
-        for match in line_re.finditer(text):
+        for match in all_lines_re.finditer(text):
             line = match.group()
 
             venv_match = self._venv.match(line)
@@ -235,9 +245,35 @@ class BashSessionLexer(ShellSessionBaseLexer):
     _example = "console/example.sh-session"
 
     _innerLexerCls = BashLexer
-    _ps1rgx = re.compile(
-        r'^((?:(?:\[.*?\])|(?:\(\S+\))?(?:| |sh\S*?|\w[^\s@:]*[@:]\S+(?:\s+\S+)' \
-        r'?|\[\S+[@:][^\n]+\].+))\s*[$#%❯]\s*)(.*\n?)')
+    # Prompt detection for interactive shell sessions.
+    # Group 1 captures the full prompt prefix and Group 2 captures
+    # the command text that follows on the same line.
+    _ps1rgx = re.compile(r'''
+        ^(
+            # Prompt may start with a bracketed/parenthesized prefix, e.g.
+            # "[venv]" or "(main)", optionally followed by one space.  The
+            # bracket ends at its first "]", so that the alternatives below are
+            # not retried for every later "]"; a single space cannot compete
+            # with the final "\s*" over a long run of blanks.
+            (?:(?:\[[^\]\n]*\]|\(\S+\))[ ]?)?
+            (?:
+                # Shell name such as "sh-3.2"
+                |(?:ba|z)?sh\S*?
+                # Common "user@host[:path]"-style prompt fragments.
+                |\w[^\s@:]*[@:]\S+(?:\s+\S+)?
+                # Busybox puts the path before the sigil, e.g. "/var/log #".
+                # Starting with "/" or "~" keeps output such as "100% done"
+                # from looking like a prompt.
+                |[~/][^\s$#%❯]*
+                # Bracketed host-style prompt fragments.
+                |\[\S+[@:][^\n]+\].+
+            )?
+            # Final prompt sigil and optional surrounding whitespace.
+            \s*[$#%❯]\s*
+        )
+        # Command entered at the prompt (optionally ending in a newline).
+        (.*\n?)
+    ''', re.VERBOSE)
     _ps2 = '> '
 
 
@@ -502,9 +538,14 @@ class BatchLexer(RegexLexer):
              bygroups(String.Double, using(this, state='string'), Text,
                       Punctuation)),
             (r'"', String.Double, ('#pop', 'for2', 'string')),
-            (rf"('(?:%%|{_variable}|[\w\W])*?')([{_nlws}]*)(\))",
+            # Every part of the string must match in only one way, otherwise an
+            # unterminated string backtracks exponentially. The second
+            # alternative is for strings with an unbalanced ``%``.
+            (rf"('(?:%%|{_variable}|(?!%%|{_variable})[\w\W])*?'|"
+             rf"'[\w\W]*?')([{_nlws}]*)(\))",
              bygroups(using(this, state='sqstring'), Text, Punctuation)),
-            (rf'(`(?:%%|{_variable}|[\w\W])*?`)([{_nlws}]*)(\))',
+            (rf'(`(?:%%|{_variable}|(?!%%|{_variable})[\w\W])*?`|'
+             rf'`[\w\W]*?`)([{_nlws}]*)(\))',
              bygroups(using(this, state='bqstring'), Text, Punctuation)),
             include('for2')
         ],
@@ -604,7 +645,8 @@ class TcshLexer(RegexLexer):
             (r'\\[\w\W]', String.Escape),
             (r'(\b\w+)(\s*)(=)', bygroups(Name.Variable, Text, Operator)),
             (r'[\[\]{}()=]+', Operator),
-            (r'<<\s*(\'?)\\?(\w+)[\w\W]+?\2', String),
+            (r'<<\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
+             r'(?:[\w\W]*?^\2$|[\w\W]*)', String),
             (r';', Punctuation),
         ],
         'data': [
@@ -735,7 +777,7 @@ class PowerShellLexer(RegexLexer):
             (r'-({})\b'.format('|'.join(operators)), Operator),
             (r'({})-[a-z_]\w*\b'.format('|'.join(verbs)), Name.Builtin),
             (r'({})\s'.format('|'.join(aliases_)), Name.Builtin),
-            (r'\[[a-z_\[][\w. `,\[\]]*\]', Name.Constant),  # .net [type]s
+            (r'\[[a-z_\[][\w. `,\[\]]{0,128}\]', Name.Constant),  # .net [type]s
             (r'-[a-z_]\w*', Name),
             (r'\w+', Name),
             (r'[.,;:@{}\[\]$()=+*/\\&%!~?^`|<>-]', Punctuation),
@@ -827,7 +869,10 @@ class FishShellLexer(RegexLexer):
             (r'\\[\w\W]', String.Escape),
             (r'(\b\w+)(\s*)(=)', bygroups(Name.Variable, Whitespace, Operator)),
             (r'[\[\]()=]', Operator),
-            (r'<<-?\s*(\'?)\\?(\w+)[\w\W]+?\2', String),
+            (r'<<-\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
+             r'(?:[\w\W]*?^\t*\2$|[\w\W]*)', String),
+            (r'<<\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
+             r'(?:[\w\W]*?^\2$|[\w\W]*)', String),
         ],
         'data': [
             (r'(?s)\$?"(\\.|[^"\\$])*"', String.Double),
@@ -835,7 +880,7 @@ class FishShellLexer(RegexLexer):
             (r"(?s)\$'(\\.|[^'\\])*'", String.Single),
             (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
             (r';', Punctuation),
-            (r'&|\||\^|<|>', Operator),
+            (r'[&|^<>]', Operator),
             (r'\s+', Text),
             (r'\d+(?= |\Z)', Number),
             (r'[^=\s\[\]{}()$"\'`\\<&|;]+', Text),

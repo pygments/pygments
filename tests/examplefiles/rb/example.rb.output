@@ -3521,8 +3521,7 @@
 'sprintf'     Name.Builtin
 '('           Punctuation
 "'"           Literal.String.Single
-'#'           Literal.String.Single
-'<%s: {...}>' Literal.String.Single
+'#<%s: {...}>' Literal.String.Single
 "'"           Literal.String.Single
 ','           Punctuation
 ' '           Text.Whitespace
@@ -3548,8 +3547,7 @@
 'sprintf'     Name.Builtin
 '('           Punctuation
 "'"           Literal.String.Single
-'#'           Literal.String.Single
-'<%s: {%s}>'  Literal.String.Single
+'#<%s: {%s}>' Literal.String.Single
 "'"           Literal.String.Single
 ','           Punctuation
 ' '           Text.Whitespace
@@ -3595,8 +3593,7 @@
 'sprintf'     Name.Builtin
 '('           Punctuation
 "'"           Literal.String.Single
-'#'           Literal.String.Single
-'<%s: {'      Literal.String.Single
+'#<%s: {'     Literal.String.Single
 "'"           Literal.String.Single
 ','           Punctuation
 ' '           Text.Whitespace
@@ -3665,8 +3662,7 @@
 'sprintf'     Name.Builtin
 '('           Punctuation
 "'"           Literal.String.Single
-'#'           Literal.String.Single
-'<%s: {%s}>'  Literal.String.Single
+'#<%s: {%s}>' Literal.String.Single
 "'"           Literal.String.Single
 ','           Punctuation
 ' '           Text.Whitespace
@@ -10146,9 +10142,7 @@
 'debug'       Name
 ' '           Text.Whitespace
 "'"           Literal.String.Single
-'Attribute'   Literal.String.Single
-'#'           Literal.String.Single
-'new(%p)'     Literal.String.Single
+'Attribute#new(%p)' Literal.String.Single
 "'"           Literal.String.Single
 ' '           Text.Whitespace
 '%'           Operator

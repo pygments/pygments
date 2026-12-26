@@ -1,0 +1,131 @@
+---input---
+let a = b"ab\n"
+let c = '\u{41}'
+let n = 10L + 0xFFUL + 3N
+let r = @list.of([1])
+if x is Some(_) { defer () }
+let d = '\u0030' + b'\o102' + "\u5154"
+let f = 1.5F |> @moonbitlang/core.id
+$| line \{x + 1} end
+
+---tokens---
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'a'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'b"'          Literal.String
+'ab'          Literal.String
+'\\n'         Literal.String.Escape
+'"'           Literal.String
+'\n'          Text.Whitespace
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'c'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'\\u{41}'"   Literal.String.Char
+'\n'          Text.Whitespace
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'n'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'10L'         Literal.Number.Integer
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'0xFFUL'      Literal.Number.Hex
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'3N'          Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'r'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'@list'       Name.Namespace
+'.'           Punctuation
+'of'          Name
+'('           Punctuation
+'['           Punctuation
+'1'           Literal.Number.Integer
+']'           Punctuation
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'if'          Keyword
+' '           Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+'is'          Keyword
+' '           Text.Whitespace
+'Some'        Name.Class.Ref
+'('           Punctuation
+'_'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'defer'       Keyword
+' '           Text.Whitespace
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'d'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'\\u0030'"   Literal.String.Char
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+"b'\\o102'"   Literal.String.Char
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'"'           Literal.String
+'\\u5154'     Literal.String.Escape
+'"'           Literal.String
+'\n'          Text.Whitespace
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'f'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1.5F'        Literal.Number.Float
+' '           Text.Whitespace
+'|>'          Operator
+' '           Text.Whitespace
+'@moonbitlang/core' Name.Namespace
+'.'           Punctuation
+'id'          Name
+'\n'          Text.Whitespace
+
+'$|'          Literal.String
+' line '      Literal.String
+'\\{'         Literal.String.Interpol
+'x'           Name
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'}'           Literal.String.Interpol
+' end'        Literal.String
+'\n'          Text.Whitespace

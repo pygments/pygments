@@ -41,7 +41,9 @@
 ' '           Text.Whitespace
 '=='          Operator
 ' '           Text.Whitespace
-"'block'"     Literal.String.Single
+"'"           Literal.String.Single
+'block'       Literal.String.Single
+"'"           Literal.String.Single
 ')'           Punctuation
 ' '           Text.Whitespace
 '{'           Punctuation
@@ -54,7 +56,9 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-"'none'"      Literal.String.Single
+"'"           Literal.String.Single
+'none'        Literal.String.Single
+"'"           Literal.String.Single
 ';'           Punctuation
 '\n       '   Text.Whitespace
 '}'           Punctuation
@@ -71,7 +75,9 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-"'block'"     Literal.String.Single
+"'"           Literal.String.Single
+'block'       Literal.String.Single
+"'"           Literal.String.Single
 ';'           Punctuation
 '\n       '   Text.Whitespace
 '}'           Punctuation
@@ -104,7 +110,7 @@
 '>'           Punctuation
 '\n      '    Text.Whitespace
 '.'           Punctuation
-'path'        Name.Class
+'path'        Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' \n        ' Text.Whitespace
@@ -131,7 +137,7 @@
 '}'           Punctuation
 '\n      '    Text.Whitespace
 '.'           Punctuation
-'error'       Name.Class
+'error'       Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' \n        ' Text.Whitespace
@@ -165,7 +171,7 @@
 '}'           Punctuation
 '\n      '    Text.Whitespace
 '.'           Punctuation
-'load'        Name.Class
+'load'        Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n        '  Text.Whitespace
@@ -185,7 +191,7 @@
 '}'           Punctuation
 '\n      '    Text.Whitespace
 '.'           Punctuation
-'source'      Name.Class
+'source'      Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n        '  Text.Whitespace

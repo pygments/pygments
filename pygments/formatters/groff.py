@@ -60,19 +60,19 @@ class GroffFormatter(Formatter):
         bold = '\\f[CB]' if self.monospaced else '\\f[B]'
         italic = '\\f[CI]' if self.monospaced else '\\f[I]'
 
-        for ttype, ndef in self.style:
+        for ttype, ndef in self.style.iter_styles():
             start = end = ''
-            if ndef['color']:
-                start += '\\m[{}]'.format(ndef['color'])
+            if ndef.color:
+                start += f'\\m[{ndef.color[1:]}]'
                 end = '\\m[]' + end
-            if ndef['bold']:
+            if ndef.bold:
                 start += bold
                 end = regular + end
-            if ndef['italic']:
+            if ndef.italic:
                 start += italic
                 end = regular + end
-            if ndef['bgcolor']:
-                start += '\\M[{}]'.format(ndef['bgcolor'])
+            if ndef.bgcolor:
+                start += f'\\M[{ndef.bgcolor[1:]}]'
                 end = '\\M[]' + end
 
             self.styles[ttype] = start, end
@@ -80,9 +80,11 @@ class GroffFormatter(Formatter):
 
     def _define_colors(self, outfile):
         colors = set()
-        for _, ndef in self.style:
-            if ndef['color'] is not None:
-                colors.add(ndef['color'])
+        for _, ndef in self.style.iter_styles():
+            if ndef.color is not None:
+                colors.add(ndef.color[1:])
+            if ndef.bgcolor is not None:
+                colors.add(ndef.bgcolor[1:])
 
         for color in sorted(colors):
             outfile.write('.defcolor ' + color + ' rgb #' + color + '\n')

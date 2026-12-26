@@ -54,7 +54,7 @@ class StataLexer(RegexLexer):
             (r'(^//|(?<=\s)//)(?!/)', Comment.Single, 'comments-double-slash'),
             (r'^[^\S\n]*\*', Comment.Single, 'comments-star'),
             (r'/\*', Comment.Multiline, 'comments-block'),
-            (r'(^///|(?<=\s)///)', Comment.Special, 'comments-triple-slash')
+            (r'^///|(?<=\s)///', Comment.Special, 'comments-triple-slash')
         ],
         'comments-block': [
             (r'/\*', Comment.Multiline, '#push'),
@@ -147,7 +147,7 @@ class StataLexer(RegexLexer):
         # Built in functions and statements
         'keywords': [
             (words(builtins_functions, prefix = r'\b', suffix = r'(?=\()'),
-             Name.Function),
+             Name.Builtin),
             (words(builtins_base, prefix = r'(^[^\S\n]*|\s)', suffix = r'\b'),
              Keyword),
         ],

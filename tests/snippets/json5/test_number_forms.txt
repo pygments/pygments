@@ -1,0 +1,26 @@
+---input---
+[3.14159, 1e+5, 2.50E-3, 5., +.25, -NaN, +NaN]
+
+---tokens---
+'['           Punctuation
+'3.14159'     Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1e+5'        Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'2.50E-3'     Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'5.'          Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'+.25'        Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'-NaN'        Keyword
+','           Punctuation
+' '           Text.Whitespace
+'+NaN'        Keyword
+']'           Punctuation
+'\n'          Text.Whitespace

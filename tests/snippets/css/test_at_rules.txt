@@ -1,0 +1,102 @@
+---input---
+@media (min-width:40rem) and (min-resolution: 2x) { a { b: c } }
+@font-face { font-family: X; src: url(a.woff2) format("woff2"); }
+@keyframes spin { from { a: 0 } 50.5% { a: 1 } }
+
+---tokens---
+'@'           Punctuation
+'media'       Keyword
+' '           Text.Whitespace
+'('           Operator
+'min-width'   Name.Tag
+':'           Operator
+'40'          Literal.Number.Integer
+'rem'         Keyword.Type
+')'           Operator
+' '           Text.Whitespace
+'and'         Name.Tag
+' '           Text.Whitespace
+'('           Operator
+'min-resolution' Name.Tag
+':'           Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+'x'           Keyword.Type
+')'           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'a'           Name.Tag
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'b'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'c'           Name
+' '           Text.Whitespace
+'}'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'@'           Punctuation
+'font-face'   Keyword
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'font-family' Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'X'           Name
+';'           Punctuation
+' '           Text.Whitespace
+'src'         Name
+':'           Punctuation
+' '           Text.Whitespace
+'url'         Name.Builtin
+'('           Punctuation
+'a.woff2'     Literal.String.Other
+')'           Punctuation
+' '           Text.Whitespace
+'format'      Name.Function.Call
+'('           Punctuation
+'"woff2"'     Literal.String.Double
+')'           Punctuation
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'@'           Punctuation
+'keyframes'   Keyword
+' '           Text.Whitespace
+'spin'        Name.Tag
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'from'        Name.Tag
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'a'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+' '           Text.Whitespace
+'}'           Punctuation
+' '           Text.Whitespace
+'50.5'        Literal.Number.Float
+'%'           Keyword.Type
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'a'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'}'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace

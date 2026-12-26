@@ -368,7 +368,7 @@ class IsabelleLexer(RegexLexer):
 
             (words(keyword_proof_script, prefix=r'\b', suffix=r'\b'), Keyword.Pseudo),
 
-            (r'\\<(\w|\^)*>', Text.Symbol),
+            (r'\\<[\w^]*>', Text.Symbol),
 
             (r"'[^\W\d][.\w']*", Name.Type),
 
@@ -392,19 +392,19 @@ class IsabelleLexer(RegexLexer):
             (r'\{\*|‹', String, '#push'),
             (r'\\<close>', String.Symbol, '#pop'),
             (r'\*\}|›', String, '#pop'),
-            (r'\\<(\w|\^)*>', String.Symbol),
+            (r'\\<[\w^]*>', String.Symbol),
             (r'[{*}\\]', String),
         ],
         'string': [
             (r'[^"\\]+', String),
-            (r'\\<(\w|\^)*>', String.Symbol),
+            (r'\\<[\w^]*>', String.Symbol),
             (r'\\"', String),
             (r'\\', String),
             (r'"', String, '#pop'),
         ],
         'fact': [
             (r'[^`\\]+', String.Other),
-            (r'\\<(\w|\^)*>', String.Symbol),
+            (r'\\<[\w^]*>', String.Symbol),
             (r'\\`', String.Other),
             (r'\\', String.Other),
             (r'`', String.Other, '#pop'),

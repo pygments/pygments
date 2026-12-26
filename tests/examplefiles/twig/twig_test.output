@@ -124,7 +124,7 @@
 '['           Operator
 ']'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "','"         Literal.String.Single
 ')'           Operator
@@ -141,7 +141,7 @@
 '2'           Literal.Number
 ']'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "','"         Literal.String.Single
 ')'           Operator
@@ -158,7 +158,7 @@
 '"bar"'       Literal.String.Double
 ']'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "','"         Literal.String.Single
 ')'           Operator
@@ -181,7 +181,7 @@
 "'bar'"       Literal.String.Single
 '}'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "','"         Literal.String.Single
 ')'           Operator
@@ -204,9 +204,9 @@
 "'bar'"       Literal.String.Single
 '}'           Operator
 '|'           Operator
-'keys'        Name.Function
+'keys'        Name.Function.Call
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "','"         Literal.String.Single
 ')'           Operator
@@ -229,7 +229,7 @@
 "'bar'"       Literal.String.Single
 '}'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "','"         Literal.String.Single
 ')'           Operator
@@ -252,9 +252,9 @@
 "'bar'"       Literal.String.Single
 '}'           Operator
 '|'           Operator
-'keys'        Name.Function
+'keys'        Name.Function.Call
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "','"         Literal.String.Single
 ')'           Operator
@@ -311,7 +311,7 @@
 '2'           Literal.Number
 ']'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "','"         Literal.String.Single
 ')'           Operator
@@ -329,7 +329,7 @@
 '"foo"'       Literal.String.Double
 ']'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "','"         Literal.String.Single
 ')'           Operator
@@ -349,7 +349,7 @@
 ']'           Operator
 ']'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "','"         Literal.String.Single
 ')'           Operator
@@ -365,12 +365,12 @@
 '['           Operator
 "'foo'"       Literal.String.Single
 '|'           Operator
-'upper'       Name.Function
+'upper'       Name.Function.Call
 ','           Operator
 ' '           Text
 'bar'         Name.Variable
 '|'           Operator
-'upper'       Name.Function
+'upper'       Name.Function.Call
 ','           Operator
 ' '           Text
 'bar'         Name.Variable
@@ -380,7 +380,7 @@
 'foo'         Name.Variable
 ']'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "','"         Literal.String.Single
 ')'           Operator
@@ -403,7 +403,7 @@
 '\n  '        Text
 ']'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "','"         Literal.String.Single
 ')'           Operator
@@ -493,9 +493,9 @@
 ' '           Text
 'ary'         Name.Variable
 '|'           Operator
-'keys'        Name.Function
+'keys'        Name.Function.Call
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "','"         Literal.String.Single
 ')'           Operator
@@ -507,7 +507,7 @@
 ' '           Text
 'ary'         Name.Variable
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "','"         Literal.String.Single
 ')'           Operator
@@ -734,8 +734,7 @@
 
 '{{'          Comment.Preproc
 ' '           Text
-'2'           Literal.Number
-'0'           Literal.Number
+'20'          Literal.Number
 ' '           Text
 '/'           Operator
 '/'           Operator
@@ -794,7 +793,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -952,7 +951,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'divisible'   Name.Function
+'divisible'   Name.Function.Call
 ' '           Text
 'by'          Name.Variable
 '('           Operator
@@ -974,7 +973,7 @@
 ' '           Text
 'not'         Keyword
 ' '           Text
-'divisible'   Name.Function
+'divisible'   Name.Function.Call
 ' '           Text
 'by'          Name.Variable
 '('           Operator
@@ -994,7 +993,7 @@
 ' '           Text
 'is'          Keyword
 '    '        Text
-'divisible'   Name.Function
+'divisible'   Name.Function.Call
 '   '         Text
 'by'          Name.Variable
 '   '         Text
@@ -1017,7 +1016,7 @@
 ' '           Text
 'not'         Keyword
 '\n   '       Text
-'divisible'   Name.Function
+'divisible'   Name.Function.Call
 '\n   '       Text
 'by'          Name.Variable
 '\n   '       Text
@@ -1093,11 +1092,11 @@
 ' '           Text
 "'a'"         Literal.String.Single
 '|'           Operator
-'upper'       Name.Function
+'upper'       Name.Function.Call
 '..'          Operator
 "'z'"         Literal.String.Single
 '|'           Operator
-'upper'       Name.Function
+'upper'       Name.Function.Call
 ' '           Text
 '%}'          Comment.Preproc
 '{{'          Comment.Preproc
@@ -1161,8 +1160,7 @@
 ' '           Text
 '..'          Operator
 ' '           Text
-'1'           Literal.Number
-'0'           Literal.Number
+'10'          Literal.Number
 ' '           Text
 '-'           Operator
 ' '           Text
@@ -1567,8 +1565,7 @@
 "'a'"         Literal.String.Single
 ','           Operator
 ' '           Text
-'4'           Literal.Number
-'3'           Literal.Number
+'43'          Literal.Number
 ')'           Operator
 ' '           Text
 '}}'          Comment.Preproc
@@ -1707,7 +1704,7 @@
 ' '           Text
 "'a'"         Literal.String.Single
 '|'           Operator
-'upper'       Name.Function
+'upper'       Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -1718,7 +1715,7 @@
 "'a'"         Literal.String.Single
 ')'           Operator
 '|'           Operator
-'upper'       Name.Function
+'upper'       Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -1728,7 +1725,7 @@
 '-'           Operator
 '1'           Literal.Number
 '|'           Operator
-'upper'       Name.Function
+'upper'       Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -1761,7 +1758,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -1783,7 +1780,7 @@
 ' '           Text
 'not'         Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -1803,7 +1800,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -1825,7 +1822,7 @@
 ' '           Text
 'not'         Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -1845,7 +1842,7 @@
 ' '           Text
 'is'          Keyword
 '   '         Text
-'same'        Name.Function
+'same'        Name.Function.Call
 '    '        Text
 'as'          Name.Variable
 '   '         Text
@@ -1868,7 +1865,7 @@
 ' '           Text
 'not'         Keyword
 '\n    '      Text
-'same'        Name.Function
+'same'        Name.Function.Call
 '\n    '      Text
 'as'          Name.Variable
 '\n    '      Text
@@ -2379,7 +2376,7 @@
 '5.5'         Literal.Number
 ')'           Operator
 '|'           Operator
-'abs'         Name.Function
+'abs'         Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -2391,7 +2388,7 @@
 '5'           Literal.Number
 ')'           Operator
 '|'           Operator
-'abs'         Name.Function
+'abs'         Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -2403,7 +2400,7 @@
 '0'           Literal.Number
 ')'           Operator
 '|'           Operator
-'abs'         Name.Function
+'abs'         Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -2412,7 +2409,7 @@
 ' '           Text
 '0'           Literal.Number
 '|'           Operator
-'abs'         Name.Function
+'abs'         Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -2421,7 +2418,7 @@
 ' '           Text
 '5'           Literal.Number
 '|'           Operator
-'abs'         Name.Function
+'abs'         Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -2430,7 +2427,7 @@
 ' '           Text
 '5.5'         Literal.Number
 '|'           Operator
-'abs'         Name.Function
+'abs'         Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -2439,7 +2436,7 @@
 ' '           Text
 'number1'     Name.Variable
 '|'           Operator
-'abs'         Name.Function
+'abs'         Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -2448,7 +2445,7 @@
 ' '           Text
 'number2'     Name.Variable
 '|'           Operator
-'abs'         Name.Function
+'abs'         Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -2457,7 +2454,7 @@
 ' '           Text
 'number3'     Name.Variable
 '|'           Operator
-'abs'         Name.Function
+'abs'         Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -2466,7 +2463,7 @@
 ' '           Text
 'number4'     Name.Variable
 '|'           Operator
-'abs'         Name.Function
+'abs'         Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -2475,7 +2472,7 @@
 ' '           Text
 'number5'     Name.Variable
 '|'           Operator
-'abs'         Name.Function
+'abs'         Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -2484,7 +2481,7 @@
 ' '           Text
 'number6'     Name.Variable
 '|'           Operator
-'abs'         Name.Function
+'abs'         Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n--DATA--\nreturn array(\'number1\' => -5.5, \'number2\' => -5, \'number3\' => -0, \'number4\' => 0, \'number5\' => 5, \'number6\' => 5.5)\n--EXPECT--\n5.5\n5\n0\n0\n5\n5.5\n5.5\n5\n0\n0\n5\n5.5\n--TEST--\n"batch" filter\n--TEMPLATE--\n' Other
@@ -2499,7 +2496,7 @@
 ' '           Text
 'items'       Name.Variable
 '|'           Operator
-'batch'       Name.Function
+'batch'       Name.Function.Call
 '('           Operator
 '3.1'         Literal.Number
 ')'           Operator
@@ -2548,7 +2545,7 @@
 ' '           Text
 'items'       Name.Variable
 '|'           Operator
-'batch'       Name.Function
+'batch'       Name.Function.Call
 '('           Operator
 '3'           Literal.Number
 ')'           Operator
@@ -2597,7 +2594,7 @@
 ' '           Text
 'items'       Name.Variable
 '|'           Operator
-'batch'       Name.Function
+'batch'       Name.Function.Call
 '('           Operator
 '3'           Literal.Number
 ','           Operator
@@ -2649,7 +2646,7 @@
 ' '           Text
 'items'       Name.Variable
 '|'           Operator
-'batch'       Name.Function
+'batch'       Name.Function.Call
 '('           Operator
 '3'           Literal.Number
 ','           Operator
@@ -2701,7 +2698,7 @@
 ' '           Text
 'items'       Name.Variable
 '|'           Operator
-'batch'       Name.Function
+'batch'       Name.Function.Call
 '('           Operator
 '3'           Literal.Number
 ','           Operator
@@ -2747,7 +2744,7 @@
 ' '           Text
 '"愛していますか？"'  Literal.String.Double
 '|'           Operator
-'convert_encoding' Name.Function
+'convert_encoding' Name.Function.Call
 '('           Operator
 "'ISO-2022-JP'" Literal.String.Single
 ','           Operator
@@ -2755,7 +2752,7 @@
 "'UTF-8'"     Literal.String.Single
 ')'           Operator
 '|'           Operator
-'convert_encoding' Name.Function
+'convert_encoding' Name.Function.Call
 '('           Operator
 "'UTF-8'"     Literal.String.Single
 ','           Operator
@@ -2770,7 +2767,7 @@
 ' '           Text
 'date2'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -2779,7 +2776,7 @@
 ' '           Text
 'date2'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'%d days'"   Literal.String.Single
 ')'           Operator
@@ -2791,7 +2788,7 @@
 ' '           Text
 'date1'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -2800,7 +2797,7 @@
 ' '           Text
 'date1'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'d/m/Y'"     Literal.String.Single
 ')'           Operator
@@ -2812,7 +2809,7 @@
 ' '           Text
 'date1'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -2821,7 +2818,7 @@
 ' '           Text
 'date1'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'d/m/Y'"     Literal.String.Single
 ')'           Operator
@@ -2833,7 +2830,7 @@
 ' '           Text
 'date1'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'d/m/Y H:i:s'" Literal.String.Single
 ','           Operator
@@ -2848,7 +2845,7 @@
 ' '           Text
 'date1'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'d/m/Y H:i:s'" Literal.String.Single
 ','           Operator
@@ -2863,7 +2860,7 @@
 ' '           Text
 'date1'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'d/m/Y H:i:s'" Literal.String.Single
 ')'           Operator
@@ -2875,7 +2872,7 @@
 ' '           Text
 'date2'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'d/m/Y H:i:s P'" Literal.String.Single
 ','           Operator
@@ -2890,7 +2887,7 @@
 ' '           Text
 'date2'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'d/m/Y H:i:s P'" Literal.String.Single
 ','           Operator
@@ -2905,7 +2902,7 @@
 ' '           Text
 'date2'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'d/m/Y H:i:s P'" Literal.String.Single
 ','           Operator
@@ -2920,7 +2917,7 @@
 ' '           Text
 'date2'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'e'"         Literal.String.Single
 ','           Operator
@@ -2935,7 +2932,7 @@
 ' '           Text
 'date2'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'e'"         Literal.String.Single
 ','           Operator
@@ -2950,7 +2947,7 @@
 ' '           Text
 'date1'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -2959,7 +2956,7 @@
 ' '           Text
 'date1'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'%d days %h hours'" Literal.String.Single
 ')'           Operator
@@ -2971,7 +2968,7 @@
 ' '           Text
 'date1'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'%d days %h hours'" Literal.String.Single
 ','           Operator
@@ -2986,12 +2983,12 @@
 ' '           Text
 'date1'       Name.Variable
 '|'           Operator
-'date_modify' Name.Function
+'date_modify' Name.Function.Call
 '('           Operator
 "'-1day'"     Literal.String.Single
 ')'           Operator
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'Y-m-d H:i:s'" Literal.String.Single
 ')'           Operator
@@ -3003,12 +3000,12 @@
 ' '           Text
 'date2'       Name.Variable
 '|'           Operator
-'date_modify' Name.Function
+'date_modify' Name.Function.Call
 '('           Operator
 "'-1day'"     Literal.String.Single
 ')'           Operator
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'Y-m-d H:i:s'" Literal.String.Single
 ')'           Operator
@@ -3020,7 +3017,7 @@
 ' '           Text
 'date'        Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 'format'      Name.Variable
 '='           Operator
@@ -3039,7 +3036,7 @@
 ' '           Text
 'date'        Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 'timezone'    Name.Variable
 '='           Operator
@@ -3058,7 +3055,7 @@
 ' '           Text
 'date'        Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'d/m/Y H:i:s P'" Literal.String.Single
 ','           Operator
@@ -3075,7 +3072,7 @@
 ' '           Text
 'date1'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -3084,7 +3081,7 @@
 ' '           Text
 'date1'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'d/m/Y'"     Literal.String.Single
 ')'           Operator
@@ -3096,7 +3093,7 @@
 ' '           Text
 'date1'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'d/m/Y H:i:s'" Literal.String.Single
 ','           Operator
@@ -3111,7 +3108,7 @@
 ' '           Text
 'date1'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'d/m/Y H:i:s P'" Literal.String.Single
 ','           Operator
@@ -3126,7 +3123,7 @@
 ' '           Text
 'date1'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'d/m/Y H:i:s P'" Literal.String.Single
 ','           Operator
@@ -3141,7 +3138,7 @@
 ' '           Text
 'date1'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'e'"         Literal.String.Single
 ')'           Operator
@@ -3153,7 +3150,7 @@
 ' '           Text
 'date1'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'d/m/Y H:i:s'" Literal.String.Single
 ')'           Operator
@@ -3165,7 +3162,7 @@
 ' '           Text
 'date2'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -3174,7 +3171,7 @@
 ' '           Text
 'date2'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'d/m/Y'"     Literal.String.Single
 ')'           Operator
@@ -3186,7 +3183,7 @@
 ' '           Text
 'date2'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'d/m/Y H:i:s'" Literal.String.Single
 ','           Operator
@@ -3201,7 +3198,7 @@
 ' '           Text
 'date2'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'d/m/Y H:i:s'" Literal.String.Single
 ','           Operator
@@ -3216,7 +3213,7 @@
 ' '           Text
 'date2'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'d/m/Y H:i:s'" Literal.String.Single
 ')'           Operator
@@ -3228,7 +3225,7 @@
 ' '           Text
 'date3'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -3237,7 +3234,7 @@
 ' '           Text
 'date3'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'d/m/Y'"     Literal.String.Single
 ')'           Operator
@@ -3249,7 +3246,7 @@
 ' '           Text
 'date4'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -3258,7 +3255,7 @@
 ' '           Text
 'date4'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'d/m/Y'"     Literal.String.Single
 ')'           Operator
@@ -3270,7 +3267,7 @@
 ' '           Text
 'date5'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -3279,7 +3276,7 @@
 ' '           Text
 'date5'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'d/m/Y'"     Literal.String.Single
 ')'           Operator
@@ -3291,7 +3288,7 @@
 ' '           Text
 'date6'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'d/m/Y H:i:s P'" Literal.String.Single
 ','           Operator
@@ -3306,7 +3303,7 @@
 ' '           Text
 'date6'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'d/m/Y H:i:s P'" Literal.String.Single
 ','           Operator
@@ -3321,7 +3318,7 @@
 ' '           Text
 'date6'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'d/m/Y H:i:s P'" Literal.String.Single
 ','           Operator
@@ -3336,7 +3333,7 @@
 ' '           Text
 'date6'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'e'"         Literal.String.Single
 ','           Operator
@@ -3351,7 +3348,7 @@
 ' '           Text
 'date6'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'e'"         Literal.String.Single
 ','           Operator
@@ -3366,7 +3363,7 @@
 ' '           Text
 'date7'       Name.Variable
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n--DATA--\ndate_default_timezone_set(\'Europe/Paris\');\nreturn array(\n    \'date1\' => mktime(13, 45, 0, 10, 4, 2010),\n    \'date2\' => new DateTime(\'2010-10-04 13:45\'),\n    \'date3\' => \'2010-10-04 13:45\',\n    \'date4\' => 1286199900, // DateTime::createFromFormat(\'Y-m-d H:i\', \'2010-10-04 13:45\', new DateTimeZone(\'UTC\'))->getTimestamp() -- A unixtimestamp is always GMT\n    \'date5\' => -189291360, // DateTime::createFromFormat(\'Y-m-d H:i\', \'1964-01-02 03:04\', new DateTimeZone(\'UTC\'))->getTimestamp(),\n    \'date6\' => new DateTime(\'2010-10-04 13:45\', new DateTimeZone(\'America/New_York\')),\n    \'date7\' => \'2010-01-28T15:00:00+05:00\',\n    \'timezone1\' => new DateTimeZone(\'America/New_York\'),\n)\n--EXPECT--\nOctober 4, 2010 13:45\n04/10/2010\n04/10/2010 19:45:00\n04/10/2010 19:45:00 +08:00\n04/10/2010 06:45:00 -05:00\nEurope/Paris\n04/10/2010 13:45:00\n\nOctober 4, 2010 13:45\n04/10/2010\n04/10/2010 19:45:00\n04/10/2010 07:45:00\n04/10/2010 13:45:00\n\nOctober 4, 2010 13:45\n04/10/2010\n\nOctober 4, 2010 15:45\n04/10/2010\n\nJanuary 2, 1964 04:04\n02/01/1964\n\n04/10/2010 19:45:00 +02:00\n05/10/2010 01:45:00 +08:00\n04/10/2010 13:45:00 -04:00\nEurope/Paris\nAmerica/New_York\n\nJanuary 28, 2010 11:00\n--TEST--\n"default" filter\n--TEMPLATE--\nVariable:\n' Other
@@ -3376,14 +3373,14 @@
 'definedVar'  Name.Variable
 '                  ' Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'default'"   Literal.String.Single
 ')'           Operator
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -3406,14 +3403,14 @@
 'zeroVar'     Name.Variable
 '                     ' Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'default'"   Literal.String.Single
 ')'           Operator
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -3436,14 +3433,14 @@
 'emptyVar'    Name.Variable
 '                    ' Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'default'"   Literal.String.Single
 ')'           Operator
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -3466,14 +3463,14 @@
 'nullVar'     Name.Variable
 '                     ' Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'default'"   Literal.String.Single
 ')'           Operator
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -3496,14 +3493,14 @@
 'undefinedVar' Name.Variable
 '                ' Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'default'"   Literal.String.Single
 ')'           Operator
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -3527,14 +3524,14 @@
 '.definedVar' Name.Variable
 '           ' Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'default'"   Literal.String.Single
 ')'           Operator
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -3560,14 +3557,14 @@
 ']'           Operator
 '        '    Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'default'"   Literal.String.Single
 ')'           Operator
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -3591,14 +3588,14 @@
 '.zeroVar'    Name.Variable
 '              ' Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'default'"   Literal.String.Single
 ')'           Operator
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -3622,14 +3619,14 @@
 '.emptyVar'   Name.Variable
 '             ' Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'default'"   Literal.String.Single
 ')'           Operator
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -3653,14 +3650,14 @@
 '.nullVar'    Name.Variable
 '              ' Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'default'"   Literal.String.Single
 ')'           Operator
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -3684,14 +3681,14 @@
 '.undefinedVar' Name.Variable
 '         '   Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'default'"   Literal.String.Single
 ')'           Operator
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -3717,14 +3714,14 @@
 ']'           Operator
 '      '      Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'default'"   Literal.String.Single
 ')'           Operator
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -3748,14 +3745,14 @@
 '.foo'        Name.Variable
 '            ' Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'default'"   Literal.String.Single
 ')'           Operator
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -3778,14 +3775,14 @@
 "'defined'"   Literal.String.Single
 '                   ' Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'default'"   Literal.String.Single
 ')'           Operator
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -3808,14 +3805,14 @@
 '0'           Literal.Number
 '                           ' Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'default'"   Literal.String.Single
 ')'           Operator
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -3838,14 +3835,14 @@
 "''"          Literal.String.Single
 '                          ' Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'default'"   Literal.String.Single
 ')'           Operator
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -3868,14 +3865,14 @@
 'null'        Keyword.Pseudo
 '                        ' Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'default'"   Literal.String.Single
 ')'           Operator
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -3902,7 +3899,7 @@
 'nullVar'     Name.Variable
 '               ' Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'k'"         Literal.String.Single
 ')'           Operator
@@ -3920,7 +3917,7 @@
 '.nullVar'    Name.Variable
 '        '    Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'k'"         Literal.String.Single
 ')'           Operator
@@ -3934,14 +3931,14 @@
 '.foo'        Name.Variable
 '                  ' Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'default'"   Literal.String.Single
 ')'           Operator
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -3965,14 +3962,14 @@
 '.undefinedMethod' Name.Variable
 '      '      Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'default'"   Literal.String.Single
 ')'           Operator
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -3998,14 +3995,14 @@
 ')'           Operator
 '             ' Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'default'"   Literal.String.Single
 ')'           Operator
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -4032,14 +4029,14 @@
 ')'           Operator
 '          '  Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'default'"   Literal.String.Single
 ')'           Operator
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -4065,14 +4062,14 @@
 ')'           Operator
 '    '        Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'default'"   Literal.String.Single
 ')'           Operator
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -4099,14 +4096,14 @@
 ')'           Operator
 ' '           Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'default'"   Literal.String.Single
 ')'           Operator
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -4132,14 +4129,14 @@
 '.bar'        Name.Variable
 ' '           Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'default'"   Literal.String.Single
 ')'           Operator
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -4164,14 +4161,14 @@
 '.0'          Literal.Number
 '       '     Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'default'"   Literal.String.Single
 ')'           Operator
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -4200,14 +4197,14 @@
 ']'           Operator
 '   '         Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'default'"   Literal.String.Single
 ')'           Operator
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -4232,14 +4229,14 @@
 '.foo'        Name.Variable
 '             ' Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'default'"   Literal.String.Single
 ')'           Operator
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -4264,14 +4261,14 @@
 '.undefinedMethod' Name.Variable
 ' '           Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'default'"   Literal.String.Single
 ')'           Operator
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -4296,14 +4293,14 @@
 '.self'       Name.Variable
 ' '           Text
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'default'"   Literal.String.Single
 ')'           Operator
 ' '           Text
 'is'          Keyword
 ' '           Text
-'same'        Name.Function
+'same'        Name.Function.Call
 ' '           Text
 'as'          Name.Variable
 '('           Operator
@@ -4325,7 +4322,7 @@
 ' '           Text
 "'bar'"       Literal.String.Single
 '|'           Operator
-'foo_path'    Name.Function
+'foo_path'    Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -4334,7 +4331,7 @@
 ' '           Text
 "'bar'"       Literal.String.Single
 '|'           Operator
-'a_foo_b_bar' Name.Function
+'a_foo_b_bar' Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n--DATA--\nreturn array()\n--EXPECT--\nfoo/bar\na/b/bar\n--TEST--\n"escape" filter does not escape with the html strategy when using the html_attr strategy\n--TEMPLATE--\n' Other
@@ -4343,7 +4340,7 @@
 ' '           Text
 "'<br />'"    Literal.String.Single
 '|'           Operator
-'escape'      Name.Function
+'escape'      Name.Function.Call
 '('           Operator
 "'html_attr'" Literal.String.Single
 ')'           Operator
@@ -4355,7 +4352,7 @@
 ' '           Text
 '"愛していますか？ <br />"' Literal.String.Double
 '|'           Operator
-'e'           Name.Function
+'e'           Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n--DATA--\nreturn array()\n--EXPECT--\n愛していますか？ &lt;br /&gt;\n--TEST--\n"escape" filter\n--TEMPLATE--\n' Other
@@ -4364,7 +4361,7 @@
 ' '           Text
 '"foo <br />"' Literal.String.Double
 '|'           Operator
-'e'           Name.Function
+'e'           Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n--DATA--\nreturn array()\n--EXPECT--\nfoo &lt;br /&gt;\n--TEST--\n"first" filter\n--TEMPLATE--\n' Other
@@ -4384,7 +4381,7 @@
 '4'           Literal.Number
 ']'           Operator
 '|'           Operator
-'first'       Name.Function
+'first'       Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -4416,7 +4413,7 @@
 '4'           Literal.Number
 '}'           Operator
 '|'           Operator
-'first'       Name.Function
+'first'       Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -4425,7 +4422,7 @@
 ' '           Text
 "'1234'"      Literal.String.Single
 '|'           Operator
-'first'       Name.Function
+'first'       Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -4434,7 +4431,7 @@
 ' '           Text
 'arr'         Name.Variable
 '|'           Operator
-'first'       Name.Function
+'first'       Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -4443,7 +4440,7 @@
 ' '           Text
 "'Ä€é'"       Literal.String.Single
 '|'           Operator
-'first'       Name.Function
+'first'       Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -4452,7 +4449,7 @@
 ' '           Text
 "''"          Literal.String.Single
 '|'           Operator
-'first'       Name.Function
+'first'       Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n--DATA--\nreturn array(\'arr\' => new ArrayObject(array(1, 2, 3, 4)))\n--EXPECT--\n1\n1\n1\n1\nÄ\n--TEST--\n"escape" filter\n--TEMPLATE--\n' Other
@@ -4477,7 +4474,7 @@
 ' '           Text
 'foo'         Name.Variable
 '|'           Operator
-'e'           Name.Function
+'e'           Name.Function.Call
 '('           Operator
 "'html'"      Literal.String.Single
 ')'           Operator
@@ -4490,7 +4487,7 @@
 ' '           Text
 'foo'         Name.Variable
 '|'           Operator
-'e'           Name.Function
+'e'           Name.Function.Call
 '('           Operator
 "'js'"        Literal.String.Single
 ')'           Operator
@@ -4524,7 +4521,7 @@
 ' '           Text
 'string'      Name.Variable
 '|'           Operator
-'format'      Name.Function
+'format'      Name.Function.Call
 '('           Operator
 'foo'         Name.Variable
 ','           Operator
@@ -4544,7 +4541,7 @@
 '"bar"'       Literal.String.Double
 ']'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "', '"        Literal.String.Single
 ')'           Operator
@@ -4556,7 +4553,7 @@
 ' '           Text
 'foo'         Name.Variable
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "', '"        Literal.String.Single
 ')'           Operator
@@ -4568,7 +4565,7 @@
 ' '           Text
 'bar'         Name.Variable
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "', '"        Literal.String.Single
 ')'           Operator
@@ -4580,9 +4577,9 @@
 ' '           Text
 '"foo"'       Literal.String.Double
 '|'           Operator
-'json_encode' Name.Function
+'json_encode' Name.Function.Call
 '|'           Operator
-'raw'         Name.Function
+'raw'         Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -4591,9 +4588,9 @@
 ' '           Text
 'foo'         Name.Variable
 '|'           Operator
-'json_encode' Name.Function
+'json_encode' Name.Function.Call
 '|'           Operator
-'raw'         Name.Function
+'raw'         Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -4607,9 +4604,9 @@
 '"foo"'       Literal.String.Double
 ']'           Operator
 '|'           Operator
-'json_encode' Name.Function
+'json_encode' Name.Function.Call
 '|'           Operator
-'raw'         Name.Function
+'raw'         Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n--DATA--\nreturn array(\'foo\' => new Twig_Markup(\'foo\', \'UTF-8\'))\n--EXPECT--\n"foo"\n"foo"\n["foo","foo"]\n--TEST--\n"last" filter\n--TEMPLATE--\n' Other
@@ -4629,7 +4626,7 @@
 '4'           Literal.Number
 ']'           Operator
 '|'           Operator
-'last'        Name.Function
+'last'        Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -4661,7 +4658,7 @@
 '4'           Literal.Number
 '}'           Operator
 '|'           Operator
-'last'        Name.Function
+'last'        Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -4670,7 +4667,7 @@
 ' '           Text
 "'1234'"      Literal.String.Single
 '|'           Operator
-'last'        Name.Function
+'last'        Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -4679,7 +4676,7 @@
 ' '           Text
 'arr'         Name.Variable
 '|'           Operator
-'last'        Name.Function
+'last'        Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -4688,7 +4685,7 @@
 ' '           Text
 "'Ä€é'"       Literal.String.Single
 '|'           Operator
-'last'        Name.Function
+'last'        Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -4697,7 +4694,7 @@
 ' '           Text
 "''"          Literal.String.Single
 '|'           Operator
-'last'        Name.Function
+'last'        Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n--DATA--\nreturn array(\'arr\' => new ArrayObject(array(1, 2, 3, 4)))\n--EXPECT--\n4\n4\n4\n4\né\n--TEST--\n"length" filter\n--TEMPLATE--\n' Other
@@ -4706,7 +4703,7 @@
 ' '           Text
 'array'       Name.Variable
 '|'           Operator
-'length'      Name.Function
+'length'      Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -4715,7 +4712,7 @@
 ' '           Text
 'string'      Name.Variable
 '|'           Operator
-'length'      Name.Function
+'length'      Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -4724,7 +4721,7 @@
 ' '           Text
 'number'      Name.Variable
 '|'           Operator
-'length'      Name.Function
+'length'      Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -4733,7 +4730,7 @@
 ' '           Text
 'markup'      Name.Variable
 '|'           Operator
-'length'      Name.Function
+'length'      Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n--DATA--\nreturn array(\'array\' => array(1, 4), \'string\' => \'foo\', \'number\' => 1000, \'markup\' => new Twig_Markup(\'foo\', \'UTF-8\'))\n--EXPECT--\n2\n3\n4\n3\n--TEST--\n"length" filter\n--CONDITION--\nfunction_exists(\'mb_get_info\')\n--TEMPLATE--\n' Other
@@ -4742,7 +4739,7 @@
 ' '           Text
 'string'      Name.Variable
 '|'           Operator
-'length'      Name.Function
+'length'      Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -4751,7 +4748,7 @@
 ' '           Text
 'markup'      Name.Variable
 '|'           Operator
-'length'      Name.Function
+'length'      Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n--DATA--\nreturn array(\'string\' => \'été\', \'markup\' => new Twig_Markup(\'foo\', \'UTF-8\'))\n--EXPECT--\n3\n3\n--TEST--\n"merge" filter\n--TEMPLATE--\n' Other
@@ -4760,7 +4757,7 @@
 ' '           Text
 'items'       Name.Variable
 '|'           Operator
-'merge'       Name.Function
+'merge'       Name.Function.Call
 '('           Operator
 '{'           Operator
 "'bar'"       Literal.String.Single
@@ -4770,7 +4767,7 @@
 '}'           Operator
 ')'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -4779,7 +4776,7 @@
 ' '           Text
 'items'       Name.Variable
 '|'           Operator
-'merge'       Name.Function
+'merge'       Name.Function.Call
 '('           Operator
 '{'           Operator
 "'bar'"       Literal.String.Single
@@ -4789,28 +4786,9 @@
 '}'           Operator
 ')'           Operator
 '|'           Operator
-'keys'        Name.Function
+'keys'        Name.Function.Call
 '|'           Operator
-'join'        Name.Function
-' '           Text
-'}}'          Comment.Preproc
-'\n'          Other
-
-'{{'          Comment.Preproc
-' '           Text
-'{'           Operator
-"'bar'"       Literal.String.Single
-':'           Operator
-' '           Text
-"'foo'"       Literal.String.Single
-'}'           Operator
-'|'           Operator
-'merge'       Name.Function
-'('           Operator
-'items'       Name.Variable
-')'           Operator
-'|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -4824,14 +4802,33 @@
 "'foo'"       Literal.String.Single
 '}'           Operator
 '|'           Operator
-'merge'       Name.Function
+'merge'       Name.Function.Call
 '('           Operator
 'items'       Name.Variable
 ')'           Operator
 '|'           Operator
-'keys'        Name.Function
+'join'        Name.Function.Call
+' '           Text
+'}}'          Comment.Preproc
+'\n'          Other
+
+'{{'          Comment.Preproc
+' '           Text
+'{'           Operator
+"'bar'"       Literal.String.Single
+':'           Operator
+' '           Text
+"'foo'"       Literal.String.Single
+'}'           Operator
 '|'           Operator
-'join'        Name.Function
+'merge'       Name.Function.Call
+'('           Operator
+'items'       Name.Variable
+')'           Operator
+'|'           Operator
+'keys'        Name.Function.Call
+'|'           Operator
+'join'        Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -4840,7 +4837,7 @@
 ' '           Text
 'numerics'    Name.Variable
 '|'           Operator
-'merge'       Name.Function
+'merge'       Name.Function.Call
 '('           Operator
 '['           Operator
 '4'           Literal.Number
@@ -4853,7 +4850,7 @@
 ']'           Operator
 ')'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n--DATA--\nreturn array(\'items\' => array(\'foo\' => \'bar\'), \'numerics\' => array(1, 2, 3))\n--EXPECT--\nbarfoo\nfoobar\nfoobar\nbarfoo\n123456\n--TEST--\n"nl2br" filter\n--TEMPLATE--\n' Other
@@ -4862,7 +4859,7 @@
 ' '           Text
 '"I like Twig.\\nYou will like it too.\\n\\nEverybody like it!"' Literal.String.Double
 '|'           Operator
-'nl2br'       Name.Function
+'nl2br'       Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -4871,37 +4868,34 @@
 ' '           Text
 'text'        Name.Variable
 '|'           Operator
-'nl2br'       Name.Function
+'nl2br'       Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n--DATA--\nreturn array(\'text\' => "If you have some <strong>HTML</strong>\\nit will be escaped.")\n--EXPECT--\nI like Twig.<br />\nYou will like it too.<br />\n<br />\nEverybody like it!\nIf you have some &lt;strong&gt;HTML&lt;/strong&gt;<br />\nit will be escaped.\n--TEST--\n"number_format" filter with defaults.\n--TEMPLATE--\n' Other
 
 '{{'          Comment.Preproc
 ' '           Text
-'2'           Literal.Number
-'0'           Literal.Number
+'20'          Literal.Number
 '|'           Operator
-'number_format' Name.Function
+'number_format' Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
 
 '{{'          Comment.Preproc
 ' '           Text
-'2'           Literal.Number
-'0.25'        Literal.Number
+'20.25'       Literal.Number
 '|'           Operator
-'number_format' Name.Function
+'number_format' Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
 
 '{{'          Comment.Preproc
 ' '           Text
-'2'           Literal.Number
-'0.25'        Literal.Number
+'20.25'       Literal.Number
 '|'           Operator
-'number_format' Name.Function
+'number_format' Name.Function.Call
 '('           Operator
 '1'           Literal.Number
 ')'           Operator
@@ -4911,10 +4905,9 @@
 
 '{{'          Comment.Preproc
 ' '           Text
-'2'           Literal.Number
-'0.25'        Literal.Number
+'20.25'       Literal.Number
 '|'           Operator
-'number_format' Name.Function
+'number_format' Name.Function.Call
 '('           Operator
 '2'           Literal.Number
 ','           Operator
@@ -4927,24 +4920,18 @@
 
 '{{'          Comment.Preproc
 ' '           Text
-'1'           Literal.Number
-'0'           Literal.Number
-'2'           Literal.Number
-'0.25'        Literal.Number
+'1020.25'     Literal.Number
 '|'           Operator
-'number_format' Name.Function
+'number_format' Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
 
 '{{'          Comment.Preproc
 ' '           Text
-'1'           Literal.Number
-'0'           Literal.Number
-'2'           Literal.Number
-'0.25'        Literal.Number
+'1020.25'     Literal.Number
 '|'           Operator
-'number_format' Name.Function
+'number_format' Name.Function.Call
 '('           Operator
 '2'           Literal.Number
 ','           Operator
@@ -4957,12 +4944,9 @@
 
 '{{'          Comment.Preproc
 ' '           Text
-'1'           Literal.Number
-'0'           Literal.Number
-'2'           Literal.Number
-'0.25'        Literal.Number
+'1020.25'     Literal.Number
 '|'           Operator
-'number_format' Name.Function
+'number_format' Name.Function.Call
 '('           Operator
 '2'           Literal.Number
 ','           Operator
@@ -4978,30 +4962,27 @@
 
 '{{'          Comment.Preproc
 ' '           Text
-'2'           Literal.Number
-'0'           Literal.Number
+'20'          Literal.Number
 '|'           Operator
-'number_format' Name.Function
+'number_format' Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
 
 '{{'          Comment.Preproc
 ' '           Text
-'2'           Literal.Number
-'0.25'        Literal.Number
+'20.25'       Literal.Number
 '|'           Operator
-'number_format' Name.Function
+'number_format' Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
 
 '{{'          Comment.Preproc
 ' '           Text
-'2'           Literal.Number
-'0.25'        Literal.Number
+'20.25'       Literal.Number
 '|'           Operator
-'number_format' Name.Function
+'number_format' Name.Function.Call
 '('           Operator
 '2'           Literal.Number
 ')'           Operator
@@ -5011,10 +4992,9 @@
 
 '{{'          Comment.Preproc
 ' '           Text
-'2'           Literal.Number
-'0.25'        Literal.Number
+'20.25'       Literal.Number
 '|'           Operator
-'number_format' Name.Function
+'number_format' Name.Function.Call
 '('           Operator
 '2'           Literal.Number
 ','           Operator
@@ -5027,12 +5007,9 @@
 
 '{{'          Comment.Preproc
 ' '           Text
-'1'           Literal.Number
-'0'           Literal.Number
-'2'           Literal.Number
-'0.25'        Literal.Number
+'1020.25'     Literal.Number
 '|'           Operator
-'number_format' Name.Function
+'number_format' Name.Function.Call
 '('           Operator
 '2'           Literal.Number
 ','           Operator
@@ -5045,12 +5022,9 @@
 
 '{{'          Comment.Preproc
 ' '           Text
-'1'           Literal.Number
-'0'           Literal.Number
-'2'           Literal.Number
-'0.25'        Literal.Number
+'1020.25'     Literal.Number
 '|'           Operator
-'number_format' Name.Function
+'number_format' Name.Function.Call
 '('           Operator
 '2'           Literal.Number
 ','           Operator
@@ -5068,7 +5042,7 @@
 ' '           Text
 '"I like %this% and %that%."' Literal.String.Double
 '|'           Operator
-'replace'     Name.Function
+'replace'     Name.Function.Call
 '('           Operator
 '{'           Operator
 "'%this%'"    Literal.String.Single
@@ -5102,9 +5076,9 @@
 '4'           Literal.Number
 ']'           Operator
 '|'           Operator
-'reverse'     Name.Function
+'reverse'     Name.Function.Call
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "''"          Literal.String.Single
 ')'           Operator
@@ -5116,7 +5090,7 @@
 ' '           Text
 "'1234évènement'" Literal.String.Single
 '|'           Operator
-'reverse'     Name.Function
+'reverse'     Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -5125,9 +5099,9 @@
 ' '           Text
 'arr'         Name.Variable
 '|'           Operator
-'reverse'     Name.Function
+'reverse'     Name.Function.Call
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "''"          Literal.String.Single
 ')'           Operator
@@ -5150,11 +5124,11 @@
 "'a'"         Literal.String.Single
 '}'           Operator
 '|'           Operator
-'reverse'     Name.Function
+'reverse'     Name.Function.Call
 '('           Operator
 ')'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "','"         Literal.String.Single
 ')'           Operator
@@ -5177,14 +5151,14 @@
 "'a'"         Literal.String.Single
 '}'           Operator
 '|'           Operator
-'reverse'     Name.Function
+'reverse'     Name.Function.Call
 '('           Operator
 'preserveKeys' Name.Variable
 '='           Operator
 'true'        Keyword.Pseudo
 ')'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 'glue'        Name.Variable
 '='           Operator
@@ -5209,14 +5183,14 @@
 "'a'"         Literal.String.Single
 '}'           Operator
 '|'           Operator
-'reverse'     Name.Function
+'reverse'     Name.Function.Call
 '('           Operator
 'preserve_keys' Name.Variable
 '='           Operator
 'true'        Keyword.Pseudo
 ')'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 'glue'        Name.Variable
 '='           Operator
@@ -5230,7 +5204,7 @@
 ' '           Text
 '2.7'         Literal.Number
 '|'           Operator
-'round'       Name.Function
+'round'       Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -5239,7 +5213,7 @@
 ' '           Text
 '2.1'         Literal.Number
 '|'           Operator
-'round'       Name.Function
+'round'       Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -5248,7 +5222,7 @@
 ' '           Text
 '2.1234'      Literal.Number
 '|'           Operator
-'round'       Name.Function
+'round'       Name.Function.Call
 '('           Operator
 '3'           Literal.Number
 ','           Operator
@@ -5263,7 +5237,7 @@
 ' '           Text
 '2.1'         Literal.Number
 '|'           Operator
-'round'       Name.Function
+'round'       Name.Function.Call
 '('           Operator
 '0'           Literal.Number
 ','           Operator
@@ -5276,10 +5250,9 @@
 
 '{{'          Comment.Preproc
 ' '           Text
-'2'           Literal.Number
-'1.3'         Literal.Number
+'21.3'        Literal.Number
 '|'           Operator
-'round'       Name.Function
+'round'       Name.Function.Call
 '('           Operator
 '-'           Operator
 '1'           Literal.Number
@@ -5289,10 +5262,9 @@
 
 '{{'          Comment.Preproc
 ' '           Text
-'2'           Literal.Number
-'1.3'         Literal.Number
+'21.3'        Literal.Number
 '|'           Operator
-'round'       Name.Function
+'round'       Name.Function.Call
 '('           Operator
 '-'           Operator
 '1'           Literal.Number
@@ -5305,10 +5277,9 @@
 
 '{{'          Comment.Preproc
 ' '           Text
-'2'           Literal.Number
-'1.3'         Literal.Number
+'21.3'        Literal.Number
 '|'           Operator
-'round'       Name.Function
+'round'       Name.Function.Call
 '('           Operator
 '-'           Operator
 '1'           Literal.Number
@@ -5339,7 +5310,7 @@
 '2'           Literal.Number
 ']'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "''"          Literal.String.Single
 ')'           Operator
@@ -5379,7 +5350,7 @@
 '2'           Literal.Number
 ']'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "''"          Literal.String.Single
 ')'           Operator
@@ -5407,7 +5378,7 @@
 'length'      Name.Variable
 ']'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "''"          Literal.String.Single
 ')'           Operator
@@ -5430,7 +5401,7 @@
 '4'           Literal.Number
 ']'           Operator
 '|'           Operator
-'slice'       Name.Function
+'slice'       Name.Function.Call
 '('           Operator
 '1'           Literal.Number
 ','           Operator
@@ -5438,40 +5409,7 @@
 '2'           Literal.Number
 ')'           Operator
 '|'           Operator
-'join'        Name.Function
-'('           Operator
-"''"          Literal.String.Single
-')'           Operator
-' '           Text
-'}}'          Comment.Preproc
-'\n'          Other
-
-'{{'          Comment.Preproc
-' '           Text
-'['           Operator
-'1'           Literal.Number
-','           Operator
-' '           Text
-'2'           Literal.Number
-','           Operator
-' '           Text
-'3'           Literal.Number
-','           Operator
-' '           Text
-'4'           Literal.Number
-']'           Operator
-'|'           Operator
-'slice'       Name.Function
-'('           Operator
-'1'           Literal.Number
-','           Operator
-' '           Text
-'2'           Literal.Number
-')'           Operator
-'|'           Operator
-'keys'        Name.Function
-'|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "''"          Literal.String.Single
 ')'           Operator
@@ -5494,7 +5432,40 @@
 '4'           Literal.Number
 ']'           Operator
 '|'           Operator
-'slice'       Name.Function
+'slice'       Name.Function.Call
+'('           Operator
+'1'           Literal.Number
+','           Operator
+' '           Text
+'2'           Literal.Number
+')'           Operator
+'|'           Operator
+'keys'        Name.Function.Call
+'|'           Operator
+'join'        Name.Function.Call
+'('           Operator
+"''"          Literal.String.Single
+')'           Operator
+' '           Text
+'}}'          Comment.Preproc
+'\n'          Other
+
+'{{'          Comment.Preproc
+' '           Text
+'['           Operator
+'1'           Literal.Number
+','           Operator
+' '           Text
+'2'           Literal.Number
+','           Operator
+' '           Text
+'3'           Literal.Number
+','           Operator
+' '           Text
+'4'           Literal.Number
+']'           Operator
+'|'           Operator
+'slice'       Name.Function.Call
 '('           Operator
 '1'           Literal.Number
 ','           Operator
@@ -5505,9 +5476,9 @@
 'true'        Keyword.Pseudo
 ')'           Operator
 '|'           Operator
-'keys'        Name.Function
+'keys'        Name.Function.Call
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "''"          Literal.String.Single
 ')'           Operator
@@ -5542,7 +5513,7 @@
 '4'           Literal.Number
 '}'           Operator
 '|'           Operator
-'slice'       Name.Function
+'slice'       Name.Function.Call
 '('           Operator
 '1'           Literal.Number
 ','           Operator
@@ -5550,7 +5521,7 @@
 '2'           Literal.Number
 ')'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "''"          Literal.String.Single
 ')'           Operator
@@ -5585,7 +5556,7 @@
 '4'           Literal.Number
 '}'           Operator
 '|'           Operator
-'slice'       Name.Function
+'slice'       Name.Function.Call
 '('           Operator
 '1'           Literal.Number
 ','           Operator
@@ -5593,9 +5564,9 @@
 '2'           Literal.Number
 ')'           Operator
 '|'           Operator
-'keys'        Name.Function
+'keys'        Name.Function.Call
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "''"          Literal.String.Single
 ')'           Operator
@@ -5607,7 +5578,7 @@
 ' '           Text
 "'1234'"      Literal.String.Single
 '|'           Operator
-'slice'       Name.Function
+'slice'       Name.Function.Call
 '('           Operator
 '1'           Literal.Number
 ','           Operator
@@ -5634,7 +5605,7 @@
 ' '           Text
 'arr'         Name.Variable
 '|'           Operator
-'slice'       Name.Function
+'slice'       Name.Function.Call
 '('           Operator
 '1'           Literal.Number
 ','           Operator
@@ -5642,7 +5613,7 @@
 '2'           Literal.Number
 ')'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "''"          Literal.String.Single
 ')'           Operator
@@ -5659,7 +5630,7 @@
 '2'           Literal.Number
 ']'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "''"          Literal.String.Single
 ')'           Operator
@@ -5682,12 +5653,12 @@
 '4'           Literal.Number
 ']'           Operator
 '|'           Operator
-'slice'       Name.Function
+'slice'       Name.Function.Call
 '('           Operator
 '1'           Literal.Number
 ')'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "''"          Literal.String.Single
 ')'           Operator
@@ -5714,7 +5685,7 @@
 ':'           Operator
 ']'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "''"          Literal.String.Single
 ')'           Operator
@@ -5726,7 +5697,7 @@
 ' '           Text
 "'1234'"      Literal.String.Single
 '|'           Operator
-'slice'       Name.Function
+'slice'       Name.Function.Call
 '('           Operator
 '1'           Literal.Number
 ')'           Operator
@@ -5760,9 +5731,9 @@
 ' '           Text
 'array1'      Name.Variable
 '|'           Operator
-'sort'        Name.Function
+'sort'        Name.Function.Call
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -5771,9 +5742,9 @@
 ' '           Text
 'array2'      Name.Variable
 '|'           Operator
-'sort'        Name.Function
+'sort'        Name.Function.Call
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n--DATA--\nreturn array(\'array1\' => array(4, 1), \'array2\' => array(\'foo\', \'bar\'))\n--EXPECT--\n14\nbarfoo\n--TEST--\n"split" filter\n--TEMPLATE--\n' Other
@@ -5782,12 +5753,12 @@
 ' '           Text
 '"one,two,three,four,five"' Literal.String.Double
 '|'           Operator
-'split'       Name.Function
+'split'       Name.Function.Call
 '('           Operator
 "','"         Literal.String.Single
 ')'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "'-'"         Literal.String.Single
 ')'           Operator
@@ -5799,12 +5770,12 @@
 ' '           Text
 'foo'         Name.Variable
 '|'           Operator
-'split'       Name.Function
+'split'       Name.Function.Call
 '('           Operator
 "','"         Literal.String.Single
 ')'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "'-'"         Literal.String.Single
 ')'           Operator
@@ -5816,7 +5787,7 @@
 ' '           Text
 'foo'         Name.Variable
 '|'           Operator
-'split'       Name.Function
+'split'       Name.Function.Call
 '('           Operator
 "','"         Literal.String.Single
 ','           Operator
@@ -5824,7 +5795,7 @@
 '3'           Literal.Number
 ')'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "'-'"         Literal.String.Single
 ')'           Operator
@@ -5836,12 +5807,12 @@
 ' '           Text
 'baz'         Name.Variable
 '|'           Operator
-'split'       Name.Function
+'split'       Name.Function.Call
 '('           Operator
 "''"          Literal.String.Single
 ')'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "'-'"         Literal.String.Single
 ')'           Operator
@@ -5853,7 +5824,7 @@
 ' '           Text
 'baz'         Name.Variable
 '|'           Operator
-'split'       Name.Function
+'split'       Name.Function.Call
 '('           Operator
 "''"          Literal.String.Single
 ','           Operator
@@ -5861,7 +5832,7 @@
 '2'           Literal.Number
 ')'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "'-'"         Literal.String.Single
 ')'           Operator
@@ -5873,7 +5844,7 @@
 ' '           Text
 'foo'         Name.Variable
 '|'           Operator
-'split'       Name.Function
+'split'       Name.Function.Call
 '('           Operator
 "','"         Literal.String.Single
 ','           Operator
@@ -5882,7 +5853,7 @@
 '2'           Literal.Number
 ')'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "'-'"         Literal.String.Single
 ')'           Operator
@@ -5894,7 +5865,7 @@
 ' '           Text
 '"  I like Twig.  "' Literal.String.Double
 '|'           Operator
-'trim'        Name.Function
+'trim'        Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -5903,7 +5874,7 @@
 ' '           Text
 'text'        Name.Variable
 '|'           Operator
-'trim'        Name.Function
+'trim'        Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -5912,7 +5883,7 @@
 ' '           Text
 '"  foo/"'    Literal.String.Double
 '|'           Operator
-'trim'        Name.Function
+'trim'        Name.Function.Call
 '('           Operator
 '"/"'         Literal.String.Double
 ')'           Operator
@@ -5947,7 +5918,7 @@
 '""'          Literal.String.Double
 '}'           Operator
 '|'           Operator
-'url_encode'  Name.Function
+'url_encode'  Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -5979,9 +5950,9 @@
 '""'          Literal.String.Double
 '}'           Operator
 '|'           Operator
-'url_encode'  Name.Function
+'url_encode'  Name.Function.Call
 '|'           Operator
-'raw'         Name.Function
+'raw'         Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -5991,9 +5962,9 @@
 '{'           Operator
 '}'           Operator
 '|'           Operator
-'url_encode'  Name.Function
+'url_encode'  Name.Function.Call
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 '"default"'   Literal.String.Double
 ')'           Operator
@@ -6005,7 +5976,7 @@
 ' '           Text
 "'spéßi%le%c0d@dspa ce'" Literal.String.Single
 '|'           Operator
-'url_encode'  Name.Function
+'url_encode'  Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n--DATA--\nreturn array()\n--EXPECT--\nfoo=bar&amp;number=3&amp;sp%C3%A9%C3%9Fi%25l=e%25c0d%40d&amp;spa%20ce=\nfoo=bar&number=3&sp%C3%A9%C3%9Fi%25l=e%25c0d%40d&spa%20ce=\ndefault\nsp%C3%A9%C3%9Fi%25le%25c0d%40dspa%20ce\n--TEST--\n"url_encode" filter\n--CONDITION--\ndefined(\'PHP_QUERY_RFC3986\')\n--TEMPLATE--\n' Other
@@ -6037,7 +6008,7 @@
 '""'          Literal.String.Double
 '}'           Operator
 '|'           Operator
-'url_encode'  Name.Function
+'url_encode'  Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -6069,9 +6040,9 @@
 '""'          Literal.String.Double
 '}'           Operator
 '|'           Operator
-'url_encode'  Name.Function
+'url_encode'  Name.Function.Call
 '|'           Operator
-'raw'         Name.Function
+'raw'         Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -6081,9 +6052,9 @@
 '{'           Operator
 '}'           Operator
 '|'           Operator
-'url_encode'  Name.Function
+'url_encode'  Name.Function.Call
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 '"default"'   Literal.String.Double
 ')'           Operator
@@ -6095,7 +6066,7 @@
 ' '           Text
 "'spéßi%le%c0d@dspa ce'" Literal.String.Single
 '|'           Operator
-'url_encode'  Name.Function
+'url_encode'  Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n--DATA--\nreturn array()\n--EXPECT--\nfoo=bar&amp;number=3&amp;sp%C3%A9%C3%9Fi%25l=e%25c0d%40d&amp;spa%20ce=\nfoo=bar&number=3&sp%C3%A9%C3%9Fi%25l=e%25c0d%40d&spa%20ce=\ndefault\nsp%C3%A9%C3%9Fi%25le%25c0d%40dspa%20ce\n--TEST--\n"attribute" function\n--TEMPLATE--\n' Other
@@ -6175,7 +6146,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -6200,7 +6171,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -6365,7 +6336,7 @@
 '"America/New_York"' Literal.String.Double
 ')'           Operator
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'d/m/Y H:i:s P'" Literal.String.Single
 ','           Operator
@@ -6390,7 +6361,7 @@
 'date'        Name.Variable
 ')'           Operator
 '|'           Operator
-'date'        Name.Function
+'date'        Name.Function.Call
 '('           Operator
 "'d/m/Y H:i:s P'" Literal.String.Single
 ','           Operator
@@ -6839,7 +6810,7 @@
 ' '           Text
 'foo'         Name.Variable
 '|'           Operator
-'e'           Name.Function
+'e'           Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n--DATA--\nreturn array()\n--EXCEPTION--\nTwig_Sandbox_SecurityError: Filter "e" is not allowed in "index.twig" at line 2.\n--TEST--\n"include" function accepts Twig_Template instance\n--TEMPLATE--\n' Other
@@ -7187,8 +7158,7 @@
 ' '           Text
 'high'        Name.Variable
 '='           Operator
-'1'           Literal.Number
-'0'           Literal.Number
+'10'          Literal.Number
 '+'           Operator
 '0'           Literal.Number
 ','           Operator
@@ -7198,7 +7168,7 @@
 '2'           Literal.Number
 ')'           Operator
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "','"         Literal.String.Single
 ')'           Operator
@@ -7296,7 +7266,7 @@
 ' '           Text
 'class'       Name.Variable
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'a'"         Literal.String.Single
 ')'           Operator
@@ -7436,7 +7406,7 @@
 ' '           Text
 'not'         Keyword
 ' '           Text
-'iterable'    Name.Function
+'iterable'    Name.Function.Call
 ' '           Text
 '%}'          Comment.Preproc
 '{{'          Comment.Preproc
@@ -7829,7 +7799,7 @@
 ' '           Text
 'a'           Name.Variable
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'a'"         Literal.String.Single
 ')'           Operator
@@ -7841,7 +7811,7 @@
 ' '           Text
 'b'           Name.Variable
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'b'"         Literal.String.Single
 ')'           Operator
@@ -7929,7 +7899,7 @@
 ' '           Text
 'filter'      Keyword
 ' '           Text
-'escape'      Name.Function
+'escape'      Name.Function.Call
 ' '           Text
 '%}'          Comment.Preproc
 'foo<br />'   Other
@@ -7979,7 +7949,7 @@
 ' '           Text
 'not'         Keyword
 ' '           Text
-'null'        Name.Function
+'null'        Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -8227,7 +8197,7 @@
 ' '           Text
 'var'         Name.Variable
 '|'           Operator
-'escape'      Name.Function
+'escape'      Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -8308,7 +8278,7 @@
 ')'           Operator
 ')'           Operator
 '|'           Operator
-'raw'         Name.Function
+'raw'         Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n\nsafe_br()|escape\n' Other
@@ -8321,7 +8291,7 @@
 ')'           Operator
 ')'           Operator
 '|'           Operator
-'escape'      Name.Function
+'escape'      Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n\nsafe_br()|raw\n' Other
@@ -8334,7 +8304,7 @@
 ')'           Operator
 ')'           Operator
 '|'           Operator
-'raw'         Name.Function
+'raw'         Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n\nunsafe_br()|escape\n' Other
@@ -8347,7 +8317,7 @@
 ')'           Operator
 ')'           Operator
 '|'           Operator
-'escape'      Name.Function
+'escape'      Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n\n'        Other
@@ -8497,7 +8467,7 @@
 ' '           Text
 'someVar'     Name.Variable
 '|'           Operator
-'raw'         Name.Function
+'raw'         Name.Function.Call
 ')'           Operator
 ' '           Text
 ':'           Operator
@@ -8624,7 +8594,7 @@
 'user'        Name.Variable
 '.name'       Name.Variable
 '|'           Operator
-'lower'       Name.Function
+'lower'       Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -8656,7 +8626,7 @@
 ' '           Text
 'var'         Name.Variable
 '|'           Operator
-'raw'         Name.Function
+'raw'         Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -8760,7 +8730,7 @@
 ' '           Text
 'msg'         Name.Variable
 '|'           Operator
-'escape'      Name.Function
+'escape'      Name.Function.Call
 '('           Operator
 "'js'"        Literal.String.Single
 ')'           Operator
@@ -8787,7 +8757,7 @@
 ' '           Text
 'msg'         Name.Variable
 '|'           Operator
-'escape'      Name.Function
+'escape'      Name.Function.Call
 '('           Operator
 "'js'"        Literal.String.Single
 ')'           Operator
@@ -8814,7 +8784,7 @@
 ' '           Text
 'msg'         Name.Variable
 '|'           Operator
-'escape'      Name.Function
+'escape'      Name.Function.Call
 '('           Operator
 "'js'"        Literal.String.Single
 ')'           Operator
@@ -8863,12 +8833,12 @@
 ' '           Text
 'msg'         Name.Variable
 '|'           Operator
-'escape'      Name.Function
+'escape'      Name.Function.Call
 '('           Operator
 "'js'"        Literal.String.Single
 ')'           Operator
 '|'           Operator
-'escape'      Name.Function
+'escape'      Name.Function.Call
 '('           Operator
 "'html'"      Literal.String.Single
 ')'           Operator
@@ -8895,12 +8865,12 @@
 ' '           Text
 'msg'         Name.Variable
 '|'           Operator
-'escape'      Name.Function
+'escape'      Name.Function.Call
 '('           Operator
 "'js'"        Literal.String.Single
 ')'           Operator
 '|'           Operator
-'escape'      Name.Function
+'escape'      Name.Function.Call
 '('           Operator
 "'html'"      Literal.String.Single
 ')'           Operator
@@ -8928,7 +8898,7 @@
 ' '           Text
 'var'         Name.Variable
 '|'           Operator
-'nl2br'       Name.Function
+'nl2br'       Name.Function.Call
 '('           Operator
 '"<br />"'    Literal.String.Double
 ')'           Operator
@@ -8940,11 +8910,11 @@
 ' '           Text
 'var'         Name.Variable
 '|'           Operator
-'nl2br'       Name.Function
+'nl2br'       Name.Function.Call
 '('           Operator
 '"<br />"'    Literal.String.Double
 '|'           Operator
-'escape'      Name.Function
+'escape'      Name.Function.Call
 ')'           Operator
 ' '           Text
 '}}'          Comment.Preproc
@@ -8954,7 +8924,7 @@
 ' '           Text
 'var'         Name.Variable
 '|'           Operator
-'nl2br'       Name.Function
+'nl2br'       Name.Function.Call
 '('           Operator
 'sep'         Name.Variable
 ')'           Operator
@@ -8966,11 +8936,11 @@
 ' '           Text
 'var'         Name.Variable
 '|'           Operator
-'nl2br'       Name.Function
+'nl2br'       Name.Function.Call
 '('           Operator
 'sep'         Name.Variable
 '|'           Operator
-'raw'         Name.Function
+'raw'         Name.Function.Call
 ')'           Operator
 ' '           Text
 '}}'          Comment.Preproc
@@ -8980,11 +8950,11 @@
 ' '           Text
 'var'         Name.Variable
 '|'           Operator
-'nl2br'       Name.Function
+'nl2br'       Name.Function.Call
 '('           Operator
 'sep'         Name.Variable
 '|'           Operator
-'escape'      Name.Function
+'escape'      Name.Function.Call
 ')'           Operator
 ' '           Text
 '}}'          Comment.Preproc
@@ -9010,7 +8980,7 @@
 ' '           Text
 'var'         Name.Variable
 '|'           Operator
-'escape_and_nl2br' Name.Function
+'escape_and_nl2br' Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 "\n\n2. Don't escape escaper filter output\n( var is escaped by |escape_and_nl2br, line-breaks are added, \n  the output is not escaped, |raw is redundant )\n" Other
@@ -9019,9 +8989,9 @@
 ' '           Text
 'var'         Name.Variable
 '|'           Operator
-'escape_and_nl2br' Name.Function
+'escape_and_nl2br' Name.Function.Call
 '|'           Operator
-'raw'         Name.Function
+'raw'         Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n\n3. Explicit escape\n( var is escaped by |escape_and_nl2br, line-breaks are added,\n  the output is explicitly escaped by |escape )\n' Other
@@ -9030,9 +9000,9 @@
 ' '           Text
 'var'         Name.Variable
 '|'           Operator
-'escape_and_nl2br' Name.Function
+'escape_and_nl2br' Name.Function.Call
 '|'           Operator
-'escape'      Name.Function
+'escape'      Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n\n4. Escape non-escaper filter output\n( var is upper-cased by |upper,\n  the output is auto-escaped )\n' Other
@@ -9041,7 +9011,7 @@
 ' '           Text
 'var'         Name.Variable
 '|'           Operator
-'upper'       Name.Function
+'upper'       Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n\n5. Escape if last filter is not an escaper\n( var is escaped by |escape_and_nl2br, line-breaks are added,\n  the output is upper-cased by |upper,\n  the output is auto-escaped as |upper is not an escaper )\n' Other
@@ -9050,9 +9020,9 @@
 ' '           Text
 'var'         Name.Variable
 '|'           Operator
-'escape_and_nl2br' Name.Function
+'escape_and_nl2br' Name.Function.Call
 '|'           Operator
-'upper'       Name.Function
+'upper'       Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 "\n\n6. Don't escape escaper filter output\n( var is upper cased by upper,\n  the output is escaped by |escape_and_nl2br, line-breaks are added,\n  the output is not escaped as |escape_and_nl2br is an escaper )\n" Other
@@ -9061,9 +9031,9 @@
 ' '           Text
 'var'         Name.Variable
 '|'           Operator
-'upper'       Name.Function
+'upper'       Name.Function.Call
 '|'           Operator
-'escape_and_nl2br' Name.Function
+'escape_and_nl2br' Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n\n7. Escape if last filter is not an escaper\n( the output of |format is "<b>" ~ var ~ "</b>",\n  the output is auto-escaped )\n' Other
@@ -9072,7 +9042,7 @@
 ' '           Text
 '"<b>%s</b>"' Literal.String.Double
 '|'           Operator
-'format'      Name.Function
+'format'      Name.Function.Call
 '('           Operator
 'var'         Name.Variable
 ')'           Operator
@@ -9084,9 +9054,9 @@
 ' '           Text
 '"<b>%s</b>"' Literal.String.Double
 '|'           Operator
-'raw'         Name.Function
+'raw'         Name.Function.Call
 '|'           Operator
-'format'      Name.Function
+'format'      Name.Function.Call
 '('           Operator
 'var'         Name.Variable
 ')'           Operator
@@ -9098,12 +9068,12 @@
 ' '           Text
 '"<b>%s</b>"' Literal.String.Double
 '|'           Operator
-'format'      Name.Function
+'format'      Name.Function.Call
 '('           Operator
 'var'         Name.Variable
 ')'           Operator
 '|'           Operator
-'raw'         Name.Function
+'raw'         Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n\n10. Don\'t escape escaper filter output\n( the output of |format is "<b>" ~ var ~ "</b>",\n  the output is not escaped due to |raw filter at the end,\n  the |raw filter on var is redundant )\n' Other
@@ -9112,14 +9082,14 @@
 ' '           Text
 '"<b>%s</b>"' Literal.String.Double
 '|'           Operator
-'format'      Name.Function
+'format'      Name.Function.Call
 '('           Operator
 'var'         Name.Variable
 '|'           Operator
-'raw'         Name.Function
+'raw'         Name.Function.Call
 ')'           Operator
 '|'           Operator
-'raw'         Name.Function
+'raw'         Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n\n'        Other
@@ -9144,7 +9114,7 @@
 ' '           Text
 'var'         Name.Variable
 '|'           Operator
-'nl2br'       Name.Function
+'nl2br'       Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 "\n\n2. Don't double-pre-escape\n( var|escape|nl2br )\n" Other
@@ -9153,9 +9123,9 @@
 ' '           Text
 'var'         Name.Variable
 '|'           Operator
-'escape'      Name.Function
+'escape'      Name.Function.Call
 '|'           Operator
-'nl2br'       Name.Function
+'nl2br'       Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 "\n\n3. Don't escape safe values\n( var|raw|nl2br )\n" Other
@@ -9164,9 +9134,9 @@
 ' '           Text
 'var'         Name.Variable
 '|'           Operator
-'raw'         Name.Function
+'raw'         Name.Function.Call
 '|'           Operator
-'nl2br'       Name.Function
+'nl2br'       Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 "\n\n4. Don't escape safe values\n( var|escape|nl2br|nl2br )\n" Other
@@ -9175,9 +9145,9 @@
 ' '           Text
 'var'         Name.Variable
 '|'           Operator
-'nl2br'       Name.Function
+'nl2br'       Name.Function.Call
 '|'           Operator
-'nl2br'       Name.Function
+'nl2br'       Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n\n5. Re-escape values that are escaped for an other contexts\n( var|escape_something|escape|nl2br )\n' Other
@@ -9186,9 +9156,9 @@
 ' '           Text
 'var'         Name.Variable
 '|'           Operator
-'escape_something' Name.Function
+'escape_something' Name.Function.Call
 '|'           Operator
-'nl2br'       Name.Function
+'nl2br'       Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n\n6. Still escape when using filters not declared safe\n( var|escape|nl2br|upper|escape )\n' Other
@@ -9197,9 +9167,9 @@
 ' '           Text
 'var'         Name.Variable
 '|'           Operator
-'nl2br'       Name.Function
+'nl2br'       Name.Function.Call
 '|'           Operator
-'upper'       Name.Function
+'upper'       Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n\n'        Other
@@ -9224,7 +9194,7 @@
 ' '           Text
 'var'         Name.Variable
 '|'           Operator
-'preserves_safety' Name.Function
+'preserves_safety' Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n\n2. Safe values are still safe\n( var|escape|preserves_safety )\n' Other
@@ -9233,9 +9203,9 @@
 ' '           Text
 'var'         Name.Variable
 '|'           Operator
-'escape'      Name.Function
+'escape'      Name.Function.Call
 '|'           Operator
-'preserves_safety' Name.Function
+'preserves_safety' Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n\n3. Re-escape values that are escaped for an other contexts\n( var|escape_something|preserves_safety|escape )\n' Other
@@ -9244,9 +9214,9 @@
 ' '           Text
 'var'         Name.Variable
 '|'           Operator
-'escape_something' Name.Function
+'escape_something' Name.Function.Call
 '|'           Operator
-'preserves_safety' Name.Function
+'preserves_safety' Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n\n4. Still escape when using filters not declared safe\n( var|escape|preserves_safety|replace(' Other
@@ -9257,11 +9227,11 @@
 ' '           Text
 'var'         Name.Variable
 '|'           Operator
-'escape'      Name.Function
+'escape'      Name.Function.Call
 '|'           Operator
-'preserves_safety' Name.Function
+'preserves_safety' Name.Function.Call
 '|'           Operator
-'replace'     Name.Function
+'replace'     Name.Function.Call
 '('           Operator
 '{'           Operator
 "'FABIEN'"    Literal.String.Single
@@ -9306,7 +9276,7 @@
 ' '           Text
 'foo'         Name.Variable
 '|'           Operator
-'lower'       Name.Function
+'lower'       Name.Function.Call
 ' '           Text
 '%}'          Comment.Preproc
 '\n--TEMPLATE(foo.twig)--\n' Other
@@ -9868,7 +9838,7 @@
 ' '           Text
 'filter'      Keyword
 ' '           Text
-'upper'       Name.Function
+'upper'       Name.Function.Call
 ' '           Text
 '%}'          Comment.Preproc
 '\nSome text with a ' Other
@@ -9890,9 +9860,9 @@
 ' '           Text
 'filter'      Keyword
 ' '           Text
-'json_encode' Name.Function
+'json_encode' Name.Function.Call
 '|'           Operator
-'raw'         Name.Function
+'raw'         Name.Function.Call
 ' '           Text
 '%}'          Comment.Preproc
 'test'        Other
@@ -9907,9 +9877,9 @@
 ' '           Text
 'filter'      Keyword
 ' '           Text
-'lower'       Name.Function
+'lower'       Name.Function.Call
 '|'           Operator
-'title'       Name.Function
+'title'       Name.Function.Call
 ' '           Text
 '%}'          Comment.Preproc
 '\n  '        Other
@@ -9931,9 +9901,9 @@
 ' '           Text
 'filter'      Keyword
 ' '           Text
-'lower'       Name.Function
+'lower'       Name.Function.Call
 '|'           Operator
-'title'       Name.Function
+'title'       Name.Function.Call
 ' '           Text
 '%}'          Comment.Preproc
 '\n  '        Other
@@ -9947,7 +9917,7 @@
 ' '           Text
 'filter'      Keyword
 ' '           Text
-'upper'       Name.Function
+'upper'       Name.Function.Call
 ' '           Text
 '%}'          Comment.Preproc
 '\n    '      Other
@@ -9981,7 +9951,7 @@
 ' '           Text
 'filter'      Keyword
 ' '           Text
-'upper'       Name.Function
+'upper'       Name.Function.Call
 ' '           Text
 '%}'          Comment.Preproc
 '\n'          Other
@@ -10024,7 +9994,7 @@
 ' '           Text
 'filter'      Keyword
 ' '           Text
-'upper'       Name.Function
+'upper'       Name.Function.Call
 ' '           Text
 '%}'          Comment.Preproc
 '\n'          Other
@@ -10042,7 +10012,7 @@
 ' '           Text
 'items'       Name.Variable
 '|'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Operator
 "', '"        Literal.String.Single
 ')'           Operator
@@ -10066,7 +10036,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '%}'          Comment.Preproc
 '\nFOO\n'     Other
@@ -10102,7 +10072,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '%}'          Comment.Preproc
 '\nFOO\n'     Other
@@ -10156,7 +10126,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'odd'         Name.Function
+'odd'         Name.Function.Call
 ' '           Text
 '-'           Text
 '%}'          Comment.Preproc
@@ -10382,7 +10352,7 @@
 ' '           Text
 'items'       Name.Variable
 '|'           Operator
-'keys'        Name.Function
+'keys'        Name.Function.Call
 ' '           Text
 '%}'          Comment.Preproc
 '\n  * '      Other
@@ -10430,7 +10400,7 @@
 ' '           Text
 'not'         Keyword
 ' '           Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '%}'          Comment.Preproc
 'WORKS'       Other
@@ -10763,7 +10733,7 @@
 ' '           Text
 'items'       Name.Variable
 '|'           Operator
-'keys'        Name.Function
+'keys'        Name.Function.Call
 ' '           Text
 '%}'          Comment.Preproc
 '\n  * '      Other
@@ -10888,7 +10858,7 @@
 ' '           Text
 'items'       Name.Variable
 '|'           Operator
-'keys'        Name.Function
+'keys'        Name.Function.Call
 ' '           Text
 '%}'          Comment.Preproc
 '\n  * '      Other
@@ -11071,7 +11041,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '%}'          Comment.Preproc
 '\n  '        Other
@@ -11090,7 +11060,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '%}'          Comment.Preproc
 '\n  '        Other
@@ -11136,8 +11106,7 @@
 ' '           Text
 '>'           Operator
 ' '           Text
-'1'           Literal.Number
-'0'           Literal.Number
+'10'          Literal.Number
 ' '           Text
 '%}'          Comment.Preproc
 '\n  A2\n'    Other
@@ -11578,7 +11547,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '%}'          Comment.Preproc
 '\n            ' Other
@@ -11695,7 +11664,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '%}'          Comment.Preproc
 '\n            ' Other
@@ -12852,7 +12821,7 @@
 ' '           Text
 'type'        Name.Variable
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 '"text"'      Literal.String.Double
 ')'           Operator
@@ -12869,9 +12838,9 @@
 ' '           Text
 'value'       Name.Variable
 '|'           Operator
-'e'           Name.Function
+'e'           Name.Function.Call
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "''"          Literal.String.Single
 ')'           Operator
@@ -12882,10 +12851,9 @@
 ' '           Text
 'size'        Name.Variable
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
-'2'           Literal.Number
-'0'           Literal.Number
+'20'          Literal.Number
 ')'           Operator
 ' '           Text
 '}}'          Comment.Preproc
@@ -13035,7 +13003,7 @@
 ' '           Text
 'type'        Name.Variable
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 '"text"'      Literal.String.Double
 ')'           Operator
@@ -13052,9 +13020,9 @@
 ' '           Text
 'value'       Name.Variable
 '|'           Operator
-'e'           Name.Function
+'e'           Name.Function.Call
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "''"          Literal.String.Single
 ')'           Operator
@@ -13065,10 +13033,9 @@
 ' '           Text
 'size'        Name.Variable
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
-'2'           Literal.Number
-'0'           Literal.Number
+'20'          Literal.Number
 ')'           Operator
 ' '           Text
 '}}'          Comment.Preproc
@@ -13236,7 +13203,7 @@
 ' '           Text
 'name'        Name.Variable
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "'foo'"       Literal.String.Single
 ')'           Operator
@@ -13322,7 +13289,7 @@
 ' '           Text
 'type'        Name.Variable
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 '"text"'      Literal.String.Double
 ')'           Operator
@@ -13339,9 +13306,9 @@
 ' '           Text
 'value'       Name.Variable
 '|'           Operator
-'e'           Name.Function
+'e'           Name.Function.Call
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
 "''"          Literal.String.Single
 ')'           Operator
@@ -13352,10 +13319,9 @@
 ' '           Text
 'size'        Name.Variable
 '|'           Operator
-'default'     Name.Function
+'default'     Name.Function.Call
 '('           Operator
-'2'           Literal.Number
-'0'           Literal.Number
+'20'          Literal.Number
 ')'           Operator
 ' '           Text
 '}}'          Comment.Preproc
@@ -13814,7 +13780,7 @@
 ' '           Text
 "'{#-'"       Literal.String.Single
 '|'           Operator
-'length'      Name.Function
+'length'      Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -13823,7 +13789,7 @@
 ' '           Text
 "'{{-'"       Literal.String.Single
 '|'           Operator
-'length'      Name.Function
+'length'      Name.Function.Call
 ' '           Text
 '*'           Operator
 ' '           Text
@@ -13833,7 +13799,7 @@
 ' '           Text
 "'{%-'"       Literal.String.Single
 '|'           Operator
-'length'      Name.Function
+'length'      Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n\nTrim on control tag:\n' Other
@@ -15096,7 +15062,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'constant'    Name.Function
+'constant'    Name.Function.Call
 '('           Operator
 "'E_NOTICE'"  Literal.String.Single
 ')'           Operator
@@ -15118,7 +15084,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'constant'    Name.Function
+'constant'    Name.Function.Call
 '('           Operator
 "'TwigTestFoo::BAR_NAME'" Literal.String.Single
 ')'           Operator
@@ -15140,7 +15106,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'constant'    Name.Function
+'constant'    Name.Function.Call
 '('           Operator
 "'TwigTestFoo::BAR_NAME'" Literal.String.Single
 ')'           Operator
@@ -15162,7 +15128,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'constant'    Name.Function
+'constant'    Name.Function.Call
 '('           Operator
 "'ARRAY_AS_PROPS'" Literal.String.Single
 ','           Operator
@@ -15187,7 +15153,7 @@
 '                     ' Text
 'is'          Keyword
 '     '       Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15208,7 +15174,7 @@
 ' '           Text
 'not'         Keyword
 ' '           Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15227,7 +15193,7 @@
 '                   ' Text
 'is'          Keyword
 '     '       Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15248,7 +15214,7 @@
 ' '           Text
 'not'         Keyword
 ' '           Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15267,7 +15233,7 @@
 '                        ' Text
 'is'          Keyword
 '     '       Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15286,7 +15252,7 @@
 '                        ' Text
 'is'          Keyword
 '     '       Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15306,7 +15272,7 @@
 '              ' Text
 'is'          Keyword
 '     '       Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15328,7 +15294,7 @@
 '           ' Text
 'is'          Keyword
 '     '       Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15350,7 +15316,7 @@
 ' '           Text
 'not'         Keyword
 ' '           Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15370,7 +15336,7 @@
 '            ' Text
 'is'          Keyword
 '     '       Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15392,7 +15358,7 @@
 '         '   Text
 'is'          Keyword
 '     '       Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15414,7 +15380,7 @@
 ' '           Text
 'not'         Keyword
 ' '           Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15434,7 +15400,7 @@
 '                 ' Text
 'is'          Keyword
 '     '       Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15454,7 +15420,7 @@
 '                 ' Text
 'is'          Keyword
 '     '       Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15475,7 +15441,7 @@
 '          '  Text
 'is'          Keyword
 '     '       Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15500,7 +15466,7 @@
 '      '      Text
 'is'          Keyword
 '     '       Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15520,7 +15486,7 @@
 '                     ' Text
 'is'          Keyword
 '     '       Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15540,7 +15506,7 @@
 '         '   Text
 'is'          Keyword
 '     '       Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15562,7 +15528,7 @@
 '                ' Text
 'is'          Keyword
 '     '       Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15585,7 +15551,7 @@
 '             ' Text
 'is'          Keyword
 '     '       Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15607,7 +15573,7 @@
 '       '     Text
 'is'          Keyword
 '     '       Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15630,7 +15596,7 @@
 '    '        Text
 'is'          Keyword
 '     '       Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15651,7 +15617,7 @@
 '                ' Text
 'is'          Keyword
 '     '       Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15672,7 +15638,7 @@
 '    '        Text
 'is'          Keyword
 '     '       Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15693,7 +15659,7 @@
 '    '        Text
 'is'          Keyword
 '     '       Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15712,7 +15678,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'empty'       Name.Function
+'empty'       Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15731,7 +15697,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'empty'       Name.Function
+'empty'       Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15750,7 +15716,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'empty'       Name.Function
+'empty'       Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15769,7 +15735,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'empty'       Name.Function
+'empty'       Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15788,7 +15754,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'empty'       Name.Function
+'empty'       Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15807,7 +15773,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'empty'       Name.Function
+'empty'       Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15826,7 +15792,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'empty'       Name.Function
+'empty'       Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15845,7 +15811,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'empty'       Name.Function
+'empty'       Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15864,7 +15830,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'empty'       Name.Function
+'empty'       Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15883,7 +15849,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'empty'       Name.Function
+'empty'       Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15909,7 +15875,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'even'        Name.Function
+'even'        Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15928,7 +15894,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'even'        Name.Function
+'even'        Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15949,7 +15915,7 @@
 ' '           Text
 'not'         Keyword
 ' '           Text
-'even'        Name.Function
+'even'        Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -15970,7 +15936,7 @@
 ' '           Text
 'not'         Keyword
 ' '           Text
-'even'        Name.Function
+'even'        Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -16530,9 +16496,7 @@
 ' '           Text
 'in'          Keyword
 ' '           Text
-'1'           Literal.Number
-'2'           Literal.Number
-'5'           Literal.Number
+'125'         Literal.Number
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -16571,7 +16535,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'iterable'    Name.Function
+'iterable'    Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -16590,7 +16554,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'iterable'    Name.Function
+'iterable'    Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -16609,7 +16573,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'iterable'    Name.Function
+'iterable'    Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -16628,7 +16592,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'iterable'    Name.Function
+'iterable'    Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -16647,7 +16611,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'odd'         Name.Function
+'odd'         Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text
@@ -16666,7 +16630,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'odd'         Name.Function
+'odd'         Name.Function.Call
 ' '           Text
 '?'           Operator
 ' '           Text

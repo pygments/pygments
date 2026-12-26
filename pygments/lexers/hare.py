@@ -25,7 +25,7 @@ class HareLexer(RegexLexer):
     mimetypes = ['text/x-hare']
     version_added = '2.19'
 
-    _ws = r'(?:\s|//.*?\n|/[*].*?[*]/)+'
+    _ws = r'(?:\s|//[^\n]*\n|/[*].*?[*]/)+'
     _ws1 = r'\s*(?:/[*].*?[*]/\s*)?'
 
     tokens = {
@@ -34,20 +34,23 @@ class HareLexer(RegexLexer):
             (r'@[a-z]+', Comment.Preproc),
             (r'\n', Whitespace),
             (r'\s+', Whitespace),
-            (r'//.*?$', Comment.Single),
+            (r'//[^\n]*$', Comment.Single),
         ],
         'statements': [
             (r'"', String, 'string'),
             (r'`[^`]*`', String),
             (r"'(\\.|\\[0-7]{1,3}|\\x[a-fA-F0-9]{1,2}|[^\\\'\n])'", String.Char),
-            (r'(\d+\.\d*|\.\d+|\d+)[eE][+-]?\d+[LlUu]*', Number.Float),
-            (r'(\d+\.\d*|\.\d+|\d+[fF])[fF]?', Number.Float),
+            (r'[0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?f(?:32|64)\b', Number.Float),
+            (r'(\d+\.(?!\.)\d*|(?<!\.)\.\d+|\d+)[eE][+-]?\d+[LlUu]*',
+             Number.Float),
+            (r'(\d+\.(?!\.)\d*|(?<!\.)\.\d+|\d+[fF])[fF]?', Number.Float),
             (r'0x[0-9a-fA-F]+[LlUu]*', Number.Hex),
             (r'0o[0-7]+[LlUu]*', Number.Oct),
             (r'\d+[zui]?(\d+)?', Number.Integer),
+            (words(('=>', '..', '...')), Operator),
             (r'[~!%^&*+=|?:<>/-]', Operator),
-            (words(('as', 'is', '=>', '..', '...')), Operator),
-            (r'[()\[\],.{};]+', Punctuation),
+            (words(('as', 'is'), suffix=r'\b'), Operator),
+            (r'[()\[\],{};]+|\.', Punctuation),
             (words(('abort', 'align', 'alloc', 'append', 'assert', 'case',
                 'const', 'def', 'defer', 'delete', 'else', 'enum', 'export',
                 'fn', 'for', 'free', 'if', 'let', 'len', 'match', 'offset',

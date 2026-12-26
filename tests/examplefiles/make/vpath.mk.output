@@ -1,3 +1,9 @@
+'include required.mk\n' Comment.Preproc
+
+'-include generated.mk\n' Comment.Preproc
+
+'sinclude optional.mk\n' Comment.Preproc
+
 'vpath  %.c src\n' Comment.Preproc
 
 'vpath  %.h header\n' Comment.Preproc
@@ -25,9 +31,27 @@
 ')'           Keyword
 '\n'          Text.Whitespace
 
+'override'    Keyword
+' '           Text.Whitespace
+'CFLAGS'      Name.Variable
+' '           Text.Whitespace
+'+='          Operator
+' '           Text.Whitespace
+'-g'          Text
 '\n'          Text.Whitespace
 
-'all'         Name.Function
+'override'    Keyword
+' '           Text.Whitespace
+'LDFLAGS'     Name.Variable
+' '           Text.Whitespace
+':='          Operator
+' '           Text.Whitespace
+'-static'     Text
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'all'         Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -37,7 +61,7 @@
 
 '\n'          Text.Whitespace
 
-'hello'       Name.Function
+'hello'       Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -62,7 +86,7 @@
 ')'           Keyword
 '\n\n'        Text.Whitespace
 
-'main.o'      Name.Function
+'main.o'      Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 'hello'       Name
@@ -72,7 +96,17 @@
 
 '\n'          Text.Whitespace
 
-'%.o'         Name.Function
+'sinclude_target' Name.Label
+':'           Operator
+' '           Text.Whitespace
+'hello'       Name
+'.'           Text
+'h'           Name
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'%.o'         Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '%.'          Text

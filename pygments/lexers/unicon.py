@@ -34,7 +34,7 @@ class UniconLexer(RegexLexer):
     tokens = {
         'root': [
             (r'[^\S\n]+', Text),
-            (r'#.*?\n', Comment.Single),
+            (r'#[^\n]*\n', Comment.Single),
             (r'class|method|procedure', Keyword.Declaration, 'subprogram'),
             (r'(record)(\s+)(\w+)',
              bygroups(Keyword.Declaration, Text, Keyword.Type), 'type_def'),
@@ -125,7 +125,7 @@ class UniconLexer(RegexLexer):
                 'WinPlayMedia', 'WinSaveDialog', 'WinScrollBar', 'WinSelectDialog',
                 'write', 'WriteImage', 'writes', 'WSection',
                 'WSync'), prefix=r'\b', suffix=r'\b'),
-             Name.Function),
+             Name.Builtin),
             include('numbers'),
             (r'<@|<<@|>@|>>@|\.>|->|===|~===|\*\*|\+\+|--|\.|~==|~=|<=|>=|==|'
              r'=|<<=|<<|>>=|>>|:=:|:=|->|<->|\+:=|\|', Operator),
@@ -178,7 +178,7 @@ class IconLexer(RegexLexer):
     tokens = {
         'root': [
             (r'[^\S\n]+', Text),
-            (r'#.*?\n', Comment.Single),
+            (r'#[^\n]*\n', Comment.Single),
             (r'class|method|procedure', Keyword.Declaration, 'subprogram'),
             (r'(record)(\s+)(\w+)',
              bygroups(Keyword.Declaration, Text, Keyword.Type), 'type_def'),
@@ -266,7 +266,7 @@ class IconLexer(RegexLexer):
                 'WinPlayMedia', 'WinSaveDialog', 'WinScrollBar', 'WinSelectDialog',
                 'write', 'WriteImage', 'writes', 'WSection',
                 'WSync'), prefix=r'\b', suffix=r'\b'),
-             Name.Function),
+             Name.Builtin),
             include('numbers'),
             (r'===|~===|\*\*|\+\+|--|\.|==|~==|<=|>=|=|~=|<<=|<<|>>=|>>|'
              r':=:|:=|<->|<-|\+:=|\|\||\|', Operator),
@@ -317,7 +317,7 @@ class UcodeLexer(RegexLexer):
 
     tokens = {
         'root': [
-            (r'(#.*\n)', Comment),
+            (r'#.*\n', Comment),
             (words((
                 'con', 'declend', 'end',
                 'global',
@@ -327,7 +327,7 @@ class UcodeLexer(RegexLexer):
                 'uid', 'unions',
                 'version'),
                 prefix=r'\b', suffix=r'\b'),
-             Name.Function),
+             Keyword),
             (words((
                 'colm', 'filen', 'line', 'synt'),
                 prefix=r'\b', suffix=r'\b'),
@@ -379,7 +379,7 @@ class UcodeLexer(RegexLexer):
             (r'\d+(\s*|\.$|$)', Number.Integer),
             (r'[+-]?\d*\.\d+(E[-+]?\d+)?', Number.Float),
             (r'[+-]?\d+\.\d*(E[-+]?\d+)?', Number.Float),
-            (r"(<>|=>|[()|:;,.'`]|[{}]|[%^]|[&?])", Punctuation),
+            (r"<>|=>|[()|:;,.'`]|[{}]|[%^]|[&?]", Punctuation),
             (r'\s+', Text),
             (r'[\w-]+', Text),
         ],

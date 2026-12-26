@@ -2,7 +2,7 @@
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<stdio.h>'   Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -167,7 +167,7 @@
 '\n'          Text.Whitespace
 
 '        '    Text.Whitespace
-'__threadfence' Name.Function
+'__threadfence' Name.Builtin
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -218,7 +218,7 @@
 '\n'          Text.Whitespace
 
 '        '    Text.Whitespace
-'__syncthreads' Name.Function
+'__syncthreads' Name.Builtin
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation

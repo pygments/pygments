@@ -110,7 +110,7 @@ class MIPSLexer(RegexLexer):
             (r'#.*', Comment),
             (r'"', String, 'string'),
             (r'-?[0-9]+?', Keyword.Constant),
-            (r'\w*:', Name.Function),
+            (r'\w*:', Name.Label),
             (words(deprecated, suffix=r'\b'), Keyword.Pseudo), # need warning face
             (words(pseudoinstructions, suffix=r'\b'), Name.Variable),
             (words(keywords, suffix=r'\b'), Keyword),

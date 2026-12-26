@@ -57,7 +57,7 @@ class TalLexer(RegexLexer):
             (r'([0-9a-f]{2}){1,2}(?!\S)', Literal), # raw integer
             (r'[|$][0-9a-f]{1,4}(?!\S)', Keyword.Declaration), # abs/rel pad
             (r'%\S+', Name.Decorator), # macro
-            (r'@\S+', Name.Function), # label
+            (r'@\S+', Name.Label), # label
             (r'&\S+', Name.Label), # sublabel
             (r'/\S+', Name.Tag), # spacer
             (r'\.\S+', Name.Variable.Magic), # literal zero page addr
@@ -66,10 +66,10 @@ class TalLexer(RegexLexer):
             (r'-\S+', Literal), # raw zero page addr
             (r'_\S+', Literal), # raw relative addr
             (r'=\S+', Literal), # raw absolute addr
-            (r'!\S+', Name.Function), # immediate jump
-            (r'\?\S+', Name.Function), # conditional immediate jump
+            (r'!\S+', Name.Label), # immediate jump
+            (r'\?\S+', Name.Label), # conditional immediate jump
             (r'~\S+', Keyword.Namespace), # include
-            (r'\S+', Name.Function), # macro invocation, immediate subroutine
+            (r'\S+', Name.Function.Call), # macro invocation, immediate subroutine
         ]
     }
 

@@ -1,0 +1,40 @@
+---input---
+a { background: image-set(url(a.png) 1x, url(b.png) 2x); width: 10Q }
+
+---tokens---
+'a'           Name.Tag
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'background'  Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'image-set'   Name.Function.Call
+'('           Punctuation
+'url'         Name.Builtin
+'('           Punctuation
+'a.png'       Literal.String.Other
+')'           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'x'           Keyword.Type
+','           Punctuation
+' '           Text.Whitespace
+'url'         Name.Builtin
+'('           Punctuation
+'b.png'       Literal.String.Other
+')'           Punctuation
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+'x'           Keyword.Type
+')'           Punctuation
+';'           Punctuation
+' '           Text.Whitespace
+'width'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'10'          Literal.Number.Integer
+'Q'           Keyword.Type
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace

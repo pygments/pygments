@@ -4,8 +4,8 @@
 'h4'          Name.Tag
 '.'           Name.Variable.Class
 'class-1'     Name.Variable.Class
-'#'           Name.Function
-'id'          Name.Function
+'#'           Punctuation
+'id'          Name.Attribute
 '.'           Name.Variable.Class
 'class-2'     Name.Variable.Class
 '.'           Name.Variable.Class
@@ -97,7 +97,7 @@
 ';'           Punctuation
 '\n'          Text.Whitespace
 
-'#skippedDiv' Name.Function
+'#skippedDiv' Name.Attribute
 '.'           Name.Variable.Class
 'other'       Name.Variable.Class
 ' '           Text.Whitespace
@@ -135,7 +135,9 @@
 '.'           Punctuation
 'foo'         Name.Other
 '('           Punctuation
-'"username"'  Literal.String.Double
+'"'           Literal.String.Double
+'username'    Literal.String.Double
+'"'           Literal.String.Double
 ','           Punctuation
 ' '           Text.Whitespace
 'name'        Name.Other
@@ -215,7 +217,7 @@
 ' '           Text.Whitespace
 '>'           Punctuation
 '\n        '  Text.Whitespace
-'#skipped'    Name.Function
+'#skipped'    Name.Attribute
 ' '           Text.Whitespace
 '>'           Punctuation
 '\n            ' Text.Whitespace

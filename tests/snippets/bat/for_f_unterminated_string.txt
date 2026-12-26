@@ -1,0 +1,237 @@
+Used to backtrack exponentially: each ``%%`` or variable doubled the time.
+
+---input---
+for /f %%i in ('echo %x% %x% %x% %x% %x% %x% %x% %x% %x% %x% %x% %x% %x% %x% %x% %x% %x% %x% %x% %x% ' %%a %%a %%a %%a %%a %%a %%a %%a %%a %%a %%a %%a %%a %%a %%a %%a %%a %%a %%a %%a 
+for /f %%i in (`echo %x% %x% %x% %x% %x% %x% %x% %x% %x% %x% %x% %x% %x% %x% %x% %x% %x% %x% %x% %x% ` %%a %%a %%a %%a %%a %%a %%a %%a %%a %%a %%a %%a %%a %%a %%a %%a %%a %%a %%a %%a 
+
+---tokens---
+'for'         Keyword
+' '           Text
+'/f'          Keyword
+' '           Text
+'%%'          Literal.String.Escape
+'i'           Text
+' '           Text
+'in'          Keyword
+' '           Text
+'('           Punctuation
+"'echo"       Text
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+"'"           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'\n'          Text
+
+'for'         Text
+' '           Text
+'/f'          Text
+' '           Text
+'%%'          Literal.String.Escape
+'i'           Text
+' '           Text
+'in'          Text
+' '           Text
+'(`echo'      Text
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'%x%'         Name.Variable
+' '           Text
+'`'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'%%'          Literal.String.Escape
+'a'           Text
+' '           Text
+'\n'          Text

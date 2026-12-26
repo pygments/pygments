@@ -43,18 +43,18 @@ class GherkinLexer(RegexLexer):
         'feature_elements': [
             (step_keywords, Keyword, "step_content_stack"),
             include('comments'),
-            (r"(\s|.)", Name.Function),
+            (r"\s|.", Text),
         ],
         'feature_elements_on_stack': [
             (step_keywords, Keyword, "#pop:2"),
             include('comments'),
-            (r"(\s|.)", Name.Function),
+            (r"\s|.", Text),
         ],
         'examples_table': [
             (blank_run_start + blank + r"+\|", Keyword,
              'examples_table_header'),
             include('comments'),
-            (r"(\s|.)", Name.Function),
+            (r"\s|.", Text),
         ],
         'examples_table_header': [
             (blank_run_start + blank + r"+\|\s*$", Keyword, "#pop:2"),
@@ -65,23 +65,23 @@ class GherkinLexer(RegexLexer):
         ],
         'scenario_sections_on_stack': [
             (feature_element_keywords,
-             bygroups(Name.Function, Keyword, Keyword, Name.Function),
+             bygroups(Text, Keyword, Keyword, Generic.Subheading),
              "feature_elements_on_stack"),
         ],
         'narrative': [
             include('scenario_sections_on_stack'),
             include('comments'),
-            (r"(\s|.)", Name.Function),
+            (r"\s|.", Text),
         ],
         'table_vars': [
-            (r'(<[^>]+>)', Name.Variable),
+            (r'<[^>]+>', Name.Variable),
         ],
         'numbers': [
             (r'(\d+\.?\d*|\d*\.\d+)([eE][+-]?[0-9]+)?', Number),
         ],
         'string': [
             include('table_vars'),
-            (r'(\s|.)', String),
+            (r'\s|.', String),
         ],
         'py_string': [
             (r'"""', Keyword, "#pop"),
@@ -96,11 +96,11 @@ class GherkinLexer(RegexLexer):
             include('step_content'),
         ],
         'step_content': [
-            (r'"', Name.Function, "double_string"),
+            (r'"', String, "double_string"),
             include('table_vars'),
             include('numbers'),
             include('comments'),
-            (r'(\s|.)', Name.Function),
+            (r'\s|.', Text),
         ],
         'table_content': [
             (blank_run_start + blank + r"+\|\s*$", Keyword, "#pop"),
@@ -110,30 +110,30 @@ class GherkinLexer(RegexLexer):
             include('string'),
         ],
         'double_string': [
-            (r'"', Name.Function, "#pop"),
+            (r'"', String, "#pop"),
             include('string'),
         ],
         'root': [
-            (r'\n', Name.Function),
+            (r'\n', Text),
             include('comments'),
             (r'"""', Keyword, "py_string"),
             (blank_run_start + blank + r'+\|', Keyword, 'table_content'),
-            (r'"', Name.Function, "double_string"),
+            (r'"', String, "double_string"),
             include('table_vars'),
             include('numbers'),
             (blank_run_start + '(' + blank + r'*)(@[^@\r\n\t ]+)',
-             bygroups(Name.Function, Name.Tag)),
-            (step_keywords, bygroups(Name.Function, Keyword),
+             bygroups(Text, Name.Tag)),
+            (step_keywords, bygroups(Text, Keyword),
              'step_content_root'),
-            (feature_keywords, bygroups(Name.Function, Keyword, Keyword, Name.Function),
+            (feature_keywords, bygroups(Text, Keyword, Keyword, Generic.Heading),
              'narrative'),
             (feature_element_keywords,
-             bygroups(Name.Function, Keyword, Keyword, Name.Function),
+             bygroups(Text, Keyword, Keyword, Generic.Subheading),
              'feature_elements'),
             (examples_keywords,
-             bygroups(Name.Function, Keyword, Keyword, Name.Function),
+             bygroups(Text, Keyword, Keyword, Generic.Subheading),
              'examples_table'),
-            (r'(\s|.)', Name.Function),
+            (r'\s|.', Text),
         ]
     }
 

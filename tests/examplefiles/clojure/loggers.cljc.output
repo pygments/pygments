@@ -49,8 +49,9 @@
 ':clj'        Literal.String.Symbol
 ' '           Text.Whitespace
 '('           Punctuation
-'defn '       Keyword.Declaration
-'log'         Name.Variable
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'log'         Name.Function
 ' '           Text.Whitespace
 '['           Punctuation
 'level'       Name.Variable
@@ -61,7 +62,7 @@
 ']'           Punctuation
 '\n          ' Text.Whitespace
 '('           Punctuation
-'log/log'     Name.Function
+'log/log'     Name.Function.Call
 ' '           Text.Whitespace
 'level'       Name.Variable
 ' '           Text.Whitespace
@@ -83,7 +84,7 @@
 ')'           Punctuation
 '\n                           ' Text.Whitespace
 '('           Punctuation
-'str/join'    Name.Function
+'str/join'    Name.Function.Call
 ' '           Text.Whitespace
 '" "'         Literal.String
 ' '           Text.Whitespace
@@ -108,7 +109,7 @@
 '"Holds the current set of logging functions.\n   By default, re-frame uses the functions provided by js/console.\n   Use `set-loggers!` to change these defaults\n  "' Literal.String
 '\n  '        Text.Whitespace
 '('           Punctuation
-'atom'        Name.Function
+'atom'        Name.Function.Call
 ' '           Text.Whitespace
 '#'           Operator
 '?'           Name.Variable
@@ -119,7 +120,7 @@
 ':log'        Literal.String.Symbol
 '       '     Text.Whitespace
 '('           Punctuation
-'js/console.log.bind' Name.Function
+'js/console.log.bind' Name.Function.Call
 '   '         Text.Whitespace
 'js/console'  Name.Variable
 ')'           Punctuation
@@ -127,7 +128,7 @@
 ':warn'       Literal.String.Symbol
 '      '      Text.Whitespace
 '('           Punctuation
-'js/console.warn.bind' Name.Function
+'js/console.warn.bind' Name.Function.Call
 '  '          Text.Whitespace
 'js/console'  Name.Variable
 ')'           Punctuation
@@ -135,7 +136,7 @@
 ':error'      Literal.String.Symbol
 '     '       Text.Whitespace
 '('           Punctuation
-'js/console.error.bind' Name.Function
+'js/console.error.bind' Name.Function.Call
 ' '           Text.Whitespace
 'js/console'  Name.Variable
 ')'           Punctuation
@@ -143,7 +144,7 @@
 ':debug'      Literal.String.Symbol
 '     '       Text.Whitespace
 '('           Punctuation
-'js/console.debug.bind' Name.Function
+'js/console.debug.bind' Name.Function.Call
 ' '           Text.Whitespace
 'js/console'  Name.Variable
 ')'           Punctuation
@@ -153,7 +154,7 @@
 '('           Punctuation
 'if '         Keyword
 '('           Punctuation
-'.-group'     Name.Function
+'.-group'     Name.Function.Call
 ' '           Text.Whitespace
 'js/console'  Name.Variable
 ')'           Punctuation
@@ -161,13 +162,13 @@
 ';; console.group does not exist  < IE 11' Comment.Single
 '\n                               ' Text.Whitespace
 '('           Punctuation
-'js/console.group.bind' Name.Function
+'js/console.group.bind' Name.Function.Call
 ' '           Text.Whitespace
 'js/console'  Name.Variable
 ')'           Punctuation
 '\n                               ' Text.Whitespace
 '('           Punctuation
-'js/console.log.bind' Name.Function
+'js/console.log.bind' Name.Function.Call
 '   '         Text.Whitespace
 'js/console'  Name.Variable
 ')'           Punctuation
@@ -178,7 +179,7 @@
 '('           Punctuation
 'if '         Keyword
 '('           Punctuation
-'.-groupEnd'  Name.Function
+'.-groupEnd'  Name.Function.Call
 ' '           Text.Whitespace
 'js/console'  Name.Variable
 ')'           Punctuation
@@ -186,7 +187,7 @@
 ';; console.groupEnd does not exist  < IE 11' Comment.Single
 '\n                               ' Text.Whitespace
 '('           Punctuation
-'js/console.groupEnd.bind' Name.Function
+'js/console.groupEnd.bind' Name.Function.Call
 ' '           Text.Whitespace
 'js/console'  Name.Variable
 ')'           Punctuation
@@ -263,8 +264,9 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'console'     Name.Variable
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'console'     Name.Function
 '\n  '        Text.Whitespace
 '['           Punctuation
 'level'       Name.Variable
@@ -295,7 +297,7 @@
 '('           Punctuation
 'apply '      Name.Builtin
 '('           Punctuation
-'level'       Name.Function
+'level'       Name.Function.Call
 ' '           Text.Whitespace
 '@'           Operator
 'loggers'     Name.Variable
@@ -307,8 +309,9 @@
 '\n\n\n'      Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'set-loggers!' Name.Variable
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'set-loggers!' Name.Function
 '\n  '        Text.Whitespace
 '['           Punctuation
 'new-loggers' Name.Variable
@@ -318,7 +321,7 @@
 'assert '     Name.Builtin
 ' '           Text.Whitespace
 '('           Punctuation
-'empty?'      Name.Function
+'empty?'      Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
 'difference ' Name.Builtin
@@ -345,7 +348,7 @@
 ')'           Punctuation
 '\n  '        Text.Whitespace
 '('           Punctuation
-'swap!'       Name.Function
+'swap!'       Name.Function.Call
 ' '           Text.Whitespace
 'loggers'     Name.Variable
 ' '           Text.Whitespace
@@ -356,8 +359,9 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'get-loggers' Name.Variable
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'get-loggers' Name.Function
 '\n  '        Text.Whitespace
 '"Get the current logging functions used by re-frame."' Literal.String
 '\n  '        Text.Whitespace

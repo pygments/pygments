@@ -1,4 +1,4 @@
 'cat'         Text
 ' '           Text.Whitespace
-'<<-EOF\n  Hello world $PATH\n  EOF' Literal.String
+'<<-EOF\n\tHello world $PATH\n\tEOF' Literal.String
 '\n'          Text.Whitespace

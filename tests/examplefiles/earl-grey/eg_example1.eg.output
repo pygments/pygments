@@ -166,19 +166,19 @@
 '.'           Punctuation
 'reversed'    Name.Field
 '.'           Punctuation
-'awesome'     Name.Function
+'awesome'     Name.Function.Call
 '{'           Punctuation
 '}'           Punctuation
 '.'           Punctuation
 'that'        Name.Field
 '.'           Punctuation
-'sort'        Name.Function
+'sort'        Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '.'           Punctuation
 'what'        Name.Field
 '.'           Punctuation
-'map'         Name.Function
+'map'         Name.Function.Call
 ' '           Text
 'with'        Operator.Word
 '\n'          Text.Whitespace
@@ -186,7 +186,7 @@
 '         '   Text
 'x'           Name.Symbol
 ' '           Text
-'->'          Name.Function
+'->'          Operator
 ' '           Text
 'x'           Name.Symbol
 ' '           Text
@@ -287,7 +287,7 @@
 '.'           Punctuation
 'field'       Name.Field
 '.'           Punctuation
-'method'      Name.Function
+'method'      Name.Function.Call
 ' '           Text
 'with'        Keyword.Control
 ' '           Text.Whitespace
@@ -369,7 +369,7 @@
 'x'           Name.Symbol
 '}'           Punctuation
 ' '           Text
-'->'          Name.Function
+'->'          Operator
 ' '           Text
 'x'           Name.Symbol
 '\n'          Text.Whitespace
@@ -398,7 +398,7 @@
 'tail'        Name.Symbol
 '}'           Punctuation
 ' '           Text
-'->'          Name.Function
+'->'          Operator
 ' '           Text
 '['           Punctuation
 'print '      Keyword.Control
@@ -414,7 +414,7 @@
 '['           Punctuation
 ']'           Punctuation
 '       '     Text
-'->'          Name.Function
+'->'          Operator
 ' '           Text
 'convert'     Name.Symbol
 '('           Punctuation
@@ -426,7 +426,7 @@
 'String'      Keyword.Type
 '?'           Operator
 '       '     Text
-'->'          Name.Function
+'->'          Operator
 ' '           Text
 'convert'     Name.Symbol
 '('           Punctuation
@@ -437,7 +437,7 @@
 '   '         Text
 'else'        Keyword.Pseudo
 '          '  Text
-'->'          Name.Function
+'->'          Operator
 ' '           Text
 'throw '      Keyword.Control
 'E.error'     Name.Exception
@@ -454,7 +454,7 @@
 ' '           Text
 '='           Operator.Word
 ' '           Text
-'->'          Name.Function
+'->'          Operator
 ' '           Text
 'pass'        Keyword.Pseudo
 '\n'          Text.Whitespace
@@ -517,7 +517,7 @@
 ' '           Text
 'bananas'     Name.Symbol
 ' '           Text
-'->'          Name.Function
+'->'          Operator
 '\n'          Text.Whitespace
 
 '   '         Text
@@ -611,7 +611,7 @@
 ' '           Text
 '='           Operator.Word
 ' '           Text
-'->'          Name.Function
+'->'          Operator
 ' '           Text
 'pass'        Keyword.Pseudo
 '\n'          Text.Whitespace
@@ -713,7 +713,7 @@
 ' '           Text
 '='           Operator.Word
 ' '           Text
-'*->'         Name.Function
+'*->'         Operator
 '\n'          Text.Whitespace
 
 '   '         Text
@@ -740,7 +740,7 @@
 ' '           Text
 '='           Operator.Word
 ' '           Text
-'@->'         Name.Function
+'@->'         Operator
 '\n'          Text.Whitespace
 
 '   '         Text
@@ -761,7 +761,7 @@
 ' '           Text
 '='           Operator.Word
 ' '           Text
-'@->'         Name.Function
+'@->'         Operator
 '\n'          Text.Whitespace
 
 '   '         Text
@@ -769,7 +769,7 @@
 '.'           Punctuation
 'parents'     Name.Field
 '.'           Punctuation
-'full-name'   Name.Function
+'full-name'   Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -835,7 +835,7 @@
 
 'nokey'       Name.Symbol
 '.'           Punctuation
-'x'           Name.Function
+'x'           Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -983,7 +983,7 @@
 
 'a'           Name.Symbol
 '.'           Punctuation
-'b'           Name.Function
+'b'           Name.Function.Call
 '{'           Punctuation
 'c'           Name.Symbol
 '.'           Punctuation
@@ -998,7 +998,7 @@
 
 'a'           Name.Symbol
 '.'           Punctuation
-'bad-method'  Name.Function
+'bad-method'  Name.Function.Call
 '('           Punctuation
 'c'           Name.Symbol
 '.'           Punctuation

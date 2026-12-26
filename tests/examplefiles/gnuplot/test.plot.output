@@ -202,7 +202,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'floor'       Name.Function
+'floor'       Name.Function.Call
 '('           Punctuation
 'x'           Name
 '+'           Operator
@@ -259,7 +259,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'sqrt'        Name.Function
+'sqrt'        Name.Function.Call
 '('           Punctuation
 'n'           Name
 ' '           Text.Whitespace
@@ -283,7 +283,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'floor'       Name.Function
+'floor'       Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -320,7 +320,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'ceil'        Name.Function
+'ceil'        Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -342,9 +342,9 @@
 ' '           Text.Whitespace
 '*'           Operator
 ' '           Text.Whitespace
-'binom'       Name.Function
+'binom'       Name.Function.Call
 '('           Punctuation
-'floor'       Name.Function
+'floor'       Name.Function.Call
 '('           Punctuation
 '('           Punctuation
 'n'           Name
@@ -501,7 +501,7 @@
 'mu'          Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ','           Operator
@@ -524,7 +524,7 @@
 'mu'          Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -552,7 +552,7 @@
 'sigma'       Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -615,7 +615,7 @@
 'sigma'       Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -633,9 +633,9 @@
 
 'plot'        Keyword
 ' '           Text.Whitespace
-'binom'       Name.Function
+'binom'       Name.Function.Call
 '('           Punctuation
-'rnd'         Name.Function
+'rnd'         Name.Function.Call
 '('           Punctuation
 'x'           Name
 ')'           Punctuation
@@ -652,7 +652,7 @@
 'histeps'     Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'x'           Name
 ','           Operator
@@ -718,7 +718,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'sqrt'        Name.Function
+'sqrt'        Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ')'           Punctuation
@@ -728,7 +728,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'floor'       Name.Function
+'floor'       Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -765,7 +765,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'ceil'        Name.Function
+'ceil'        Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -787,9 +787,9 @@
 ' '           Text.Whitespace
 '*'           Operator
 ' '           Text.Whitespace
-'binom'       Name.Function
+'binom'       Name.Function.Call
 '('           Punctuation
-'floor'       Name.Function
+'floor'       Name.Function.Call
 '('           Punctuation
 '('           Punctuation
 'n'           Name
@@ -956,7 +956,7 @@
 'mu'          Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ','           Operator
@@ -979,7 +979,7 @@
 'mu'          Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -1007,7 +1007,7 @@
 'sigma'       Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -1070,7 +1070,7 @@
 'sigma'       Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -1088,7 +1088,7 @@
 
 'plot'        Keyword
 ' '           Text.Whitespace
-'binom'       Name.Function
+'binom'       Name.Function.Call
 '('           Punctuation
 'x'           Name
 ','           Operator
@@ -1104,7 +1104,7 @@
 'histeps'     Name
 ','           Operator
 ' '           Text.Whitespace
-'poisson'     Name.Function
+'poisson'     Name.Function.Call
 '('           Punctuation
 'x'           Name
 ','           Operator
@@ -1170,7 +1170,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'sqrt'        Name.Function
+'sqrt'        Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -1202,7 +1202,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'floor'       Name.Function
+'floor'       Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -1239,7 +1239,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'ceil'        Name.Function
+'ceil'        Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -1399,7 +1399,7 @@
 'mu'          Name
 ','           Operator
 ' '           Text.Whitespace
-'gmm'         Name.Function
+'gmm'         Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ','           Operator
@@ -1422,7 +1422,7 @@
 'mu'          Name
 ','           Operator
 ' '           Text.Whitespace
-'gmm'         Name.Function
+'gmm'         Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -1450,7 +1450,7 @@
 'sigma'       Name
 ','           Operator
 ' '           Text.Whitespace
-'gmm'         Name.Function
+'gmm'         Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -1513,7 +1513,7 @@
 'sigma'       Name
 ','           Operator
 ' '           Text.Whitespace
-'gmm'         Name.Function
+'gmm'         Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -1531,9 +1531,9 @@
 
 'plot'        Keyword
 ' '           Text.Whitespace
-'geometric'   Name.Function
+'geometric'   Name.Function.Call
 '('           Punctuation
-'rnd'         Name.Function
+'rnd'         Name.Function.Call
 '('           Punctuation
 'x'           Name
 ')'           Punctuation
@@ -1546,7 +1546,7 @@
 'histeps'     Name
 ','           Operator
 ' '           Text.Whitespace
-'gmm'         Name.Function
+'gmm'         Name.Function.Call
 '('           Punctuation
 'x'           Name
 ','           Operator
@@ -1611,7 +1611,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'sqrt'        Name.Function
+'sqrt'        Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -1625,7 +1625,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'floor'       Name.Function
+'floor'       Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -1662,7 +1662,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'ceil'        Name.Function
+'ceil'        Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -1822,7 +1822,7 @@
 'mu'          Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ','           Operator
@@ -1845,7 +1845,7 @@
 'mu'          Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -1873,7 +1873,7 @@
 'sigma'       Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -1936,7 +1936,7 @@
 'sigma'       Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -1954,9 +1954,9 @@
 
 'plot'        Keyword
 ' '           Text.Whitespace
-'geometric'   Name.Function
+'geometric'   Name.Function.Call
 '('           Punctuation
-'rnd'         Name.Function
+'rnd'         Name.Function.Call
 '('           Punctuation
 'x'           Name
 ')'           Punctuation
@@ -1969,7 +1969,7 @@
 'histeps'     Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'x'           Name
 ','           Operator
@@ -2031,7 +2031,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'real'        Name.Function
+'real'        Name.Function.Call
 '('           Punctuation
 'mm'          Name
 ')'           Punctuation
@@ -2056,9 +2056,9 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'sqrt'        Name.Function
+'sqrt'        Name.Function.Call
 '('           Punctuation
-'real'        Name.Function
+'real'        Name.Function.Call
 '('           Punctuation
 'nn'          Name
 ' '           Text.Whitespace
@@ -2101,7 +2101,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'floor'       Name.Function
+'floor'       Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -2138,7 +2138,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'ceil'        Name.Function
+'ceil'        Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -2160,9 +2160,9 @@
 ' '           Text.Whitespace
 '*'           Operator
 ' '           Text.Whitespace
-'hypgeo'      Name.Function
+'hypgeo'      Name.Function.Call
 '('           Punctuation
-'floor'       Name.Function
+'floor'       Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ')'           Punctuation
@@ -2326,9 +2326,9 @@
 'mu'          Name
 ','           Operator
 ' '           Text.Whitespace
-'binom'       Name.Function
+'binom'       Name.Function.Call
 '('           Punctuation
-'floor'       Name.Function
+'floor'       Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ')'           Punctuation
@@ -2352,9 +2352,9 @@
 'mu'          Name
 ','           Operator
 ' '           Text.Whitespace
-'binom'       Name.Function
+'binom'       Name.Function.Call
 '('           Punctuation
-'floor'       Name.Function
+'floor'       Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -2383,9 +2383,9 @@
 'sigma'       Name
 ','           Operator
 ' '           Text.Whitespace
-'binom'       Name.Function
+'binom'       Name.Function.Call
 '('           Punctuation
-'floor'       Name.Function
+'floor'       Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -2449,9 +2449,9 @@
 'sigma'       Name
 ','           Operator
 ' '           Text.Whitespace
-'binom'       Name.Function
+'binom'       Name.Function.Call
 '('           Punctuation
-'floor'       Name.Function
+'floor'       Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -2470,7 +2470,7 @@
 
 'plot'        Keyword
 ' '           Text.Whitespace
-'hypgeo'      Name.Function
+'hypgeo'      Name.Function.Call
 '('           Punctuation
 'x'           Name
 ','           Operator
@@ -2489,7 +2489,7 @@
 'histeps'     Name
 ','           Operator
 ' '           Text.Whitespace
-'binom'       Name.Function
+'binom'       Name.Function.Call
 '('           Punctuation
 'x'           Name
 ','           Operator
@@ -2555,7 +2555,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'real'        Name.Function
+'real'        Name.Function.Call
 '('           Punctuation
 'mm'          Name
 ')'           Punctuation
@@ -2580,9 +2580,9 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'sqrt'        Name.Function
+'sqrt'        Name.Function.Call
 '('           Punctuation
-'real'        Name.Function
+'real'        Name.Function.Call
 '('           Punctuation
 'nn'          Name
 ' '           Text.Whitespace
@@ -2625,7 +2625,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'floor'       Name.Function
+'floor'       Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -2662,7 +2662,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'ceil'        Name.Function
+'ceil'        Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -2684,9 +2684,9 @@
 ' '           Text.Whitespace
 '*'           Operator
 ' '           Text.Whitespace
-'hypgeo'      Name.Function
+'hypgeo'      Name.Function.Call
 '('           Punctuation
-'floor'       Name.Function
+'floor'       Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ')'           Punctuation
@@ -2840,7 +2840,7 @@
 'mu'          Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ','           Operator
@@ -2863,7 +2863,7 @@
 'mu'          Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -2891,7 +2891,7 @@
 'sigma'       Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -2954,7 +2954,7 @@
 'sigma'       Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -2972,9 +2972,9 @@
 
 'plot'        Keyword
 ' '           Text.Whitespace
-'hypgeo'      Name.Function
+'hypgeo'      Name.Function.Call
 '('           Punctuation
-'rnd'         Name.Function
+'rnd'         Name.Function.Call
 '('           Punctuation
 'x'           Name
 ')'           Punctuation
@@ -2994,7 +2994,7 @@
 'histeps'     Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'x'           Name
 ','           Operator
@@ -3070,7 +3070,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'sqrt'        Name.Function
+'sqrt'        Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -3108,7 +3108,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'floor'       Name.Function
+'floor'       Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -3145,7 +3145,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'ceil'        Name.Function
+'ceil'        Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -3167,7 +3167,7 @@
 ' '           Text.Whitespace
 '*'           Operator
 ' '           Text.Whitespace
-'gmm'         Name.Function
+'gmm'         Name.Function.Call
 '('           Punctuation
 '('           Punctuation
 'rho'         Name
@@ -3327,7 +3327,7 @@
 'mu'          Name
 ','           Operator
 ' '           Text.Whitespace
-'gmm'         Name.Function
+'gmm'         Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ','           Operator
@@ -3350,7 +3350,7 @@
 'mu'          Name
 ','           Operator
 ' '           Text.Whitespace
-'gmm'         Name.Function
+'gmm'         Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -3378,7 +3378,7 @@
 'sigma'       Name
 ','           Operator
 ' '           Text.Whitespace
-'gmm'         Name.Function
+'gmm'         Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -3441,7 +3441,7 @@
 'sigma'       Name
 ','           Operator
 ' '           Text.Whitespace
-'gmm'         Name.Function
+'gmm'         Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -3459,9 +3459,9 @@
 
 'plot'        Keyword
 ' '           Text.Whitespace
-'negbin'      Name.Function
+'negbin'      Name.Function.Call
 '('           Punctuation
-'rnd'         Name.Function
+'rnd'         Name.Function.Call
 '('           Punctuation
 'x'           Name
 ')'           Punctuation
@@ -3478,7 +3478,7 @@
 'histeps'     Name
 ','           Operator
 ' '           Text.Whitespace
-'gmm'         Name.Function
+'gmm'         Name.Function.Call
 '('           Punctuation
 'x'           Name
 ','           Operator
@@ -3554,7 +3554,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'sqrt'        Name.Function
+'sqrt'        Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -3568,7 +3568,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'floor'       Name.Function
+'floor'       Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -3605,7 +3605,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'ceil'        Name.Function
+'ceil'        Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -3627,9 +3627,9 @@
 ' '           Text.Whitespace
 '*'           Operator
 ' '           Text.Whitespace
-'negbin'      Name.Function
+'negbin'      Name.Function.Call
 '('           Punctuation
-'floor'       Name.Function
+'floor'       Name.Function.Call
 '('           Punctuation
 '('           Punctuation
 'r'           Name
@@ -3791,7 +3791,7 @@
 'mu'          Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ','           Operator
@@ -3814,7 +3814,7 @@
 'mu'          Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -3842,7 +3842,7 @@
 'sigma'       Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -3905,7 +3905,7 @@
 'sigma'       Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -3923,9 +3923,9 @@
 
 'plot'        Keyword
 ' '           Text.Whitespace
-'negbin'      Name.Function
+'negbin'      Name.Function.Call
 '('           Punctuation
-'rnd'         Name.Function
+'rnd'         Name.Function.Call
 '('           Punctuation
 'x'           Name
 ')'           Punctuation
@@ -3942,7 +3942,7 @@
 'histeps'     Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'x'           Name
 ','           Operator
@@ -4009,7 +4009,7 @@
 '/'           Operator
 ' '           Text.Whitespace
 '('           Punctuation
-'sqrt'        Name.Function
+'sqrt'        Name.Function.Call
 '('           Punctuation
 '3.0'         Literal.Number.Float
 ')'           Punctuation
@@ -4058,7 +4058,7 @@
 ' '           Text.Whitespace
 '*'           Operator
 ' '           Text.Whitespace
-'logistic'    Name.Function
+'logistic'    Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ','           Operator
@@ -4198,7 +4198,7 @@
 'mu'          Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ','           Operator
@@ -4221,7 +4221,7 @@
 'mu'          Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -4249,7 +4249,7 @@
 'sigma'       Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -4312,7 +4312,7 @@
 'sigma'       Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -4330,7 +4330,7 @@
 
 'plot'        Keyword
 ' '           Text.Whitespace
-'logistic'    Name.Function
+'logistic'    Name.Function.Call
 '('           Punctuation
 'x'           Name
 ','           Operator
@@ -4342,7 +4342,7 @@
 ')'           Punctuation
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'x'           Name
 ','           Operator
@@ -4390,7 +4390,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'sqrt'        Name.Function
+'sqrt'        Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ')'           Punctuation
@@ -4400,7 +4400,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'floor'       Name.Function
+'floor'       Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -4437,7 +4437,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'ceil'        Name.Function
+'ceil'        Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -4459,7 +4459,7 @@
 ' '           Text.Whitespace
 '*'           Operator
 ' '           Text.Whitespace
-'poisson'     Name.Function
+'poisson'     Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ','           Operator
@@ -4606,7 +4606,7 @@
 'mu'          Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ','           Operator
@@ -4629,7 +4629,7 @@
 'mu'          Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -4657,7 +4657,7 @@
 'sigma'       Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -4720,7 +4720,7 @@
 'sigma'       Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'mu'          Name
 ' '           Text.Whitespace
@@ -4738,9 +4738,9 @@
 
 'plot'        Keyword
 ' '           Text.Whitespace
-'poisson'     Name.Function
+'poisson'     Name.Function.Call
 '('           Punctuation
-'rnd'         Name.Function
+'rnd'         Name.Function.Call
 '('           Punctuation
 'x'           Name
 ')'           Punctuation
@@ -4754,7 +4754,7 @@
 'histeps'     Name
 ','           Operator
 ' '           Text.Whitespace
-'normal'      Name.Function
+'normal'      Name.Function.Call
 '('           Punctuation
 'x'           Name
 ','           Operator

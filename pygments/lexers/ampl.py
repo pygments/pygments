@@ -29,7 +29,7 @@ class AmplLexer(RegexLexer):
         'root': [
             (r'\n', Text),
             (r'\s+', Whitespace),
-            (r'#.*?\n', Comment.Single),
+            (r'#[^\n]*\n', Comment.Single),
             (r'/[*][\s\S]*?[*]/', Comment.Multiline),
             (words((
                 'call', 'cd', 'close', 'commands', 'data', 'delete', 'display',
@@ -54,7 +54,7 @@ class AmplLexer(RegexLexer):
             (r'(set|param|var|arc|minimize|maximize|subject to|s\.t\.|subj to|'
              r'node|table|suffix|read table|write table)(\s+)(\w+)',
              bygroups(Keyword.Declaration, Whitespace, Name.Variable)),
-            (r'(param)(\s*)(:)(\s*)(\w+)(\s*)(:)(\s*)((\w|\s)+)',
+            (r'(param)(\s*)(:)(\s*)(\w+)(\s*)(:)(\s*)([\w\s]+)',
              bygroups(Keyword.Declaration, Whitespace, Punctuation, Whitespace,
                       Name.Variable, Whitespace, Punctuation, Whitespace, Name.Variable)),
             (r'(let|fix|unfix)(\s*)((?:\{.*\})?)(\s*)(\w+)',
@@ -70,7 +70,7 @@ class AmplLexer(RegexLexer):
                 'match', 'sub', 'gsub', 'print', 'printf', 'next', 'nextw', 'prev',
                 'prevw', 'first', 'last', 'ord', 'ord0', 'card', 'arity',
                 'indexarity'), prefix=r'\b', suffix=r'\b'), Name.Builtin),
-            (r'(\+|\-|\*|/|\*\*|=|<=|>=|==|\||\^|<|>|\!|\.\.|:=|\&|\!=|<<|>>)',
+            (r'(\+|\-|\*|/|\*\*|=|<=|>=|==|\||\^|<|>|!|\.\.|:=|&|!=|<<|>>)',
              Operator),
             (words((
                 'or', 'exists', 'forall', 'and', 'in', 'not', 'within', 'union',
@@ -82,7 +82,7 @@ class AmplLexer(RegexLexer):
             (r'(\d+\.(?!\.)\d*|(?<!\.)\.\d+)([eE][+-]?\d+)?', Number.Float),
             (r'\d+([eE][+-]?\d+)?', Number.Integer),
             (r'[+-]?Infinity', Number.Integer),
-            (r'(\w+|(\.(?!\.)))', Text)
+            (r'\w+|(\.(?!\.))', Text)
         ]
 
     }

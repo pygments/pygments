@@ -1,0 +1,34 @@
+---input---
+Dim a As Integer? = b?.Length
+Dim c = d?(0)
+
+---tokens---
+'Dim'         Keyword
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'As'          Operator.Word
+' '           Text.Whitespace
+'Integer'     Keyword.Type
+'?'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'b'           Name
+'?'           Punctuation
+'.'           Punctuation
+'Length'      Name
+'\n'          Text.Whitespace
+
+'Dim'         Keyword
+' '           Text.Whitespace
+'c'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'d'           Name
+'?'           Punctuation
+'('           Punctuation
+'0'           Literal.Number.Integer
+')'           Punctuation
+'\n'          Text.Whitespace

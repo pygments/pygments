@@ -38,7 +38,7 @@ class OocLexer(RegexLexer):
              Keyword),
             (r'include\b', Keyword, 'include'),
             (r'(cover)([ \t]+)(from)([ \t]+)(\w+[*@]?)',
-             bygroups(Keyword, Text, Keyword, Text, Name.Class)),
+             bygroups(Keyword, Text, Keyword, Text, Name.Class.Ref)),
             (r'(func)((?:[ \t]|\\\n)+)(~[a-z_]\w*)',
              bygroups(Keyword, Text, Name.Function)),
             (r'\bfunc\b', Keyword),
@@ -47,13 +47,15 @@ class OocLexer(RegexLexer):
             (r'(?s)/\*.*?\*/', Comment.Multiline),
             (r'(==?|\+=?|-[=>]?|\*=?|/=?|:=|!=?|%=?|\?|>{1,3}=?|<{1,3}=?|\.\.|'
              r'&&?|\|\|?|\^=?)', Operator),
+            (r'(\.)([ \t]*)([a-z]\w*)(?=[ \t]*\()',
+             bygroups(Operator, Text, Name.Function.Call)),
             (r'(\.)([ \t]*)([a-z]\w*)', bygroups(Operator, Text,
-                                                 Name.Function)),
+                                                 Name.Attribute)),
             (r'[A-Z][A-Z0-9_]+', Name.Constant),
             (r'[A-Z]\w*([@*]|\[[ \t]*\])?', Name.Class),
 
             (r'([a-z]\w*(?:~[a-z]\w*)?)((?:[ \t]|\\\n)*)(?=\()',
-             bygroups(Name.Function, Text)),
+             bygroups(Name.Function.Call, Text)),
             (r'[a-z]\w*', Name.Variable),
 
             # : introduces types
@@ -65,7 +67,7 @@ class OocLexer(RegexLexer):
             (r'[0-9_]\.[0-9_]*(?!\.)', Number.Float),
             (r'[0-9_]+', Number.Decimal),
 
-            (r'"(?:\\.|\\[0-7]{1,3}|\\x[a-fA-F0-9]{1,2}|[^\\"])*"',
+            (r'"(?:\\.|[^\\"])*"',
              String.Double),
             (r"'(?:\\.|\\[0-9]{1,3}|\\x[a-fA-F0-9]{1,2}|[^\\\'\n])'",
              String.Char),

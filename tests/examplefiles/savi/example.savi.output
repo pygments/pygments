@@ -16,7 +16,7 @@
 '.'           Punctuation
 'Process'     Name.Class
 '.'           Punctuation
-'run'         Name.Function
+'run'         Name.Function.Call
 '('           Punctuation
 'env'         Name
 ','           Punctuation
@@ -32,7 +32,7 @@
 'AdditionSpec' Name.Class
 ')'           Punctuation
 '.'           Punctuation
-'new'         Name.Function
+'new'         Name.Function.Call
 '('           Punctuation
 'env'         Name
 ')'           Punctuation
@@ -95,7 +95,7 @@
 ':'           Punctuation
 ' '           Text.Whitespace
 '@'           Punctuation
-'_two'        Name.Function
+'_two'        Name.Function.Call
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
@@ -115,7 +115,7 @@
 '  '          Text.Whitespace
 ':fun'        Name.Tag
 ' '           Text.Whitespace
-'non'         Keyword.Declaration
+'non'         Name.Function
 ' '           Text.Whitespace
 'add_overflow!' Generic.Deleted
 '('           Punctuation
@@ -186,7 +186,7 @@
 '('           Punctuation
 'U64'         Name.Class
 '.'           Punctuation
-'max_value'   Name.Function
+'max_value'   Name.Function.Call
 ','           Punctuation
 ' '           Text.Whitespace
 '1'           Literal.Number
@@ -203,7 +203,7 @@
 '('           Punctuation
 'U64'         Name.Class
 '.'           Punctuation
-'max_value'   Name.Function
+'max_value'   Name.Function.Call
 ','           Punctuation
 ' '           Text.Whitespace
 '0'           Literal.Number
@@ -235,11 +235,11 @@
 
 '    '        Text.Whitespace
 '@'           Punctuation
-'env'         Name.Function
+'env'         Name.Function.Call
 '.'           Punctuation
-'out'         Name.Function
+'out'         Name.Function.Call
 '.'           Punctuation
-'print'       Name.Function
+'print'       Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'The first integer is ' Literal.String.Double

@@ -175,7 +175,7 @@
 ' '           Text.Whitespace
 'bb'          Name.Variable
 '.'           Punctuation
-'TBlarf'      Name.Class
+'TBlarf'      Name.Class.Ref
 ' '           Text.Whitespace
 ','           Punctuation
 ' '           Text.Whitespace
@@ -188,7 +188,7 @@
 'be'          Name.Variable
 '.'           Punctuation
 ' '           Text.Whitespace
-'TFooBar'     Name.Class
+'TFooBar'     Name.Class.Ref
 ','           Punctuation
 'ff'          Name.Variable
 ' '           Text.Whitespace
@@ -202,7 +202,7 @@
 'Function'    Keyword.Reserved
 '\n\n'        Text.Whitespace
 
-'abc'         Name.Function
+'abc'         Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n\n'        Text.Whitespace
@@ -263,16 +263,16 @@
 ' '           Text.Whitespace
 'myinst'      Name.Variable
 '.'           Punctuation
-'MyClass'     Name.Class
+'MyClass'     Name.Class.Ref
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
 'New'         Keyword.Reserved
 ' '           Text.Whitespace
-'MyClass'     Name.Class
+'MyClass'     Name.Class.Ref
 '\n'          Text.Whitespace
 
-'TestMethod'  Name.Function
+'TestMethod'  Name.Function.Call
 '('           Punctuation
 'myinst'      Name.Variable
 ')'           Punctuation
@@ -286,13 +286,13 @@
 ' '           Text.Whitespace
 'm_foo'       Name.Variable
 '.'           Punctuation
-'MyClass'     Name.Class
+'MyClass'     Name.Class.Ref
 '\n\t'        Text.Whitespace
 'Field'       Keyword.Declaration
 ' '           Text.Whitespace
 'm_bar'       Name.Variable
 '.'           Punctuation
-'MyClass'     Name.Class
+'MyClass'     Name.Class.Ref
 '\n\t\n'      Text.Whitespace
 
 ';\tabc\n'    Comment.Single
@@ -310,7 +310,7 @@
 '('           Punctuation
 'self'        Name.Variable
 '.'           Punctuation
-'MyClass'     Name.Class
+'MyClass'     Name.Class.Ref
 ')'           Punctuation
 ' '           Text.Whitespace
 '; foobar\n'  Comment.Single
@@ -332,7 +332,7 @@
 ' '           Text.Whitespace
 'Object'      Operator
 '.'           Punctuation
-'MyClass'     Name.Class
+'MyClass'     Name.Class.Ref
 '('           Punctuation
 'Handle'      Operator
 ' '           Text.Whitespace
@@ -365,10 +365,10 @@
 '('           Punctuation
 'self'        Name.Variable
 '.'           Punctuation
-'MyClass'     Name.Class
+'MyClass'     Name.Class.Ref
 ')'           Punctuation
 '\n\t'        Text.Whitespace
-'Print'       Name.Function
+'Print'       Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'huzzah!'     Literal.String.Double
@@ -406,7 +406,7 @@
 'Function'    Keyword.Reserved
 '\n\n\n'      Text.Whitespace
 
-'Print'       Name.Function
+'Print'       Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'blah '       Literal.String.Double
@@ -448,7 +448,7 @@
 ' '           Text.Whitespace
 '1'           Literal.Number.Integer
 '\n\t'        Text.Whitespace
-'Print'       Name.Function
+'Print'       Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'Index: '     Literal.String.Double
@@ -553,7 +553,7 @@
 'i'           Name.Variable
 ']'           Punctuation
 '\n\t'        Text.Whitespace
-'Print'       Name.Function
+'Print'       Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'Value: '     Literal.String.Double

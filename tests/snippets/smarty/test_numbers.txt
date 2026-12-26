@@ -1,0 +1,28 @@
+---input---
+{if $x > 42}{$y + 1e-10 + 0xFF}{/if}
+
+---tokens---
+'{'           Comment.Preproc
+'if'          Keyword
+' '           Text
+'$x'          Name.Variable
+' '           Text
+'>'           Operator
+' '           Text
+'42'          Literal.Number
+'}'           Comment.Preproc
+'{'           Comment.Preproc
+'$y'          Name.Variable
+' '           Text
+'+'           Operator
+' '           Text
+'1e-10'       Literal.Number
+' '           Text
+'+'           Operator
+' '           Text
+'0xFF'        Literal.Number
+'}'           Comment.Preproc
+'{'           Comment.Preproc
+'/if'         Name.Tag
+'}'           Comment.Preproc
+'\n'          Other

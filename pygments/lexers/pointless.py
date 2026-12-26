@@ -53,7 +53,10 @@ class PointlessLexer(RegexLexer):
             (r'[A-Z][a-zA-Z0-9]*\b', String.Symbol),
             (r'output\b', Name.Variable.Magic),
             (r'(export|import)\b', Keyword.Namespace),
-            (r'[a-z][a-zA-Z0-9]*\b', Name.Variable)
+            (r'[a-z][a-zA-Z0-9]*\b', Name.Variable),
+            # a name followed by an underscore: take all of it at once, since
+            # the rules above scan the whole name each time they fail
+            (r'[a-zA-Z][a-zA-Z0-9]*_', Error),
         ],
         'multiString': [
             (r'\\.', String.Escape),

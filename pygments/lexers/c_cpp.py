@@ -55,6 +55,15 @@ class CFamilyLexer(RegexLexer):
 
     # Regex to match optional comments
     _possible_comments = rf'\s*(?:(?:(?:{_comment_single})|(?:{_comment_multiline}))\s*)*'
+    # The same, after a group that has taken all of the blanks already: the
+    # blanks can then be divided between the two in only one way.
+    _comments_after_blanks = rf'(?:(?:(?:{_comment_single})|(?:{_comment_multiline}))\s*)*'
+
+    # Skip complete comments so their ')' cannot end the parameter list.
+    # Even when backtracking, a comment opener cannot be division and
+    # a // comment cannot end at an escaped newline.
+    _signature = (r'\((?:[^;/"\')]|/(?!/|(?:\\\n)?[*])|'
+                  rf'{_comment_single}(?<!\\\n)|{_comment_multiline})*\)')
 
     tokens = {
         'whitespace': [
@@ -136,13 +145,27 @@ class CFamilyLexer(RegexLexer):
         ],
         'root': [
             include('whitespace'),
+            # Functions with an 'auto' return type. These must come before
+            # 'keywords', which would otherwise match 'auto' first. Without a
+            # body or a trailing return type, `auto name(...)` is a variable,
+            # as in `auto lock(mutex);`.
+            (r'(auto)(\s*[&*]+\s*|\s+)(' + _namespaced_ident +
+             r')(\([^;"\')]*?\))([^;{/"\']*)(\{)',
+             bygroups(Keyword, using(this), Name.Function, using(this),
+                      using(this), Punctuation),
+             'function'),
+            (r'(auto)(\s*[&*]+\s*|\s+)(' + _namespaced_ident +
+             r')(\([^;"\')]*?\))'
+             r'([^;{/"\'-]*(?:-(?!>)[^;{/"\'-]*)*->[^;/"\']*)(;)',
+             bygroups(Keyword, using(this), Name.Function, using(this),
+                      using(this), Punctuation)),
             include('keywords'),
             # functions
             (r'(' + _namespaced_ident + r'(?:[&*\s])+)'  # return arguments
-             r'(' + _possible_comments + r')'
+             r'(' + _comments_after_blanks + r')'
              r'(' + _namespaced_ident + r')'             # method name
              r'(' + _possible_comments + r')'
-             r'(\([^;"\')]*?\))'                         # signature
+             r'(' + _signature + r')'
              r'(' + _possible_comments + r')'
              r'([^;{/"\']*)(\{)',
              bygroups(using(this), using(this, state='whitespace'),
@@ -152,10 +175,10 @@ class CFamilyLexer(RegexLexer):
              'function'),
             # function declarations
             (r'(' + _namespaced_ident + r'(?:[&*\s])+)'  # return arguments
-             r'(' + _possible_comments + r')'
+             r'(' + _comments_after_blanks + r')'
              r'(' + _namespaced_ident + r')'             # method name
              r'(' + _possible_comments + r')'
-             r'(\([^;"\')]*?\))'                         # signature
+             r'(' + _signature + r')'
              r'(' + _possible_comments + r')'
              r'([^;/"\']*)(;)',
              bygroups(using(this), using(this, state='whitespace'),
@@ -195,16 +218,16 @@ class CFamilyLexer(RegexLexer):
                          Comment.PreprocFile, using(this), Comment.Single)),
             (r'[^/\n]+', Comment.Preproc),
             (r'/[*][\s\S]*?[*]/', Comment.Multiline),
-            (r'//.*?\n', Comment.Single, '#pop'),
+            (r'//[^\n]*\n', Comment.Single, '#pop'),
             (r'/', Comment.Preproc),
             (r'(?<=\\)\n', Comment.Preproc),
-            (r'\n', Comment.Preproc, '#pop'),
+            (r'\n', Whitespace, '#pop'),
         ],
         'if0': [
             (r'^\s*#if.*?(?<!\\)\n', Comment.Preproc, '#push'),
             (r'^\s*#el(?:se|if).*\n', Comment.Preproc, '#pop'),
             (r'^\s*#endif.*?(?<!\\)\n', Comment.Preproc, '#pop'),
-            (r'.*?\n', Comment),
+            (r'[^\n]*\n', Comment),
         ],
         'classname': [
             include('whitespace'),
@@ -269,20 +292,26 @@ class CFamilyLexer(RegexLexer):
         self.c99highlighting = get_bool_opt(options, 'c99highlighting', True)
         self.c11highlighting = get_bool_opt(options, 'c11highlighting', True)
         self.platformhighlighting = get_bool_opt(options, 'platformhighlighting', True)
+        # Precompute the union of enabled type sets so that each Name token
+        # only needs a single set membership test at tokenization time.
+        highlighted_types = set()
+        if self.stdlibhighlighting:
+            highlighted_types |= self.stdlib_types
+        if self.c99highlighting:
+            highlighted_types |= self.c99_types
+        if self.c11highlighting:
+            highlighted_types |= self.c11_atomic_types
+        if self.platformhighlighting:
+            highlighted_types |= self.linux_types
+        self._highlighted_types = highlighted_types
         RegexLexer.__init__(self, **options)
 
     def get_tokens_unprocessed(self, text, stack=('root',)):
+        highlighted_types = self._highlighted_types
         for index, token, value in \
                 RegexLexer.get_tokens_unprocessed(self, text, stack):
-            if token is Name:
-                if self.stdlibhighlighting and value in self.stdlib_types:
-                    token = Keyword.Type
-                elif self.c99highlighting and value in self.c99_types:
-                    token = Keyword.Type
-                elif self.c11highlighting and value in self.c11_atomic_types:
-                    token = Keyword.Type
-                elif self.platformhighlighting and value in self.linux_types:
-                    token = Keyword.Type
+            if token is Name and value in highlighted_types:
+                token = Keyword.Type
             yield index, token, value
 
 
@@ -388,9 +417,12 @@ class CppLexer(CFamilyLexer):
              bygroups(Punctuation, Punctuation, Name.Decorator), 'annotation'),
             # C++11 attributes [[...]]
             (r'\[\[(?=[^\[\]]*\]\])', Punctuation, 'attribute'),
+            (CFamilyLexer._ident + r'(?=\s*::)', Name.Namespace.Ref),
             inherit,
         ],
         'root': [
+            (r'(public|protected|private)(' + CFamilyLexer._possible_comments + r')(:)(?!:)',
+             bygroups(Keyword, using(this, state='whitespace'), Operator)),
             inherit,
             # C++ Microsoft-isms
             (words(('virtual_inheritance', 'uuidof', 'super', 'extends', 'single_inheritance',
@@ -432,6 +464,8 @@ class CppLexer(CFamilyLexer):
         ],
         'keywords': [
             (r'(class|concept|typename)(\s+)', bygroups(Keyword, Whitespace), 'classname'),
+            (r'using(?=\s+(?:namespace\s+)?' + CFamilyLexer._ident + r'\s*::)',
+             Keyword, 'using-path'),
             (words((
                 'catch', 'const_cast', 'delete', 'dynamic_cast', 'explicit',
                 'export', 'friend', 'mutable', 'new', 'operator',
@@ -457,6 +491,14 @@ class CppLexer(CFamilyLexer):
             (r'inline\b', Keyword.Reserved),
             (CFamilyLexer._ident, Name.Namespace),
             include('statement')
+        ],
+        'using-path': [
+            include('whitespace'),
+            (r'namespace\b', Keyword),
+            (CFamilyLexer._ident, Name.Namespace),
+            (r'::', Punctuation),
+            (r';', Punctuation, '#pop'),
+            default('#pop'),
         ],
         'namespace-body': [
             (r'\}', Punctuation, '#pop'),

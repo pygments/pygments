@@ -43,7 +43,7 @@
 '?person'     Name.Variable
 ' '           Text
 '('           Punctuation
-'COUNT'       Name.Function
+'COUNT'       Name.Builtin
 '('           Punctuation
 '?nick'       Name.Variable
 ')'           Punctuation
@@ -315,7 +315,7 @@
 '.'           Literal.String
 '"'           Literal.String
 '@'           Operator
-'en'          Name.Function
+'en'          Literal.String.Affix
 ' '           Text
 '.'           Punctuation
 ' '           Text
@@ -420,21 +420,21 @@
 ' '           Text
 '('           Punctuation
 ' '           Text
-'bound'       Name.Function
+'bound'       Name.Builtin
 '('           Punctuation
 '?page'       Name.Variable
 ')'           Punctuation
 ' '           Text
 '||'          Operator
 ' '           Text
-'bound'       Name.Function
+'bound'       Name.Builtin
 '('           Punctuation
 '?img'        Name.Variable
 ')'           Punctuation
 ' '           Text
 '||'          Operator
 ' '           Text
-'bound'       Name.Function
+'bound'       Name.Builtin
 '('           Punctuation
 '?firstN'     Name.Variable
 ')'           Punctuation

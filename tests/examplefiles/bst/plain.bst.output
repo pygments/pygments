@@ -97,7 +97,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'init.state.consts' Name.Variable
+'init.state.consts' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -105,25 +105,25 @@
 ' '           Text.Whitespace
 '#0'          Literal.Number
 ' '           Text.Whitespace
-"'before.all" Name.Function
+"'before.all" Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n  '        Text.Whitespace
 '#1'          Literal.Number
 ' '           Text.Whitespace
-"'mid.sentence" Name.Function
+"'mid.sentence" Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n  '        Text.Whitespace
 '#2'          Literal.Number
 ' '           Text.Whitespace
-"'after.sentence" Name.Function
+"'after.sentence" Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n  '        Text.Whitespace
 '#3'          Literal.Number
 ' '           Text.Whitespace
-"'after.block" Name.Function
+"'after.block" Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n'          Text.Whitespace
@@ -145,13 +145,13 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'output.nonnull' Name.Variable
+'output.nonnull' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
 '{'           Punctuation
 ' '           Text.Whitespace
-"'s"          Name.Function
+"'s"          Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n  '        Text.Whitespace
@@ -201,7 +201,7 @@
 ' '           Text.Whitespace
 '='           Name.Variable
 '\n            ' Text.Whitespace
-"'write$"     Name.Function
+"'write$"     Name.Function.Call
 '\n            ' Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -223,7 +223,7 @@
 '\n      '    Text.Whitespace
 'mid.sentence' Name.Variable
 ' '           Text.Whitespace
-"'output.state" Name.Function
+"'output.state" Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n    '      Text.Whitespace
@@ -240,7 +240,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'output'      Name.Variable
+'output'      Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -250,9 +250,9 @@
 ' '           Text.Whitespace
 'empty$'      Name.Builtin
 '\n    '      Text.Whitespace
-"'pop$"       Name.Function
+"'pop$"       Name.Function.Call
 '\n    '      Text.Whitespace
-"'output.nonnull" Name.Function
+"'output.nonnull" Name.Function.Call
 '\n  '        Text.Whitespace
 'if$'         Name.Builtin
 '\n'          Text.Whitespace
@@ -263,13 +263,13 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'output.check' Name.Variable
+'output.check' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
 '{'           Punctuation
 ' '           Text.Whitespace
-"'t"          Name.Function
+"'t"          Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n  '        Text.Whitespace
@@ -299,7 +299,7 @@
 ' '           Text.Whitespace
 '}'           Punctuation
 '\n    '      Text.Whitespace
-"'output.nonnull" Name.Function
+"'output.nonnull" Name.Function.Call
 '\n  '        Text.Whitespace
 'if$'         Name.Builtin
 '\n'          Text.Whitespace
@@ -310,7 +310,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'output.bibitem' Name.Variable
+'output.bibitem' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -336,7 +336,7 @@
 '\n  '        Text.Whitespace
 'before.all'  Name.Variable
 ' '           Text.Whitespace
-"'output.state" Name.Function
+"'output.state" Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n'          Text.Whitespace
@@ -347,7 +347,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'fin.entry'   Name.Variable
+'fin.entry'   Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -366,7 +366,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'new.block'   Name.Variable
+'new.block'   Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -378,13 +378,13 @@
 ' '           Text.Whitespace
 '='           Name.Variable
 '\n    '      Text.Whitespace
-"'skip$"      Name.Function
+"'skip$"      Name.Function.Call
 '\n    '      Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
 'after.block' Name.Variable
 ' '           Text.Whitespace
-"'output.state" Name.Function
+"'output.state" Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 ' '           Text.Whitespace
@@ -399,7 +399,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'new.sentence' Name.Variable
+'new.sentence' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -411,7 +411,7 @@
 ' '           Text.Whitespace
 '='           Name.Variable
 '\n    '      Text.Whitespace
-"'skip$"      Name.Function
+"'skip$"      Name.Function.Call
 '\n    '      Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -421,13 +421,13 @@
 ' '           Text.Whitespace
 '='           Name.Variable
 '\n        '  Text.Whitespace
-"'skip$"      Name.Function
+"'skip$"      Name.Function.Call
 '\n        '  Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
 'after.sentence' Name.Variable
 ' '           Text.Whitespace
-"'output.state" Name.Function
+"'output.state" Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 ' '           Text.Whitespace
@@ -446,7 +446,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'not'         Name.Variable
+'not'         Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -473,13 +473,13 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'and'         Name.Variable
+'and'         Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
 '{'           Punctuation
 '   '         Text.Whitespace
-"'skip$"      Name.Function
+"'skip$"      Name.Function.Call
 '\n    '      Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -498,7 +498,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'or'          Name.Variable
+'or'          Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -512,7 +512,7 @@
 ' '           Text.Whitespace
 '}'           Punctuation
 '\n    '      Text.Whitespace
-"'skip$"      Name.Function
+"'skip$"      Name.Function.Call
 '\n  '        Text.Whitespace
 'if$'         Name.Builtin
 '\n'          Text.Whitespace
@@ -523,7 +523,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'new.block.checka' Name.Variable
+'new.block.checka' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -531,9 +531,9 @@
 ' '           Text.Whitespace
 'empty$'      Name.Builtin
 '\n    '      Text.Whitespace
-"'skip$"      Name.Function
+"'skip$"      Name.Function.Call
 '\n    '      Text.Whitespace
-"'new.block"  Name.Function
+"'new.block"  Name.Function.Call
 '\n  '        Text.Whitespace
 'if$'         Name.Builtin
 '\n'          Text.Whitespace
@@ -544,7 +544,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'new.block.checkb' Name.Variable
+'new.block.checkb' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -558,9 +558,9 @@
 '\n  '        Text.Whitespace
 'and'         Name.Variable
 '\n    '      Text.Whitespace
-"'skip$"      Name.Function
+"'skip$"      Name.Function.Call
 '\n    '      Text.Whitespace
-"'new.block"  Name.Function
+"'new.block"  Name.Function.Call
 '\n  '        Text.Whitespace
 'if$'         Name.Builtin
 '\n'          Text.Whitespace
@@ -571,7 +571,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'new.sentence.checka' Name.Variable
+'new.sentence.checka' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -579,9 +579,9 @@
 ' '           Text.Whitespace
 'empty$'      Name.Builtin
 '\n    '      Text.Whitespace
-"'skip$"      Name.Function
+"'skip$"      Name.Function.Call
 '\n    '      Text.Whitespace
-"'new.sentence" Name.Function
+"'new.sentence" Name.Function.Call
 '\n  '        Text.Whitespace
 'if$'         Name.Builtin
 '\n'          Text.Whitespace
@@ -592,7 +592,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'new.sentence.checkb' Name.Variable
+'new.sentence.checkb' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -606,9 +606,9 @@
 '\n  '        Text.Whitespace
 'and'         Name.Variable
 '\n    '      Text.Whitespace
-"'skip$"      Name.Function
+"'skip$"      Name.Function.Call
 '\n    '      Text.Whitespace
-"'new.sentence" Name.Function
+"'new.sentence" Name.Function.Call
 '\n  '        Text.Whitespace
 'if$'         Name.Builtin
 '\n'          Text.Whitespace
@@ -619,7 +619,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'field.or.null' Name.Variable
+'field.or.null' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -637,7 +637,7 @@
 ' '           Text.Whitespace
 '}'           Punctuation
 '\n    '      Text.Whitespace
-"'skip$"      Name.Function
+"'skip$"      Name.Function.Call
 '\n  '        Text.Whitespace
 'if$'         Name.Builtin
 '\n'          Text.Whitespace
@@ -648,7 +648,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'emphasize'   Name.Variable
+'emphasize'   Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -702,19 +702,19 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'format.names' Name.Variable
+'format.names' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
 '{'           Punctuation
 ' '           Text.Whitespace
-"'s"          Name.Function
+"'s"          Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n  '        Text.Whitespace
 '#1'          Literal.Number
 ' '           Text.Whitespace
-"'nameptr"    Name.Function
+"'nameptr"    Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n  '        Text.Whitespace
@@ -722,13 +722,13 @@
 ' '           Text.Whitespace
 'num.names$'  Name.Builtin
 ' '           Text.Whitespace
-"'numnames"   Name.Function
+"'numnames"   Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n  '        Text.Whitespace
 'numnames'    Name.Variable
 ' '           Text.Whitespace
-"'namesleft"  Name.Function
+"'namesleft"  Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n    '      Text.Whitespace
@@ -752,7 +752,7 @@
 ' '           Text.Whitespace
 'format.name$' Name.Builtin
 ' '           Text.Whitespace
-"'t"          Name.Function
+"'t"          Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n      '    Text.Whitespace
@@ -798,7 +798,7 @@
 ' '           Text.Whitespace
 '}'           Punctuation
 '\n                ' Text.Whitespace
-"'skip$"      Name.Function
+"'skip$"      Name.Function.Call
 '\n              ' Text.Whitespace
 'if$'         Name.Builtin
 '\n              ' Text.Whitespace
@@ -836,7 +836,7 @@
 '\n        '  Text.Whitespace
 '}'           Punctuation
 '\n        '  Text.Whitespace
-"'t"          Name.Function
+"'t"          Name.Function.Call
 '\n      '    Text.Whitespace
 'if$'         Name.Builtin
 '\n      '    Text.Whitespace
@@ -846,7 +846,7 @@
 ' '           Text.Whitespace
 '+'           Name.Variable
 ' '           Text.Whitespace
-"'nameptr"    Name.Function
+"'nameptr"    Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n      '    Text.Whitespace
@@ -856,7 +856,7 @@
 ' '           Text.Whitespace
 '-'           Name.Variable
 ' '           Text.Whitespace
-"'namesleft"  Name.Function
+"'namesleft"  Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n    '      Text.Whitespace
@@ -871,7 +871,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'format.authors' Name.Variable
+'format.authors' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -904,7 +904,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'format.editors' Name.Variable
+'format.editors' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -963,7 +963,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'format.title' Name.Variable
+'format.title' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -998,13 +998,13 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'n.dashify'   Name.Variable
+'n.dashify'   Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
 '{'           Punctuation
 ' '           Text.Whitespace
-"'t"          Name.Function
+"'t"          Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n  '        Text.Whitespace
@@ -1064,7 +1064,7 @@
 ' '           Text.Whitespace
 'substring$'  Name.Builtin
 ' '           Text.Whitespace
-"'t"          Name.Function
+"'t"          Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n            ' Text.Whitespace
@@ -1102,7 +1102,7 @@
 ' '           Text.Whitespace
 'substring$'  Name.Builtin
 ' '           Text.Whitespace
-"'t"          Name.Function
+"'t"          Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n                ' Text.Whitespace
@@ -1136,7 +1136,7 @@
 ' '           Text.Whitespace
 'substring$'  Name.Builtin
 ' '           Text.Whitespace
-"'t"          Name.Function
+"'t"          Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n        '  Text.Whitespace
@@ -1155,7 +1155,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'format.date' Name.Variable
+'format.date' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1201,7 +1201,7 @@
 ' '           Text.Whitespace
 'empty$'      Name.Builtin
 '\n        '  Text.Whitespace
-"'year"       Name.Function
+"'year"       Name.Function.Call
 '\n        '  Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -1230,7 +1230,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'format.btitle' Name.Variable
+'format.btitle' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1247,7 +1247,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'tie.or.space.connect' Name.Variable
+'tie.or.space.connect' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1288,7 +1288,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'either.or.check' Name.Variable
+'either.or.check' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1296,7 +1296,7 @@
 ' '           Text.Whitespace
 'empty$'      Name.Builtin
 '\n    '      Text.Whitespace
-"'pop$"       Name.Function
+"'pop$"       Name.Function.Call
 '\n    '      Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -1327,7 +1327,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'format.bvolume' Name.Variable
+'format.bvolume' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1355,7 +1355,7 @@
 ' '           Text.Whitespace
 'empty$'      Name.Builtin
 '\n        '  Text.Whitespace
-"'skip$"      Name.Function
+"'skip$"      Name.Function.Call
 '\n        '  Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -1390,7 +1390,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'format.number.series' Name.Variable
+'format.number.series' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1491,7 +1491,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'format.edition' Name.Variable
+'format.edition' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1565,19 +1565,19 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'multi.page.check' Name.Variable
+'multi.page.check' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
 '{'           Punctuation
 ' '           Text.Whitespace
-"'t"          Name.Function
+"'t"          Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n  '        Text.Whitespace
 '#0'          Literal.Number
 ' '           Text.Whitespace
-"'multiresult" Name.Function
+"'multiresult" Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n    '      Text.Whitespace
@@ -1635,7 +1635,7 @@
 ' '           Text.Whitespace
 '#1'          Literal.Number
 ' '           Text.Whitespace
-"'multiresult" Name.Function
+"'multiresult" Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 ' '           Text.Whitespace
@@ -1651,7 +1651,7 @@
 ' '           Text.Whitespace
 'substring$'  Name.Builtin
 ' '           Text.Whitespace
-"'t"          Name.Function
+"'t"          Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 ' '           Text.Whitespace
@@ -1672,7 +1672,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'format.pages' Name.Variable
+'format.pages' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1729,7 +1729,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'format.vol.num.pages' Name.Variable
+'format.vol.num.pages' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1743,7 +1743,7 @@
 ' '           Text.Whitespace
 'empty$'      Name.Builtin
 '\n    '      Text.Whitespace
-"'skip$"      Name.Function
+"'skip$"      Name.Function.Call
 '\n    '      Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -1775,7 +1775,7 @@
 ' '           Text.Whitespace
 '}'           Punctuation
 '\n        '  Text.Whitespace
-"'skip$"      Name.Function
+"'skip$"      Name.Function.Call
 '\n      '    Text.Whitespace
 'if$'         Name.Builtin
 '\n    '      Text.Whitespace
@@ -1787,7 +1787,7 @@
 ' '           Text.Whitespace
 'empty$'      Name.Builtin
 '\n    '      Text.Whitespace
-"'skip$"      Name.Function
+"'skip$"      Name.Function.Call
 '\n    '      Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -1830,7 +1830,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'format.chapter.pages' Name.Variable
+'format.chapter.pages' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1840,7 +1840,7 @@
 ' '           Text.Whitespace
 'empty$'      Name.Builtin
 '\n    '      Text.Whitespace
-"'format.pages" Name.Function
+"'format.pages" Name.Function.Call
 '\n    '      Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -1874,7 +1874,7 @@
 ' '           Text.Whitespace
 'empty$'      Name.Builtin
 '\n        '  Text.Whitespace
-"'skip$"      Name.Function
+"'skip$"      Name.Function.Call
 '\n        '  Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -1901,7 +1901,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'format.in.ed.booktitle' Name.Variable
+'format.in.ed.booktitle' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1968,7 +1968,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'empty.misc.check' Name.Variable
+'empty.misc.check' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -2028,7 +2028,7 @@
 ' '           Text.Whitespace
 '}'           Punctuation
 '\n    '      Text.Whitespace
-"'skip$"      Name.Function
+"'skip$"      Name.Function.Call
 '\n  '        Text.Whitespace
 'if$'         Name.Builtin
 '\n'          Text.Whitespace
@@ -2039,7 +2039,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'format.thesis.type' Name.Variable
+'format.thesis.type' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -2049,7 +2049,7 @@
 ' '           Text.Whitespace
 'empty$'      Name.Builtin
 '\n    '      Text.Whitespace
-"'skip$"      Name.Function
+"'skip$"      Name.Function.Call
 '\n    '      Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -2072,7 +2072,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'format.tr.number' Name.Variable
+'format.tr.number' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -2088,7 +2088,7 @@
 ' '           Text.Whitespace
 '}'           Punctuation
 '\n    '      Text.Whitespace
-"'type"       Name.Function
+"'type"       Name.Function.Call
 '\n  '        Text.Whitespace
 'if$'         Name.Builtin
 '\n  '        Text.Whitespace
@@ -2121,7 +2121,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'format.article.crossref' Name.Variable
+'format.article.crossref' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -2208,7 +2208,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'format.crossref.editor' Name.Variable
+'format.crossref.editor' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -2248,7 +2248,7 @@
 ' '           Text.Whitespace
 '<'           Name.Variable
 '\n        '  Text.Whitespace
-"'skip$"      Name.Function
+"'skip$"      Name.Function.Call
 '\n        '  Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -2307,7 +2307,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'format.book.crossref' Name.Variable
+'format.book.crossref' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -2468,7 +2468,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'format.incoll.inproc.crossref' Name.Variable
+'format.incoll.inproc.crossref' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -2587,7 +2587,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'article'     Name.Variable
+'article'     Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -2666,7 +2666,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'book'        Name.Variable
+'book'        Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -2708,7 +2708,7 @@
 ' '           Text.Whitespace
 '}'           Punctuation
 '\n        '  Text.Whitespace
-"'skip$"      Name.Function
+"'skip$"      Name.Function.Call
 '\n      '    Text.Whitespace
 'if$'         Name.Builtin
 '\n    '      Text.Whitespace
@@ -2791,7 +2791,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'booklet'     Name.Variable
+'booklet'     Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -2844,7 +2844,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'inbook'      Name.Variable
+'inbook'      Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -2886,7 +2886,7 @@
 ' '           Text.Whitespace
 '}'           Punctuation
 '\n        '  Text.Whitespace
-"'skip$"      Name.Function
+"'skip$"      Name.Function.Call
 '\n      '    Text.Whitespace
 'if$'         Name.Builtin
 '\n    '      Text.Whitespace
@@ -2981,7 +2981,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'incollection' Name.Variable
+'incollection' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -3082,7 +3082,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'inproceedings' Name.Variable
+'inproceedings' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -3215,7 +3215,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'conference'  Name.Variable
+'conference'  Name.Function
 '}'           Punctuation
 ' '           Text.Whitespace
 '{'           Punctuation
@@ -3228,7 +3228,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'manual'      Name.Variable
+'manual'      Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -3246,7 +3246,7 @@
 ' '           Text.Whitespace
 'empty$'      Name.Builtin
 '\n        '  Text.Whitespace
-"'skip$"      Name.Function
+"'skip$"      Name.Function.Call
 '\n        '  Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -3304,7 +3304,7 @@
 '\n        '  Text.Whitespace
 '}'           Punctuation
 '\n        '  Text.Whitespace
-"'skip$"      Name.Function
+"'skip$"      Name.Function.Call
 '\n      '    Text.Whitespace
 'if$'         Name.Builtin
 '\n    '      Text.Whitespace
@@ -3353,7 +3353,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'mastersthesis' Name.Variable
+'mastersthesis' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -3414,7 +3414,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'misc'        Name.Variable
+'misc'        Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -3465,7 +3465,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'phdthesis'   Name.Variable
+'phdthesis'   Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -3526,7 +3526,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'proceedings' Name.Variable
+'proceedings' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -3636,7 +3636,7 @@
 ' '           Text.Whitespace
 'empty$'      Name.Builtin
 '\n        '  Text.Whitespace
-"'skip$"      Name.Function
+"'skip$"      Name.Function.Call
 '\n        '  Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -3671,7 +3671,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'techreport'  Name.Variable
+'techreport'  Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -3730,7 +3730,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'unpublished' Name.Variable
+'unpublished' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -3773,7 +3773,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'default.type' Name.Variable
+'default.type' Name.Function
 '}'           Punctuation
 ' '           Text.Whitespace
 '{'           Punctuation
@@ -4141,7 +4141,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'sortify'     Name.Variable
+'sortify'     Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -4169,17 +4169,17 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'chop.word'   Name.Variable
+'chop.word'   Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
 '{'           Punctuation
 ' '           Text.Whitespace
-"'s"          Name.Function
+"'s"          Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n  '        Text.Whitespace
-"'len"        Name.Function
+"'len"        Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n  '        Text.Whitespace
@@ -4209,7 +4209,7 @@
 ' '           Text.Whitespace
 '}'           Punctuation
 '\n    '      Text.Whitespace
-"'s"          Name.Function
+"'s"          Name.Function.Call
 '\n  '        Text.Whitespace
 'if$'         Name.Builtin
 '\n'          Text.Whitespace
@@ -4220,19 +4220,19 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'sort.format.names' Name.Variable
+'sort.format.names' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
 '{'           Punctuation
 ' '           Text.Whitespace
-"'s"          Name.Function
+"'s"          Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n  '        Text.Whitespace
 '#1'          Literal.Number
 ' '           Text.Whitespace
-"'nameptr"    Name.Function
+"'nameptr"    Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n  '        Text.Whitespace
@@ -4242,13 +4242,13 @@
 ' '           Text.Whitespace
 'num.names$'  Name.Builtin
 ' '           Text.Whitespace
-"'numnames"   Name.Function
+"'numnames"   Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n  '        Text.Whitespace
 'numnames'    Name.Variable
 ' '           Text.Whitespace
-"'namesleft"  Name.Function
+"'namesleft"  Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n    '      Text.Whitespace
@@ -4278,7 +4278,7 @@
 ' '           Text.Whitespace
 '}'           Punctuation
 '\n        '  Text.Whitespace
-"'skip$"      Name.Function
+"'skip$"      Name.Function.Call
 '\n      '    Text.Whitespace
 'if$'         Name.Builtin
 '\n      '    Text.Whitespace
@@ -4290,7 +4290,7 @@
 ' '           Text.Whitespace
 'format.name$' Name.Builtin
 ' '           Text.Whitespace
-"'t"          Name.Function
+"'t"          Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n      '    Text.Whitespace
@@ -4334,7 +4334,7 @@
 ' '           Text.Whitespace
 '+'           Name.Variable
 ' '           Text.Whitespace
-"'nameptr"    Name.Function
+"'nameptr"    Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n      '    Text.Whitespace
@@ -4344,7 +4344,7 @@
 ' '           Text.Whitespace
 '-'           Name.Variable
 ' '           Text.Whitespace
-"'namesleft"  Name.Function
+"'namesleft"  Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n    '      Text.Whitespace
@@ -4359,13 +4359,13 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'sort.format.title' Name.Variable
+'sort.format.title' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
 '{'           Punctuation
 ' '           Text.Whitespace
-"'t"          Name.Function
+"'t"          Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n  '        Text.Whitespace
@@ -4404,7 +4404,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'author.sort' Name.Variable
+'author.sort' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -4463,7 +4463,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'author.editor.sort' Name.Variable
+'author.editor.sort' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -4540,7 +4540,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'author.organization.sort' Name.Variable
+'author.organization.sort' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -4623,7 +4623,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'editor.organization.sort' Name.Variable
+'editor.organization.sort' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -4706,7 +4706,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'presort'     Name.Variable
+'presort'     Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -4726,7 +4726,7 @@
 '\n  '        Text.Whitespace
 'or'          Name.Variable
 '\n    '      Text.Whitespace
-"'author.editor.sort" Name.Function
+"'author.editor.sort" Name.Function.Call
 '\n    '      Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -4736,7 +4736,7 @@
 ' '           Text.Whitespace
 '='           Name.Variable
 '\n        '  Text.Whitespace
-"'editor.organization.sort" Name.Function
+"'editor.organization.sort" Name.Function.Call
 '\n        '  Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -4746,9 +4746,9 @@
 ' '           Text.Whitespace
 '='           Name.Variable
 '\n            ' Text.Whitespace
-"'author.organization.sort" Name.Function
+"'author.organization.sort" Name.Function.Call
 '\n            ' Text.Whitespace
-"'author.sort" Name.Function
+"'author.sort" Name.Function.Call
 '\n          ' Text.Whitespace
 'if$'         Name.Builtin
 '\n        '  Text.Whitespace
@@ -4790,7 +4790,7 @@
 ' '           Text.Whitespace
 'substring$'  Name.Builtin
 '\n  '        Text.Whitespace
-"'sort.key$"  Name.Function
+"'sort.key$"  Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n'          Text.Whitespace
@@ -4831,7 +4831,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'initialize.longest.label' Name.Variable
+'initialize.longest.label' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -4839,19 +4839,19 @@
 ' '           Text.Whitespace
 '""'          Literal.String
 ' '           Text.Whitespace
-"'longest.label" Name.Function
+"'longest.label" Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n  '        Text.Whitespace
 '#1'          Literal.Number
 ' '           Text.Whitespace
-"'number.label" Name.Function
+"'number.label" Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n  '        Text.Whitespace
 '#0'          Literal.Number
 ' '           Text.Whitespace
-"'longest.label.width" Name.Function
+"'longest.label.width" Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n'          Text.Whitespace
@@ -4862,7 +4862,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'longest.label.pass' Name.Variable
+'longest.label.pass' Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -4872,7 +4872,7 @@
 ' '           Text.Whitespace
 'int.to.str$' Name.Builtin
 ' '           Text.Whitespace
-"'label"      Name.Function
+"'label"      Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n  '        Text.Whitespace
@@ -4882,7 +4882,7 @@
 ' '           Text.Whitespace
 '+'           Name.Variable
 ' '           Text.Whitespace
-"'number.label" Name.Function
+"'number.label" Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n  '        Text.Whitespace
@@ -4898,7 +4898,7 @@
 ' '           Text.Whitespace
 'label'       Name.Variable
 ' '           Text.Whitespace
-"'longest.label" Name.Function
+"'longest.label" Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n      '    Text.Whitespace
@@ -4906,13 +4906,13 @@
 ' '           Text.Whitespace
 'width$'      Name.Builtin
 ' '           Text.Whitespace
-"'longest.label.width" Name.Function
+"'longest.label.width" Name.Function.Call
 ' '           Text.Whitespace
 ':='          Name.Variable
 '\n    '      Text.Whitespace
 '}'           Punctuation
 '\n    '      Text.Whitespace
-"'skip$"      Name.Function
+"'skip$"      Name.Function.Call
 '\n  '        Text.Whitespace
 'if$'         Name.Builtin
 '\n'          Text.Whitespace
@@ -4937,7 +4937,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'begin.bib'   Name.Variable
+'begin.bib'   Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 
@@ -4947,7 +4947,7 @@
 ' '           Text.Whitespace
 'empty$'      Name.Builtin
 '\n    '      Text.Whitespace
-"'skip$"      Name.Function
+"'skip$"      Name.Function.Call
 '\n    '      Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -5003,7 +5003,7 @@
 'FUNCTION'    Keyword
 ' '           Text.Whitespace
 '{'           Punctuation
-'end.bib'     Name.Variable
+'end.bib'     Name.Function
 '}'           Punctuation
 '\n'          Text.Whitespace
 

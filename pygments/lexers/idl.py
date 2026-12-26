@@ -10,7 +10,7 @@
 
 import re
 
-from pygments.lexer import RegexLexer, words, bygroups
+from pygments.lexer import RegexLexer, words
 from pygments.token import Text, Comment, Operator, Keyword, Name, Number, \
     String, Whitespace
 
@@ -249,8 +249,7 @@ class IDLLexer(RegexLexer):
 
     tokens = {
         'root': [
-            (r'^([^\S\n]*)(;.*?)(\n)', bygroups(Whitespace, Comment.Single,
-                Whitespace)),
+            (r';[^\n]*', Comment.Single),
             (words(_RESERVED, prefix=r'\b', suffix=r'\b'), Keyword),
             (words(_BUILTIN_LIB, prefix=r'\b', suffix=r'\b'), Name.Builtin),
             (r'\+=|-=|\^=|\*=|/=|#=|##=|<=|>=|=', Operator),

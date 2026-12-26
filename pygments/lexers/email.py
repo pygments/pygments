@@ -60,7 +60,7 @@ class EmailHeaderLexer(RegexLexer):
             (r"<[\w\.\-\+=]+@[\w\.\-]+>", Name.Label),
 
             # domain
-            (r"\b(\w[\w\.-]*\.[\w\.-]*\w[a-zA-Z]+)\b", Name.Function),
+            (r"\b(\w[\w\.-]*\.[\w\.-]*\w[a-zA-Z]+)\b", Name.Entity),
 
             # IPv4
             (r"\b(?:(?:25[0-5]|2[0-4][0-9]|1?[0-9][0-9]?)\.){3}(?:25[0"

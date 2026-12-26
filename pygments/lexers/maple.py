@@ -274,7 +274,7 @@ class MapleLexer(ExtendedRegexLexer):
             (words(keywords, prefix=r'\b', suffix=r'\b'), Keyword),
             (words(builtins, prefix=r'\b', suffix=r'\b'), Name.Builtin),
             (r'[a-zA-Z_][a-zA-Z0-9_]*', Name),
-            (r'(:=|\*\*|@@|<=|>=|<>|->|::|\.\.|&\+|[\+\-\*\.\^\$/@&,:=<>%~])', Operator),
+            (r':=|\*\*|@@|<=|>=|<>|->|::|\.\.|&\+|[\+\-\*\.\^\$/@&,:=<>%~]', Operator),
             (r'[;^!@$\(\)\[\]{}|_\\#?]+', Punctuation),
             (r'(\d+)(\.\.)', bygroups(Number.Integer, Punctuation)),
             (r'(\d*\.\d+|\d+\.\d*)([eE][+-]?\d+)?', Number.Float),

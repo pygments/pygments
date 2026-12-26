@@ -1,0 +1,38 @@
+---input---
+x {. y {: z {:: w
+a +. b /: c &.: d &. e
+
+---tokens---
+'x'           Name.Variable
+' '           Text.Whitespace
+'{.'          Operator
+' '           Text.Whitespace
+'y'           Name.Variable
+' '           Text.Whitespace
+'{:'          Operator
+' '           Text.Whitespace
+'z'           Name.Variable
+' '           Text.Whitespace
+'{::'         Operator
+' '           Text.Whitespace
+'w'           Name.Variable
+'\n'          Text.Whitespace
+
+'a'           Name.Variable
+' '           Text.Whitespace
+'+.'          Operator
+' '           Text.Whitespace
+'b'           Name.Variable
+' '           Text.Whitespace
+'/:'          Operator
+' '           Text.Whitespace
+'c'           Name.Variable
+' '           Text.Whitespace
+'&.:'         Operator
+' '           Text.Whitespace
+'d'           Name.Variable
+' '           Text.Whitespace
+'&.'          Operator
+' '           Text.Whitespace
+'e'           Name.Variable
+'\n'          Text.Whitespace

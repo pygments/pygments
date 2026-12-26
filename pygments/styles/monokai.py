@@ -58,11 +58,13 @@ class MonokaiStyle(Style):
         Name.Builtin:              "#a6e22e", # class: 'nb'
         Name.Builtin.Pseudo:       "",        # class: 'bp'
         Name.Class:                "#a6e22e", # class: 'nc' - to be revised
+        Name.Class.Ref:            "noinherit #f8f8f2",
         Name.Constant:             "#66d9ef", # class: 'no' - to be revised
         Name.Decorator:            "#a6e22e", # class: 'nd' - to be revised
         Name.Entity:               "",        # class: 'ni'
         Name.Exception:            "#a6e22e", # class: 'ne'
         Name.Function:             "#a6e22e", # class: 'nf'
+        Name.Function.Call:        "noinherit #f8f8f2",
         Name.Property:             "",        # class: 'py'
         Name.Label:                "",        # class: 'nl'
         Name.Namespace:            "",        # class: 'nn' - to be revised

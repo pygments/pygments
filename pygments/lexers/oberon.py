@@ -82,7 +82,7 @@ class ComponentPascalLexer(RegexLexer):
             (r'\$', Operator),
         ],
         'identifiers': [
-            (r'([a-zA-Z_$][\w$]*)', Name),
+            (r'[a-zA-Z_$][\w$]*', Name),
         ],
         'builtins': [
             (words((

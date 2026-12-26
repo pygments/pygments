@@ -11,7 +11,7 @@
 import re
 
 from pygments.lexer import Lexer, RegexLexer, bygroups, do_insertions, \
-    default, include, inherit, line_re
+    default, include, inherit, all_lines_re
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Generic, Whitespace
 from pygments import unistring as uni
@@ -45,7 +45,7 @@ class HaskellLexer(RegexLexer):
             # Whitespace:
             (r'\s+', Whitespace),
             # (r'--\s*|.*$', Comment.Doc),
-            (r'--(?![!#$%&*+./<=>?@^|_~:\\]).*?$', Comment.Single),
+            (r'--(?![!#$%&*+./<=>?@^|_~:\\])[^\n]*$', Comment.Single),
             (r'\{-', Comment.Multiline, 'comment'),
             # Lexemes:
             #  Identifiers
@@ -63,7 +63,7 @@ class HaskellLexer(RegexLexer):
             (r"(')\([^)]*\)", Keyword.Type),  # ..
             (r"(')[:!#$%&*+.\\/<=>?@^|~-]+", Keyword.Type),  # promoted type operators
             #  Operators
-            (r'\\(?![:!#$%&*+.\\/<=>?@^|~-]+)', Name.Function),  # lambda operator
+            (r'\\(?![:!#$%&*+.\\/<=>?@^|~-]+)', Operator),  # lambda operator
             (r'(<-|::|->|=>|=)(?![:!#$%&*+.\\/<=>?@^|~-]+)', Operator.Word),  # specials
             (r':[:!#$%&*+.\\/<=>?@^|~-]*', Keyword.Type),  # Constructor operators
             (r'[:!#$%&*+.\\/<=>?@^|~-]+', Operator),  # Other operators
@@ -113,8 +113,8 @@ class HaskellLexer(RegexLexer):
         'funclist': [
             (r'\s+', Whitespace),
             (r'[' + uni.Lu + r']\w*', Keyword.Type),
-            (r'(_[\w\']+|[' + uni.Ll + r'][\w\']*)', Name.Function),
-            (r'--(?![!#$%&*+./<=>?@^|_~:\\]).*?$', Comment.Single),
+            (r'(_[\w\']+|[' + uni.Ll + r'][\w\']*)', Name),
+            (r'--(?![!#$%&*+./<=>?@^|_~:\\])[^\n]*$', Comment.Single),
             (r'\{-', Comment.Multiline, 'comment'),
             (r',', Punctuation),
             (r'[:!#$%&*+.\\/<=>?@^|~-]+', Operator),
@@ -223,8 +223,8 @@ class IdrisLexer(RegexLexer):
             (r"('')?[A-Z][\w\']*", Keyword.Type),
             (r'[a-z][\w\']*', Text),
             #  Special Symbols
-            (r'(<-|::|->|=>|=)', Operator.Word),  # specials
-            (r'([(){}\[\]:!#$%&*+.\\/<=>?@^|~-]+)', Operator.Word),  # specials
+            (r'<-|::|->|=>|=', Operator.Word),  # specials
+            (r'[(){}\[\]:!#$%&*+.\\/<=>?@^|~-]+', Operator.Word),  # specials
             #  Numbers
             (r'\d+[eE][+-]?\d+', Number.Float),
             (r'\d+\.\d+([eE][+-]?\d+)?', Number.Float),
@@ -245,7 +245,7 @@ class IdrisLexer(RegexLexer):
         'funclist': [
             (r'\s+', Whitespace),
             (r'[A-Z]\w*', Keyword.Type),
-            (r'(_[\w\']+|[a-z][\w\']*)', Name.Function),
+            (r'_[\w\']+|[a-z][\w\']*', Name),
             (r'--.*$', Comment.Single),
             (r'\{-', Comment.Multiline, 'comment'),
             (r',', Punctuation),
@@ -316,7 +316,7 @@ class AgdaLexer(RegexLexer):
              bygroups(Whitespace, Name.Function, Whitespace,
                       Operator.Word, Whitespace)),
             # Comments
-            (r'--(?![!#$%&*+./<=>?@^|_~:\\]).*?$', Comment.Single),
+            (r'--(?![!#$%&*+./<=>?@^|_~:\\])[^\n]*$', Comment.Single),
             (r'\{-', Comment.Multiline, 'comment'),
             # Holes
             (r'\{!', Comment.Directive, 'hole'),
@@ -327,8 +327,8 @@ class AgdaLexer(RegexLexer):
              'module'),
             (r'\b(Set|Prop)[\u2080-\u2089]*\b', Keyword.Type),
             #  Special Symbols
-            (r'(\(|\)|\{|\})', Operator),
-            (r'(\.{1,3}|\||\u03BB|\u2200|\u2192|:|=|->)', Operator.Word),
+            (r'[(){}]', Operator),
+            (r'\.{1,3}|\||\u03BB|\u2200|\u2192|:|=|->', Operator.Word),
             #  Numbers
             (r'\d+[eE][+-]?\d+', Number.Float),
             (r'\d+\.\d+([eE][+-]?\d+)?', Number.Float),
@@ -396,7 +396,7 @@ class CryptolLexer(RegexLexer):
             (r"'?[_a-z][\w']*", Name),
             (r"('')?[A-Z][\w\']*", Keyword.Type),
             #  Operators
-            (r'\\(?![:!#$%&*+.\\/<=>?@^|~-]+)', Name.Function),  # lambda operator
+            (r'\\(?![:!#$%&*+.\\/<=>?@^|~-]+)', Operator),  # lambda operator
             (r'(<-|::|->|=>|=)(?![:!#$%&*+.\\/<=>?@^|~-]+)', Operator.Word),  # specials
             (r':[:!#$%&*+.\\/<=>?@^|~-]*', Keyword.Type),  # Constructor operators
             (r'[:!#$%&*+.\\/<=>?@^|~-]+', Operator),  # Other operators
@@ -442,7 +442,7 @@ class CryptolLexer(RegexLexer):
         'funclist': [
             (r'\s+', Whitespace),
             (r'[A-Z]\w*', Keyword.Type),
-            (r'(_[\w\']+|[a-z][\w\']*)', Name.Function),
+            (r'_[\w\']+|[a-z][\w\']*', Name),
             # TODO: these don't match the comments in docs, remove.
             # (r'--(?![!#$%&*+./<=>?@^|_~:\\]).*?$', Comment.Single),
             # (r'{-', Comment.Multiline, 'comment'),
@@ -524,7 +524,7 @@ class LiterateLexer(Lexer):
         insertions = []
         if style == 'bird':
             # bird-style
-            for match in line_re.finditer(text):
+            for match in all_lines_re.finditer(text):
                 line = match.group()
                 m = self.bird_re.match(line)
                 if m:
@@ -539,7 +539,7 @@ class LiterateLexer(Lexer):
             lxlexer = TexLexer(**self.options)
             codelines = 0
             latex = ''
-            for match in line_re.finditer(text):
+            for match in all_lines_re.finditer(text):
                 line = match.group()
                 if codelines:
                     if line.lstrip().startswith('\\end{code}'):

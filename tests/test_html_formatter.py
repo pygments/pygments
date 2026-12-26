@@ -197,19 +197,19 @@ def test_get_style_defs_contains_style_specific_line_numbers_styles():
 
     assert style_defs[1] == (
         'td.linenos .normal '
-        '{ color: #ff0000; background-color: #0000ff; padding-left: 5px; padding-right: 5px; }'
+        '{ color: #F00; background-color: #00F; padding-left: 5px; padding-right: 5px; }'
     )
     assert style_defs[2] == (
         'span.linenos '
-        '{ color: #ff0000; background-color: #0000ff; padding-left: 5px; padding-right: 5px; }'
+        '{ color: #F00; background-color: #00F; padding-left: 5px; padding-right: 5px; }'
     )
     assert style_defs[3] == (
         'td.linenos .special '
-        '{ color: #00ff00; background-color: #ffffff; padding-left: 5px; padding-right: 5px; }'
+        '{ color: #0F0; background-color: #FFF; padding-left: 5px; padding-right: 5px; }'
     )
     assert style_defs[4] == (
         'span.linenos.special '
-        '{ color: #00ff00; background-color: #ffffff; padding-left: 5px; padding-right: 5px; }'
+        '{ color: #0F0; background-color: #FFF; padding-left: 5px; padding-right: 5px; }'
     )
 
 
@@ -219,10 +219,10 @@ def test_get_style_defs_allows_transparent_color():
             Name: 'transparent bg:transparent border:transparent',
         }
 
-    ndef = TransparentStyle.style_for_token(Name)
-    assert ndef['color'] == 'transparent'
-    assert ndef['bgcolor'] == 'transparent'
-    assert ndef['border'] == 'transparent'
+    ndef = TransparentStyle.token_style(Name, css_colors=True)
+    assert ndef.color == 'transparent'
+    assert ndef.bgcolor == 'transparent'
+    assert ndef.border == 'transparent'
 
     assert (
         '.n { color: transparent; background-color: transparent; '

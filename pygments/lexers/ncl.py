@@ -59,7 +59,7 @@ class NCLLexer(RegexLexer):
              Keyword.Type),
 
             # Operators
-            (r'[\%^*+\-/<>]', Operator),
+            (r'[%^*+\-/<>]', Operator),
 
             # punctuation:
             (r'[\[\]():@$!&|.,\\{}]', Punctuation),

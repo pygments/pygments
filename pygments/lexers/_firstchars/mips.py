@@ -1,0 +1,18 @@
+DATA = {
+    '386355d5b6f0d6d4': None,
+    '5a498ec0681988d6': '09AZ__az\U0010ffff\U0010ffff',
+    '5d60e6139c3acb2b': None,
+    '6184f40eb1def52d': '$$,,:;==@@{{}}',
+    '6d9fc111e05fb1b8': 'afjjlortxx',
+    '700badeb30f2ffa4': 'bb',
+    '7e12624d8279394b': '\t\r\x1c \U0010ffff\U0010ffff',
+    '805242ac3e5116fb': '\\\\',
+    '811f4c35c49d1167': 'ablnrsuu',
+    '8428c5bc6f90e8a0': '..',
+    'a452f2082b82e21e': 'lmss',
+    'ab4b0c5df8b7f8cb': '0:AZ__az\U0010ffff\U0010ffff',
+    'f3404e111117abc6': '--09',
+    'f36e1903a3946292': '""',
+    'fc520234d894bc76': '$$',
+    'ffcdff88dc17e1c2': '##',
+}
