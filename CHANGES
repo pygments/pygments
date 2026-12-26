@@ -165,6 +165,8 @@ Version 2.22.0
   * Bash: End a comment inside backticks at the closing backtick (#983, #3518)
   * Bash: Highlight history expansion (``!!``, ``!$``, ``!n``, ``!?string?``
     and the other forms from the Bash manual) as interpolation (#2721)
+  * Bash: Guess the lexer for a zsh completion script, which starts with a
+    ``#compdef`` line (#1792, #3488)
   * Bash, Fish, Tcsh: End a here-document at the line that contains only the
     delimiter, and not at the first occurrence of the delimiter in its body;
     with ``<<-`` the delimiter may be indented with tabs, and a here-document
