@@ -568,6 +568,27 @@ class MarkdownLexer(RegexLexer):
 
     tokens = {
         'root': [
+            # Match fences before setext headings: a block can start with ---.
+            # A closing fence needs at least as many backticks as the opener.
+            # Highlight extra text after the language name as plain text
+            # (for example, https://docs.enola.dev/use/execmd).
+            (r'''(?x)
+              ^(?P<initial>[^\S\n]*(?P<fence>`{3,})[^\S\n]*)
+              (?P<lang>[\w\-]+)
+              (?P<afterlang>
+                 (?P<whitespace>[^\S\n]+)
+                 (?P<extra>(?:[^\s`][^`\n]*)?))?
+              (?P<newline>\n)
+              (?P<code>[\s\S]*?)
+              (?P<terminator>^[ \t]*(?P=fence)`*[ \t]*(?:\n|\Z)|\Z)
+              ''',
+             _handle_codeblock),
+            # Even an unrecognized info string (e.g. {note}) opens a block.
+            # Exclude backticks so a one-line code span does not open one.
+            (r'^[^\S\n]*(?P<fence>`{3,})[^`\n]*\n[\s\S]*?'
+             r'(?:^[ \t]*(?P=fence)`*[ \t]*(?:\n|\Z)|\Z)',
+             String.Backtick),
+
             # heading with '#' prefix (atx-style)
             (r'(^#[^#].+)(\n)', bygroups(Generic.Heading, Text)),
             # subheading with '#' prefix (atx-style)
@@ -587,24 +608,6 @@ class MarkdownLexer(RegexLexer):
             bygroups(Whitespace, Keyword, using(this, state='inline'))),
             # quote
             (r'^([^\S\n]*>\s)(.+\n)', bygroups(Keyword, Generic.Emph)),
-            # code block fenced by 3 backticks
-            (r'^([^\S\n]*```\n[\w\W]*?(?:^[ \t]*```+[ \t]*(?:\n|\Z)|\Z))',
-             String.Backtick),
-            # code block with language
-            # Some tools include extra stuff after the language name, just
-            # highlight that as text. For example: https://docs.enola.dev/use/execmd
-            (r'''(?x)
-              ^(?P<initial>[^\S\n]*```)
-              (?P<lang>[\w\-]+)
-              (?P<afterlang>
-                 (?P<whitespace>[^\S\n]+)
-                 (?P<extra>.*))?
-              (?P<newline>\n)
-              (?P<code>([\s\S])*?)
-              (?P<terminator>^[ \t]*```+[ \t]*(?:\n|\Z)|\Z)
-              ''',
-             _handle_codeblock),
-
             include('inline'),
         ],
         'inline': [
