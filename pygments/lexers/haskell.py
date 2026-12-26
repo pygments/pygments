@@ -11,7 +11,7 @@
 import re
 
 from pygments.lexer import Lexer, RegexLexer, bygroups, do_insertions, \
-    default, include, inherit, all_lines_re
+    default, include, inherit, all_lines_re, this, using
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Generic, Whitespace
 from pygments import unistring as uni
@@ -40,8 +40,19 @@ class HaskellLexer(RegexLexer):
              'DC[1-4]', 'NAK', 'SYN', 'ETB', 'CAN',
              'EM', 'SUB', 'ESC', '[FGRU]S', 'SP', 'DEL')
 
+    _varid = r"[_" + uni.Ll + r"][\w']*"
+    _varsym = r'[!#$%&*+.\\/<=>?@^|~-][:!#$%&*+.\\/<=>?@^|~-]*'
+    _signature_var = rf'(?:{_varid}|\({_varsym}\))'
+
     tokens = {
         'root': [
+            # All names in a shared type signature have the same role. The
+            # number of names is limited, so that a long list of names with
+            # a comma at the end of each line is not scanned to its end from
+            # every line.
+            (r'(^[ \t]*|[ \t]*(?:\n[ \t]*)+)(' + _signature_var + r'(?:\s*,\s*' + _signature_var +
+             r'){1,32})(\s*)(::)(?![:!#$%&*+.\\/<=>?@^|~-])',
+             bygroups(Whitespace, using(this, state='signature'), Whitespace, Operator.Word)),
             # Whitespace:
             (r'\s+', Whitespace),
             # (r'--\s*|.*$', Comment.Doc),
@@ -84,6 +95,12 @@ class HaskellLexer(RegexLexer):
             (r'\[\]', Keyword.Type),
             (r'\(\)', Name.Builtin),
             (r'[][(),;`{}]', Punctuation),
+        ],
+        'signature': [
+            (r'\s+', Whitespace),
+            (_varid, Name.Function),
+            (_varsym, Operator),
+            (r'[(),]', Punctuation),
         ],
         'import': [
             # Import statements

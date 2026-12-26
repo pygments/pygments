@@ -270,6 +270,9 @@ Version 2.22.0
     before it
   * Hare: Lex decimal floats with the ``f32`` or ``f64`` suffix, such as
     ``1.5f32`` and ``3.5e-2f64``, as one number (#3582)
+  * Haskell: Highlight all the names of a type signature that is shared by
+    several functions, as in ``head, last :: [a] -> a``, as functions, and not
+    only the first one (#2506, #3394)
   * HTML: Fix a ``<`` or ``&`` that is plain text being lexed as an error, and
     a tag name being read after whitespace or from a digit (``a < b``, ``a<5``)
   * HTTP: Look up the lexer of the body by the content type regardless of its
