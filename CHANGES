@@ -441,6 +441,9 @@ Version 2.22.0
   * TOML: Keep up to two quotes before the closing delimiter of a multiline
     string inside the string, so that a following comment or key is no longer
     swallowed (#3633)
+  * T-SQL: Lex ``LEFT`` and ``RIGHT`` before ``JOIN`` or ``OUTER JOIN``,
+    possibly with a join hint such as ``MERGE``, as keywords, and not as the
+    functions ``LEFT()`` and ``RIGHT()`` (#1540, #3444)
   * TypeScript: Lex the values in an object that initializes a ``const``,
     ``let`` or ``var``, as in ``let o = { a: true, b: 1 }``, as expressions and
     not as type annotations (#1403, #3664)

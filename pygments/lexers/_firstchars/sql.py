@@ -1,5 +1,6 @@
 DATA = {
     '009314386109b0f7': '))',
+    '0299811a98b25cd5': 'LLRRllrr',
     '03fac80d963fc1d4': 'AAFFPP',
     '04bc2488d5912378': "''",
     '05bf63d2df3acb36': '--09\U0010ffff\U0010ffff',
