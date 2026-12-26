@@ -402,6 +402,9 @@ Version 2.22.0
   * R console: Report the offsets of the tokens of code blocks as offsets in
     the whole text, and not relative to the start of the block, also after a
     banner or output lines (#3707, #3709)
+  * Rexx: Lex a hex or binary string such as ``'0A'x`` or ``'0110 0001'b`` as
+    the string and its suffix, and not as a string and a name, and lex ``;`` as
+    an operator and not as an error (#3434)
   * Ruby: Lex floats such as ``1.5`` and ``1e3`` as one number and not as
     several, and rational and imaginary numbers such as ``3r``, ``2.5i`` and
     ``1.5ri``, and accept uppercase prefixes and ``0o`` and ``0d``
