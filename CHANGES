@@ -599,6 +599,9 @@ Version 2.22.0
   * VB.NET: Lex interpolated strings (``$"... {x} ..."``) with the
     expressions in them as code, and ``?`` of nullable types and of ``?.`` as
     punctuation (#3690)
+  * Verilog: Lex sized and based numbers such as ``8'shFF``, ``4'b10xz``,
+    ``16'hDEAD_beef`` and ``5'b?????``, also with whitespace between the parts,
+    as one number, and a decimal number as an integer (#3738)
   * VHDL: Add the VHDL-2019 keywords ``view`` and ``private`` (#3104, #3235,
     reported by Paebbels)
   * VHDL: Lex a tool directive, a line that starts with a grave accent, as for

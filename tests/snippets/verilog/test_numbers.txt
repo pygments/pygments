@@ -1,0 +1,48 @@
+# Integer constants, see IEEE 1364-2005 Section 3.5.1.
+
+---input---
+42
+8'hFF
+8'shFF
+4'b1010
+4'b1x0z
+4'b1???
+12'o17
+8'd200
+8'hz
+16'hdead_beef
+4 'shf
+
+---tokens---
+'42'          Literal.Number.Integer
+'\n'          Text.Whitespace
+
+"8'hFF"       Literal.Number.Hex
+'\n'          Text.Whitespace
+
+"8'shFF"      Literal.Number.Hex
+'\n'          Text.Whitespace
+
+"4'b1010"     Literal.Number.Bin
+'\n'          Text.Whitespace
+
+"4'b1x0z"     Literal.Number.Bin
+'\n'          Text.Whitespace
+
+"4'b1???"     Literal.Number.Bin
+'\n'          Text.Whitespace
+
+"12'o17"      Literal.Number.Oct
+'\n'          Text.Whitespace
+
+"8'd200"      Literal.Number.Integer
+'\n'          Text.Whitespace
+
+"8'hz"        Literal.Number.Hex
+'\n'          Text.Whitespace
+
+"16'hdead_beef" Literal.Number.Hex
+'\n'          Text.Whitespace
+
+"4 'shf"      Literal.Number.Hex
+'\n'          Text.Whitespace
