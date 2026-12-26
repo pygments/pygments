@@ -1246,7 +1246,7 @@ class KotlinLexer(RegexLexer):
             (r'\$\$"', String, 'string_2'),
             (r'"""', String, 'multiline_string'),
             (r'"', String, 'string'),
-            (r"'\\.'|'[^\\]'", String.Char),
+            (r"'\\(?:u[0-9a-fA-F]{4}|.)'|'[^\\]'", String.Char),
             # Numbers, with ``_`` allowed between the digits. The lookbehind
             # keeps the end of a range such as ``1..5`` from being a fraction.
             (r'0[xX][0-9a-fA-F_]+[uU]?L?', Number.Hex),

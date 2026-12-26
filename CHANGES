@@ -338,6 +338,8 @@ Version 2.22.0
   * Kotlin: Highlight the names of named arguments, as in
     ``execute(context = Context(), str = "string")``, as variables (#2833,
     #3393)
+  * Kotlin: Lex a character literal with a Unicode escape, such as
+    ``'\u0041'``, as one token and not as an error (#3452)
   * Kuin: Don't accept a colon before the exponent of a float literal
     (``1.5:e+3``)
   * Kusto: Lex ``$left`` and ``$right``, ``in~`` and ``!in~`` and more string
