@@ -72,14 +72,16 @@ class PythonLexer(RegexLexer):
         # Width and precision can themselves be replacement fields.
         field = r'(?:\w+(?:\.\w+|\[[^\]]+\])*)?(?:![sra])?'
         number = r'(?:\d+|\{' + field + r'\})'
+        # Python 3.14 also permits grouping after the decimal point.
+        precision = r'(?:' + number + r'[,_]?|[,_])'
         return [
             # the old style '%s' % (...) string formatting (still valid in Py3)
             (r'%(\(\w+\))?[-#0 +]*([0-9]+|[*])?(\.([0-9]+|[*]))?'
              '[hlL]?[E-GXc-giorsaux%]', String.Interpol),
             # the new style '{}'.format(...) string formatting
             (r'\{' + field +
-             r'(?::(.?[<>=\^])?[-+ ]?#?0?' + number + r'?,?'
-             r'(?:\.' + number + r')?[E-GXb-gnosx%]?)?\}', String.Interpol),
+             r'(?::(.?[<>=\^])?[-+ ]?#?0?' + number + r'?[,_]?'
+             r'(?:\.' + precision + r')?[E-GXb-gnosx%]?)?\}', String.Interpol),
 
             # backslashes, quotes and formatting signs must be parsed one at a time
             (r'[^\\\'"%{\n]+', ttype),
