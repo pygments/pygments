@@ -1,0 +1,24 @@
+// Fid example: capability sandbox + f-strings
+use net with { Net, TLS }
+
+struct Point { x: f64, y: f64 }
+
+fn dist(a: &Point, b: &Point) -> f64 {
+    val dx = a.x - b.x;
+    val dy = a.y - b.y;
+    (dx * dx + dy * dy).sqrt()
+}
+
+fn main() {
+    val p = Point { x: 1.5, y: -2.0 };
+    val q = Point { x: 4.0, y: 6.0 };
+    println(f"distance: {dist(&p, &q):.2}");
+    /* block
+       comment */
+    val s = r#"raw "quoted" text"#;
+    val c = 'x';
+    val v: Vec<i64> = Vec::new();
+    if v.len() == 0 && c == 'x' {
+        println("empty");
+    }
+}
