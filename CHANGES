@@ -7,6 +7,8 @@ Version 2.22.0
 --------------
 (not released yet)
 
+- Python traceback: highlight Unicode exception names without a message (#3553).
+
 - **Potential breakage:**
   HtmlFormatter, SvgFormatter: HTML-escape all string options that are put
   into the output (``title``, ``classprefix``, ``prestyles``, ``cssfile``,
@@ -396,6 +398,8 @@ Version 2.22.0
     ``"_"`` in a string is no longer a keyword and the wildcard ``_`` is one
     anywhere in a pattern, and so that a pattern may be spread over several
     lines in brackets (#3456)
+  * Python traceback: Recognize exception names with non-ASCII letters, such
+    as ``Échec``, in a line without a message (#3553)
   * RawTokenLexer: Reject token names that are not identifiers, since the
     formatters copy them unescaped into their output (HTML class attributes,
     the LaTeX ``\PY{...}`` argument) (#3590)
