@@ -42,6 +42,40 @@ def get_filter_by_name(filtername, **options):
         raise ClassNotFound(f'filter {filtername!r} not found')
 
 
+def load_filter_from_file(filename, filtername="CustomFilter", **options):
+    """Load a filter from a file.
+
+    This method expects a file located relative to the current working
+    directory, which contains a class named CustomFilter. By default,
+    it expects the Filter to be named CustomFilter; you can specify your
+    own class name as the second argument to this function.
+
+    Users should be very careful with the input, because this method
+    is equivalent to running eval on the input file.
+
+    Raises ClassNotFound if there are any problems importing the Filter.
+
+    .. versionadded:: 2.22
+    """
+    try:
+        # This empty dict will contain the namespace for the exec'd file
+        custom_namespace = {}
+        with open(filename, 'rb') as f:
+            exec(f.read(), custom_namespace)
+        # Retrieve the class `filtername` from that namespace
+        if filtername not in custom_namespace:
+            raise ClassNotFound(f'no valid {filtername} class found in {filename}')
+        filter_class = custom_namespace[filtername]
+        # And finally instantiate it with the options
+        return filter_class(**options)
+    except OSError as err:
+        raise ClassNotFound(f'cannot read {filename}: {err}')
+    except ClassNotFound:
+        raise
+    except Exception as err:
+        raise ClassNotFound(f'error when loading custom filter: {err}')
+
+
 def get_all_filters():
     """Return a generator of all filter names."""
     yield from FILTERS

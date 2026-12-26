@@ -9,6 +9,7 @@
 """
 
 import os
+import re
 import sys
 import shutil
 import argparse
@@ -26,8 +27,10 @@ from pygments.formatters import get_all_formatters, get_formatter_by_name, \
     load_formatter_from_file, get_formatter_for_filename, find_formatter_class
 from pygments.formatters.terminal import TerminalFormatter
 from pygments.formatters.terminal256 import Terminal256Formatter, TerminalTrueColorFormatter
-from pygments.filters import get_all_filters, find_filter_class
-from pygments.styles import get_all_styles, get_style_by_name
+from pygments.filters import get_all_filters, get_filter_by_name, \
+    load_filter_from_file, find_filter_class
+from pygments.styles import get_all_styles, get_style_by_name, \
+    load_style_from_file
 
 
 def _parse_options(o_strs):
@@ -51,27 +54,42 @@ def _parse_options(o_strs):
     return opts
 
 
-def _parse_filters(f_strs):
-    filters = []
-    if not f_strs:
-        return filters
-    for f_str in f_strs:
-        if ':' in f_str:
-            fname, fopts = f_str.split(':', 1)
-            filters.append((fname, _parse_options([fopts])))
-        else:
-            filters.append((f_str, {}))
-    return filters
+def _split_custom_name(name):
+    """Split ``file.py:ClassName`` into the arguments of a ``load_*_from_file``."""
+    filename, _, class_name = name.rpartition(':')
+    # A colon in a Windows drive letter is not a class-name separator.
+    if filename and class_name and '.py' not in class_name:
+        return filename, class_name
+    return (name,)
 
 
 def _get_formatter(name, options, allow_custom):
     if allow_custom and '.py' in name:
-        filename, _, class_name = name.rpartition(':')
-        # A colon in a Windows drive letter is not a class-name separator.
-        if filename and class_name and '.py' not in class_name:
-            return load_formatter_from_file(filename, class_name, **options)
-        return load_formatter_from_file(name, **options)
+        return load_formatter_from_file(*_split_custom_name(name), **options)
     return get_formatter_by_name(name, **options)
+
+
+def _load_custom_style(options):
+    """Replace a ``style`` option that names a file by the class in the file."""
+    style = options.get('style')
+    if isinstance(style, str) and '.py' in style:
+        options['style'] = load_style_from_file(*_split_custom_name(style))
+
+
+# file.py, file.py:ClassName, file.py:options or file.py:ClassName:options,
+# where the file name can start with a Windows drive letter
+_custom_filter_re = re.compile(
+    r'((?:[A-Za-z]:)?[^:]+\.py)(?::([^\W\d]\w*)(?=:|\Z))?(?::(.*))?', re.DOTALL)
+
+
+def _get_filter(f_str, allow_custom):
+    match = allow_custom and _custom_filter_re.fullmatch(f_str)
+    if match:
+        filename, class_name, fopts = match.groups()
+        return load_filter_from_file(filename, class_name or 'CustomFilter',
+                                     **_parse_options([fopts or '']))
+    fname, _, fopts = f_str.partition(':')
+    return get_filter_by_name(fname, **_parse_options([fopts]))
 
 
 def _print_help(what, name):
@@ -280,6 +298,9 @@ def main_inner(parser, argns):
         print(lexer.aliases[0])
         return 0
 
+    # -x: allow custom (eXternal) lexers, formatters, styles and filters
+    allow_custom = bool(argns.x)
+
     # handle ``pygmentize -S``
     S_opt = argns.S
     a_opt = argns.a
@@ -294,7 +315,9 @@ def main_inner(parser, argns):
 
         try:
             parsed_opts['style'] = S_opt
-            fmter = _get_formatter(f_opt, parsed_opts, bool(argns.x))
+            if allow_custom:
+                _load_custom_style(parsed_opts)
+            fmter = _get_formatter(f_opt, parsed_opts, allow_custom)
         except (OptionError, ClassNotFound) as err:
             print(err, file=sys.stderr)
             return 1
@@ -307,11 +330,12 @@ def main_inner(parser, argns):
         parser.print_help(sys.stderr)
         return 2
 
-    # parse -F options
-    F_opts = _parse_filters(argns.F or [])
-
-    # -x: allow custom (eXternal) lexers and formatters
-    allow_custom_lexer_formatter = bool(argns.x)
+    if allow_custom:
+        try:
+            _load_custom_style(parsed_opts)
+        except ClassNotFound as err:
+            print('Error:', err, file=sys.stderr)
+            return 1
 
     # select lexer
     lexer = None
@@ -320,7 +344,7 @@ def main_inner(parser, argns):
     lexername = argns.l
     if lexername:
         # custom lexer, located relative to user's cwd
-        if allow_custom_lexer_formatter and '.py' in lexername:
+        if allow_custom and '.py' in lexername:
             try:
                 filename = None
                 name = None
@@ -403,9 +427,9 @@ def main_inner(parser, argns):
             return 2
 
     # process filters
-    for fname, fopts in F_opts:
+    for f_str in argns.F or []:
         try:
-            lexer.add_filter(fname, **fopts)
+            lexer.add_filter(_get_filter(f_str, allow_custom))
         except ClassNotFound as err:
             print('Error:', err, file=sys.stderr)
             return 1
@@ -415,7 +439,7 @@ def main_inner(parser, argns):
     fmter = argns.f
     if fmter:
         try:
-            fmter = _get_formatter(fmter, parsed_opts, allow_custom_lexer_formatter)
+            fmter = _get_formatter(fmter, parsed_opts, allow_custom)
         except (OptionError, ClassNotFound) as err:
             print('Error:', err, file=sys.stderr)
             return 1
@@ -574,11 +598,13 @@ def main(args=sys.argv):
         'Example usage: `tail -f sql.log | pygmentize -s -l sql`.')
     flags.add_argument(
         '-x', action='store_true',
-        help='Allow custom lexers and formatters to be loaded from a .py file '
-        'relative to the current working directory. For example, '
-        '`-l ./customlexer.py -x`. By default, this option expects a file '
-        'with a class named CustomLexer or CustomFormatter; you can also '
-        'specify your own class name with a colon (`-l ./lexer.py:MyLexer`). '
+        help='Allow custom lexers, formatters, styles and filters to be '
+        'loaded from a .py file relative to the current working directory. '
+        'For example, `-l ./customlexer.py -x` or '
+        '`-O style=./customstyle.py -x`. By default, this option expects a '
+        'file with a class named CustomLexer, CustomFormatter, CustomStyle or '
+        'CustomFilter; you can also specify your own class name with a colon '
+        '(`-l ./lexer.py:MyLexer`). '
         'Users should be very careful not to use this option with untrusted '
         'files, because it will import and run them.')
     flags.add_argument('--json', help='Output as JSON. This can '

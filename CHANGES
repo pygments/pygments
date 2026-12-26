@@ -588,6 +588,8 @@ Version 2.22.0
     six hexadecimal digits groff accepts, instead of eight (#3291)
   * pygmentize: Allow external formatters (``-x``) when generating style
     definitions with ``-S`` (#1769, #3509)
+  * pygmentize: Allow styles and filters from a file (``-x``), and add
+    ``load_style_from_file()`` and ``load_filter_from_file()`` (#2906)
   * RTF formatter: Fix a ``KeyError`` for token types that the style does not
     know, such as ``Token.Pitch`` in the LilyPond lexer (#3662, #3663)
   * Man page: Document the ``-v``, ``-s``, ``-x`` and ``--json`` options of
