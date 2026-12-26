@@ -216,6 +216,7 @@ Version 2.22.0
     ``sealed``), ``mixin class`` and ``extension type`` (#3752)
   * Debian Sourcelist: Lex the URI after an options block such as
     ``[trusted=yes]`` like other URIs (#2695, #3431)
+  * Diff: Optionally highlight the language of code inside unified diff hunks.
   * Docker: Recognize the ``--platform`` option of ``FROM`` before the base
     image (#3622)
   * Dylan session, Elixir iex session, Erlang erl session, Literate Agda,
