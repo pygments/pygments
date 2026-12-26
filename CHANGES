@@ -469,6 +469,8 @@ Version 2.22.0
   * Terraform: Fixup list of builtin functions (#3589)
   * Terraform: Recognize bare words, such as ``aws`` in ``provider = aws``, as
     names, and ``-`` as an operator (#3568)
+  * ThingsDB: Support ThingsDB 1.14.2: the constants ``WPO``, ``HID`` and
+    ``IDX`` and new functions such as ``uuid()`` and ``render()`` (#3554)
   * TOML: Keep up to two quotes before the closing delimiter of a multiline
     string inside the string, so that a following comment or key is no longer
     swallowed (#3633)
