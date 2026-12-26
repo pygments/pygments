@@ -1,0 +1,50 @@
+---input---
+{
+  /* Check src/*.ts and
+     tests/*.ts */ enabled: true,
+  /** A glob: lib/*.ts */ doc: false,
+  empty: [/**/ 1, /* x */ "*/", 2],
+}
+
+---tokens---
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'/* Check src/*.ts and\n     tests/*.ts */' Comment
+' '           Text.Whitespace
+'enabled'     Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'true'        Keyword
+','           Punctuation
+'\n  '        Text.Whitespace
+'/** A glob: lib/*.ts */' Literal.String.Doc
+' '           Text.Whitespace
+'doc'         Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'false'       Keyword
+','           Punctuation
+'\n  '        Text.Whitespace
+'empty'       Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'/**/'        Comment
+' '           Text.Whitespace
+'1'           Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'/* x */'     Comment
+' '           Text.Whitespace
+'"'           Literal.String
+'*/'          Literal.String
+'"'           Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'2'           Literal.Number.Float
+']'           Punctuation
+','           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

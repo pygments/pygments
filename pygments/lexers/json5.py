@@ -42,8 +42,9 @@ class Json5Lexer(RegexLexer):
     tokens = {
         '_comments': [
             (r'(//|#).*\n', Comment.Single),
-            (r'/\*\*([^/]|/(?!\*))*\*/', String.Doc),
-            (r'/\*([^/]|/(?!\*))*\*/', Comment),
+            # a comment without an end runs to the end of the text
+            (r'/\*\*(?!/)(?s:.*?)(?:\*/|\Z)', String.Doc),
+            (r'/\*(?s:.*?)(?:\*/|\Z)', Comment),
         ],
         'root': [
             include('_comments'),

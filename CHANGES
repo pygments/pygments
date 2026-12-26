@@ -360,6 +360,10 @@ Version 2.22.0
   * JavaScript, TypeScript, JSX, QML, Objective-J, Awk: Lex a ``/`` after ``++``
     or ``--``, as in ``i++ / 2``, as the division operator, not as the start of
     a regular expression
+  * JSON5: End a block comment at the first ``*/``, also over several lines,
+    so that a ``*/`` in a later string is not part of it and a ``/*`` or a glob
+    such as ``src/*.ts`` in the comment is part of it; ``/**/`` is an empty
+    comment, and a comment without an end runs to the end of the text (#3740)
   * JSON5: Lex numbers such as ``3.14159``, ``1e+5`` and ``-NaN`` as one
     token, and recognize unquoted keys that start with ``$``
   * Julia console, MATLAB session: Keep the text in its order and do not lose
