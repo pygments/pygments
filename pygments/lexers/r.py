@@ -101,6 +101,8 @@ class SLexer(RegexLexer):
             (r'(if|else|for|while|repeat|in|next|break|return|switch|function)'
              r'(?![\w.])',
              Keyword.Reserved),
+            # function shorthand: \(x) x + 1
+            (r'\\', Keyword.Reserved),
         ],
         'operators': [
             (r'<<?-|->>?|-|==|<=|>=|\|>|<|>|&&?|!=|\|\|?|\?', Operator),

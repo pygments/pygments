@@ -10,6 +10,7 @@ DATA = {
     '38e77bf74ae35ece': "''",
     '402d1fee63e71bd5': '\\\\',
     '4ee3442ff589aa73': '(),,;;[[]]',
+    '5449b576e694ca08': '\\\\',
     '5d60e6139c3acb2b': None,
     '7230b012e7e35e61': 'bbefiinnrsww',
     '7e12624d8279394b': '\t\r\x1c \U0010ffff\U0010ffff',

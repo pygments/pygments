@@ -1,0 +1,17 @@
+---input---
+square <- \(x) x^2
+
+---tokens---
+'square'      Name
+' '           Text.Whitespace
+'<-'          Operator
+' '           Text.Whitespace
+'\\'          Keyword.Reserved
+'('           Punctuation
+'x'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'x'           Name
+'^'           Operator
+'2'           Literal.Number
+'\n'          Text.Whitespace
