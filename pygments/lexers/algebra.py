@@ -251,7 +251,7 @@ class MuPADLexer(RegexLexer):
             (r'''(?x)
               ((?:[a-zA-Z_#][\w#]*|`[^`]*`)
               (?:::[a-zA-Z_#][\w#]*|`[^`]*`)*)(\s*)([(])''',
-             bygroups(Name.Function, Text, Punctuation)),
+             bygroups(Name.Function.Call, Text, Punctuation)),
             (r'''(?x)
               (?:[a-zA-Z_#][\w#]*|`[^`]*`)
               (?:::[a-zA-Z_#][\w#]*|`[^`]*`)*''', Name.Variable),

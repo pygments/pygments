@@ -194,7 +194,7 @@ class CobolLexer(RegexLexer):
              r'STANDARD-DEVIATION|STORED-CHAR-LENGTH|SUBSTITUTE(?:-CASE)?|'
              r'SUM|TAN|TEST-DATE-YYYYMMDD|TEST-DAY-YYYYDDD|TRIM|'
              r'UPPER-CASE|VARIANCE|WHEN-COMPILED|YEAR-TO-YYYY)\s*'
-             r'($|(?=[^\w\-]))', Name.Function),
+             r'($|(?=[^\w\-]))', Name.Builtin),
 
             # Booleans
             (r'(^|(?<=[^\w\-]))(true|false)\s*($|(?=[^\w\-]))', Name.Builtin),
@@ -271,8 +271,10 @@ class ABAPLexer(RegexLexer):
             (r'(CALL\s+(?:DIALOG|SCREEN|SUBSCREEN|SELECTION-SCREEN|'
              r'TRANSACTION|TRANSFORMATION))\b',
              Keyword),
-            (r'(FORM|PERFORM)(\s+)(\w+)',
+            (r'(FORM)(\s+)(\w+)',
              bygroups(Keyword, Whitespace, Name.Function)),
+            (r'(PERFORM)(\s+)(\w+)',
+             bygroups(Keyword, Whitespace, Name.Function.Call)),
             (r'(PERFORM)(\s+)(\()(\w+)(\))',
              bygroups(Keyword, Whitespace, Punctuation, Name.Variable, Punctuation)),
             (r'(MODULE)(\s+)(\S+)(\s+)(INPUT|OUTPUT)',
@@ -283,9 +285,9 @@ class ABAPLexer(RegexLexer):
              bygroups(Keyword, Whitespace, Name.Function)),
             # method calls
             (r'(\s+)([\w\-]+)([=\-]>)([\w\-~]+)',
-             bygroups(Whitespace, Name.Variable, Operator, Name.Function)),
+             bygroups(Whitespace, Name.Variable, Operator, Name.Function.Call)),
             # call methodnames returning style
-            (r'(?<=[=-]>)([\w\-~]+)(?=\()', Name.Function),
+            (r'(?<=[=-]>)([\w\-~]+)(?=\()', Name.Function.Call),
 
             # text elements
             (r'(TEXT)(-)(\d{3})',
@@ -537,7 +539,7 @@ class GoodDataCLLexer(RegexLexer):
             # Comments
             (r'#.*', Comment.Single),
             # Function call
-            (r'[a-z]\w*', Name.Function),
+            (r'[a-z]\w*', Name.Function.Call),
             # Argument list
             (r'\(', Punctuation, 'args-list'),
             # Punctuation
@@ -609,7 +611,8 @@ class MaqlLexer(RegexLexer):
                 suffix=r'\b'),
              Keyword),
             # FUNCNAME
-            (r'[a-z]\w*\b', Name.Function),
+            (r'[a-z]\w*\b(?=\s*\()', Name.Function.Call),
+            (r'[a-z]\w*\b', Name),
             # Comments
             (r'#.*', Comment.Single),
             # Punctuation

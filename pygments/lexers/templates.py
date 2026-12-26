@@ -169,8 +169,15 @@ class SmartyLexer(RegexLexer):
             (r'(\{php\})(.*?)(\{/php\})',
              bygroups(Comment.Preproc, using(PhpLexer, startinline=True),
                       Comment.Preproc)),
-            (r'(\{)(/?[a-zA-Z_]\w*)(\s*)',
-             bygroups(Comment.Preproc, Name.Function, Text), 'smarty'),
+            (r'''(\{)(function)(\s+)(name)(\s*)(=)(\s*)(["']?)([a-zA-Z_]\w*)(\8)''',
+             bygroups(Comment.Preproc, Keyword, Text, Name.Attribute, Text, Operator,
+                      Text, String, Name.Function, String), 'smarty'),
+            (r'(\{)(/[a-zA-Z_]\w*)(\s*)',
+             bygroups(Comment.Preproc, Name.Tag, Text), 'smarty'),
+            (r'(\{)(if|else|elseif|foreach|foreachelse|for|while|function|assign|include)\b(\s*)',
+             bygroups(Comment.Preproc, Keyword, Text), 'smarty'),
+            (r'(\{)([a-zA-Z_]\w*)(\s*)',
+             bygroups(Comment.Preproc, Name.Function.Call, Text), 'smarty'),
             (r'\{', Comment.Preproc, 'smarty')
         ],
         'smarty': [
@@ -227,11 +234,19 @@ class VelocityLexer(RegexLexer):
              bygroups(Comment.Preproc, Comment, Comment.Preproc)),
             (r'(##)(.*?$)',
              bygroups(Comment.Preproc, Comment)),
+            (r'(#\{?)(macro)(\}?)(\s?\()(\s*)(' + identifier + r')',
+             bygroups(Comment.Preproc, Keyword, Comment.Preproc, Punctuation,
+                      Text, Name.Function), 'directiveparams'),
+            (r'(#\{?)(if|elseif|else|end|foreach|set|include|parse|macro)(\}?)(\s?\()',
+             bygroups(Comment.Preproc, Keyword, Comment.Preproc, Punctuation),
+             'directiveparams'),
+            (r'(#\{?)(if|elseif|else|end|foreach|set|include|parse|macro)(\}|\b)',
+             bygroups(Comment.Preproc, Keyword, Comment.Preproc)),
             (r'(#\{?)(' + identifier + r')(\}?)(\s?\()',
-             bygroups(Comment.Preproc, Name.Function, Comment.Preproc, Punctuation),
+             bygroups(Comment.Preproc, Name.Function.Call, Comment.Preproc, Punctuation),
              'directiveparams'),
             (r'(#\{?)(' + identifier + r')(\}|\b)',
-             bygroups(Comment.Preproc, Name.Function, Comment.Preproc)),
+             bygroups(Comment.Preproc, Name.Function.Call, Comment.Preproc)),
             (r'\$!?\{?', Punctuation, 'variable')
         ],
         'variable': [
@@ -246,7 +261,8 @@ class VelocityLexer(RegexLexer):
             (r'(&&|\|\||==?|!=?|[-<>+*%&|^/])|\b(eq|ne|gt|lt|ge|le|not|in)\b',
              Operator),
             (r'\[', Operator, 'rangeoperator'),
-            (r'\b' + identifier + r'\b', Name.Function),
+            (r'\b' + identifier + r'\b(?=\s*\()', Name.Function.Call),
+            (r'\b' + identifier + r'\b', Name),
             include('funcparams')
         ],
         'rangeoperator': [
@@ -365,7 +381,7 @@ class DjangoLexer(RegexLexer):
                       Comment.Preproc)),
             # filter blocks
             (r'(\{%)(-?\s*)(filter)(\s+)([a-zA-Z_]\w*)',
-             bygroups(Comment.Preproc, Text, Keyword, Text, Name.Function),
+             bygroups(Comment.Preproc, Text, Keyword, Text, Name.Function.Call),
              'block'),
             (r'(\{%)(-?\s*)([a-zA-Z_]\w*)',
              bygroups(Comment.Preproc, Text, Keyword), 'block'),
@@ -373,9 +389,9 @@ class DjangoLexer(RegexLexer):
         ],
         'varnames': [
             (r'(\|)(\s*)([a-zA-Z_]\w*)',
-             bygroups(Operator, Text, Name.Function)),
+             bygroups(Operator, Text, Name.Function.Call)),
             (r'(is)(\s+)(not)?(\s+)?([a-zA-Z_]\w*)',
-             bygroups(Keyword, Text, Keyword, Text, Name.Function)),
+             bygroups(Keyword, Text, Keyword, Text, Name.Function.Call)),
             (r'(_|true|false|none|True|False|None)\b', Keyword.Pseudo),
             (r'(in|as|reversed|recursive|not|and|or|is|if|else|import|'
              r'with(?:(?:out)?\s*context)?|scoped|ignore\s+missing)\b',
@@ -440,9 +456,9 @@ class MyghtyLexer(RegexLexer):
              bygroups(Name.Tag, None, Name.Function, Name.Tag,
                       using(PythonLexer), Name.Tag)),
             (r'(<&[^|])(.*?)(,.*?)?(&>)',
-             bygroups(Name.Tag, Name.Function, using(PythonLexer), Name.Tag)),
+             bygroups(Name.Tag, Name.Function.Call, using(PythonLexer), Name.Tag)),
             (r'(?s)(<&\|)(.*?)(,.*?)?(&>)',
-             bygroups(Name.Tag, Name.Function, using(PythonLexer), Name.Tag)),
+             bygroups(Name.Tag, Name.Function.Call, using(PythonLexer), Name.Tag)),
             (r'</&>', Name.Tag),
             (r'(?s)(<%!?)(.*?)(%>)',
              bygroups(Name.Tag, using(PythonLexer), Name.Tag)),
@@ -552,9 +568,9 @@ class MasonLexer(RegexLexer):
             (r'(?s)(<%(\w+)([^>]*)(>))(.*?)(</%\2\s*>)',
              bygroups(Name.Tag, None, None, None, using(PerlLexer), Name.Tag)),
             (r'(?s)(<&[^|])(.*?)(,.*?)?(&>)',
-             bygroups(Name.Tag, Name.Function, using(PerlLexer), Name.Tag)),
+             bygroups(Name.Tag, Name.Function.Call, using(PerlLexer), Name.Tag)),
             (r'(?s)(<&\|)(.*?)(,.*?)?(&>)',
-             bygroups(Name.Tag, Name.Function, using(PerlLexer), Name.Tag)),
+             bygroups(Name.Tag, Name.Function.Call, using(PerlLexer), Name.Tag)),
             (r'</&>', Name.Tag),
             (r'(?s)(<%!?)(.*?)(%>)',
              bygroups(Name.Tag, using(PerlLexer), Name.Tag)),
@@ -1572,7 +1588,7 @@ class ColdfusionLexer(RegexLexer):
             (r'(application|session|client|cookie|super|this|variables|arguments)\b',
              Name.Constant),
             (r'([a-z_$][\w.]*)(\s*)(\()',
-             bygroups(Name.Function, Text, Punctuation)),
+             bygroups(Name.Function.Call, Text, Punctuation)),
             (r'[a-z_$][\w.]*', Name.Variable),
             (r'[()\[\]{};:,.\\]', Punctuation),
             (r'\s+', Text),
@@ -1894,7 +1910,7 @@ class HandlebarsLexer(RegexLexer):
                                                       Name.Variable, Text)),
             (r'(lookup)(\s+)(\S+)', bygroups(Keyword, Text,
                                              using(this, state='variable'))),
-            (r'[\w-]+', Name.Function),
+            (r'[\w-]+', Name.Function.Call),
 
             include('generic'),
         ],
@@ -2018,7 +2034,7 @@ class LiquidLexer(RegexLexer):
             (r'\}\}', Punctuation, ('#pop', '#pop')),  # end of filters and output
 
             (r'([^\s|:]+)(:?)(\s*)',
-             bygroups(Name.Function, Punctuation, Whitespace), 'filter-markup')
+             bygroups(Name.Function.Call, Punctuation, Whitespace), 'filter-markup')
         ],
 
         'filter-markup': [
@@ -2199,7 +2215,7 @@ class TwigLexer(RegexLexer):
                       Comment.Preproc)),
             # filter blocks
             (rf'(\{{%)(-?\s*)(filter)(\s+)({_ident_inner})',
-             bygroups(Comment.Preproc, Text, Keyword, Text, Name.Function),
+             bygroups(Comment.Preproc, Text, Keyword, Text, Name.Function.Call),
              'tag'),
             (r'(\{%)(-?\s*)([a-zA-Z_]\w*)',
              bygroups(Comment.Preproc, Text, Keyword), 'tag'),
@@ -2207,9 +2223,9 @@ class TwigLexer(RegexLexer):
         ],
         'varnames': [
             (rf'(\|)(\s*)({_ident_inner})',
-             bygroups(Operator, Text, Name.Function)),
+             bygroups(Operator, Text, Name.Function.Call)),
             (rf'(is)(\s+)(not)?(\s*)({_ident_inner})',
-             bygroups(Keyword, Text, Keyword, Text, Name.Function)),
+             bygroups(Keyword, Text, Keyword, Text, Name.Function.Call)),
             (r'(?i)(true|false|none|null)\b', Keyword.Pseudo),
             (r'(in|not|and|b-and|or|b-or|b-xor|is'
              r'if|elseif|else|import'

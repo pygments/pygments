@@ -1,26 +1,26 @@
-'--'          Name.Function
+'--'          Name.Function.Call
 ' '           Text.Whitespace
 'demo'        Name.Variable
 '\n'          Text
 
 '\n'          Text.Whitespace
 
-'define'      Name.Function
+'define'      Name.Function.Call
 ' '           Text.Whitespace
 'a'           Name.Variable
 ' '           Text.Whitespace
 '('           Operator
-'read'        Name.Function
+'read'        Name.Function.Call
 ' '           Text.Whitespace
 'cd'          Name.Variable
 ')'           Operator
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'if'          Name.Function
+'if'          Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'>'           Name.Function
+'>'           Name.Function.Call
 ' '           Text.Whitespace
 'a'           Name.Variable
 ' '           Text.Whitespace
@@ -29,13 +29,13 @@
 '\n'          Text
 
 '  '          Text.Whitespace
-'print'       Name.Function
+'print'       Name.Function.Call
 ' '           Text.Whitespace
 'demo'        Name.Variable
 '\n'          Text
 
 '  '          Text.Whitespace
-'print'       Name.Function
+'print'       Name.Function.Call
 ' '           Text.Whitespace
 '"'           Literal.String
 'not demo'    Literal.String
@@ -44,43 +44,43 @@
 
 '\n'          Text.Whitespace
 
-'say'         Name.Function
+'say'         Name.Function.Call
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'print'       Name.Function
+'print'       Name.Function.Call
 ' '           Text.Whitespace
 'a'           Name.Variable
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'save'        Name.Function
+'save'        Name.Function.Call
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'b'           Name.Function
+'b'           Name.Function.Call
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'x'           Name.Function
+'x'           Name.Function.Call
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'c'           Name.Function
+'c'           Name.Function.Call
 ' '           Text.Whitespace
 '8'           Literal.Number
 '\n'          Text
 
 '\n'          Text.Whitespace
 
-'print'       Name.Function
+'print'       Name.Function.Call
 ' '           Text.Whitespace
 'fun'         Name.Variable
 '\n'          Text
 
 '\n'          Text.Whitespace
 
-'--'          Name.Function
+'--'          Name.Function.Call
 ' '           Text.Whitespace
 'test'        Name.Variable
 ' '           Text.Whitespace
@@ -91,7 +91,7 @@
 
 '\n'          Text.Whitespace
 
-'a'           Name.Function
+'a'           Name.Function.Call
 ' '           Text.Whitespace
 '$'           Operator
 ''            Text
@@ -99,43 +99,43 @@
 
 '\n'          Text.Whitespace
 
-'b'           Name.Function
+'b'           Name.Function.Call
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'c'           Name.Function
+'c'           Name.Function.Call
 '\n'          Text
 
 '\n'          Text.Whitespace
 
-'d'           Name.Function
+'d'           Name.Function.Call
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'e'           Name.Function
+'e'           Name.Function.Call
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'f'           Name.Function
+'f'           Name.Function.Call
 '\n'          Text
 
 '\n'          Text.Whitespace
 
-'g'           Name.Function
+'g'           Name.Function.Call
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'h'           Name.Function
+'h'           Name.Function.Call
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'i'           Name.Function
+'i'           Name.Function.Call
 ' '           Text.Whitespace
 'j'           Name.Variable
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'k'           Name.Function
+'k'           Name.Function.Call
 ' '           Text.Whitespace
 '$'           Operator
 ''            Text
@@ -143,7 +143,7 @@
 
 '\n'          Text.Whitespace
 
-'--'          Name.Function
+'--'          Name.Function.Call
 ' '           Text.Whitespace
 'test'        Name.Variable
 ' '           Text.Whitespace
@@ -154,7 +154,7 @@
 
 '\n'          Text.Whitespace
 
-'print'       Name.Function
+'print'       Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
 ','           Operator
@@ -164,7 +164,7 @@
 '\n'          Text
 
 '  '          Text.Whitespace
-'a'           Name.Function
+'a'           Name.Function.Call
 '\n'          Text
 
 '    '        Text.Whitespace
@@ -187,7 +187,7 @@
 
 '\n'          Text.Whitespace
 
-'--'          Name.Function
+'--'          Name.Function.Call
 ' '           Text.Whitespace
 'test'        Name.Variable
 ' '           Text.Whitespace
@@ -198,84 +198,84 @@
 
 '\n'          Text.Whitespace
 
-'doctype'     Name.Function
+'doctype'     Name.Function.Call
 '\n'          Text
 
 '\n'          Text.Whitespace
 
-'html'        Name.Function
+'html'        Name.Function.Call
 '\n'          Text
 
 '  '          Text.Whitespace
-'head'        Name.Function
+'head'        Name.Function.Call
 '\n'          Text
 
 '    '        Text.Whitespace
-'title'       Name.Function
+'title'       Name.Function.Call
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'='           Name.Function
+'='           Name.Function.Call
 ' '           Text.Whitespace
 'Cirru'       Name.Variable
 '\n'          Text
 
 '    '        Text.Whitespace
-'script'      Name.Function
+'script'      Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-':defer'      Name.Function
+':defer'      Name.Function.Call
 ')'           Operator
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-':src'        Name.Function
+':src'        Name.Function.Call
 ' '           Text.Whitespace
 'build/build.js' Name.Variable
 '\n'          Text
 
 '    '        Text.Whitespace
-'link'        Name.Function
+'link'        Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-':rel'        Name.Function
+':rel'        Name.Function.Call
 ' '           Text.Whitespace
 'stylesheet'  Name.Variable
 ')'           Operator
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-':href'       Name.Function
+':href'       Name.Function.Call
 ' '           Text.Whitespace
 'css/page.css' Name.Variable
 '\n'          Text
 
 '    '        Text.Whitespace
-'link'        Name.Function
+'link'        Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-':rel'        Name.Function
+':rel'        Name.Function.Call
 ' '           Text.Whitespace
 'icon'        Name.Variable
 ')'           Operator
 '\n'          Text
 
 '      '      Text.Whitespace
-':href'       Name.Function
+':href'       Name.Function.Call
 ' '           Text.Whitespace
 'http://logo.cirru.org/cirru-32x32.png?v=3' Name.Variable
 '\n'          Text
 
 '  '          Text.Whitespace
-'body'        Name.Function
+'body'        Name.Function.Call
 '\n'          Text
 
 '    '        Text.Whitespace
-'textarea.demo.source' Name.Function
+'textarea.demo.source' Name.Function.Call
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-':placeholder' Name.Function
+':placeholder' Name.Function.Call
 ' '           Text.Whitespace
 '"'           Literal.String
 'Source Code' Literal.String
@@ -283,11 +283,11 @@
 '\n'          Text
 
 '    '        Text.Whitespace
-'textarea.demo.target' Name.Function
+'textarea.demo.target' Name.Function.Call
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-':placeholder' Name.Function
+':placeholder' Name.Function.Call
 ' '           Text.Whitespace
 '"'           Literal.String
 'Compiled Data' Literal.String
@@ -295,14 +295,14 @@
 '\n'          Text
 
 '    '        Text.Whitespace
-'@insert'     Name.Function
+'@insert'     Name.Function.Call
 ' '           Text.Whitespace
 '../html/ga.html' Name.Variable
 '\n'          Text
 
 '\n'          Text.Whitespace
 
-'--'          Name.Function
+'--'          Name.Function.Call
 ' '           Text.Whitespace
 'test'        Name.Variable
 ' '           Text.Whitespace
@@ -313,37 +313,37 @@
 
 '\n'          Text.Whitespace
 
-'a'           Name.Function
+'a'           Name.Function.Call
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'b'           Name.Function
+'b'           Name.Function.Call
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'c'           Name.Function
+'c'           Name.Function.Call
 '\n'          Text
 
 '\n'          Text.Whitespace
 
-'e'           Name.Function
+'e'           Name.Function.Call
 ' '           Text.Whitespace
 'f'           Name.Variable
 '\n'          Text
 
 '  '          Text.Whitespace
 '('           Operator
-'g'           Name.Function
+'g'           Name.Function.Call
 ')'           Operator
 '\n'          Text
 
 '  '          Text.Whitespace
-'h'           Name.Function
+'h'           Name.Function.Call
 '\n'          Text
 
 '\n'          Text.Whitespace
 
-'--'          Name.Function
+'--'          Name.Function.Call
 ' '           Text.Whitespace
 'test'        Name.Variable
 ' '           Text.Whitespace
@@ -354,12 +354,12 @@
 
 '\n'          Text.Whitespace
 
-'3'           Name.Function
+'3'           Name.Function.Call
 ' '           Text.Whitespace
 '4'           Literal.Number
 ' '           Text.Whitespace
 '('           Operator
-'1'           Name.Function
+'1'           Name.Function.Call
 ')'           Operator
 ' '           Text.Whitespace
 '4'           Literal.Number
@@ -371,7 +371,7 @@
 '('           Operator
 '('           Operator
 '('           Operator
-'1'           Name.Function
+'1'           Name.Function.Call
 ')'           Operator
 ')'           Operator
 ')'           Operator
@@ -380,12 +380,12 @@
 
 '\n'          Text.Whitespace
 
-'x'           Name.Function
+'x'           Name.Function.Call
 '\n'          Text
 
 '\n'          Text.Whitespace
 
-'--'          Name.Function
+'--'          Name.Function.Call
 ' '           Text.Whitespace
 'test'        Name.Variable
 ' '           Text.Whitespace
@@ -396,7 +396,7 @@
 
 '\n'          Text.Whitespace
 
-'a'           Name.Function
+'a'           Name.Function.Call
 ' '           Text.Whitespace
 'b'           Name.Variable
 ' '           Text.Whitespace
@@ -435,7 +435,7 @@
 
 '\n'          Text.Whitespace
 
-'--'          Name.Function
+'--'          Name.Function.Call
 ' '           Text.Whitespace
 'test'        Name.Variable
 ' '           Text.Whitespace
@@ -446,11 +446,11 @@
 
 '\n'          Text.Whitespace
 
-'set'         Name.Function
+'set'         Name.Function.Call
 '\n'          Text
 
 '  '          Text.Whitespace
-'add'         Name.Function
+'add'         Name.Function.Call
 ' '           Text.Whitespace
 '1'           Literal.Number
 ' '           Text.Whitespace
@@ -467,7 +467,7 @@
 '\n'          Text
 
 '  '          Text.Whitespace
-'add'         Name.Function
+'add'         Name.Function.Call
 ' '           Text.Whitespace
 '5'           Literal.Number
 ' '           Text.Whitespace
@@ -476,14 +476,14 @@
 '\n'          Text
 
 '  '          Text.Whitespace
-'add'         Name.Function
+'add'         Name.Function.Call
 ' '           Text.Whitespace
 '2'           Literal.Number
 '\n'          Text
 
 '\n'          Text.Whitespace
 
-'--'          Name.Function
+'--'          Name.Function.Call
 ' '           Text.Whitespace
 'test'        Name.Variable
 ' '           Text.Whitespace
@@ -496,25 +496,25 @@
 
 '\n'          Text.Whitespace
 
-'div'         Name.Function
+'div'         Name.Function.Call
 '\n'          Text
 
 '  '          Text.Whitespace
-'div'         Name.Function
+'div'         Name.Function.Call
 '\n'          Text
 
 '    '        Text.Whitespace
-':class'      Name.Function
+':class'      Name.Function.Call
 ' '           Text.Whitespace
 'a'           Name.Variable
 '\n'          Text
 
 '  '          Text.Whitespace
-'div'         Name.Function
+'div'         Name.Function.Call
 '\n'          Text
 
 '    '        Text.Whitespace
-':class'      Name.Function
+':class'      Name.Function.Call
 ' '           Text.Whitespace
 'a'           Name.Variable
 ' '           Text.Whitespace
@@ -528,22 +528,22 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'div'         Name.Function
+'div'         Name.Function.Call
 '\n'          Text
 
 '    '        Text.Whitespace
-':class'      Name.Function
+':class'      Name.Function.Call
 ' '           Text.Whitespace
 'a'           Name.Variable
 ' '           Text.Whitespace
 '('           Operator
-'@'           Name.Function
+'@'           Name.Function.Call
 ' '           Text.Whitespace
 'b'           Name.Variable
 ')'           Operator
 ' '           Text.Whitespace
 '('           Operator
-'@'           Name.Function
+'@'           Name.Function.Call
 ' '           Text.Whitespace
 'c'           Name.Variable
 ')'           Operator
@@ -554,52 +554,52 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'div'         Name.Function
+'div'         Name.Function.Call
 '\n'          Text
 
 '    '        Text.Whitespace
-':class'      Name.Function
+':class'      Name.Function.Call
 ' '           Text.Whitespace
 'a'           Name.Variable
 '\n'          Text
 
 '      '      Text.Whitespace
-'@if'         Name.Function
+'@if'         Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'@'           Name.Function
+'@'           Name.Function.Call
 ' '           Text.Whitespace
 'b'           Name.Variable
 ')'           Operator
 '\n'          Text
 
 '        '    Text.Whitespace
-'div'         Name.Function
+'div'         Name.Function.Call
 ' '           Text.Whitespace
 'b'           Name.Variable
 '\n'          Text
 
 '        '    Text.Whitespace
-'div'         Name.Function
+'div'         Name.Function.Call
 ' '           Text.Whitespace
 'c'           Name.Variable
 '\n'          Text
 
 '  '          Text.Whitespace
-'div'         Name.Function
+'div'         Name.Function.Call
 '\n'          Text
 
 '    '        Text.Whitespace
-':class'      Name.Function
+':class'      Name.Function.Call
 ' '           Text.Whitespace
 'a'           Name.Variable
 '\n'          Text
 
 '      '      Text.Whitespace
-'@if'         Name.Function
+'@if'         Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'@'           Name.Function
+'@'           Name.Function.Call
 ' '           Text.Whitespace
 'b'           Name.Variable
 ')'           Operator
@@ -611,7 +611,7 @@
 
 '\n'          Text.Whitespace
 
-'--'          Name.Function
+'--'          Name.Function.Call
 ' '           Text.Whitespace
 'test'        Name.Variable
 ' '           Text.Whitespace
@@ -622,10 +622,10 @@
 
 '\n'          Text.Whitespace
 
-'@if'         Name.Function
+'@if'         Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'@call'       Name.Function
+'@call'       Name.Function.Call
 ' '           Text.Whitespace
 'a'           Name.Variable
 ' '           Text.Whitespace
@@ -633,26 +633,26 @@
 ')'           Operator
 ' '           Text.Whitespace
 '('           Operator
-'div'         Name.Function
+'div'         Name.Function.Call
 ')'           Operator
 ' '           Text.Whitespace
 '('           Operator
-'span'        Name.Function
+'span'        Name.Function.Call
 ')'           Operator
 '\n'          Text
 
 '\n'          Text.Whitespace
 
-'@each'       Name.Function
+'@each'       Name.Function.Call
 ' '           Text.Whitespace
 'members'     Name.Variable
 '\n'          Text
 
 '  '          Text.Whitespace
-'div'         Name.Function
+'div'         Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'@'           Name.Function
+'@'           Name.Function.Call
 ' '           Text.Whitespace
 'name'        Name.Variable
 ')'           Operator
@@ -660,32 +660,32 @@
 
 '\n'          Text.Whitespace
 
-'@each'       Name.Function
+'@each'       Name.Function.Call
 ' '           Text.Whitespace
 'a'           Name.Variable
 '\n'          Text
 
 '  '          Text.Whitespace
-'div'         Name.Function
+'div'         Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'@'           Name.Function
+'@'           Name.Function.Call
 ' '           Text.Whitespace
 'b'           Name.Variable
 ')'           Operator
 '\n'          Text
 
 '    '        Text.Whitespace
-'@each'       Name.Function
+'@each'       Name.Function.Call
 ' '           Text.Whitespace
 'c'           Name.Variable
 '\n'          Text
 
 '      '      Text.Whitespace
-'div'         Name.Function
+'div'         Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'@'           Name.Function
+'@'           Name.Function.Call
 ' '           Text.Whitespace
 'd'           Name.Variable
 ')'           Operator
@@ -693,7 +693,7 @@
 
 '\n'          Text.Whitespace
 
-'--'          Name.Function
+'--'          Name.Function.Call
 ' '           Text.Whitespace
 'test'        Name.Variable
 ' '           Text.Whitespace
@@ -706,64 +706,64 @@
 
 '\n'          Text.Whitespace
 
-'@rich'       Name.Function
+'@rich'       Name.Function.Call
 ' '           Text.Whitespace
 'more'        Name.Variable
 '\n'          Text
 
 '  '          Text.Whitespace
-'#demo-more-box' Name.Function
+'#demo-more-box' Name.Function.Call
 '\n'          Text
 
 '    '        Text.Whitespace
-'#demo-more'  Name.Function
+'#demo-more'  Name.Function.Call
 '\n'          Text
 
 '      '      Text.Whitespace
-':data-lang-text' Name.Function
+':data-lang-text' Name.Function.Call
 ' '           Text.Whitespace
 'demo-more'   Name.Variable
 '\n'          Text
 
 '    '        Text.Whitespace
-'#demo-more-list' Name.Function
+'#demo-more-list' Name.Function.Call
 '\n'          Text
 
 '      '      Text.Whitespace
-'@each'       Name.Function
+'@each'       Name.Function.Call
 ' '           Text.Whitespace
 'room'        Name.Variable
 '\n'          Text
 
 '        '    Text.Whitespace
-'.demo-more-room' Name.Function
+'.demo-more-room' Name.Function.Call
 '\n'          Text
 
 '          '  Text.Whitespace
-'span.demo-name' Name.Function
+'span.demo-name' Name.Function.Call
 '\n'          Text
 
 '            ' Text.Whitespace
-'@'           Name.Function
+'@'           Name.Function.Call
 ' '           Text.Whitespace
 'topic'       Name.Variable
 '\n'          Text
 
 '          '  Text.Whitespace
-'span.demo-join' Name.Function
+'span.demo-join' Name.Function.Call
 '\n'          Text
 
 '            ' Text.Whitespace
-':data-lang-text' Name.Function
+':data-lang-text' Name.Function.Call
 ' '           Text.Whitespace
 'demo-join'   Name.Variable
 '\n'          Text
 
 '            ' Text.Whitespace
-':data-id'    Name.Function
+':data-id'    Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'@'           Name.Function
+'@'           Name.Function.Call
 ' '           Text.Whitespace
 'id'          Name.Variable
 ')'           Operator
@@ -771,7 +771,7 @@
 
 '\n'          Text.Whitespace
 
-'--'          Name.Function
+'--'          Name.Function.Call
 ' '           Text.Whitespace
 'text'        Name.Variable
 ' '           Text.Whitespace
@@ -782,39 +782,39 @@
 
 '\n'          Text.Whitespace
 
-'print'       Name.Function
+'print'       Name.Function.Call
 ' '           Text.Whitespace
 '#true'       Name.Variable
 '\n'          Text
 
-'print'       Name.Function
+'print'       Name.Function.Call
 ' '           Text.Whitespace
 '#false'      Name.Variable
 '\n'          Text
 
-'print'       Name.Function
+'print'       Name.Function.Call
 ' '           Text.Whitespace
 '#yes'        Name.Variable
 '\n'          Text
 
-'print'       Name.Function
+'print'       Name.Function.Call
 ' '           Text.Whitespace
 '#no'         Name.Variable
 '\n'          Text
 
-'print'       Name.Function
+'print'       Name.Function.Call
 ' '           Text.Whitespace
 '#t'          Name.Variable
 '\n'          Text
 
-'print'       Name.Function
+'print'       Name.Function.Call
 ' '           Text.Whitespace
 '#f'          Name.Variable
 '\n'          Text
 
 '\n'          Text.Whitespace
 
-'--'          Name.Function
+'--'          Name.Function.Call
 ' '           Text.Whitespace
 'test'        Name.Variable
 ' '           Text.Whitespace
@@ -827,19 +827,19 @@
 
 '\n'          Text.Whitespace
 
-'set'         Name.Function
+'set'         Name.Function.Call
 ' '           Text.Whitespace
 'a'           Name.Variable
 ' '           Text.Whitespace
 '1'           Literal.Number
 '\n'          Text
 
-'set'         Name.Function
+'set'         Name.Function.Call
 ' '           Text.Whitespace
 'a'           Name.Variable
 ' '           Text.Whitespace
 '('           Operator
-'='           Name.Function
+'='           Name.Function.Call
 ' '           Text.Whitespace
 '"'           Literal.String
 'This is a string' Literal.String
@@ -847,7 +847,7 @@
 ')'           Operator
 '\n'          Text
 
-'set'         Name.Function
+'set'         Name.Function.Call
 ' '           Text.Whitespace
 'b'           Name.Variable
 ' '           Text.Whitespace
@@ -856,7 +856,7 @@
 
 '\n'          Text.Whitespace
 
-'--'          Name.Function
+'--'          Name.Function.Call
 ' '           Text.Whitespace
 'this'        Name.Variable
 ' '           Text.Whitespace
@@ -867,22 +867,22 @@
 
 '\n'          Text.Whitespace
 
-'number'      Name.Function
+'number'      Name.Function.Call
 ' '           Text.Whitespace
 '1.4'         Literal.Number
 '\n'          Text
 
-'string'      Name.Function
+'string'      Name.Function.Call
 ' '           Text.Whitespace
 'x'           Name.Variable
 '\n'          Text
 
-'regex'       Name.Function
+'regex'       Name.Function.Call
 ' '           Text.Whitespace
 '^\\s$'       Name.Variable
 '\n'          Text
 
-'regex'       Name.Function
+'regex'       Name.Function.Call
 ' '           Text.Whitespace
 '"'           Literal.String
 '^'           Literal.String
@@ -895,7 +895,7 @@
 '"'           Literal.String
 '\n'          Text
 
-'sentence'    Name.Function
+'sentence'    Name.Function.Call
 ' '           Text.Whitespace
 'this'        Name.Variable
 ' '           Text.Whitespace
@@ -908,7 +908,7 @@
 
 '\n'          Text.Whitespace
 
-'array'       Name.Function
+'array'       Name.Function.Call
 ' '           Text.Whitespace
 '1'           Literal.Number
 ' '           Text.Whitespace
@@ -917,7 +917,7 @@
 '3'           Literal.Number
 ' '           Text.Whitespace
 '('           Operator
-'='           Name.Function
+'='           Name.Function.Call
 ' '           Text.Whitespace
 'nothing'     Name.Variable
 ')'           Operator
@@ -925,7 +925,7 @@
 '#t'          Name.Variable
 ' '           Text.Whitespace
 '('           Operator
-'='           Name.Function
+'='           Name.Function.Call
 ' '           Text.Whitespace
 '#t'          Name.Variable
 ')'           Operator
@@ -933,17 +933,17 @@
 
 '\n'          Text.Whitespace
 
-'set'         Name.Function
+'set'         Name.Function.Call
 ' '           Text.Whitespace
 'c'           Name.Variable
 ' '           Text.Whitespace
 '('           Operator
-'array'       Name.Function
+'array'       Name.Function.Call
 ' '           Text.Whitespace
 '1'           Literal.Number
 ' '           Text.Whitespace
 '('           Operator
-'='           Name.Function
+'='           Name.Function.Call
 ' '           Text.Whitespace
 'nothing'     Name.Variable
 ')'           Operator
@@ -952,19 +952,19 @@
 
 '\n'          Text.Whitespace
 
-'set'         Name.Function
+'set'         Name.Function.Call
 ' '           Text.Whitespace
 'd'           Name.Variable
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'object'      Name.Function
+'object'      Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'a'           Name.Function
+'a'           Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'='           Name.Function
+'='           Name.Function.Call
 ' '           Text.Whitespace
 'google'      Name.Variable
 ')'           Operator
@@ -972,34 +972,34 @@
 '\n'          Text
 
 '  '          Text.Whitespace
-'b'           Name.Function
+'b'           Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'='           Name.Function
+'='           Name.Function.Call
 ' '           Text.Whitespace
 'reader'      Name.Variable
 ')'           Operator
 '\n'          Text
 
 '  '          Text.Whitespace
-'c'           Name.Function
+'c'           Name.Function.Call
 ' '           Text.Whitespace
 '1'           Literal.Number
 '\n'          Text
 
 '  '          Text.Whitespace
-'d'           Name.Function
+'d'           Name.Function.Call
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'array'       Name.Function
+'array'       Name.Function.Call
 ' '           Text.Whitespace
 '1'           Literal.Number
 ' '           Text.Whitespace
 '2'           Literal.Number
 ' '           Text.Whitespace
 '('           Operator
-'='           Name.Function
+'='           Name.Function.Call
 ' '           Text.Whitespace
 'string'      Name.Variable
 ')'           Operator
@@ -1007,24 +1007,24 @@
 
 '\n'          Text.Whitespace
 
-'1'           Name.Function
+'1'           Name.Function.Call
 ' '           Text.Whitespace
 'c'           Name.Variable
 '\n'          Text
 
-'-1'          Name.Function
+'-1'          Name.Function.Call
 ' '           Text.Whitespace
 'c'           Name.Variable
 '\n'          Text
 
 '\n'          Text.Whitespace
 
-':b'          Name.Function
+':b'          Name.Function.Call
 ' '           Text.Whitespace
 'd'           Name.Variable
 '\n'          Text
 
-'.log'        Name.Function
+'.log'        Name.Function.Call
 ' '           Text.Whitespace
 'console'     Name.Variable
 ' '           Text.Whitespace
@@ -1033,33 +1033,33 @@
 '2'           Literal.Number
 '\n'          Text
 
-'.log'        Name.Function
+'.log'        Name.Function.Call
 ' '           Text.Whitespace
 'console'     Name.Variable
 '\n'          Text
 
 '\n'          Text.Whitespace
 
-'set'         Name.Function
+'set'         Name.Function.Call
 ' '           Text.Whitespace
 'demo'        Name.Variable
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'object'      Name.Function
+'object'      Name.Function.Call
 '\n'          Text
 
 '  '          Text.Whitespace
-'call'        Name.Function
+'call'        Name.Function.Call
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'\\'          Name.Function
+'\\'          Name.Function.Call
 ' '           Text.Whitespace
 'x'           Name.Variable
 ' '           Text.Whitespace
 '('           Operator
-'.log'        Name.Function
+'.log'        Name.Function.Call
 ' '           Text.Whitespace
 'console'     Name.Variable
 ' '           Text.Whitespace
@@ -1067,7 +1067,7 @@
 ')'           Operator
 ' '           Text.Whitespace
 '('           Operator
-'.'           Name.Function
+'.'           Name.Function.Call
 ' '           Text.Whitespace
 'this'        Name.Variable
 ' '           Text.Whitespace
@@ -1075,18 +1075,18 @@
 ')'           Operator
 '\n'          Text
 
-'.'           Name.Function
+'.'           Name.Function.Call
 ' '           Text.Whitespace
 'demo'        Name.Variable
 ' '           Text.Whitespace
 '('           Operator
-'.call'       Name.Function
+'.call'       Name.Function.Call
 ' '           Text.Whitespace
 '1'           Literal.Number
 ')'           Operator
 ' '           Text.Whitespace
 '('           Operator
-'.call'       Name.Function
+'.call'       Name.Function.Call
 ' '           Text.Whitespace
 '4'           Literal.Number
 ')'           Operator
@@ -1094,7 +1094,7 @@
 
 '\n'          Text.Whitespace
 
-'=.x'         Name.Function
+'=.x'         Name.Function.Call
 ' '           Text.Whitespace
 'd'           Name.Variable
 ' '           Text.Whitespace
@@ -1103,7 +1103,7 @@
 
 '\n'          Text.Whitespace
 
-'set'         Name.Function
+'set'         Name.Function.Call
 ' '           Text.Whitespace
 'd'           Name.Variable
 ' '           Text.Whitespace
@@ -1112,7 +1112,7 @@
 
 '\n'          Text.Whitespace
 
-'new'         Name.Function
+'new'         Name.Function.Call
 ' '           Text.Whitespace
 'Array'       Name.Variable
 ' '           Text.Whitespace
@@ -1125,34 +1125,34 @@
 
 '\n'          Text.Whitespace
 
-'set'         Name.Function
+'set'         Name.Function.Call
 ' '           Text.Whitespace
 'x'           Name.Variable
 ' '           Text.Whitespace
 '('           Operator
-':length'     Name.Function
+':length'     Name.Function.Call
 ' '           Text.Whitespace
 'c'           Name.Variable
 ')'           Operator
 '\n'          Text
 
-'set'         Name.Function
+'set'         Name.Function.Call
 ' '           Text.Whitespace
 'str'         Name.Variable
 ' '           Text.Whitespace
 '('           Operator
-'='           Name.Function
+'='           Name.Function.Call
 ' '           Text.Whitespace
 'str'         Name.Variable
 ')'           Operator
 '\n'          Text
 
-'set'         Name.Function
+'set'         Name.Function.Call
 ' '           Text.Whitespace
 'c'           Name.Variable
 ' '           Text.Whitespace
 '('           Operator
-'.toUpperCase' Name.Function
+'.toUpperCase' Name.Function.Call
 ' '           Text.Whitespace
 'str'         Name.Variable
 ')'           Operator
@@ -1160,12 +1160,12 @@
 
 '\n'          Text.Whitespace
 
-'\\'          Name.Function
+'\\'          Name.Function.Call
 ' '           Text.Whitespace
 'x'           Name.Variable
 ' '           Text.Whitespace
 '('           Operator
-'+'           Name.Function
+'+'           Name.Function.Call
 ' '           Text.Whitespace
 'x'           Name.Variable
 ' '           Text.Whitespace
@@ -1173,16 +1173,16 @@
 ')'           Operator
 '\n'          Text
 
-'\\'          Name.Function
+'\\'          Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'x'           Name.Function
+'x'           Name.Function.Call
 ' '           Text.Whitespace
 'y'           Name.Variable
 ')'           Operator
 ' '           Text.Whitespace
 '('           Operator
-'+'           Name.Function
+'+'           Name.Function.Call
 ' '           Text.Whitespace
 'x'           Name.Variable
 ' '           Text.Whitespace
@@ -1190,12 +1190,12 @@
 ')'           Operator
 '\n'          Text
 
-'\\'          Name.Function
+'\\'          Name.Function.Call
 ' '           Text.Whitespace
 'x'           Name.Variable
 ' '           Text.Whitespace
 '('           Operator
-'set'         Name.Function
+'set'         Name.Function.Call
 ' '           Text.Whitespace
 'aa'          Name.Variable
 ' '           Text.Whitespace
@@ -1203,7 +1203,7 @@
 ')'           Operator
 ' '           Text.Whitespace
 '('           Operator
-'+'           Name.Function
+'+'           Name.Function.Call
 ' '           Text.Whitespace
 'aa'          Name.Variable
 ' '           Text.Whitespace
@@ -1213,17 +1213,17 @@
 
 '\n'          Text.Whitespace
 
-'set'         Name.Function
+'set'         Name.Function.Call
 ' '           Text.Whitespace
 'f'           Name.Variable
 ' '           Text.Whitespace
 '('           Operator
-'\\'          Name.Function
+'\\'          Name.Function.Call
 ' '           Text.Whitespace
 'x'           Name.Variable
 ' '           Text.Whitespace
 '('           Operator
-'+'           Name.Function
+'+'           Name.Function.Call
 ' '           Text.Whitespace
 'x'           Name.Variable
 ' '           Text.Whitespace
@@ -1234,7 +1234,7 @@
 
 '\n'          Text.Whitespace
 
-'+'           Name.Function
+'+'           Name.Function.Call
 ' '           Text.Whitespace
 'a'           Name.Variable
 ' '           Text.Whitespace
@@ -1243,7 +1243,7 @@
 '2'           Literal.Number
 '\n'          Text
 
-'+='          Name.Function
+'+='          Name.Function.Call
 ' '           Text.Whitespace
 'a'           Name.Variable
 ' '           Text.Whitespace
@@ -1252,7 +1252,7 @@
 
 '\n'          Text.Whitespace
 
-'>'           Name.Function
+'>'           Name.Function.Call
 ' '           Text.Whitespace
 '1'           Literal.Number
 ' '           Text.Whitespace
@@ -1263,10 +1263,10 @@
 
 '\n'          Text.Whitespace
 
-'if'          Name.Function
+'if'          Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'>'           Name.Function
+'>'           Name.Function.Call
 ' '           Text.Whitespace
 '2'           Literal.Number
 ' '           Text.Whitespace
@@ -1274,7 +1274,7 @@
 ')'           Operator
 ' '           Text.Whitespace
 '('           Operator
-'+'           Name.Function
+'+'           Name.Function.Call
 ' '           Text.Whitespace
 'a'           Name.Variable
 ' '           Text.Whitespace
@@ -1282,17 +1282,17 @@
 ')'           Operator
 '\n'          Text
 
-'else'        Name.Function
+'else'        Name.Function.Call
 ' '           Text.Whitespace
 '2'           Literal.Number
 '\n'          Text
 
 '\n'          Text.Whitespace
 
-'if'          Name.Function
+'if'          Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'>'           Name.Function
+'>'           Name.Function.Call
 ' '           Text.Whitespace
 'a'           Name.Variable
 ' '           Text.Whitespace
@@ -1301,12 +1301,12 @@
 '\n'          Text
 
 '  '          Text.Whitespace
-'.log'        Name.Function
+'.log'        Name.Function.Call
 ' '           Text.Whitespace
 'console'     Name.Variable
 ' '           Text.Whitespace
 '('           Operator
-'='           Name.Function
+'='           Name.Function.Call
 ' '           Text.Whitespace
 '"'           Literal.String
 'large'       Literal.String
@@ -1314,10 +1314,10 @@
 ')'           Operator
 '\n'          Text
 
-'elseif'      Name.Function
+'elseif'      Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'>'           Name.Function
+'>'           Name.Function.Call
 ' '           Text.Whitespace
 'a'           Name.Variable
 ' '           Text.Whitespace
@@ -1326,12 +1326,12 @@
 '\n'          Text
 
 '  '          Text.Whitespace
-'.log'        Name.Function
+'.log'        Name.Function.Call
 ' '           Text.Whitespace
 'console'     Name.Variable
 ' '           Text.Whitespace
 '('           Operator
-'='           Name.Function
+'='           Name.Function.Call
 ' '           Text.Whitespace
 '"'           Literal.String
 'still good'  Literal.String
@@ -1339,16 +1339,16 @@
 ')'           Operator
 '\n'          Text
 
-'else'        Name.Function
+'else'        Name.Function.Call
 '\n'          Text
 
 '  '          Text.Whitespace
-'.log'        Name.Function
+'.log'        Name.Function.Call
 ' '           Text.Whitespace
 'console'     Name.Variable
 ' '           Text.Whitespace
 '('           Operator
-'='           Name.Function
+'='           Name.Function.Call
 ' '           Text.Whitespace
 '"'           Literal.String
 'so so'       Literal.String
@@ -1358,16 +1358,16 @@
 
 '\n'          Text.Whitespace
 
-'set'         Name.Function
+'set'         Name.Function.Call
 ' '           Text.Whitespace
 'a'           Name.Variable
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'if'          Name.Function
+'if'          Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'>'           Name.Function
+'>'           Name.Function.Call
 ' '           Text.Whitespace
 '2'           Literal.Number
 ' '           Text.Whitespace
@@ -1381,16 +1381,16 @@
 
 '\n'          Text.Whitespace
 
-'switch'      Name.Function
+'switch'      Name.Function.Call
 ' '           Text.Whitespace
 'a'           Name.Variable
 '\n'          Text
 
 '  '          Text.Whitespace
-'1'           Name.Function
+'1'           Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'.log'        Name.Function
+'.log'        Name.Function.Call
 ' '           Text.Whitespace
 'console'     Name.Variable
 ' '           Text.Whitespace
@@ -1399,10 +1399,10 @@
 '\n'          Text
 
 '  '          Text.Whitespace
-'2'           Name.Function
+'2'           Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'.log'        Name.Function
+'.log'        Name.Function.Call
 ' '           Text.Whitespace
 'console'     Name.Variable
 ' '           Text.Whitespace
@@ -1411,15 +1411,15 @@
 '\n'          Text
 
 '  '          Text.Whitespace
-'else'        Name.Function
+'else'        Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'.log'        Name.Function
+'.log'        Name.Function.Call
 ' '           Text.Whitespace
 'console'     Name.Variable
 ' '           Text.Whitespace
 '('           Operator
-'='           Name.Function
+'='           Name.Function.Call
 ' '           Text.Whitespace
 '"'           Literal.String
 'something else' Literal.String
@@ -1430,13 +1430,13 @@
 
 '\n'          Text.Whitespace
 
-'set'         Name.Function
+'set'         Name.Function.Call
 ' '           Text.Whitespace
 'a'           Name.Variable
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'array'       Name.Function
+'array'       Name.Function.Call
 ' '           Text.Whitespace
 '2'           Literal.Number
 ' '           Text.Whitespace
@@ -1445,10 +1445,10 @@
 '-4'          Literal.Number
 '\n'          Text
 
-'for'         Name.Function
+'for'         Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'a'           Name.Function
+'a'           Name.Function.Call
 ' '           Text.Whitespace
 'x'           Name.Variable
 ' '           Text.Whitespace
@@ -1456,7 +1456,7 @@
 ')'           Operator
 ' '           Text.Whitespace
 '('           Operator
-'.log'        Name.Function
+'.log'        Name.Function.Call
 ' '           Text.Whitespace
 'console'     Name.Variable
 ' '           Text.Whitespace
@@ -1468,17 +1468,17 @@
 
 '\n'          Text.Whitespace
 
-'set'         Name.Function
+'set'         Name.Function.Call
 ' '           Text.Whitespace
 'a'           Name.Variable
 ' '           Text.Whitespace
 '0'           Literal.Number
 '\n'          Text
 
-'while'       Name.Function
+'while'       Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'<'           Name.Function
+'<'           Name.Function.Call
 ' '           Text.Whitespace
 'a'           Name.Variable
 ' '           Text.Whitespace
@@ -1486,7 +1486,7 @@
 ')'           Operator
 ' '           Text.Whitespace
 '('           Operator
-'+='          Name.Function
+'+='          Name.Function.Call
 ' '           Text.Whitespace
 'a'           Name.Variable
 ' '           Text.Whitespace
@@ -1494,7 +1494,7 @@
 ')'           Operator
 ' '           Text.Whitespace
 '('           Operator
-'.log'        Name.Function
+'.log'        Name.Function.Call
 ' '           Text.Whitespace
 'console'     Name.Variable
 ' '           Text.Whitespace
@@ -1504,7 +1504,7 @@
 
 '\n'          Text.Whitespace
 
-'--'          Name.Function
+'--'          Name.Function.Call
 ' '           Text.Whitespace
 'WebAssembly' Name.Variable
 ' '           Text.Whitespace
@@ -1515,7 +1515,7 @@
 
 '\n'          Text.Whitespace
 
-'--'          Name.Function
+'--'          Name.Function.Call
 ' '           Text.Whitespace
 '"'           Literal.String
 ':(c) 2015 Andreas Rossberg' Literal.String
@@ -1524,11 +1524,11 @@
 
 '\n'          Text.Whitespace
 
-'module'      Name.Function
+'module'      Name.Function.Call
 '\n'          Text
 
 '  '          Text.Whitespace
-'export'      Name.Function
+'export'      Name.Function.Call
 ' '           Text.Whitespace
 ':even'       Name.Variable
 ' '           Text.Whitespace
@@ -1536,7 +1536,7 @@
 '\n'          Text
 
 '  '          Text.Whitespace
-'export'      Name.Function
+'export'      Name.Function.Call
 ' '           Text.Whitespace
 '"'           Literal.String
 'odd'         Literal.String
@@ -1548,12 +1548,12 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'func'        Name.Function
+'func'        Name.Function.Call
 ' '           Text.Whitespace
 '$even'       Name.Variable
 ' '           Text.Whitespace
 '('           Operator
-'param'       Name.Function
+'param'       Name.Function.Call
 ' '           Text.Whitespace
 '$n'          Name.Variable
 ' '           Text.Whitespace
@@ -1561,26 +1561,26 @@
 ')'           Operator
 ' '           Text.Whitespace
 '('           Operator
-'result'      Name.Function
+'result'      Name.Function.Call
 ' '           Text.Whitespace
 'i32'         Name.Variable
 ')'           Operator
 '\n'          Text
 
 '    '        Text.Whitespace
-'if'          Name.Function
+'if'          Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'i32.eq'      Name.Function
+'i32.eq'      Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'get_local'   Name.Function
+'get_local'   Name.Function.Call
 ' '           Text.Whitespace
 '$n'          Name.Variable
 ')'           Operator
 ' '           Text.Whitespace
 '('           Operator
-'i32.const'   Name.Function
+'i32.const'   Name.Function.Call
 ' '           Text.Whitespace
 '0'           Literal.Number
 ')'           Operator
@@ -1588,27 +1588,27 @@
 '\n'          Text
 
 '      '      Text.Whitespace
-'i32.const'   Name.Function
+'i32.const'   Name.Function.Call
 ' '           Text.Whitespace
 '1'           Literal.Number
 '\n'          Text
 
 '      '      Text.Whitespace
-'call'        Name.Function
+'call'        Name.Function.Call
 ' '           Text.Whitespace
 '$odd'        Name.Variable
 ' '           Text.Whitespace
 '('           Operator
-'i32.sub'     Name.Function
+'i32.sub'     Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'get_local'   Name.Function
+'get_local'   Name.Function.Call
 ' '           Text.Whitespace
 '$n'          Name.Variable
 ')'           Operator
 ' '           Text.Whitespace
 '('           Operator
-'i32.const'   Name.Function
+'i32.const'   Name.Function.Call
 ' '           Text.Whitespace
 '1'           Literal.Number
 ')'           Operator
@@ -1618,12 +1618,12 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'func'        Name.Function
+'func'        Name.Function.Call
 ' '           Text.Whitespace
 '$odd'        Name.Variable
 ' '           Text.Whitespace
 '('           Operator
-'param'       Name.Function
+'param'       Name.Function.Call
 ' '           Text.Whitespace
 '$n'          Name.Variable
 ' '           Text.Whitespace
@@ -1631,65 +1631,65 @@
 ')'           Operator
 ' '           Text.Whitespace
 '('           Operator
-'result'      Name.Function
+'result'      Name.Function.Call
 ' '           Text.Whitespace
 'i32'         Name.Variable
 ')'           Operator
 '\n'          Text
 
 '    '        Text.Whitespace
-'store_global' Name.Function
+'store_global' Name.Function.Call
 ' '           Text.Whitespace
 '$scratch'    Name.Variable
 ' '           Text.Whitespace
 '('           Operator
-'get_local'   Name.Function
+'get_local'   Name.Function.Call
 ' '           Text.Whitespace
 '$n'          Name.Variable
 ')'           Operator
 '\n'          Text
 
 '    '        Text.Whitespace
-'if'          Name.Function
+'if'          Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'i32.eq'      Name.Function
+'i32.eq'      Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'get_local'   Name.Function
+'get_local'   Name.Function.Call
 ' '           Text.Whitespace
 '$n'          Name.Variable
 ')'           Operator
 ' '           Text.Whitespace
 '('           Operator
-'i32.const'   Name.Function
+'i32.const'   Name.Function.Call
 ' '           Text.Whitespace
 '0'           Literal.Number
 ')'           Operator
 '\n'          Text
 
 '      '      Text.Whitespace
-'i32.const'   Name.Function
+'i32.const'   Name.Function.Call
 ' '           Text.Whitespace
 '0'           Literal.Number
 '\n'          Text
 
 '      '      Text.Whitespace
-'call'        Name.Function
+'call'        Name.Function.Call
 ' '           Text.Whitespace
 '$even'       Name.Variable
 ' '           Text.Whitespace
 '('           Operator
-'i32.sub'     Name.Function
+'i32.sub'     Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'get_local'   Name.Function
+'get_local'   Name.Function.Call
 ' '           Text.Whitespace
 '$n'          Name.Variable
 ')'           Operator
 ' '           Text.Whitespace
 '('           Operator
-'i32.const'   Name.Function
+'i32.const'   Name.Function.Call
 ' '           Text.Whitespace
 '1'           Literal.Number
 ')'           Operator
@@ -1699,7 +1699,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'global'      Name.Function
+'global'      Name.Function.Call
 ' '           Text.Whitespace
 '$scratch'    Name.Variable
 ' '           Text.Whitespace
@@ -1708,85 +1708,85 @@
 
 '\n'          Text.Whitespace
 
-'assert_eq'   Name.Function
+'assert_eq'   Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'invoke'      Name.Function
+'invoke'      Name.Function.Call
 ' '           Text.Whitespace
 ':even'       Name.Variable
 ' '           Text.Whitespace
 '('           Operator
-'i32.const'   Name.Function
+'i32.const'   Name.Function.Call
 ' '           Text.Whitespace
 '13'          Literal.Number
 ')'           Operator
 ')'           Operator
 ' '           Text.Whitespace
 '('           Operator
-'i32.const'   Name.Function
+'i32.const'   Name.Function.Call
 ' '           Text.Whitespace
 '0'           Literal.Number
 ')'           Operator
 '\n'          Text
 
-'assert_eq'   Name.Function
+'assert_eq'   Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'invoke'      Name.Function
+'invoke'      Name.Function.Call
 ' '           Text.Whitespace
 ':even'       Name.Variable
 ' '           Text.Whitespace
 '('           Operator
-'i32.const'   Name.Function
+'i32.const'   Name.Function.Call
 ' '           Text.Whitespace
 '20'          Literal.Number
 ')'           Operator
 ')'           Operator
 ' '           Text.Whitespace
 '('           Operator
-'i32.const'   Name.Function
+'i32.const'   Name.Function.Call
 ' '           Text.Whitespace
 '1'           Literal.Number
 ')'           Operator
 '\n'          Text
 
-'assert_eq'   Name.Function
+'assert_eq'   Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'invoke'      Name.Function
+'invoke'      Name.Function.Call
 ' '           Text.Whitespace
 ':odd'        Name.Variable
 ' '           Text.Whitespace
 '('           Operator
-'i32.const'   Name.Function
+'i32.const'   Name.Function.Call
 ' '           Text.Whitespace
 '13'          Literal.Number
 ')'           Operator
 ')'           Operator
 ' '           Text.Whitespace
 '('           Operator
-'i32.const'   Name.Function
+'i32.const'   Name.Function.Call
 ' '           Text.Whitespace
 '1'           Literal.Number
 ')'           Operator
 '\n'          Text
 
-'assert_eq'   Name.Function
+'assert_eq'   Name.Function.Call
 ' '           Text.Whitespace
 '('           Operator
-'invoke'      Name.Function
+'invoke'      Name.Function.Call
 ' '           Text.Whitespace
 ':odd'        Name.Variable
 ' '           Text.Whitespace
 '('           Operator
-'i32.const'   Name.Function
+'i32.const'   Name.Function.Call
 ' '           Text.Whitespace
 '20'          Literal.Number
 ')'           Operator
 ')'           Operator
 ' '           Text.Whitespace
 '('           Operator
-'i32.const'   Name.Function
+'i32.const'   Name.Function.Call
 ' '           Text.Whitespace
 '0'           Literal.Number
 ')'           Operator

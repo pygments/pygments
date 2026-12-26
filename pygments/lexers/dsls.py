@@ -211,13 +211,15 @@ class ZeekLexer(RegexLexer):
             include('comments'),
             include('directives'),
             include('attributes'),
+            (r'(function|event|hook)(\s+)((?:[A-Za-z_]\w*)(?:::(?:[A-Za-z_]\w*))*)(?=\s*\()',
+             bygroups(Keyword.Type, Whitespace, Name.Function)),
             include('types'),
             include('keywords'),
             include('literals'),
             include('operators'),
             include('punctuation'),
             (r'((?:[A-Za-z_]\w*)(?:::(?:[A-Za-z_]\w*))*)(?=\s*\()',
-                Name.Function),
+                Name.Function.Call),
             include('identifiers'),
         ],
 
@@ -484,7 +486,7 @@ class RslLexer(RegexLexer):
             (r'\{!.*?!\}', Comment),
             (r'/\*.*?\*/', Comment),
             (r'^([ \t]*)([\w]+)([ \t]*)(:[^:])', bygroups(Whitespace,
-                Name.Function, Whitespace, Name.Function)),
+                Name.Function, Whitespace, Text)),
             (r'(^[ \t]*)([\w]+)([ \t]*)(\([\w\s,]*\))([ \t]*)(is|as)',
              bygroups(Whitespace, Name.Function, Whitespace, Text,
                  Whitespace, Keyword)),
@@ -866,7 +868,7 @@ class FlatlineLexer(RegexLexer):
             (words(builtins, suffix=' '), Name.Builtin),
 
             # the remaining functions
-            (r'(?<=\()' + valid_name, Name.Function),
+            (r'(?<=\()' + valid_name, Name.Function.Call),
 
             # find the remaining variables
             (valid_name, Name.Variable),

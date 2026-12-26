@@ -878,7 +878,8 @@ class XppLexer(RegexLexer):
                 r"[flFLdD]?|0[xX][0-9a-fA-F]+[Ll]?", Number),
             (words(KEYWORDS, suffix=r'\b'), Keyword),
             (r'(boolean|int|int64|str|real|guid|date)\b\??', Keyword.Type),
-            (r'(class|struct|extends|implements)(\s+)', bygroups(Keyword, Whitespace), 'class'),
+            (r'(class|struct)(\s+)', bygroups(Keyword, Whitespace), 'class'),
+            (r'(extends|implements)(\s+)', bygroups(Keyword, Whitespace), 'class-reference'),
             (r'('+XPP_CHARS+')(::)', bygroups(Name.Variable.Class, Punctuation)),
             (r'(\s*)(\w+)(\s+\w+([,=])?[^\n]*;)', bygroups(Whitespace, Name.Variable.Class, using(this))), # declaration
             # x++ specific function to get field should highlight the classname
@@ -893,6 +894,10 @@ class XppLexer(RegexLexer):
         ],
         'class': [
             (XPP_CHARS, Name.Class, '#pop'),
+            default('#pop'),
+        ],
+        'class-reference': [
+            (XPP_CHARS, Name.Class.Ref, '#pop'),
             default('#pop'),
         ],
         'namespace': [

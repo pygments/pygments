@@ -17,10 +17,10 @@ import Prim (class Partial)
 'Data.Array'  Name.Namespace
 ' '           Text.Whitespace
 '('           Punctuation
-'head'        Name.Function
+'head'        Name
 ','           Punctuation
 ' '           Text.Whitespace
-'tail'        Name.Function
+'tail'        Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -40,7 +40,7 @@ import Prim (class Partial)
 'hiding'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'head'        Name.Function
+'head'        Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 

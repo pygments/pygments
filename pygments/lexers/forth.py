@@ -160,11 +160,11 @@ class ForthLexer(RegexLexer):
             (r'(Evalue|Rvalue|Uvalue|Edefer|Rdefer|Udefer)(\s+)',
              bygroups(Keyword.Namespace, Text), 'worddef'),
 
-            (r'\S+', Name.Function),      # Anything else is executed
+            (r'\S+', Name.Function.Call),  # Anything else is executed
 
         ],
         'worddef': [
-            (r'\S+', Name.Class, '#pop'),
+            (r'\S+', Name.Function, '#pop'),
         ],
         'stringdef': [
             (r'[^"]+', String, '#pop'),

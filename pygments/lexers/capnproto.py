@@ -8,8 +8,8 @@
     :license: BSD, see LICENSE for details.
 """
 
-from pygments.lexer import RegexLexer, default
-from pygments.token import Text, Comment, Keyword, Name, Literal, Whitespace
+from pygments.lexer import RegexLexer, bygroups, default
+from pygments.token import Text, Comment, Keyword, Name, Literal, Punctuation, Whitespace
 
 __all__ = ['CapnProtoLexer']
 
@@ -29,8 +29,10 @@ class CapnProtoLexer(RegexLexer):
             (r'#[^\n]*$', Comment.Single),
             (r'@[0-9a-zA-Z]*', Name.Decorator),
             (r'=', Literal, 'expression'),
-            (r':', Name.Class, 'type'),
+            (r':', Punctuation, 'type'),
             (r'\$', Name.Attribute, 'annotation'),
+            (r'(struct|enum|interface)(\s+)([A-Za-z_]\w*)',
+             bygroups(Keyword, Whitespace, Name.Class)),
             (r'(struct|enum|interface|union|import|using|const|annotation|'
              r'extends|in|of|on|as|with|from|fixed)\b',
              Keyword),
@@ -39,14 +41,17 @@ class CapnProtoLexer(RegexLexer):
             (r'\s+', Whitespace),
         ],
         'type': [
-            (r'[^][=;,(){}$]+', Name.Class),
-            (r'[\[(]', Name.Class, 'parentype'),
+            (r'\s+', Whitespace),
+            (r'[\w.]+', Name.Class.Ref),
+            (r'[\[(]', Punctuation, 'parentype'),
             default('#pop'),
         ],
         'parentype': [
-            (r'[^][;()]+', Name.Class),
-            (r'[\[(]', Name.Class, '#push'),
-            (r'[])]', Name.Class, '#pop'),
+            (r'\s+', Whitespace),
+            (r'[\w.]+', Name.Class.Ref),
+            (r',', Punctuation),
+            (r'[\[(]', Punctuation, '#push'),
+            (r'[])]', Punctuation, '#pop'),
             default('#pop'),
         ],
         'expression': [

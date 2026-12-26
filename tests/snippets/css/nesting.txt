@@ -21,7 +21,7 @@ main {
 ';'           Punctuation
 '\n  '        Text.Whitespace
 '.'           Punctuation
-'sidenote'    Name.Class
+'sidenote'    Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n    '      Text.Whitespace
@@ -32,7 +32,7 @@ main {
 ';'           Punctuation
 '\n    '      Text.Whitespace
 '.'           Punctuation
-'end'         Name.Class
+'end'         Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n      '    Text.Whitespace

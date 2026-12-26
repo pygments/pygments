@@ -99,7 +99,7 @@ class ActionScriptLexer(RegexLexer):
                 'isXMLName', 'clearInterval', 'fscommand', 'getTimer', 'getURL', 'getVersion',
                 'parseFloat', 'parseInt', 'setInterval', 'trace', 'updateAfterEvent',
                 'unescape'), suffix=r'\b'),
-             Name.Function),
+             Name.Builtin),
             (r'[$a-zA-Z_]\w*', Name.Other),
             (r'[0-9][0-9]*\.[0-9]+([eE][0-9]+)?[fd]?', Number.Float),
             (r'0x[0-9a-f]+', Number.Hex),
@@ -163,7 +163,7 @@ class ActionScript3Lexer(RegexLexer):
             (r'(decodeURI|decodeURIComponent|encodeURI|escape|eval|isFinite|isNaN|'
              r'isXMLName|clearInterval|fscommand|getTimer|getURL|getVersion|'
              r'isFinite|parseFloat|parseInt|setInterval|trace|updateAfterEvent|'
-             r'unescape)\b', Name.Function),
+             r'unescape)\b', Name.Builtin),
             (identifier, Name),
             (r'[0-9][0-9]*\.[0-9]+([eE][0-9]+)?[fd]?', Number.Float),
             (r'0x[0-9a-f]+', Number.Hex),

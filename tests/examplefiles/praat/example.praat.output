@@ -115,7 +115,7 @@
 'endform'     Keyword
 '\n\n'        Text.Whitespace
 
-'beginPause'  Name.Function
+'beginPause'  Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -124,7 +124,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'sentence'    Name.Function
+'sentence'    Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -137,7 +137,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'sentence'    Name.Function
+'sentence'    Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -151,7 +151,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'text'        Name.Function
+'text'        Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -165,7 +165,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'word'        Name.Function
+'word'        Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -179,7 +179,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'boolean'     Name.Function
+'boolean'     Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -191,7 +191,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'comment'     Name.Function
+'comment'     Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -200,7 +200,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'optionMenu'  Name.Function
+'optionMenu'  Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -212,7 +212,7 @@
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'option'      Name.Function
+'option'      Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -221,7 +221,7 @@
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'option'      Name.Function
+'option'      Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -230,7 +230,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'choice'      Name.Function
+'choice'      Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -242,7 +242,7 @@
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'option'      Name.Function
+'option'      Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -251,7 +251,7 @@
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'option'      Name.Function
+'option'      Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -260,7 +260,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'real'        Name.Function
+'real'        Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -273,7 +273,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'positive'    Name.Function
+'positive'    Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -285,7 +285,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'integer'     Name.Function
+'integer'     Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -297,7 +297,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'natural'     Name.Function
+'natural'     Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -312,7 +312,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'endPause'    Name.Function
+'endPause'    Name.Builtin
 '('           Punctuation
 '"'           Literal.String
 'Cancel'      Literal.String
@@ -368,7 +368,7 @@
 '/path/to/file' Literal.String
 '\n'          Text.Whitespace
 
-'runScript'   Name.Function
+'runScript'   Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -490,7 +490,7 @@
 
 'nocheck'     Keyword
 ' '           Text.Whitespace
-'selectObject' Name.Function
+'selectObject' Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 'undefined'   Name.Variable.Global
@@ -520,7 +520,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'zero#'       Name.Function
+'zero#'       Name.Builtin
 ' '           Text.Whitespace
 '('           Punctuation
 '5'           Literal.Number
@@ -624,7 +624,7 @@
 '!'           Operator
 'macintosh'   Name.Variable.Global
 '\n  '        Text.Whitespace
-'exitScript'  Name.Function
+'exitScript'  Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -677,7 +677,7 @@
 
 '\n'          Text.Whitespace
 
-'appendInfoLine' Name.Function
+'appendInfoLine' Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -686,7 +686,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'appendInfoLine' Name.Function
+'appendInfoLine' Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -695,7 +695,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'appendInfoLine' Name.Function
+'appendInfoLine' Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -704,7 +704,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'appendInfoLine' Name.Function
+'appendInfoLine' Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -728,7 +728,7 @@
 "'"           Literal.String
 '\n'          Text.Whitespace
 
-'appendInfoLine' Name.Function
+'appendInfoLine' Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -796,7 +796,7 @@
 
 '\n'          Text.Whitespace
 
-'appendInfoLine' Name.Function
+'appendInfoLine' Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -806,7 +806,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'appendInfoLine' Name.Function
+'appendInfoLine' Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -816,7 +816,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'appendInfoLine' Name.Function
+'appendInfoLine' Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -826,7 +826,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'appendInfoLine' Name.Function
+'appendInfoLine' Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -836,7 +836,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'appendInfoLine' Name.Function
+'appendInfoLine' Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -846,7 +846,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'appendInfoLine' Name.Function
+'appendInfoLine' Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -913,7 +913,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'string$'     Name.Function
+'string$'     Name.Builtin
 '('           Punctuation
 '10'          Literal.Number
 ')'           Punctuation
@@ -931,7 +931,7 @@
 ' '           Text.Whitespace
 '-'           Operator
 ' '           Text.Whitespace
-'right$'      Name.Function
+'right$'      Name.Builtin
 '('           Punctuation
 'string$'     Text
 ')'           Punctuation
@@ -940,7 +940,7 @@
 'until'       Keyword
 ' '           Text.Whitespace
 '!'           Operator
-'length'      Name.Function
+'length'      Name.Builtin
 '('           Punctuation
 'string$'     Text
 ')'           Punctuation
@@ -1113,7 +1113,7 @@
 
 'call'        Keyword
 ' '           Text.Whitespace
-'oldStyle'    Name.Function
+'oldStyle'    Name.Function.Call
 ' '           Text
 '"'           Literal.String
 'quoted'      Literal.String
@@ -1138,8 +1138,8 @@
 '# New-style procedure call with parens' Comment.Single
 '\n'          Text.Whitespace
 
-'@'           Name.Function
-'newStyle'    Name.Function
+'@'           Punctuation
+'newStyle'    Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'quoted'      Literal.String
@@ -1165,8 +1165,8 @@
 '\n  '        Text.Whitespace
 '# New-style procedure call with colon' Comment.Single
 '\n  '        Text.Whitespace
-'@'           Name.Function
-'newStyle'    Name.Function
+'@'           Punctuation
+'newStyle'    Name.Function.Call
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -1223,7 +1223,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'numberOfSelected' Name.Function
+'numberOfSelected' Name.Builtin
 '('           Punctuation
 '"'           Literal.String
 'Sound'       Literal.String
@@ -1247,11 +1247,11 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'selected$'   Name.Function
+'selected$'   Name.Builtin
 '('           Punctuation
-'extractWord$' Name.Function
+'extractWord$' Name.Builtin
 '('           Punctuation
-'selected$'   Name.Function
+'selected$'   Name.Builtin
 '('           Punctuation
 ')'           Punctuation
 ','           Punctuation
@@ -1267,7 +1267,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'selected'    Name.Function
+'selected'    Name.Builtin
 '('           Punctuation
 '"'           Literal.String
 'Sound'       Literal.String
@@ -1329,7 +1329,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'selected'    Name.Function
+'selected'    Name.Builtin
 '('           Punctuation
 ')'           Punctuation
 '\n  '        Text.Whitespace
@@ -1337,7 +1337,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'selected$'   Name.Function
+'selected$'   Name.Builtin
 '('           Punctuation
 '"'           Literal.String
 'Sound'       Literal.String
@@ -1352,7 +1352,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'selectObject' Name.Function
+'selectObject' Name.Builtin
 '('           Punctuation
 ' '           Text.Whitespace
 'sound'       Text
@@ -1361,7 +1361,7 @@
 ']'           Punctuation
 ')'           Punctuation
 '\n  '        Text.Whitespace
-'selectObject' Name.Function
+'selectObject' Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 'sound'       Text
@@ -1372,7 +1372,7 @@
 '  '          Text.Whitespace
 '# Pause commands' Comment.Single
 '\n  '        Text.Whitespace
-'beginPause'  Name.Function
+'beginPause'  Name.Builtin
 '('           Punctuation
 '"'           Literal.String
 'Viewing '    Literal.String
@@ -1395,7 +1395,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'endPause'    Name.Function
+'endPause'    Name.Builtin
 '('           Punctuation
 '"'           Literal.String
 'Stop'        Literal.String
@@ -1444,7 +1444,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'endPause'    Name.Function
+'endPause'    Name.Builtin
 '('           Punctuation
 '"'           Literal.String
 'Stop'        Literal.String
@@ -1535,7 +1535,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'editor'      Name.Function
+'editor'      Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 'editor_name$' Text
@@ -1648,7 +1648,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'do'          Name.Function
+'do'          Name.Builtin
 '('           Punctuation
 '"'           Literal.String
 'Get minimum...' Literal.String
@@ -1703,7 +1703,7 @@
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
-'string$'     Name.Function
+'string$'     Name.Builtin
 '('           Punctuation
 '3'           Literal.Number
 ')'           Punctuation
@@ -1727,7 +1727,7 @@
 '  '          Text.Whitespace
 '# Function call with trailing space' Comment.Single
 '\n  '        Text.Whitespace
-'removeObject' Name.Function
+'removeObject' Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 'pitch'       Text
@@ -1741,7 +1741,7 @@
 '  '          Text.Whitespace
 '# Picture window commands' Comment.Single
 '\n  '        Text.Whitespace
-'selectObject' Name.Function
+'selectObject' Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 'sound'       Text
@@ -1750,7 +1750,7 @@
 '  '          Text.Whitespace
 '# do-style command' Comment.Single
 '\n  '        Text.Whitespace
-'do'          Name.Function
+'do'          Name.Builtin
 '('           Punctuation
 '"'           Literal.String
 'Select inner viewport...' Literal.String
@@ -1908,7 +1908,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'demoWaitForInput' Name.Function
+'demoWaitForInput' Name.Builtin
 ' '           Text.Whitespace
 '('           Punctuation
 ' '           Text.Whitespace
@@ -2072,7 +2072,7 @@
 '# A new-style sendpraat block' Comment.Single
 '\n'          Text.Whitespace
 
-'beginSendPraat' Name.Function
+'beginSendPraat' Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -2134,7 +2134,7 @@
 'emove'       Keyword
 '\n'          Text.Whitespace
 
-'endSendPraat' Name.Function
+'endSendPraat' Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -2142,7 +2142,7 @@
 '"'           Literal.String
 '\n'          Text.Whitespace
 
-'appendInfoLine' Name.Function
+'appendInfoLine' Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String
@@ -2737,14 +2737,14 @@
 "'_new_style.local'" Literal.String.Interpol
 '\n\n'        Text.Whitespace
 
-'@'           Name.Function
-'proc'        Name.Function
+'@'           Punctuation
+'proc'        Name.Function.Call
 ':'           Punctuation
 ' '           Text.Whitespace
 'a'           Text
 ','           Punctuation
 ' '           Text.Whitespace
-'selected'    Name.Function
+'selected'    Name.Builtin
 '('           Punctuation
 '"'           Literal.String
 'string'      Literal.String
@@ -2766,7 +2766,7 @@
 ' '           Text.Whitespace
 'saveSelection.n' Text
 '\n  '        Text.Whitespace
-'selectObject' Name.Function
+'selectObject' Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
 'saveSelection.id' Text
@@ -2776,10 +2776,10 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'appendInfoLine' Name.Function
+'appendInfoLine' Name.Builtin
 ':'           Punctuation
 ' '           Text.Whitespace
-'selected$'   Name.Function
+'selected$'   Name.Builtin
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -2787,12 +2787,12 @@
 'endfor'      Keyword
 '\n\n'        Text.Whitespace
 
-'@'           Name.Function
-'ok'          Name.Function
+'@'           Punctuation
+'ok'          Name.Function.Call
 '('           Punctuation
 'if'          Keyword
 ' '           Text.Whitespace
-'selected$'   Name.Function
+'selected$'   Name.Builtin
 '('           Punctuation
 '"'           Literal.String
 'Sound'       Literal.String
@@ -2824,8 +2824,8 @@
 ')'           Punctuation
 '\n\n'        Text.Whitespace
 
-'@'           Name.Function
-'ok_formula'  Name.Function
+'@'           Punctuation
+'ok_formula'  Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'selected$('  Literal.String

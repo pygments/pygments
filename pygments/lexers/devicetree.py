@@ -80,11 +80,11 @@ class DevicetreeLexer(RegexLexer):
             include('macro'),
             # Overlay/fragment: &label { ... } or &{/path/to/node} { ... }
             (r'(&)(?:([A-Za-z_]\w*)|(\{)([^}]+)(\}))(' + _ws + r')(\{)',
-             bygroups(Operator, Name.Function, Punctuation, Name.Namespace,
+             bygroups(Operator, Name.Label, Punctuation, Name.Entity,
                       Punctuation, Comment.Multiline, Punctuation), 'node'),
             # Nodes
             (r'([^/*@\s&]{1,100}|/)(?:(@)((?:0x)?[0-9a-fA-F,]*))?(' + _ws + r')(\{)',
-             bygroups(Name.Function, Operator, Number.Integer,
+             bygroups(Name.Tag, Operator, Number.Integer,
                       Comment.Multiline, Punctuation), 'node'),
 
             default('statement'),
@@ -99,10 +99,10 @@ class DevicetreeLexer(RegexLexer):
             include('macro'),
             # Overlay/fragment: &label { ... } or &{/path/to/node} { ... }
             (r'(&)(?:([A-Za-z_]\w*)|(\{)([^}]+)(\}))(' + _ws + r')(\{)',
-             bygroups(Operator, Name.Function, Punctuation, Name.Namespace,
+             bygroups(Operator, Name.Label, Punctuation, Name.Entity,
                       Punctuation, Comment.Multiline, Punctuation), '#push'),
             (r'([^/*@\s&]{1,100}|/)(?:(@)((?:0x)?[0-9a-fA-F,]*))?(' + _ws + r')(\{)',
-             bygroups(Name.Function, Operator, Number.Integer,
+             bygroups(Name.Tag, Operator, Number.Integer,
                       Comment.Multiline, Punctuation), '#push'),
 
             include('statements'),

@@ -8,8 +8,10 @@ DATA = {
     '6e464cc1cafe9936': '\t\t\r\r  ',
     '72ca48b1ac546388': None,
     '756aa751dceeb3d9': "''",
-    '8486408e36f18259': 'bbdfiirsww',
+    '7615a90c45ba064a': 'AZaz',
+    'aaaaf8cf35e56eca': 'ss',
     'f36e1903a3946292': '""',
     'f3a508619fe6635e': '##',
     'f7833d77444ac3a8': '!!%&(/:?[[]^{~',
+    'fecf669bc8915206': 'bbdfiirsww',
 }

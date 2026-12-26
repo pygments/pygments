@@ -147,7 +147,7 @@ class StataLexer(RegexLexer):
         # Built in functions and statements
         'keywords': [
             (words(builtins_functions, prefix = r'\b', suffix = r'(?=\()'),
-             Name.Function),
+             Name.Builtin),
             (words(builtins_base, prefix = r'(^[^\S\n]*|\s)', suffix = r'\b'),
              Keyword),
         ],

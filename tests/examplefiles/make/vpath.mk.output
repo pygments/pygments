@@ -51,7 +51,7 @@
 
 '\n'          Text.Whitespace
 
-'all'         Name.Function
+'all'         Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -61,7 +61,7 @@
 
 '\n'          Text.Whitespace
 
-'hello'       Name.Function
+'hello'       Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '$('          Keyword
@@ -86,7 +86,7 @@
 ')'           Keyword
 '\n\n'        Text.Whitespace
 
-'main.o'      Name.Function
+'main.o'      Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 'hello'       Name
@@ -96,7 +96,7 @@
 
 '\n'          Text.Whitespace
 
-'sinclude_target' Name.Function
+'sinclude_target' Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 'hello'       Name
@@ -106,7 +106,7 @@
 
 '\n'          Text.Whitespace
 
-'%.o'         Name.Function
+'%.o'         Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 '%.'          Text

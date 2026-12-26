@@ -167,7 +167,7 @@
 '\n'          Text.Whitespace
 
 '        '    Text.Whitespace
-'__threadfence' Name.Function
+'__threadfence' Name.Builtin
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -218,7 +218,7 @@
 '\n'          Text.Whitespace
 
 '        '    Text.Whitespace
-'__syncthreads' Name.Function
+'__syncthreads' Name.Builtin
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation

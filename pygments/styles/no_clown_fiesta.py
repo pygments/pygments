@@ -84,8 +84,10 @@ class NoClownFiestaStyle(Style):
         Name.Decorator: CYAN,
         Name.Exception: RED,
         Name.Function: CYAN,
+        Name.Function.Call: 'noinherit #E1E1E1',
         Name.Tag: BLUE,
         Name.Class: CYAN,
+        Name.Class.Ref: 'noinherit #E1E1E1',
         Name.Attribute: CYAN,
 
         Literal: WHITE,

@@ -7,7 +7,7 @@ rule<-("terminal"/nonterminal/[cls])*
 '('           Punctuation
 '"terminal"'  Literal.String.Double
 '/'           Operator
-'nonterminal' Name.Class
+'nonterminal' Name.Class.Ref
 '/'           Operator
 '['           Punctuation
 'cls'         Literal.String

@@ -125,7 +125,7 @@ class UniconLexer(RegexLexer):
                 'WinPlayMedia', 'WinSaveDialog', 'WinScrollBar', 'WinSelectDialog',
                 'write', 'WriteImage', 'writes', 'WSection',
                 'WSync'), prefix=r'\b', suffix=r'\b'),
-             Name.Function),
+             Name.Builtin),
             include('numbers'),
             (r'<@|<<@|>@|>>@|\.>|->|===|~===|\*\*|\+\+|--|\.|~==|~=|<=|>=|==|'
              r'=|<<=|<<|>>=|>>|:=:|:=|->|<->|\+:=|\|', Operator),
@@ -266,7 +266,7 @@ class IconLexer(RegexLexer):
                 'WinPlayMedia', 'WinSaveDialog', 'WinScrollBar', 'WinSelectDialog',
                 'write', 'WriteImage', 'writes', 'WSection',
                 'WSync'), prefix=r'\b', suffix=r'\b'),
-             Name.Function),
+             Name.Builtin),
             include('numbers'),
             (r'===|~===|\*\*|\+\+|--|\.|==|~==|<=|>=|=|~=|<<=|<<|>>=|>>|'
              r':=:|:=|<->|<-|\+:=|\|\||\|', Operator),
@@ -327,7 +327,7 @@ class UcodeLexer(RegexLexer):
                 'uid', 'unions',
                 'version'),
                 prefix=r'\b', suffix=r'\b'),
-             Name.Function),
+             Keyword),
             (words((
                 'colm', 'filen', 'line', 'synt'),
                 prefix=r'\b', suffix=r'\b'),

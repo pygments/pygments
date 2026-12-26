@@ -6,7 +6,7 @@ lock addq $0, /* comments */ (%rsp) /*
 ---tokens---
 'lock'        Name.Attribute
 ' '           Text.Whitespace
-'addq'        Name.Function
+'addq'        Name.Builtin
 ' '           Text.Whitespace
 '$0'          Name.Constant
 ','           Punctuation
@@ -19,7 +19,7 @@ lock addq $0, /* comments */ (%rsp) /*
 ' '           Text.Whitespace
 '/*\n// comments\n*/' Comment.Multiline
 ' '           Text.Whitespace
-'xorq'        Name.Function
+'xorq'        Name.Builtin
 ' '           Text.Whitespace
 '%rax'        Name.Variable
 ','           Punctuation

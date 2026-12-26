@@ -62,7 +62,7 @@
 '\n'          Text
 
 '    '        Text.Whitespace
-'#content'    Name.Function
+'#content'    Name.Attribute
 '\n'          Text
 
 '      '      Text.Whitespace
@@ -114,7 +114,7 @@
 
 '              ' Text.Whitespace
 'td'          Name.Tag
-'.name'       Name.Class
+'.name'       Name.Class.Ref
 ' ='          Punctuation
 ' '           Text.Whitespace
 'item'        Name
@@ -124,7 +124,7 @@
 
 '              ' Text.Whitespace
 'td'          Name.Tag
-'.price'      Name.Class
+'.price'      Name.Class.Ref
 ' ='          Punctuation
 ' '           Text.Whitespace
 'item'        Name

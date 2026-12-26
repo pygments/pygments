@@ -33,25 +33,25 @@
 '{'           Punctuation
 '72'          Literal.Number.Float
 ' '           Text.Whitespace
-'mul'         Name.Function
+'mul'         Name.Function.Call
 '}'           Punctuation
 ' '           Text.Whitespace
-'def'         Name.Function
+'def'         Name.Function.Call
 '\n'          Text.Whitespace
 
 '/Palatino-Roman' Name.Variable
 ' '           Text.Whitespace
-'findfont'    Name.Function
+'findfont'    Name.Function.Call
 '\n'          Text.Whitespace
 
 '1.00'        Literal.Number.Float
 ' '           Text.Whitespace
-'inch'        Name.Function
+'inch'        Name.Function.Call
 ' '           Text.Whitespace
-'scalefont'   Name.Function
+'scalefont'   Name.Function.Call
 '\n'          Text.Whitespace
 
-'setfont'     Name.Function
+'setfont'     Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -59,13 +59,13 @@
 ' '           Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n'          Text.Whitespace
 
 '%%Page: 1 1' Comment.Special
 '\n'          Text.Whitespace
 
-'save'        Name.Function
+'save'        Name.Function.Call
 '\n '         Text.Whitespace
 '0.7000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -73,135 +73,135 @@
 ' '           Text.Whitespace
 '0.7000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '497'         Literal.Number.Float
 ' '           Text.Whitespace
 '294'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '500'         Literal.Number.Float
 ' '           Text.Whitespace
 '297'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '503'         Literal.Number.Float
 ' '           Text.Whitespace
 '300'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '506'         Literal.Number.Float
 ' '           Text.Whitespace
 '303'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '510'         Literal.Number.Float
 ' '           Text.Whitespace
 '307'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '513'         Literal.Number.Float
 ' '           Text.Whitespace
 '310'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '516'         Literal.Number.Float
 ' '           Text.Whitespace
 '313'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '519'         Literal.Number.Float
 ' '           Text.Whitespace
 '316'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '522'         Literal.Number.Float
 ' '           Text.Whitespace
 '319'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '526'         Literal.Number.Float
 ' '           Text.Whitespace
 '323'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '529'         Literal.Number.Float
 ' '           Text.Whitespace
 '326'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '532'         Literal.Number.Float
 ' '           Text.Whitespace
 '329'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '535'         Literal.Number.Float
 ' '           Text.Whitespace
 '332'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '538'         Literal.Number.Float
 ' '           Text.Whitespace
 '335'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '541'         Literal.Number.Float
 ' '           Text.Whitespace
 '338'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '545'         Literal.Number.Float
 ' '           Text.Whitespace
 '342'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '548'         Literal.Number.Float
 ' '           Text.Whitespace
 '345'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '551'         Literal.Number.Float
 ' '           Text.Whitespace
 '348'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '554'         Literal.Number.Float
 ' '           Text.Whitespace
 '351'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '557'         Literal.Number.Float
 ' '           Text.Whitespace
 '354'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '561'         Literal.Number.Float
 ' '           Text.Whitespace
 '358'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.7000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -209,137 +209,137 @@
 ' '           Text.Whitespace
 '0.7000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n  '        Text.Whitespace
 '51'          Literal.Number.Float
 ' '           Text.Whitespace
 '358'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '65'          Literal.Number.Float
 ' '           Text.Whitespace
 '385'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '84'          Literal.Number.Float
 ' '           Text.Whitespace
 '408'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '109'         Literal.Number.Float
 ' '           Text.Whitespace
 '425'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '138'         Literal.Number.Float
 ' '           Text.Whitespace
 '433'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '168'         Literal.Number.Float
 ' '           Text.Whitespace
 '436'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '198'         Literal.Number.Float
 ' '           Text.Whitespace
 '435'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '226'         Literal.Number.Float
 ' '           Text.Whitespace
 '436'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '252'         Literal.Number.Float
 ' '           Text.Whitespace
 '442'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '279'         Literal.Number.Float
 ' '           Text.Whitespace
 '451'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '463'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '335'         Literal.Number.Float
 ' '           Text.Whitespace
 '472'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '365'         Literal.Number.Float
 ' '           Text.Whitespace
 '475'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '394'         Literal.Number.Float
 ' '           Text.Whitespace
 '470'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '421'         Literal.Number.Float
 ' '           Text.Whitespace
 '455'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '444'         Literal.Number.Float
 ' '           Text.Whitespace
 '436'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '465'         Literal.Number.Float
 ' '           Text.Whitespace
 '414'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '485'         Literal.Number.Float
 ' '           Text.Whitespace
 '395'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '508'         Literal.Number.Float
 ' '           Text.Whitespace
 '380'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '533'         Literal.Number.Float
 ' '           Text.Whitespace
 '369'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '561'         Literal.Number.Float
 ' '           Text.Whitespace
 '358'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.7000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -347,137 +347,137 @@
 ' '           Text.Whitespace
 '0.7000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '115'         Literal.Number.Float
 ' '           Text.Whitespace
 '294'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '112'         Literal.Number.Float
 ' '           Text.Whitespace
 '297'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '109'         Literal.Number.Float
 ' '           Text.Whitespace
 '300'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '106'         Literal.Number.Float
 ' '           Text.Whitespace
 '303'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '102'         Literal.Number.Float
 ' '           Text.Whitespace
 '307'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '99'          Literal.Number.Float
 ' '           Text.Whitespace
 '310'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '96'          Literal.Number.Float
 ' '           Text.Whitespace
 '313'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '93'          Literal.Number.Float
 ' '           Text.Whitespace
 '316'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '90'          Literal.Number.Float
 ' '           Text.Whitespace
 '319'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '86'          Literal.Number.Float
 ' '           Text.Whitespace
 '323'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '83'          Literal.Number.Float
 ' '           Text.Whitespace
 '326'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '80'          Literal.Number.Float
 ' '           Text.Whitespace
 '329'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '77'          Literal.Number.Float
 ' '           Text.Whitespace
 '332'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '74'          Literal.Number.Float
 ' '           Text.Whitespace
 '335'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '71'          Literal.Number.Float
 ' '           Text.Whitespace
 '338'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '67'          Literal.Number.Float
 ' '           Text.Whitespace
 '342'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '64'          Literal.Number.Float
 ' '           Text.Whitespace
 '345'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '61'          Literal.Number.Float
 ' '           Text.Whitespace
 '348'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '58'          Literal.Number.Float
 ' '           Text.Whitespace
 '351'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '55'          Literal.Number.Float
 ' '           Text.Whitespace
 '354'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '51'          Literal.Number.Float
 ' '           Text.Whitespace
 '358'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.7000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -485,137 +485,137 @@
 ' '           Text.Whitespace
 '0.7000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '115'         Literal.Number.Float
 ' '           Text.Whitespace
 '294'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '131'         Literal.Number.Float
 ' '           Text.Whitespace
 '308'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '147'         Literal.Number.Float
 ' '           Text.Whitespace
 '321'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '165'         Literal.Number.Float
 ' '           Text.Whitespace
 '333'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '183'         Literal.Number.Float
 ' '           Text.Whitespace
 '344'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '203'         Literal.Number.Float
 ' '           Text.Whitespace
 '352'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '223'         Literal.Number.Float
 ' '           Text.Whitespace
 '360'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '243'         Literal.Number.Float
 ' '           Text.Whitespace
 '366'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '264'         Literal.Number.Float
 ' '           Text.Whitespace
 '370'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '285'         Literal.Number.Float
 ' '           Text.Whitespace
 '372'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '373'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '327'         Literal.Number.Float
 ' '           Text.Whitespace
 '372'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '348'         Literal.Number.Float
 ' '           Text.Whitespace
 '370'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '369'         Literal.Number.Float
 ' '           Text.Whitespace
 '366'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '389'         Literal.Number.Float
 ' '           Text.Whitespace
 '360'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '409'         Literal.Number.Float
 ' '           Text.Whitespace
 '352'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '429'         Literal.Number.Float
 ' '           Text.Whitespace
 '344'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '447'         Literal.Number.Float
 ' '           Text.Whitespace
 '333'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '465'         Literal.Number.Float
 ' '           Text.Whitespace
 '321'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '481'         Literal.Number.Float
 ' '           Text.Whitespace
 '308'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '497'         Literal.Number.Float
 ' '           Text.Whitespace
 '294'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.7000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -623,9 +623,9 @@
 ' '           Text.Whitespace
 '0.7000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -633,39 +633,39 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '171'         Literal.Number.Float
 ' '           Text.Whitespace
 '337'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '164'         Literal.Number.Float
 ' '           Text.Whitespace
 '348'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '158'         Literal.Number.Float
 ' '           Text.Whitespace
 '360'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '151'         Literal.Number.Float
 ' '           Text.Whitespace
 '371'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '145'         Literal.Number.Float
 ' '           Text.Whitespace
 '383'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -673,41 +673,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '145'         Literal.Number.Float
 ' '           Text.Whitespace
 '383'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '126'         Literal.Number.Float
 ' '           Text.Whitespace
 '372'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '109'         Literal.Number.Float
 ' '           Text.Whitespace
 '359'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '95'          Literal.Number.Float
 ' '           Text.Whitespace
 '343'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '83'          Literal.Number.Float
 ' '           Text.Whitespace
 '326'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -715,41 +715,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n  '        Text.Whitespace
 '83'          Literal.Number.Float
 ' '           Text.Whitespace
 '326'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '91'          Literal.Number.Float
 ' '           Text.Whitespace
 '318'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '99'          Literal.Number.Float
 ' '           Text.Whitespace
 '310'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '107'         Literal.Number.Float
 ' '           Text.Whitespace
 '302'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '115'         Literal.Number.Float
 ' '           Text.Whitespace
 '294'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -757,41 +757,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '115'         Literal.Number.Float
 ' '           Text.Whitespace
 '294'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '128'         Literal.Number.Float
 ' '           Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '142'         Literal.Number.Float
 ' '           Text.Whitespace
 '317'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '156'         Literal.Number.Float
 ' '           Text.Whitespace
 '327'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '171'         Literal.Number.Float
 ' '           Text.Whitespace
 '337'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -799,9 +799,9 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -809,39 +809,39 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '236'         Literal.Number.Float
 ' '           Text.Whitespace
 '364'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '234'         Literal.Number.Float
 ' '           Text.Whitespace
 '373'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '231'         Literal.Number.Float
 ' '           Text.Whitespace
 '382'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '229'         Literal.Number.Float
 ' '           Text.Whitespace
 '391'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '226'         Literal.Number.Float
 ' '           Text.Whitespace
 '400'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -849,41 +849,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '226'         Literal.Number.Float
 ' '           Text.Whitespace
 '400'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '206'         Literal.Number.Float
 ' '           Text.Whitespace
 '397'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '185'         Literal.Number.Float
 ' '           Text.Whitespace
 '394'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '165'         Literal.Number.Float
 ' '           Text.Whitespace
 '390'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '145'         Literal.Number.Float
 ' '           Text.Whitespace
 '383'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -891,41 +891,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '145'         Literal.Number.Float
 ' '           Text.Whitespace
 '383'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '151'         Literal.Number.Float
 ' '           Text.Whitespace
 '371'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '158'         Literal.Number.Float
 ' '           Text.Whitespace
 '360'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '164'         Literal.Number.Float
 ' '           Text.Whitespace
 '348'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '171'         Literal.Number.Float
 ' '           Text.Whitespace
 '337'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -933,41 +933,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '171'         Literal.Number.Float
 ' '           Text.Whitespace
 '337'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '187'         Literal.Number.Float
 ' '           Text.Whitespace
 '345'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '203'         Literal.Number.Float
 ' '           Text.Whitespace
 '352'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '219'         Literal.Number.Float
 ' '           Text.Whitespace
 '359'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '236'         Literal.Number.Float
 ' '           Text.Whitespace
 '364'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -975,9 +975,9 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -985,39 +985,39 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '373'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '384'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '396'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '407'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '418'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -1025,41 +1025,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '418'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '286'         Literal.Number.Float
 ' '           Text.Whitespace
 '413'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '266'         Literal.Number.Float
 ' '           Text.Whitespace
 '408'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '246'         Literal.Number.Float
 ' '           Text.Whitespace
 '403'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '226'         Literal.Number.Float
 ' '           Text.Whitespace
 '400'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -1067,41 +1067,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '226'         Literal.Number.Float
 ' '           Text.Whitespace
 '400'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '229'         Literal.Number.Float
 ' '           Text.Whitespace
 '391'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '231'         Literal.Number.Float
 ' '           Text.Whitespace
 '382'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '234'         Literal.Number.Float
 ' '           Text.Whitespace
 '373'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '236'         Literal.Number.Float
 ' '           Text.Whitespace
 '364'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -1109,41 +1109,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '236'         Literal.Number.Float
 ' '           Text.Whitespace
 '364'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '253'         Literal.Number.Float
 ' '           Text.Whitespace
 '368'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '271'         Literal.Number.Float
 ' '           Text.Whitespace
 '371'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '288'         Literal.Number.Float
 ' '           Text.Whitespace
 '372'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '373'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -1151,9 +1151,9 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -1161,39 +1161,39 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '376'         Literal.Number.Float
 ' '           Text.Whitespace
 '364'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '379'         Literal.Number.Float
 ' '           Text.Whitespace
 '377'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '383'         Literal.Number.Float
 ' '           Text.Whitespace
 '389'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '386'         Literal.Number.Float
 ' '           Text.Whitespace
 '402'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '390'         Literal.Number.Float
 ' '           Text.Whitespace
 '415'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -1201,41 +1201,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '390'         Literal.Number.Float
 ' '           Text.Whitespace
 '415'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '369'         Literal.Number.Float
 ' '           Text.Whitespace
 '421'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '348'         Literal.Number.Float
 ' '           Text.Whitespace
 '423'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '327'         Literal.Number.Float
 ' '           Text.Whitespace
 '422'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '418'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -1243,41 +1243,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '418'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '407'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '396'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '384'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '373'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -1285,41 +1285,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '373'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '324'         Literal.Number.Float
 ' '           Text.Whitespace
 '372'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '341'         Literal.Number.Float
 ' '           Text.Whitespace
 '371'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '359'         Literal.Number.Float
 ' '           Text.Whitespace
 '368'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '376'         Literal.Number.Float
 ' '           Text.Whitespace
 '364'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -1327,9 +1327,9 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -1337,39 +1337,39 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '441'         Literal.Number.Float
 ' '           Text.Whitespace
 '337'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '446'         Literal.Number.Float
 ' '           Text.Whitespace
 '345'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '450'         Literal.Number.Float
 ' '           Text.Whitespace
 '353'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '455'         Literal.Number.Float
 ' '           Text.Whitespace
 '361'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '460'         Literal.Number.Float
 ' '           Text.Whitespace
 '369'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -1377,41 +1377,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '460'         Literal.Number.Float
 ' '           Text.Whitespace
 '369'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '443'         Literal.Number.Float
 ' '           Text.Whitespace
 '381'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '427'         Literal.Number.Float
 ' '           Text.Whitespace
 '394'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '409'         Literal.Number.Float
 ' '           Text.Whitespace
 '406'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '390'         Literal.Number.Float
 ' '           Text.Whitespace
 '415'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -1419,41 +1419,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '390'         Literal.Number.Float
 ' '           Text.Whitespace
 '415'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '386'         Literal.Number.Float
 ' '           Text.Whitespace
 '402'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '383'         Literal.Number.Float
 ' '           Text.Whitespace
 '389'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '379'         Literal.Number.Float
 ' '           Text.Whitespace
 '377'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '376'         Literal.Number.Float
 ' '           Text.Whitespace
 '364'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -1461,41 +1461,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '376'         Literal.Number.Float
 ' '           Text.Whitespace
 '364'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '393'         Literal.Number.Float
 ' '           Text.Whitespace
 '359'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '409'         Literal.Number.Float
 ' '           Text.Whitespace
 '352'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '425'         Literal.Number.Float
 ' '           Text.Whitespace
 '345'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '441'         Literal.Number.Float
 ' '           Text.Whitespace
 '337'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -1503,9 +1503,9 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -1513,39 +1513,39 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '497'         Literal.Number.Float
 ' '           Text.Whitespace
 '294'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '505'         Literal.Number.Float
 ' '           Text.Whitespace
 '302'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '513'         Literal.Number.Float
 ' '           Text.Whitespace
 '310'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '521'         Literal.Number.Float
 ' '           Text.Whitespace
 '318'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '529'         Literal.Number.Float
 ' '           Text.Whitespace
 '326'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -1553,41 +1553,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '529'         Literal.Number.Float
 ' '           Text.Whitespace
 '326'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '511'         Literal.Number.Float
 ' '           Text.Whitespace
 '336'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '493'         Literal.Number.Float
 ' '           Text.Whitespace
 '347'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '476'         Literal.Number.Float
 ' '           Text.Whitespace
 '357'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '460'         Literal.Number.Float
 ' '           Text.Whitespace
 '369'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -1595,41 +1595,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '460'         Literal.Number.Float
 ' '           Text.Whitespace
 '369'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '455'         Literal.Number.Float
 ' '           Text.Whitespace
 '361'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '450'         Literal.Number.Float
 ' '           Text.Whitespace
 '353'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '446'         Literal.Number.Float
 ' '           Text.Whitespace
 '345'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '441'         Literal.Number.Float
 ' '           Text.Whitespace
 '337'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -1637,41 +1637,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '441'         Literal.Number.Float
 ' '           Text.Whitespace
 '337'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '456'         Literal.Number.Float
 ' '           Text.Whitespace
 '327'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '470'         Literal.Number.Float
 ' '           Text.Whitespace
 '317'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '484'         Literal.Number.Float
 ' '           Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '497'         Literal.Number.Float
 ' '           Text.Whitespace
 '294'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -1679,9 +1679,9 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -1689,39 +1689,39 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '145'         Literal.Number.Float
 ' '           Text.Whitespace
 '383'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '138'         Literal.Number.Float
 ' '           Text.Whitespace
 '394'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '131'         Literal.Number.Float
 ' '           Text.Whitespace
 '405'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '125'         Literal.Number.Float
 ' '           Text.Whitespace
 '417'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '118'         Literal.Number.Float
 ' '           Text.Whitespace
 '428'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -1729,41 +1729,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '118'         Literal.Number.Float
 ' '           Text.Whitespace
 '428'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '96'          Literal.Number.Float
 ' '           Text.Whitespace
 '417'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '77'          Literal.Number.Float
 ' '           Text.Whitespace
 '401'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '63'          Literal.Number.Float
 ' '           Text.Whitespace
 '380'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '51'          Literal.Number.Float
 ' '           Text.Whitespace
 '358'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -1771,41 +1771,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n  '        Text.Whitespace
 '51'          Literal.Number.Float
 ' '           Text.Whitespace
 '358'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '59'          Literal.Number.Float
 ' '           Text.Whitespace
 '350'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '67'          Literal.Number.Float
 ' '           Text.Whitespace
 '342'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '75'          Literal.Number.Float
 ' '           Text.Whitespace
 '334'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '83'          Literal.Number.Float
 ' '           Text.Whitespace
 '326'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -1813,41 +1813,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n  '        Text.Whitespace
 '83'          Literal.Number.Float
 ' '           Text.Whitespace
 '326'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n  '        Text.Whitespace
 '95'          Literal.Number.Float
 ' '           Text.Whitespace
 '343'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '109'         Literal.Number.Float
 ' '           Text.Whitespace
 '359'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '126'         Literal.Number.Float
 ' '           Text.Whitespace
 '372'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '145'         Literal.Number.Float
 ' '           Text.Whitespace
 '383'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -1855,9 +1855,9 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -1865,39 +1865,39 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '226'         Literal.Number.Float
 ' '           Text.Whitespace
 '400'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '224'         Literal.Number.Float
 ' '           Text.Whitespace
 '409'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '222'         Literal.Number.Float
 ' '           Text.Whitespace
 '418'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '219'         Literal.Number.Float
 ' '           Text.Whitespace
 '427'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '217'         Literal.Number.Float
 ' '           Text.Whitespace
 '436'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -1905,41 +1905,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '217'         Literal.Number.Float
 ' '           Text.Whitespace
 '436'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '193'         Literal.Number.Float
 ' '           Text.Whitespace
 '435'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '168'         Literal.Number.Float
 ' '           Text.Whitespace
 '436'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '143'         Literal.Number.Float
 ' '           Text.Whitespace
 '434'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '118'         Literal.Number.Float
 ' '           Text.Whitespace
 '428'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -1947,41 +1947,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '118'         Literal.Number.Float
 ' '           Text.Whitespace
 '428'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '125'         Literal.Number.Float
 ' '           Text.Whitespace
 '417'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '131'         Literal.Number.Float
 ' '           Text.Whitespace
 '405'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '138'         Literal.Number.Float
 ' '           Text.Whitespace
 '394'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '145'         Literal.Number.Float
 ' '           Text.Whitespace
 '383'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -1989,41 +1989,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '145'         Literal.Number.Float
 ' '           Text.Whitespace
 '383'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '165'         Literal.Number.Float
 ' '           Text.Whitespace
 '390'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '185'         Literal.Number.Float
 ' '           Text.Whitespace
 '394'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '206'         Literal.Number.Float
 ' '           Text.Whitespace
 '397'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '226'         Literal.Number.Float
 ' '           Text.Whitespace
 '400'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -2031,9 +2031,9 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -2041,39 +2041,39 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '418'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '429'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '441'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '452'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '463'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -2081,41 +2081,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '463'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '283'         Literal.Number.Float
 ' '           Text.Whitespace
 '453'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '261'         Literal.Number.Float
 ' '           Text.Whitespace
 '444'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '239'         Literal.Number.Float
 ' '           Text.Whitespace
 '438'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '217'         Literal.Number.Float
 ' '           Text.Whitespace
 '436'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -2123,41 +2123,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '217'         Literal.Number.Float
 ' '           Text.Whitespace
 '436'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '219'         Literal.Number.Float
 ' '           Text.Whitespace
 '427'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '222'         Literal.Number.Float
 ' '           Text.Whitespace
 '418'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '224'         Literal.Number.Float
 ' '           Text.Whitespace
 '409'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '226'         Literal.Number.Float
 ' '           Text.Whitespace
 '400'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -2165,41 +2165,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '226'         Literal.Number.Float
 ' '           Text.Whitespace
 '400'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '246'         Literal.Number.Float
 ' '           Text.Whitespace
 '403'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '266'         Literal.Number.Float
 ' '           Text.Whitespace
 '408'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '286'         Literal.Number.Float
 ' '           Text.Whitespace
 '413'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '418'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -2207,9 +2207,9 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -2217,39 +2217,39 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '390'         Literal.Number.Float
 ' '           Text.Whitespace
 '415'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '393'         Literal.Number.Float
 ' '           Text.Whitespace
 '428'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '396'         Literal.Number.Float
 ' '           Text.Whitespace
 '440'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '400'         Literal.Number.Float
 ' '           Text.Whitespace
 '453'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '403'         Literal.Number.Float
 ' '           Text.Whitespace
 '466'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -2257,41 +2257,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '403'         Literal.Number.Float
 ' '           Text.Whitespace
 '466'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '380'         Literal.Number.Float
 ' '           Text.Whitespace
 '474'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '355'         Literal.Number.Float
 ' '           Text.Whitespace
 '475'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '330'         Literal.Number.Float
 ' '           Text.Whitespace
 '471'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '463'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -2299,41 +2299,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '463'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '452'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '441'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '429'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '418'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -2341,41 +2341,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '306'         Literal.Number.Float
 ' '           Text.Whitespace
 '418'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '327'         Literal.Number.Float
 ' '           Text.Whitespace
 '422'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '348'         Literal.Number.Float
 ' '           Text.Whitespace
 '423'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '369'         Literal.Number.Float
 ' '           Text.Whitespace
 '421'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '390'         Literal.Number.Float
 ' '           Text.Whitespace
 '415'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -2383,9 +2383,9 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -2393,39 +2393,39 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '460'         Literal.Number.Float
 ' '           Text.Whitespace
 '369'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '464'         Literal.Number.Float
 ' '           Text.Whitespace
 '377'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '469'         Literal.Number.Float
 ' '           Text.Whitespace
 '385'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '474'         Literal.Number.Float
 ' '           Text.Whitespace
 '393'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '478'         Literal.Number.Float
 ' '           Text.Whitespace
 '401'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -2433,41 +2433,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '478'         Literal.Number.Float
 ' '           Text.Whitespace
 '401'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '461'         Literal.Number.Float
 ' '           Text.Whitespace
 '418'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '444'         Literal.Number.Float
 ' '           Text.Whitespace
 '436'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '425'         Literal.Number.Float
 ' '           Text.Whitespace
 '452'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '403'         Literal.Number.Float
 ' '           Text.Whitespace
 '466'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -2475,41 +2475,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '403'         Literal.Number.Float
 ' '           Text.Whitespace
 '466'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '400'         Literal.Number.Float
 ' '           Text.Whitespace
 '453'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '396'         Literal.Number.Float
 ' '           Text.Whitespace
 '440'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '393'         Literal.Number.Float
 ' '           Text.Whitespace
 '428'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '390'         Literal.Number.Float
 ' '           Text.Whitespace
 '415'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -2517,41 +2517,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '390'         Literal.Number.Float
 ' '           Text.Whitespace
 '415'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '409'         Literal.Number.Float
 ' '           Text.Whitespace
 '406'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '427'         Literal.Number.Float
 ' '           Text.Whitespace
 '394'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '443'         Literal.Number.Float
 ' '           Text.Whitespace
 '381'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '460'         Literal.Number.Float
 ' '           Text.Whitespace
 '369'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -2559,9 +2559,9 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -2569,39 +2569,39 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '529'         Literal.Number.Float
 ' '           Text.Whitespace
 '326'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '537'         Literal.Number.Float
 ' '           Text.Whitespace
 '334'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '545'         Literal.Number.Float
 ' '           Text.Whitespace
 '342'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '553'         Literal.Number.Float
 ' '           Text.Whitespace
 '350'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '561'         Literal.Number.Float
 ' '           Text.Whitespace
 '358'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -2609,41 +2609,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '561'         Literal.Number.Float
 ' '           Text.Whitespace
 '358'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '537'         Literal.Number.Float
 ' '           Text.Whitespace
 '367'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '516'         Literal.Number.Float
 ' '           Text.Whitespace
 '376'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '496'         Literal.Number.Float
 ' '           Text.Whitespace
 '387'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '478'         Literal.Number.Float
 ' '           Text.Whitespace
 '401'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -2651,41 +2651,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '478'         Literal.Number.Float
 ' '           Text.Whitespace
 '401'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '474'         Literal.Number.Float
 ' '           Text.Whitespace
 '393'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '469'         Literal.Number.Float
 ' '           Text.Whitespace
 '385'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '464'         Literal.Number.Float
 ' '           Text.Whitespace
 '377'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '460'         Literal.Number.Float
 ' '           Text.Whitespace
 '369'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -2693,41 +2693,41 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n '         Text.Whitespace
-'newpath'     Name.Function
+'newpath'     Name.Function.Call
 '\n '         Text.Whitespace
 '460'         Literal.Number.Float
 ' '           Text.Whitespace
 '369'         Literal.Number.Float
 ' '           Text.Whitespace
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '\n '         Text.Whitespace
 '476'         Literal.Number.Float
 ' '           Text.Whitespace
 '357'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '493'         Literal.Number.Float
 ' '           Text.Whitespace
 '347'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '511'         Literal.Number.Float
 ' '           Text.Whitespace
 '336'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '529'         Literal.Number.Float
 ' '           Text.Whitespace
 '326'         Literal.Number.Float
 ' '           Text.Whitespace
-'lineto'      Name.Function
+'lineto'      Name.Function.Call
 '\n '         Text.Whitespace
 '0.0000'      Literal.Number.Float
 ' '           Text.Whitespace
@@ -2735,15 +2735,15 @@
 ' '           Text.Whitespace
 '0.4000'      Literal.Number.Float
 ' '           Text.Whitespace
-'setrgbcolor' Name.Function
+'setrgbcolor' Name.Function.Call
 '\n '         Text.Whitespace
-'stroke'      Name.Function
+'stroke'      Name.Function.Call
 '\n'          Text.Whitespace
 
-'restore'     Name.Function
+'restore'     Name.Function.Call
 ' \n'         Text.Whitespace
 
-'showpage'    Name.Function
+'showpage'    Name.Function.Call
 '\n'          Text.Whitespace
 
 '%%Trailer'   Comment.Special

@@ -135,7 +135,8 @@ class Lexer(metaclass=LexerMeta):
     #: requested MIME type.
     mimetypes = []
 
-    #: Priority, should multiple lexers match and no content is provided
+    #: Priority, should multiple lexers match and no content is provided, or
+    #: the content is rated the same by all of them
     priority = 0
 
     #: URL of the language specification/definition. Used in the Pygments

@@ -184,7 +184,7 @@
 'b'           Text
 'y'           Text
 ' '           Text.Whitespace
-'xxx.xxxxx.com' Name.Function
+'xxx.xxxxx.com' Name.Entity
 ' '           Text.Whitespace
 '('           Text
 'P'           Text
@@ -239,7 +239,7 @@
 'o'           Text
 'm'           Text
 ' '           Text.Whitespace
-'xxx.xxxxx.com' Name.Function
+'xxx.xxxxx.com' Name.Entity
 ' '           Text.Whitespace
 '('           Text
 '['           Text
@@ -261,7 +261,7 @@
 't'           Text
 ' '           Text.Whitespace
 '('           Text
-'xxx.xxxxx.com' Name.Function
+'xxx.xxxxx.com' Name.Entity
 ' '           Text.Whitespace
 '['           Text
 '127.0.0.1'   Literal.Number.Integer
@@ -339,10 +339,10 @@
 'o'           Text
 'm'           Text
 ' '           Text.Whitespace
-'xxx.xxxxx.com' Name.Function
+'xxx.xxxxx.com' Name.Entity
 ' '           Text.Whitespace
 '('           Text
-'xxx.xxxxx.com' Name.Function
+'xxx.xxxxx.com' Name.Entity
 ' '           Text.Whitespace
 '['           Text
 '69.36.39.150' Literal.Number.Integer
@@ -352,7 +352,7 @@
 'b'           Text
 'y'           Text
 ' '           Text.Whitespace
-'xxx.xxxxx.com' Name.Function
+'xxx.xxxxx.com' Name.Entity
 ' '           Text.Whitespace
 '('           Text
 'P'           Text
@@ -407,10 +407,10 @@
 'o'           Text
 'm'           Text
 ' '           Text.Whitespace
-'xxx.xxxxx.com' Name.Function
+'xxx.xxxxx.com' Name.Entity
 ' '           Text.Whitespace
 '('           Text
-'xxx.xxxxx.com' Name.Function
+'xxx.xxxxx.com' Name.Entity
 ' '           Text.Whitespace
 '['           Text
 '64.233.184.203' Literal.Number.Integer
@@ -420,7 +420,7 @@
 'b'           Text
 'y'           Text
 ' '           Text.Whitespace
-'xxx.xxxxx.com' Name.Function
+'xxx.xxxxx.com' Name.Entity
 ' '           Text.Whitespace
 '('           Text
 'P'           Text
@@ -475,7 +475,7 @@
 'b'           Text
 'y'           Text
 ' '           Text.Whitespace
-'xxx.xxxxx.com' Name.Function
+'xxx.xxxxx.com' Name.Entity
 ' '           Text.Whitespace
 'w'           Text
 'i'           Text
@@ -560,7 +560,7 @@
 ' '           Text.Whitespace
 'd'           Text
 '='           Text
-'xxxxx.com'   Name.Function
+'xxxxx.com'   Name.Entity
 ';'           Text
 '\n '         Text.Whitespace
 '       '     Text.Whitespace
@@ -1061,7 +1061,7 @@
 'e'           Text
 '='           Text
 '"'           Text
-'broken.pdf'  Name.Function
+'broken.pdf'  Name.Entity
 '"'           Text
 '\n'          Text.Whitespace
 

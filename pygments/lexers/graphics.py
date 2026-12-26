@@ -345,7 +345,7 @@ class PostScriptLexer(RegexLexer):
             (rf'//?{valid_name}', Name.Variable),
 
             # Names
-            (valid_name, Name.Function),      # Anything else is executed
+            (valid_name, Name.Function.Call),  # Anything else is executed
 
             # These keywords taken from
             # <http://www.math.ubc.ca/~cass/graphics/manual/pdf/a1.pdf>
@@ -614,7 +614,7 @@ class GnuplotLexer(RegexLexer):
             (r'[()\[\]]', Punctuation),
             (r'(eq|ne)\b', Operator.Word),
             (r'([a-zA-Z_]\w*)(\s*)(\()',
-             bygroups(Name.Function, Text, Punctuation)),
+             bygroups(Name.Function.Call, Text, Punctuation)),
             (r'[a-zA-Z_]\w*', Name),
             (r'@[a-zA-Z_]\w*', Name.Constant),  # macros
             (r'(\\)(\n)', bygroups(Text, Whitespace)),
@@ -668,7 +668,7 @@ class GnuplotLexer(RegexLexer):
             (r'\)', Punctuation, '#pop'),
             (r'\(', Punctuation, 'parens'),
             (r'([a-zA-Z_]\w*)(\s*)(\()',
-             bygroups(Name.Function, Text, Punctuation), 'parens'),
+             bygroups(Name.Function.Call, Text, Punctuation), 'parens'),
             include('genericargs'),
         ],
         'parens': [

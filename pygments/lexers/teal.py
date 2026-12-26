@@ -62,7 +62,7 @@ class TealLexer(RegexLexer):
             # but anything after that is ignored
             ('(' + identifier + ':' + ')' + '([ \t].*)',
                 bygroups(Name.Label, Comment.Single)),
-            (identifier, Name.Function, 'function-args'),
+            (identifier, Name.Builtin, 'function-args'),
         ],
         'function-args': [
             include('whitespace'),

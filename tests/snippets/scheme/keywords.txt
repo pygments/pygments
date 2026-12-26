@@ -10,12 +10,12 @@
 'define*'     Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'foo'         Name.Function
+'foo'         Name.Function.Call
 ' '           Text.Whitespace
 '#:key'       Keyword.Declaration
 ' '           Text.Whitespace
 '('           Punctuation
-'bar123?'     Name.Function
+'bar123?'     Name.Function.Call
 ' '           Text.Whitespace
 "'baz"        Literal.String.Symbol
 ')'           Punctuation
@@ -34,7 +34,7 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'foo'         Name.Function
+'foo'         Name.Function.Call
 ' '           Text.Whitespace
 '#:bar123?'   Keyword.Declaration
 ' '           Text.Whitespace

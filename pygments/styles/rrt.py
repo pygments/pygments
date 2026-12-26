@@ -42,6 +42,7 @@ class RrtStyle(Style):
         Generic.Strong:     '#ffffff',
         Name.Entity:        '#eedd82',
         Name.Function:      '#ffff00',
+        Name.Function.Call: 'noinherit #dddddd',
         Name.Variable:      '#eedd82',
         Name.Tag:           '#7fffd4',
         Name.Constant:      '#7fffd4',

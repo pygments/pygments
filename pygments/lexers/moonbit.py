@@ -65,8 +65,8 @@ class MoonBitLexer(RegexLexer):
             (r'#\w+', Name.Decorator),
             # declarations
             (r'\b(impl)(\s+)(\w+)(\s+)(for)(\s+)(\w+)',
-             bygroups(Keyword, Whitespace, Name.Class, Whitespace, Keyword,
-                      Whitespace, Name.Class)),
+             bygroups(Keyword, Whitespace, Name.Class.Ref, Whitespace, Keyword,
+                      Whitespace, Name.Class.Ref)),
             (r'\b(fn)(\s+)(\w+)',
              bygroups(Keyword.Declaration, Whitespace, Name.Function)),
             (r'\b(struct|enum|extenum|suberror|trait|type)(\s+)(\w+)',
@@ -98,7 +98,7 @@ class MoonBitLexer(RegexLexer):
             (r'\.\.<|\.\.=|\.\.|->|=>|&&|\|\||\|>|[=!<>+\-*/%&|^~?]=?', Operator),
             (r'[()\[\]{},;:.]', Punctuation),
             # identifiers
-            (r'[A-Z][A-Za-z0-9_]*', Name.Class),
+            (r'[A-Z][A-Za-z0-9_]*', Name.Class.Ref),
             (r'[a-z_]\w*', Name),
         ],
         'multiline-interpolated': [

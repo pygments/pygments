@@ -1491,9 +1491,9 @@ class WikitextLexer(RegexLexer):
             ),
             # Magic variables
             (r'(?i)(\{{\{{)(\s*)({})(\s*)(\}}\}})'.format('|'.join(magic_vars_i)),
-             bygroups(Punctuation, Whitespace, Name.Function, Whitespace, Punctuation)),
+             bygroups(Punctuation, Whitespace, Name.Builtin, Whitespace, Punctuation)),
             (r'(\{{\{{)(\s*)({})(\s*)(\}}\}})'.format('|'.join(magic_vars)),
-                bygroups(Punctuation, Whitespace, Name.Function, Whitespace, Punctuation)),
+                bygroups(Punctuation, Whitespace, Name.Builtin, Whitespace, Punctuation)),
             # Parser functions & templates
             (r'\{\{', Punctuation, 'template-begin-space'),
             # <tvar> legacy syntax
@@ -1520,11 +1520,11 @@ class WikitextLexer(RegexLexer):
             (
                 r'(?i)(\#[{}]*?|{})(:)'.format(title_char,
                                            '|'.join(parser_functions_i)),
-                bygroups(Name.Function, Punctuation), ('#pop', 'template-inner')
+                bygroups(Name.Function.Call, Punctuation), ('#pop', 'template-inner')
             ),
             (
                 r'({})(:)'.format('|'.join(parser_functions)),
-                bygroups(Name.Function, Punctuation), ('#pop', 'template-inner')
+                bygroups(Name.Function.Call, Punctuation), ('#pop', 'template-inner')
             ),
             # Templates
             (

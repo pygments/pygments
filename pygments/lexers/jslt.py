@@ -60,7 +60,7 @@ class JSLTLexer(RegexLexer):
                 'split', 'starts-with', 'string', 'sum', 'test', 'to-json',
                 'trim', 'uppercase', 'zip', 'zip-with-index', 'fallback'), suffix=_WORD_END),
              Name.Builtin),
-            (r'[A-Z_a-z][0-9A-Z_a-z-]*:[A-Z_a-z][0-9A-Z_a-z-]*', Name.Function),
+            (r'[A-Z_a-z][0-9A-Z_a-z-]*:[A-Z_a-z][0-9A-Z_a-z-]*', Name.Function.Call),
             (r'[A-Z_a-z][0-9A-Z_a-z-]*', Name),
             (r'\$[A-Z_a-z][0-9A-Z_a-z-]*', Name.Variable),
         ],

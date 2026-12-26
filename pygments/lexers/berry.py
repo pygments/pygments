@@ -32,13 +32,13 @@ class BerryLexer(RegexLexer):
         'root': [
             include('whitespace'),
             include('numbers'),
-            include('keywords'),
             (rf'(def)(\s+)({_name})',
              bygroups(Keyword.Declaration, Whitespace, Name.Function)),
             (rf'\b(class)(\s+)({_name})',
              bygroups(Keyword.Declaration, Whitespace, Name.Class)),
             (rf'\b(import)(\s+)({_name})',
              bygroups(Keyword.Namespace, Whitespace, Name.Namespace)),
+            include('keywords'),
             include('expr')
         ],
         'expr': [
@@ -87,7 +87,7 @@ class BerryLexer(RegexLexer):
             (_name, Name)
         ],
         'funccall': [
-            (rf'{_name}(?=\s*\()', Name.Function, '#pop')
+            (rf'{_name}(?=\s*\()', Name.Function.Call, '#pop')
         ],
         'member': [
             (rf'(?<=\.){_name}\b(?!\()', Name.Attribute, '#pop')

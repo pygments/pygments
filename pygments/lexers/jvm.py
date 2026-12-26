@@ -67,7 +67,10 @@ class JavaLexer(RegexLexer):
             (r'(package)(\s+)', bygroups(Keyword.Namespace, Whitespace), 'import'),
             (r'(true|false|null)\b', Keyword.Constant),
             (r'(class|interface)\b', Keyword.Declaration, 'class'),
-            (r'(module)\b', Keyword.Declaration, 'module'),
+            (r'(module)\b(?=(?:\s|//[^\n]*\n|/\*[^*]*\*+(?:[^/*][^*]*\*+)*/)+'
+             r'[\w$.]+'
+             r'(?:\s|//[^\n]*\n|/\*[^*]*\*+(?:[^/*][^*]*\*+)*/)*\{)',
+             Keyword.Declaration, 'module'),
             (r'(var)(\s+)', bygroups(Keyword.Declaration, Whitespace), 'var'),
             (r'(import(?:\s+(?:static|module))?)(\s+)', bygroups(Keyword.Namespace, Whitespace),
              'import'),
@@ -99,6 +102,8 @@ class JavaLexer(RegexLexer):
         ],
         'module': [
             (r'\s+', Text),
+            (r'(//.*?)(\n)', bygroups(Comment.Single, Whitespace)),
+            (r'/\*.*?\*/', Comment.Multiline),
             (r'([^\W\d]|\$)[\w$]*', Name.Class, '#pop')
         ],
         'var': [
@@ -970,6 +975,10 @@ class ClojureLexer(RegexLexer):
             # highlight the special forms
             (words(special_forms, suffix=' '), Keyword),
 
+            (r'(?<=\()(defn-?|defmacro|defmulti|definline)(\s+)('
+             + valid_name + r')',
+             bygroups(Keyword.Declaration, Whitespace, Name.Function)),
+
             # Technically, only the special forms are 'keywords'. The problem
             # is that only treating them as keywords means that things like
             # 'defn' and 'ns' need to be highlighted as builtins. This is ugly
@@ -981,7 +990,8 @@ class ClojureLexer(RegexLexer):
             (words(builtins, suffix=' '), Name.Builtin),
 
             # the remaining functions
-            (r'(?<=\()' + valid_name, Name.Function),
+            (r"(?<='\()" + valid_name, Name.Variable),
+            (r'(?<=\()' + valid_name, Name.Function.Call),
 
             # find the remaining variables
             (valid_name, Name.Variable),
@@ -1464,7 +1474,7 @@ class PigLexer(RegexLexer):
             (r'[0-9]+L?', Number.Integer),
             (r'\n', Whitespace),
             (r'([a-z_]\w*)(\s*)(\()',
-             bygroups(Name.Function, Whitespace, Punctuation)),
+             bygroups(Name.Function.Call, Whitespace, Punctuation)),
             (r'[()#:]', Text),
             (r'[^(:#\'")\s]+', Text),
             (r'\S+\s+', Text)   # TODO: make tests pass without \s+
@@ -1526,7 +1536,7 @@ class GoloLexer(RegexLexer):
             (r'(module|import)(\s+)',
                 bygroups(Keyword.Namespace, Whitespace),
                 'modname'),
-            (r'\b([a-zA-Z_][\w$.]*)(::)',  bygroups(Name.Namespace, Punctuation)),
+            (r'\b([a-zA-Z_][\w$.]*)(::)',  bygroups(Name.Namespace.Ref, Punctuation)),
             (r'\b([a-zA-Z_][\w$]*(?:\.[a-zA-Z_][\w$]*)+)\b', Name.Namespace),
 
             (r'(let|var)(\s+)',
@@ -1553,7 +1563,7 @@ class GoloLexer(RegexLexer):
             (r'(print|println|readln|raise|fun'
              r'|asInterfaceInstance)\b', Name.Builtin),
             (r'(`?[a-zA-Z_][\w$]*)(\()',
-                bygroups(Name.Function, Punctuation)),
+                bygroups(Name.Function.Call, Punctuation)),
 
             (r'-?[\d_]*\.[\d_]*([eE][+-]?\d[\d_]*)?F?', Number.Float),
             (r'0[0-7]+j?', Number.Oct),
@@ -1654,7 +1664,8 @@ class JasminLexer(RegexLexer):
              rf'synchronized|synthetic|transient|varargs|volatile){_break}',
              Keyword.Reserved),
             (rf'\.catch{_break}', Keyword.Reserved, 'caught-exception'),
-            (r'(\.class|\.implements|\.inner|\.super|inner|invisible|'
+            (rf'\.class{_break}', Keyword.Reserved, 'class/definition'),
+            (r'(\.implements|\.inner|\.super|inner|invisible|'
              rf'invisibleparam|outer|visible|visibleparam){_break}',
              Keyword.Reserved, 'class/convert-dots'),
             (rf'\.field{_break}', Keyword.Reserved,
@@ -1759,7 +1770,7 @@ class JasminLexer(RegexLexer):
             (rf'all{_break}', Keyword, '#pop'),
             include('exception')
         ],
-        'class/convert-dots': [
+        'class/definition': [
             include('default'),
             (rf'(L)((?:{_unqualified_name}[/.])*)({_name})(;)',
              bygroups(Keyword.Type, Name.Namespace, Name.Class, Punctuation),
@@ -1767,20 +1778,28 @@ class JasminLexer(RegexLexer):
             (rf'((?:{_unqualified_name}[/.])*)({_name})',
              bygroups(Name.Namespace, Name.Class), '#pop')
         ],
+        'class/convert-dots': [
+            include('default'),
+            (rf'(L)((?:{_unqualified_name}[/.])*)({_name})(;)',
+             bygroups(Keyword.Type, Name.Namespace.Ref, Name.Class.Ref, Punctuation),
+             '#pop'),
+            (rf'((?:{_unqualified_name}[/.])*)({_name})',
+             bygroups(Name.Namespace.Ref, Name.Class.Ref), '#pop')
+        ],
         'class/no-dots': [
             include('default'),
             (r'\[+', Punctuation, ('#pop', 'descriptor/no-dots')),
             (rf'(L)((?:{_unqualified_name}/)*)({_name})(;)',
-             bygroups(Keyword.Type, Name.Namespace, Name.Class, Punctuation),
+             bygroups(Keyword.Type, Name.Namespace.Ref, Name.Class.Ref, Punctuation),
              '#pop'),
             (rf'((?:{_unqualified_name}/)*)({_name})',
-             bygroups(Name.Namespace, Name.Class), '#pop')
+             bygroups(Name.Namespace.Ref, Name.Class.Ref), '#pop')
         ],
         'descriptor/convert-dots': [
             include('default'),
             (r'\[+', Punctuation),
             (rf'(L)((?:{_unqualified_name}[/.])*)({_name}?)(;)',
-             bygroups(Keyword.Type, Name.Namespace, Name.Class, Punctuation),
+             bygroups(Keyword.Type, Name.Namespace.Ref, Name.Class.Ref, Punctuation),
              '#pop'),
             (rf'[^{_separator}\[)L]+', Keyword.Type, '#pop'),
             # an 'L' that does not start a class name; 'descriptors/convert-dots'
@@ -1792,7 +1811,7 @@ class JasminLexer(RegexLexer):
             include('default'),
             (r'\[+', Punctuation),
             (rf'(L)((?:{_unqualified_name}/)*)({_name})(;)',
-             bygroups(Keyword.Type, Name.Namespace, Name.Class, Punctuation),
+             bygroups(Keyword.Type, Name.Namespace.Ref, Name.Class.Ref, Punctuation),
              '#pop'),
             (rf'[^{_separator}\[)L]+', Keyword.Type, '#pop'),
             default('#pop')
@@ -1817,13 +1836,13 @@ class JasminLexer(RegexLexer):
             (rf'static{_break}', Keyword.Reserved, ('#pop', 'static')),
             include('default'),
             (rf'((?:{_unqualified_name}[/.](?=[^{_separator}]*[/.]))*)({_unqualified_name}[/.])?({_name})',
-             bygroups(Name.Namespace, Name.Class, Name.Variable.Instance),
+             bygroups(Name.Namespace.Ref, Name.Class.Ref, Name.Variable.Instance),
              '#pop')
         ],
         'invocation': [
             include('default'),
             (rf'((?:{_unqualified_name}[/.](?=[^{_separator}(]*[/.]))*)({_unqualified_name}[/.])?({_name})(\()',
-             bygroups(Name.Namespace, Name.Class, Name.Function, Punctuation),
+             bygroups(Name.Namespace.Ref, Name.Class.Ref, Name.Function.Call, Punctuation),
              ('#pop', 'descriptor/convert-dots', 'descriptors/convert-dots',
               'descriptor/convert-dots'))
         ],
@@ -1844,7 +1863,7 @@ class JasminLexer(RegexLexer):
         'static': [
             include('default'),
             (rf'((?:{_unqualified_name}[/.](?=[^{_separator}]*[/.]))*)({_unqualified_name}[/.])?({_name})',
-             bygroups(Name.Namespace, Name.Class, Name.Variable.Class), '#pop')
+             bygroups(Name.Namespace.Ref, Name.Class.Ref, Name.Variable.Class), '#pop')
         ],
         'table': [
             (r'\n+', Whitespace),

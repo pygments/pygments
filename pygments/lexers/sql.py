@@ -592,6 +592,7 @@ class SqlLexer(RegexLexer):
     mimetypes = ['text/x-sql', 'application/sql']
     url = 'https://en.wikipedia.org/wiki/SQL'
     version_added = ''
+    priority = 0.1
 
     flags = re.IGNORECASE
     tokens = {
@@ -645,8 +646,8 @@ class TransactSqlLexer(RegexLexer):
             (r'/\*', Comment.Multiline, 'multiline-comments'),
             (words(_tsql_builtins.OPERATORS), Operator),
             (words(_tsql_builtins.OPERATOR_WORDS, suffix=r'\b'), Operator.Word),
-            (words(_tsql_builtins.TYPES, suffix=r'\b'), Name.Class),
-            (words(_tsql_builtins.FUNCTIONS, suffix=r'\b'), Name.Function),
+            (words(_tsql_builtins.TYPES, suffix=r'\b'), Keyword.Type),
+            (words(_tsql_builtins.FUNCTIONS, suffix=r'\b'), Name.Builtin),
             (r'(goto)(\s+)(\w+\b)', bygroups(Keyword, Whitespace, Name.Label)),
             (words(_tsql_builtins.KEYWORDS, suffix=r'\b'), Keyword),
             # an identifier has at most 128 characters
@@ -792,7 +793,7 @@ class MySqlLexer(RegexLexer):
             (words(_mysql_builtins.MYSQL_KEYWORDS, prefix=r'\b', suffix=r'\b'),
              Keyword),
             (words(_mysql_builtins.MYSQL_FUNCTIONS, prefix=r'\b', suffix=r'\b(\s*)(\()'),
-             bygroups(Name.Function, Whitespace, Punctuation)),
+             bygroups(Name.Builtin, Whitespace, Punctuation)),
 
             # Schema object names
             #
@@ -973,7 +974,7 @@ class GoogleSqlLexer(RegexLexer):
             (words(_googlesql_builtins.types, prefix=r'\b', suffix=r'\b'), Keyword.Type),
             (words(_googlesql_builtins.keywords, prefix=r'\b', suffix=r'\b'), Keyword),
             (words(_googlesql_builtins.functionnames, prefix=r'\b', suffix=r'\b(\s*)(\()'),
-             bygroups(Name.Function, Whitespace, Punctuation)),
+             bygroups(Name.Builtin, Whitespace, Punctuation)),
             (words(_googlesql_builtins.operators, prefix=r'\b', suffix=r'\b'), Operator),
 
             # Schema object names

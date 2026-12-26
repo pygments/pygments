@@ -42,7 +42,7 @@
 ' '           Text.Whitespace
 ':'           Punctuation
 ' '           Text.Whitespace
-'CBridge'     Name.Class
+'CBridge'     Name.Class.Ref
 '\n'          Text.Whitespace
 
 '{'           Punctuation
@@ -66,12 +66,12 @@
 ' '           Text.Whitespace
 'make'        Name.Function
 '('           Punctuation
-'Compiler'    Name.Class
+'Compiler'    Name.Class.Ref
 ' '           Text.Whitespace
 'c'           Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'ClassPath'   Name.Class
+'ClassPath'   Name.Class.Ref
 ' '           Text.Whitespace
 'cp'          Name.Variable
 ' '           Text.Whitespace
@@ -79,7 +79,7 @@
 ' '           Text.Whitespace
 'ClassPath'   Text
 '.'           Operator
-'makeForCurrent' Name.Function
+'makeForCurrent' Name.Attribute
 ')'           Punctuation
 '\n    '      Text.Whitespace
 ':'           Text
@@ -93,7 +93,7 @@
 '\n    '      Text.Whitespace
 'this'        Name.Builtin.Pseudo
 '.'           Operator
-'cp'          Name.Function
+'cp'          Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
@@ -118,16 +118,16 @@
 '\n  '        Text.Whitespace
 'override'    Keyword
 ' '           Text.Whitespace
-'CPod'        Name.Class
+'CPod'        Name.Class.Ref
 ' '           Text.Whitespace
 'resolvePod'  Name.Function
 '('           Punctuation
-'Str'         Name.Class
+'Str'         Name.Class.Ref
 ' '           Text.Whitespace
 'name'        Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'Loc'         Name.Class
+'Loc'         Name.Class.Ref
 '?'           Punctuation
 ' '           Text.Whitespace
 'loc'         Name.Variable
@@ -161,7 +161,7 @@
 ' '           Text.Whitespace
 'cp'          Text
 '.'           Operator
-'classes'     Name.Function
+'classes'     Name.Attribute
 '['           Operator
 'name'        Text
 ']'           Operator
@@ -218,18 +218,18 @@
 '\n  '        Text.Whitespace
 'virtual'     Keyword
 ' '           Text.Whitespace
-'Void'        Name.Class
+'Void'        Name.Class.Ref
 ' '           Text.Whitespace
 'loadType'    Name.Function
 '('           Punctuation
-'JavaType'    Name.Class
+'JavaType'    Name.Class.Ref
 ' '           Text.Whitespace
 'type'        Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'Str'         Name.Class
+'Str'         Name.Class.Ref
 ':'           Punctuation
-'CSlot'       Name.Class
+'CSlot'       Name.Class.Ref
 ' '           Text.Whitespace
 'slots'       Name.Variable
 ')'           Punctuation
@@ -238,7 +238,7 @@
 '\n    '      Text.Whitespace
 'JavaReflect' Text
 '.'           Operator
-'loadType'    Name.Function
+'loadType'    Name.Function.Call
 '('           Punctuation
 'type'        Text
 ','           Text
@@ -265,11 +265,11 @@
 '\n  '        Text.Whitespace
 'override'    Keyword
 ' '           Text.Whitespace
-'Expr'        Name.Class
+'Expr'        Name.Class.Ref
 ' '           Text.Whitespace
 'resolveConstruction' Name.Function
 '('           Punctuation
-'CallExpr'    Name.Class
+'CallExpr'    Name.Class.Ref
 ' '           Text.Whitespace
 'call'        Name.Variable
 ')'           Punctuation
@@ -288,9 +288,9 @@
 ' '           Text.Whitespace
 'call'        Text
 '.'           Operator
-'args'        Name.Function
+'args'        Name.Attribute
 '.'           Operator
-'last'        Name.Function
+'last'        Name.Attribute
 ' '           Text.Whitespace
 'as'          Keyword
 ' '           Text.Whitespace
@@ -310,14 +310,14 @@
 ' '           Text.Whitespace
 'itBlock'     Text
 '.'           Operator
-'isItBlock'   Name.Function
+'isItBlock'   Name.Attribute
 ')'           Punctuation
 '\n      '    Text.Whitespace
 'call'        Text
 '.'           Operator
-'args'        Name.Function
+'args'        Name.Attribute
 '.'           Operator
-'removeAt'    Name.Function
+'removeAt'    Name.Function.Call
 '('           Punctuation
 '-'           Operator
 '1'           Literal.Number.Integer
@@ -335,7 +335,7 @@
 '\n    '      Text.Whitespace
 '// factory otherwise look for Java constructor called <init>' Comment.Single
 '\n    '      Text.Whitespace
-'JavaType'    Name.Class
+'JavaType'    Name.Class.Ref
 ' '           Text.Whitespace
 'base'        Name.Variable
 ' '           Text.Whitespace
@@ -343,27 +343,27 @@
 ' '           Text.Whitespace
 'call'        Text
 '.'           Operator
-'target'      Name.Function
+'target'      Name.Attribute
 '.'           Operator
-'ctype'       Name.Function
+'ctype'       Name.Attribute
 '\n    '      Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
 'base'        Text
 '.'           Operator
-'isInteropArray' Name.Function
+'isInteropArray' Name.Attribute
 ')'           Punctuation
 '\n      '    Text.Whitespace
 'call'        Text
 '.'           Operator
-'method'      Name.Function
+'method'      Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
 'base'        Text
 '.'           Operator
-'method'      Name.Function
+'method'      Name.Function.Call
 '('           Punctuation
 '"'           Punctuation
 'make'        Literal.String
@@ -374,13 +374,13 @@
 '\n      '    Text.Whitespace
 'call'        Text
 '.'           Operator
-'method'      Name.Function
+'method'      Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
 'base'        Text
 '.'           Operator
-'method'      Name.Function
+'method'      Name.Function.Call
 '('           Punctuation
 '"'           Punctuation
 '<init>'      Literal.String
@@ -410,7 +410,7 @@
 '!'           Operator
 'base'        Text
 '.'           Operator
-'isInteropArray' Name.Function
+'isInteropArray' Name.Attribute
 ')'           Punctuation
 '\n    '      Text.Whitespace
 '{'           Punctuation
@@ -421,17 +421,17 @@
 ' '           Text.Whitespace
 'call'        Text
 '.'           Operator
-'loc'         Name.Function
+'loc'         Name.Attribute
 '\n      '    Text.Whitespace
 'call'        Text
 '.'           Operator
-'target'      Name.Function
+'target'      Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
 'CallExpr'    Text
 '.'           Operator
-'makeWithMethod' Name.Function
+'makeWithMethod' Name.Function.Call
 '('           Punctuation
 'loc'         Text
 ','           Text
@@ -441,7 +441,7 @@
 ' '           Text.Whitespace
 'base'        Text
 '.'           Operator
-'newMethod'   Name.Function
+'newMethod'   Name.Attribute
 ')'           Punctuation
 ' '           Text.Whitespace
 '{'           Punctuation
@@ -473,7 +473,7 @@
 ' '           Text.Whitespace
 'itBlock'     Text
 '.'           Operator
-'toWith'      Name.Function
+'toWith'      Name.Function.Call
 '('           Punctuation
 'call'        Text
 ')'           Punctuation
@@ -496,11 +496,11 @@
 '\n  '        Text.Whitespace
 'override'    Keyword
 ' '           Text.Whitespace
-'Expr'        Name.Class
+'Expr'        Name.Class.Ref
 ' '           Text.Whitespace
 'resolveConstructorChain' Name.Function
 '('           Punctuation
-'CallExpr'    Name.Class
+'CallExpr'    Name.Class.Ref
 ' '           Text.Whitespace
 'call'        Name.Variable
 ')'           Punctuation
@@ -514,9 +514,9 @@
 '('           Punctuation
 'call'        Text
 '.'           Operator
-'target'      Name.Function
+'target'      Name.Attribute
 '.'           Operator
-'id'          Name.Function
+'id'          Name.Attribute
 ' '           Text.Whitespace
 '!'           Operator
 '='           Operator
@@ -524,7 +524,7 @@
 ' '           Text.Whitespace
 'ExprId'      Text
 '.'           Operator
-'superExpr'   Name.Function
+'superExpr'   Name.Attribute
 ')'           Punctuation
 '\n      '    Text.Whitespace
 'throw'       Keyword
@@ -538,12 +538,12 @@
 ' '           Text.Whitespace
 'call'        Text
 '.'           Operator
-'loc'         Name.Function
+'loc'         Name.Attribute
 ')'           Punctuation
 '\n\n    '    Text.Whitespace
 '// route to a superclass constructor' Comment.Single
 '\n    '      Text.Whitespace
-'JavaType'    Name.Class
+'JavaType'    Name.Class.Ref
 ' '           Text.Whitespace
 'base'        Name.Variable
 ' '           Text.Whitespace
@@ -551,21 +551,21 @@
 ' '           Text.Whitespace
 'call'        Text
 '.'           Operator
-'target'      Name.Function
+'target'      Name.Attribute
 '.'           Operator
-'ctype'       Name.Function
+'ctype'       Name.Attribute
 '.'           Operator
-'deref'       Name.Function
+'deref'       Name.Attribute
 '\n    '      Text.Whitespace
 'call'        Text
 '.'           Operator
-'method'      Name.Function
+'method'      Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
 'base'        Text
 '.'           Operator
-'method'      Name.Function
+'method'      Name.Function.Call
 '('           Punctuation
 '"'           Punctuation
 '<init>'      Literal.String
@@ -611,22 +611,22 @@
 '\n  '        Text.Whitespace
 'override'    Keyword
 ' '           Text.Whitespace
-'CSlot'       Name.Class
+'CSlot'       Name.Class.Ref
 '?'           Punctuation
 ' '           Text.Whitespace
 'resolveSlotAccess' Name.Function
 '('           Punctuation
-'CType'       Name.Class
+'CType'       Name.Class.Ref
 ' '           Text.Whitespace
 'base'        Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'Str'         Name.Class
+'Str'         Name.Class.Ref
 ' '           Text.Whitespace
 'name'        Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'Bool'        Name.Class
+'Bool'        Name.Class.Ref
 ' '           Text.Whitespace
 'noParens'    Name.Variable
 ')'           Punctuation
@@ -641,7 +641,7 @@
 ' '           Text.Whitespace
 'base'        Text
 '.'           Operator
-'field'       Name.Function
+'field'       Name.Function.Call
 '('           Punctuation
 'name'        Text
 ')'           Punctuation
@@ -671,14 +671,14 @@
 '('           Punctuation
 'field'       Text
 '.'           Operator
-'isStatic'    Name.Function
+'isStatic'    Name.Attribute
 ' '           Text.Whitespace
 '||'          Operator
 ' '           Text.Whitespace
 '!'           Operator
 'base'        Text
 '.'           Operator
-'isMixin'     Name.Function
+'isMixin'     Name.Attribute
 ')'           Punctuation
 ')'           Punctuation
 '\n        '  Text.Whitespace
@@ -698,9 +698,9 @@
 ' '           Text.Whitespace
 'field'       Text
 '.'           Operator
-'parent'      Name.Function
+'parent'      Name.Attribute
 '.'           Operator
-'method'      Name.Function
+'method'      Name.Function.Call
 '('           Punctuation
 'name'        Text
 ')'           Punctuation
@@ -713,7 +713,7 @@
 ' '           Text.Whitespace
 'base'        Text
 '.'           Operator
-'method'      Name.Function
+'method'      Name.Function.Call
 '('           Punctuation
 'name'        Text
 ')'           Punctuation
@@ -730,11 +730,11 @@
 '\n  '        Text.Whitespace
 'override'    Keyword
 ' '           Text.Whitespace
-'CallExpr'    Name.Class
+'CallExpr'    Name.Class.Ref
 ' '           Text.Whitespace
 'resolveCall' Name.Function
 '('           Punctuation
-'CallExpr'    Name.Class
+'CallExpr'    Name.Class.Ref
 ' '           Text.Whitespace
 'call'        Name.Variable
 ')'           Punctuation
@@ -747,10 +747,10 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'CallMatch'   Name.Class
+'CallMatch'   Name.Class.Ref
 '[,]'         Literal
 '\n    '      Text.Whitespace
-'CMethod'     Name.Class
+'CMethod'     Name.Class.Ref
 '?'           Punctuation
 ' '           Text.Whitespace
 'm'           Name.Variable
@@ -759,7 +759,7 @@
 ' '           Text.Whitespace
 'call'        Text
 '.'           Operator
-'method'      Name.Function
+'method'      Name.Attribute
 '\n    '      Text.Whitespace
 'while'       Keyword
 ' '           Text.Whitespace
@@ -799,7 +799,7 @@
 ' '           Text.Whitespace
 'matches'     Text
 '.'           Operator
-'add'         Name.Function
+'add'         Name.Function.Call
 '('           Punctuation
 'match'       Text
 ')'           Punctuation
@@ -808,7 +808,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'m'           Name.Class
+'m'           Name.Class.Ref
 ' '           Text.Whitespace
 'is'          Name.Variable
 ' '           Text.Whitespace
@@ -823,7 +823,7 @@
 'm'           Text
 ')'           Punctuation
 '.'           Operator
-'next'        Name.Function
+'next'        Name.Attribute
 ' '           Text.Whitespace
 ':'           Text
 ' '           Text.Whitespace
@@ -838,7 +838,7 @@
 '('           Punctuation
 'matches'     Text
 '.'           Operator
-'size'        Name.Function
+'size'        Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 '='           Operator
@@ -853,7 +853,7 @@
 '0'           Literal.Number.Integer
 ']'           Operator
 '.'           Operator
-'apply'       Name.Function
+'apply'       Name.Function.Call
 '('           Punctuation
 'call'        Text
 ')'           Punctuation
@@ -869,7 +869,7 @@
 '('           Punctuation
 'matches'     Text
 '.'           Operator
-'size'        Name.Function
+'size'        Name.Attribute
 ' '           Text.Whitespace
 '>'           Operator
 ' '           Text.Whitespace
@@ -902,7 +902,7 @@
 ' '           Text.Whitespace
 'best'        Text
 '.'           Operator
-'apply'       Name.Function
+'apply'       Name.Function.Call
 '('           Punctuation
 'call'        Text
 ')'           Punctuation
@@ -921,11 +921,11 @@
 '\n    '      Text.Whitespace
 's'           Text
 '.'           Operator
-'add'         Name.Function
+'add'         Name.Function.Call
 '('           Punctuation
 'matches'     Text
 '.'           Operator
-'isEmpty'     Name.Function
+'isEmpty'     Name.Attribute
 ' '           Text.Whitespace
 '?'           Text
 ' '           Text.Whitespace
@@ -942,14 +942,14 @@
 '\n    '      Text.Whitespace
 's'           Text
 '.'           Operator
-'add'         Name.Function
+'add'         Name.Function.Call
 '('           Punctuation
 'call'        Text
 '.'           Operator
-'name'        Name.Function
+'name'        Name.Attribute
 ')'           Punctuation
 '.'           Operator
-'add'         Name.Function
+'add'         Name.Function.Call
 '('           Punctuation
 '"'           Punctuation
 '('           Literal.String
@@ -958,13 +958,13 @@
 '\n    '      Text.Whitespace
 's'           Text
 '.'           Operator
-'add'         Name.Function
+'add'         Name.Function.Call
 '('           Punctuation
 'call'        Text
 '.'           Operator
-'args'        Name.Function
+'args'        Name.Attribute
 '.'           Operator
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Punctuation
 '"'           Punctuation
 ', '          Literal.String
@@ -972,11 +972,11 @@
 ')'           Punctuation
 ' '           Text.Whitespace
 '|'           Punctuation
-'Expr'        Name.Class
+'Expr'        Name.Class.Ref
 ' '           Text.Whitespace
 'arg'         Name.Variable
 '->'          Punctuation
-'Str'         Name.Class
+'Str'         Name.Class.Ref
 '|'           Punctuation
 ' '           Text.Whitespace
 '{'           Punctuation
@@ -985,14 +985,14 @@
 ' '           Text.Whitespace
 'arg'         Text
 '.'           Operator
-'toTypeStr'   Name.Function
+'toTypeStr'   Name.Attribute
 ' '           Text.Whitespace
 '}'           Punctuation
 ')'           Punctuation
 '\n    '      Text.Whitespace
 's'           Text
 '.'           Operator
-'add'         Name.Function
+'add'         Name.Function.Call
 '('           Punctuation
 '"'           Punctuation
 ')'           Literal.String
@@ -1005,12 +1005,12 @@
 '('           Punctuation
 's'           Text
 '.'           Operator
-'toStr'       Name.Function
+'toStr'       Name.Attribute
 ','           Text
 ' '           Text.Whitespace
 'call'        Text
 '.'           Operator
-'loc'         Name.Function
+'loc'         Name.Attribute
 ')'           Punctuation
 '\n  '        Text.Whitespace
 '}'           Punctuation
@@ -1025,17 +1025,17 @@
 '\n  '        Text.Whitespace
 'internal'    Keyword
 ' '           Text.Whitespace
-'CallMatch'   Name.Class
+'CallMatch'   Name.Class.Ref
 '?'           Punctuation
 ' '           Text.Whitespace
 'matchCall'   Name.Function
 '('           Punctuation
-'CallExpr'    Name.Class
+'CallExpr'    Name.Class.Ref
 ' '           Text.Whitespace
 'call'        Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'CMethod'     Name.Class
+'CMethod'     Name.Class.Ref
 ' '           Text.Whitespace
 'm'           Name.Variable
 ')'           Punctuation
@@ -1050,22 +1050,22 @@
 ' '           Text.Whitespace
 'call'        Text
 '.'           Operator
-'args'        Name.Function
+'args'        Name.Attribute
 '\n    '      Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
 'm'           Text
 '.'           Operator
-'params'      Name.Function
+'params'      Name.Attribute
 '.'           Operator
-'size'        Name.Function
+'size'        Name.Attribute
 ' '           Text.Whitespace
 '<'           Operator
 ' '           Text.Whitespace
 'args'        Text
 '.'           Operator
-'size'        Name.Function
+'size'        Name.Attribute
 ')'           Punctuation
 ' '           Text.Whitespace
 'return'      Keyword
@@ -1086,21 +1086,21 @@
 ' '           Text.Whitespace
 'args'        Text
 '.'           Operator
-'dup'         Name.Function
+'dup'         Name.Attribute
 '\n    '      Text.Whitespace
 'm'           Text
 '.'           Operator
-'params'      Name.Function
+'params'      Name.Attribute
 '.'           Operator
-'each'        Name.Function
+'each'        Name.Attribute
 ' '           Text.Whitespace
 '|'           Punctuation
-'CParam'      Name.Class
+'CParam'      Name.Class.Ref
 ' '           Text.Whitespace
 'p'           Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ' '           Text.Whitespace
 'i'           Name.Variable
 '|'           Punctuation
@@ -1116,7 +1116,7 @@
 ' '           Text.Whitespace
 'args'        Text
 '.'           Operator
-'size'        Name.Function
+'size'        Name.Attribute
 ')'           Punctuation
 '\n      '    Text.Whitespace
 '{'           Punctuation
@@ -1129,7 +1129,7 @@
 '!'           Operator
 'p'           Text
 '.'           Operator
-'hasDefault'  Name.Function
+'hasDefault'  Name.Attribute
 ')'           Punctuation
 ' '           Text.Whitespace
 'isErr'       Text
@@ -1163,7 +1163,7 @@
 ' '           Text.Whitespace
 'p'           Text
 '.'           Operator
-'paramType'   Name.Function
+'paramType'   Name.Attribute
 ')'           Punctuation
 ' '           Text.Whitespace
 '|'           Text
@@ -1203,7 +1203,7 @@
 ' '           Text.Whitespace
 'it'          Name.Builtin.Pseudo
 '.'           Operator
-'method'      Name.Function
+'method'      Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
@@ -1212,7 +1212,7 @@
 ' '           Text.Whitespace
 'it'          Name.Builtin.Pseudo
 '.'           Operator
-'args'        Name.Function
+'args'        Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
@@ -1238,12 +1238,12 @@
 ' '           Text.Whitespace
 'static'      Keyword
 ' '           Text.Whitespace
-'CallMatch'   Name.Class
+'CallMatch'   Name.Class.Ref
 '?'           Punctuation
 ' '           Text.Whitespace
 'resolveMostSpecific' Name.Function
 '('           Punctuation
-'CallMatch'   Name.Class
+'CallMatch'   Name.Class.Ref
 '['           Punctuation
 ']'           Punctuation
 ' '           Text.Whitespace
@@ -1252,7 +1252,7 @@
 '\n  '        Text.Whitespace
 '{'           Punctuation
 '\n    '      Text.Whitespace
-'CallMatch'   Name.Class
+'CallMatch'   Name.Class.Ref
 '?'           Punctuation
 ' '           Text.Whitespace
 'best'        Name.Variable
@@ -1276,7 +1276,7 @@
 '<'           Operator
 'matches'     Text
 '.'           Operator
-'size'        Name.Function
+'size'        Name.Attribute
 ';'           Text
 ' '           Text.Whitespace
 '++'          Operator
@@ -1361,16 +1361,16 @@
 ' '           Text.Whitespace
 'static'      Keyword
 ' '           Text.Whitespace
-'Bool'        Name.Class
+'Bool'        Name.Class.Ref
 ' '           Text.Whitespace
 'isMoreSpecific' Name.Function
 '('           Punctuation
-'CallMatch'   Name.Class
+'CallMatch'   Name.Class.Ref
 ' '           Text.Whitespace
 'a'           Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'CallMatch'   Name.Class
+'CallMatch'   Name.Class.Ref
 ' '           Text.Whitespace
 'b'           Name.Variable
 ')'           Punctuation
@@ -1381,23 +1381,23 @@
 ' '           Text.Whitespace
 'a'           Text
 '.'           Operator
-'method'      Name.Function
+'method'      Name.Attribute
 '.'           Operator
-'params'      Name.Function
+'params'      Name.Attribute
 '.'           Operator
-'all'         Name.Function
+'all'         Name.Attribute
 ' '           Text.Whitespace
 '|'           Punctuation
-'CParam'      Name.Class
+'CParam'      Name.Class.Ref
 ' '           Text.Whitespace
 'ap'          Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ' '           Text.Whitespace
 'i'           Name.Variable
 '->'          Punctuation
-'Bool'        Name.Class
+'Bool'        Name.Class.Ref
 '|'           Punctuation
 '\n    '      Text.Whitespace
 '{'           Punctuation
@@ -1408,9 +1408,9 @@
 ' '           Text.Whitespace
 'b'           Text
 '.'           Operator
-'method'      Name.Function
+'method'      Name.Attribute
 '.'           Operator
-'params'      Name.Function
+'params'      Name.Attribute
 '['           Operator
 'i'           Text
 ']'           Operator
@@ -1419,13 +1419,13 @@
 ' '           Text.Whitespace
 'ap'          Text
 '.'           Operator
-'paramType'   Name.Function
+'paramType'   Name.Attribute
 '.'           Operator
-'fits'        Name.Function
+'fits'        Name.Function.Call
 '('           Punctuation
 'bp'          Text
 '.'           Operator
-'paramType'   Name.Function
+'paramType'   Name.Attribute
 ')'           Punctuation
 '\n    '      Text.Whitespace
 '}'           Punctuation
@@ -1451,21 +1451,21 @@
 '\n  '        Text.Whitespace
 'override'    Keyword
 ' '           Text.Whitespace
-'Void'        Name.Class
+'Void'        Name.Class.Ref
 ' '           Text.Whitespace
 'checkOverride' Name.Function
 '('           Punctuation
-'TypeDef'     Name.Class
+'TypeDef'     Name.Class.Ref
 ' '           Text.Whitespace
 't'           Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'CSlot'       Name.Class
+'CSlot'       Name.Class.Ref
 ' '           Text.Whitespace
 'base'        Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'SlotDef'     Name.Class
+'SlotDef'     Name.Class.Ref
 ' '           Text.Whitespace
 'def'         Name.Variable
 ')'           Punctuation
@@ -1482,7 +1482,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'base'        Name.Class
+'base'        Name.Class.Ref
 ' '           Text.Whitespace
 'as'          Name.Variable
 ' '           Text.Whitespace
@@ -1494,7 +1494,7 @@
 'jslot'       Text
 '?'           Text
 '.'           Operator
-'next'        Name.Function
+'next'        Name.Attribute
 ' '           Text.Whitespace
 '!'           Operator
 '='           Operator
@@ -1515,7 +1515,7 @@
 ' '           Text.Whitespace
 'def'         Text
 '.'           Operator
-'loc'         Name.Function
+'loc'         Name.Attribute
 ')'           Punctuation
 '\n\n    '    Text.Whitespace
 '// route to method override checking' Comment.Single
@@ -1523,7 +1523,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'base'        Name.Class
+'base'        Name.Class.Ref
 ' '           Text.Whitespace
 'is'          Name.Variable
 ' '           Text.Whitespace
@@ -1531,7 +1531,7 @@
 ' '           Text.Whitespace
 '&&'          Operator
 ' '           Text.Whitespace
-'def'         Name.Class
+'def'         Name.Class.Ref
 ' '           Text.Whitespace
 'is'          Name.Variable
 ' '           Text.Whitespace
@@ -1559,21 +1559,21 @@
 '\n  '        Text.Whitespace
 'private'     Keyword
 ' '           Text.Whitespace
-'Void'        Name.Class
+'Void'        Name.Class.Ref
 ' '           Text.Whitespace
 'checkMethodOverride' Name.Function
 '('           Punctuation
-'TypeDef'     Name.Class
+'TypeDef'     Name.Class.Ref
 ' '           Text.Whitespace
 't'           Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'JavaMethod'  Name.Class
+'JavaMethod'  Name.Class.Ref
 ' '           Text.Whitespace
 'base'        Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'MethodDef'   Name.Class
+'MethodDef'   Name.Class.Ref
 ' '           Text.Whitespace
 'def'         Name.Variable
 ')'           Punctuation
@@ -1587,18 +1587,18 @@
 '('           Punctuation
 'base'        Text
 '.'           Operator
-'params'      Name.Function
+'params'      Name.Attribute
 '.'           Operator
-'size'        Name.Function
+'size'        Name.Attribute
 ' '           Text.Whitespace
 '!'           Operator
 '='           Operator
 ' '           Text.Whitespace
 'def'         Text
 '.'           Operator
-'params'      Name.Function
+'params'      Name.Attribute
 '.'           Operator
-'size'        Name.Function
+'size'        Name.Attribute
 ')'           Punctuation
 ' '           Text.Whitespace
 'return'      Keyword
@@ -1618,12 +1618,12 @@
 '('           Punctuation
 'base'        Text
 '.'           Operator
-'returnType'  Name.Function
+'returnType'  Name.Attribute
 ','           Text
 ' '           Text.Whitespace
 'def'         Text
 '.'           Operator
-'returnType'  Name.Function
+'returnType'  Name.Attribute
 ')'           Punctuation
 ')'           Punctuation
 '\n    '      Text.Whitespace
@@ -1631,19 +1631,19 @@
 '\n      '    Text.Whitespace
 'def'         Text
 '.'           Operator
-'ret'         Name.Function
+'ret'         Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
 'def'         Text
 '.'           Operator
-'inheritedRet' Name.Function
+'inheritedRet' Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
 'base'        Text
 '.'           Operator
-'returnType'  Name.Function
+'returnType'  Name.Attribute
 '\n    '      Text.Whitespace
 '}'           Punctuation
 '\n\n    '    Text.Whitespace
@@ -1667,17 +1667,17 @@
 '\n    '      Text.Whitespace
 'base'        Text
 '.'           Operator
-'params'      Name.Function
+'params'      Name.Attribute
 '.'           Operator
-'eachr'       Name.Function
+'eachr'       Name.Attribute
 ' '           Text.Whitespace
 '|'           Punctuation
-'CParam'      Name.Class
+'CParam'      Name.Class.Ref
 ' '           Text.Whitespace
 'bp'          Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ' '           Text.Whitespace
 'i'           Name.Variable
 '|'           Punctuation
@@ -1690,7 +1690,7 @@
 ' '           Text.Whitespace
 'def'         Text
 '.'           Operator
-'paramDefs'   Name.Function
+'paramDefs'   Name.Attribute
 '['           Operator
 'i'           Text
 ']'           Operator
@@ -1703,12 +1703,12 @@
 '('           Punctuation
 'bp'          Text
 '.'           Operator
-'paramType'   Name.Function
+'paramType'   Name.Attribute
 ','           Text
 ' '           Text.Whitespace
 'dp'          Text
 '.'           Operator
-'paramType'   Name.Function
+'paramType'   Name.Attribute
 ')'           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -1724,32 +1724,32 @@
 '('           Punctuation
 'def'         Text
 '.'           Operator
-'loc'         Name.Function
+'loc'         Name.Attribute
 ')'           Punctuation
 '\n      '    Text.Whitespace
 'local'       Text
 '.'           Operator
-'ctype'       Name.Function
+'ctype'       Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
 'dp'          Text
 '.'           Operator
-'paramType'   Name.Function
+'paramType'   Name.Attribute
 '\n      '    Text.Whitespace
 'local'       Text
 '.'           Operator
-'name'        Name.Function
+'name'        Name.Attribute
 '  '          Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
 'dp'          Text
 '.'           Operator
-'name'        Name.Function
+'name'        Name.Attribute
 '\n      '    Text.Whitespace
 'local'       Text
 '.'           Operator
-'init'        Name.Function
+'init'        Name.Attribute
 '  '          Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
@@ -1757,7 +1757,7 @@
 '('           Punctuation
 'def'         Text
 '.'           Operator
-'loc'         Name.Function
+'loc'         Name.Attribute
 ','           Text
 ' '           Text.Whitespace
 'null'        Keyword.Constant
@@ -1765,7 +1765,7 @@
 ' '           Text.Whitespace
 'dp'          Text
 '.'           Operator
-'name'        Name.Function
+'name'        Name.Attribute
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
@@ -1778,11 +1778,11 @@
 '\n      '    Text.Whitespace
 'def'         Text
 '.'           Operator
-'code'        Name.Function
+'code'        Name.Attribute
 '.'           Operator
-'stmts'       Name.Function
+'stmts'       Name.Attribute
 '.'           Operator
-'insert'      Name.Function
+'insert'      Name.Function.Call
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Text
@@ -1794,13 +1794,13 @@
 '\n      '    Text.Whitespace
 'dp'          Text
 '.'           Operator
-'name'        Name.Function
+'name'        Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
 'dp'          Text
 '.'           Operator
-'name'        Name.Function
+'name'        Name.Attribute
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
@@ -1812,13 +1812,13 @@
 '\n      '    Text.Whitespace
 'dp'          Text
 '.'           Operator
-'paramType'   Name.Function
+'paramType'   Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
 'bp'          Text
 '.'           Operator
-'paramType'   Name.Function
+'paramType'   Name.Attribute
 '\n    '      Text.Whitespace
 '}'           Punctuation
 '\n  '        Text.Whitespace
@@ -1842,16 +1842,16 @@
 ' '           Text.Whitespace
 'private'     Keyword
 ' '           Text.Whitespace
-'Bool'        Name.Class
+'Bool'        Name.Class.Ref
 ' '           Text.Whitespace
 'isOverrideInferredType' Name.Function
 '('           Punctuation
-'CType'       Name.Class
+'CType'       Name.Class.Ref
 ' '           Text.Whitespace
 'base'        Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'CType'       Name.Class
+'CType'       Name.Class.Ref
 ' '           Text.Whitespace
 'def'         Name.Variable
 ')'           Punctuation
@@ -1866,7 +1866,7 @@
 ' '           Text.Whitespace
 'base'        Text
 '.'           Operator
-'toNonNullable' Name.Function
+'toNonNullable' Name.Attribute
 ' '           Text.Whitespace
 'as'          Keyword
 ' '           Text.Whitespace
@@ -1892,14 +1892,14 @@
 '('           Punctuation
 'java'        Text
 '.'           Operator
-'isPrimitive' Name.Function
+'isPrimitive' Name.Attribute
 ')'           Punctuation
 ' '           Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
 'java'        Text
 '.'           Operator
-'inferredAs'  Name.Function
+'inferredAs'  Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 '='           Operator
@@ -1913,27 +1913,27 @@
 '('           Punctuation
 'java'        Text
 '.'           Operator
-'isArray'     Name.Function
+'isArray'     Name.Attribute
 ')'           Punctuation
 ' '           Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
 'java'        Text
 '.'           Operator
-'inferredAs'  Name.Function
+'inferredAs'  Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 '='           Operator
 ' '           Text.Whitespace
 'def'         Text
 '.'           Operator
-'toNonNullable' Name.Function
+'toNonNullable' Name.Attribute
 ' '           Text.Whitespace
 '&&'          Operator
 ' '           Text.Whitespace
 'def'         Text
 '.'           Operator
-'isNullable'  Name.Function
+'isNullable'  Name.Attribute
 '\n    '      Text.Whitespace
 '}'           Punctuation
 '\n    '      Text.Whitespace
@@ -1962,11 +1962,11 @@
 '\n  '        Text.Whitespace
 'override'    Keyword
 ' '           Text.Whitespace
-'Void'        Name.Class
+'Void'        Name.Class.Ref
 ' '           Text.Whitespace
 'checkType'   Name.Function
 '('           Punctuation
-'TypeDef'     Name.Class
+'TypeDef'     Name.Class.Ref
 ' '           Text.Whitespace
 'def'         Name.Variable
 ')'           Punctuation
@@ -1980,9 +1980,9 @@
 '('           Punctuation
 'def'         Text
 '.'           Operator
-'base'        Name.Function
+'base'        Name.Attribute
 '.'           Operator
-'deref'       Name.Function
+'deref'       Name.Attribute
 ' '           Text.Whitespace
 'is'          Keyword
 ' '           Text.Whitespace
@@ -1992,9 +1992,9 @@
 ' '           Text.Whitespace
 'def'         Text
 '.'           Operator
-'base'        Name.Function
+'base'        Name.Attribute
 '.'           Operator
-'deref'       Name.Function
+'deref'       Name.Attribute
 '-'           Operator
 '>'           Operator
 'isInteropArray' Text
@@ -2013,7 +2013,7 @@
 ' '           Text.Whitespace
 'def'         Text
 '.'           Operator
-'loc'         Name.Function
+'loc'         Name.Attribute
 ')'           Punctuation
 '\n      '    Text.Whitespace
 'return'      Keyword
@@ -2038,7 +2038,7 @@
 ' '           Text.Whitespace
 'def'         Text
 '.'           Operator
-'base'        Name.Function
+'base'        Name.Attribute
 '\n    '      Text.Whitespace
 'while'       Keyword
 ' '           Text.Whitespace
@@ -2055,7 +2055,7 @@
 '!'           Operator
 'javaBase'    Text
 '.'           Operator
-'isForeign'   Name.Function
+'isForeign'   Name.Attribute
 ')'           Punctuation
 ' '           Text.Whitespace
 'javaBase'    Text
@@ -2064,7 +2064,7 @@
 ' '           Text.Whitespace
 'javaBase'    Text
 '.'           Operator
-'base'        Name.Function
+'base'        Name.Attribute
 '\n    '      Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
@@ -2086,7 +2086,7 @@
 ' '           Text.Whitespace
 'def'         Text
 '.'           Operator
-'base'        Name.Function
+'base'        Name.Attribute
 ')'           Punctuation
 '\n    '      Text.Whitespace
 '{'           Punctuation
@@ -2101,7 +2101,7 @@
 ' '           Text.Whitespace
 'def'         Text
 '.'           Operator
-'loc'         Name.Function
+'loc'         Name.Attribute
 ')'           Punctuation
 '\n      '    Text.Whitespace
 'return'      Keyword
@@ -2118,19 +2118,19 @@
 ' '           Text.Whitespace
 'def'         Text
 '.'           Operator
-'ctorDefs'    Name.Function
+'ctorDefs'    Name.Attribute
 '\n    '      Text.Whitespace
 'ctors'       Text
 '.'           Operator
-'each'        Name.Function
+'each'        Name.Attribute
 ' '           Text.Whitespace
 '|'           Punctuation
-'MethodDef'   Name.Class
+'MethodDef'   Name.Class.Ref
 ' '           Text.Whitespace
 'a'           Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ' '           Text.Whitespace
 'i'           Name.Variable
 '|'           Punctuation
@@ -2139,15 +2139,15 @@
 '\n      '    Text.Whitespace
 'ctors'       Text
 '.'           Operator
-'each'        Name.Function
+'each'        Name.Attribute
 ' '           Text.Whitespace
 '|'           Punctuation
-'MethodDef'   Name.Class
+'MethodDef'   Name.Class.Ref
 ' '           Text.Whitespace
 'b'           Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ' '           Text.Whitespace
 'j'           Name.Variable
 '|'           Punctuation
@@ -2187,7 +2187,7 @@
 ' '           Text.Whitespace
 'a'           Text
 '.'           Operator
-'loc'         Name.Function
+'loc'         Name.Attribute
 ')'           Punctuation
 '\n      '    Text.Whitespace
 '}'           Punctuation
@@ -2204,16 +2204,16 @@
 '\n  '        Text.Whitespace
 'static'      Keyword
 ' '           Text.Whitespace
-'Bool'        Name.Class
+'Bool'        Name.Class.Ref
 ' '           Text.Whitespace
 'areParamsSame' Name.Function
 '('           Punctuation
-'CMethod'     Name.Class
+'CMethod'     Name.Class.Ref
 ' '           Text.Whitespace
 'a'           Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'CMethod'     Name.Class
+'CMethod'     Name.Class.Ref
 ' '           Text.Whitespace
 'b'           Name.Variable
 ')'           Punctuation
@@ -2225,18 +2225,18 @@
 '('           Punctuation
 'a'           Text
 '.'           Operator
-'params'      Name.Function
+'params'      Name.Attribute
 '.'           Operator
-'size'        Name.Function
+'size'        Name.Attribute
 ' '           Text.Whitespace
 '!'           Operator
 '='           Operator
 ' '           Text.Whitespace
 'b'           Text
 '.'           Operator
-'params'      Name.Function
+'params'      Name.Attribute
 '.'           Operator
-'size'        Name.Function
+'size'        Name.Attribute
 ')'           Punctuation
 ' '           Text.Whitespace
 'return'      Keyword
@@ -2255,9 +2255,9 @@
 '<'           Operator
 'a'           Text
 '.'           Operator
-'params'      Name.Function
+'params'      Name.Attribute
 '.'           Operator
-'size'        Name.Function
+'size'        Name.Attribute
 ';'           Text
 ' '           Text.Whitespace
 '++'          Operator
@@ -2271,24 +2271,24 @@
 '('           Punctuation
 'a'           Text
 '.'           Operator
-'params'      Name.Function
+'params'      Name.Attribute
 '['           Operator
 'i'           Text
 ']'           Operator
 '.'           Operator
-'paramType'   Name.Function
+'paramType'   Name.Attribute
 ' '           Text.Whitespace
 '!'           Operator
 '='           Operator
 ' '           Text.Whitespace
 'b'           Text
 '.'           Operator
-'params'      Name.Function
+'params'      Name.Attribute
 '['           Operator
 'i'           Text
 ']'           Operator
 '.'           Operator
-'paramType'   Name.Function
+'paramType'   Name.Attribute
 ')'           Punctuation
 '\n        '  Text.Whitespace
 'return'      Keyword
@@ -2320,16 +2320,16 @@
 '\n  '        Text.Whitespace
 '**'          Comment.Special
 '\n  '        Text.Whitespace
-'Bool'        Name.Class
+'Bool'        Name.Class.Ref
 ' '           Text.Whitespace
 'fits'        Name.Function
 '('           Punctuation
-'CType'       Name.Class
+'CType'       Name.Class.Ref
 ' '           Text.Whitespace
 'actual'      Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'CType'       Name.Class
+'CType'       Name.Class.Ref
 ' '           Text.Whitespace
 'expected'    Name.Variable
 ')'           Punctuation
@@ -2413,16 +2413,16 @@
 '\n  '        Text.Whitespace
 'override'    Keyword
 ' '           Text.Whitespace
-'Expr'        Name.Class
+'Expr'        Name.Class.Ref
 ' '           Text.Whitespace
 'coerce'      Name.Function
 '('           Punctuation
-'Expr'        Name.Class
+'Expr'        Name.Class.Ref
 ' '           Text.Whitespace
 'expr'        Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'CType'       Name.Class
+'CType'       Name.Class.Ref
 ' '           Text.Whitespace
 'expected'    Name.Variable
 ','           Punctuation
@@ -2445,7 +2445,7 @@
 ' '           Text.Whitespace
 'expr'        Text
 '.'           Operator
-'ctype'       Name.Function
+'ctype'       Name.Attribute
 '\n    '      Text.Whitespace
 'expected'    Text
 ' '           Text.Whitespace
@@ -2453,7 +2453,7 @@
 ' '           Text.Whitespace
 'expected'    Text
 '.'           Operator
-'deref'       Name.Function
+'deref'       Name.Attribute
 '\n    '      Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
@@ -2477,7 +2477,7 @@
 '('           Punctuation
 'expr'        Text
 '.'           Operator
-'id'          Name.Function
+'id'          Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 '='           Operator
@@ -2485,13 +2485,13 @@
 ' '           Text.Whitespace
 'ExprId'      Text
 '.'           Operator
-'nullLiteral' Name.Function
+'nullLiteral' Name.Attribute
 ' '           Text.Whitespace
 '&&'          Operator
 ' '           Text.Whitespace
 'expected'    Text
 '.'           Operator
-'isNullable'  Name.Function
+'isNullable'  Name.Attribute
 ')'           Punctuation
 '\n      '    Text.Whitespace
 'return'      Keyword
@@ -2505,7 +2505,7 @@
 '('           Punctuation
 'expected'    Text
 '.'           Operator
-'pod'         Name.Function
+'pod'         Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 '='           Operator
@@ -2533,7 +2533,7 @@
 '('           Punctuation
 'actual'      Text
 '.'           Operator
-'pod'         Name.Function
+'pod'         Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 '='           Operator
@@ -2561,7 +2561,7 @@
 '('           Punctuation
 'actual'      Text
 '.'           Operator
-'name'        Name.Function
+'name'        Name.Attribute
 '['           Operator
 '0'           Literal.Number.Integer
 ']'           Operator
@@ -2592,7 +2592,7 @@
 '('           Punctuation
 'expected'    Text
 '.'           Operator
-'name'        Name.Function
+'name'        Name.Attribute
 '['           Operator
 '0'           Literal.Number.Integer
 ']'           Operator
@@ -2621,7 +2621,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'actual'      Name.Class
+'actual'      Name.Class.Ref
 ' '           Text.Whitespace
 'is'          Name.Variable
 ' '           Text.Whitespace
@@ -2631,13 +2631,13 @@
 ' '           Text.Whitespace
 'expected'    Text
 '.'           Operator
-'isMixin'     Name.Function
+'isMixin'     Name.Attribute
 ' '           Text.Whitespace
 '&&'          Operator
 ' '           Text.Whitespace
 'expected'    Text
 '.'           Operator
-'toNonNullable' Name.Function
+'toNonNullable' Name.Attribute
 ' '           Text.Whitespace
 'is'          Keyword
 ' '           Text.Whitespace
@@ -2653,7 +2653,7 @@
 ' '           Text.Whitespace
 'expected'    Text
 '.'           Operator
-'toNonNullable' Name.Function
+'toNonNullable' Name.Attribute
 ','           Text
 ' '           Text.Whitespace
 'onErr'       Text
@@ -2668,19 +2668,19 @@
 '('           Punctuation
 'actual'      Text
 '.'           Operator
-'isBool'      Name.Function
+'isBool'      Name.Attribute
 '    '        Text.Whitespace
 '&&'          Operator
 ' '           Text.Whitespace
 'boolTypes'   Text
 '.'           Operator
-'contains'    Name.Function
+'contains'    Name.Function.Call
 '('           Punctuation
 'expected'    Text
 '.'           Operator
-'toNonNullable' Name.Function
+'toNonNullable' Name.Attribute
 '.'           Operator
-'signature'   Name.Function
+'signature'   Name.Attribute
 ')'           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -2696,19 +2696,19 @@
 '('           Punctuation
 'actual'      Text
 '.'           Operator
-'isInt'       Name.Function
+'isInt'       Name.Attribute
 '     '       Text.Whitespace
 '&&'          Operator
 ' '           Text.Whitespace
 'intTypes'    Text
 '.'           Operator
-'contains'    Name.Function
+'contains'    Name.Function.Call
 '('           Punctuation
 'expected'    Text
 '.'           Operator
-'toNonNullable' Name.Function
+'toNonNullable' Name.Attribute
 '.'           Operator
-'signature'   Name.Function
+'signature'   Name.Attribute
 ')'           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -2724,19 +2724,19 @@
 '('           Punctuation
 'actual'      Text
 '.'           Operator
-'isFloat'     Name.Function
+'isFloat'     Name.Attribute
 '   '         Text.Whitespace
 '&&'          Operator
 ' '           Text.Whitespace
 'floatTypes'  Text
 '.'           Operator
-'contains'    Name.Function
+'contains'    Name.Function.Call
 '('           Punctuation
 'expected'    Text
 '.'           Operator
-'toNonNullable' Name.Function
+'toNonNullable' Name.Attribute
 '.'           Operator
-'signature'   Name.Function
+'signature'   Name.Attribute
 ')'           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -2752,19 +2752,19 @@
 '('           Punctuation
 'actual'      Text
 '.'           Operator
-'isDecimal'   Name.Function
+'isDecimal'   Name.Attribute
 ' '           Text.Whitespace
 '&&'          Operator
 ' '           Text.Whitespace
 'decimalTypes' Text
 '.'           Operator
-'contains'    Name.Function
+'contains'    Name.Function.Call
 '('           Punctuation
 'expected'    Text
 '.'           Operator
-'toNonNullable' Name.Function
+'toNonNullable' Name.Attribute
 '.'           Operator
-'signature'   Name.Function
+'signature'   Name.Attribute
 ')'           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -2777,19 +2777,19 @@
 '('           Punctuation
 'actual'      Text
 '.'           Operator
-'isStr'       Name.Function
+'isStr'       Name.Attribute
 '     '       Text.Whitespace
 '&&'          Operator
 ' '           Text.Whitespace
 'strTypes'    Text
 '.'           Operator
-'contains'    Name.Function
+'contains'    Name.Function.Call
 '('           Punctuation
 'expected'    Text
 '.'           Operator
-'toNonNullable' Name.Function
+'toNonNullable' Name.Attribute
 '.'           Operator
-'signature'   Name.Function
+'signature'   Name.Attribute
 ')'           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -2803,7 +2803,7 @@
 ' '           Text.Whitespace
 'super'       Name.Builtin.Pseudo
 '.'           Operator
-'coerce'      Name.Function
+'coerce'      Name.Function.Call
 '('           Punctuation
 'expr'        Text
 ','           Text
@@ -2824,11 +2824,11 @@
 '\n  '        Text.Whitespace
 'private'     Keyword
 ' '           Text.Whitespace
-'Expr'        Name.Class
+'Expr'        Name.Class.Ref
 ' '           Text.Whitespace
 'box'         Name.Function
 '('           Punctuation
-'Expr'        Name.Class
+'Expr'        Name.Class.Ref
 ' '           Text.Whitespace
 'expr'        Name.Variable
 ')'           Punctuation
@@ -2840,25 +2840,25 @@
 '('           Punctuation
 'expr'        Text
 '.'           Operator
-'ctype'       Name.Function
+'ctype'       Name.Attribute
 '.'           Operator
-'isVal'       Name.Function
+'isVal'       Name.Attribute
 ')'           Punctuation
 '\n      '    Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
 'TypeCheckExpr' Text
 '.'           Operator
-'coerce'      Name.Function
+'coerce'      Name.Function.Call
 '('           Punctuation
 'expr'        Text
 ','           Text
 ' '           Text.Whitespace
 'expr'        Text
 '.'           Operator
-'ctype'       Name.Function
+'ctype'       Name.Attribute
 '.'           Operator
-'toNullable'  Name.Function
+'toNullable'  Name.Attribute
 ')'           Punctuation
 '\n    '      Text.Whitespace
 'else'        Keyword
@@ -2877,16 +2877,16 @@
 '\n  '        Text.Whitespace
 '**'          Comment.Special
 '\n  '        Text.Whitespace
-'Expr'        Name.Class
+'Expr'        Name.Class.Ref
 ' '           Text.Whitespace
 'coerceToPrimitive' Name.Function
 '('           Punctuation
-'Expr'        Name.Class
+'Expr'        Name.Class.Ref
 ' '           Text.Whitespace
 'expr'        Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'JavaType'    Name.Class
+'JavaType'    Name.Class.Ref
 ' '           Text.Whitespace
 'expected'    Name.Variable
 ','           Punctuation
@@ -2907,7 +2907,7 @@
 ' '           Text.Whitespace
 'expr'        Text
 '.'           Operator
-'ctype'       Name.Function
+'ctype'       Name.Attribute
 '\n\n    '    Text.Whitespace
 '// sys::Int (long) -> int, short, byte' Comment.Single
 '\n    '      Text.Whitespace
@@ -2916,20 +2916,20 @@
 '('           Punctuation
 'actual'      Text
 '.'           Operator
-'isInt'       Name.Function
+'isInt'       Name.Attribute
 ' '           Text.Whitespace
 '&&'          Operator
 ' '           Text.Whitespace
 'expected'    Text
 '.'           Operator
-'isPrimitiveIntLike' Name.Function
+'isPrimitiveIntLike' Name.Attribute
 ')'           Punctuation
 '\n      '    Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
 'TypeCheckExpr' Text
 '.'           Operator
-'coerce'      Name.Function
+'coerce'      Name.Function.Call
 '('           Punctuation
 'expr'        Text
 ','           Text
@@ -2944,20 +2944,20 @@
 '('           Punctuation
 'actual'      Text
 '.'           Operator
-'isFloat'     Name.Function
+'isFloat'     Name.Attribute
 ' '           Text.Whitespace
 '&&'          Operator
 ' '           Text.Whitespace
 'expected'    Text
 '.'           Operator
-'isPrimitiveFloat' Name.Function
+'isPrimitiveFloat' Name.Attribute
 ')'           Punctuation
 '\n      '    Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
 'TypeCheckExpr' Text
 '.'           Operator
-'coerce'      Name.Function
+'coerce'      Name.Function.Call
 '('           Punctuation
 'expr'        Text
 ','           Text
@@ -2983,16 +2983,16 @@
 '\n  '        Text.Whitespace
 '**'          Comment.Special
 '\n  '        Text.Whitespace
-'Expr'        Name.Class
+'Expr'        Name.Class.Ref
 ' '           Text.Whitespace
 'coerceFromPrimitive' Name.Function
 '('           Punctuation
-'Expr'        Name.Class
+'Expr'        Name.Class.Ref
 ' '           Text.Whitespace
 'expr'        Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'CType'       Name.Class
+'CType'       Name.Class.Ref
 ' '           Text.Whitespace
 'expected'    Name.Variable
 ','           Punctuation
@@ -3016,7 +3016,7 @@
 ')'           Punctuation
 'expr'        Text
 '.'           Operator
-'ctype'       Name.Function
+'ctype'       Name.Attribute
 '\n\n    '    Text.Whitespace
 '// int, short, byte -> sys::Int (long)' Comment.Single
 '\n    '      Text.Whitespace
@@ -3025,7 +3025,7 @@
 '('           Punctuation
 'actual'      Text
 '.'           Operator
-'isPrimitiveIntLike' Name.Function
+'isPrimitiveIntLike' Name.Attribute
 ')'           Punctuation
 '\n    '      Text.Whitespace
 '{'           Punctuation
@@ -3035,20 +3035,20 @@
 '('           Punctuation
 'expected'    Text
 '.'           Operator
-'isInt'       Name.Function
+'isInt'       Name.Attribute
 ' '           Text.Whitespace
 '||'          Operator
 ' '           Text.Whitespace
 'expected'    Text
 '.'           Operator
-'isObj'       Name.Function
+'isObj'       Name.Attribute
 ')'           Punctuation
 '\n        '  Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
 'TypeCheckExpr' Text
 '.'           Operator
-'coerce'      Name.Function
+'coerce'      Name.Function.Call
 '('           Punctuation
 'expr'        Text
 ','           Text
@@ -3065,7 +3065,7 @@
 '('           Punctuation
 'actual'      Text
 '.'           Operator
-'isPrimitiveFloat' Name.Function
+'isPrimitiveFloat' Name.Attribute
 ')'           Punctuation
 '\n    '      Text.Whitespace
 '{'           Punctuation
@@ -3075,20 +3075,20 @@
 '('           Punctuation
 'expected'    Text
 '.'           Operator
-'isFloat'     Name.Function
+'isFloat'     Name.Attribute
 ' '           Text.Whitespace
 '||'          Operator
 ' '           Text.Whitespace
 'expected'    Text
 '.'           Operator
-'isObj'       Name.Function
+'isObj'       Name.Attribute
 ')'           Punctuation
 '\n        '  Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
 'TypeCheckExpr' Text
 '.'           Operator
-'coerce'      Name.Function
+'coerce'      Name.Function.Call
 '('           Punctuation
 'expr'        Text
 ','           Text
@@ -3116,16 +3116,16 @@
 '\n  '        Text.Whitespace
 '**'          Comment.Special
 '\n  '        Text.Whitespace
-'Expr'        Name.Class
+'Expr'        Name.Class.Ref
 ' '           Text.Whitespace
 'coerceFromArray' Name.Function
 '('           Punctuation
-'Expr'        Name.Class
+'Expr'        Name.Class.Ref
 ' '           Text.Whitespace
 'expr'        Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'CType'       Name.Class
+'CType'       Name.Class.Ref
 ' '           Text.Whitespace
 'expected'    Name.Variable
 ','           Punctuation
@@ -3149,16 +3149,16 @@
 ')'           Punctuation
 'expr'        Text
 '.'           Operator
-'ctype'       Name.Function
+'ctype'       Name.Attribute
 '.'           Operator
-'toNonNullable' Name.Function
+'toNonNullable' Name.Attribute
 '\n\n    '    Text.Whitespace
 '// if expected is array type' Comment.Single
 '\n    '      Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'expected'    Name.Class
+'expected'    Name.Class.Ref
 ' '           Text.Whitespace
 'is'          Name.Variable
 ' '           Text.Whitespace
@@ -3173,7 +3173,7 @@
 'expected'    Text
 ')'           Punctuation
 '.'           Operator
-'isArray'     Name.Function
+'isArray'     Name.Attribute
 ')'           Punctuation
 '\n      '    Text.Whitespace
 'if'          Keyword
@@ -3181,9 +3181,9 @@
 '('           Punctuation
 'actual'      Text
 '.'           Operator
-'arrayOf'     Name.Function
+'arrayOf'     Name.Attribute
 '.'           Operator
-'fits'        Name.Function
+'fits'        Name.Function.Call
 '('           Punctuation
 '('           Punctuation
 '('           Punctuation
@@ -3192,7 +3192,7 @@
 'expected'    Text
 ')'           Punctuation
 '.'           Operator
-'arrayOf'     Name.Function
+'arrayOf'     Name.Attribute
 ')'           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -3207,7 +3207,7 @@
 '('           Punctuation
 'expected'    Text
 '.'           Operator
-'isObj'       Name.Function
+'isObj'       Name.Attribute
 ')'           Punctuation
 ' '           Text.Whitespace
 'return'      Keyword
@@ -3219,7 +3219,7 @@
 ' '           Text.Whitespace
 'actual'      Text
 '.'           Operator
-'inferredArrayOf' Name.Function
+'inferredArrayOf' Name.Attribute
 ')'           Punctuation
 '\n\n    '    Text.Whitespace
 '// if expected is list type' Comment.Single
@@ -3229,7 +3229,7 @@
 '('           Punctuation
 'expected'    Text
 '.'           Operator
-'toNonNullable' Name.Function
+'toNonNullable' Name.Attribute
 ' '           Text.Whitespace
 'is'          Keyword
 ' '           Text.Whitespace
@@ -3248,19 +3248,19 @@
 ')'           Punctuation
 'expected'    Text
 '.'           Operator
-'toNonNullable' Name.Function
+'toNonNullable' Name.Attribute
 ')'           Punctuation
 '.'           Operator
-'v'           Name.Function
+'v'           Name.Attribute
 '\n      '    Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
 'actual'      Text
 '.'           Operator
-'inferredArrayOf' Name.Function
+'inferredArrayOf' Name.Attribute
 '.'           Operator
-'fits'        Name.Function
+'fits'        Name.Function.Call
 '('           Punctuation
 'expectedOf'  Text
 ')'           Punctuation
@@ -3298,16 +3298,16 @@
 '\n  '        Text.Whitespace
 'private'     Keyword
 ' '           Text.Whitespace
-'Expr'        Name.Class
+'Expr'        Name.Class.Ref
 ' '           Text.Whitespace
 'arrayToList' Name.Function
 '('           Punctuation
-'Expr'        Name.Class
+'Expr'        Name.Class.Ref
 ' '           Text.Whitespace
 'expr'        Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'CType'       Name.Class
+'CType'       Name.Class.Ref
 ' '           Text.Whitespace
 'of'          Name.Variable
 ')'           Punctuation
@@ -3320,7 +3320,7 @@
 ' '           Text.Whitespace
 'expr'        Text
 '.'           Operator
-'loc'         Name.Function
+'loc'         Name.Attribute
 '\n    '      Text.Whitespace
 'ofExpr'      Name.Variable
 ' '           Text.Whitespace
@@ -3333,12 +3333,12 @@
 ' '           Text.Whitespace
 'ExprId'      Text
 '.'           Operator
-'typeLiteral' Name.Function
+'typeLiteral' Name.Attribute
 ','           Text
 ' '           Text.Whitespace
 'ns'          Text
 '.'           Operator
-'typeType'    Name.Function
+'typeType'    Name.Attribute
 ','           Text
 ' '           Text.Whitespace
 'of'          Text
@@ -3350,7 +3350,7 @@
 ' '           Text.Whitespace
 'CallExpr'    Text
 '.'           Operator
-'makeWithMethod' Name.Function
+'makeWithMethod' Name.Function.Call
 '('           Punctuation
 'loc'         Text
 ','           Text
@@ -3371,7 +3371,7 @@
 '\n    '      Text.Whitespace
 'call'        Text
 '.'           Operator
-'synthetic'   Name.Function
+'synthetic'   Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
@@ -3389,16 +3389,16 @@
 '\n  '        Text.Whitespace
 '**'          Comment.Special
 '\n  '        Text.Whitespace
-'Expr'        Name.Class
+'Expr'        Name.Class.Ref
 ' '           Text.Whitespace
 'coerceToArray' Name.Function
 '('           Punctuation
-'Expr'        Name.Class
+'Expr'        Name.Class.Ref
 ' '           Text.Whitespace
 'expr'        Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'CType'       Name.Class
+'CType'       Name.Class.Ref
 ' '           Text.Whitespace
 'expected'    Name.Variable
 ','           Punctuation
@@ -3419,7 +3419,7 @@
 ' '           Text.Whitespace
 'expr'        Text
 '.'           Operator
-'loc'         Name.Function
+'loc'         Name.Attribute
 '\n    '      Text.Whitespace
 'expectedOf'  Name.Variable
 ' '           Text.Whitespace
@@ -3431,10 +3431,10 @@
 ')'           Punctuation
 'expected'    Text
 '.'           Operator
-'toNonNullable' Name.Function
+'toNonNullable' Name.Attribute
 ')'           Punctuation
 '.'           Operator
-'inferredArrayOf' Name.Function
+'inferredArrayOf' Name.Attribute
 '\n    '      Text.Whitespace
 'actual'      Name.Variable
 ' '           Text.Whitespace
@@ -3442,7 +3442,7 @@
 ' '           Text.Whitespace
 'expr'        Text
 '.'           Operator
-'ctype'       Name.Function
+'ctype'       Name.Attribute
 '\n\n    '    Text.Whitespace
 '// if actual is list type' Comment.Single
 '\n    '      Text.Whitespace
@@ -3451,7 +3451,7 @@
 '('           Punctuation
 'actual'      Text
 '.'           Operator
-'toNonNullable' Name.Function
+'toNonNullable' Name.Attribute
 ' '           Text.Whitespace
 'is'          Keyword
 ' '           Text.Whitespace
@@ -3470,17 +3470,17 @@
 ')'           Punctuation
 'actual'      Text
 '.'           Operator
-'toNonNullable' Name.Function
+'toNonNullable' Name.Attribute
 ')'           Punctuation
 '.'           Operator
-'v'           Name.Function
+'v'           Name.Attribute
 '\n      '    Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
 'actualOf'    Text
 '.'           Operator
-'fits'        Name.Function
+'fits'        Name.Function.Call
 '('           Punctuation
 'expectedOf'  Text
 ')'           Punctuation
@@ -3496,7 +3496,7 @@
 ' '           Text.Whitespace
 'CallExpr'    Text
 '.'           Operator
-'makeWithMethod' Name.Function
+'makeWithMethod' Name.Function.Call
 '('           Punctuation
 'loc'         Text
 ','           Text
@@ -3506,7 +3506,7 @@
 ' '           Text.Whitespace
 'JavaType'    Text
 '.'           Operator
-'classLiteral' Name.Function
+'classLiteral' Name.Function.Call
 '('           Punctuation
 'this'        Name.Builtin.Pseudo
 ','           Text
@@ -3521,7 +3521,7 @@
 ' '           Text.Whitespace
 'CallExpr'    Text
 '.'           Operator
-'makeWithMethod' Name.Function
+'makeWithMethod' Name.Function.Call
 '('           Punctuation
 'loc'         Text
 ','           Text
@@ -3541,7 +3541,7 @@
 ' '           Text.Whitespace
 'TypeCheckExpr' Text
 '.'           Operator
-'coerce'      Name.Function
+'coerce'      Name.Function.Call
 '('           Punctuation
 'asArray'     Text
 ','           Text
@@ -3573,16 +3573,16 @@
 '\n  '        Text.Whitespace
 '**'          Comment.Special
 '\n  '        Text.Whitespace
-'Expr'        Name.Class
+'Expr'        Name.Class.Ref
 ' '           Text.Whitespace
 'coerceFuncToInterface' Name.Function
 '('           Punctuation
-'Expr'        Name.Class
+'Expr'        Name.Class.Ref
 ' '           Text.Whitespace
 'expr'        Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'JavaType'    Name.Class
+'JavaType'    Name.Class.Ref
 ' '           Text.Whitespace
 'expected'    Name.Variable
 ','           Punctuation
@@ -3605,7 +3605,7 @@
 ' '           Text.Whitespace
 'expr'        Text
 '.'           Operator
-'loc'         Name.Function
+'loc'         Name.Attribute
 '\n    '      Text.Whitespace
 'abstracts'   Name.Variable
 ' '           Text.Whitespace
@@ -3613,16 +3613,16 @@
 ' '           Text.Whitespace
 'expected'    Text
 '.'           Operator
-'methods'     Name.Function
+'methods'     Name.Attribute
 '.'           Operator
-'findAll'     Name.Function
+'findAll'     Name.Attribute
 ' '           Text.Whitespace
 '|'           Punctuation
-'CMethod'     Name.Class
+'CMethod'     Name.Class.Ref
 ' '           Text.Whitespace
 'm'           Name.Variable
 '->'          Punctuation
-'Bool'        Name.Class
+'Bool'        Name.Class.Ref
 '|'           Punctuation
 ' '           Text.Whitespace
 '{'           Punctuation
@@ -3631,7 +3631,7 @@
 ' '           Text.Whitespace
 'm'           Text
 '.'           Operator
-'isAbstract'  Name.Function
+'isAbstract'  Name.Attribute
 ' '           Text.Whitespace
 '}'           Punctuation
 '\n    '      Text.Whitespace
@@ -3640,7 +3640,7 @@
 '('           Punctuation
 'abstracts'   Text
 '.'           Operator
-'size'        Name.Function
+'size'        Name.Attribute
 ' '           Text.Whitespace
 '!'           Operator
 '='           Operator
@@ -3667,11 +3667,11 @@
 ' '           Text.Whitespace
 'abstracts'   Text
 '.'           Operator
-'first'       Name.Function
+'first'       Name.Attribute
 '\n\n    '    Text.Whitespace
 '// check if we have a match' Comment.Single
 '\n    '      Text.Whitespace
-'FuncType'    Name.Class
+'FuncType'    Name.Class.Ref
 ' '           Text.Whitespace
 'funcType'    Name.Variable
 ' '           Text.Whitespace
@@ -3682,7 +3682,7 @@
 ')'           Punctuation
 'expr'        Text
 '.'           Operator
-'ctype'       Name.Function
+'ctype'       Name.Attribute
 '\n    '      Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
@@ -3752,7 +3752,7 @@
 '('           Punctuation
 'expr'        Text
 '.'           Operator
-'loc'         Name.Function
+'loc'         Name.Attribute
 ','           Text
 ' '           Text.Whitespace
 'funcType'    Text
@@ -3783,7 +3783,7 @@
 ' '           Text.Whitespace
 'CallExpr'    Text
 '.'           Operator
-'makeWithMethod' Name.Function
+'makeWithMethod' Name.Function.Call
 '('           Punctuation
 'loc'         Text
 ','           Text
@@ -3801,7 +3801,7 @@
 '\n    '      Text.Whitespace
 'call'        Text
 '.'           Operator
-'synthetic'   Name.Function
+'synthetic'   Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
@@ -3821,16 +3821,16 @@
 '\n  '        Text.Whitespace
 '**'          Comment.Special
 '\n  '        Text.Whitespace
-'Bool'        Name.Class
+'Bool'        Name.Class.Ref
 ' '           Text.Whitespace
 'isFuncToInterfaceMatch' Name.Function
 '('           Punctuation
-'FuncType'    Name.Class
+'FuncType'    Name.Class.Ref
 ' '           Text.Whitespace
 'funcType'    Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'CMethod'     Name.Class
+'CMethod'     Name.Class.Ref
 ' '           Text.Whitespace
 'method'      Name.Variable
 ')'           Punctuation
@@ -3844,9 +3844,9 @@
 '('           Punctuation
 'method'      Text
 '.'           Operator
-'params'      Name.Function
+'params'      Name.Attribute
 '.'           Operator
-'size'        Name.Function
+'size'        Name.Attribute
 ' '           Text.Whitespace
 '>'           Operator
 ' '           Text.Whitespace
@@ -3866,17 +3866,17 @@
 '('           Punctuation
 'funcType'    Text
 '.'           Operator
-'params'      Name.Function
+'params'      Name.Attribute
 '.'           Operator
-'size'        Name.Function
+'size'        Name.Attribute
 ' '           Text.Whitespace
 '>'           Operator
 ' '           Text.Whitespace
 'method'      Text
 '.'           Operator
-'params'      Name.Function
+'params'      Name.Attribute
 '.'           Operator
-'size'        Name.Function
+'size'        Name.Attribute
 ')'           Punctuation
 ' '           Text.Whitespace
 'return'      Keyword
@@ -3891,9 +3891,9 @@
 ' '           Text.Whitespace
 'method'      Text
 '.'           Operator
-'returnType'  Name.Function
+'returnType'  Name.Attribute
 '.'           Operator
-'isVoid'      Name.Function
+'isVoid'      Name.Attribute
 ' '           Text.Whitespace
 '||'          Operator
 ' '           Text.Whitespace
@@ -3901,12 +3901,12 @@
 '('           Punctuation
 'funcType'    Text
 '.'           Operator
-'ret'         Name.Function
+'ret'         Name.Attribute
 ','           Text
 ' '           Text.Whitespace
 'method'      Text
 '.'           Operator
-'returnType'  Name.Function
+'returnType'  Name.Attribute
 ')'           Punctuation
 '\n    '      Text.Whitespace
 'if'          Keyword
@@ -3928,21 +3928,21 @@
 ' '           Text.Whitespace
 'funcType'    Text
 '.'           Operator
-'params'      Name.Function
+'params'      Name.Attribute
 '.'           Operator
-'all'         Name.Function
+'all'         Name.Attribute
 ' '           Text.Whitespace
 '|'           Punctuation
-'CType'       Name.Class
+'CType'       Name.Class.Ref
 ' '           Text.Whitespace
 'f'           Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ' '           Text.Whitespace
 'i'           Name.Variable
 '->'          Punctuation
-'Bool'        Name.Class
+'Bool'        Name.Class.Ref
 '|'           Punctuation
 ' '           Text.Whitespace
 '{'           Punctuation
@@ -3956,12 +3956,12 @@
 ' '           Text.Whitespace
 'method'      Text
 '.'           Operator
-'params'      Name.Function
+'params'      Name.Attribute
 '['           Operator
 'i'           Text
 ']'           Operator
 '.'           Operator
-'paramType'   Name.Function
+'paramType'   Name.Attribute
 ')'           Punctuation
 ' '           Text.Whitespace
 '}'           Punctuation
@@ -3991,26 +3991,26 @@
 '\n  '        Text.Whitespace
 '**'          Comment.Special
 '\n  '        Text.Whitespace
-'CMethod'     Name.Class
+'CMethod'     Name.Class.Ref
 ' '           Text.Whitespace
 'generateFuncToInterfaceWrapper' Name.Function
 '('           Punctuation
-'Loc'         Name.Class
+'Loc'         Name.Class.Ref
 ' '           Text.Whitespace
 'loc'         Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'FuncType'    Name.Class
+'FuncType'    Name.Class.Ref
 ' '           Text.Whitespace
 'funcType'    Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'CType'       Name.Class
+'CType'       Name.Class.Ref
 ' '           Text.Whitespace
 'expected'    Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'CMethod'     Name.Class
+'CMethod'     Name.Class.Ref
 ' '           Text.Whitespace
 'method'      Name.Variable
 ')'           Punctuation
@@ -4051,7 +4051,7 @@
 ' '           Text.Whitespace
 'funcWrappers' Text
 '.'           Operator
-'size'        Name.Function
+'size'        Name.Attribute
 '\n    '      Text.Whitespace
 'cls'         Name.Variable
 ' '           Text.Whitespace
@@ -4067,12 +4067,12 @@
 ' '           Text.Whitespace
 'compiler'    Text
 '.'           Operator
-'types'       Name.Function
+'types'       Name.Attribute
 '['           Operator
 '0'           Literal.Number.Integer
 ']'           Operator
 '.'           Operator
-'unit'        Name.Function
+'unit'        Name.Attribute
 ','           Text
 ' '           Text.Whitespace
 'name'        Text
@@ -4080,28 +4080,28 @@
 ' '           Text.Whitespace
 'FConst'      Text
 '.'           Operator
-'Internal'    Name.Function
+'Internal'    Name.Attribute
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
 'FConst'      Text
 '.'           Operator
-'Synthetic'   Name.Function
+'Synthetic'   Name.Attribute
 ')'           Punctuation
 '\n    '      Text.Whitespace
 'cls'         Text
 '.'           Operator
-'base'        Name.Function
+'base'        Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
 'ns'          Text
 '.'           Operator
-'objType'     Name.Function
+'objType'     Name.Attribute
 '\n    '      Text.Whitespace
 'cls'         Text
 '.'           Operator
-'mixins'      Name.Function
+'mixins'      Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
@@ -4135,7 +4135,7 @@
 'field'       Text
 ')'           Punctuation
 '.'           Operator
-'name'        Name.Function
+'name'        Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
@@ -4150,29 +4150,29 @@
 'field'       Text
 ')'           Punctuation
 '.'           Operator
-'flags'       Name.Function
+'flags'       Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
 'FConst'      Text
 '.'           Operator
-'Private'     Name.Function
+'Private'     Name.Attribute
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
 'FConst'      Text
 '.'           Operator
-'Storage'     Name.Function
+'Storage'     Name.Attribute
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
 'FConst'      Text
 '.'           Operator
-'Synthetic'   Name.Function
+'Synthetic'   Name.Attribute
 '\n    '      Text.Whitespace
 'field'       Text
 '.'           Operator
-'fieldType'   Name.Function
+'fieldType'   Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
@@ -4180,7 +4180,7 @@
 '\n    '      Text.Whitespace
 'cls'         Text
 '.'           Operator
-'addSlot'     Name.Function
+'addSlot'     Name.Function.Call
 '('           Punctuation
 'field'       Text
 ')'           Punctuation
@@ -4206,34 +4206,34 @@
 ' '           Text.Whitespace
 'FConst'      Text
 '.'           Operator
-'Internal'    Name.Function
+'Internal'    Name.Attribute
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
 'FConst'      Text
 '.'           Operator
-'Ctor'        Name.Function
+'Ctor'        Name.Attribute
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
 'FConst'      Text
 '.'           Operator
-'Synthetic'   Name.Function
+'Synthetic'   Name.Attribute
 ')'           Punctuation
 '\n    '      Text.Whitespace
 'ctor'        Text
 '.'           Operator
-'ret'         Name.Function
+'ret'         Name.Attribute
 '  '          Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
 'ns'          Text
 '.'           Operator
-'voidType'    Name.Function
+'voidType'    Name.Attribute
 '\n    '      Text.Whitespace
 'ctor'        Text
 '.'           Operator
-'paramDefs'   Name.Function
+'paramDefs'   Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
@@ -4254,28 +4254,28 @@
 '\n    '      Text.Whitespace
 'ctor'        Text
 '.'           Operator
-'code'        Name.Function
+'code'        Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
 'Block'       Text
 '.'           Operator
-'make'        Name.Function
+'make'        Name.Function.Call
 '('           Punctuation
 'loc'         Text
 ')'           Punctuation
 '\n    '      Text.Whitespace
 'ctor'        Text
 '.'           Operator
-'code'        Name.Function
+'code'        Name.Attribute
 '.'           Operator
-'stmts'       Name.Function
+'stmts'       Name.Attribute
 '.'           Operator
-'add'         Name.Function
+'add'         Name.Function.Call
 '('           Punctuation
 'BinaryExpr'  Text
 '.'           Operator
-'makeAssign'  Name.Function
+'makeAssign'  Name.Function.Call
 '('           Punctuation
 '\n      '    Text.Whitespace
 'FieldExpr'   Text
@@ -4307,20 +4307,20 @@
 ')'           Punctuation
 ')'           Punctuation
 '.'           Operator
-'toStmt'      Name.Function
+'toStmt'      Name.Attribute
 ')'           Punctuation
 '\n    '      Text.Whitespace
 'ctor'        Text
 '.'           Operator
-'code'        Name.Function
+'code'        Name.Attribute
 '.'           Operator
-'stmts'       Name.Function
+'stmts'       Name.Attribute
 '.'           Operator
-'add'         Name.Function
+'add'         Name.Function.Call
 '('           Punctuation
 'ReturnStmt'  Text
 '.'           Operator
-'make'        Name.Function
+'make'        Name.Function.Call
 '('           Punctuation
 'loc'         Text
 ')'           Punctuation
@@ -4328,7 +4328,7 @@
 '\n    '      Text.Whitespace
 'cls'         Text
 '.'           Operator
-'addSlot'     Name.Function
+'addSlot'     Name.Function.Call
 '('           Punctuation
 'ctor'        Text
 ')'           Punctuation
@@ -4349,54 +4349,54 @@
 ' '           Text.Whitespace
 'method'      Text
 '.'           Operator
-'name'        Name.Function
+'name'        Name.Attribute
 ','           Text
 ' '           Text.Whitespace
 'FConst'      Text
 '.'           Operator
-'Public'      Name.Function
+'Public'      Name.Attribute
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
 'FConst'      Text
 '.'           Operator
-'Override'    Name.Function
+'Override'    Name.Attribute
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
 'FConst'      Text
 '.'           Operator
-'Synthetic'   Name.Function
+'Synthetic'   Name.Attribute
 ')'           Punctuation
 '\n    '      Text.Whitespace
 'over'        Text
 '.'           Operator
-'ret'         Name.Function
+'ret'         Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
 'method'      Text
 '.'           Operator
-'returnType'  Name.Function
+'returnType'  Name.Attribute
 '\n    '      Text.Whitespace
 'over'        Text
 '.'           Operator
-'paramDefs'   Name.Function
+'paramDefs'   Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'ParamDef'    Name.Class
+'ParamDef'    Name.Class.Ref
 '[,]'         Literal
 '\n    '      Text.Whitespace
 'over'        Text
 '.'           Operator
-'code'        Name.Function
+'code'        Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
 'Block'       Text
 '.'           Operator
-'make'        Name.Function
+'make'        Name.Function.Call
 '('           Punctuation
 'loc'         Text
 ')'           Punctuation
@@ -4415,7 +4415,7 @@
 ' '           Text.Whitespace
 'CallExpr'    Text
 '.'           Operator
-'makeWithMethod' Name.Function
+'makeWithMethod' Name.Function.Call
 '('           Punctuation
 'loc'         Text
 ','           Text
@@ -4437,7 +4437,7 @@
 ' '           Text.Whitespace
 'funcType'    Text
 '.'           Operator
-'method'      Name.Function
+'method'      Name.Function.Call
 '('           Punctuation
 'callArity'   Text
 ')'           Punctuation
@@ -4445,17 +4445,17 @@
 '\n    '      Text.Whitespace
 'method'      Text
 '.'           Operator
-'params'      Name.Function
+'params'      Name.Attribute
 '.'           Operator
-'each'        Name.Function
+'each'        Name.Attribute
 ' '           Text.Whitespace
 '|'           Punctuation
-'CParam'      Name.Class
+'CParam'      Name.Class.Ref
 ' '           Text.Whitespace
 'param'       Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'Int'         Name.Class
+'Int'         Name.Class.Ref
 ' '           Text.Whitespace
 'i'           Name.Variable
 '|'           Punctuation
@@ -4473,9 +4473,9 @@
 '\n      '    Text.Whitespace
 'over'        Text
 '.'           Operator
-'params'      Name.Function
+'params'      Name.Attribute
 '.'           Operator
-'add'         Name.Function
+'add'         Name.Function.Call
 '('           Punctuation
 'ParamDef'    Text
 '('           Punctuation
@@ -4484,7 +4484,7 @@
 ' '           Text.Whitespace
 'param'       Text
 '.'           Operator
-'paramType'   Name.Function
+'paramType'   Name.Attribute
 ','           Text
 ' '           Text.Whitespace
 'paramName'   Text
@@ -4500,16 +4500,16 @@
 ' '           Text.Whitespace
 'funcType'    Text
 '.'           Operator
-'params'      Name.Function
+'params'      Name.Attribute
 '.'           Operator
-'size'        Name.Function
+'size'        Name.Attribute
 ')'           Punctuation
 '\n        '  Text.Whitespace
 'call'        Text
 '.'           Operator
-'args'        Name.Function
+'args'        Name.Attribute
 '.'           Operator
-'add'         Name.Function
+'add'         Name.Function.Call
 '('           Punctuation
 'UnknownVarExpr' Text
 '('           Punctuation
@@ -4530,25 +4530,25 @@
 '('           Punctuation
 'method'      Text
 '.'           Operator
-'returnType'  Name.Function
+'returnType'  Name.Attribute
 '.'           Operator
-'isVoid'      Name.Function
+'isVoid'      Name.Attribute
 ')'           Punctuation
 '\n      '    Text.Whitespace
 'over'        Text
 '.'           Operator
-'code'        Name.Function
+'code'        Name.Attribute
 '.'           Operator
-'stmts'       Name.Function
+'stmts'       Name.Attribute
 '.'           Operator
-'add'         Name.Function
+'add'         Name.Function.Call
 '('           Punctuation
 'call'        Text
 '.'           Operator
-'toStmt'      Name.Function
+'toStmt'      Name.Attribute
 ')'           Punctuation
 '.'           Operator
-'add'         Name.Function
+'add'         Name.Function.Call
 '('           Punctuation
 'ReturnStmt'  Text
 '('           Punctuation
@@ -4560,11 +4560,11 @@
 '\n      '    Text.Whitespace
 'over'        Text
 '.'           Operator
-'code'        Name.Function
+'code'        Name.Attribute
 '.'           Operator
-'stmts'       Name.Function
+'stmts'       Name.Attribute
 '.'           Operator
-'add'         Name.Function
+'add'         Name.Function.Call
 '('           Punctuation
 'ReturnStmt'  Text
 '('           Punctuation
@@ -4577,7 +4577,7 @@
 '\n    '      Text.Whitespace
 'cls'         Text
 '.'           Operator
-'addSlot'     Name.Function
+'addSlot'     Name.Function.Call
 '('           Punctuation
 'over'        Text
 ')'           Punctuation
@@ -4607,7 +4607,7 @@
 '\n  '        Text.Whitespace
 'once'        Keyword
 ' '           Text.Whitespace
-'CMethod'     Name.Class
+'CMethod'     Name.Class.Ref
 ' '           Text.Whitespace
 'listMakeFromArray' Name.Function
 '('           Punctuation
@@ -4622,9 +4622,9 @@
 '\n      '    Text.Whitespace
 'this'        Name.Builtin.Pseudo
 '.'           Operator
-'ns'          Name.Function
+'ns'          Name.Attribute
 '.'           Operator
-'listType'    Name.Function
+'listType'    Name.Attribute
 ','           Text
 '\n      '    Text.Whitespace
 '"'           Punctuation
@@ -4634,22 +4634,22 @@
 '\n      '    Text.Whitespace
 'FConst'      Text
 '.'           Operator
-'Public'      Name.Function
+'Public'      Name.Attribute
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
 'FConst'      Text
 '.'           Operator
-'Static'      Name.Function
+'Static'      Name.Attribute
 ','           Text
 '\n      '    Text.Whitespace
 'this'        Name.Builtin.Pseudo
 '.'           Operator
-'ns'          Name.Function
+'ns'          Name.Attribute
 '.'           Operator
-'listType'    Name.Function
+'listType'    Name.Attribute
 '.'           Operator
-'toNullable'  Name.Function
+'toNullable'  Name.Attribute
 ','           Text
 '\n      '    Text.Whitespace
 '['           Operator
@@ -4663,9 +4663,9 @@
 ' '           Text.Whitespace
 'this'        Name.Builtin.Pseudo
 '.'           Operator
-'ns'          Name.Function
+'ns'          Name.Attribute
 '.'           Operator
-'typeType'    Name.Function
+'typeType'    Name.Attribute
 ')'           Punctuation
 ','           Text
 '\n        '  Text.Whitespace
@@ -4692,7 +4692,7 @@
 '\n  '        Text.Whitespace
 'once'        Keyword
 ' '           Text.Whitespace
-'CMethod'     Name.Class
+'CMethod'     Name.Class.Ref
 ' '           Text.Whitespace
 'listAsArray' Name.Function
 '('           Punctuation
@@ -4707,9 +4707,9 @@
 '\n      '    Text.Whitespace
 'this'        Name.Builtin.Pseudo
 '.'           Operator
-'ns'          Name.Function
+'ns'          Name.Attribute
 '.'           Operator
-'listType'    Name.Function
+'listType'    Name.Attribute
 ','           Text
 '\n      '    Text.Whitespace
 '"'           Punctuation
@@ -4719,7 +4719,7 @@
 '\n      '    Text.Whitespace
 'FConst'      Text
 '.'           Operator
-'Public'      Name.Function
+'Public'      Name.Attribute
 ','           Text
 '\n      '    Text.Whitespace
 'objectArrayType' Text
@@ -4748,7 +4748,7 @@
 '\n  '        Text.Whitespace
 'once'        Keyword
 ' '           Text.Whitespace
-'JavaType'    Name.Class
+'JavaType'    Name.Class.Ref
 ' '           Text.Whitespace
 'classType'   Name.Function
 '('           Punctuation
@@ -4760,7 +4760,7 @@
 ' '           Text.Whitespace
 'ns'          Text
 '.'           Operator
-'resolveType' Name.Function
+'resolveType' Name.Function.Call
 '('           Punctuation
 '"'           Punctuation
 '[java]java.lang::Class' Literal.String
@@ -4777,7 +4777,7 @@
 '\n  '        Text.Whitespace
 'once'        Keyword
 ' '           Text.Whitespace
-'JavaType'    Name.Class
+'JavaType'    Name.Class.Ref
 ' '           Text.Whitespace
 'objectArrayType' Name.Function
 '('           Punctuation
@@ -4789,7 +4789,7 @@
 ' '           Text.Whitespace
 'ns'          Text
 '.'           Operator
-'resolveType' Name.Function
+'resolveType' Name.Function.Call
 '('           Punctuation
 '"'           Punctuation
 '[java]java.lang::[Object' Literal.String
@@ -4811,7 +4811,7 @@
 ' '           Text.Whitespace
 'static'      Keyword
 ' '           Text.Whitespace
-'Str'         Name.Class
+'Str'         Name.Class.Ref
 '['           Punctuation
 ']'           Punctuation
 ' '           Text.Whitespace
@@ -4838,7 +4838,7 @@
 ' '           Text.Whitespace
 'static'      Keyword
 ' '           Text.Whitespace
-'Str'         Name.Class
+'Str'         Name.Class.Ref
 '['           Punctuation
 ']'           Punctuation
 ' '           Text.Whitespace
@@ -4870,7 +4870,7 @@
 ' '           Text.Whitespace
 'static'      Keyword
 ' '           Text.Whitespace
-'Str'         Name.Class
+'Str'         Name.Class.Ref
 '['           Punctuation
 ']'           Punctuation
 ' '           Text.Whitespace
@@ -4902,7 +4902,7 @@
 ' '           Text.Whitespace
 'static'      Keyword
 ' '           Text.Whitespace
-'Str'         Name.Class
+'Str'         Name.Class.Ref
 '['           Punctuation
 ']'           Punctuation
 ' '           Text.Whitespace
@@ -4934,7 +4934,7 @@
 ' '           Text.Whitespace
 'static'      Keyword
 ' '           Text.Whitespace
-'Str'         Name.Class
+'Str'         Name.Class.Ref
 '['           Punctuation
 ']'           Punctuation
 ' '           Text.Whitespace
@@ -4962,7 +4962,7 @@
 '\n  '        Text.Whitespace
 ']'           Operator
 '\n\n  '      Text.Whitespace
-'JavaPrimitives' Name.Class
+'JavaPrimitives' Name.Class.Ref
 ' '           Text.Whitespace
 'primitives'  Name.Variable
 ' '           Text.Whitespace
@@ -4973,23 +4973,23 @@
 'this'        Name.Builtin.Pseudo
 ')'           Punctuation
 '\n  '        Text.Whitespace
-'ClassPath'   Name.Class
+'ClassPath'   Name.Class.Ref
 ' '           Text.Whitespace
 'cp'          Name.Variable
 '\n\n  '      Text.Whitespace
 'private'     Keyword
 ' '           Text.Whitespace
-'Str'         Name.Class
+'Str'         Name.Class.Ref
 ':'           Punctuation
-'CMethod'     Name.Class
+'CMethod'     Name.Class.Ref
 ' '           Text.Whitespace
 'funcWrappers' Name.Variable
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'Str'         Name.Class
+'Str'         Name.Class.Ref
 ':'           Punctuation
-'CMethod'     Name.Class
+'CMethod'     Name.Class.Ref
 '[:]'         Literal
 '  '          Text.Whitespace
 '// funcType+method:ctor' Comment.Single
@@ -5016,11 +5016,11 @@
 
 '{'           Punctuation
 '\n  '        Text.Whitespace
-'CallExpr'    Name.Class
+'CallExpr'    Name.Class.Ref
 ' '           Text.Whitespace
 'apply'       Name.Function
 '('           Punctuation
-'CallExpr'    Name.Class
+'CallExpr'    Name.Class.Ref
 ' '           Text.Whitespace
 'call'        Name.Variable
 ')'           Punctuation
@@ -5029,7 +5029,7 @@
 '\n    '      Text.Whitespace
 'call'        Text
 '.'           Operator
-'args'        Name.Function
+'args'        Name.Attribute
 '   '         Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
@@ -5037,7 +5037,7 @@
 '\n    '      Text.Whitespace
 'call'        Text
 '.'           Operator
-'method'      Name.Function
+'method'      Name.Attribute
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
@@ -5045,25 +5045,25 @@
 '\n    '      Text.Whitespace
 'call'        Text
 '.'           Operator
-'ctype'       Name.Function
+'ctype'       Name.Attribute
 '  '          Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
 'method'      Text
 '.'           Operator
-'isCtor'      Name.Function
+'isCtor'      Name.Attribute
 ' '           Text.Whitespace
 '?'           Text
 ' '           Text.Whitespace
 'method'      Text
 '.'           Operator
-'parent'      Name.Function
+'parent'      Name.Attribute
 ' '           Text.Whitespace
 ':'           Text
 ' '           Text.Whitespace
 'method'      Text
 '.'           Operator
-'returnType'  Name.Function
+'returnType'  Name.Attribute
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
@@ -5073,7 +5073,7 @@
 '\n\n  '      Text.Whitespace
 'override'    Keyword
 ' '           Text.Whitespace
-'Str'         Name.Class
+'Str'         Name.Class.Ref
 ' '           Text.Whitespace
 'toStr'       Name.Function
 '('           Punctuation
@@ -5085,18 +5085,18 @@
 ' '           Text.Whitespace
 'method'      Text
 '.'           Operator
-'signature'   Name.Function
+'signature'   Name.Attribute
 ' '           Text.Whitespace
 '}'           Punctuation
 '\n\n  '      Text.Whitespace
-'CMethod'     Name.Class
+'CMethod'     Name.Class.Ref
 '?'           Punctuation
 ' '           Text.Whitespace
 'method'      Name.Variable
 '    '        Text.Whitespace
 '// matched method' Comment.Single
 '\n  '        Text.Whitespace
-'Expr'        Name.Class
+'Expr'        Name.Class.Ref
 '['           Punctuation
 ']'           Punctuation
 '?'           Punctuation

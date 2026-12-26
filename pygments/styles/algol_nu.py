@@ -52,8 +52,11 @@ class Algol_NuStyle(Style):
         Name.Builtin:              "bold italic",
         Name.Builtin.Pseudo:       "bold italic",
         Name.Namespace:            "bold italic #666",
+        Name.Namespace.Ref:        "nobold noitalic",
         Name.Class:                "bold italic #666",
+        Name.Class.Ref:            "nobold noitalic",
         Name.Function:             "bold italic #666",
+        Name.Function.Call:        "nobold noitalic",
         Name.Variable:             "bold italic #666",
         Name.Constant:             "bold italic #666",
 

@@ -490,13 +490,13 @@
 '.'           Punctuation
 'owner'       Name.Variable
 '.'           Punctuation
-'hash'        Name.Function
+'hash'        Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
-'now'         Name.Function
+'now'         Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -531,7 +531,7 @@
 '\n    '      Text.Whitespace
 '}'           Punctuation
 '\n\n    '    Text.Whitespace
-'receive'     Name.Function
+'receive'     Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'Hello'       Literal.String.Double
@@ -542,9 +542,9 @@
 '\n        '  Text.Whitespace
 'self'        Keyword
 '.'           Punctuation
-'reply'       Name.Function
+'reply'       Name.Function.Call
 '('           Punctuation
-'SampleStruct' Name.Class
+'SampleStruct' Name.Class.Ref
 '{'           Punctuation
 '\n            ' Text.Whitespace
 'value1'      Name.Property
@@ -577,7 +577,7 @@
 ''            Punctuation
 '}'           Punctuation
 '.'           Punctuation
-'asCell'      Name.Function
+'asCell'      Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation

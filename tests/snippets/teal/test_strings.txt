@@ -2,7 +2,7 @@
 a "abc\x123\n\"de//f"
 
 ---tokens---
-'a'           Name.Function
+'a'           Name.Builtin
 ' '           Text.Whitespace
 '"'           Literal.String
 'abc'         Literal.String

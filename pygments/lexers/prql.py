@@ -235,7 +235,7 @@ class PrqlLexer(RegexLexer):
                 "tuple_every", "tuple_map", "tuple_zip", "_eq", "_is_null",
                 "from_text", "lower", "upper", "read_parquet", "read_csv"),
                 suffix=r'\b'),
-             Name.Function),
+             Name.Builtin),
         ],
 
         'comment': [

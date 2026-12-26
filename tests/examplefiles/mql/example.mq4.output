@@ -144,7 +144,7 @@
 '   '         Text.Whitespace
 'c_symbol'    Name
 '='           Operator
-'Symbol'      Name.Function
+'Symbol'      Keyword.Type
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -155,7 +155,7 @@
 '      '      Text.Whitespace
 'i_period'    Name
 '='           Operator
-'Period'      Name.Function
+'Period'      Keyword.Type
 '('           Punctuation
 ')'           Punctuation
 '*'           Operator
@@ -194,7 +194,7 @@
 '   '         Text.Whitespace
 'ExtHandle'   Name
 '='           Operator
-'FileOpenHistory' Name.Function
+'FileOpenHistory' Keyword.Type
 '('           Punctuation
 'c_symbol'    Name
 '+'           Operator
@@ -244,7 +244,7 @@
 '\n'          Text.Whitespace
 
 '   '         Text.Whitespace
-'ArrayInitialize' Name.Function
+'ArrayInitialize' Keyword.Type
 '('           Punctuation
 'i_unused'    Name
 ','           Punctuation
@@ -256,7 +256,7 @@
 '//--- write history file header\n' Comment.Single
 
 '   '         Text.Whitespace
-'FileWriteInteger' Name.Function
+'FileWriteInteger' Keyword.Type
 '('           Punctuation
 'ExtHandle'   Name
 ','           Punctuation
@@ -268,7 +268,7 @@
 '\n'          Text.Whitespace
 
 '   '         Text.Whitespace
-'FileWriteString' Name.Function
+'FileWriteString' Keyword.Type
 '('           Punctuation
 'ExtHandle'   Name
 ','           Punctuation
@@ -280,7 +280,7 @@
 '\n'          Text.Whitespace
 
 '   '         Text.Whitespace
-'FileWriteString' Name.Function
+'FileWriteString' Keyword.Type
 '('           Punctuation
 'ExtHandle'   Name
 ','           Punctuation
@@ -292,7 +292,7 @@
 '\n'          Text.Whitespace
 
 '   '         Text.Whitespace
-'FileWriteInteger' Name.Function
+'FileWriteInteger' Keyword.Type
 '('           Punctuation
 'ExtHandle'   Name
 ','           Punctuation
@@ -304,7 +304,7 @@
 '\n'          Text.Whitespace
 
 '   '         Text.Whitespace
-'FileWriteInteger' Name.Function
+'FileWriteInteger' Keyword.Type
 '('           Punctuation
 'ExtHandle'   Name
 ','           Punctuation
@@ -316,7 +316,7 @@
 '\n'          Text.Whitespace
 
 '   '         Text.Whitespace
-'FileWriteInteger' Name.Function
+'FileWriteInteger' Keyword.Type
 '('           Punctuation
 'ExtHandle'   Name
 ','           Punctuation
@@ -328,7 +328,7 @@
 '\n'          Text.Whitespace
 
 '   '         Text.Whitespace
-'FileWriteInteger' Name.Function
+'FileWriteInteger' Keyword.Type
 '('           Punctuation
 'ExtHandle'   Name
 ','           Punctuation
@@ -340,7 +340,7 @@
 '\n'          Text.Whitespace
 
 '   '         Text.Whitespace
-'FileWriteArray' Name.Function
+'FileWriteArray' Keyword.Type
 '('           Punctuation
 'ExtHandle'   Name
 ','           Punctuation
@@ -496,7 +496,7 @@
 '      '      Text.Whitespace
 'if'          Keyword
 '('           Punctuation
-'IsStopped'   Name.Function
+'IsStopped'   Keyword.Type
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -540,7 +540,7 @@
 '         '   Text.Whitespace
 'if'          Keyword
 '('           Punctuation
-'RefreshRates' Name.Function
+'RefreshRates' Keyword.Type
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -549,7 +549,7 @@
 '            ' Text.Whitespace
 'i'           Name
 '='           Operator
-'iBarShift'   Name.Function
+'iBarShift'   Keyword.Type
 '('           Punctuation
 'NULL'        Name.Constant
 ','           Punctuation
@@ -705,7 +705,7 @@
 '         '   Text.Whitespace
 'last_fpos'   Name
 '='           Operator
-'FileTell'    Name.Function
+'FileTell'    Keyword.Type
 '('           Punctuation
 'ExtHandle'   Name
 ')'           Punctuation
@@ -726,7 +726,7 @@
 '\n'          Text.Whitespace
 
 '         '   Text.Whitespace
-'FileWriteStruct' Name.Function
+'FileWriteStruct' Keyword.Type
 '('           Punctuation
 'ExtHandle'   Name
 ','           Punctuation
@@ -944,7 +944,7 @@
 '\n'          Text.Whitespace
 
 '   '         Text.Whitespace
-'FileFlush'   Name.Function
+'FileFlush'   Keyword.Type
 '('           Punctuation
 'ExtHandle'   Name
 ')'           Punctuation
@@ -952,7 +952,7 @@
 '\n'          Text.Whitespace
 
 '   '         Text.Whitespace
-'Print'       Name.Function
+'Print'       Keyword.Type
 '('           Punctuation
 'cnt'         Name
 ','           Punctuation
@@ -981,7 +981,7 @@
 'while'       Keyword
 '('           Punctuation
 '!'           Operator
-'IsStopped'   Name.Function
+'IsStopped'   Keyword.Type
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -1008,7 +1008,7 @@
 '      '      Text.Whitespace
 'if'          Keyword
 '('           Punctuation
-'RefreshRates' Name.Function
+'RefreshRates' Keyword.Type
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -1029,7 +1029,7 @@
 '\n'          Text.Whitespace
 
 '         '   Text.Whitespace
-'FileSeek'    Name.Function
+'FileSeek'    Keyword.Type
 '('           Punctuation
 'ExtHandle'   Name
 ','           Punctuation
@@ -1245,7 +1245,7 @@
 '//--- write previous bar remains\n' Comment.Single
 
 '            ' Text.Whitespace
-'FileWriteStruct' Name.Function
+'FileWriteStruct' Keyword.Type
 '('           Punctuation
 'ExtHandle'   Name
 ','           Punctuation
@@ -1257,7 +1257,7 @@
 '            ' Text.Whitespace
 'last_fpos'   Name
 '='           Operator
-'FileTell'    Name.Function
+'FileTell'    Keyword.Type
 '('           Punctuation
 'ExtHandle'   Name
 ')'           Punctuation
@@ -1368,7 +1368,7 @@
 '//----\n'    Comment.Single
 
 '         '   Text.Whitespace
-'FileWriteStruct' Name.Function
+'FileWriteStruct' Keyword.Type
 '('           Punctuation
 'ExtHandle'   Name
 ','           Punctuation
@@ -1378,7 +1378,7 @@
 '\n'          Text.Whitespace
 
 '         '   Text.Whitespace
-'FileFlush'   Name.Function
+'FileFlush'   Keyword.Type
 '('           Punctuation
 'ExtHandle'   Name
 ')'           Punctuation
@@ -1405,9 +1405,9 @@
 '            ' Text.Whitespace
 'hwnd'        Name
 '='           Operator
-'WindowHandle' Name.Function
+'WindowHandle' Keyword.Type
 '('           Punctuation
-'Symbol'      Name.Function
+'Symbol'      Keyword.Type
 '('           Punctuation
 ')'           Punctuation
 ','           Punctuation
@@ -1427,7 +1427,7 @@
 '\n'          Text.Whitespace
 
 '               ' Text.Whitespace
-'Print'       Name.Function
+'Print'       Keyword.Type
 '('           Punctuation
 '"'           Literal.String
 'Chart window detected' Literal.String
@@ -1497,7 +1497,7 @@
 '\n'          Text.Whitespace
 
 '      '      Text.Whitespace
-'Sleep'       Name.Function
+'Sleep'       Keyword.Type
 '('           Punctuation
 '50'          Literal.Number.Integer
 ')'           Punctuation
@@ -1555,7 +1555,7 @@
 '\n'          Text.Whitespace
 
 '      '      Text.Whitespace
-'FileClose'   Name.Function
+'FileClose'   Keyword.Type
 '('           Punctuation
 'ExtHandle'   Name
 ')'           Punctuation

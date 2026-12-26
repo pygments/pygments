@@ -1243,7 +1243,7 @@ e f g a|b c' d' e'|f' g' a' b'|]
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'cout'        Name
@@ -1306,7 +1306,7 @@ e f g a|b c' d' e'|f' g' a' b'|]
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'cout'        Name

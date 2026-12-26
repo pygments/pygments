@@ -39,6 +39,10 @@ class AmbientTalkLexer(RegexLexer):
             (r'\s+', Whitespace),
             (r'//.*?\n', Comment.Single),
             (r'/\*.*?\*/', Comment.Multiline),
+            (r'(def)(\s+)([a-zA-Z_]\w*:)',
+             bygroups(Keyword, Whitespace, Name.Function), 'method-signature'),
+            (r'(def)(\s+)([a-zA-Z_]\w*)(?=\s*\()',
+             bygroups(Keyword, Whitespace, Name.Function)),
             (r'(def|deftype|import|alias|exclude)\b', Keyword),
             (builtin, Name.Builtin),
             (r'(true|false|nil)\b', Keyword.Constant),
@@ -47,12 +51,12 @@ class AmbientTalkLexer(RegexLexer):
             (r'\|', Punctuation, 'arglist'),
             (r'<:|[*^!%&<>+=,./?-]|:=', Operator),
             (r"`[a-zA-Z_]\w*", String.Symbol),
-            (r"[a-zA-Z_]\w*:", Name.Function),
+            (r"[a-zA-Z_]\w*:", Name.Function.Call),
             (r"[{}()\[\];`]", Punctuation),
             (r'(self|super)\b', Name.Variable.Instance),
             (r"[a-zA-Z_]\w*", Name.Variable),
-            (r"@[a-zA-Z_]\w*", Name.Class),
-            (r"@\[", Name.Class, 'annotations'),
+            (r"@[a-zA-Z_]\w*", Name.Decorator),
+            (r"@\[", Name.Decorator, 'annotations'),
             include('numbers'),
         ],
         'numbers': [
@@ -60,12 +64,18 @@ class AmbientTalkLexer(RegexLexer):
             (r'\d+', Number.Integer)
         ],
         'namespace': [
-            (r'[a-zA-Z_]\w*\.', Name.Namespace),
-            (r'[a-zA-Z_]\w*:', Name.Function, '#pop'),
-            (r'[a-zA-Z_]\w*(?!\.)', Name.Function, '#pop')
+            (r'[a-zA-Z_]\w*\.', Name.Namespace.Ref),
+            (r'[a-zA-Z_]\w*:', Name.Function.Call, '#pop'),
+            (r'[a-zA-Z_]\w*(?!\.)', Name.Function.Call, '#pop')
+        ],
+        'method-signature': [
+            (r'\{', Punctuation, '#pop'),
+            (r'[a-zA-Z_]\w*:', Name.Function),
+            include('root'),
         ],
         'annotations': [
-            (r"(.*?)\]", Name.Class, '#pop')
+            (r'[^\]]*\]', Name.Decorator, '#pop'),
+            (r'[^\]]+', Name.Decorator),
         ],
         'arglist': [
             (r'\|', Punctuation, '#pop'),

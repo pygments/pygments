@@ -110,7 +110,7 @@ class FoxProLexer(RegexLexer):
              r'WBORDER|WCHILD|WCOLS|WDOCKABLE|WEEK|WEXIST|WFONT|WLAST|'
              r'WLCOL|WLROW|WMAXIMUM|WMINIMUM|WONTOP|WOUTPUT|WPARENT|'
              r'WREAD|WROWS|WTITLE|WVISIBLE|XMLTOCURSOR|XMLUPDATEGRAM|'
-             r'YEAR)(?=\s*\()', Name.Function),
+             r'YEAR)(?=\s*\()', Name.Builtin),
 
             (r'_ALIGNMENT|_ASCIICOLS|_ASCIIROWS|_ASSIST|_BEAUTIFY|_BOX|'
              r'_BROWSER|_BUILDER|_CALCMEM|_CALCVALUE|_CLIPTEXT|_CONVERTER|'
@@ -136,7 +136,7 @@ class FoxProLexer(RegexLexer):
              r'OptionButton|OptionGroup|PageFrame|Page|ProjectHook|Projects|'
              r'Project|Relation|ReportListener|Separator|Servers|Server|'
              r'Session|Shape|Spinner|Tables|TextBox|Timer|ToolBar|'
-             r'XMLAdapter|XMLField|XMLTable', Name.Class),
+             r'XMLAdapter|XMLField|XMLTable', Name.Builtin),
 
             (r'm\.[a-z_]\w*', Name.Variable),
             (r'\.(F|T|AND|OR|NOT|NULL)\.|\b(AND|OR|NOT|NULL)\b', Operator.Word),
@@ -290,7 +290,7 @@ class FoxProLexer(RegexLexer):
              r'SetMain|SetVar|SetViewPort|ShowWhatsThis|Show|'
              r'SupportsListenerType|TextHeight|TextWidth|ToCursor|'
              r'ToXML|UndoCheckOut|Unnest|UpdateStatus|WhatsThisMode|'
-             r'WriteExpression|WriteMethod|ZOrder)', Name.Function),
+             r'WriteExpression|WriteMethod|ZOrder)', Name.Builtin),
 
             (r'\.(Activate|AdjustObjectSize|AfterBand|AfterBuild|'
              r'AfterCloseTables|AfterCursorAttach|AfterCursorClose|'
@@ -336,7 +336,7 @@ class FoxProLexer(RegexLexer):
              r'QueryRunFile|QueryUnload|RangeHigh|RangeLow|ReadActivate|'
              r'ReadDeactivate|ReadShow|ReadValid|ReadWhen|Resize|'
              r'RightClick|SCCInit|SCCDestroy|Scrolled|Timer|UIEnable|'
-             r'UnDock|UnloadReport|Unload|UpClick|Valid|When)', Name.Function),
+             r'UnDock|UnloadReport|Unload|UpClick|Valid|When)', Name.Builtin),
 
             (r'\s+', Text),
             # everything else is not colored

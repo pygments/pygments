@@ -25,7 +25,7 @@ tellraw @a "This string # has # hashtags o_O"
 ' '           Text.Whitespace
 'Get:'        Literal.String.Doc
 ' '           Text.Whitespace
-'#rx.playerdb:api/v2/get' Name.Function
+'#rx.playerdb:api/v2/get' Name.Entity
 '\n'          Text
 
 '#>'          Comment.Multiline
@@ -53,7 +53,7 @@ tellraw @a "This string # has # hashtags o_O"
 
 '#>'          Comment.Multiline
 '  '          Text.Whitespace
-'rx.playerdb:io' Name.Function
+'rx.playerdb:io' Name.Entity
 ' '           Text.Whitespace
 'player'      Literal.String.Doc
 '\n'          Text
@@ -79,7 +79,7 @@ tellraw @a "This string # has # hashtags o_O"
 ' '           Text.Whitespace
 'to'          Comment.Multiline
 ' '           Text.Whitespace
-'rx.playerdb:io' Name.Function
+'rx.playerdb:io' Name.Entity
 ' '           Text.Whitespace
 'player'      Comment.Multiline
 '\n'          Text
@@ -88,7 +88,7 @@ tellraw @a "This string # has # hashtags o_O"
 ' '           Text.Whitespace
 'See'         Comment.Multiline
 ' '           Text.Whitespace
-'#api/v2/select' Name.Function
+'#api/v2/select' Name.Entity
 ' '           Text.Whitespace
 'for'         Comment.Multiline
 ' '           Text.Whitespace

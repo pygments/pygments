@@ -50,7 +50,7 @@ class JMESPathLexer(RegexLexer):
             (r'==|!=|<=|>=|<|>|&&|\|\||!', Operator),
             include('punctuation'),
             (r'@', Name.Variable.Global),
-            (r'(&?[A-Za-z][A-Za-z0-9_]*)(\()', bygroups(Name.Function, Punctuation)),
+            (r'(&?[A-Za-z][A-Za-z0-9_]*)(\()', bygroups(Name.Function.Call, Punctuation)),
             (r'(&)(\()', bygroups(Name.Variable, Punctuation)),
             include('identifier'),
             (r'-?\d+', Number),

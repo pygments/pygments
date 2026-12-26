@@ -93,10 +93,10 @@
 'filter-input' Name.Variable
 ' \n  '       Text.Whitespace
 '('           Punctuation
-'single-node' Name.Function
+'single-node' Name.Function.Call
 ' \n    '     Text.Whitespace
 '('           Punctuation
-'sel'         Name.Function
+'sel'         Name.Function.Call
 ' '           Text.Whitespace
 '".search input"' Literal.String
 ')'           Punctuation
@@ -105,8 +105,9 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'project-matches' Name.Variable
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'project-matches' Name.Function
 ' '           Text.Whitespace
 '['           Punctuation
 'query'       Name.Variable
@@ -141,18 +142,18 @@
 'to-match'    Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'->>'         Name.Function
+'->>'         Name.Function.Call
 ' '           Text.Whitespace
 'words'       Name.Variable
 '\n                   ' Text.Whitespace
 '('           Punctuation
-'s/join'      Name.Function
+'s/join'      Name.Function.Call
 ' '           Text.Whitespace
 '""'          Literal.String
 ')'           Punctuation
 '\n                   ' Text.Whitespace
 '('           Punctuation
-'s/lower-case' Name.Function
+'s/lower-case' Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 ']'           Punctuation
@@ -162,12 +163,12 @@
 '0'           Literal.Number.Integer
 ' '           Text.Whitespace
 '('           Punctuation
-'.indexOf'    Name.Function
+'.indexOf'    Name.Function.Call
 ' '           Text.Whitespace
 'to-match'    Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'s/lower-case' Name.Function
+'s/lower-case' Name.Function.Call
 ' '           Text.Whitespace
 'query'       Name.Variable
 ')'           Punctuation
@@ -178,8 +179,9 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'apply-filter-for' Name.Variable
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'apply-filter-for' Name.Function
 ' '           Text.Whitespace
 '['           Punctuation
 'projects'    Name.Variable
@@ -191,14 +193,14 @@
 'query'       Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'value'       Name.Function
+'value'       Name.Function.Call
 ' '           Text.Whitespace
 'filter-input' Name.Variable
 ')'           Punctuation
 ']'           Punctuation
 '\n   '       Text.Whitespace
 '('           Punctuation
-'html/render-projects' Name.Function
+'html/render-projects' Name.Function.Call
 ' \n     '    Text.Whitespace
 '('           Punctuation
 'filter '     Name.Builtin
@@ -217,8 +219,9 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'filter-category' Name.Variable
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'filter-category' Name.Function
 ' '           Text.Whitespace
 '['           Punctuation
 'projects'    Name.Variable
@@ -232,26 +235,26 @@
 'target'      Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'.-currentTarget' Name.Function
+'.-currentTarget' Name.Function.Call
 ' '           Text.Whitespace
 'evt'         Name.Variable
 ')'           Punctuation
 ']'           Punctuation
 '\n    '      Text.Whitespace
 '('           Punctuation
-'set-value!'  Name.Function
+'set-value!'  Name.Function.Call
 ' '           Text.Whitespace
 'filter-input' Name.Variable
 ' \n                ' Text.Whitespace
 '('           Punctuation
-'.-innerHTML' Name.Function
+'.-innerHTML' Name.Function.Call
 ' '           Text.Whitespace
 'target'      Name.Variable
 ')'           Punctuation
 ')'           Punctuation
 '\n    '      Text.Whitespace
 '('           Punctuation
-'apply-filter-for' Name.Function
+'apply-filter-for' Name.Function.Call
 ' '           Text.Whitespace
 'projects'    Name.Variable
 ')'           Punctuation
@@ -260,15 +263,16 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'init-listeners' Name.Variable
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'init-listeners' Name.Function
 ' '           Text.Whitespace
 '['           Punctuation
 'projects'    Name.Variable
 ']'           Punctuation
 '\n  '        Text.Whitespace
 '('           Punctuation
-'at'          Name.Function
+'at'          Name.Function.Call
 ' '           Text.Whitespace
 'js/document' Name.Variable
 '\n    '      Text.Whitespace
@@ -277,12 +281,12 @@
 ']'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'em/listen'   Name.Function
+'em/listen'   Name.Function.Call
 '\n                ' Text.Whitespace
 ':keyup'      Literal.String.Symbol
 '\n                ' Text.Whitespace
 '('           Punctuation
-'debounce'    Name.Function
+'debounce'    Name.Function.Call
 '\n                  ' Text.Whitespace
 '('           Punctuation
 'partial '    Name.Builtin
@@ -300,7 +304,7 @@
 ']'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'em/listen'   Name.Function
+'em/listen'   Name.Function.Call
 '\n                             ' Text.Whitespace
 ':click'      Literal.String.Symbol
 '\n                             ' Text.Whitespace
@@ -316,8 +320,9 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'init'        Name.Variable
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'init'        Name.Function
 ' '           Text.Whitespace
 '['           Punctuation
 'projects-edn' Name.Variable
@@ -329,26 +334,26 @@
 'projects'    Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'reader/read-string' Name.Function
+'reader/read-string' Name.Function.Call
 ' '           Text.Whitespace
 'projects-edn' Name.Variable
 ')'           Punctuation
 ']'           Punctuation
 '\n    '      Text.Whitespace
 '('           Punctuation
-'init-listeners' Name.Function
+'init-listeners' Name.Function.Call
 ' '           Text.Whitespace
 'projects'    Name.Variable
 ')'           Punctuation
 '\n    '      Text.Whitespace
 '('           Punctuation
-'html/render-projects' Name.Function
+'html/render-projects' Name.Function.Call
 ' '           Text.Whitespace
 'projects'    Name.Variable
 ')'           Punctuation
 '\n    '      Text.Whitespace
 '('           Punctuation
-'html/loaded' Name.Function
+'html/loaded' Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 ')'           Punctuation

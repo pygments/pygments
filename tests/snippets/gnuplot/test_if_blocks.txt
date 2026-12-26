@@ -20,7 +20,7 @@ plot sin(x)
 ' '           Text
 '('           Punctuation
 '!'           Operator
-'exists'      Name.Function
+'exists'      Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'outfile'     Literal.String
@@ -39,7 +39,7 @@ plot sin(x)
 ' '           Text
 '('           Punctuation
 '!'           Operator
-'exists'      Name.Function
+'exists'      Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'imageName'   Literal.String
@@ -117,12 +117,12 @@ plot sin(x)
 ' '           Text.Whitespace
 '*'           Operator
 ' '           Text.Whitespace
-'f'           Name.Function
+'f'           Name.Function.Call
 '('           Punctuation
 '2'           Literal.Number.Integer
 ','           Operator
 ' '           Text.Whitespace
-'g'           Name.Function
+'g'           Name.Function.Call
 '('           Punctuation
 '3'           Literal.Number.Integer
 ')'           Punctuation
@@ -182,9 +182,9 @@ plot sin(x)
 'if'          Keyword
 ' '           Text
 '('           Punctuation
-'a'           Name.Function
+'a'           Name.Function.Call
 '('           Punctuation
-'b'           Name.Function
+'b'           Name.Function.Call
 '('           Punctuation
 'c'           Name
 ''            Text
@@ -204,7 +204,7 @@ plot sin(x)
 
 'plot'        Keyword
 ' '           Text.Whitespace
-'sin'         Name.Function
+'sin'         Name.Function.Call
 '('           Punctuation
 'x'           Name
 ')'           Punctuation

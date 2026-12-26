@@ -213,7 +213,7 @@ class TactLexer(RegexLexer):
             include('struct-init-in'),
         ],
         'struct-init-in': [
-            (r'(\b\w+)(\s*)(\{)', bygroups(Name.Class, Whitespace, Punctuation), 'struct-init')
+            (r'(\b\w+)(\s*)(\{)', bygroups(Name.Class.Ref, Whitespace, Punctuation), 'struct-init')
         ],
         'struct-init': [
             (r'\}', Punctuation, '#pop'),
@@ -302,6 +302,6 @@ class TactLexer(RegexLexer):
             (r'\b\w+\b(?!\s*\()(?!\s*\{)', Name.Variable)
         ],
         'function-call': [
-            (r'\b\w+\b(?=\s*\()(?!\s*\{)', Name.Function)
+            (r'\b\w+\b(?=\s*\()(?!\s*\{)', Name.Function.Call)
         ],
     }

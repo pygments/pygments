@@ -4118,7 +4118,7 @@
 
 '      '      Comment
 '             ' Text.Whitespace
-'TRIM'        Name.Function
+'TRIM'        Name.Builtin
 '('           Punctuation
 'File-Name'   Name.Variable
 ','           Punctuation
@@ -4143,7 +4143,7 @@
 
 '      '      Comment
 '             ' Text.Whitespace
-'TRIM'        Name.Function
+'TRIM'        Name.Builtin
 '('           Punctuation
 'File-Name'   Name.Variable
 ','           Punctuation
@@ -4788,7 +4788,7 @@
 '     '       Text.Whitespace
 'MOVE'        Keyword.Reserved
 ' '           Text.Whitespace
-'UPPER-CASE'  Name.Function
+'UPPER-CASE'  Name.Builtin
 '('           Punctuation
 'Switch-Keyword' Name.Variable
 ')'           Punctuation
@@ -4912,7 +4912,7 @@
 '             ' Text.Whitespace
 'MOVE'        Keyword.Reserved
 ' '           Text.Whitespace
-'UPPER-CASE'  Name.Function
+'UPPER-CASE'  Name.Builtin
 '('           Punctuation
 'Switch-Value' Name.Variable
 ')'           Punctuation
@@ -5182,7 +5182,7 @@
 '             ' Text.Whitespace
 'MOVE'        Keyword.Reserved
 ' '           Text.Whitespace
-'UPPER-CASE'  Name.Function
+'UPPER-CASE'  Name.Builtin
 '('           Punctuation
 'Switch-Value' Name.Variable
 ')'           Punctuation
@@ -5250,7 +5250,7 @@
 '             ' Text.Whitespace
 'MOVE'        Keyword.Reserved
 ' '           Text.Whitespace
-'UPPER-CASE'  Name.Function
+'UPPER-CASE'  Name.Builtin
 '('           Punctuation
 'Switch-Value' Name.Variable
 ')'           Punctuation
@@ -5315,7 +5315,7 @@
 '             ' Text.Whitespace
 'MOVE'        Keyword.Reserved
 ' '           Text.Whitespace
-'UPPER-CASE'  Name.Function
+'UPPER-CASE'  Name.Builtin
 '('           Punctuation
 'Switch-Value' Name.Variable
 ')'           Punctuation
@@ -5380,7 +5380,7 @@
 '             ' Text.Whitespace
 'MOVE'        Keyword.Reserved
 ' '           Text.Whitespace
-'UPPER-CASE'  Name.Function
+'UPPER-CASE'  Name.Builtin
 '('           Punctuation
 'Switch-Value' Name.Variable
 ')'           Punctuation
@@ -5448,7 +5448,7 @@
 '             ' Text.Whitespace
 'MOVE'        Keyword.Reserved
 ' '           Text.Whitespace
-'UPPER-CASE'  Name.Function
+'UPPER-CASE'  Name.Builtin
 '('           Punctuation
 'Switch-Value' Name.Variable
 ')'           Punctuation
@@ -5513,7 +5513,7 @@
 '             ' Text.Whitespace
 'MOVE'        Keyword.Reserved
 ' '           Text.Whitespace
-'UPPER-CASE'  Name.Function
+'UPPER-CASE'  Name.Builtin
 '('           Punctuation
 'Switch-Value' Name.Variable
 ')'           Punctuation
@@ -5581,7 +5581,7 @@
 '             ' Text.Whitespace
 'MOVE'        Keyword.Reserved
 ' '           Text.Whitespace
-'UPPER-CASE'  Name.Function
+'UPPER-CASE'  Name.Builtin
 '('           Punctuation
 'Switch-Value' Name.Variable
 ')'           Punctuation
@@ -5648,7 +5648,7 @@
 
 '      '      Comment
 '                    ' Text.Whitespace
-'TRIM'        Name.Function
+'TRIM'        Name.Builtin
 '('           Punctuation
 'Switch-Keyword' Name.Variable
 ')'           Punctuation
@@ -5798,7 +5798,7 @@
 'STRING '     Keyword.Reserved
 '\'*ERROR: "\'' Literal.String.Single
 ' '           Text.Whitespace
-'TRIM'        Name.Function
+'TRIM'        Name.Builtin
 '('           Punctuation
 'Switch-Value' Name.Variable
 ')'           Punctuation
@@ -5811,7 +5811,7 @@
 
 '      '      Comment
 '                     ' Text.Whitespace
-'TRIM'        Name.Function
+'TRIM'        Name.Builtin
 '('           Punctuation
 'Switch-Keyword' Name.Variable
 ')'           Punctuation
@@ -6871,7 +6871,7 @@
 '     '       Text.Whitespace
 'STRING'      Keyword.Reserved
 ' '           Text.Whitespace
-'TRIM'        Name.Function
+'TRIM'        Name.Builtin
 '('           Punctuation
 'Env-TEMP'    Name.Variable
 ','           Punctuation
@@ -6920,7 +6920,7 @@
 '     '       Text.Whitespace
 'MOVE'        Keyword.Reserved
 ' '           Text.Whitespace
-'WHEN-COMPILED ' Name.Function
+'WHEN-COMPILED ' Name.Builtin
 '('           Punctuation
 '1'           Literal.Number.Integer
 ':'           Punctuation
@@ -6987,7 +6987,7 @@
 ' '           Text.Whitespace
 'MOVE'        Keyword.Reserved
 ' '           Text.Whitespace
-'TRIM'        Name.Function
+'TRIM'        Name.Builtin
 '('           Punctuation
 'Command-Line-Args' Name.Variable
 ','           Punctuation
@@ -7550,7 +7550,7 @@
 '             ' Text.Whitespace
 'USING'       Keyword.Pseudo
 ' '           Text.Whitespace
-'TRIM'        Name.Function
+'TRIM'        Name.Builtin
 '('           Punctuation
 'Prog-Folder' Name.Variable
 ','           Punctuation
@@ -7630,7 +7630,7 @@
 '     '       Text.Whitespace
 'MOVE'        Keyword.Reserved
 ' '           Text.Whitespace
-'CONCATENATE' Name.Function
+'CONCATENATE' Name.Builtin
 '('           Punctuation
 "' OCic for '" Literal.String.Single
 ','           Punctuation
@@ -7638,7 +7638,7 @@
 
 'GC0410'      Comment
 '                      ' Text.Whitespace
-'TRIM'        Name.Function
+'TRIM'        Name.Builtin
 '('           Punctuation
 'OS-Type-Literal' Name.Variable
 ','           Punctuation
@@ -8702,7 +8702,7 @@
 
 'GC0909'      Comment
 '         '   Text.Whitespace
-'TRIM'        Name.Function
+'TRIM'        Name.Builtin
 '('           Punctuation
 'Config-File' Name.Variable
 ','           Punctuation
@@ -8996,7 +8996,7 @@
 
 'GC0709'      Comment
 '                ' Text.Whitespace
-'TRIM'        Name.Function
+'TRIM'        Name.Builtin
 '('           Punctuation
 'S-Extra'     Name.Variable
 ','           Punctuation
@@ -9043,7 +9043,7 @@
 '     '       Text.Whitespace
 'STRING'      Keyword.Reserved
 ' '           Text.Whitespace
-'TRIM'        Name.Function
+'TRIM'        Name.Builtin
 '('           Punctuation
 'Prog-File-Name' Name.Variable
 ','           Punctuation
@@ -9137,7 +9137,7 @@
 '     '       Text.Whitespace
 'STRING'      Keyword.Reserved
 ' '           Text.Whitespace
-'TRIM'        Name.Function
+'TRIM'        Name.Builtin
 '('           Punctuation
 'Cobc-Cmd'    Name.Variable
 ','           Punctuation
@@ -9152,7 +9152,7 @@
 
 '      '      Comment
 '            ' Text.Whitespace
-'TRIM'        Name.Function
+'TRIM'        Name.Builtin
 '('           Punctuation
 'Cobc-Output-File' Name.Variable
 ','           Punctuation
@@ -9183,7 +9183,7 @@
 '         '   Text.Whitespace
 'USING'       Keyword.Pseudo
 ' '           Text.Whitespace
-'TRIM'        Name.Function
+'TRIM'        Name.Builtin
 '('           Punctuation
 'Cmd'         Name.Variable
 ','           Punctuation
@@ -9561,7 +9561,7 @@
 '             ' Text.Whitespace
 'DISPLAY'     Keyword.Reserved
 ' '           Text.Whitespace
-'TRIM'        Name.Function
+'TRIM'        Name.Builtin
 '('           Punctuation
 'Cobc-Output-Rec' Name.Variable
 ','           Punctuation
@@ -9758,9 +9758,9 @@
 '         '   Text.Whitespace
 'USING'       Keyword.Pseudo
 ' '           Text.Whitespace
-'CONCATENATE' Name.Function
+'CONCATENATE' Name.Builtin
 '('           Punctuation
-'TRIM'        Name.Function
+'TRIM'        Name.Builtin
 '('           Punctuation
 'Prog-Name'   Name.Variable
 ','           Punctuation
@@ -9928,7 +9928,7 @@
 
 'GC0410'      Comment
 '                 ' Text.Whitespace
-'TRIM'        Name.Function
+'TRIM'        Name.Builtin
 '('           Punctuation
 'Prog-Name'   Name.Variable
 ','           Punctuation
@@ -9967,7 +9967,7 @@
 '                 ' Text.Whitespace
 'USING'       Keyword.Pseudo
 ' '           Text.Whitespace
-'TRIM'        Name.Function
+'TRIM'        Name.Builtin
 '('           Punctuation
 'Cmd'         Name.Variable
 ','           Punctuation
@@ -10225,7 +10225,7 @@
 '             ' Text.Whitespace
 'STRING'      Keyword.Reserved
 ' '           Text.Whitespace
-'LOWER-CASE'  Name.Function
+'LOWER-CASE'  Name.Builtin
 '('           Punctuation
 'Prog-Folder' Name.Variable
 ' '           Text.Whitespace
@@ -10283,7 +10283,7 @@
 ' '           Text.Whitespace
 'LENGTH'      Keyword.Pseudo
 '('           Punctuation
-'TRIM'        Name.Function
+'TRIM'        Name.Builtin
 '('           Punctuation
 'Prog-Folder' Name.Variable
 ')'           Punctuation
@@ -10393,7 +10393,7 @@
 'STRING '     Keyword.Reserved
 '\'"\''       Literal.String.Single
 ' '           Text.Whitespace
-'TRIM'        Name.Function
+'TRIM'        Name.Builtin
 '('           Punctuation
 'Prog-Folder' Name.Variable
 ','           Punctuation
@@ -10509,7 +10509,7 @@
 '     '       Text.Whitespace
 'STRING'      Keyword.Reserved
 ' '           Text.Whitespace
-'TRIM'        Name.Function
+'TRIM'        Name.Builtin
 '('           Punctuation
 'Prog-Name'   Name.Variable
 ','           Punctuation
@@ -10605,7 +10605,7 @@
 'STRING '     Keyword.Reserved
 "' '"         Literal.String.Single
 ' '           Text.Whitespace
-'TRIM'        Name.Function
+'TRIM'        Name.Builtin
 '('           Punctuation
 'S-ARGS'      Name.Variable
 ','           Punctuation
@@ -10732,7 +10732,7 @@
 '         '   Text.Whitespace
 'USING'       Keyword.Pseudo
 ' '           Text.Whitespace
-'TRIM'        Name.Function
+'TRIM'        Name.Builtin
 '('           Punctuation
 'Cmd'         Name.Variable
 ','           Punctuation
@@ -11656,7 +11656,7 @@
 '                 ' Text.Whitespace
 'MOVE'        Keyword.Reserved
 ' '           Text.Whitespace
-'UPPER-CASE'  Name.Function
+'UPPER-CASE'  Name.Builtin
 '('           Punctuation
 'A1-Char'     Name.Variable
 ' '           Text.Whitespace
