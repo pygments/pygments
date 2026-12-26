@@ -76,6 +76,9 @@ Version 2.22.0
     to lex (#3188)
   * GoogleSQL: Look up the words of a text in a set and not in a list in the
     analyser, which ``guess_lexer()`` runs for every text (#3402)
+  * Find the lexer for a file name, in ``get_lexer_for_filename()`` and
+    ``pygmentize``, by testing only the patterns that can match the end of the
+    name, about 14 and not all of the 947 (#2787, #3501)
 
 - Updated formatters:
 
