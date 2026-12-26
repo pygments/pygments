@@ -557,6 +557,8 @@ Version 2.22.0
   * PostgreSQL, psql, PL/pgSQL: Lex integers as ``Number.Integer``, recognize
     hexadecimal, octal and binary integers such as ``0xFF``, ``0o17`` and
     ``0b101``, and lex the range ``1..10`` as two integers (#3786)
+  * PostgreSQL, psql, PL/pgSQL: Lex a quoted identifier as ``Name.Quoted``, as
+    in MySQL (#2780, #3350)
   * PostScript: Recognize immediately evaluated names such as ``//name``
     (#1487, #3264)
   * PowerShell: Support the membership operators ``-in``, ``-notin`` and their
