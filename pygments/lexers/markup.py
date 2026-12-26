@@ -593,12 +593,14 @@ class MarkdownLexer(RegexLexer):
             # code block with language
             # Some tools include extra stuff after the language name, just
             # highlight that as text. For example: https://docs.enola.dev/use/execmd
+            # Exclude backticks from the entire info string to avoid matching
+            # inline code spans as opening fences.
             (r'''(?x)
               ^(?P<initial>[^\S\n]*```)
-              (?P<lang>[\w\-]+)
+              (?P<lang>[^\s`]+)
               (?P<afterlang>
                  (?P<whitespace>[^\S\n]+)
-                 (?P<extra>.*))?
+                 (?P<extra>[^`\n]*))?
               (?P<newline>\n)
               (?P<code>([\s\S])*?)
               (?P<terminator>^[ \t]*```+[ \t]*(?:\n|\Z)|\Z)

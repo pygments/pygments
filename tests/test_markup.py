@@ -10,7 +10,7 @@ import pytest
 
 from pygments.lexers.markup import (
     MarkdownLexer, RstLexer, TexLexer, TiddlyWiki5Lexer)
-from pygments.token import Name, Operator
+from pygments.token import Generic, Keyword, Name, Operator
 
 
 def assert_token_offsets(lexer, text):
@@ -43,6 +43,26 @@ TIDDLYWIKI_CODE = 'Some text\n\n```python\nx = 1\ny = 2\n```\n\nmore\n'
 
 def test_markdown_fenced_code_block_offsets():
     assert_token_offsets(MarkdownLexer(), MARKDOWN_FENCED)
+
+
+@pytest.mark.parametrize('language, code, typename', [
+    ('c++', 'int x;', 'int'),
+    ('c#', 'int x;', 'int'),
+    ('vb.net', 'Dim x As Integer', 'Integer'),
+])
+def test_markdown_fenced_language_with_punctuation(language, code, typename):
+    text = f'```{language}\n{code}\n```\n\n# Next section\n'
+    tokens = list(MarkdownLexer().get_tokens(text))
+
+    assert (Keyword.Type, typename) in tokens
+    assert (Generic.Heading, '# Next section') in tokens
+
+
+def test_markdown_inline_code_does_not_start_fenced_block():
+    text = '```c++ example```\n\n# Next section\n'
+    tokens = list(MarkdownLexer().get_tokens(text))
+
+    assert (Generic.Heading, '# Next section') in tokens
 
 
 def test_rst_code_block_offsets():
