@@ -11,7 +11,7 @@
 import re
 
 from pygments.lexer import Lexer, RegexLexer, ExtendedRegexLexer, include, \
-    bygroups, default, LexerContext, do_insertions, words, line_re, \
+    bygroups, default, LexerContext, do_block_insertions, words, line_re, \
     all_lines_re, this, using
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Error, Generic, Whitespace
@@ -482,15 +482,17 @@ class RubyConsoleLexer(Lexer):
                                    [(0, Generic.Prompt, line[:end])]))
                 curcode += line[end:]
             else:
-                if curcode:
-                    yield from do_insertions(
-                        insertions, rblexer.get_tokens_unprocessed(curcode))
+                if curcode or insertions:
+                    yield from do_block_insertions(
+                        insertions, curcode,
+                        rblexer.get_tokens_unprocessed(curcode), match.start())
                     curcode = ''
                     insertions = []
                 yield match.start(), Generic.Output, line
         if curcode or insertions:
-            yield from do_insertions(
-                insertions, rblexer.get_tokens_unprocessed(curcode))
+            yield from do_block_insertions(
+                insertions, curcode,
+                rblexer.get_tokens_unprocessed(curcode), len(text))
 
 
 class FancyLexer(RegexLexer):
