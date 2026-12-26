@@ -37,9 +37,10 @@ class TalLexer(RegexLexer):
     ]
 
     tokens = {
-        # the comment delimiters must not be adjacent to non-space characters.
-        # this means ( foo ) is a valid comment but (foo) is not. this also
-        # applies to nested comments.
+        # a comment starts with any token that begins with a parenthesis, and
+        # ends at the closing one. the parentheses of the comments inside it
+        # must not be adjacent to non-space characters: ( ( foo ) ) has a
+        # nested comment, ( (foo) ) has not.
         'comment': [
             (r'(?<!\S)\((?!\S)', Comment.Multiline, '#push'), # nested comments
             (r'(?<!\S)\)(?!\S)', Comment.Multiline, '#pop'), # nested comments
@@ -48,7 +49,9 @@ class TalLexer(RegexLexer):
         ],
         'root': [
             (r'\s+', Whitespace), # spaces
-            (r'(?<!\S)\((?!\S)', Comment.Multiline, 'comment'), # comments
+            # the comment of an outermost level can be named: the parenthesis
+            # is followed by a word that has a meaning for tools, `(doc ... )`
+            (r'(?<!\S)\(', Comment.Multiline, 'comment'), # comments
             (words(instructions, prefix=r'(?<!\S)', suffix=r'2?k?r?(?!\S)'),
              Keyword.Reserved), # instructions
             (r'[][{}](?!\S)', Punctuation), # delimiters
