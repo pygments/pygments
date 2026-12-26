@@ -192,6 +192,9 @@ Version 2.22.0
     operators ``!=`` and ``==`` of Mathematica, ``REASON_PROGRAM`` of MQL,
     ``LINEST_B`` of Qlik and five commands of Tera Term, such as ``setspeed``
     (#3534)
+  * ASP.NET: End a directive such as ``<%@ Page ... %>`` at its own ``%>``,
+    and not at one of a resource expression ``<%$ ... %>`` inside it (#329,
+    #3326)
   * Awk: Lex the two-way pipe ``|&`` of gawk as an operator (#1450)
   * Bash: End a comment inside backticks at the closing backtick (#983, #3518)
   * Bash: Highlight history expansion (``!!`` etc) as interpolation (#2721)
@@ -865,6 +868,8 @@ Version 2.22.0
     long word without ``=`` or ``@``, and in Org Mode on many unclosed ``=``,
     ``*`` and other markup; the text of Org Mode markup without its end is
     limited to 1000 characters
+  * ASP.NET: Fix quadratic running time on many ``<%`` without a ``%>``; such
+    a directive runs to the end of the text
 
 - Other fixed bugs:
 
