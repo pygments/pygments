@@ -643,6 +643,8 @@ Version 2.22.0
   * Sass, SCSS: Recognize a decimal number such as ``1.5rem`` (#3718)
   * Sass, SCSS: Recognize the attribute selector operator ``$=``, as in
     ``a[href$=".pdf"]`` (#3800)
+  * SCSS: Recognize ``//`` comments in a selector, and ``url(...)`` there as a
+    string (#2852, #3336)
   * Scala: Recognize numbers with underscores (``1_000``), binary literals
     (``0b1010``) and the ``L`` suffix of hexadecimal ones (#3761)
   * scdoc: Guess scdoc only for a text that starts with the mandatory header of
