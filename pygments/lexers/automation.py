@@ -38,7 +38,7 @@ class AutohotkeyLexer(RegexLexer):
             (r'^;[^\n]*$', Comment.Single),
             (r'[]{}(),;[]', Punctuation),
             (r'(in|is|and|or|not)\b', Operator.Word),
-            (r'\%[a-zA-Z_#@$][\w#@$]*\%', Name.Variable),
+            (r'%[a-zA-Z_#@$][\w#@$]*%', Name.Variable),
             # before the operators, as a hotkey starts with colons
             (r'^([^\S\n]*)(::[^:\s]+?::)', bygroups(Whitespace, Name.Label)),
             (r'!=|==|:=|\.=|<<|>>|[-~+/*%=<>&^|?:!.]', Operator),
@@ -49,8 +49,8 @@ class AutohotkeyLexer(RegexLexer):
             (r'"', String, combined('stringescape', 'dqs')),
             include('numbers'),
             (r'[a-zA-Z_#@$][\w#@$]*', Name),
-            (r'\\|\'', Text),
-            (r'\`([,%`abfnrtv\-+;])', String.Escape),
+            (r"[\\']", Text),
+            (r'`([,%`abfnrtv\-+;])', String.Escape),
             include('garbage'),
         ],
         'incomment': [
@@ -136,7 +136,7 @@ class AutohotkeyLexer(RegexLexer):
              r'GetCapacity|GetAddress|_NewEnum|FileOpen|Read|Write|ReadLine|'
              r'WriteLine|ReadNumType|WriteNumType|RawRead|RawWrite|Seek|Tell|'
              r'Close|Next|IsObject|StrPut|StrGet|Trim|LTrim|RTrim)\b',
-             Name.Function),
+             Name.Builtin),
         ],
         'builtInVariables': [
             (r'(?i)(A_AhkPath|A_AhkVersion|A_AppData|A_AppDataCommon|'
@@ -185,7 +185,7 @@ class AutohotkeyLexer(RegexLexer):
             (r'\d+', Number.Integer)
         ],
         'stringescape': [
-            (r'\"\"|\`([,%`abfnrtv])', String.Escape),
+            (r'\"\"|`([,%`abfnrtv])', String.Escape),
         ],
         'strings': [
             (r'[^"\n]+', String),
@@ -341,8 +341,8 @@ class AutoItLexer(RegexLexer):
             (r"'", String, 'sqs'),
             include('numbers'),
             (r'[a-zA-Z_#@$][\w#@$]*', Name),
-            (r'\\|\'', Text),
-            (r'\`([,%`abfnrtv\-+;])', String.Escape),
+            (r"[\\']", Text),
+            (r'`([,%`abfnrtv\-+;])', String.Escape),
             (r'_\n', Text),  # Line continuation
             include('garbage'),
         ],
@@ -351,7 +351,7 @@ class AutoItLexer(RegexLexer):
         ],
         'builtInFunctions': [
             (r'(?i)({})\b'.format('|'.join(functions)),
-             Name.Function),
+             Name.Builtin),
         ],
         'builtInMarcros': [
             (r'(?i)({})\b'.format('|'.join(macros)),
@@ -370,7 +370,7 @@ class AutoItLexer(RegexLexer):
             (r'\d+', Number.Integer)
         ],
         'stringescape': [
-            (r'\"\"|\`([,%`abfnrtv])', String.Escape),
+            (r'\"\"|`([,%`abfnrtv])', String.Escape),
         ],
         'strings': [
             (r'[^"\n]+', String),
@@ -380,7 +380,7 @@ class AutoItLexer(RegexLexer):
             include('strings')
         ],
         'sqs': [
-            (r'\'\'|\`([,%`abfnrtv])', String.Escape),
+            (r'\'\'|`([,%`abfnrtv])', String.Escape),
             (r"'", String, '#pop'),
             (r"[^'\n]+", String)
         ],

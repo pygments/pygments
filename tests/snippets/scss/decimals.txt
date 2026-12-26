@@ -1,0 +1,17 @@
+---input---
+$margin: -2.75px 0.5rem 2px;
+
+---tokens---
+'$margin'     Name.Variable
+':'           Operator
+' '           Text.Whitespace
+'-2.75'       Literal.Number.Float
+'px'          Keyword.Type
+' '           Text.Whitespace
+'0.5'         Literal.Number.Float
+'rem'         Keyword.Type
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+'px'          Keyword.Type
+';'           Punctuation
+'\n'          Text.Whitespace

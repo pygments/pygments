@@ -188,7 +188,7 @@ class SASLexer(RegexLexer):
         # Strings and user-defined variables and macros (order matters)
         'vars-strings': [
             (r'&[a-z_]\w{0,31}\.?', Name.Variable),
-            (r'%[a-z_]\w{0,31}', Name.Function),
+            (r'%[a-z_]\w{0,31}', Name.Function.Call),
             (r'\'', String, 'string_squote'),
             (r'"', String, 'string_dquote'),
         ],

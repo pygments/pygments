@@ -11,11 +11,11 @@
 ' '           Text
 'maxAuctionDuration' Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
 '1440'        Literal.Number.Integer
 ' '           Text
-'*'           Name.Function
+'*'           Operator
 ' '           Text
 '30'          Literal.Number.Integer
 ' \n'         Text
@@ -34,26 +34,26 @@
 
 'func'        Keyword.Reserved
 ' '           Text
-'startAuction' Name.Variable
+'startAuction' Name.Function
 '('           Punctuation
 'duration'    Name.Variable
-':'           Name.Function
+':'           Operator
 ' '           Text
 'Int'         Keyword.Type
 ','           Punctuation
 ' '           Text
 'startPrice'  Name.Variable
-':'           Name.Function
+':'           Operator
 ' '           Text
 'Int'         Keyword.Type
 ','           Punctuation
 ' '           Text
 'priceAssetId' Name.Variable
-':'           Name.Function
+':'           Operator
 'String'      Keyword.Type
 ')'           Punctuation
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
 '{'           Punctuation
 '\n    \n    ' Text
@@ -61,12 +61,12 @@
 ' '           Text
 'auctionId'   Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
-'toBase58String' Name.Function
+'toBase58String' Name.Builtin
 '('           Punctuation
 'i'           Name.Variable
-'.'           Name.Function
+'.'           Operator
 'transactionId' Name.Variable
 ')'           Punctuation
 '\n    '      Text
@@ -74,13 +74,13 @@
 ' '           Text
 'endHeight'   Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
-'lastBlock'   Name.Function
-'.'           Name.Function
-'height'      Name.Function
+'lastBlock'   Name.Builtin
+'.'           Operator
+'height'      Name.Builtin
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
 'duration'    Name.Variable
 '\n\n    '    Text
@@ -88,12 +88,12 @@
 ' '           Text
 'pmt'         Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
-'extract'     Name.Function
+'extract'     Name.Builtin
 '('           Punctuation
 'i'           Name.Variable
-'.'           Name.Function
+'.'           Operator
 'payment'     Name.Variable
 ')'           Punctuation
 '\n    \n    ' Text
@@ -102,14 +102,14 @@
 '('           Punctuation
 'duration'    Name.Variable
 ' '           Text
-'>'           Name.Function
+'>'           Operator
 ' '           Text
 'maxAuctionDuration' Name.Variable
 ')'           Punctuation
 ' '           Text
 'then'        Keyword.Reserved
 ' '           Text
-'throw'       Name.Function
+'throw'       Name.Builtin
 '('           Punctuation
 '"'           Literal.String
 'D'           Literal.String
@@ -154,9 +154,9 @@
 ' '           Literal.String
 '"'           Literal.String
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
-'toString'    Name.Function
+'toString'    Name.Builtin
 '('           Punctuation
 'maxAuctionDuration' Name.Variable
 ')'           Punctuation
@@ -182,7 +182,7 @@
 '('           Punctuation
 'auctionId'   Name.Variable
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
 '"'           Literal.String
 '_'           Literal.String
@@ -199,12 +199,12 @@
 ','           Punctuation
 ' '           Text
 'i'           Name.Variable
-'.'           Name.Function
+'.'           Operator
 'caller'      Name.Variable
-'.'           Name.Function
+'.'           Operator
 'bytes'       Name.Variable
-'.'           Name.Function
-'toBase58String' Name.Function
+'.'           Operator
+'toBase58String' Name.Builtin
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -214,7 +214,7 @@
 '('           Punctuation
 'auctionId'   Name.Variable
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
 '"'           Literal.String
 '_'           Literal.String
@@ -235,22 +235,22 @@
 'if'          Keyword.Reserved
 ' '           Text
 '('           Punctuation
-'isDefined'   Name.Function
+'isDefined'   Name.Builtin
 '('           Punctuation
 'pmt'         Name.Variable
-'.'           Name.Function
+'.'           Operator
 'assetId'     Name.Variable
 ')'           Punctuation
 ')'           Punctuation
 ' '           Text
 'then'        Keyword.Reserved
 ' '           Text
-'toBase58String' Name.Function
+'toBase58String' Name.Builtin
 '('           Punctuation
-'value'       Name.Function
+'value'       Name.Builtin
 '('           Punctuation
 'pmt'         Name.Variable
-'.'           Name.Function
+'.'           Operator
 'assetId'     Name.Variable
 ')'           Punctuation
 ')'           Punctuation
@@ -271,7 +271,7 @@
 '('           Punctuation
 'auctionId'   Name.Variable
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
 '"'           Literal.String
 '_'           Literal.String
@@ -289,7 +289,7 @@
 ','           Punctuation
 ' '           Text
 'pmt'         Name.Variable
-'.'           Name.Function
+'.'           Operator
 'amount'      Name.Variable
 ')'           Punctuation
 ','           Punctuation
@@ -298,7 +298,7 @@
 '('           Punctuation
 'auctionId'   Name.Variable
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
 '"'           Literal.String
 '_'           Literal.String
@@ -323,7 +323,7 @@
 '('           Punctuation
 'auctionId'   Name.Variable
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
 '"'           Literal.String
 '_'           Literal.String
@@ -360,15 +360,15 @@
 
 'func'        Keyword.Reserved
 ' '           Text
-'bid'         Name.Variable
+'bid'         Name.Function
 '('           Punctuation
 'auctionId'   Name.Variable
-':'           Name.Function
+':'           Operator
 ' '           Text
 'String'      Keyword.Type
 ')'           Punctuation
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
 '{'           Punctuation
 '\n\n    '    Text
@@ -376,12 +376,12 @@
 ' '           Text
 'pmt'         Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
-'extract'     Name.Function
+'extract'     Name.Builtin
 '('           Punctuation
 'i'           Name.Variable
-'.'           Name.Function
+'.'           Operator
 'payment'     Name.Variable
 ')'           Punctuation
 '\n    '      Text
@@ -389,27 +389,27 @@
 ' '           Text
 'pmtAssetIdStr' Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
 'if'          Keyword.Reserved
 ' '           Text
 '('           Punctuation
-'isDefined'   Name.Function
+'isDefined'   Name.Builtin
 '('           Punctuation
 'pmt'         Name.Variable
-'.'           Name.Function
+'.'           Operator
 'assetId'     Name.Variable
 ')'           Punctuation
 ')'           Punctuation
 ' '           Text
 'then'        Keyword.Reserved
 ' '           Text
-'toBase58String' Name.Function
+'toBase58String' Name.Builtin
 '('           Punctuation
-'value'       Name.Function
+'value'       Name.Builtin
 '('           Punctuation
 'pmt'         Name.Variable
-'.'           Name.Function
+'.'           Operator
 'assetId'     Name.Variable
 ')'           Punctuation
 ')'           Punctuation
@@ -428,15 +428,15 @@
 ' '           Text
 'callerAddressStr' Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
 'i'           Name.Variable
-'.'           Name.Function
+'.'           Operator
 'caller'      Name.Variable
-'.'           Name.Function
+'.'           Operator
 'bytes'       Name.Variable
-'.'           Name.Function
-'toBase58String' Name.Function
+'.'           Operator
+'toBase58String' Name.Builtin
 '('           Punctuation
 ')'           Punctuation
 '\n\n    '    Text
@@ -444,11 +444,11 @@
 ' '           Text
 'endHeight'   Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
-'getIntegerValue' Name.Function
+'getIntegerValue' Name.Builtin
 '('           Punctuation
-'this'        Name.Function
+'this'        Name.Builtin
 ','           Punctuation
 ' '           Text
 'auctionId'   Name.Variable
@@ -458,16 +458,16 @@
 ' '           Text
 'startPrice'  Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
-'getIntegerValue' Name.Function
+'getIntegerValue' Name.Builtin
 '('           Punctuation
-'this'        Name.Function
+'this'        Name.Builtin
 ','           Punctuation
 ' '           Text
 'auctionId'   Name.Variable
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
 '"'           Literal.String
 '_'           Literal.String
@@ -488,16 +488,16 @@
 ' '           Text
 'priceAssetId' Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
-'getStringValue' Name.Function
+'getStringValue' Name.Builtin
 '('           Punctuation
-'this'        Name.Function
+'this'        Name.Builtin
 ','           Punctuation
 ' '           Text
 'auctionId'   Name.Variable
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
 '"'           Literal.String
 '_'           Literal.String
@@ -520,16 +520,16 @@
 ' '           Text
 'winAmount'   Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
-'getInteger'  Name.Function
+'getInteger'  Name.Builtin
 '('           Punctuation
-'this'        Name.Function
+'this'        Name.Builtin
 ','           Punctuation
 ' '           Text
 'auctionId'   Name.Variable
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
 '"'           Literal.String
 '_'           Literal.String
@@ -549,16 +549,16 @@
 ' '           Text
 'winner'      Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
-'getString'   Name.Function
+'getString'   Name.Builtin
 '('           Punctuation
-'this'        Name.Function
+'this'        Name.Builtin
 ','           Punctuation
 ' '           Text
 'auctionId'   Name.Variable
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
 '"'           Literal.String
 '_'           Literal.String
@@ -575,21 +575,21 @@
 ' '           Text
 'bidFromTheSameUser' Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
-'isDefined'   Name.Function
+'isDefined'   Name.Builtin
 '('           Punctuation
 'winner'      Name.Variable
 ')'           Punctuation
 ' '           Text
-'&&'          Name.Function
+'&&'          Operator
 ' '           Text
-'value'       Name.Function
+'value'       Name.Builtin
 '('           Punctuation
 'winner'      Name.Variable
 ')'           Punctuation
 ' '           Text
-'=='          Name.Function
+'=='          Operator
 ' '           Text
 'callerAddressStr' Name.Variable
 '\n    '      Text
@@ -597,13 +597,13 @@
 ' '           Text
 'totalBidAmount' Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
 'pmt'         Name.Variable
-'.'           Name.Function
+'.'           Operator
 'amount'      Name.Variable
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
 'if'          Keyword.Reserved
 ' '           Text
@@ -611,7 +611,7 @@
 ' '           Text
 'then'        Keyword.Reserved
 '\n                                         ' Text
-'value'       Name.Function
+'value'       Name.Builtin
 '('           Punctuation
 'winAmount'   Name.Variable
 ')'           Punctuation
@@ -623,18 +623,18 @@
 'if'          Keyword.Reserved
 ' '           Text
 '('           Punctuation
-'lastBlock'   Name.Function
-'.'           Name.Function
-'height'      Name.Function
+'lastBlock'   Name.Builtin
+'.'           Operator
+'height'      Name.Builtin
 ' '           Text
-'>='          Name.Function
+'>='          Operator
 ' '           Text
 'endHeight'   Name.Variable
 ')'           Punctuation
 ' '           Text
 'then'        Keyword.Reserved
 ' \n        ' Text
-'throw'       Name.Function
+'throw'       Name.Builtin
 '('           Punctuation
 '"'           Literal.String
 'A'           Literal.String
@@ -671,14 +671,14 @@
 '('           Punctuation
 'priceAssetId' Name.Variable
 ' '           Text
-'!='          Name.Function
+'!='          Operator
 ' '           Text
 'pmtAssetIdStr' Name.Variable
 ')'           Punctuation
 ' '           Text
 'then'        Keyword.Reserved
 ' \n        ' Text
-'throw'       Name.Function
+'throw'       Name.Builtin
 '('           Punctuation
 '"'           Literal.String
 'B'           Literal.String
@@ -705,11 +705,11 @@
 "'"           Literal.String
 '"'           Literal.String
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
 'priceAssetId' Name.Variable
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
 '"'           Literal.String
 "'"           Literal.String
@@ -721,42 +721,42 @@
 'if'          Keyword.Reserved
 ' '           Text
 '('           Punctuation
-'isDefined'   Name.Function
+'isDefined'   Name.Builtin
 '('           Punctuation
 'winAmount'   Name.Variable
 ')'           Punctuation
 ' '           Text
-'&&'          Name.Function
+'&&'          Operator
 ' '           Text
 'totalBidAmount' Name.Variable
 ' '           Text
-'<='          Name.Function
+'<='          Operator
 ' '           Text
-'value'       Name.Function
+'value'       Name.Builtin
 '('           Punctuation
 'winAmount'   Name.Variable
 ')'           Punctuation
 ' '           Text
-'||'          Name.Function
+'||'          Operator
 '\n        '  Text
-'!'           Name.Function
-'isDefined'   Name.Function
+'!'           Operator
+'isDefined'   Name.Builtin
 '('           Punctuation
 'winAmount'   Name.Variable
 ')'           Punctuation
 ' '           Text
-'&&'          Name.Function
+'&&'          Operator
 ' '           Text
 'totalBidAmount' Name.Variable
 ' '           Text
-'<='          Name.Function
+'<='          Operator
 ' '           Text
 'startPrice'  Name.Variable
 ')'           Punctuation
 ' '           Text
 'then'        Keyword.Reserved
 ' \n        ' Text
-'throw'       Name.Function
+'throw'       Name.Builtin
 '('           Punctuation
 '"'           Literal.String
 'B'           Literal.String
@@ -783,20 +783,20 @@
 ' '           Literal.String
 '"'           Literal.String
 ' \n           ' Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
-'toString'    Name.Function
+'toString'    Name.Builtin
 '('           Punctuation
 'if'          Keyword.Reserved
 ' '           Text
-'isDefined'   Name.Function
+'isDefined'   Name.Builtin
 '('           Punctuation
 'winAmount'   Name.Variable
 ')'           Punctuation
 ' '           Text
 'then'        Keyword.Reserved
 ' '           Text
-'value'       Name.Function
+'value'       Name.Builtin
 '('           Punctuation
 'winAmount'   Name.Variable
 ')'           Punctuation
@@ -814,10 +814,10 @@
 '('           Punctuation
 'bidFromTheSameUser' Name.Variable
 ' '           Text
-'||'          Name.Function
+'||'          Operator
 ' '           Text
-'!'           Name.Function
-'isDefined'   Name.Function
+'!'           Operator
+'isDefined'   Name.Builtin
 '('           Punctuation
 'winner'      Name.Variable
 ')'           Punctuation
@@ -833,7 +833,7 @@
 '('           Punctuation
 'auctionId'   Name.Variable
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
 '"'           Literal.String
 '_'           Literal.String
@@ -854,7 +854,7 @@
 '('           Punctuation
 'auctionId'   Name.Variable
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
 '"'           Literal.String
 '_'           Literal.String
@@ -884,11 +884,11 @@
 ' '           Text
 'previousBidderAddr' Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
-'addressFromStringValue' Name.Function
+'addressFromStringValue' Name.Builtin
 '('           Punctuation
-'value'       Name.Function
+'value'       Name.Builtin
 '('           Punctuation
 'winner'      Name.Variable
 ')'           Punctuation
@@ -898,14 +898,14 @@
 ' '           Text
 'priceAsset'  Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
 'if'          Keyword.Reserved
 ' '           Text
 '('           Punctuation
 'priceAssetId' Name.Variable
 ' '           Text
-'=='          Name.Function
+'=='          Operator
 ' '           Text
 '"'           Literal.String
 'W'           Literal.String
@@ -915,11 +915,11 @@
 'S'           Literal.String
 '"'           Literal.String
 ' '           Text
-'||'          Name.Function
+'||'          Operator
 ' '           Text
 'priceAssetId' Name.Variable
 ' '           Text
-'=='          Name.Function
+'=='          Operator
 ' '           Text
 '"'           Literal.String
 '"'           Literal.String
@@ -927,11 +927,11 @@
 ' '           Text
 'then'        Keyword.Reserved
 ' '           Text
-'unit'        Name.Function
+'unit'        Name.Builtin
 ' '           Text
 'else'        Keyword.Reserved
 ' '           Text
-'fromBase58String' Name.Function
+'fromBase58String' Name.Builtin
 '('           Punctuation
 'priceAssetId' Name.Variable
 ')'           Punctuation
@@ -947,7 +947,7 @@
 '('           Punctuation
 'auctionId'   Name.Variable
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
 '"'           Literal.String
 '_'           Literal.String
@@ -968,7 +968,7 @@
 '('           Punctuation
 'auctionId'   Name.Variable
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
 '"'           Literal.String
 '_'           Literal.String
@@ -1000,7 +1000,7 @@
 'previousBidderAddr' Name.Variable
 ','           Punctuation
 ' '           Text
-'value'       Name.Function
+'value'       Name.Builtin
 '('           Punctuation
 'winAmount'   Name.Variable
 ')'           Punctuation
@@ -1028,15 +1028,15 @@
 
 'func'        Keyword.Reserved
 ' '           Text
-'withdraw'    Name.Variable
+'withdraw'    Name.Function
 '('           Punctuation
 'auctionId'   Name.Variable
-':'           Name.Function
+':'           Operator
 ' '           Text
 'String'      Keyword.Type
 ')'           Punctuation
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
 '{'           Punctuation
 '\n\n    '    Text
@@ -1044,12 +1044,12 @@
 ' '           Text
 'pmt'         Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
-'extract'     Name.Function
+'extract'     Name.Builtin
 '('           Punctuation
 'i'           Name.Variable
-'.'           Name.Function
+'.'           Operator
 'payment'     Name.Variable
 ')'           Punctuation
 '    \n    '  Text
@@ -1057,27 +1057,27 @@
 ' '           Text
 'pmtAssetIdStr' Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
 'if'          Keyword.Reserved
 ' '           Text
 '('           Punctuation
-'isDefined'   Name.Function
+'isDefined'   Name.Builtin
 '('           Punctuation
 'pmt'         Name.Variable
-'.'           Name.Function
+'.'           Operator
 'assetId'     Name.Variable
 ')'           Punctuation
 ')'           Punctuation
 ' '           Text
 'then'        Keyword.Reserved
 ' '           Text
-'toBase58String' Name.Function
+'toBase58String' Name.Builtin
 '('           Punctuation
-'value'       Name.Function
+'value'       Name.Builtin
 '('           Punctuation
 'pmt'         Name.Variable
-'.'           Name.Function
+'.'           Operator
 'assetId'     Name.Variable
 ')'           Punctuation
 ')'           Punctuation
@@ -1096,15 +1096,15 @@
 ' '           Text
 'callerAddressStr' Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
 'i'           Name.Variable
-'.'           Name.Function
+'.'           Operator
 'caller'      Name.Variable
-'.'           Name.Function
+'.'           Operator
 'bytes'       Name.Variable
-'.'           Name.Function
-'toBase58String' Name.Function
+'.'           Operator
+'toBase58String' Name.Builtin
 '('           Punctuation
 ')'           Punctuation
 '\n\n    '    Text
@@ -1112,11 +1112,11 @@
 ' '           Text
 'endHeight'   Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
-'getIntegerValue' Name.Function
+'getIntegerValue' Name.Builtin
 '('           Punctuation
-'this'        Name.Function
+'this'        Name.Builtin
 ','           Punctuation
 ' '           Text
 'auctionId'   Name.Variable
@@ -1126,16 +1126,16 @@
 ' '           Text
 'organizer'   Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
-'getStringValue' Name.Function
+'getStringValue' Name.Builtin
 '('           Punctuation
-'this'        Name.Function
+'this'        Name.Builtin
 ','           Punctuation
 ' '           Text
 'auctionId'   Name.Variable
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
 '"'           Literal.String
 '_'           Literal.String
@@ -1155,16 +1155,16 @@
 ' '           Text
 'winner'      Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
-'getString'   Name.Function
+'getString'   Name.Builtin
 '('           Punctuation
-'this'        Name.Function
+'this'        Name.Builtin
 ','           Punctuation
 ' '           Text
 'auctionId'   Name.Variable
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
 '"'           Literal.String
 '_'           Literal.String
@@ -1181,16 +1181,16 @@
 ' '           Text
 'lotAssetId'  Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
-'getStringValue' Name.Function
+'getStringValue' Name.Builtin
 '('           Punctuation
-'this'        Name.Function
+'this'        Name.Builtin
 ','           Punctuation
 ' '           Text
 'auctionId'   Name.Variable
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
 '"'           Literal.String
 '_'           Literal.String
@@ -1212,16 +1212,16 @@
 ' '           Text
 'lotAmount'   Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
-'getIntegerValue' Name.Function
+'getIntegerValue' Name.Builtin
 '('           Punctuation
-'this'        Name.Function
+'this'        Name.Builtin
 ','           Punctuation
 ' '           Text
 'auctionId'   Name.Variable
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
 '"'           Literal.String
 '_'           Literal.String
@@ -1242,16 +1242,16 @@
 ' '           Text
 'priceAssetId' Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
-'getStringValue' Name.Function
+'getStringValue' Name.Builtin
 '('           Punctuation
-'this'        Name.Function
+'this'        Name.Builtin
 ','           Punctuation
 ' '           Text
 'auctionId'   Name.Variable
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
 '"'           Literal.String
 '_'           Literal.String
@@ -1274,16 +1274,16 @@
 ' '           Text
 'winAmount'   Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
-'getIntegerValue' Name.Function
+'getIntegerValue' Name.Builtin
 '('           Punctuation
-'this'        Name.Function
+'this'        Name.Builtin
 ','           Punctuation
 ' '           Text
 'auctionId'   Name.Variable
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
 '"'           Literal.String
 '_'           Literal.String
@@ -1303,14 +1303,14 @@
 ' '           Text
 'lotAsset'    Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
 'if'          Keyword.Reserved
 ' '           Text
 '('           Punctuation
 'lotAssetId'  Name.Variable
 ' '           Text
-'=='          Name.Function
+'=='          Operator
 ' '           Text
 '"'           Literal.String
 'W'           Literal.String
@@ -1323,11 +1323,11 @@
 ' '           Text
 'then'        Keyword.Reserved
 ' '           Text
-'unit'        Name.Function
+'unit'        Name.Builtin
 ' '           Text
 'else'        Keyword.Reserved
 ' '           Text
-'fromBase58String' Name.Function
+'fromBase58String' Name.Builtin
 '('           Punctuation
 'lotAssetId'  Name.Variable
 ')'           Punctuation
@@ -1336,14 +1336,14 @@
 ' '           Text
 'priceAsset'  Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
 'if'          Keyword.Reserved
 ' '           Text
 '('           Punctuation
 'priceAssetId' Name.Variable
 ' '           Text
-'=='          Name.Function
+'=='          Operator
 ' '           Text
 '"'           Literal.String
 'W'           Literal.String
@@ -1353,11 +1353,11 @@
 'S'           Literal.String
 '"'           Literal.String
 ' '           Text
-'||'          Name.Function
+'||'          Operator
 ' '           Text
 'priceAssetId' Name.Variable
 ' '           Text
-'=='          Name.Function
+'=='          Operator
 ' '           Text
 '"'           Literal.String
 '"'           Literal.String
@@ -1365,11 +1365,11 @@
 ' '           Text
 'then'        Keyword.Reserved
 ' '           Text
-'unit'        Name.Function
+'unit'        Name.Builtin
 ' '           Text
 'else'        Keyword.Reserved
 ' '           Text
-'fromBase58String' Name.Function
+'fromBase58String' Name.Builtin
 '('           Punctuation
 'priceAssetId' Name.Variable
 ')'           Punctuation
@@ -1378,11 +1378,11 @@
 ' '           Text
 'winnerAddr'  Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
-'addressFromStringValue' Name.Function
+'addressFromStringValue' Name.Builtin
 '('           Punctuation
-'value'       Name.Function
+'value'       Name.Builtin
 '('           Punctuation
 'winner'      Name.Variable
 ')'           Punctuation
@@ -1392,11 +1392,11 @@
 ' '           Text
 'organizerAddr' Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
-'addressFromStringValue' Name.Function
+'addressFromStringValue' Name.Builtin
 '('           Punctuation
-'value'       Name.Function
+'value'       Name.Builtin
 '('           Punctuation
 'organizer'   Name.Variable
 ')'           Punctuation
@@ -1406,16 +1406,16 @@
 ' '           Text
 'betAmount'   Name.Variable
 ' '           Text
-'='           Name.Function
+'='           Operator
 ' '           Text
-'getInteger'  Name.Function
+'getInteger'  Name.Builtin
 '('           Punctuation
-'this'        Name.Function
+'this'        Name.Builtin
 ','           Punctuation
 ' '           Text
 'auctionId'   Name.Variable
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
 '"'           Literal.String
 '_'           Literal.String
@@ -1428,7 +1428,7 @@
 '_'           Literal.String
 '"'           Literal.String
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
 'callerAddressStr' Name.Variable
 ')'           Punctuation
@@ -1436,18 +1436,18 @@
 'if'          Keyword.Reserved
 ' '           Text
 '('           Punctuation
-'lastBlock'   Name.Function
-'.'           Name.Function
-'height'      Name.Function
+'lastBlock'   Name.Builtin
+'.'           Operator
+'height'      Name.Builtin
 ' '           Text
-'<'           Name.Function
+'<'           Operator
 ' '           Text
 'endHeight'   Name.Variable
 ')'           Punctuation
 ' '           Text
 'then'        Keyword.Reserved
 ' \n        ' Text
-'throw'       Name.Function
+'throw'       Name.Builtin
 '('           Punctuation
 '"'           Literal.String
 'A'           Literal.String
@@ -1485,8 +1485,8 @@
 'if'          Keyword.Reserved
 ' '           Text
 '('           Punctuation
-'!'           Name.Function
-'isDefined'   Name.Function
+'!'           Operator
+'isDefined'   Name.Builtin
 '('           Punctuation
 'winner'      Name.Variable
 ')'           Punctuation
@@ -1499,16 +1499,16 @@
 'if'          Keyword.Reserved
 ' '           Text
 '('           Punctuation
-'isDefined'   Name.Function
+'isDefined'   Name.Builtin
 '('           Punctuation
-'getString'   Name.Function
+'getString'   Name.Builtin
 '('           Punctuation
-'this'        Name.Function
+'this'        Name.Builtin
 ','           Punctuation
 ' '           Text
 'auctionId'   Name.Variable
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
 '"'           Literal.String
 '_'           Literal.String
@@ -1529,7 +1529,7 @@
 ' '           Text
 'then'        Keyword.Reserved
 '\n            ' Text
-'throw'       Name.Function
+'throw'       Name.Builtin
 '('           Punctuation
 '"'           Literal.String
 'O'           Literal.String
@@ -1585,7 +1585,7 @@
 '('           Punctuation
 'auctionId'   Name.Variable
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
 '"'           Literal.String
 '_'           Literal.String
@@ -1637,16 +1637,16 @@
 'if'          Keyword.Reserved
 ' '           Text
 '('           Punctuation
-'isDefined'   Name.Function
+'isDefined'   Name.Builtin
 '('           Punctuation
-'getString'   Name.Function
+'getString'   Name.Builtin
 '('           Punctuation
-'this'        Name.Function
+'this'        Name.Builtin
 ','           Punctuation
 ' '           Text
 'auctionId'   Name.Variable
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
 '"'           Literal.String
 '_'           Literal.String
@@ -1667,7 +1667,7 @@
 ' '           Text
 'then'        Keyword.Reserved
 '\n            ' Text
-'throw'       Name.Function
+'throw'       Name.Builtin
 '('           Punctuation
 '"'           Literal.String
 'L'           Literal.String
@@ -1750,7 +1750,7 @@
 '('           Punctuation
 'auctionId'   Name.Variable
 ' '           Text
-'+'           Name.Function
+'+'           Operator
 ' '           Text
 '"'           Literal.String
 '_'           Literal.String
@@ -1768,10 +1768,10 @@
 ','           Punctuation
 ' '           Text
 'winnerAddr'  Name.Variable
-'.'           Name.Function
+'.'           Operator
 'bytes'       Name.Variable
-'.'           Name.Function
-'toBase58String' Name.Function
+'.'           Operator
+'toBase58String' Name.Builtin
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation

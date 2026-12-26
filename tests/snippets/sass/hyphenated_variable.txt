@@ -1,0 +1,27 @@
+---input---
+$font-size: 16px
+body
+  font-size: $font-size
+
+---tokens---
+''            Text.Whitespace
+'$font-size'  Name.Variable
+':'           Operator
+' '           Text.Whitespace
+'16'          Literal.Number.Integer
+'px'          Keyword.Type
+'\n'          Text.Whitespace
+
+''            Text.Whitespace
+'body'        Name.Tag
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+''            Name.Attribute
+'font-size'   Name.Attribute
+':'           Operator
+' '           Text.Whitespace
+'$font-size'  Name.Variable
+'\n'          Text.Whitespace
+
+''            Text.Whitespace

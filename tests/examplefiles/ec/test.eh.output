@@ -18,11 +18,11 @@
 
 '#'           Comment.Preproc
 'ifndef YYTOKENTYPE' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 ' define YYTOKENTYPE' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '   '         Text.Whitespace
 '/* Put the tokens into the symbol table, so that GDB and other debuggers\n      know about them.  */' Comment.Multiline
@@ -996,431 +996,431 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define IDENTIFIER 258' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define CONSTANT 259' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define STRING_LITERAL 260' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define SIZEOF 261' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define PTR_OP 262' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define INC_OP 263' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define DEC_OP 264' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define LEFT_OP 265' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define RIGHT_OP 266' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define LE_OP 267' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define GE_OP 268' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define EQ_OP 269' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define NE_OP 270' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define AND_OP 271' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define OR_OP 272' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define MUL_ASSIGN 273' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define DIV_ASSIGN 274' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define MOD_ASSIGN 275' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define ADD_ASSIGN 276' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define SUB_ASSIGN 277' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define LEFT_ASSIGN 278' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define RIGHT_ASSIGN 279' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define AND_ASSIGN 280' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define XOR_ASSIGN 281' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define OR_ASSIGN 282' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define TYPE_NAME 283' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define TYPEDEF 284' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define EXTERN 285' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define STATIC 286' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define AUTO 287' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define REGISTER 288' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define CHAR 289' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define SHORT 290' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define INT 291' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define UINT 292' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define INT64 293' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define LONG 294' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define SIGNED 295' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define UNSIGNED 296' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define FLOAT 297' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define DOUBLE 298' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define CONST 299' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define VOLATILE 300' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define VOID 301' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define VALIST 302' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define STRUCT 303' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define UNION 304' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define ENUM 305' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define ELLIPSIS 306' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define CASE 307' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define DEFAULT 308' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define IF 309' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define SWITCH 310' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define WHILE 311' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define DO 312' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define FOR 313' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define GOTO 314' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define CONTINUE 315' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define BREAK 316' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define RETURN 317' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define IFX 318' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define ELSE 319' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define CLASS 320' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define THISCLASS 321' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define CLASS_NAME 322' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define PROPERTY 323' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define SETPROP 324' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define GETPROP 325' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define NEWOP 326' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define RENEW 327' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define DELETE 328' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define EXT_DECL 329' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define EXT_STORAGE 330' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define IMPORT 331' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define DEFINE 332' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define VIRTUAL 333' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define EXT_ATTRIB 334' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define PUBLIC 335' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define PRIVATE 336' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define TYPED_OBJECT 337' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define ANY_OBJECT 338' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define _INCREF 339' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define EXTENSION 340' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define ASM 341' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define TYPEOF 342' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define WATCH 343' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define STOPWATCHING 344' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define FIREWATCHERS 345' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define WATCHABLE 346' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define CLASS_DESIGNER 347' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define CLASS_NO_EXPANSION 348' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define CLASS_FIXED 349' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define ISPROPSET 350' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define CLASS_DEFAULT_PROPERTY 351' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define PROPERTY_CATEGORY 352' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define CLASS_DATA 353' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define CLASS_PROPERTY 354' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define SUBCLASS 355' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define NAMESPACE 356' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define NEW0OP 357' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define RENEW0 358' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define VAARG 359' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define DBTABLE 360' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define DBFIELD 361' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define DBINDEX 362' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define DATABASE_OPEN 363' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -1432,11 +1432,11 @@
 
 '#'           Comment.Preproc
 'if ! defined (YYSTYPE) && ! defined (YYSTYPE_IS_DECLARED)' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'line 42 "grammar.y"' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 'typedef'     Keyword
 ' '           Text.Whitespace
@@ -1712,24 +1712,24 @@
 
 '#'           Comment.Preproc
 'line 293 "grammar.eh"' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 ' define yystype YYSTYPE ' Comment.Preproc
 '/* obsolescent; will be withdrawn */' Comment.Multiline
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 ' define YYSTYPE_IS_DECLARED 1' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 ' define YYSTYPE_IS_TRIVIAL 1' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -1745,7 +1745,7 @@
 
 '#'           Comment.Preproc
 'if ! defined (YYLTYPE) && ! defined (YYLTYPE_IS_DECLARED)' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 'typedef'     Keyword
 ' '           Text.Whitespace
@@ -1794,19 +1794,19 @@
 '#'           Comment.Preproc
 ' define yyltype YYLTYPE ' Comment.Preproc
 '/* obsolescent; will be withdrawn */' Comment.Multiline
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 ' define YYLTYPE_IS_DECLARED 1' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 ' define YYLTYPE_IS_TRIVIAL 1' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 

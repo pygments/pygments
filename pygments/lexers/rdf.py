@@ -110,7 +110,7 @@ class SparqlLexer(RegexLexer):
             #  # variables ::
             ('[?$]' + VARNAME, Name.Variable),
             # prefixed names ::
-            (r'(' + PN_PREFIX + r')?(\:)(' + PN_LOCAL + r')?',
+            (r'(' + PN_PREFIX + r')?(:)(' + PN_LOCAL + r')?',
              bygroups(Name.Namespace, Punctuation, Name.Tag)),
             # function names ::
             (r'(?i)(str|lang|langmatches|datatype|bound|iri|uri|bnode|rand|abs|'
@@ -120,9 +120,9 @@ class SparqlLexer(RegexLexer):
              r'sha512|coalesce|if|strlang|strdt|sameterm|isiri|isuri|isblank|'
              r'isliteral|isnumeric|regex|substr|replace|exists|not\s+exists|'
              r'count|sum|min|max|avg|sample|group_concat|separator)\b',
-             Name.Function),
+             Name.Builtin),
             # boolean literals ::
-            (r'(true|false)', Keyword.Constant),
+            (r'true|false', Keyword.Constant),
             # double literals ::
             (r'[+\-]?(\d+\.\d*' + EXPONENT + r'|\.?\d+' + EXPONENT + ')', Number.Float),
             # decimal literals ::
@@ -130,7 +130,7 @@ class SparqlLexer(RegexLexer):
             # integer literals ::
             (r'[+\-]?\d+', Number.Integer),
             # operators ::
-            (r'(\|\||&&|=|\*|\-|\+|/|!=|<=|>=|!|<|>)', Operator),
+            (r'\|\||&&|=|\*|\-|\+|/|!=|<=|>=|!|<|>', Operator),
             # punctuation characters ::
             (r'[(){}.;,:^\[\]]', Punctuation),
             # line comments ::
@@ -172,7 +172,7 @@ class SparqlLexer(RegexLexer):
         ],
         'end-of-string': [
             (r'(@)([a-zA-Z]+(?:-[a-zA-Z0-9]+)*)',
-             bygroups(Operator, Name.Function), '#pop:2'),
+             bygroups(Operator, String.Affix), '#pop:2'),
             (r'\^\^', Operator, '#pop:2'),
             default('#pop:2'),
         ],
@@ -238,7 +238,7 @@ class TurtleLexer(RegexLexer):
                 PN_CHARS_GRP + ':]|' + PLX + '))?')
 
     patterns = {
-        'PNAME_NS': r'((?:[a-zA-Z][\w-]*)?\:)',  # Simplified character range
+        'PNAME_NS': r'((?:[a-zA-Z][\w-]*)?:)',  # Simplified character range
         'IRIREF': r'(<[^<>"{}|^`\\\x00-\x20]*>)'
     }
 
@@ -261,7 +261,7 @@ class TurtleLexer(RegexLexer):
             (r'{IRIREF}'.format(**patterns), Name.Variable),
 
             # PrefixedName
-            (r'(' + PN_PREFIX + r')?(\:)(' + PN_LOCAL + r')?',
+            (r'(' + PN_PREFIX + r')?(:)(' + PN_LOCAL + r')?',
              bygroups(Name.Namespace, Punctuation, Name.Tag)),
 
             # BlankNodeLabel
@@ -419,10 +419,10 @@ class ShExCLexer(RegexLexer):
             # blank nodes ::
             ('(' + BLANK_NODE_LABEL + ')', Name.Label),
             # prefixed names ::
-            (r'(' + PN_PREFIX + r')?(\:)(' + PN_LOCAL + ')?',
+            (r'(' + PN_PREFIX + r')?(:)(' + PN_LOCAL + ')?',
              bygroups(Name.Namespace, Punctuation, Name.Tag)),
             # boolean literals ::
-            (r'(true|false)', Keyword.Constant),
+            (r'true|false', Keyword.Constant),
             # double literals ::
             (r'[+\-]?(\d+\.\d*' + EXPONENT + r'|\.?\d+' + EXPONENT + ')', Number.Float),
             # decimal literals ::
@@ -473,7 +473,7 @@ class ShExCLexer(RegexLexer):
         ],
         'end-of-string': [
             (r'(@)([a-zA-Z]+(?:-[a-zA-Z0-9]+)*)',
-             bygroups(Operator, Name.Function), '#pop:2'),
+             bygroups(Operator, String.Affix), '#pop:2'),
             (r'\^\^', Operator, '#pop:2'),
             default('#pop:2'),
         ],

@@ -1,0 +1,10 @@
+---input---
+X = 'a\'.
+Y = "b".
+
+---tokens---
+'X'           Name.Variable
+' '           Text
+'='           Operator
+' '           Text
+'\'a\\\'.\nY = "b".\n' Literal.String.Atom

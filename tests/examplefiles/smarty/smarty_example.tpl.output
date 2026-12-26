@@ -35,7 +35,7 @@
 '}'           Comment.Preproc
 '\n<!-- ENTRIES START -->\n    ' Other
 '{'           Comment.Preproc
-'serendipity_hookPlugin' Name.Function
+'serendipity_hookPlugin' Name.Function.Call
 ' '           Text
 'hook'        Name.Attribute
 '='           Operator
@@ -47,7 +47,7 @@
 '}'           Comment.Preproc
 '\n\n    '    Other
 '{'           Comment.Preproc
-'foreach'     Name.Function
+'foreach'     Keyword
 ' '           Text
 'from'        Name.Attribute
 '='           Operator
@@ -59,7 +59,7 @@
 '}'           Comment.Preproc
 '\n    <div class="serendipity_Entry_Date">\n        ' Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$dategroup.is_sticky' Name.Variable
 '}'           Comment.Preproc
@@ -69,7 +69,7 @@
 '}'           Comment.Preproc
 '</h3>\n        ' Other
 '{'           Comment.Preproc
-'else'        Name.Function
+'else'        Keyword
 '}'           Comment.Preproc
 '\n        <h3 class="serendipity_date">' Other
 '{'           Comment.Preproc
@@ -82,11 +82,11 @@
 '}'           Comment.Preproc
 '</h3>\n        ' Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '\n\n        ' Other
 '{'           Comment.Preproc
-'foreach'     Name.Function
+'foreach'     Keyword
 ' '           Text
 'from'        Name.Attribute
 '='           Operator
@@ -113,23 +113,23 @@
 '}'           Comment.Preproc
 ' '           Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$entry.is_entry_owner' Name.Variable
 '}'           Comment.Preproc
 'serendipity_entry_author_self' Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '">\n            ' Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$entry.categories' Name.Variable
 '}'           Comment.Preproc
 '\n            <span class="serendipity_entryIcon">\n            ' Other
 '{'           Comment.Preproc
-'foreach'     Name.Function
+'foreach'     Keyword
 ' '           Text
 'from'        Name.Attribute
 '='           Operator
@@ -141,7 +141,7 @@
 '}'           Comment.Preproc
 '\n                ' Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$category.category_icon' Name.Variable
 '}'           Comment.Preproc
@@ -175,15 +175,15 @@
 '}'           Comment.Preproc
 '" /></a>\n                ' Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '\n            ' Other
 '{'           Comment.Preproc
-'/foreach'    Name.Function
+'/foreach'    Name.Tag
 '}'           Comment.Preproc
 '\n            </span>\n            ' Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '\n\n            <div class="serendipity_entry_body">\n                ' Other
 '{'           Comment.Preproc
@@ -191,7 +191,7 @@
 '}'           Comment.Preproc
 '\n            </div>\n\n            ' Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$entry.is_extended' Name.Variable
 '}'           Comment.Preproc
@@ -201,11 +201,11 @@
 '}'           Comment.Preproc
 '</div>\n            ' Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '\n\n            ' Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$entry.has_extended' Name.Variable
 ' '           Text
@@ -236,7 +236,7 @@
 '}'           Comment.Preproc
 '</a></p><br />\n            ' Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 "\n\n            <div class='serendipity_entryFooter'>\n                " Other
 '{'           Comment.Preproc
@@ -252,7 +252,7 @@
 '}'           Comment.Preproc
 '</a>\n                ' Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$entry.categories' Name.Variable
 '}'           Comment.Preproc
@@ -262,7 +262,7 @@
 '}'           Comment.Preproc
 ' '           Other
 '{'           Comment.Preproc
-'foreach'     Name.Function
+'foreach'     Keyword
 ' '           Text
 'from'        Name.Attribute
 '='           Operator
@@ -289,7 +289,7 @@
 '}'           Comment.Preproc
 '</a>'        Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 'not'         Name.Attribute
 ' '           Text
@@ -297,24 +297,24 @@
 '}'           Comment.Preproc
 ', '          Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '{'           Comment.Preproc
-'/foreach'    Name.Function
+'/foreach'    Name.Tag
 '}'           Comment.Preproc
 '\n                ' Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '\n\n                ' Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$entry.has_comments' Name.Variable
 '}'           Comment.Preproc
 '\n                    ' Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$use_popups' Name.Variable
 '}'           Comment.Preproc
@@ -332,7 +332,7 @@
 '}'           Comment.Preproc
 ')</a>\n                    ' Other
 '{'           Comment.Preproc
-'else'        Name.Function
+'else'        Keyword
 '}'           Comment.Preproc
 '\n                        | <a href="' Other
 '{'           Comment.Preproc
@@ -348,21 +348,21 @@
 '}'           Comment.Preproc
 ')</a>\n                    ' Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '\n                ' Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '\n\n                ' Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$entry.has_trackbacks' Name.Variable
 '}'           Comment.Preproc
 '\n                    ' Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$use_popups' Name.Variable
 '}'           Comment.Preproc
@@ -380,7 +380,7 @@
 '}'           Comment.Preproc
 ')</a>\n                    ' Other
 '{'           Comment.Preproc
-'else'        Name.Function
+'else'        Keyword
 '}'           Comment.Preproc
 '\n                        | <a href="' Other
 '{'           Comment.Preproc
@@ -396,15 +396,15 @@
 '}'           Comment.Preproc
 ')</a>\n                    ' Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '\n                ' Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '\n\n                ' Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$entry.is_entry_owner' Name.Variable
 ' '           Text
@@ -424,7 +424,7 @@
 '}'           Comment.Preproc
 '</a>\n                ' Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '\n\n                ' Other
 '{'           Comment.Preproc
@@ -452,7 +452,7 @@
 '}'           Comment.Preproc
 '\n\n        ' Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$is_single_entry' Name.Variable
 ' '           Text
@@ -470,7 +470,7 @@
 '}'           Comment.Preproc
 '\n            ' Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$CONST.DATA_UNSUBSCRIBED' Name.Variable
 '}'           Comment.Preproc
@@ -485,11 +485,11 @@
 '}'           Comment.Preproc
 '</div><br />\n            ' Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '\n\n            ' Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$CONST.DATA_TRACKBACK_DELETED' Name.Variable
 '}'           Comment.Preproc
@@ -504,11 +504,11 @@
 '}'           Comment.Preproc
 '</div><br />\n            ' Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '\n\n            ' Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$CONST.DATA_TRACKBACK_APPROVED' Name.Variable
 '}'           Comment.Preproc
@@ -523,11 +523,11 @@
 '}'           Comment.Preproc
 '</div><br />\n            ' Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '\n\n            ' Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$CONST.DATA_COMMENT_DELETED' Name.Variable
 '}'           Comment.Preproc
@@ -542,11 +542,11 @@
 '}'           Comment.Preproc
 '</div><br />\n            ' Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '\n\n            ' Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$CONST.DATA_COMMENT_APPROVED' Name.Variable
 '}'           Comment.Preproc
@@ -561,15 +561,15 @@
 '}'           Comment.Preproc
 '</div><br />\n            ' Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '\n\n        ' Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '\n\n        ' Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$is_single_entry' Name.Variable
 ' '           Text
@@ -609,7 +609,7 @@
 '}'           Comment.Preproc
 '</a>\n                    </div>\n                    <br />\n                        ' Other
 '{'           Comment.Preproc
-'serendipity_printTrackbacks' Name.Function
+'serendipity_printTrackbacks' Name.Function.Call
 ' '           Text
 'entry'       Name.Attribute
 '='           Operator
@@ -625,7 +625,7 @@
 '}'           Comment.Preproc
 '\n                ' Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$entry.viewmode' Name.Variable
 ' '           Text
@@ -647,7 +647,7 @@
 '}'           Comment.Preproc
 '</a>)\n                ' Other
 '{'           Comment.Preproc
-'else'        Name.Function
+'else'        Keyword
 '}'           Comment.Preproc
 '\n                    (<a href="' Other
 '{'           Comment.Preproc
@@ -663,11 +663,11 @@
 '}'           Comment.Preproc
 ')\n                ' Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '\n                </div>\n                <br />\n                    ' Other
 '{'           Comment.Preproc
-'serendipity_printComments' Name.Function
+'serendipity_printComments' Name.Function.Call
 ' '           Text
 'entry'       Name.Attribute
 '='           Operator
@@ -679,13 +679,13 @@
 '}'           Comment.Preproc
 '\n\n                ' Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$entry.is_entry_owner' Name.Variable
 '}'           Comment.Preproc
 '\n                    ' Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$entry.allow_comments' Name.Variable
 '}'           Comment.Preproc
@@ -699,7 +699,7 @@
 '}'           Comment.Preproc
 '</a>)</div>\n                    ' Other
 '{'           Comment.Preproc
-'else'        Name.Function
+'else'        Keyword
 '}'           Comment.Preproc
 '\n                    <div class="serendipity_center">(<a href="' Other
 '{'           Comment.Preproc
@@ -711,15 +711,15 @@
 '}'           Comment.Preproc
 '</a>)</div>\n                    ' Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '\n                ' Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '\n                <a id="feedback"></a>\n\n                ' Other
 '{'           Comment.Preproc
-'foreach'     Name.Function
+'foreach'     Keyword
 ' '           Text
 'from'        Name.Attribute
 '='           Operator
@@ -735,11 +735,11 @@
 '}'           Comment.Preproc
 '</div>\n                ' Other
 '{'           Comment.Preproc
-'/foreach'    Name.Function
+'/foreach'    Name.Tag
 '}'           Comment.Preproc
 '\n\n                ' Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$is_comment_added' Name.Variable
 '}'           Comment.Preproc
@@ -749,7 +749,7 @@
 '}'           Comment.Preproc
 '</div>\n\n                ' Other
 '{'           Comment.Preproc
-'elseif'      Name.Function
+'elseif'      Keyword
 ' '           Text
 '$is_comment_moderate' Name.Variable
 '}'           Comment.Preproc
@@ -763,7 +763,7 @@
 '}'           Comment.Preproc
 '</div>\n\n                ' Other
 '{'           Comment.Preproc
-'elseif'      Name.Function
+'elseif'      Keyword
 ' '           Text
 'not'         Name.Attribute
 ' '           Text
@@ -775,7 +775,7 @@
 '}'           Comment.Preproc
 '</div>\n\n                ' Other
 '{'           Comment.Preproc
-'else'        Name.Function
+'else'        Keyword
 '}'           Comment.Preproc
 '\n\n                <br />\n                <div class="serendipity_commentsTitle">' Other
 '{'           Comment.Preproc
@@ -787,11 +787,11 @@
 '}'           Comment.Preproc
 '\n\n                ' Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '\n            </div>\n        ' Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '\n\n        ' Other
 '{'           Comment.Preproc
@@ -799,15 +799,15 @@
 '}'           Comment.Preproc
 '\n        '  Other
 '{'           Comment.Preproc
-'/foreach'    Name.Function
+'/foreach'    Name.Tag
 '}'           Comment.Preproc
 '\n    </div>\n    ' Other
 '{'           Comment.Preproc
-'foreachelse' Name.Function
+'foreachelse' Keyword
 '}'           Comment.Preproc
 '\n    '      Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 'not'         Name.Attribute
 ' '           Text
@@ -819,28 +819,28 @@
 '}'           Comment.Preproc
 '\n    '      Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '\n    '      Other
 '{'           Comment.Preproc
-'/foreach'    Name.Function
+'/foreach'    Name.Tag
 '}'           Comment.Preproc
 '\n\n'        Other
 
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$footer_info' Name.Variable
 '}'           Comment.Preproc
 '\n    <div class="serendipity_pageFooter">\n    ' Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$footer_info' Name.Variable
 '}'           Comment.Preproc
 '\n        '  Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$footer_prev_page' Name.Variable
 '}'           Comment.Preproc
@@ -854,23 +854,23 @@
 '}'           Comment.Preproc
 '</a></span>\n        ' Other
 '{'           Comment.Preproc
-'else'        Name.Function
+'else'        Keyword
 '}'           Comment.Preproc
 '\n        <span class="previous">&#160;</span>\n        ' Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '\n    '      Other
 '{'           Comment.Preproc
-'else'        Name.Function
+'else'        Keyword
 '}'           Comment.Preproc
 '\n    '      Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '\n\n    '    Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$footer_info' Name.Variable
 '}'           Comment.Preproc
@@ -880,17 +880,17 @@
 '}'           Comment.Preproc
 ')</span>\n    ' Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '\n\n    '    Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$footer_info' Name.Variable
 '}'           Comment.Preproc
 '\n        '  Other
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$footer_next_page' Name.Variable
 '}'           Comment.Preproc
@@ -904,27 +904,27 @@
 '}'           Comment.Preproc
 ' &raquo;</a></span>\n        ' Other
 '{'           Comment.Preproc
-'else'        Name.Function
+'else'        Keyword
 '}'           Comment.Preproc
 '\n        <span class="next">&#160;</span>\n        ' Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '\n    '      Other
 '{'           Comment.Preproc
-'else'        Name.Function
+'else'        Keyword
 '}'           Comment.Preproc
 '\n    '      Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '\n    </div>' Other
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '\n    '      Other
 '{'           Comment.Preproc
-'serendipity_hookPlugin' Name.Function
+'serendipity_hookPlugin' Name.Function.Call
 ' '           Text
 'hook'        Name.Attribute
 '='           Operator

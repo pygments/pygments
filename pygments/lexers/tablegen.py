@@ -132,7 +132,7 @@ class TableGenLexer(RegexLexer):
             (words(KEYWORDS_TYPE, suffix=r'\b'), Keyword.Type),
 
             # Bang operators
-            (words(BANG_OPERATORS, prefix=r'\!', suffix=r'\b'), Operator),
+            (words(BANG_OPERATORS, prefix=r'!', suffix=r'\b'), Operator),
             # Unknown bang operators are an error
             (r'![a-zA-Z]+', Error),
 

@@ -53,7 +53,7 @@ class FantomLexer(RegexLexer):
         'literals': [
             (r'\b-?[\d_]+(ns|ms|sec|min|hr|day)', Number),   # Duration
             (r'\b-?[\d_]*\.[\d_]+(ns|ms|sec|min|hr|day)', Number),  # Duration with dot
-            (r'\b-?(\d+)?\.\d+(f|F|d|D)?', Number.Float),    # Float/Decimal
+            (r'\b-?(\d+)?\.\d+[fFdD]?', Number.Float),    # Float/Decimal
             (r'\b-?0x[0-9a-fA-F_]+', Number.Hex),            # Hex
             (r'\b-?[\d_]+', Number.Integer),                 # Int
             (r"'\\.'|'[^\\]'|'\\u[0-9a-f]{4}'", String.Char),  # Char
@@ -61,11 +61,11 @@ class FantomLexer(RegexLexer):
             (r'`', Punctuation, 'insideUri'),                # Opening accent
             (r'\b(true|false|null)\b', Keyword.Constant),    # Bool & null
             (r'(?:(\w+)(::))?(\w+)(<\|)(.*?)(\|>)',          # DSL
-             bygroups(Name.Namespace, Punctuation, Name.Class,
+             bygroups(Name.Namespace.Ref, Punctuation, Name.Class.Ref,
                       Punctuation, String, Punctuation)),
             (r'(?:(\w+)(::))?(\w+)?(#)(\w+)?',               # Type/slot literal
-             bygroups(Name.Namespace, Punctuation, Name.Class,
-                      Punctuation, Name.Function)),
+             bygroups(Name.Namespace.Ref, Punctuation, Name.Class.Ref,
+                      Punctuation, Name)),
             (r'\[,\]', Literal),                             # Empty list
             (s(r'($type)(\[,\])'),                           # Typed empty list
              bygroups(using(this, state='inType'), Literal)),
@@ -120,7 +120,7 @@ class FantomLexer(RegexLexer):
         ],
         'inType': [
             (r'[\[\]|\->:?]', Punctuation),
-            (s(r'$id'), Name.Class),
+            (s(r'$id'), Name.Class.Ref),
             default('#pop'),
 
         ],
@@ -149,12 +149,12 @@ class FantomLexer(RegexLexer):
 
             # .someId( or ->someId( ###
             (s(r'(\.|(?:\->))($id)(\s*)(\()'),
-             bygroups(Operator, Name.Function, Whitespace, Punctuation),
+             bygroups(Operator, Name.Function.Call, Whitespace, Punctuation),
              'insideParen'),
 
             # .someId  or ->someId
             (s(r'(\.|(?:\->))($id)'),
-             bygroups(Operator, Name.Function)),
+             bygroups(Operator, Name.Attribute)),
 
             # new makeXXX (
             (r'(new)(\s+)(make\w*)(\s*)(\()',
@@ -216,9 +216,9 @@ class FantomLexer(RegexLexer):
         ],
         'inheritance': [
             (r'\s+', Whitespace),                                      # Whitespace
-            (r':|,', Punctuation),
+            (r'[:,]', Punctuation),
             (r'(?:(\w+)(::))?(\w+)',
-             bygroups(Name.Namespace, Punctuation, Name.Class)),
+             bygroups(Name.Namespace.Ref, Punctuation, Name.Class.Ref)),
             (r'\{', Punctuation, '#pop')
         ],
         'using': [
@@ -234,7 +234,7 @@ class FantomLexer(RegexLexer):
             (r'[ \t]+', Whitespace),  # consume whitespaces
             (r'(as)(\s+)(\w+)',
              bygroups(Keyword.Declaration, Whitespace, Name.Class), '#pop:2'),
-            (r'[\w$]+', Name.Class),
+            (r'[\w$]+', Name.Class.Ref),
             default('#pop:2')  # jump out to root state
         ],
         'facet': [

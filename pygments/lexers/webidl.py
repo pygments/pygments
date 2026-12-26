@@ -64,7 +64,7 @@ class WebIDLLexer(RegexLexer):
             (r'callback' + _keyword_suffix, Keyword, 'callback_rest'),
             (r'dictionary' + _keyword_suffix, Keyword, 'dictionary_rest'),
             (r'namespace' + _keyword_suffix, Keyword, 'namespace_rest'),
-            (_identifier, Name.Class, 'implements_rest'),
+            (_identifier, Name.Class.Ref, 'implements_rest'),
         ],
         'extended_attributes': [
             include('common'),
@@ -118,7 +118,7 @@ class WebIDLLexer(RegexLexer):
              Keyword.Type, 'type_null'),
             (words(('sequence', 'Promise', 'FrozenArray'),
                    suffix=_keyword_suffix), Keyword.Type, 'type_identifier'),
-            (_identifier, Name.Class, 'type_identifier'),
+            (_identifier, Name.Class.Ref, 'type_identifier'),
             (r'\(', Punctuation, 'union_type'),
         ],
         'union_type': [
@@ -175,7 +175,7 @@ class WebIDLLexer(RegexLexer):
         'interface_rest': [
             include('common'),
             (_identifier, Name.Class),
-            (r':', Punctuation),
+            (r':', Punctuation, 'inherited_type'),
             (r'\{', Punctuation, 'interface_body'),
             (r';', Punctuation, '#pop'),
         ],
@@ -272,7 +272,7 @@ class WebIDLLexer(RegexLexer):
         'dictionary_rest': [
             include('common'),
             (_identifier, Name.Class),
-            (r':', Punctuation),
+            (r':', Punctuation, 'inherited_type'),
             (r'\{', Punctuation, 'dictionary_body'),
             (r';', Punctuation, '#pop'),
         ],
@@ -292,7 +292,12 @@ class WebIDLLexer(RegexLexer):
         'implements_rest': [
             include('common'),
             (r'implements' + _keyword_suffix, Keyword),
-            (_identifier, Name.Class),
+            (_identifier, Name.Class.Ref),
             (r';', Punctuation, '#pop'),
+        ],
+        'inherited_type': [
+            include('common'),
+            (_identifier, Name.Class.Ref, '#pop'),
+            default('#pop'),
         ],
     }

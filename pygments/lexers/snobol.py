@@ -70,7 +70,7 @@ class SnobolLexer(RegexLexer):
         'goto': [
             (r'\s*\n', Text, "#pop:2"),
             (r'\s+', Text),
-            (r'F|S', Keyword),
+            (r'[FS]', Keyword),
             (r'(\()([A-Za-z][\w.]*)(\))',
              bygroups(Punctuation, Name.Label, Punctuation))
         ],

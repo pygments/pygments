@@ -51,9 +51,9 @@ class JLexer(RegexLexer):
             (r'(noun)(\s+)(define)(\s*)$', bygroups(Name.Entity, Whitespace,
                 Name.Entity, Whitespace), 'nounDefinition'),
             (r'([1-4]|13)\s+:\s*0\b',
-                Name.Function, 'explicitDefinition'),
+                Keyword.Declaration, 'explicitDefinition'),
             (r'(adverb|conjunction|dyad|monad|verb)(\s+)(define)\b',
-                bygroups(Name.Function, Whitespace, Name.Function),
+                bygroups(Keyword.Declaration, Whitespace, Keyword.Declaration),
                 'explicitDefinition'),
 
             # Flow Control
@@ -88,18 +88,20 @@ class JLexer(RegexLexer):
                 'toCRLF', 'toHOST', 'toJ', 'tolower', 'toupper',
                 'type', 'ucp', 'ucpcount', 'usleep', 'utf8',
                 'uucp',
-                )), Name.Function),
+                )), Name.Builtin),
 
             # Copula
             (r'=[.:]', Operator),
 
-            # Builtins
-            (r'[-=+*#$%@!~`^&";:.,<>{}\[\]\\|/?]', Operator),
+            # Builtins, including the primitives that are an operator
+            # followed by "." or ":" (``+.``, ``/:``, ``?.``) and the two
+            # three-character ones (``{::``, ``&.:``)
+            (r'\{::|&\.:|[-=+*#$%@!~`^&";:.,<>{}\[\]\\|/?][.:]?', Operator),
 
             # Short Keywords
             (r'[abCdDeEfHiIjLMoprtT]\.',  Keyword.Reserved),
-            (r'[aDiLpqsStux]\:', Keyword.Reserved),
-            (r'(_[0-9])\:', Keyword.Constant),
+            (r'[aDiLpqsStux]:', Keyword.Reserved),
+            (r'(_[0-9]):', Keyword.Constant),
 
             # Parens
             (r'\(', Punctuation, 'parentheses'),

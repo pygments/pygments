@@ -77,7 +77,7 @@
 '\n'          Text.Whitespace
 
 '+ '          Generic.Prompt
-'cat'         Name.Function
+'cat'         Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'hello"'      Literal.String
@@ -85,7 +85,7 @@
 '\n'          Text.Whitespace
 
 '+ '          Generic.Prompt
-'cat'         Name.Function
+'cat'         Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'world"'      Literal.String
@@ -109,7 +109,7 @@
 '}\n'         Generic.Output
 
 '> '          Generic.Prompt
-'x'           Name.Function
+'x'           Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace

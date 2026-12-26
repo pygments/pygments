@@ -51,10 +51,10 @@
 ' '           Text
 'this'        Name.Variable.Instance
 ':'           Operator
-'test'        Name.Function
+'test'        Name.Function.Call
 '('           Operator
 '@'           Operator
-'listdelete'  Name.Function
+'listdelete'  Name.Function.Call
 '('           Operator
 'args'        Name.Variable.Instance
 ','           Operator
@@ -80,12 +80,12 @@
 '2'           Literal.Number.Integer
 '}))'         Operator
 '\n  '        Text
-'notify'      Name.Function
+'notify'      Name.Function.Call
 '('           Operator
 'player'      Name.Variable.Instance
 ','           Operator
 ' '           Text
-'tostr'       Name.Function
+'tostr'       Name.Function.Call
 '('           Operator
 '"Usage:  "'  Literal.String
 ','           Operator
@@ -100,7 +100,7 @@
 'elseif'      Keyword
 ' '           Text
 '(!'          Operator
-'valid'       Name.Function
+'valid'       Name.Function.Call
 '('           Operator
 'candidate'   Text
 ' '           Text
@@ -108,13 +108,13 @@
 ' '           Text
 'this'        Name.Variable.Instance
 ':'           Operator
-'_match_player' Name.Function
+'_match_player' Name.Function.Call
 '('           Operator
 'name'        Text
 ' '           Text
 '='           Operator
 ' '           Text
-'strsub'      Name.Function
+'strsub'      Name.Function.Call
 '('           Operator
 'args'        Name.Variable.Instance
 '['           Operator
@@ -142,18 +142,18 @@
 '\n    '      Text
 'this'        Name.Variable.Instance
 ':'           Operator
-'notify_lines' Name.Function
+'notify_lines' Name.Function.Call
 '('           Operator
 'this'        Name.Variable.Instance
 ':'           Operator
-'registration_text' Name.Function
+'registration_text' Name.Function.Call
 '('           Operator
 '"guest"'     Literal.String
 '));'         Operator
 '\n  '        Text
 'else'        Keyword
 '\n    '      Text
-'notify'      Name.Function
+'notify'      Name.Function.Call
 '('           Operator
 'player'      Name.Variable.Instance
 ','           Operator
@@ -170,7 +170,7 @@
 'elseif'      Keyword
 ' '           Text
 '('           Operator
-'is_clear_property' Name.Function
+'is_clear_property' Name.Function.Call
 '('           Operator
 'candidate'   Text
 ','           Operator
@@ -181,7 +181,7 @@
 '||'          Operator
 ' '           Text
 '(('          Operator
-'typeof'      Name.Function
+'typeof'      Name.Function.Call
 '('           Operator
 'candidate'   Text
 '.'           Operator
@@ -211,7 +211,7 @@
 '||'          Operator
 ' '           Text
 '('           Operator
-'crypt'       Name.Function
+'crypt'       Name.Function.Call
 '('           Operator
 '{@'          Operator
 'args'        Name.Variable.Instance
@@ -234,7 +234,7 @@
 'password'    Text
 '))))'        Operator
 '\n  '        Text
-'notify'      Name.Function
+'notify'      Name.Function.Call
 '('           Operator
 'player'      Name.Variable.Instance
 ','           Operator
@@ -245,9 +245,9 @@
 '"...bad password..."' Literal.String
 ';'           Operator
 '\n  '        Text
-'server_log'  Name.Function
+'server_log'  Name.Function.Call
 '('           Operator
-'tostr'       Name.Function
+'tostr'       Name.Function.Call
 '('           Operator
 '"FAILED CONNECT: "' Literal.String
 ','           Operator
@@ -266,7 +266,7 @@
 '") on "'     Literal.String
 ','           Operator
 ' '           Text
-'connection_name' Name.Function
+'connection_name' Name.Function.Call
 '('           Operator
 'player'      Name.Variable.Instance
 '),'          Operator
@@ -274,9 +274,9 @@
 '('           Operator
 '$string_utils' Name.Entity
 ':'           Operator
-'connection_hostname' Name.Function
+'connection_hostname' Name.Function.Call
 '('           Operator
-'connection_name' Name.Function
+'connection_name' Name.Function.Call
 '('           Operator
 'player'      Name.Variable.Instance
 '))'          Operator
@@ -319,7 +319,7 @@
 ' '           Text
 '&&'          Operator
 ' '           Text
-'valid'       Name.Function
+'valid'       Name.Function.Call
 '('           Operator
 'foreigner'   Text
 ' '           Text
@@ -327,23 +327,23 @@
 ' '           Text
 '$country_db' Name.Entity
 ':'           Operator
-'get_guest'   Name.Function
+'get_guest'   Name.Function.Call
 '('           Operator
 ')))'         Operator
 '\n  '        Text
-'notify'      Name.Function
+'notify'      Name.Function.Call
 '('           Operator
 'player'      Name.Variable.Instance
 ','           Operator
 ' '           Text
-'tostr'       Name.Function
+'tostr'       Name.Function.Call
 '('           Operator
 '"Okay,...  Logging you in as `"' Literal.String
 ','           Operator
 ' '           Text
 'foreigner'   Text
 ':'           Operator
-'name'        Name.Function
+'name'        Name.Function.Call
 '('           Operator
 '),'          Operator
 ' '           Text
@@ -352,7 +352,7 @@
 '\n  '        Text
 'this'        Name.Variable.Instance
 ':'           Operator
-'record_connection' Name.Function
+'record_connection' Name.Function.Call
 '('           Operator
 'foreigner'   Text
 ');'          Operator
@@ -366,7 +366,7 @@
 'elseif'      Keyword
 ' '           Text
 '(('          Operator
-'parent'      Name.Function
+'parent'      Name.Function.Call
 '('           Operator
 'candidate'   Text
 ')'           Operator
@@ -379,7 +379,7 @@
 '&&'          Operator
 ' '           Text
 '(!'          Operator
-'valid'       Name.Function
+'valid'       Name.Function.Call
 '('           Operator
 'candidate'   Text
 ' '           Text
@@ -387,7 +387,7 @@
 ' '           Text
 'candidate'   Text
 ':'           Operator
-'defer'       Name.Function
+'defer'       Name.Function.Call
 '('           Operator
 '))))'        Operator
 '\n  '        Text
@@ -401,7 +401,7 @@
 '#-3'         Name.Entity
 ')'           Operator
 '\n    '      Text
-'notify'      Name.Function
+'notify'      Name.Function.Call
 '('           Operator
 'player'      Name.Variable.Instance
 ','           Operator
@@ -421,11 +421,11 @@
 '\n    '      Text
 'this'        Name.Variable.Instance
 ':'           Operator
-'notify_lines' Name.Function
+'notify_lines' Name.Function.Call
 '('           Operator
 'this'        Name.Variable.Instance
 ':'           Operator
-'registration_text' Name.Function
+'registration_text' Name.Function.Call
 '('           Operator
 '"blacklisted"' Literal.String
 ','           Operator
@@ -445,18 +445,18 @@
 '\n    '      Text
 'this'        Name.Variable.Instance
 ':'           Operator
-'notify_lines' Name.Function
+'notify_lines' Name.Function.Call
 '('           Operator
 'this'        Name.Variable.Instance
 ':'           Operator
-'registration_text' Name.Function
+'registration_text' Name.Function.Call
 '('           Operator
 '"guest"'     Literal.String
 '));'         Operator
 '\n  '        Text
 'else'        Keyword
 '\n    '      Text
-'notify'      Name.Function
+'notify'      Name.Function.Call
 '('           Operator
 'player'      Name.Variable.Instance
 ','           Operator
@@ -488,17 +488,17 @@
 ' '           Text
 '!='          Operator
 ' '           Text
-'tostr'       Name.Function
+'tostr'       Name.Function.Call
 '('           Operator
 'candidate'   Text
 ')))'         Operator
 '\n    '      Text
-'notify'      Name.Function
+'notify'      Name.Function.Call
 '('           Operator
 'player'      Name.Variable.Instance
 ','           Operator
 ' '           Text
-'tostr'       Name.Function
+'tostr'       Name.Function.Call
 '('           Operator
 '"Okay,... "' Literal.String
 ','           Operator
@@ -511,7 +511,7 @@
 ' '           Text
 'candidate'   Text
 ':'           Operator
-'name'        Name.Function
+'name'        Name.Function.Call
 '('           Operator
 '),'          Operator
 ' '           Text
@@ -525,12 +525,12 @@
 '('           Operator
 'this'        Name.Variable.Instance
 ':'           Operator
-'is_newted'   Name.Function
+'is_newted'   Name.Function.Call
 '('           Operator
 'candidate'   Text
 '))'          Operator
 '\n    '      Text
-'notify'      Name.Function
+'notify'      Name.Function.Call
 '('           Operator
 'player'      Name.Variable.Instance
 ','           Operator
@@ -538,19 +538,19 @@
 '""'          Literal.String
 ');'          Operator
 '\n    '      Text
-'notify'      Name.Function
+'notify'      Name.Function.Call
 '('           Operator
 'player'      Name.Variable.Instance
 ','           Operator
 ' '           Text
 'this'        Name.Variable.Instance
 ':'           Operator
-'newt_message_for' Name.Function
+'newt_message_for' Name.Function.Call
 '('           Operator
 'candidate'   Text
 '));'         Operator
 '\n    '      Text
-'notify'      Name.Function
+'notify'      Name.Function.Call
 '('           Operator
 'player'      Name.Variable.Instance
 ','           Operator
@@ -562,7 +562,7 @@
 '\n    '      Text
 'this'        Name.Variable.Instance
 ':'           Operator
-'record_connection' Name.Function
+'record_connection' Name.Function.Call
 '('           Operator
 'candidate'   Text
 ');'          Operator

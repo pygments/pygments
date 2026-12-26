@@ -47,13 +47,15 @@ class TypstLexer(RegexLexer):
         ],
         # common cases going from math/markup into code mode
         'into_code': [
+            (r'(#let)(\s+)([a-zA-Z_][a-zA-Z0-9_-]*)(?=\s*\()',
+             bygroups(Keyword.Declaration, Whitespace, Name.Function), 'line_code'),
             (words(('#let', '#set', '#show'), suffix=r'\b'), Keyword.Declaration, 'line_code'),
             (words(('#import', '#include'), suffix=r'\b'), Keyword.Namespace, 'line_code'),
             (words(('#if', '#for', '#while', '#export'), suffix=r'\b'), Keyword.Reserved, 'line_code'),
             (r'#\{', Punctuation, 'code'),
             (r'#\(', Punctuation, 'code'),
-            (r'(#[a-zA-Z_][a-zA-Z0-9_-]*)(\[)', bygroups(Name.Function, Punctuation), ('inline_code', 'markup')),
-            (r'(#[a-zA-Z_][a-zA-Z0-9_-]*)(\()', bygroups(Name.Function, Punctuation), ('inline_code', 'code')),
+            (r'(#[a-zA-Z_][a-zA-Z0-9_-]*)(\[)', bygroups(Name.Function.Call, Punctuation), ('inline_code', 'markup')),
+            (r'(#[a-zA-Z_][a-zA-Z0-9_-]*)(\()', bygroups(Name.Function.Call, Punctuation), ('inline_code', 'code')),
             (words(('#true', '#false', '#none', '#auto'), suffix=r'\b'), Keyword.Constant),
             (r'#[a-zA-Z_][a-zA-Z0-9_]*', Name.Variable, 'inline_code'),
             (r'#0x[0-9a-fA-F]+', Number.Hex),
@@ -96,9 +98,9 @@ class TypstLexer(RegexLexer):
             (r'\\\$', Punctuation),  # escaped
             (r'\$', Punctuation, '#pop'),  # end of math mode
             include('into_code'),
-            (r'([a-zA-Z][a-zA-Z0-9-]*)(\s*)(\()', bygroups(Name.Function, Whitespace, Punctuation)),
+            (r'([a-zA-Z][a-zA-Z0-9-]*)(\s*)(\()', bygroups(Name.Function.Call, Whitespace, Punctuation)),
             (r'([a-zA-Z][a-zA-Z0-9-]*)(:)', bygroups(Name.Variable, Punctuation)), # named arguments in math functions
-            (r'([a-zA-Z][a-zA-Z0-9-]*)', Name.Variable), # both variables and symbols (_ isn't supported for variables)
+            (r'[a-zA-Z][a-zA-Z0-9-]*', Name.Variable), # both variables and symbols (_ isn't supported for variables)
             (r'[0-9]+(\.[0-9]+)?', Number),
             (r'\.{1,3}|\(|\)|,|\{|\}', Punctuation),
             (r'"[^"]*"', String.Double),
@@ -111,15 +113,17 @@ class TypstLexer(RegexLexer):
         'code': [
             include('comment'),
             (r'\[', Punctuation, 'markup'),
-            (r'\(|\{', Punctuation, 'code'),
-            (r'\)|\}', Punctuation, '#pop'),
+            (r'[({]', Punctuation, 'code'),
+            (r'[)}]', Punctuation, '#pop'),
             (r'"[^"]*"', String.Double),
             (r',|\.{1,2}', Punctuation),
             (words(('and', 'or', 'not'), suffix=r'\b'), Operator.Word),
             (r'=>|<=|==?|!=|>|<|-=|\+=|\*=|/=|\+|-|\\|\*', Operator), # comparisons
             (r'([a-zA-Z_][a-zA-Z0-9_-]*)(:)', bygroups(Name.Variable, Punctuation)),
-            (r'([a-zA-Z_][a-zA-Z0-9_-]*)(\()', bygroups(Name.Function, Punctuation), 'code'),
-            (r'([a-zA-Z_][a-zA-Z0-9_-]*)(\[)', bygroups(Name.Function, Punctuation), 'markup'),
+            (r'(let)(\s+)([a-zA-Z_][a-zA-Z0-9_-]*)(?=\s*\()',
+             bygroups(Keyword.Declaration, Whitespace, Name.Function)),
+            (r'([a-zA-Z_][a-zA-Z0-9_-]*)(\()', bygroups(Name.Function.Call, Punctuation), 'code'),
+            (r'([a-zA-Z_][a-zA-Z0-9_-]*)(\[)', bygroups(Name.Function.Call, Punctuation), 'markup'),
             (words(('as', 'break', 'export', 'continue', 'else', 'for', 'if',
                     'in', 'return', 'while'), suffix=r'\b'),
              Keyword.Reserved),
@@ -135,15 +139,15 @@ class TypstLexer(RegexLexer):
             # FIXME: make this work
             ## (r'(import|include)( *)(")([^"])(")',
             ##  bygroups(Keyword.Reserved, Text, Punctuation, String.Double, Punctuation)),
-            (r'([a-zA-Z_][a-zA-Z0-9_-]*)', Name.Variable),
+            (r'[a-zA-Z_][a-zA-Z0-9_-]*', Name.Variable),
             (r'[ \t\n]+', Whitespace),
             (r':', Punctuation), # from imports like "import a: b" or "show: text.with(..)"
         ],
         'inline_code': [
             (r'\(', Punctuation, 'code'),
-            (r'(\.)([a-zA-Z_][a-zA-Z0-9_-]*)(\()', bygroups(Punctuation, Name.Function, Punctuation), 'code'),
-            (r'(\.)([a-zA-Z_][a-zA-Z0-9_-]*)(\[)', bygroups(Punctuation, Name.Function, Punctuation), 'markup'),
-            (r'(\.)([a-zA-Z_][a-zA-Z0-9_-]*)', bygroups(Punctuation, Name.Function)),
+            (r'(\.)([a-zA-Z_][a-zA-Z0-9_-]*)(\()', bygroups(Punctuation, Name.Function.Call, Punctuation), 'code'),
+            (r'(\.)([a-zA-Z_][a-zA-Z0-9_-]*)(\[)', bygroups(Punctuation, Name.Function.Call, Punctuation), 'markup'),
+            (r'(\.)([a-zA-Z_][a-zA-Z0-9_-]*)', bygroups(Punctuation, Name.Attribute)),
             # a semicolon ends the code and is not part of the markup
             (r';', Punctuation, '#pop'),
             default('#pop')

@@ -53,8 +53,10 @@ class ProtoBufLexer(RegexLexer):
              bygroups(Keyword.Declaration, Whitespace), 'message'),
             (r'(enum|group|service)(\s+)',
              bygroups(Keyword.Declaration, Whitespace), 'type'),
-            (r'\".*?\"', String),
-            (r'\'.*?\'', String),
+            # the closing quote is optional so that a string without one
+            # ends at the end of the line
+            (r'"(\\.|[^"\\\n])*"?', String),
+            (r"'(\\.|[^'\\\n])*'?", String),
             (r'(\d+\.\d*|\.\d+|\d+)[eE][+-]?\d+[LlUu]*', Number.Float),
             (r'(\d+\.\d*|\.\d+|\d+[fF])[fF]?', Number.Float),
             (r'(\-?(inf|nan))\b', Number.Float),
@@ -102,7 +104,7 @@ class ThriftLexer(RegexLexer):
                 bygroups(Keyword.Namespace, Whitespace), 'namespace'),
             (r'(enum|union|struct|service|exception)(\s+)',
                 bygroups(Keyword.Declaration, Whitespace), 'class'),
-            (r'((?:(?:[^\W\d]|\$)[\w.\[\]$<>]*\s+){1,32}?)'  # return arguments
+            (r'((?:(?:[^\W\d]|\$)[\w.\[\]$<>]{0,128}\s+){1,32}?)'  # return arguments
              r'((?:[^\W\d]|\$)[\w$]*)'                  # method name
              r'(\s*)(\()',                              # signature start
              bygroups(using(this), Name.Function, Whitespace, Operator)),
@@ -198,7 +200,10 @@ class ZeekLexer(RegexLexer):
 
     _hex = r'[0-9a-fA-F]'
     _float = r'(?:\d*\.\d+|\d+|\d+\.)(?:[eE][-+]?\d+)?'
-    _h = r'[A-Za-z0-9][-A-Za-z0-9]*'
+    # a label of a host name has at most 63 characters; the bound keeps the
+    # attempt at a long hyphenated word from scanning all of it again at
+    # every one of its characters
+    _h = r'[A-Za-z0-9][-A-Za-z0-9]{0,62}'
 
     tokens = {
         'root': [
@@ -206,13 +211,15 @@ class ZeekLexer(RegexLexer):
             include('comments'),
             include('directives'),
             include('attributes'),
+            (r'(function|event|hook)(\s+)((?:[A-Za-z_]\w*)(?:::(?:[A-Za-z_]\w*))*)(?=\s*\()',
+             bygroups(Keyword.Type, Whitespace, Name.Function)),
             include('types'),
             include('keywords'),
             include('literals'),
             include('operators'),
             include('punctuation'),
             (r'((?:[A-Za-z_]\w*)(?:::(?:[A-Za-z_]\w*))*)(?=\s*\()',
-                Name.Function),
+                Name.Function.Call),
             include('identifiers'),
         ],
 
@@ -317,7 +324,7 @@ class ZeekLexer(RegexLexer):
 
         'operators': [
             (r'[!%*/+<=>~|&^-]', Operator),
-            (r'([-+=&|]{2}|[+=!><-]=)', Operator),
+            (r'[-+=&|]{2}|[+=!><-]=', Operator),
             (r'(in|as|is|of)\b', Operator.Word),
             (r'\??\$', Operator),
         ],
@@ -385,7 +392,7 @@ class PuppetLexer(RegexLexer):
         ],
 
         'operators': [
-            (r'(=>|\?|<|>|=|\+|-|/|\*|~|!|\|)', Operator),
+            (r'=>|\?|<|>|=|\+|-|/|\*|~|!|\|', Operator),
             (r'(in|and|or|not)\b', Operator.Word),
         ],
 
@@ -479,7 +486,7 @@ class RslLexer(RegexLexer):
             (r'\{!.*?!\}', Comment),
             (r'/\*.*?\*/', Comment),
             (r'^([ \t]*)([\w]+)([ \t]*)(:[^:])', bygroups(Whitespace,
-                Name.Function, Whitespace, Name.Function)),
+                Name.Function, Whitespace, Text)),
             (r'(^[ \t]*)([\w]+)([ \t]*)(\([\w\s,]*\))([ \t]*)(is|as)',
              bygroups(Whitespace, Name.Function, Whitespace, Text,
                  Whitespace, Keyword)),
@@ -536,7 +543,7 @@ class MscgenLexer(RegexLexer):
             (_var, Name.Variable),
             # Other
             (r'\[', Punctuation, 'attrs'),
-            (r'\{|\}|,|;', Punctuation),
+            (r'[{},;]', Punctuation),
             include('comments')
         ],
         'attrs': [
@@ -544,6 +551,9 @@ class MscgenLexer(RegexLexer):
             (_var + r'(\s*)(=)(\s*)' + _var,
              bygroups(Name.Attribute, Whitespace, Operator, Whitespace,
                       String)),
+            # a name without a value: take all of it at once, since the rule
+            # above scans the whole word each time it fails
+            (r'\w+', Error),
             (r',', Punctuation),
             include('comments')
         ],
@@ -576,7 +586,7 @@ class VGLLexer(RegexLexer):
              r'|global|set|join|library|compile_option|file|exists|create|copy'
              r'|delete|enable|windows|name|notprotected)(?! *[=<>.,()])',
              Keyword),
-            (r'(true|false|null|empty|error|locked)', Keyword.Constant),
+            (r'true|false|null|empty|error|locked', Keyword.Constant),
             (r'[~^*#!%&\[\]()<>|+=:;,./?-]', Operator),
             (r'"[^"]*"', String),
             (r'(\.)([a-z_$][\w$]*)', bygroups(Operator, Name.Attribute)),
@@ -699,7 +709,7 @@ class PanLexer(RegexLexer):
             (r'\\[\w\W]', String.Escape),
             (r'(\b\w+)(\s*)(=)', bygroups(Name.Variable, Whitespace, Operator)),
             (r'[\[\]{}()=]+', Operator),
-            (r'<<\s*(\'?)\\?(\w+)[\w\W]+?\2', String),
+            (r'<<\s*(\'?)\\?(\w+)\b[\w\W]+?\2', String),
             (r';', Punctuation),
         ],
         'data': [
@@ -787,7 +797,7 @@ class CrmshLexer(RegexLexer):
             (rf'([\w#$-]+)(?:(:)({rsc_role_action}))?(?![\w#$-])',
              bygroups(Name, Punctuation, Operator.Word)),
             # punctuation
-            (r'(\\(?=\n)|[\[\](){}/:@])', Punctuation),
+            (r'\\(?=\n)|[\[\](){}/:@]', Punctuation),
             (r'\s+|\n', Whitespace),
         ],
     }
@@ -858,13 +868,13 @@ class FlatlineLexer(RegexLexer):
             (words(builtins, suffix=' '), Name.Builtin),
 
             # the remaining functions
-            (r'(?<=\()' + valid_name, Name.Function),
+            (r'(?<=\()' + valid_name, Name.Function.Call),
 
             # find the remaining variables
             (valid_name, Name.Variable),
 
             # parentheses
-            (r'(\(|\))', Punctuation),
+            (r'[()]', Punctuation),
         ],
     }
 

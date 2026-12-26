@@ -51,7 +51,7 @@ class RagelLexer(RegexLexer):
             (r'\s+', Whitespace)
         ],
         'comments': [
-            (r'\#.*$', Comment),
+            (r'#.*$', Comment),
         ],
         'keywords': [
             (r'(access|action|alphtype)\b', Keyword),
@@ -66,7 +66,7 @@ class RagelLexer(RegexLexer):
         'literals': [
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
             (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
-            (r'\[(\\\\|\\[^\\]|[^\\\]])*\]', String),          # square bracket literals
+            (r'\[(\\\\|\\[^\\]|[^\\\[\]])*\]', String),        # square bracket literals
             (r'/(?!\*)(\\\\|\\[^\\]|[^/\\])*/', String.Regex),  # regular expressions
         ],
         'identifiers': [
@@ -83,10 +83,10 @@ class RagelLexer(RegexLexer):
             (r'(>|\$|%|<|@|<>)(\^|lerr\b)', Operator),  # Local Error Actions
             (r'(>|\$|%|<|@|<>)(~|to\b)', Operator),     # To-State Actions
             (r'(>|\$|%|<|@|<>)(\*|from\b)', Operator),  # From-State Actions
-            (r'>|@|\$|%', Operator),                    # Transition Actions and Priorities
+            (r'[>@$%]', Operator),                    # Transition Actions and Priorities
             (r'\*|\?|\+|\{[0-9]*,[0-9]*\}', Operator),  # Repetition
-            (r'!|\^', Operator),                        # Negation
-            (r'\(|\)', Operator),                       # Grouping
+            (r'[!^]', Operator),                        # Negation
+            (r'[()]', Operator),                       # Grouping
         ],
         'root': [
             include('literals'),
@@ -110,7 +110,7 @@ class RagelLexer(RegexLexer):
                 r"'(\\\\|\\[^\\]|[^'\\])*'",
                 r'//.*$\n?',            # single line comment
                 r'/\*[\s\S]*?\*/',      # multi-line javadoc-style comment
-                r'\#.*$\n?',            # ruby comment
+                r'#.*$\n?',            # ruby comment
 
                 # regular expression: There's no reason for it to start
                 # with a * and this stops confusion with comments.
@@ -151,7 +151,7 @@ class RagelEmbeddedLexer(RegexLexer):
                 r"'(\\\\|\\[^\\]|[^'\\])*'",
                 r'/\*[\s\S]*?\*/',      # multi-line javadoc-style comment
                 r'//.*$\n?',  # single line comment
-                r'\#.*$\n?',  # ruby/ragel comment
+                r'#.*$\n?',  # ruby/ragel comment
                 r'/(?!\*)(\\\\|\\[^\\]|[^/\\])*/',  # regular expression
 
                 # / is safe now that we've handled regex and javadoc comments
@@ -198,7 +198,7 @@ class RagelEmbeddedLexer(RegexLexer):
                 r"\[(\\\\|\\[^\\]|[^\]\\])*\]",  # square bracket literal
                 r'/\*[\s\S]*?\*/',          # multi-line javadoc-style comment
                 r'//.*$\n?',                # single line comment
-                r'\#.*$\n?',                # ruby/ragel comment
+                r'#.*$\n?',                # ruby/ragel comment
             )) + r')+', using(RagelLexer)),
 
             (r'\}%%', Punctuation, '#pop'),
@@ -362,9 +362,11 @@ class AntlrLexer(RegexLexer):
             # exception
             (r'(catch|finally)\b', Keyword, 'exception'),
             # action
-            (r'(@' + _id + r')(\s*)(::)?(\s*)(' + _id + r')(\s*)(\{)',
+            (r'(@' + _id + r')(\s*)(::)(\s*)(' + _id + r')(\s*)(\{)',
              bygroups(Name.Label, Whitespace, Punctuation, Whitespace,
                       Name.Label, Whitespace, Punctuation), 'action'),
+            (r'(@' + _id + r')(\s*)(\{)',
+             bygroups(Name.Label, Whitespace, Punctuation), 'action'),
             # rule
             (r'((?:protected|private|public|fragment)\b)?(\s*)(' + _id + ')(!)?',
              bygroups(Keyword, Whitespace, Name.Label, Punctuation),
@@ -423,7 +425,7 @@ class AntlrLexer(RegexLexer):
             # Rules start with small letter.
             (r'\$?[a-z_]\w*', Name.Variable),
             # operators
-            (r'(\+|\||->|=>|=|\(|\)|\.\.|\.|\?|\*|\^|!|\#|~)', Operator),
+            (r'\+|\||->|=>|=|\(|\)|\.\.|\.|\?|\*|\^|!|#|~', Operator),
             (r',', Punctuation),
             (r'\[', Punctuation, 'nested-arg-action'),
             (r'\{', Punctuation, 'action'),
@@ -774,7 +776,7 @@ class EbnfLexer(RegexLexer):
             include('identifier'),
             (r'"[^"]*"', String.Double),
             (r"'[^']*'", String.Single),
-            (r'(\?[^?]*\?)', Name.Entity),
+            (r'\?[^?]*\?', Name.Entity),
             (r'[\[\]{}(),|]', Punctuation),
             (r'-', Operator),
             (r';', Punctuation, '#pop'),
@@ -793,6 +795,6 @@ class EbnfLexer(RegexLexer):
             (r'[*)]', Comment.Multiline),
         ],
         'identifier': [
-            (r'([a-zA-Z][\w \-]*)', Keyword),
+            (r'[a-zA-Z][\w \-]*', Keyword),
         ],
     }

@@ -34,7 +34,7 @@ class VerifpalLexer(RegexLexer):
             (r'(attacker)( *)(\[)( *)(passive|active)( *)(\])( *)$', bygroups(Name.Builtin, Whitespace, Punctuation, Whitespace, String, Whitespace, Punctuation, Whitespace)),
             (r'(knows)( +)(private|public)( +)', bygroups(Name.Builtin, Whitespace, Keyword.Constant, Whitespace), 'shared'),
             (r'(queries)( +)(\[)', bygroups(Name.Builtin, Whitespace, Punctuation), 'queries'),
-            (r'(\w+)( +)(->|→)( *)(\w+)( *)(\:)', bygroups(String, Whitespace, Punctuation, Whitespace, String, Whitespace, Punctuation), 'shared'),
+            (r'(\w+)( +)(->|→)( *)(\w+)( *)(:)', bygroups(String, Whitespace, Punctuation, Whitespace, String, Whitespace, Punctuation), 'shared'),
             (words(('generates', 'leaks'), suffix=r'\b'), Name.Builtin, 'shared'),
             (words(( 'phase', 'precondition',), suffix=r'\b'), Name.Builtin),
             (r'[\[\(\)\]\?:=→^,]', Punctuation),

@@ -69,16 +69,17 @@ class PythonLexer(RegexLexer):
     uni_name = f"[{uni.xid_start}][{uni.xid_continue}]*"
 
     def innerstring_rules(ttype):
+        # Width and precision can themselves be replacement fields.
+        field = r'(?:\w+(?:\.\w+|\[[^\]]+\])*)?(?:![sra])?'
+        number = r'(?:\d+|\{' + field + r'\})'
         return [
             # the old style '%s' % (...) string formatting (still valid in Py3)
             (r'%(\(\w+\))?[-#0 +]*([0-9]+|[*])?(\.([0-9]+|[*]))?'
              '[hlL]?[E-GXc-giorsaux%]', String.Interpol),
             # the new style '{}'.format(...) string formatting
-            (r'\{'
-             r'((\w+)((\.\w+)|(\[[^\]]+\]))*)?'  # field name
-             r'(\![sra])?'                       # conversion
-             r'(\:(.?[<>=\^])?[-+ ]?#?0?(\d+)?,?(\.\d+)?[E-GXb-gnosx%]?)?'
-             r'\}', String.Interpol),
+            (r'\{' + field +
+             r'(?::(.?[<>=\^])?[-+ ]?#?0?' + number + r'?,?'
+             r'(?:\.' + number + r')?[E-GXb-gnosx%]?)?\}', String.Interpol),
 
             # backslashes, quotes and formatting signs must be parsed one at a time
             (r'[^\\\'"%{\n]+', ttype),
@@ -194,12 +195,12 @@ class PythonLexer(RegexLexer):
             (r'[{([]', Punctuation, 'expr-inside-fstring-inner'),
             # without format specifier
             (r'(=\s*)?'         # debug (https://bugs.python.org/issue36817)
-             r'(\![sraf])?'     # conversion
+             r'(![sraf]\s*)?'  # conversion (whitespace allowed since 3.12)
              r'\}', String.Interpol, '#pop'),
             # with format specifier
             # we'll catch the remaining '}' in the outer scope
             (r'(=\s*)?'         # debug (https://bugs.python.org/issue36817)
-             r'(\![sraf])?'     # conversion
+             r'(![sraf]\s*)?'  # conversion (whitespace allowed since 3.12)
              r':', String.Interpol, '#pop'),
             (r'\s+', Whitespace),  # allow new lines
             (r'#.*$', Comment.Single),  # allowed since Python 3.12
@@ -772,21 +773,27 @@ class PythonTracebackLexer(RegexLexer):
              r'exception occurred:\n\n', Generic.Traceback),
             (r'^The above exception was the direct cause of the '
              r'following exception:\n\n', Generic.Traceback),
-            (r'^(?=  File "[^"]+", line \d+)', Generic.Traceback, 'intb'),
+            # Only match lines that `intb` consumes, since `intb` returns here
+            # without consuming anything otherwise.
+            (r'^(?=  File "[^"]+", line \d+(, in .+)?$)', Generic.Traceback, 'intb'),
             (r'^.*\n', Other),
+            # the last line of a text without a line end
+            (r'^.+', Other),
         ],
         'intb': [
-            (r'^(  File )("[^"]+")(, line )(\d+)(, in )(.+)(\n)',
+            # also at the end of the text, where 'root' would push this
+            # state again for the same line, forever
+            (r'^(  File )("[^"]+")(, line )(\d+)(, in )(.+)(\n|\Z)',
              bygroups(Text, Name.Builtin, Text, Number, Text, Name, Whitespace)),
-            (r'^(  File )("[^"]+")(, line )(\d+)(\n)',
+            (r'^(  File )("[^"]+")(, line )(\d+)(\n|\Z)',
              bygroups(Text, Name.Builtin, Text, Number, Whitespace)),
-            (r'^(    )(.+)(\n)',
+            (r'^(    )(.+)(\n|\Z)',
              bygroups(Whitespace, using(PythonLexer), Whitespace), 'markers'),
-            (r'^([ \t]*)(\.\.\.)(\n)',
+            (r'^([ \t]*)(\.\.\.)(\n|\Z)',
              bygroups(Whitespace, Comment, Whitespace)),  # for doctests...
-            (r'^([^:]+)(: )(.+)(\n)',
+            (r'^([^:]+)(: )(.+)(\n|\Z)',
              bygroups(Generic.Error, Text, Name, Whitespace), '#pop'),
-            (r'^([a-zA-Z_][\w.]*)(:?\n)',
+            (r'^([a-zA-Z_][\w.]*)(:?(?:\n|\Z))',
              bygroups(Generic.Error, Whitespace), '#pop'),
             default('#pop'),
         ],
@@ -794,7 +801,7 @@ class PythonTracebackLexer(RegexLexer):
             # Either `PEP 657 <https://www.python.org/dev/peps/pep-0657/>`
             # error locations in Python 3.11+, or single-caret markers
             # for syntax errors before that.
-            (r'^( {4,})([~^]+)(\n)',
+            (r'^( {4,})([~^]+)(\n|\Z)',
              bygroups(Whitespace, Punctuation.Marker, Whitespace),
              '#pop'),
             default('#pop'),
@@ -825,24 +832,26 @@ class Python2TracebackLexer(RegexLexer):
         'root': [
             # Cover both (most recent call last) and (innermost last)
             # The optional ^C allows us to catch keyboard interrupt signals.
-            (r'^(\^C)?(Traceback.*\n)',
+            (r'^(\^C)?(Traceback.*(?:\n|\Z))',
              bygroups(Text, Generic.Traceback), 'intb'),
             # SyntaxError starts with this.
             (r'^(?=  File "[^"]+", line \d+)', Generic.Traceback, 'intb'),
             (r'^.*\n', Other),
+            # the last line of a text without a line end
+            (r'^.+', Other),
         ],
         'intb': [
-            (r'^(  File )("[^"]+")(, line )(\d+)(, in )(.+)(\n)',
+            (r'^(  File )("[^"]+")(, line )(\d+)(, in )(.+)(\n|\Z)',
              bygroups(Text, Name.Builtin, Text, Number, Text, Name, Whitespace)),
-            (r'^(  File )("[^"]+")(, line )(\d+)(\n)',
+            (r'^(  File )("[^"]+")(, line )(\d+)(\n|\Z)',
              bygroups(Text, Name.Builtin, Text, Number, Whitespace)),
-            (r'^(    )(.+)(\n)',
+            (r'^(    )(.+)(\n|\Z)',
              bygroups(Text, using(Python2Lexer), Whitespace), 'marker'),
-            (r'^([ \t]*)(\.\.\.)(\n)',
+            (r'^([ \t]*)(\.\.\.)(\n|\Z)',
              bygroups(Text, Comment, Whitespace)),  # for doctests...
-            (r'^([^:]+)(: )(.+)(\n)',
+            (r'^([^:]+)(: )(.+)(\n|\Z)',
              bygroups(Generic.Error, Text, Name, Whitespace), '#pop'),
-            (r'^([a-zA-Z_]\w*)(:?\n)',
+            (r'^([a-zA-Z_]\w*)(:?(?:\n|\Z))',
              bygroups(Generic.Error, Whitespace), '#pop')
         ],
         'marker': [

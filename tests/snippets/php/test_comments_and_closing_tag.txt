@@ -1,0 +1,34 @@
+---input---
+<p><?php // one ?></p>
+<?php # two ? three ?><b>
+<?php echo 1; // four ?? five
+/* six ?> seven */
+
+---tokens---
+'<'           Other
+'p>'          Other
+'<?php'       Comment.Preproc
+' '           Text
+'// one '     Comment.Single
+'?>'          Comment.Preproc
+'<'           Other
+'/p>\n'       Other
+
+'<?php'       Comment.Preproc
+' '           Text
+'# two ? three ' Comment.Single
+'?>'          Comment.Preproc
+'<'           Other
+'b>\n'        Other
+
+'<?php'       Comment.Preproc
+' '           Text
+'echo'        Keyword
+' '           Text
+'1'           Literal.Number.Integer
+';'           Punctuation
+' '           Text
+'// four ?? five\n' Comment.Single
+
+'/* six ?> seven */' Comment.Multiline
+'\n'          Text

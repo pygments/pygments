@@ -43,32 +43,60 @@ Styles
 Styles aren't instantiated but their metaclass provides some class functions
 so that you can access the style definitions easily.
 
-Styles are iterable and yield tuples in the form ``(ttype, d)`` where `ttype`
-is a token and `d` is a dict with the following keys:
+The ``iter_styles()`` method yields tuples in the form ``(ttype, s)`` where
+`ttype` is a token and `s` is a :class:`pygments.style.TokenStyle` with the
+following attributes; ``token_style(ttype)`` returns the same for a single
+token, and for a token type that the style does not define, for the nearest
+parent token type that it defines:
 
-``'color'``
-    Hexadecimal color value (eg: ``'ff0000'`` for red) or `None` if not
-    defined.
+``color``
+    RGB color value (eg: ``'#ff0000'`` for red) or `None` if not defined.
 
-``'bold'``
+``bold``
     `True` if the value should be bold
 
-``'italic'``
+``italic``
     `True` if the value should be italic
 
-``'underline'``
+``underline``
     `True` if the value should be underlined
 
-``'bgcolor'``
-    Hexadecimal color value for the background (eg: ``'eeeeeee'`` for light
-    gray) or `None` if not defined.
+``bgcolor``
+    RGB color value for the background (eg: ``'#eeeeee'`` for light gray) or
+    `None` if not defined.
 
-``'border'``
-    Hexadecimal color value for the border (eg: ``'0000aa'`` for a dark
-    blue) or `None` for no border.
+``border``
+    RGB color value for the border (eg: ``'#0000aa'`` for a dark blue) or
+    `None` for no border.
 
-Additional keys might appear in the future, formatters should ignore all keys
-they don't support.
+``roman``, ``sans``, ``mono``
+    `True` if the value should be in a serif, sans-serif or monospaced font
+
+``ansicolor``, ``bgansicolor``
+    The name of the color (eg: ``'ansired'``) if the style gives the color or
+    the background color as an ANSI color, otherwise `None`; the colors
+    themselves are then the RGB values of the ANSI colors.
+
+A color is an RGB value (``'#rrggbb'``), or `None` if it is not defined or has
+no RGB value. A formatter for a format that knows CSS colors can pass
+``css_colors=True`` to ``iter_styles()`` and ``token_style()`` to get the CSS
+values such as ``'transparent'`` or ``'var(--text)'`` as well, and an RGB value
+in its shortest form (``'#F00'``).
+
+The colors that apply to the style as a whole, such as the background of the
+code, are returned by ``global_colors()``, again with the argument
+``css_colors``, as a :class:`pygments.style.GlobalColors` with the attributes
+``background_color``, ``highlight_color``, ``line_number_color``,
+``line_number_background_color``, ``line_number_special_color`` and
+``line_number_special_background_color``.
+
+Additional attributes might appear in the future, formatters should ignore all
+attributes they don't support.
+
+.. versionchanged:: 2.22
+   Styles used to be iterable and yield dictionaries with the keys
+   ``'color'``, ``'bgcolor'`` and so on, in which an RGB value was without the
+   ``#``. This, ``style_for_token()`` and ``list_styles()`` are deprecated.
 
 
 HTML 3.2 Formatter
@@ -92,22 +120,22 @@ style this formatter isn't in the standard library ;-)
             # method later
             self.styles = {}
 
-            # we iterate over the `_styles` attribute of a style item
-            # that contains the parsed style values.
-            for token, style in self.style:
+            # iter_styles() yields the parsed style of every token as a
+            # TokenStyle.  A color is '#rrggbb', or None if it has no RGB
+            # value.  A format that knows CSS colors can pass
+            # css_colors=True to also get values such as 'transparent'.
+            for token, style in self.style.iter_styles():
                 start = end = ''
-                # a style item is a tuple in the following form:
-                # colors are readily specified in hex: 'RRGGBB'
-                if style['color']:
-                    start += '<font color="#%s">' % style['color']
+                if style.color:
+                    start += '<font color="%s">' % style.color
                     end = '</font>' + end
-                if style['bold']:
+                if style.bold:
                     start += '<b>'
                     end = '</b>' + end
-                if style['italic']:
+                if style.italic:
                     start += '<i>'
                     end = '</i>' + end
-                if style['underline']:
+                if style.underline:
                     start += '<u>'
                     end = '</u>' + end
                 self.styles[token] = (start, end)

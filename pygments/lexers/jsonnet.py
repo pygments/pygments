@@ -70,7 +70,7 @@ class JsonnetLexer(RegexLexer):
             (r'\s+', Whitespace),
             (r'function(?=\()', Keyword, 'function_params'),
             (r'std\.' + jsonnet_function_token, Name.Builtin, 'function_args'),
-            (jsonnet_function_token, Name.Function, 'function_args'),
+            (jsonnet_function_token, Name.Function.Call, 'function_args'),
             (jsonnet_token, Name.Variable),
             (r'[\.()]', Punctuation),
         ],

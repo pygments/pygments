@@ -14,7 +14,6 @@ import sys
 import os.path
 from io import StringIO
 from html import escape as _escape
-from urllib.parse import quote
 
 from pygments.formatter import Formatter
 from pygments.token import Token, Text, STANDARD_TYPES
@@ -27,21 +26,6 @@ except ImportError:
     ctags = None
 
 __all__ = ['HtmlFormatter']
-
-
-def webify(color):
-    if color == 'transparent' or color.startswith('calc') or color.startswith('var'):
-        return color
-    else:
-        # Check if the color can be shortened from 6 to 3 characters
-        color = color.upper()
-        if (len(color) == 6 and
-            (    color[0] == color[1]
-             and color[2] == color[3]
-             and color[4] == color[5])):
-            return f'#{color[0]}{color[2]}{color[4]}'
-        else:
-            return f'#{color}'
 
 
 def _get_ttype_class(ttype):
@@ -426,6 +410,7 @@ class HtmlFormatter(Formatter):
 
     def __init__(self, **options):
         Formatter.__init__(self, **options)
+        self._global_colors = self.style.global_colors(css_colors=True)
         self.raw_options = get_bool_opt(options, 'raw_options', False)
         esc = self._escape_option
         self.title = esc(self._decodeifneeded(self.title))
@@ -504,21 +489,21 @@ class HtmlFormatter(Formatter):
     def _create_stylesheet(self):
         t2c = self.ttype2class = {Token: ''}
         c2s = self.class2style = {}
-        for ttype, ndef in self.style:
+        for ttype, ndef in self.style.iter_styles(css_colors=True):
             name = self._get_css_class(ttype)
             style = ''
-            if ndef['color']:
-                style += 'color: {}; '.format(webify(ndef['color']))
-            if ndef['bold']:
+            if ndef.color:
+                style += f'color: {ndef.color}; '
+            if ndef.bold:
                 style += 'font-weight: bold; '
-            if ndef['italic']:
+            if ndef.italic:
                 style += 'font-style: italic; '
-            if ndef['underline']:
+            if ndef.underline:
                 style += 'text-decoration: underline; '
-            if ndef['bgcolor']:
-                style += 'background-color: {}; '.format(webify(ndef['bgcolor']))
-            if ndef['border']:
-                style += 'border: 1px solid {}; '.format(webify(ndef['border']))
+            if ndef.bgcolor:
+                style += f'background-color: {ndef.bgcolor}; '
+            if ndef.border:
+                style += f'border: 1px solid {ndef.border}; '
             if style:
                 t2c[ttype] = name
                 # save len(ttype) to enable ordering the styles by
@@ -558,8 +543,8 @@ class HtmlFormatter(Formatter):
 
     def get_background_style_defs(self, arg=None):
         prefix = self.get_css_prefix(arg)
-        bg_color = self.style.background_color
-        hl_color = self.style.highlight_color
+        bg_color = self._global_colors.background_color
+        hl_color = self._global_colors.highlight_color
 
         lines = []
 
@@ -614,14 +599,14 @@ class HtmlFormatter(Formatter):
 
     @property
     def _linenos_style(self):
-        color = self.style.line_number_color
-        background_color = self.style.line_number_background_color
+        color = self._global_colors.line_number_color
+        background_color = self._global_colors.line_number_background_color
         return f'color: {color}; background-color: {background_color}; padding-left: 5px; padding-right: 5px;'
 
     @property
     def _linenos_special_style(self):
-        color = self.style.line_number_special_color
-        background_color = self.style.line_number_special_background_color
+        color = self._global_colors.line_number_special_color
+        background_color = self._global_colors.line_number_special_background_color
         return f'color: {color}; background-color: {background_color}; padding-left: 5px; padding-right: 5px;'
 
     def _escape_option(self, value):
@@ -735,7 +720,7 @@ class HtmlFormatter(Formatter):
         # content in the other cell also is wrapped in a div, some browsers in
         # some configurations seem to mess up the formatting...
         yield 0, (f'<table class="{self.cssclass}table">' + filename_tr +
-            '<tr><td class="linenos"><div class="linenodiv"><pre>' +
+            '<tr><td class="linenos"><div class="linenodiv"><pre><span></span>' +
             ls + '</pre></div></td><td class="code">')
         yield 0, '<div>'
         yield 0, dummyoutfile.getvalue()
@@ -811,8 +796,8 @@ class HtmlFormatter(Formatter):
     def _wrap_div(self, inner):
         style = []
         if (self.noclasses and not self.nobackground and
-                self.style.background_color is not None):
-            style.append(f'background: {self.style.background_color}')
+                self._global_colors.background_color is not None):
+            style.append(f'background: {self._global_colors.background_color}')
         if self.cssstyles:
             style.append(self.cssstyles)
         style = '; '.join(style)
@@ -894,6 +879,7 @@ class HtmlFormatter(Formatter):
             if tagsfile and ttype in Token.Name:
                 filename, linenumber = self._lookup_ctag(value)
                 if linenumber:
+                    from urllib.parse import quote
                     base, filename = os.path.split(filename)
                     if base:
                         base += '/'
@@ -965,8 +951,8 @@ class HtmlFormatter(Formatter):
             if i + 1 in hls:  # i + 1 because Python indexes start at 0
                 if self.noclasses:
                     style = ''
-                    if self.style.highlight_color is not None:
-                        style = (f' style="background-color: {self.style.highlight_color}"')
+                    if self._global_colors.highlight_color is not None:
+                        style = (f' style="background-color: {self._global_colors.highlight_color}"')
                     yield 1, f'<span{style}>{value}</span>'
                 else:
                     yield 1, f'<span class="hll">{value}</span>'

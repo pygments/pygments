@@ -42,7 +42,7 @@ class PrqlLexer(RegexLexer):
             # the new style '{}'.format(...) string formatting
             (r'\{'
              r'((\w+)((\.\w+)|(\[[^\]]+\]))*)?'  # field name
-             r'(\:(.?[<>=\^])?[-+ ]?#?0?(\d+)?,?(\.\d+)?[E-GXb-gnosx%]?)?'
+             r'(:(.?[<>=\^])?[-+ ]?#?0?(\d+)?,?(\.\d+)?[E-GXb-gnosx%]?)?'
              r'\}', String.Interpol),
 
             (r'[^\\\'"%{\n]+', ttype),
@@ -130,7 +130,7 @@ class PrqlLexer(RegexLexer):
 
             (r'[^\S\n]+', Text),
             include('numbers'),
-            (r'->|=>|==|!=|>=|<=|~=|&&|\|\||\?\?|\/\/', Operator),
+            (r'->|=>|==|!=|>=|<=|~=|&&|\|\||\?\?|//', Operator),
             (r'[-~+/*%=<>&^|.@]', Operator),
             (r'[]{}:(),;[]', Punctuation),
             include('functions'),
@@ -235,7 +235,7 @@ class PrqlLexer(RegexLexer):
                 "tuple_every", "tuple_map", "tuple_zip", "_eq", "_is_null",
                 "from_text", "lower", "upper", "read_parquet", "read_csv"),
                 suffix=r'\b'),
-             Name.Function),
+             Name.Builtin),
         ],
 
         'comment': [

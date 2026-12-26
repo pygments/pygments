@@ -58,18 +58,21 @@ class SaviLexer(RegexLexer):
         (r"'", String.Char, "string.char"),
 
         # Type Name
-        (r'(_?[A-Z]\w*)', Name.Class),
+        (r'_?[A-Z]\w*', Name.Class),
 
         # Nested Type Name
         (r'(\.)(\s*)(_?[A-Z]\w*)', bygroups(Punctuation, Whitespace, Name.Class)),
 
         # Declare
+        (r'^([ \t]*)(:fun)([ \t]+)([a-z_]\w*)',
+          bygroups(Whitespace, Name.Tag, Whitespace, Name.Function),
+          "decl"),
         (r'^([ \t]*)(:\w+)',
           bygroups(Whitespace, Name.Tag),
           "decl"),
 
         # Error-Raising Calls/Names
-        (r'((\w+|\+|\-|\*)\!)', Generic.Deleted),
+        (r'(\w+|\+|\-|\*)!', Generic.Deleted),
 
         # Numeric Values
         (r'\b\d([\d_]*(\.[\d_]+)?)\b', Number),
@@ -81,13 +84,13 @@ class SaviLexer(RegexLexer):
         (r'\b0b([01_]+)\b', Number.Bin),
 
         # Function Call (with braces)
-        (r'\w+(?=\()', Name.Function),
+        (r'\w+(?=\()', Name.Function.Call),
 
         # Function Call (with receiver)
-        (r'(\.)(\s*)(\w+)', bygroups(Punctuation, Whitespace, Name.Function)),
+        (r'(\.)(\s*)(\w+)', bygroups(Punctuation, Whitespace, Name.Function.Call)),
 
         # Function Call (with self receiver)
-        (r'(@)(\w+)', bygroups(Punctuation, Name.Function)),
+        (r'(@)(\w+)', bygroups(Punctuation, Name.Function.Call)),
 
         # Parenthesis
         (r'\(', Punctuation, "root"),
@@ -99,29 +102,29 @@ class SaviLexer(RegexLexer):
 
         # Bracket
         (r'\[', Punctuation, "root"),
-        (r'(\])(\!)', bygroups(Punctuation, Generic.Deleted), "#pop"),
+        (r'(\])(!)', bygroups(Punctuation, Generic.Deleted), "#pop"),
         (r'\]', Punctuation, "#pop"),
 
         # Punctuation
         (r'[,;:\.@]', Punctuation),
 
         # Piping Operators
-        (r'(\|\>)', Operator),
+        (r'\|>', Operator),
 
         # Branching Operators
-        (r'(\&\&|\|\||\?\?|\&\?|\|\?|\.\?)', Operator),
+        (r'&&|\|\||\?\?|&\?|\|\?|\.\?', Operator),
 
         # Comparison Operators
-        (r'(\<\=\>|\=\~|\=\=|\<\=|\>\=|\<|\>)', Operator),
+        (r'<=>|=~|==|<=|>=|<|>', Operator),
 
         # Arithmetic Operators
-        (r'(\+|\-|\/|\*|\%)', Operator),
+        (r'[+\-/*%]', Operator),
 
         # Assignment Operators
-        (r'(\=)', Operator),
+        (r'=', Operator),
 
         # Other Operators
-        (r'(\!|\<\<|\<|\&|\|)', Operator),
+        (r'!|<<|<|&|\|', Operator),
 
         # Identifiers
         (r'\b\w+\b', Name),
@@ -132,7 +135,7 @@ class SaviLexer(RegexLexer):
 
       # Declare (nested rules)
       "decl": [
-        (r'\b[a-z_]\w*\b(?!\!)', Keyword.Declaration),
+        (r'\b[a-z_]\w*\b(?!!)', Keyword.Declaration),
         (r':', Punctuation, "#pop"),
         (r'\n', Whitespace, "#pop"),
         include("root"),

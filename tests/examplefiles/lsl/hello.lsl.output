@@ -15,7 +15,7 @@
 '\n'          Text.Whitespace
 
 '        '    Text.Whitespace
-'llSay'       Name.Function
+'llSay'       Name.Builtin
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -45,7 +45,7 @@
 '\n'          Text.Whitespace
 
 '        '    Text.Whitespace
-'llSay'       Name.Function
+'llSay'       Name.Builtin
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation

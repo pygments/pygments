@@ -3,25 +3,25 @@
 
 '('           Punctuation
 '\n    '      Text.Whitespace
-'defaultPrim' Name.Builtins
+'defaultPrim' Name.Builtin
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
 '"Rocks"'     Literal.String
 '\n    '      Text.Whitespace
-'endTimeCode' Name.Builtins
+'endTimeCode' Name.Builtin
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
 '5'           Literal.Number
 '\n    '      Text.Whitespace
-'startTimeCode' Name.Builtins
+'startTimeCode' Name.Builtin
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
 '1'           Literal.Number
 '\n    '      Text.Whitespace
-'upAxis'      Name.Builtins
+'upAxis'      Name.Builtin
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
@@ -308,7 +308,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '\n    '      Text.Whitespace
-'kind'        Name.Builtins
+'kind'        Name.Builtin
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace

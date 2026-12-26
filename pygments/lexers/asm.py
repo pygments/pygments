@@ -47,7 +47,7 @@ class GasLexer(RegexLexer):
             (identifier + ':', Name.Label),
             (r'\.' + identifier, Name.Attribute, 'directive-args'),
             (r'lock|rep(n?z)?|data\d+', Name.Attribute),
-            (identifier, Name.Function, 'instruction-args'),
+            (identifier, Name.Builtin, 'instruction-args'),
             (r'[\r\n]+', Text)
         ],
         'directive-args': [
@@ -236,7 +236,7 @@ class HsailLexer(RegexLexer):
     identifier = r'[a-zA-Z_][\w.]*'
     # Registers
     register_number = r'[0-9]+'
-    register = r'(\$(c|s|d|q)' + register_number + r')\b'
+    register = r'(\$([csdq])' + register_number + r')\b'
     # Qualifiers
     alignQual = r'(align\(\d+\))'
     widthQual = r'(width\((\d+|all)\))'
@@ -544,7 +544,7 @@ class LlvmMirBodyLexer(RegexLexer):
             # Reference to LLVM-IR global
             include('global'),
             # Reference to Intrinsic
-            (r'intrinsic\(\@[a-zA-Z0-9_.]+\)', Name.Variable.Global),
+            (r'intrinsic\(@[a-zA-Z0-9_.]+\)', Name.Variable.Global),
             # Comparison predicates
             (words(('eq', 'ne', 'sgt', 'sge', 'slt', 'sle', 'ugt', 'uge', 'ult',
                     'ule'), prefix=r'intpred\(', suffix=r'\)'), Name.Builtin),
@@ -651,7 +651,7 @@ class LlvmMirBodyLexer(RegexLexer):
         ],
         'integer': [(r'-?[0-9]+', Number.Integer),],
         'float': [(r'-?[0-9]+\.[0-9]+(e[+-][0-9]+)?', Number.Float)],
-        'global': [(r'\@[a-zA-Z0-9_.]+', Name.Variable.Global)],
+        'global': [(r'@[a-zA-Z0-9_.]+', Name.Variable.Global)],
     }
 
 
@@ -683,7 +683,7 @@ class LlvmMirLexer(RegexLexer):
         ],
         'llvm_ir': [
             # Documents end with '...' or '---'
-            (r'(\.\.\.|(?=---))', Keyword, '#pop'),
+            (r'\.\.\.|(?=---)', Keyword, '#pop'),
             # Delegate to the LlvmLexer
             (r'([\s\S]+?)(?=(\.\.\.|---))', bygroups(using(LlvmLexer))),
         ],
@@ -691,7 +691,7 @@ class LlvmMirLexer(RegexLexer):
             # Comments are hashes at the YAML level
             (r'#.*', Comment),
             # Documents end with '...' or '---'
-            (r'(\.\.\.|(?=---))', Keyword, '#pop'),
+            (r'\.\.\.|(?=---)', Keyword, '#pop'),
             # Handle the simple attributes
             (r'name:', Keyword, 'name'),
             (words(('alignment', ),
@@ -724,7 +724,7 @@ class LlvmMirLexer(RegexLexer):
         'llvm_mir_body': [
             # Documents end with '...' or '---'.
             # We have to pop llvm_mir_body and llvm_mir
-            (r'(\.\.\.|(?=---))', Keyword, '#pop:2'),
+            (r'\.\.\.|(?=---)', Keyword, '#pop:2'),
             # Delegate the body block to the LlvmMirBodyLexer
             (r'([\s\S]+?)(?=\.\.\.|---)', bygroups(using(LlvmMirBodyLexer))),
             # The '...' is optional. If we didn't already find it then it isn't
@@ -772,7 +772,8 @@ class NasmLexer(RegexLexer):
     flags = re.IGNORECASE | re.MULTILINE
     tokens = {
         'root': [
-            (r'^\s*%', Comment.Preproc, 'preproc'),
+            # not `\s*`, which would run over all the blank lines that follow
+            (r'^[ \t]*%', Comment.Preproc, 'preproc'),
             include('whitespace'),
             (identifier + ':', Name.Label),
             (rf'({identifier})(\s+)(equ)',
@@ -780,7 +781,7 @@ class NasmLexer(RegexLexer):
                 'instruction-args'),
             (directives, Keyword, 'instruction-args'),
             (declkw, Keyword.Declaration, 'instruction-args'),
-            (identifier, Name.Function, 'instruction-args'),
+            (identifier, Name.Builtin, 'instruction-args'),
             (r'[\r\n]+', Whitespace)
         ],
         'instruction-args': [
@@ -871,7 +872,8 @@ class TasmLexer(RegexLexer):
     flags = re.IGNORECASE | re.MULTILINE
     tokens = {
         'root': [
-            (r'^\s*%', Comment.Preproc, 'preproc'),
+            # not `\s*`, which would run over all the blank lines that follow
+            (r'^[ \t]*%', Comment.Preproc, 'preproc'),
             include('whitespace'),
             (identifier + ':', Name.Label),
             (directives, Keyword, 'instruction-args'),
@@ -879,7 +881,7 @@ class TasmLexer(RegexLexer):
                 bygroups(Name.Constant, Whitespace, Keyword.Declaration),
                 'instruction-args'),
             (declkw, Keyword.Declaration, 'instruction-args'),
-            (identifier, Name.Function, 'instruction-args'),
+            (identifier, Name.Builtin, 'instruction-args'),
             (r'[\r\n]+', Whitespace)
         ],
         'instruction-args': [
@@ -1022,8 +1024,8 @@ class Dasm16Lexer(RegexLexer):
             include('whitespace'),
             (':' + identifier, Name.Label),
             (identifier + ':', Name.Label),
-            (instruction, Name.Function, 'instruction-args'),
-            (r'\.' + identifier, Name.Function, 'data-args'),
+            (instruction, Name.Builtin, 'instruction-args'),
+            (r'\.' + identifier, Name.Attribute, 'data-args'),
             (r'[\r\n]+', Whitespace),
             # a word that no rule accepts: take all of it at once, since the
             # label rules scan the whole word each time they fail

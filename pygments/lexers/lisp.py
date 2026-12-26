@@ -60,7 +60,7 @@ class SchemeLexer(RegexLexer):
     # Recognizing builtins.
     def get_tokens_unprocessed(self, text):
         for index, token, value in super().get_tokens_unprocessed(text):
-            if token is Name.Function or token is Name.Variable:
+            if token is Name.Function.Call or token is Name.Variable:
                 if value in scheme_keywords:
                     yield index, Keyword, value
                 elif value in scheme_builtins:
@@ -230,20 +230,25 @@ class SchemeLexer(RegexLexer):
             (r"#\\([()/'\"._!§$%& ?=+-]|[a-zA-Z0-9]+)", String.Char, "#pop"),
 
             # constants
-            (r'(#t|#f)', Name.Constant, '#pop'),
+            (r'#t|#f', Name.Constant, '#pop'),
 
             # special operators
-            (r"('|#|`|,@|,|\.)", Operator),
+            (r"'|#|`|,@|,|\.", Operator),
 
             # first variable in a quoted string like
             # '(this is syntactic sugar)
             (r"(?<='\()" + valid_name, Name.Variable, '#pop'),
             (r"(?<=#\()" + valid_name, Name.Variable, '#pop'),
 
+            # A procedure definition introduces a nested parameter list.
+            (r'(?<=\()define(?=\s)', Keyword, ('#pop', 'scheme-define')),
+            (r'(?<=\()let(?:\*|rec\*?)?(?=\s)', Keyword, ('#pop', 'scheme-let')),
+            (r'(?<=\()lambda(?=\s)', Keyword, ('#pop', 'scheme-lambda')),
+
             # Functions -- note that this also catches variables
             # defined in let/let*, but there is little that can
             # be done about it.
-            (r'(?<=\()' + valid_name, Name.Function, '#pop'),
+            (r'(?<=\()' + valid_name, Name.Function.Call, '#pop'),
 
             # find the remaining variables
             (valid_name, Name.Variable, '#pop'),
@@ -257,6 +262,45 @@ class SchemeLexer(RegexLexer):
             # we get back to a state parsing expressions as needed in the
             # enclosing context.
             (r'[)\]]', Punctuation, '#pop:3'),
+        ],
+        'scheme-define': [
+            (r'\s+', Whitespace),
+            (r';.*?$', Comment.Single),
+            (r'(\()(\s*)(' + valid_name + r')',
+             bygroups(Punctuation, Whitespace, Name.Function),
+             ('#pop', 'value', 'scheme-root')),
+            default('#pop'),
+        ],
+        'scheme-let': [
+            (r'\s+', Whitespace),
+            (r';.*?$', Comment.Single),
+            (r'\(', Punctuation, ('#pop', 'scheme-bindings')),
+            (valid_name, Name.Function),  # named let
+            default('#pop'),
+        ],
+        'scheme-bindings': [
+            (r'\s+', Whitespace),
+            (r';.*?$', Comment.Single),
+            (r'(\()(\s*)(' + valid_name + r')',
+             bygroups(Punctuation, Whitespace, Name.Variable),
+             ('value', 'scheme-root')),
+            (r'\)', Punctuation, '#pop'),
+            default('#pop'),
+        ],
+        'scheme-lambda': [
+            (r'\s+', Whitespace),
+            (r';.*?$', Comment.Single),
+            (r'\(', Punctuation, ('#pop', 'scheme-parameters')),
+            (valid_name, Name.Variable, '#pop'),
+            default('#pop'),
+        ],
+        'scheme-parameters': [
+            (r'\s+', Whitespace),
+            (r';.*?$', Comment.Single),
+            (r'\)', Punctuation, '#pop'),
+            (r'\.', Operator),
+            (valid_name, Name.Variable),
+            default('#pop'),
         ],
         'multiline-comment': [
             (r'#\|', Comment.Multiline, '#push'),
@@ -421,7 +465,7 @@ class CommonLispLexer(RegexLexer):
             (r'#[.,]', Operator),
 
             # function shorthand
-            (r'#\'', Name.Function),
+            (r'#\'', Operator),
 
             # binary rational
             (r'#b[+-]?[01]+(/[01]+)?', Number.Bin),
@@ -458,7 +502,7 @@ class CommonLispLexer(RegexLexer):
             (r'#[+-]', Operator),
 
             # special operators that should have been parsed already
-            (r'(,@|,|\.)', Operator),
+            (r',@|,|\.', Operator),
 
             # special constants
             (r'(t|nil)' + terminated, Name.Constant),
@@ -562,6 +606,9 @@ class HyLexer(RegexLexer):
             # highlight the special forms
             (_multi_escape(special_forms), Keyword),
 
+            (r'(?<=\()(defn|defun|defmacro)(\s+)(' + valid_name + r')',
+             bygroups(Keyword.Declaration, Whitespace, Name.Function)),
+
             # Technically, only the special forms are 'keywords'. The problem
             # is that only treating them as keywords means that things like
             # 'defn' and 'ns' need to be highlighted as builtins. This is ugly
@@ -573,19 +620,20 @@ class HyLexer(RegexLexer):
             (_multi_escape(builtins), Name.Builtin),
 
             # the remaining functions
-            (r'(?<=\()' + valid_name, Name.Function),
+            (r"(?<='\()" + valid_name, Name.Variable),
+            (r'(?<=\()' + valid_name, Name.Function.Call),
 
             # find the remaining variables
             (valid_name, Name.Variable),
 
             # Hy accepts vector notation
-            (r'(\[|\])', Punctuation),
+            (r'[\[\]]', Punctuation),
 
             # Hy accepts map notation
-            (r'(\{|\})', Punctuation),
+            (r'[{}]', Punctuation),
 
             # the famous parentheses!
-            (r'(\(|\))', Punctuation),
+            (r'[()]', Punctuation),
 
         ],
         'py-keywords': PythonLexer.tokens['keywords'],
@@ -1449,7 +1497,7 @@ class RacketLexer(RegexLexer):
             (r'#<<(.+)\n(^(?!\1$).*$\n)*^\1$', String.Heredoc, '#pop'),
             (r'#\\(u[\da-fA-F]{1,4}|U[\da-fA-F]{1,8})', String.Char, '#pop'),
             (r'(?is)#\\([0-7]{3}|[a-z]+|.)', String.Char, '#pop'),
-            (r'(?s)#[pr]x#?"(\\?.)*?"', String.Regex, '#pop'),
+            (r'(?s)#[pr]x#?"(?:\\.|[^\\"])*"', String.Regex, '#pop'),
 
             # Constants
             (r'#(true|false|[tTfF])', Name.Constant, '#pop'),
@@ -1607,7 +1655,7 @@ class NewLispLexer(RegexLexer):
     )
 
     # valid names
-    valid_name = r'([\w!$%&*+.,/<=>?@^~|-])+|(\[.*?\])+'
+    valid_name = r'([\w!$%&*+.,/<=>?@^~|-])+|(\[[^\]\n]{0,256}\])+'
 
     tokens = {
         'root': [
@@ -1644,7 +1692,7 @@ class NewLispLexer(RegexLexer):
             (valid_name, String.Symbol),
 
             # parentheses
-            (r'(\(|\))', Punctuation),
+            (r'[()]', Punctuation),
         ],
 
         # braced strings...
@@ -2246,7 +2294,7 @@ class EmacsLispLexer(RegexLexer):
              terminated, Number.Float),
 
             # vectors
-            (r'\[|\]', Punctuation),
+            (r'[\[\]]', Punctuation),
 
             # uninterned symbol
             (r'#:' + symbol, String.Symbol),
@@ -2255,7 +2303,7 @@ class EmacsLispLexer(RegexLexer):
             (r'#\^\^?', Operator),
 
             # function shorthand
-            (r'#\'', Name.Function),
+            (r'#\'', Operator),
 
             # binary rational
             (r'#[bB][+-]?[01]+(/[01]+)?', Number.Bin),
@@ -2274,7 +2322,7 @@ class EmacsLispLexer(RegexLexer):
             (r'#\d+#', Operator),
 
             # special operators that should have been parsed already
-            (r'(,@|,|\.|:)', Operator),
+            (r',@|,|\.|:', Operator),
 
             # special constants
             (r'(t|nil)' + terminated, Name.Constant),
@@ -2375,15 +2423,15 @@ class ShenLexer(RegexLexer):
             (r'\s+', Whitespace),
             (r'_{5,}', Punctuation),
             (r'={5,}', Punctuation),
-            (r'(;|:=|\||--?>|<--?)', Punctuation),
-            (r'(:-|:|\{|\})', Literal),
+            (r';|:=|\||--?>|<--?', Punctuation),
+            (r':-|:|\{|\}', Literal),
             (r'[+-]*\d*\.\d+(e[+-]?\d+)?', Number.Float),
             (r'[+-]*\d+', Number.Integer),
             (r'"', String, 'string'),
             (variable, Name.Variable),
-            (r'(true|false|<>|\[\])', Keyword.Pseudo),
+            (r'true|false|<>|\[\]', Keyword.Pseudo),
             (symbol_name, Literal),
-            (r'(\[|\]|\(|\))', Punctuation),
+            (r'[\[\]()]', Punctuation),
         ],
     }
 
@@ -2410,7 +2458,7 @@ class ShenLexer(RegexLexer):
         opening_paren = False
         for index, token, value in tokens:
             if opening_paren and token in (Literal, Name.Variable):
-                token = self.MAPPINGS.get(value, Name.Function)
+                token = self.MAPPINGS.get(value, Name.Function.Call)
             elif token == Literal and value in self.BUILTINS_ANYWHERE:
                 token = Name.Builtin
             opening_paren = value == '(' and token == Punctuation
@@ -2459,7 +2507,7 @@ class ShenLexer(RegexLexer):
             if token == Literal and value == '}':
                 yield index, Punctuation, value
                 return
-            elif token in (Literal, Name.Function):
+            elif token in (Literal, Name.Function.Call):
                 token = Name.Variable if value.istitle() else Keyword.Type
             yield index, token, value
 
@@ -2514,10 +2562,10 @@ class CPSALexer(RegexLexer):
             (r"#\\([()/'\"._!§$%& ?=+-]|[a-zA-Z0-9]+)", String.Char),
 
             # constants
-            (r'(#t|#f)', Name.Constant),
+            (r'#t|#f', Name.Constant),
 
             # special operators
-            (r"('|#|`|,@|,|\.)", Operator),
+            (r"'|#|`|,@|,|\.", Operator),
 
             # highlight the keywords
             (words(_keywords, suffix=r'\b'), Keyword),
@@ -2531,13 +2579,13 @@ class CPSALexer(RegexLexer):
             (words(_builtins, prefix=r'(?<=\()', suffix=r'\b'), Name.Builtin),
 
             # the remaining functions
-            (r'(?<=\()' + valid_name, Name.Function),
+            (r'(?<=\()' + valid_name, Name.Function.Call),
             # find the remaining variables
             (valid_name, Name.Variable),
 
             # the famous parentheses!
-            (r'(\(|\))', Punctuation),
-            (r'(\[|\])', Punctuation),
+            (r'[()]', Punctuation),
+            (r'[\[\]]', Punctuation),
         ],
     }
 
@@ -2656,14 +2704,14 @@ class XtlangLexer(RegexLexer):
             (r'\)', Punctuation, '#pop'),
 
             (r'(?<=bind-func\s)' + valid_xtlang_name, Name.Function),
-            (r'(?<=bind-val\s)' + valid_xtlang_name, Name.Function),
-            (r'(?<=bind-type\s)' + valid_xtlang_name, Name.Function),
-            (r'(?<=bind-alias\s)' + valid_xtlang_name, Name.Function),
+            (r'(?<=bind-val\s)' + valid_xtlang_name, Name.Variable),
+            (r'(?<=bind-type\s)' + valid_xtlang_name, Keyword.Type),
+            (r'(?<=bind-alias\s)' + valid_xtlang_name, Name),
             (r'(?<=bind-poly\s)' + valid_xtlang_name, Name.Function),
-            (r'(?<=bind-lib\s)' + valid_xtlang_name, Name.Function),
-            (r'(?<=bind-dylib\s)' + valid_xtlang_name, Name.Function),
+            (r'(?<=bind-lib\s)' + valid_xtlang_name, Name.Namespace),
+            (r'(?<=bind-dylib\s)' + valid_xtlang_name, Name.Namespace),
             (r'(?<=bind-lib-func\s)' + valid_xtlang_name, Name.Function),
-            (r'(?<=bind-lib-val\s)' + valid_xtlang_name, Name.Function),
+            (r'(?<=bind-lib-val\s)' + valid_xtlang_name, Name.Variable),
 
             # type annotations
             (r':' + valid_xtlang_type, Keyword.Type),
@@ -2677,7 +2725,7 @@ class XtlangLexer(RegexLexer):
             (words(xtlang_keywords, prefix=r'(?<=\()'), Keyword),
 
             # builtins
-            (words(xtlang_functions, prefix=r'(?<=\()'), Name.Function),
+            (words(xtlang_functions, prefix=r'(?<=\()'), Name.Builtin),
 
             include('common'),
 
@@ -2692,13 +2740,13 @@ class XtlangLexer(RegexLexer):
             (r"#\\([()/'\"._!§$%& ?=+-]|[a-zA-Z0-9]+)", String.Char),
 
             # special operators
-            (r"('|#|`|,@|,|\.)", Operator),
+            (r"'|#|`|,@|,|\.", Operator),
 
             # keywords
             (words(scheme_keywords, prefix=r'(?<=\()'), Keyword),
 
             # builtins
-            (words(scheme_functions, prefix=r'(?<=\()'), Name.Function),
+            (words(scheme_functions, prefix=r'(?<=\()'), Name.Builtin),
 
             include('common'),
 
@@ -2724,16 +2772,16 @@ class XtlangLexer(RegexLexer):
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
 
             # true/false constants
-            (r'(#t|#f)', Name.Constant),
+            (r'#t|#f', Name.Constant),
 
             # keywords
             (words(common_keywords, prefix=r'(?<=\()'), Keyword),
 
             # builtins
-            (words(common_functions, prefix=r'(?<=\()'), Name.Function),
+            (words(common_functions, prefix=r'(?<=\()'), Name.Builtin),
 
             # the famous parentheses!
-            (r'(\(|\))', Punctuation),
+            (r'[()]', Punctuation),
         ],
         'root': [
             # go into xtlang mode
@@ -2802,7 +2850,7 @@ class FennelLexer(RegexLexer):
 
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
 
-            (r'(true|false|nil)', Name.Constant),
+            (r'true|false|nil', Name.Constant),
 
             # these are technically strings, but it's worth visually
             # distinguishing them because their intent is different
@@ -2821,9 +2869,9 @@ class FennelLexer(RegexLexer):
             (valid_name, Name.Variable),
 
             # all your normal paired delimiters for your programming enjoyment
-            (r'(\(|\))', Punctuation),
-            (r'(\[|\])', Punctuation),
-            (r'(\{|\})', Punctuation),
+            (r'[()]', Punctuation),
+            (r'[\[\]]', Punctuation),
+            (r'[{}]', Punctuation),
 
             # the # symbol is shorthand for a lambda function
             (r'#', Punctuation),
@@ -3122,7 +3170,7 @@ class JanetLexer(RegexLexer):
             (r'@?[(\[{]|[)\]}]', Punctuation),
 
             # constants
-            (words(constants, suffix=_token_end), Keyword.Constants),
+            (words(constants, suffix=_token_end), Keyword.Constant),
 
             # keywords
             (rf'(:({_rest_char})+|:)', Name.Constant),

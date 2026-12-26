@@ -177,15 +177,15 @@
 '\n\t'        Text
 '^'           Operator
 ' '           Text
-'column:'     Name.Function
+'column:'     Name.Function.Call
 ' '           Text
 '{'           Punctuation
 '\n          ' Text
-'canvas:'     Name.Function
+'canvas:'     Name.Function.Call
 ' '           Text
 '{'           Punctuation
 '\n               ' Text
-'at:'         Name.Function
+'at:'         Name.Function.Call
 ' '           Text
 '10'          Literal.Number.Integer
 ' '           Text
@@ -198,7 +198,7 @@
 'controlPoint' Name.Variable
 '.'           Punctuation
 ' \n               ' Text
-'at:'         Name.Function
+'at:'         Name.Function.Call
 ' '           Text
 '15'          Literal.Number.Integer
 ' '           Text
@@ -289,7 +289,7 @@
 ' '           Text
 'new'         Name.Variable
 ' '           Text
-'size:'       Name.Function
+'size:'       Name.Function.Call
 ' '           Text
 '5'           Literal.Number.Integer
 '@'           Operator

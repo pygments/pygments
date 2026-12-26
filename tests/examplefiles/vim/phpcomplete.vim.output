@@ -397,7 +397,9 @@
 'start'       Keyword
 '\n'          Text.Whitespace
 
-'\n\t\t\t" We can be also inside of phpString with HTML tags. Deal with' Comment
+'\n'          Text.Whitespace
+
+'\t\t\t" We can be also inside of phpString with HTML tags. Deal with' Comment
 '\n'          Text.Whitespace
 
 '\t\t\t" it later (time, not lines).' Comment
@@ -725,7 +727,9 @@
 'endfor'      Keyword
 '\n'          Text.Whitespace
 
-'\n\t\t" Prepare list of classes from tags file' Comment
+'\n'          Text.Whitespace
+
+'\t\t" Prepare list of classes from tags file' Comment
 '\n'          Text.Whitespace
 
 '\t\t'        Text
@@ -873,7 +877,9 @@
 'endif'       Keyword
 '\n'          Text.Whitespace
 
-'\n\t\t" Prepare list of built in classes from g:php_builtin_functions' Comment
+'\n'          Text.Whitespace
+
+'\t\t" Prepare list of built in classes from g:php_builtin_functions' Comment
 '\n'          Text.Whitespace
 
 '\t\t'        Text
@@ -1158,7 +1164,9 @@
 "'\\$this->$'" Literal.String.Single
 '\n'          Text.Whitespace
 
-'\n\t\t\t" Get name of the class' Comment
+'\n'          Text.Whitespace
+
+'\t\t\t" Get name of the class' Comment
 '\n'          Text.Whitespace
 
 '\t\t\t'      Text
@@ -1176,7 +1184,9 @@
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'\n\t\t\t" Get location of class definition, we have to iterate through all' Comment
+'\n'          Text.Whitespace
+
+'\t\t\t" Get location of class definition, we have to iterate through all' Comment
 '\n'          Text.Whitespace
 
 '\t\t\t" tags files separately because we need relative path from current' Comment
@@ -1409,7 +1419,9 @@
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'\n\t\t\t\t" YES, YES, YES! - we have whole content including extends!' Comment
+'\n'          Text.Whitespace
+
+'\t\t\t\t" YES, YES, YES! - we have whole content including extends!' Comment
 '\n'          Text.Whitespace
 
 '\t\t\t\t" Now we need to get two elements: public functions and public' Comment
@@ -2271,7 +2283,9 @@
 'endfor'      Keyword
 '\n'          Text.Whitespace
 
-'\n\t\t" ctags has good support for PHP, use tags file for external' Comment
+'\n'          Text.Whitespace
+
+'\t\t" ctags has good support for PHP, use tags file for external' Comment
 '\n'          Text.Whitespace
 
 '\t\t" variables' Comment
@@ -2505,7 +2519,9 @@
 'endif'       Keyword
 '\n'          Text.Whitespace
 
-'\n\t\t" Now we have all variables in int_vars dictionary' Comment
+'\n'          Text.Whitespace
+
+'\t\t" Now we have all variables in int_vars dictionary' Comment
 '\n'          Text.Whitespace
 
 '\t\t'        Text
@@ -2520,7 +2536,9 @@
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'\n\t\t" Internal solution for finding functions in current file.' Comment
+'\n'          Text.Whitespace
+
+'\t\t" Internal solution for finding functions in current file.' Comment
 '\n'          Text.Whitespace
 
 '\t\t'        Text
@@ -2690,7 +2708,9 @@
 'endfor'      Keyword
 '\n'          Text.Whitespace
 
-'\n\t\t" Prepare list of functions from tags file' Comment
+'\n'          Text.Whitespace
+
+'\t\t" Prepare list of functions from tags file' Comment
 '\n'          Text.Whitespace
 
 '\t\t'        Text
@@ -3374,7 +3394,9 @@
 '\t\t" }}}'   Comment
 '\n'          Text.Whitespace
 
-'\n\t\t" Internal solution for current file.' Comment
+'\n'          Text.Whitespace
+
+'\t\t" Internal solution for current file.' Comment
 '\n'          Text.Whitespace
 
 '\t\t'        Text
@@ -3554,7 +3576,9 @@
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'\n\t\t" ctags has support for PHP, use tags file for external variables' Comment
+'\n'          Text.Whitespace
+
+'\t\t" ctags has support for PHP, use tags file for external variables' Comment
 '\n'          Text.Whitespace
 
 '\t\t'        Text
@@ -4057,7 +4081,9 @@
 '\t\t"  + limit choice after -> and :: to funcs and vars DONE' Comment
 '\n'          Text.Whitespace
 
-'\n\t\t" Internal solution for finding functions in current file.' Comment
+'\n'          Text.Whitespace
+
+'\t\t" Internal solution for finding functions in current file.' Comment
 '\n'          Text.Whitespace
 
 '\t\t'        Text
@@ -4227,7 +4253,9 @@
 'endfor'      Keyword
 '\n'          Text.Whitespace
 
-'\n\t\t" Prepare list of functions from tags file' Comment
+'\n'          Text.Whitespace
+
+'\t\t" Prepare list of functions from tags file' Comment
 '\n'          Text.Whitespace
 
 '\t\t'        Text
@@ -4396,7 +4424,9 @@
 'endif'       Keyword
 '\n'          Text.Whitespace
 
-'\n\t\t" All functions' Comment
+'\n'          Text.Whitespace
+
+'\t\t" All functions' Comment
 '\n'          Text.Whitespace
 
 '\t\t'        Text
@@ -4425,7 +4455,9 @@
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'\n\t\t" Internal solution for finding constants in current file' Comment
+'\n'          Text.Whitespace
+
+'\t\t" Internal solution for finding constants in current file' Comment
 '\n'          Text.Whitespace
 
 '\t\t'        Text
@@ -4565,7 +4597,9 @@
 'endfor'      Keyword
 '\n'          Text.Whitespace
 
-'\n\t\t" Prepare list of constants from tags file' Comment
+'\n'          Text.Whitespace
+
+'\t\t" Prepare list of constants from tags file' Comment
 '\n'          Text.Whitespace
 
 '\t\t'        Text
@@ -4704,7 +4738,9 @@
 'endif'       Keyword
 '\n'          Text.Whitespace
 
-'\n\t\t" All constants' Comment
+'\n'          Text.Whitespace
+
+'\t\t" All constants' Comment
 '\n'          Text.Whitespace
 
 '\t\t'        Text
@@ -4735,7 +4771,9 @@
 '}'           Text
 '\n'          Text.Whitespace
 
-'\n\t\t" One big dictionary of functions' Comment
+'\n'          Text.Whitespace
+
+'\t\t" One big dictionary of functions' Comment
 '\n'          Text.Whitespace
 
 '\t\t'        Text
@@ -4750,7 +4788,9 @@
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'\n\t\t" Add constants' Comment
+'\n'          Text.Whitespace
+
+'\t\t" Add constants' Comment
 '\n'          Text.Whitespace
 
 '\t\t'        Text

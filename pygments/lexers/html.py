@@ -42,10 +42,10 @@ class HtmlLexer(RegexLexer):
     tokens = {
         'root': [
             ('[^<&]+', Text),
-            (r'&\S*?;', Name.Entity),
+            (r'&[^\s&;]*;', Name.Entity),
             # An unclosed construct extends to the end of the text, so the
             # search for its end is not repeated for each following opener.
-            (r'\<\!\[CDATA\[.*?(?:\]\]\>|\Z)', Comment.Preproc),
+            (r'<!\[CDATA\[.*?(?:\]\]>|\Z)', Comment.Preproc),
             (r'<!--.*?(?:-->|\Z)', Comment.Multiline),
             (r'<\?.*?(?:\?>|\Z)', Comment.Preproc),
             (r'<![^>]*(?:>|\Z)', Comment.Preproc),
@@ -218,10 +218,10 @@ class XmlLexer(RegexLexer):
         'root': [
             (r'[^<&\s]+', Text),
             (r'[^<&\S]+', Whitespace),
-            (r'&\S*?;', Name.Entity),
+            (r'&[^\s&;]*;', Name.Entity),
             # An unclosed construct extends to the end of the text, so the
             # search for its end is not repeated for each following opener.
-            (r'\<\!\[CDATA\[.*?(?:\]\]\>|\Z)', Comment.Preproc),
+            (r'<!\[CDATA\[.*?(?:\]\]>|\Z)', Comment.Preproc),
             (r'<!--.*?(?:-->|\Z)', Comment.Multiline),
             (r'<\?.*?(?:\?>|\Z)', Comment.Preproc),
             (r'<![^>]*(?:>|\Z)', Comment.Preproc),
@@ -311,8 +311,8 @@ class HamlLexer(ExtendedRegexLexer):
         ],
 
         'css': [
-            (r'\.[\w:-]+', Name.Class, 'tag'),
-            (r'\#[\w:-]+', Name.Function, 'tag'),
+            (r'\.[\w:-]+', Name.Class.Ref, 'tag'),
+            (r'#[\w:-]+', Name.Attribute, 'tag'),
         ],
 
         'eval-or-plain': [
@@ -420,8 +420,8 @@ class ScamlLexer(ExtendedRegexLexer):
         ],
 
         'css': [
-            (r'\.[\w:-]+', Name.Class, 'tag'),
-            (r'\#[\w:-]+', Name.Function, 'tag'),
+            (r'\.[\w:-]+', Name.Class.Ref, 'tag'),
+            (r'#[\w:-]+', Name.Attribute, 'tag'),
         ],
 
         'eval-or-plain': [
@@ -530,8 +530,8 @@ class PugLexer(ExtendedRegexLexer):
         ],
 
         'css': [
-            (r'\.[\w:-]+', Name.Class, 'tag'),
-            (r'\#[\w:-]+', Name.Function, 'tag'),
+            (r'\.[\w:-]+', Name.Class.Ref, 'tag'),
+            (r'#[\w:-]+', Name.Attribute, 'tag'),
         ],
 
         'eval-or-plain': [

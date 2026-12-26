@@ -84,16 +84,19 @@ class CypherLexer(RegexLexer):
                 'unwind', 'yield', 'where', 'when', 'with', 'collect'), suffix=r'\b'), Keyword),
         ],
         'relations': [
-            (r'(-\[)(.*?)(\]->)', bygroups(Operator, using(this), Operator)),
-            (r'(<-\[)(.*?)(\]-)', bygroups(Operator, using(this), Operator)),
-            (r'(-\[)(.*?)(\]-)', bygroups(Operator, using(this), Operator)),
+            (r'(-\[)(.{0,500}?)(\]->)', bygroups(Operator, using(this), Operator)),
+            (r'(<-\[)(.{0,500}?)(\]-)', bygroups(Operator, using(this), Operator)),
+            (r'(-\[)(.{0,500}?)(\]-)', bygroups(Operator, using(this), Operator)),
             (r'-->|<--|\[|\]', Operator),
+            (r'=~', Operator),
             (r'<|>|<>|=|<=|=>|\(|\)|\||:|,|;', Punctuation),
             (r'[.*{}]', Punctuation),
         ],
         'strings': [
             (r'([\'"])(?:\\[tbnrf\'"\\]|[^\\])*?\1', String),
             (r'`(?:``|[^`])+`', Name.Variable),
+            # query parameters
+            (r'\$(?:\w+|`(?:``|[^`])+`)', Name.Variable),
         ],
         'whitespace': [
             (r'\s+', Whitespace),

@@ -22,7 +22,7 @@ from tests.conftest import LexerSeparateTestItem
 
 
 def pytest_collect_file(parent, file_path):
-    if file_path.suffix != '.output' and file_path.name != 'conftest.py':
+    if file_path.suffix != '.output' and file_path.name not in ('conftest.py', '__init__.py'):
         return LexerTestFile.from_parent(parent, path=file_path)
 
 

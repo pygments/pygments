@@ -680,7 +680,7 @@
 
 '\n'          Text.Whitespace
 
-'pre-patch'   Name.Function
+'pre-patch'   Name.Label
 ':'           Operator
 '\n'          Text.Whitespace
 
@@ -931,7 +931,7 @@
 
 '\n'          Text.Whitespace
 
-'post-configure' Name.Function
+'post-configure' Name.Label
 ':'           Operator
 '\n'          Text.Whitespace
 
@@ -1043,7 +1043,7 @@
 '/Makefile'   Text
 '\n\n'        Text.Whitespace
 
-'pre-build'   Name.Function
+'pre-build'   Name.Label
 ':'           Operator
 '\n'          Text.Whitespace
 
@@ -1120,7 +1120,7 @@
 '}'           Literal.String.Interpol
 '\n\n'        Text.Whitespace
 
-'pre-su-install' Name.Function
+'pre-su-install' Name.Label
 ':'           Operator
 '\n'          Text.Whitespace
 
@@ -1178,7 +1178,7 @@
 
 '\n'          Text.Whitespace
 
-'pre-install' Name.Function
+'pre-install' Name.Label
 ':'           Operator
 '\n'          Text.Whitespace
 
@@ -1273,7 +1273,7 @@
 '}'           Literal.String.Interpol
 '\n\n'        Text.Whitespace
 
-'post-install' Name.Function
+'post-install' Name.Label
 ':'           Operator
 '\n'          Text.Whitespace
 

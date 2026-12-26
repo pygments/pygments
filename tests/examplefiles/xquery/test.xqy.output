@@ -87,7 +87,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'c:sessions'  Name.Function
+'c:sessions'  Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -228,7 +228,7 @@
 '}'           Punctuation
 ','           Punctuation
 '\n\t\t\t\t\t\t' Text.Whitespace
-'fn:doc'      Name.Function
+'fn:doc'      Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '['           Punctuation
@@ -373,7 +373,7 @@
 ':)'          Comment
 ' '           Text.Whitespace
 '['           Punctuation
-'fn:not'      Name.Function
+'fn:not'      Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ']'           Punctuation
@@ -391,7 +391,7 @@
 '/'           Punctuation
 '@*:name'     Name.Attribute
 '/'           Punctuation
-'fn:string'   Name.Function
+'fn:string'   Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n\n'        Text.Whitespace
@@ -567,7 +567,7 @@
 ' '           Literal
 '{'           Punctuation
 ' '           Text.Whitespace
-'fn:capitalize' Name.Function
+'fn:capitalize' Name.Function.Call
 '('           Punctuation
 '$'           Name.Variable
 'bride'       Name
@@ -798,7 +798,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'c:session-id' Name.Function
+'c:session-id' Name.Function.Call
 '('           Punctuation
 '$'           Name.Variable
 'i'           Name
@@ -811,7 +811,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'c:session-uri' Name.Function
+'c:session-uri' Name.Function.Call
 '('           Punctuation
 '$'           Name.Variable
 'i'           Name
@@ -828,7 +828,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'c:conflicting-locks' Name.Function
+'c:conflicting-locks' Name.Function.Call
 '('           Punctuation
 '$'           Name.Variable
 'uri'         Name
@@ -887,7 +887,7 @@
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
-'string'      Name.Function
+'string'      Name.Function.Call
 '('           Punctuation
 '$'           Name.Variable
 'i'           Name
@@ -904,7 +904,7 @@
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
-'data'        Name.Function
+'data'        Name.Function.Call
 '('           Punctuation
 '$'           Name.Variable
 'i'           Name
@@ -921,7 +921,7 @@
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
-'data'        Name.Function
+'data'        Name.Function.Call
 '('           Punctuation
 '$'           Name.Variable
 'i'           Name
@@ -941,7 +941,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'empty'       Name.Function
+'empty'       Name.Function.Call
 '('           Punctuation
 '$'           Name.Variable
 'conflicting' Name
@@ -971,10 +971,10 @@
 '"until"'     Literal.String.Double
 ','           Punctuation
 ' '           Text.Whitespace
-'adjust-dateTime-to-timezone' Name.Function
+'adjust-dateTime-to-timezone' Name.Function.Call
 '('           Punctuation
 '\n\t\t\t\t\t\t\t\t' Text.Whitespace
-'x:epoch-seconds-to-dateTime' Name.Function
+'x:epoch-seconds-to-dateTime' Name.Function.Call
 '('           Punctuation
 '\n\t\t\t\t\t\t\t\t\t' Text.Whitespace
 '$'           Name.Variable
@@ -1023,7 +1023,7 @@
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n\t\t\t\t\t\t\t\t' Text.Whitespace
-'data'        Name.Function
+'data'        Name.Function.Call
 '('           Punctuation
 '$'           Name.Variable
 'i'           Name
@@ -1045,7 +1045,7 @@
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n\t\t\t\t\t\t\t\t' Text.Whitespace
-'concat'      Name.Function
+'concat'      Name.Function.Call
 '('           Punctuation
 '"list.resumeSession(\'"' Literal.String.Double
 ','           Punctuation
@@ -1088,7 +1088,7 @@
 '}'           Punctuation
 '['           Punctuation
 ' '           Text.Whitespace
-'not'         Name.Function
+'not'         Name.Function.Call
 '('           Punctuation
 '$'           Name.Variable
 'conflicting' Name
@@ -1139,7 +1139,7 @@
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n\t\t\t\t\t\t\t\t' Text.Whitespace
-'concat'      Name.Function
+'concat'      Name.Function.Call
 '('           Punctuation
 '"list.cloneSession(\'"' Literal.String.Double
 ','           Punctuation
@@ -1224,7 +1224,7 @@
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n\t\t\t\t\t\t\t\t' Text.Whitespace
-'concat'      Name.Function
+'concat'      Name.Function.Call
 '('           Punctuation
 '"list.exportServerSession(\'"' Literal.String.Double
 ','           Punctuation
@@ -1309,7 +1309,7 @@
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n\t\t\t\t\t\t\t\t' Text.Whitespace
-'concat'      Name.Function
+'concat'      Name.Function.Call
 '('           Punctuation
 '"list.deleteSession(\'"' Literal.String.Double
 ','           Punctuation
@@ -1352,7 +1352,7 @@
 '}'           Punctuation
 '['           Punctuation
 ' '           Text.Whitespace
-'not'         Name.Function
+'not'         Name.Function.Call
 '('           Punctuation
 '$'           Name.Variable
 'conflicting' Name

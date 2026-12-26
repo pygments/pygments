@@ -12,7 +12,7 @@
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<Object.mqh>' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '//+------------------------------------------------------------------+\n' Comment.Single
 
@@ -338,7 +338,7 @@
 ' '           Text.Whitespace
 'void'        Keyword.Type
 '      '      Text.Whitespace
-'QuickSort'   Name
+'QuickSort'   Name.Function
 '('           Punctuation
 'int'         Keyword.Type
 ' '           Text.Whitespace
@@ -373,7 +373,7 @@
 
 '//+------------------------------------------------------------------+\n' Comment.Single
 
-'CArray'      Name
+'CArray'      Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'CArray'      Name
@@ -427,7 +427,7 @@
 
 '//+------------------------------------------------------------------+\n' Comment.Single
 
-'CArray'      Name
+'CArray'      Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 '~'           Operator
@@ -453,7 +453,7 @@
 
 'bool'        Keyword.Type
 ' '           Text.Whitespace
-'CArray'      Name
+'CArray'      Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'Step'        Name
@@ -526,7 +526,7 @@
 
 'void'        Keyword.Type
 ' '           Text.Whitespace
-'CArray'      Name
+'CArray'      Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'Sort'        Name
@@ -609,7 +609,7 @@
 
 'bool'        Keyword.Type
 ' '           Text.Whitespace
-'CArray'      Name
+'CArray'      Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'Save'        Name
@@ -648,7 +648,7 @@
 '      '      Text.Whitespace
 'if'          Keyword
 '('           Punctuation
-'FileWriteLong' Name.Function
+'FileWriteLong' Keyword.Type
 '('           Punctuation
 'file_handle' Name
 ','           Punctuation
@@ -673,7 +673,7 @@
 '         '   Text.Whitespace
 'if'          Keyword
 '('           Punctuation
-'FileWriteInteger' Name.Function
+'FileWriteInteger' Keyword.Type
 '('           Punctuation
 'file_handle' Name
 ','           Punctuation
@@ -727,7 +727,7 @@
 
 'bool'        Keyword.Type
 ' '           Text.Whitespace
-'CArray'      Name
+'CArray'      Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'Load'        Name
@@ -766,7 +766,7 @@
 '      '      Text.Whitespace
 'if'          Keyword
 '('           Punctuation
-'FileReadLong' Name.Function
+'FileReadLong' Keyword.Type
 '('           Punctuation
 'file_handle' Name
 ')'           Punctuation
@@ -786,7 +786,7 @@
 '         '   Text.Whitespace
 'if'          Keyword
 '('           Punctuation
-'FileReadInteger' Name.Function
+'FileReadInteger' Keyword.Type
 '('           Punctuation
 'file_handle' Name
 ','           Punctuation

@@ -1,0 +1,330 @@
+---input---
+/// A point on the plane.
+struct Point {
+  x : Double
+  y : Double
+} derive(Show)
+
+enum Shape {
+  Circle(Double)
+  Rect(Point, Point)
+}
+
+pub fn area(shape : Shape) -> Double {
+  match shape {
+    Circle(r) => 3.14159 * r * r
+    Rect(p1, p2) => (p2.x - p1.x) * (p2.y - p1.y)
+  }
+}
+
+fn main {
+  let origin : Point = { x: 0.0, y: 0.0 }
+  let mut total = 0
+  for i in 0..<10 {
+    total = total + i
+  }
+  let name = "MoonBit"
+  println("hello, \{name}! total = \{total}, 0x1F = \{0x1F}")
+  // single line comment
+  // line comment
+  let flag = true && !false
+  let newline = b'\n'
+  let chinese = '中'
+  while total > 0 && flag {
+    total = total - 1
+  }
+}
+
+---tokens---
+'/// A point on the plane.' Literal.String.Doc
+'\n'          Text.Whitespace
+
+'struct'      Keyword.Declaration
+' '           Text.Whitespace
+'Point'       Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+':'           Punctuation
+' '           Text.Whitespace
+'Double'      Keyword.Type
+'\n  '        Text.Whitespace
+'y'           Name
+' '           Text.Whitespace
+':'           Punctuation
+' '           Text.Whitespace
+'Double'      Keyword.Type
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+' '           Text.Whitespace
+'derive'      Keyword
+'('           Punctuation
+'Show'        Keyword.Type
+')'           Punctuation
+'\n\n'        Text.Whitespace
+
+'enum'        Keyword.Declaration
+' '           Text.Whitespace
+'Shape'       Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'Circle'      Name.Class.Ref
+'('           Punctuation
+'Double'      Keyword.Type
+')'           Punctuation
+'\n  '        Text.Whitespace
+'Rect'        Name.Class.Ref
+'('           Punctuation
+'Point'       Name.Class.Ref
+','           Punctuation
+' '           Text.Whitespace
+'Point'       Name.Class.Ref
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'pub'         Keyword
+' '           Text.Whitespace
+'fn'          Keyword.Declaration
+' '           Text.Whitespace
+'area'        Name.Function
+'('           Punctuation
+'shape'       Name
+' '           Text.Whitespace
+':'           Punctuation
+' '           Text.Whitespace
+'Shape'       Name.Class.Ref
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'Double'      Keyword.Type
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'match'       Keyword
+' '           Text.Whitespace
+'shape'       Name
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'Circle'      Name.Class.Ref
+'('           Punctuation
+'r'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'=>'          Operator
+' '           Text.Whitespace
+'3.14159'     Literal.Number.Float
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'r'           Name
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'r'           Name
+'\n    '      Text.Whitespace
+'Rect'        Name.Class.Ref
+'('           Punctuation
+'p1'          Name
+','           Punctuation
+' '           Text.Whitespace
+'p2'          Name
+')'           Punctuation
+' '           Text.Whitespace
+'=>'          Operator
+' '           Text.Whitespace
+'('           Punctuation
+'p2'          Name
+'.'           Punctuation
+'x'           Name
+' '           Text.Whitespace
+'-'           Operator
+' '           Text.Whitespace
+'p1'          Name
+'.'           Punctuation
+'x'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'('           Punctuation
+'p2'          Name
+'.'           Punctuation
+'y'           Name
+' '           Text.Whitespace
+'-'           Operator
+' '           Text.Whitespace
+'p1'          Name
+'.'           Punctuation
+'y'           Name
+')'           Punctuation
+'\n  '        Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'fn'          Keyword.Declaration
+' '           Text.Whitespace
+'main'        Name.Function
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'origin'      Name.Variable
+' '           Text.Whitespace
+':'           Punctuation
+' '           Text.Whitespace
+'Point'       Name.Class.Ref
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'x'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'0.0'         Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'y'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'0.0'         Literal.Number.Float
+' '           Text.Whitespace
+'}'           Punctuation
+'\n  '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'mut'         Keyword
+' '           Text.Whitespace
+'total'       Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+'\n  '        Text.Whitespace
+'for'         Keyword
+' '           Text.Whitespace
+'i'           Name
+' '           Text.Whitespace
+'in'          Keyword
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+'..<'         Operator
+'10'          Literal.Number.Integer
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'total'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'total'       Name
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'i'           Name
+'\n  '        Text.Whitespace
+'}'           Punctuation
+'\n  '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'name'        Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"'           Literal.String
+'MoonBit'     Literal.String
+'"'           Literal.String
+'\n  '        Text.Whitespace
+'println'     Name
+'('           Punctuation
+'"'           Literal.String
+'hello, '     Literal.String
+'\\{'         Literal.String.Interpol
+'name'        Name
+'}'           Literal.String.Interpol
+'! total = '  Literal.String
+'\\{'         Literal.String.Interpol
+'total'       Name
+'}'           Literal.String.Interpol
+', 0x1F = '   Literal.String
+'\\{'         Literal.String.Interpol
+'0x1F'        Literal.Number.Hex
+'}'           Literal.String.Interpol
+'"'           Literal.String
+')'           Punctuation
+'\n  '        Text.Whitespace
+'// single line comment' Comment.Single
+'\n  '        Text.Whitespace
+'// line comment' Comment.Single
+'\n  '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'flag'        Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'true'        Keyword.Constant
+' '           Text.Whitespace
+'&&'          Operator
+' '           Text.Whitespace
+'!'           Operator
+'false'       Keyword.Constant
+'\n  '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'newline'     Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"b'\\n'"      Literal.String.Char
+'\n  '        Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'chinese'     Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'中'"         Literal.String.Char
+'\n  '        Text.Whitespace
+'while'       Keyword
+' '           Text.Whitespace
+'total'       Name
+' '           Text.Whitespace
+'>'           Operator
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+' '           Text.Whitespace
+'&&'          Operator
+' '           Text.Whitespace
+'flag'        Name
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'total'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'total'       Name
+' '           Text.Whitespace
+'-'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n  '        Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

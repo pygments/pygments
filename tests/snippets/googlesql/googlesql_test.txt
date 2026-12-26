@@ -175,7 +175,7 @@ SELECT rr'invalid raw single quoted string';
 '*'           Error
 ','           Punctuation
 ' '           Text.Whitespace
-'SPLIT_SUBSTR' Name.Function
+'SPLIT_SUBSTR' Name.Builtin
 '('           Punctuation
 "'"           Literal.String.Single
 'blah'        Literal.String.Single
@@ -198,7 +198,7 @@ SELECT rr'invalid raw single quoted string';
 
 'SELECT'      Keyword
 ' '           Text.Whitespace
-'abs'         Name.Function
+'abs'         Name.Builtin
 '('           Punctuation
 '1.5'         Literal.Number.Float
 ')'           Punctuation
@@ -237,7 +237,7 @@ SELECT rr'invalid raw single quoted string';
 
 'SELECT'      Keyword
 ' '           Text.Whitespace
-'LPAD'        Name.Function
+'LPAD'        Name.Builtin
 '('           Punctuation
 '"'           Literal.String.Double
 'hello'       Literal.String.Double
@@ -251,7 +251,7 @@ SELECT rr'invalid raw single quoted string';
 
 'SELECT'      Keyword
 ' '           Text.Whitespace
-'D3A_COUNT.TO_HLL' Name.Function
+'D3A_COUNT.TO_HLL' Name.Builtin
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -747,7 +747,7 @@ SELECT rr'invalid raw single quoted string';
 ' '           Text.Whitespace
 'PIVOT'       Keyword
 '('           Punctuation
-'SUM'         Name.Function
+'SUM'         Name.Builtin
 '('           Punctuation
 'sales'       Name
 ')'           Punctuation

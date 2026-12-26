@@ -16,8 +16,9 @@ import re
 import pytest
 
 from pygments import lexers, formatters, plugin, lex, format, __version__
-from pygments.token import _TokenType, Name, Text
+from pygments.token import _TokenType, Error, Name, Text, Token
 from pygments.lexer import RegexLexer
+from pygments.style import Style
 from pygments.formatter import Formatter
 from pygments.formatters.img import FontNotFound
 from pygments.lexers import LEXERS
@@ -39,7 +40,7 @@ def test_lexer_instantiate_all(name):
 
 major, minor, micro = (int(x) for x in __version__.split("."))
 
-@pytest.mark.parametrize('cls', lexers._iter_lexerclasses(plugins=False))
+@pytest.mark.parametrize('cls', tuple(lexers._iter_lexerclasses(plugins=False)))
 def test_lexer_classes(cls):
     # test that every lexer class has the correct public API
     assert isinstance(cls.name, str)
@@ -121,7 +122,7 @@ def test_lexer_metadata_uniqueness():
             ), f"Mimetype {mimetype} is not unique: {mimetype_index[mimetype]}"
 
 
-@pytest.mark.parametrize("cls", lexers._iter_lexerclasses(plugins=False))
+@pytest.mark.parametrize("cls", tuple(lexers._iter_lexerclasses(plugins=False)))
 def test_random_input(cls):
     inst = cls()
     try:
@@ -138,7 +139,76 @@ def test_random_input(cls):
     assert txt == test_content, f"{cls.name} lexer roundtrip failed: {test_content!r} != {txt!r}"
 
 
-@pytest.mark.parametrize('cls', lexers._iter_lexerclasses(plugins=False))
+# The lexers that split the text into lines themselves.
+@pytest.mark.parametrize('name', [
+    'BashSessionLexer', 'DylanConsoleLexer', 'ElixirConsoleLexer',
+    'ErlangShellLexer', 'JuliaConsoleLexer', 'LiterateAgdaLexer',
+    'LiterateHaskellLexer',
+    'MatlabSessionLexer', 'MSDOSSessionLexer', 'NodeConsoleLexer',
+    'PostgresConsoleLexer', 'PowerShellSessionLexer', 'PsyshConsoleLexer',
+    'PythonConsoleLexer', 'Python2TracebackLexer', 'PythonTracebackLexer',
+    'RConsoleLexer', 'RubyConsoleLexer', 'SqliteConsoleLexer',
+    'TcshSessionLexer',
+])
+def test_last_line_without_newline(name):
+    cls = getattr(lexers, name)
+    examples = pathlib.Path(TESTDIR, 'examplefiles')
+    if cls._example:
+        files = [examples / cls._example]
+    else:
+        files = [f for alias in cls.aliases
+                 for f in sorted((examples / alias).glob('*'))
+                 if f.suffix != '.output']
+    assert files
+    for file in files:
+        text = file.read_text(encoding='utf-8').rstrip('\n')
+        tokens = cls(ensurenl=False).get_tokens_unprocessed(text)
+        assert ''.join(v for _, _, v in tokens) == text, file.name
+
+
+@pytest.mark.parametrize('name', ['PythonTracebackLexer',
+                                  'Python2TracebackLexer'])
+@pytest.mark.parametrize('text', [
+    # a "File" line at the end of the text made the Python 3 lexer loop
+    '  File "x.py", line 3',
+    'Traceback (most recent call last):\n  File "x.py", line 3, in f',
+    'Traceback (most recent call last):\n  File "x.py", line 3, in f\n    code',
+    'Traceback (most recent call last):\n  File "x.py", line 3, in f\n    code'
+    '\nValueError',
+    'Traceback (most recent call last):\n  File "x.py", line 3, in f\n    code'
+    '\nValueError: bad value',
+    'Traceback (most recent call last):',
+])
+def test_traceback_at_the_end_of_the_text(name, text):
+    tokens = list(getattr(lexers, name)(ensurenl=False)
+                  .get_tokens_unprocessed(text))
+    assert ''.join(v for _, _, v in tokens) == text
+    assert Error not in [t for _, t, _ in tokens]
+
+
+def test_error_location_at_the_end_of_the_text():
+    text = ('Traceback (most recent call last):\n  File "x.py", line 3, in f'
+            '\n    code\n    ^^^^')
+    tokens = list(lexers.PythonTracebackLexer(ensurenl=False)
+                  .get_tokens_unprocessed(text))
+    assert ''.join(v for _, _, v in tokens) == text
+    assert tokens[-1][1:] == (Token.Punctuation.Marker, '^^^^')
+
+
+def test_python_console_traceback_at_the_end_of_the_text():
+    text = '>>> :\n  File "<stdin>", line 1'
+    tokens = list(lexers.PythonConsoleLexer(ensurenl=False)
+                  .get_tokens_unprocessed(text))
+    assert ''.join(v for _, _, v in tokens) == text
+
+
+def test_raw_token_lexer_last_line_without_newline():
+    tokens = list(lexers.RawTokenLexer().get_tokens_unprocessed(
+        "Token.Name\t'a'\nToken.Text\t'b'"))
+    assert [(t, v) for _, t, v in tokens] == [(Name, 'a'), (Text, 'b')]
+
+
+@pytest.mark.parametrize('cls', tuple(lexers._iter_lexerclasses(plugins=False)))
 def test_lexer_options(cls):
     if cls.__name__ == 'RawTokenLexer':
         # this one is special
@@ -338,6 +408,38 @@ def test_formatter_unicode_handling(cls):
         inst = cls()
         out = format(tokens, inst)
         assert isinstance(out, bytes), f'{cls}: {out!r}'
+
+
+class NonRgbColorsStyle(Style):
+    background_color = 'transparent'
+    highlight_color = 'var(--highlight)'
+    line_number_color = 'ansired'
+    line_number_background_color = 'calc(1)'
+    line_number_special_color = '#abc'
+    line_number_special_background_color = 'inherit'
+    styles = {
+        Token: 'transparent bg:var(--bg) border:ansiblue',
+        Token.Keyword: 'calc(1) bg:transparent border:#0f0',
+        Token.String: '#f00 bg:#0f0 border:transparent',
+    }
+
+
+@pytest.mark.parametrize('cls', [getattr(formatters, name)
+                                 for name in formatters.FORMATTERS])
+def test_formatter_non_rgb_style_colors(cls):
+    # a style color can be a CSS value or an ANSI name; a formatter must cope
+    # with it, either by passing it on or by ignoring it
+    tokens = list(lexers.PythonLexer().get_tokens('def f():\n    return "x"\n'))
+    try:
+        inst = cls(style=NonRgbColorsStyle, linenos=True, hl_lines=[1])
+    except (ImportError, FontNotFound) as e:
+        pytest.skip(str(e))
+
+    out = format(tokens, inst)
+    if isinstance(out, str) and cls.__name__ not in ('HtmlFormatter',
+                                                     'SvgFormatter'):
+        assert 'var(' not in out
+        assert 'calc(' not in out
 
 
 def test_get_formatters():

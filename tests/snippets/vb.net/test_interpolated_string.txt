@@ -1,0 +1,119 @@
+---input---
+Dim a = $"{x}, {y,-10:N2} {{z}} ""q"" "
+Dim b = $"{F(n:=1, s:="a")} {If(c, "b", "d")}" & "e"
+Dim d = $"{New T With {.A = 1}.A:C}" ' comment
+
+---tokens---
+'Dim'         Keyword
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$'           Literal.String.Affix
+'"'           Literal.String
+'{'           Literal.String.Interpol
+'x'           Name
+'}'           Literal.String.Interpol
+', '          Literal.String
+'{'           Literal.String.Interpol
+'y'           Name
+','           Punctuation
+'-'           Operator
+'10'          Literal.Number.Integer
+':N2'         Literal.String.Interpol
+'}'           Literal.String.Interpol
+' '           Literal.String
+'{{'          Literal.String.Escape
+'z'           Literal.String
+'}}'          Literal.String.Escape
+' '           Literal.String
+'""'          Literal.String
+'q'           Literal.String
+'""'          Literal.String
+' '           Literal.String
+'"'           Literal.String
+'\n'          Text.Whitespace
+
+'Dim'         Keyword
+' '           Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$'           Literal.String.Affix
+'"'           Literal.String
+'{'           Literal.String.Interpol
+'F'           Name
+'('           Punctuation
+'n'           Name
+':'           Punctuation
+'='           Operator
+'1'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'s'           Name
+':'           Punctuation
+'='           Operator
+'"'           Literal.String
+'a'           Literal.String
+'"'           Literal.String
+')'           Punctuation
+'}'           Literal.String.Interpol
+' '           Literal.String
+'{'           Literal.String.Interpol
+'If'          Keyword
+'('           Punctuation
+'c'           Name
+','           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String
+'b'           Literal.String
+'"'           Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String
+'d'           Literal.String
+'"'           Literal.String
+')'           Punctuation
+'}'           Literal.String.Interpol
+'"'           Literal.String
+' '           Text.Whitespace
+'&'           Operator
+' '           Text.Whitespace
+'"'           Literal.String
+'e'           Literal.String
+'"'           Literal.String
+'\n'          Text.Whitespace
+
+'Dim'         Keyword
+' '           Text.Whitespace
+'d'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$'           Literal.String.Affix
+'"'           Literal.String
+'{'           Literal.String.Interpol
+'New'         Keyword
+' '           Text.Whitespace
+'T'           Name
+' '           Text.Whitespace
+'With'        Keyword
+' '           Text.Whitespace
+'{'           Punctuation
+'.'           Punctuation
+'A'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'}'           Punctuation
+'.'           Punctuation
+'A'           Name
+':C'          Literal.String.Interpol
+'}'           Literal.String.Interpol
+'"'           Literal.String
+' '           Text.Whitespace
+"' comment"   Comment
+'\n'          Text.Whitespace

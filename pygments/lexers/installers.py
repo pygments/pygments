@@ -52,7 +52,7 @@ class NSISLexer(RegexLexer):
             (r'\b([_a-z]\w*)(::)([a-z][a-z0-9]*)\b',
              bygroups(Keyword.Namespace, Punctuation, Name.Function)),
             (r'\b([_a-z]\w*)(:)', bygroups(Name.Label, Punctuation)),
-            (r'(\b[ULS]|\B)([!<>=]?=|\<\>?|\>)\B', Operator),
+            (r'(\b[ULS]|\B)([!<>=]?=|<>?|>)\B', Operator),
             (r'[|+-]', Operator),
             (r'\\', Punctuation),
             (r'\b(Abort|Add(?:BrandingImage|Size)|'
@@ -111,7 +111,7 @@ class NSISLexer(RegexLexer):
              r'true|try|user|zlib)\b', Name.Constant),
         ],
         'macro': [
-            (r'\!(addincludedir(?:dir)?|addplugindir|appendfile|cd|define|'
+            (r'!(addincludedir(?:dir)?|addplugindir|appendfile|cd|define|'
              r'delfilefile|echo(?:message)?|else|endif|error|execute|'
              r'if(?:macro)?n?(?:def)?|include|insertmacro|macro(?:end)?|packhdr|'
              r'search(?:parse|replace)|system|tempfilesymbol|undef|verbose|'
@@ -205,12 +205,12 @@ class RPMSpecLexer(RegexLexer):
         ],
         'macro': [
             (r'%define.*$', Comment.Preproc),
-            (r'%\{\!\?.*%define.*\}', Comment.Preproc),
+            (r'%\{!\?.*%define.*\}', Comment.Preproc),
             (r'(%(?:if(?:n?arch)?|else(?:if)?|endif))(.*)$',
              bygroups(Comment.Preproc, Text)),
         ],
         'interpol': [
-            (r'%\{?__[a-z_]+\}?', Name.Function),
+            (r'%\{?__[a-z_]+\}?', Name.Builtin),
             (r'%\{?_([a-z_]+dir|[a-z_]+path|prefix)\}?', Keyword.Pseudo),
             (r'%\{\?\w+\}', Name.Variable),
             (r'\$\{?RPM_[A-Z0-9_]+\}?', Name.Variable.Global),
@@ -349,7 +349,7 @@ class DebianControlLexer(RegexLexer):
             (r'\n\s', Whitespace),
             (r'\n', Whitespace, '#pop'),
             (r'[,\s]', Text),
-            (r'[+.a-zA-Z0-9-]+', Name.Function),
+            (r'[+.a-zA-Z0-9-]+', Name.Entity),
             (r'(\[)(!?)(.*?)(\])', bygroups(Punctuation, Operator, Name.Entity, Punctuation)),
         ],
         'package_list_vers': [

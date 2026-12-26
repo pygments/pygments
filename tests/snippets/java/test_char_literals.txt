@@ -1,0 +1,46 @@
+---input---
+char a = '\0';
+char b = '\12';
+char c = '\123';
+char d = '\uuuu0041';
+
+---tokens---
+'char'        Keyword.Type
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'\\0'"       Literal.String.Char
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'char'        Keyword.Type
+' '           Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'\\12'"      Literal.String.Char
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'char'        Keyword.Type
+' '           Text.Whitespace
+'c'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'\\123'"     Literal.String.Char
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'char'        Keyword.Type
+' '           Text.Whitespace
+'d'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'\\uuuu0041'" Literal.String.Char
+';'           Punctuation
+'\n'          Text.Whitespace

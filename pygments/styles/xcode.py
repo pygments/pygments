@@ -37,6 +37,7 @@ class XcodeStyle(Style):
         Name:                   '#000000',
         Name.Attribute:         '#836C28',
         Name.Class:             '#3F6E75',
+        Name.Class.Ref:         'noinherit #000000',
         Name.Function:          '#000000',
         Name.Builtin:           '#A90D91',
         # In Obj-C code this token is used to colour Cocoa types

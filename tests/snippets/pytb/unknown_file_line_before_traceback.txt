@@ -1,0 +1,34 @@
+A `File` line which is not a valid traceback line used to swallow the
+following traceback.
+
+---input---
+  File "main.ml", line 3, characters 5-8
+
+  File "a.py", line 1, in f
+    g()
+ValueError: x
+
+---tokens---
+'  File "main.ml", line 3, characters 5-8\n' Other
+
+'\n'          Text.Whitespace
+
+''            Generic.Traceback
+'  File '     Text
+'"a.py"'      Name.Builtin
+', line '     Text
+'1'           Literal.Number
+', in '       Text
+'f'           Name
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'g'           Name
+'('           Punctuation
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'ValueError'  Generic.Error
+': '          Text
+'x'           Name
+'\n'          Text.Whitespace

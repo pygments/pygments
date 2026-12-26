@@ -13,26 +13,26 @@ $border-radius:               1rem;
 ';'           Punctuation
 '\n'          Text.Whitespace
 
-'.'           Name.Class
-'searchButton' Name.Class
-'.'           Name.Class
-'btn'         Name.Class
-'.'           Name.Class
-'btn-secondary' Name.Class
+'.'           Punctuation
+'searchButton' Name.Class.Ref
+'.'           Punctuation
+'btn'         Name.Class.Ref
+'.'           Punctuation
+'btn-secondary' Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n    '      Text.Whitespace
-'border-radius' Name.Tag
-':'           Name.Decorator
+'border-radius' Name.Attribute
+':'           Operator
 ' '           Text.Whitespace
-'0'           Name.Tag
-' '           Text.Whitespace
-'$border-radius' Name.Variable
+'0'           Literal.Number.Integer
 ' '           Text.Whitespace
 '$border-radius' Name.Variable
 ' '           Text.Whitespace
-'0'           Name.Tag
-';'           Operator
+'$border-radius' Name.Variable
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+';'           Punctuation
 '\n'          Text.Whitespace
 
 '}'           Punctuation

@@ -36,7 +36,7 @@ class ThingsDBLexer(RegexLexer):
             # numbers
             (r'[-+]?0b[01]+', Number.Bin),
             (r'[-+]?0o[0-8]+', Number.Oct),
-            (r'([-+]?0x[0-9a-fA-F]+)', Number.Hex),
+            (r'[-+]?0x[0-9a-fA-F]+', Number.Hex),
             (r'[-+]?[0-9]+', Number.Integer),
             (r'[-+]?((inf|nan)([^0-9A-Za-z_]|$)|[0-9]*\.[0-9]+(e[+-][0-9]+)?)',
              Number.Float),
@@ -55,7 +55,7 @@ class ThingsDBLexer(RegexLexer):
              r'NO_IDS|INT_MIN|INT_MAX|MATH_E|MATH_PI)\b', Name.Constant),
 
             # regular expressions
-            (r'(/[^/\\]*(?:\\.[^/\\]*)*/i?)', String.Regex),
+            (r'/[^/\\]*(?:\\.[^/\\]*)*/i?', String.Regex),
 
             # name, assignments and functions
             include('names'),
@@ -77,7 +77,7 @@ class ThingsDBLexer(RegexLexer):
              r'to_type|to_thing|get|id|keys|reduce|set|some|value|values|wrap|'
              r'unshift|unwrap|search|set_name|bit_count)'
              r'(\()',
-             bygroups(Name.Function, Name.Function, Punctuation), 'arguments'),
+             bygroups(Punctuation, Name.Builtin, Punctuation), 'arguments'),
             (r'(alt_raise|assert|base64_encode|base64_decode|bool|bytes|'
              r'closure|datetime|deep|future|is_future|del_enum|del_type|room|'
              r'is_room|task|tasks|is_task|is_email|is_url|is_tel|is_time_zone|'
@@ -110,7 +110,7 @@ class ThingsDBLexer(RegexLexer):
              r'loge|pow|sin|sqrt|tan|is_module|commit|history|set_history|'
              r'del_history|ano)'
              r'(\()',
-             bygroups(Name.Function, Punctuation),
+             bygroups(Name.Builtin, Punctuation),
              'arguments'),
             (r'(\.[A-Za-z_][0-9A-Za-z_]*)'
              r'(\s*)(=)',

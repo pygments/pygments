@@ -6,7 +6,7 @@ a // c4
 label: implicit comment
 
 ---tokens---
-'a'           Name.Function
+'a'           Name.Builtin
 '//c1'        Comment.Single
 '\n'          Text
 
@@ -14,11 +14,11 @@ label: implicit comment
 '//c2'        Comment.Single
 '\n'          Text.Whitespace
 
-'label:'      Name.Function
+'label:'      Name.Builtin
 '//c3'        Comment.Single
 '\n'          Text
 
-'a'           Name.Function
+'a'           Name.Builtin
 ' '           Text.Whitespace
 '// c4'       Comment.Single
 '\n'          Text

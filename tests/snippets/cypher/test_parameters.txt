@@ -1,0 +1,73 @@
+---input---
+MATCH (p:Person {name: $name})-[r:KNOWS*1..3 {since: $since}]->(f)
+WHERE f.name =~ 'An.*' AND f.age = $0
+SET f.`key` = $`odd name`
+
+---tokens---
+'MATCH'       Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'p'           Name
+':'           Punctuation
+'Person'      Name
+' '           Text.Whitespace
+'{'           Punctuation
+'name'        Name
+':'           Punctuation
+' '           Text.Whitespace
+'$name'       Name.Variable
+'}'           Punctuation
+')'           Punctuation
+'-['          Operator
+'r'           Name
+':'           Punctuation
+'KNOWS'       Name
+'*'           Punctuation
+'1'           Literal.Number
+'.'           Punctuation
+'.'           Punctuation
+'3'           Literal.Number
+' '           Text.Whitespace
+'{'           Punctuation
+'since'       Name
+':'           Punctuation
+' '           Text.Whitespace
+'$since'      Name.Variable
+'}'           Punctuation
+']->'         Operator
+'('           Punctuation
+'f'           Name
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'WHERE'       Keyword
+' '           Text.Whitespace
+'f'           Name
+'.'           Punctuation
+'name'        Name
+' '           Text.Whitespace
+'=~'          Operator
+' '           Text.Whitespace
+"'An.*'"      Literal.String
+' '           Text.Whitespace
+'AND'         Name
+' '           Text.Whitespace
+'f'           Name
+'.'           Punctuation
+'age'         Name
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'$0'          Name.Variable
+'\n'          Text.Whitespace
+
+'SET'         Keyword
+' '           Text.Whitespace
+'f'           Name
+'.'           Punctuation
+'`key`'       Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'$`odd name`' Name.Variable
+'\n'          Text.Whitespace

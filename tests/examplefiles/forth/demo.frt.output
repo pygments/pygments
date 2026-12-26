@@ -11,7 +11,7 @@
 
 ':'           Keyword.Namespace
 ' '           Text.Whitespace
-'F'           Name.Class
+'F'           Name.Function
 ' '           Text.Whitespace
 '( blah )'    Comment.Single
 ' '           Text.Whitespace
@@ -28,7 +28,7 @@
 
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
-'F'           Name.Function
+'F'           Name.Function.Call
 ' '           Text.Whitespace
 'CR'          Keyword
 ' '           Text.Whitespace

@@ -1,0 +1,58 @@
+# Triple-quoted strings, https://www.erlang.org/eeps/eep-0064.html
+
+---input---
+-doc """
+Returns the "size" of X.
+""".
+A = """
+    one "quoted" word \d
+    """,
+B = ~"""
+    text
+    """,
+C = """"
+    """
+    """",
+D = "".
+
+---tokens---
+'-'           Punctuation
+'doc'         Name.Entity
+' '           Text.Whitespace
+'"""\nReturns the "size" of X.\n"""' Literal.String
+'.'           Punctuation
+'\n'          Text.Whitespace
+
+'A'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"""\n    one "quoted" word \\d\n    """' Literal.String
+','           Punctuation
+'\n'          Text.Whitespace
+
+'B'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'~'           Literal.String.Affix
+'"""\n    text\n    """' Literal.String
+','           Punctuation
+'\n'          Text.Whitespace
+
+'C'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'""""\n    """\n    """"' Literal.String
+','           Punctuation
+'\n'          Text.Whitespace
+
+'D'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"'           Literal.String
+'"'           Literal.String
+'.'           Punctuation
+'\n'          Text.Whitespace

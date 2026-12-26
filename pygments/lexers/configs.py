@@ -106,7 +106,7 @@ class DesktopLexer(RegexLexer):
         'root': [
             (r'^[ \t]*\n', Whitespace),
             (r'^(#.*)(\n)', bygroups(Comment.Single, Whitespace)),
-            (r'(\[[^\]\n]+\])(\n)', bygroups(Keyword, Whitespace)),
+            (r'(\[[^\[\]\n]+\])(\n)', bygroups(Keyword, Whitespace)),
             (r'([-A-Za-z0-9]+)(\[[^\] \t=]+\])?([ \t]*)(=)([ \t]*)([^\n]*)([ \t\n]*\n)',
              bygroups(Name.Attribute, Name.Namespace, Whitespace, Operator, Whitespace, String, Whitespace)),
             # A key that the rule above did not accept: take all of it at once,
@@ -141,7 +141,7 @@ class SystemdLexer(RegexLexer):
         'root': [
             (r'^[ \t]*\n', Whitespace),
             (r'^([;#].*)(\n)', bygroups(Comment.Single, Whitespace)),
-            (r'(\[[^\]\n]+\])(\n)', bygroups(Keyword, Whitespace)),
+            (r'(\[[^\[\]\n]+\])(\n)', bygroups(Keyword, Whitespace)),
             (r'[ \t]+', Whitespace),
             # A key has no whitespace, and a value does not start with any,
             # which is the preceding group's.
@@ -196,8 +196,9 @@ class RegeditLexer(RegexLexer):
             (r'("(?:\\[\s\S]|[^"\\])+")([ \t]*)(=)([ \t]*)',
              bygroups(Name.Attribute, Whitespace, Operator, Whitespace),
              'value'),
-            # Bare keys (includes @)
-            (r'(.*?)([ \t]*)(=)([ \t]*)',
+            # Bare keys (includes @): the text up to the first `=`, without
+            # the blanks before it
+            (r'((?:[^=\n]*[^ \t=\n])?)([ \t]*)(=)([ \t]*)',
              bygroups(Name.Attribute, Whitespace, Operator, Whitespace),
              'value'),
             # No '=' in the rest of the line: take it up to a comment at once,
@@ -235,7 +236,7 @@ class PropertiesLexer(RegexLexer):
     tokens = {
         'root': [
             # comments
-            (r'[!#].*|/{2}.*', Comment.Single),
+            (r'[!#].*', Comment.Single),
             # ending a comment or whitespace-only line
             (r'\n', Whitespace),
             # eat whitespace at the beginning of a line
@@ -402,10 +403,10 @@ class Cfengine3Lexer(RegexLexer):
             (r'(\S{1,100})(\s*)(=>)(\s*)',
              bygroups(Keyword.Reserved, Whitespace, Operator, Text)),
             (r'"', String, 'string'),
-            (r'(\w+)(\()', bygroups(Name.Function, Punctuation)),
+            (r'(\w+)(\()', bygroups(Name.Function.Call, Punctuation)),
             # the class expression is bounded, since the rule is tried again
             # from each position of a long word
-            (r'([\w.!&|()]{1,200})(::)', bygroups(Name.Class, Punctuation)),
+            (r'([\w.!&|()]{1,200})(::)', bygroups(Name, Punctuation)),
             (r'(\w+)(:)', bygroups(Keyword.Declaration, Punctuation)),
             (r'@[{(][^)}]+[})]', Name.Variable),
             (r'[(){},;]', Punctuation),
@@ -413,7 +414,7 @@ class Cfengine3Lexer(RegexLexer):
             (r'->', Operator),
             (r'\d+\.\d+', Number.Float),
             (r'\d+', Number.Integer),
-            (r'\w+', Name.Function),
+            (r'\w+', Name),
             (r'\s+', Whitespace),
         ],
         'string': [
@@ -601,7 +602,7 @@ class SquidConfLexer(RegexLexer):
             (words(actions_log, prefix=r'log/', suffix=r'='), String),
             (words(acls, prefix=r'\b', suffix=r'\b'), Keyword),
             (ip, Number.Float),
-            (r'(?:\b\d+\b(?:-\b\d+|%)?)', Number),
+            (r'\b\d+\b(?:-\b\d+|%)?', Number),
             (r'\S+', Text),
         ],
         'comment': [
@@ -745,19 +746,20 @@ class TerraformLexer(ExtendedRegexLexer):
     types = ('string', 'number', 'bool', 'list', 'tuple', 'map', 'set', 'object', 'null')
 
     numeric_functions = ('abs', 'ceil', 'floor', 'log', 'max',
-                         'mix', 'parseint', 'pow', 'signum')
+                         'min', 'parseint', 'pow', 'signum')
 
-    string_functions = ('chomp', 'format', 'formatlist', 'indent',
+    string_functions = ('chomp', 'endswith', 'format', 'formatlist', 'indent',
                         'join', 'lower', 'regex', 'regexall', 'replace',
-                        'split', 'strrev', 'substr', 'title', 'trim',
-                        'trimprefix', 'trimsuffix', 'trimspace', 'upper'
+                        'split', 'startswith', 'strcontains', 'strrev', 'substr',
+                        'templatestring', 'title', 'trim', 'trimprefix',
+                        'trimsuffix', 'trimspace', 'upper'
                         )
 
     collection_functions = ('alltrue', 'anytrue', 'chunklist', 'coalesce',
                             'coalescelist', 'compact', 'concat', 'contains',
                             'distinct', 'element', 'flatten', 'index', 'keys',
                             'length', 'list', 'lookup', 'map', 'matchkeys',
-                            'merge', 'range', 'reverse', 'setintersection',
+                            'merge', 'one', 'range', 'reverse', 'setintersection',
                             'setproduct', 'setsubtract', 'setunion', 'slice',
                             'sort', 'sum', 'transpose', 'values', 'zipmap'
                             )
@@ -769,7 +771,8 @@ class TerraformLexer(ExtendedRegexLexer):
     filesystem_functions = ('abspath', 'dirname', 'pathexpand', 'basename',
                             'file', 'fileexists', 'fileset', 'filebase64', 'templatefile')
 
-    date_time_functions = ('formatdate', 'timeadd', 'timestamp')
+    date_time_functions = ('formatdate', 'plantimestamp', 'timeadd', 'timecmp',
+                           'timestamp')
 
     hash_crypto_functions = ('base64sha256', 'base64sha512', 'bcrypt', 'filebase64sha256',
                              'filebase64sha512', 'filemd5', 'filesha1', 'filesha256', 'filesha512',
@@ -777,8 +780,10 @@ class TerraformLexer(ExtendedRegexLexer):
 
     ip_network_functions = ('cidrhost', 'cidrnetmask', 'cidrsubnet', 'cidrsubnets')
 
-    type_conversion_functions = ('can', 'defaults', 'tobool', 'tolist', 'tomap',
-                                 'tonumber', 'toset', 'tostring', 'try')
+    type_conversion_functions = ('can', 'defaults', 'ephemeralasnull',
+                                 'issensitive', 'nonsensitive', 'sensitive',
+                                 'tobool', 'tolist', 'tomap', 'tonumber',
+                                 'toset', 'tostring', 'try')
 
     builtins = numeric_functions + string_functions + collection_functions + encoding_functions +\
         filesystem_functions + date_time_functions + hash_crypto_functions + ip_network_functions +\
@@ -856,7 +861,7 @@ class TerraformLexer(ExtendedRegexLexer):
 
             # e.g. terraform {
             # e.g. egress {
-            (r'(\s*)([0-9a-zA-Z-_]+)(\s*)(=?)(\s*)(\{)',
+            (r'(\s*)([0-9a-zA-Z-_]+)(?=\s*(?:=\s*)?\{)(\s*)(=?)(\s*)(\{)',
              bygroups(Whitespace, Name.Builtin, Whitespace, Operator, Whitespace, Punctuation)),
 
             # Assignment with attributes, e.g. something = ...
@@ -869,7 +874,7 @@ class TerraformLexer(ExtendedRegexLexer):
              bygroups(Whitespace, Literal.String.Double, Whitespace, Operator, Whitespace)),
 
             # Functions, e.g. jsonencode(element("value"))
-            (builtins_re + r'(\()', bygroups(Name.Function, Punctuation)),
+            (builtins_re + r'(\()', bygroups(Name.Builtin, Punctuation)),
 
             # List of attributes, e.g. ignore_changes = [last_modified, filename]
             (r'(\[)([a-z_,\s]+)(\])', bygroups(Punctuation, Name.Builtin, Punctuation)),
@@ -1129,12 +1134,12 @@ class AugeasLexer(RegexLexer):
             (r'(module)(\s*)([^\s=]+)', bygroups(Keyword.Namespace, Whitespace, Name.Namespace)),
             (r'(let)(\s*)([^\s=]+)', bygroups(Keyword.Declaration, Whitespace, Name.Variable)),
             (r'(del|store|value|counter|seq|key|label|autoload|incl|excl|transform|test|get|put)(\s+)', bygroups(Name.Builtin, Whitespace)),
-            (r'(\()([^:]+)(\:)(unit|string|regexp|lens|tree|filter)(\))', bygroups(Punctuation, Name.Variable, Punctuation, Keyword.Type, Punctuation)),
+            (r'(\()([^:()]+)(:)(unit|string|regexp|lens|tree|filter)(\))', bygroups(Punctuation, Name.Variable, Punctuation, Keyword.Type, Punctuation)),
             (r'\(\*', Comment.Multiline, 'comment'),
             (r'[*+\-.;=?|]', Operator),
             (r'[()\[\]{}]', Operator),
             (r'"', String.Double, 'string'),
-            (r'\/', String.Regex, 'regex'),
+            (r'/', String.Regex, 'regex'),
             (r'([A-Z]\w*)(\.)(\w+)', bygroups(Name.Namespace, Punctuation, Name.Variable)),
             (r'.', Name.Variable),
             (r'\s+', Whitespace),
@@ -1147,7 +1152,7 @@ class AugeasLexer(RegexLexer):
         'regex': [
             (r'\\.', String.Escape),
             (r'[^/]', String.Regex),
-            (r'\/', String.Regex, '#pop'),
+            (r'/', String.Regex, '#pop'),
         ],
         'comment': [
             (r'[^*)]+', Comment.Multiline),
@@ -1307,6 +1312,8 @@ class TOMLLexer(RegexLexer):
         ],
         'literal-string': [
             (r".*?'", String.Single, '#pop'),
+            # without the closing quote: the rest of the line at once
+            (r"[^\n]+", String.Single),
         ],
         'multiline-basic-string': [
             (r'"{3,5}', String.Double, '#pop'),
@@ -1473,7 +1480,7 @@ class UnixConfigLexer(RegexLexer):
             (r'\n', Whitespace),
             (r':', Punctuation),
             (r'[0-9]+', Number),
-            (r'((?!\n)[a-zA-Z0-9\_\-\s\(\),]){2,}', Text),
+            (r'((?!\n)[a-zA-Z0-9_\-\s\(\),]){2,}', Text),
             (r'[^:\n]+', String),
         ],
     }

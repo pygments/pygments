@@ -38,7 +38,7 @@
 ','           Punctuation
 '\n'          Text.Whitespace
 
-'hello'       Name.Function
+'hello'       Name.Function.Call
 '('           Punctuation
 "'hom\\''"    Literal.String
 ','           Punctuation
@@ -108,7 +108,7 @@
 ' '           Text.Whitespace
 '=='          Operator
 ' '           Text.Whitespace
-'&function'   Name.Function
+'&function'   Name.Function.Call
 '('           Punctuation
 'a'           Name.Variable
 ','           Punctuation
@@ -135,7 +135,7 @@
 
 '|'           Punctuation
 ' '           Text.Whitespace
-'sort'        Name.Function
+'sort'        Name.Function.Call
 '('           Punctuation
 '@'           Name.Variable.Global
 ')'           Punctuation
@@ -147,7 +147,7 @@
 'WashingtonCities' Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Punctuation
 "', '"        Literal.String
 ','           Punctuation
@@ -213,7 +213,7 @@
 
 '||'          Operator
 ' '           Text.Whitespace
-'min_by'      Name.Function
+'min_by'      Name.Function.Call
 '('           Punctuation
 'people'      Name.Variable
 ','           Punctuation
@@ -224,7 +224,7 @@
 
 '||'          Operator
 ' '           Text.Whitespace
-'max_by'      Name.Function
+'max_by'      Name.Function.Call
 '('           Punctuation
 'other-people' Name.Variable
 ','           Punctuation

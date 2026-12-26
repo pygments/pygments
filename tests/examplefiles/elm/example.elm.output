@@ -1,22 +1,22 @@
 'import'      Keyword.Namespace
 ' '           Text.Whitespace
-'Math.Vector3' Name.Class
+'Math.Vector3' Name.Namespace
 ' '           Text.Whitespace
-'(..)'        Name.Function
+'(..)'        Operator
 '\n'          Text.Whitespace
 
 'import'      Keyword.Namespace
 ' '           Text.Whitespace
-'Math.Matrix4' Name.Class
+'Math.Matrix4' Name.Namespace
 ' '           Text.Whitespace
-'(..)'        Name.Function
+'(..)'        Operator
 '\n'          Text.Whitespace
 
 'import'      Keyword.Namespace
 ' '           Text.Whitespace
-'Graphics.WebGL' Name.Class
+'Graphics.WebGL' Name.Namespace
 ' '           Text.Whitespace
-'(..)'        Name.Function
+'(..)'        Operator
 '\n\n'        Text.Whitespace
 
 '-- Create a mesh with two triangles' Comment.Single
@@ -26,17 +26,17 @@
 ' '           Text.Whitespace
 'Vertex'      Keyword.Type
 ' '           Text.Whitespace
-'='           Name.Function
+'='           Operator
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
 'position'    Name.Variable
-':'           Name.Function
+':'           Operator
 'Vec3'        Keyword.Type
 ','           Punctuation
 ' '           Text.Whitespace
 'color'       Name.Variable
-':'           Name.Function
+':'           Operator
 'Vec3'        Keyword.Type
 ' '           Text.Whitespace
 '}'           Punctuation
@@ -44,7 +44,7 @@
 
 'mesh'        Name.Variable
 ' '           Text.Whitespace
-':'           Name.Function
+':'           Operator
 ' '           Text.Whitespace
 '['           Punctuation
 'Triangle'    Keyword.Type
@@ -55,7 +55,7 @@
 
 'mesh'        Name.Variable
 ' '           Text.Whitespace
-'='           Name.Function
+'='           Operator
 ' '           Text.Whitespace
 '['           Punctuation
 ' '           Text.Whitespace
@@ -116,7 +116,7 @@
 ' '           Text.Whitespace
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
-'-'           Name.Function
+'-'           Operator
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
@@ -141,7 +141,7 @@
 '\n\n'        Text.Whitespace
 
 'main '       Keyword.Reserved
-':'           Name.Function
+':'           Operator
 ' '           Text.Whitespace
 'Signal'      Keyword.Type
 ' '           Text.Whitespace
@@ -149,15 +149,15 @@
 '\n'          Text.Whitespace
 
 'main '       Keyword.Reserved
-'='           Name.Function
+'='           Operator
 ' '           Text.Whitespace
 'scene'       Name.Variable
 ' '           Text.Whitespace
-'<~'          Name.Function
+'<~'          Operator
 ' '           Text.Whitespace
 'foldp'       Name.Variable
 ' '           Text.Whitespace
-'(+)'         Name.Function
+'(+)'         Operator
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -170,11 +170,11 @@
 
 'scene'       Name.Variable
 ' '           Text.Whitespace
-':'           Name.Function
+':'           Operator
 ' '           Text.Whitespace
 'Float'       Keyword.Type
 ' '           Text.Whitespace
-'->'          Name.Function
+'->'          Operator
 ' '           Text.Whitespace
 'Element'     Keyword.Type
 '\n'          Text.Whitespace
@@ -183,7 +183,7 @@
 ' '           Text.Whitespace
 't'           Name.Variable
 ' '           Text.Whitespace
-'='           Name.Function
+'='           Operator
 '\n    '      Text.Whitespace
 'webgl'       Name.Variable
 ' '           Text.Whitespace
@@ -207,14 +207,14 @@
 ' '           Text.Whitespace
 'view'        Name.Variable
 ' '           Text.Whitespace
-'='           Name.Function
+'='           Operator
 ' '           Text.Whitespace
 'view'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 't'           Name.Variable
 ' '           Text.Whitespace
-'/'           Name.Function
+'/'           Operator
 ' '           Text.Whitespace
 '1000'        Literal.Number.Integer
 ')'           Punctuation
@@ -226,11 +226,11 @@
 
 'view'        Name.Variable
 ' '           Text.Whitespace
-':'           Name.Function
+':'           Operator
 ' '           Text.Whitespace
 'Float'       Keyword.Type
 ' '           Text.Whitespace
-'->'          Name.Function
+'->'          Operator
 ' '           Text.Whitespace
 'Mat4'        Keyword.Type
 '\n'          Text.Whitespace
@@ -239,7 +239,7 @@
 ' '           Text.Whitespace
 't'           Name.Variable
 ' '           Text.Whitespace
-'='           Name.Function
+'='           Operator
 '\n    '      Text.Whitespace
 'mul'         Name.Variable
 ' '           Text.Whitespace
@@ -265,7 +265,7 @@
 '('           Punctuation
 '4'           Literal.Number.Integer
 ' '           Text.Whitespace
-'*'           Name.Function
+'*'           Operator
 ' '           Text.Whitespace
 'cos'         Name.Variable
 ' '           Text.Whitespace
@@ -277,7 +277,7 @@
 '('           Punctuation
 '4'           Literal.Number.Integer
 ' '           Text.Whitespace
-'*'           Name.Function
+'*'           Operator
 ' '           Text.Whitespace
 'sin'         Name.Variable
 ' '           Text.Whitespace
@@ -312,7 +312,7 @@
 
 'vertexShader' Name.Variable
 ' '           Text.Whitespace
-':'           Name.Function
+':'           Operator
 ' '           Text.Whitespace
 'Shader'      Keyword.Type
 ' '           Text.Whitespace
@@ -320,15 +320,15 @@
 ' '           Text.Whitespace
 'attr'        Name.Variable
 ' '           Text.Whitespace
-'|'           Name.Function
+'|'           Operator
 ' '           Text.Whitespace
 'position'    Name.Variable
-':'           Name.Function
+':'           Operator
 'Vec3'        Keyword.Type
 ','           Punctuation
 ' '           Text.Whitespace
 'color'       Name.Variable
-':'           Name.Function
+':'           Operator
 'Vec3'        Keyword.Type
 ' '           Text.Whitespace
 '}'           Punctuation
@@ -337,10 +337,10 @@
 ' '           Text.Whitespace
 'unif'        Name.Variable
 ' '           Text.Whitespace
-'|'           Name.Function
+'|'           Operator
 ' '           Text.Whitespace
 'view'        Name.Variable
-':'           Name.Function
+':'           Operator
 'Mat4'        Keyword.Type
 ' '           Text.Whitespace
 '}'           Punctuation
@@ -348,7 +348,7 @@
 '{'           Punctuation
 ' '           Text.Whitespace
 'vcolor'      Name.Variable
-':'           Name.Function
+':'           Operator
 'Vec3'        Keyword.Type
 ' '           Text.Whitespace
 '}'           Punctuation
@@ -356,7 +356,7 @@
 
 'vertexShader' Name.Variable
 ' '           Text.Whitespace
-'='           Name.Function
+'='           Operator
 ' '           Text.Whitespace
 '[glsl|'      Name.Entity
 '\n'          Text.Whitespace
@@ -396,7 +396,7 @@
 
 'fragmentShader' Name.Variable
 ' '           Text.Whitespace
-':'           Name.Function
+':'           Operator
 ' '           Text.Whitespace
 'Shader'      Keyword.Type
 ' '           Text.Whitespace
@@ -408,7 +408,7 @@
 '{'           Punctuation
 ' '           Text.Whitespace
 'vcolor'      Name.Variable
-':'           Name.Function
+':'           Operator
 'Vec3'        Keyword.Type
 ' '           Text.Whitespace
 '}'           Punctuation
@@ -416,7 +416,7 @@
 
 'fragmentShader' Name.Variable
 ' '           Text.Whitespace
-'='           Name.Function
+'='           Operator
 ' '           Text.Whitespace
 '[glsl|'      Name.Entity
 '\n'          Text.Whitespace

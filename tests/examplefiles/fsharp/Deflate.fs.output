@@ -3647,8 +3647,7 @@
 '<'           Operator
 '>'           Operator
 ' '           Text.Whitespace
-'0'           Literal.Number.Integer
-'x10000'      Name
+'0x10000'     Literal.Number.Hex
 ' '           Text.Whitespace
 'then'        Keyword
 '\n                   ' Text.Whitespace
@@ -4138,8 +4137,7 @@
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
-'0'           Literal.Number.Integer
-'b110000'     Name
+'0b110000'    Literal.Number.Bin
 ')'           Operator
 '\n        '  Text.Whitespace
 'elif'        Keyword
@@ -4167,8 +4165,7 @@
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
-'0'           Literal.Number.Integer
-'b110010000'  Name
+'0b110010000' Literal.Number.Bin
 ')'           Operator
 '\n        '  Text.Whitespace
 'elif'        Keyword
@@ -4220,8 +4217,7 @@
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
-'0'           Literal.Number.Integer
-'b11000000'   Name
+'0b11000000'  Literal.Number.Bin
 ')'           Operator
 '\n    \n    ' Text.Whitespace
 'member'      Keyword
@@ -4975,8 +4971,7 @@
 '&&'          Operator
 '&'           Operator
 ' '           Text.Whitespace
-'0'           Literal.Number.Integer
-'xff'         Name
+'0xff'        Literal.Number.Hex
 '\n            ' Text.Whitespace
 'crc'         Name
 ' '           Text.Whitespace

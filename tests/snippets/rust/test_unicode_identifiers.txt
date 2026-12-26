@@ -24,7 +24,7 @@ fn größe<'життя>(привіт: &'життя Їжак) -> u8 { 1 }
 "'"           Operator
 'життя'       Name.Attribute
 ' '           Text.Whitespace
-'Їжак'        Name.Class
+'Їжак'        Name.Class.Ref
 ')'           Punctuation
 ' '           Text.Whitespace
 '->'          Punctuation
