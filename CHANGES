@@ -343,6 +343,9 @@ Version 2.22.0
     prefix, and numbers with ``_`` separators such as ``1_000`` and ``0x1F_FF``
   * PostgreSQL, psql, PL/pgSQL: Lex backslash escapes in ``E'...'`` strings
     (#3706)
+  * PostgreSQL, psql, PL/pgSQL: Fix the token positions in function and ``DO``
+    bodies of other languages, so that psql prompts stay on their lines
+    (#3567)
   * PostScript: Recognize immediately evaluated names such as ``//name``
     (#1487, #3264)
   * PowerShell: Support the membership operators ``-in``, ``-notin`` and their

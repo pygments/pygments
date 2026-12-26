@@ -106,7 +106,8 @@ def language_callback(lexer, match):
     yield (match.start(3), String, match.group(3))
     # 4 = string contents
     if lx:
-        yield from lx.get_tokens_unprocessed(match.group(4))
+        for index, token, value in lx.get_tokens_unprocessed(match.group(4)):
+            yield match.start(4) + index, token, value
     else:
         yield (match.start(4), String, match.group(4))
     # 5 = $, 6 = delimiter, 7 = $
