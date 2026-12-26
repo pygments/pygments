@@ -39,6 +39,7 @@ DATA = {
     '2c250d5bb33edd51': '&&',
     '2e2e01be06415aa9': '09AZ__az\U0010ffff\U0010ffff',
     '2fdf2040c0fe4197': 'ee',
+    '2fe6f763144f8aa9': 'rr',
     '320456c44abdf379': 'AZ',
     '328cf470a066d5f4': None,
     '349b6543e731e461': '..09\U0010ffff\U0010ffff',
