@@ -445,6 +445,9 @@ Version 2.22.0
     (#1028, #3671)
   * SML, Wikitext: Make the patterns that are made from sets of names the same
     on every run (#3262)
+  * SPARQL, Turtle, ShExC: End a triple-quoted string at its closing quotes,
+    and not at the end of the text (or, in Turtle, at the last ``"""`` in the
+    text), so that the statements after it are lexed (#1108, #3481)
   * SQL: Recognize the MIME type ``application/sql`` (#3603)
   * Swift: Lex the backslash of a key path, such as ``\.name`` or
     ``\Person.name``, as punctuation and not as an error
