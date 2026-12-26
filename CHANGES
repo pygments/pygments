@@ -530,6 +530,8 @@ Version 2.22.0
   * Pony: Highlight annotations, such as ``\nodoc\`` and ``\inline(500),
     nodoc\``, the ``@`` of a FFI call, and ``#alias``, and lex a name with a
     prime, such as ``if'``, as a name (#3519)
+  * PostgreSQL EXPLAIN: Recognize the ``fpi`` count of the WAL line and the
+    ``Memory  Maximum Storage`` line of newer versions (#3327)
   * PostgreSQL, psql, PL/pgSQL: Lex backslash escapes in ``E'...'`` strings
     (#3706)
   * PostgreSQL, psql, PL/pgSQL: Fix the token positions in function and ``DO``
