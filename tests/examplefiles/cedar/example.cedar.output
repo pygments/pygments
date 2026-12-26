@@ -1,0 +1,274 @@
+'// Policies for a photo-sharing application' Comment.Single
+'\n'          Text.Whitespace
+
+'@id'         Name.Decorator
+'('           Punctuation
+'"'           Literal.String.Double
+'view-public' Literal.String.Double
+'"'           Literal.String.Double
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'permit'      Keyword.Declaration
+' '           Text.Whitespace
+'('           Punctuation
+'\n    '      Text.Whitespace
+'principal'   Keyword.Namespace
+','           Punctuation
+'\n    '      Text.Whitespace
+'action'      Keyword.Namespace
+' '           Text.Whitespace
+'=='          Operator
+' '           Text.Whitespace
+'Action'      Name.Class
+'::'          Operator
+'"'           Literal.String.Double
+'viewPhoto'   Literal.String.Double
+'"'           Literal.String.Double
+','           Punctuation
+'\n    '      Text.Whitespace
+'resource'    Keyword.Namespace
+'\n'          Text.Whitespace
+
+')'           Punctuation
+';'           Punctuation
+'\n\n'        Text.Whitespace
+
+'@id'         Name.Decorator
+'('           Punctuation
+'"'           Literal.String.Double
+'edit-own'    Literal.String.Double
+'"'           Literal.String.Double
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'permit'      Keyword.Declaration
+' '           Text.Whitespace
+'('           Punctuation
+'\n    '      Text.Whitespace
+'principal'   Keyword.Namespace
+' '           Text.Whitespace
+'is'          Keyword
+' '           Text.Whitespace
+'User'        Name
+','           Punctuation
+'\n    '      Text.Whitespace
+'action'      Keyword.Namespace
+' '           Text.Whitespace
+'in'          Keyword
+' '           Text.Whitespace
+'['           Punctuation
+'Action'      Name.Class
+'::'          Operator
+'"'           Literal.String.Double
+'editPhoto'   Literal.String.Double
+'"'           Literal.String.Double
+','           Punctuation
+' '           Text.Whitespace
+'Action'      Name.Class
+'::'          Operator
+'"'           Literal.String.Double
+'deletePhoto' Literal.String.Double
+'"'           Literal.String.Double
+']'           Punctuation
+','           Punctuation
+'\n    '      Text.Whitespace
+'resource'    Keyword.Namespace
+' '           Text.Whitespace
+'is'          Keyword
+' '           Text.Whitespace
+'Photo'       Name
+'\n'          Text.Whitespace
+
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'when'        Keyword
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'resource'    Keyword.Namespace
+'.'           Punctuation
+'owner'       Name
+' '           Text.Whitespace
+'=='          Operator
+' '           Text.Whitespace
+'principal'   Keyword.Namespace
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+';'           Punctuation
+'\n\n'        Text.Whitespace
+
+'forbid'      Keyword.Declaration
+' '           Text.Whitespace
+'('           Punctuation
+'\n    '      Text.Whitespace
+'principal'   Keyword.Namespace
+','           Punctuation
+'\n    '      Text.Whitespace
+'action'      Keyword.Namespace
+' '           Text.Whitespace
+'=='          Operator
+' '           Text.Whitespace
+'Action'      Name.Class
+'::'          Operator
+'"'           Literal.String.Double
+'editPhoto'   Literal.String.Double
+'"'           Literal.String.Double
+','           Punctuation
+'\n    '      Text.Whitespace
+'resource'    Keyword.Namespace
+'\n'          Text.Whitespace
+
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'unless'      Keyword
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'principal'   Keyword.Namespace
+' '           Text.Whitespace
+'in'          Keyword
+' '           Text.Whitespace
+'resource'    Keyword.Namespace
+'.'           Punctuation
+'account'     Name
+'.'           Punctuation
+'admins'      Name
+' '           Text.Whitespace
+'&&'          Operator
+'\n    '      Text.Whitespace
+'resource'    Keyword.Namespace
+'.'           Punctuation
+'account'     Name
+'.'           Punctuation
+'isActive'    Name
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+';'           Punctuation
+'\n\n'        Text.Whitespace
+
+'permit'      Keyword.Declaration
+' '           Text.Whitespace
+'('           Punctuation
+'\n    '      Text.Whitespace
+'principal'   Keyword.Namespace
+' '           Text.Whitespace
+'=='          Operator
+' '           Text.Whitespace
+'?principal'  Name.Variable.Magic
+','           Punctuation
+'\n    '      Text.Whitespace
+'action'      Keyword.Namespace
+' '           Text.Whitespace
+'=='          Operator
+' '           Text.Whitespace
+'Action'      Name.Class
+'::'          Operator
+'"'           Literal.String.Double
+'viewPhoto'   Literal.String.Double
+'"'           Literal.String.Double
+','           Punctuation
+'\n    '      Text.Whitespace
+'resource'    Keyword.Namespace
+' '           Text.Whitespace
+'in'          Keyword
+' '           Text.Whitespace
+'?resource'   Name.Variable.Magic
+'\n'          Text.Whitespace
+
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'when'        Keyword
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'principal'   Keyword.Namespace
+'.'           Punctuation
+'age'         Name
+' '           Text.Whitespace
+'>='          Operator
+' '           Text.Whitespace
+'18'          Literal.Number.Integer
+' '           Text.Whitespace
+'||'          Operator
+' '           Text.Whitespace
+'resource'    Keyword.Namespace
+'.'           Punctuation
+'public'      Name
+' '           Text.Whitespace
+'=='          Operator
+' '           Text.Whitespace
+'true'        Keyword.Constant
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+';'           Punctuation
+'\n\n'        Text.Whitespace
+
+'permit'      Keyword.Declaration
+' '           Text.Whitespace
+'('           Punctuation
+'\n    '      Text.Whitespace
+'principal'   Keyword.Namespace
+' '           Text.Whitespace
+'is'          Keyword
+' '           Text.Whitespace
+'User'        Name.Class
+'::'          Operator
+'Group'       Name
+','           Punctuation
+'\n    '      Text.Whitespace
+'action'      Keyword.Namespace
+','           Punctuation
+'\n    '      Text.Whitespace
+'resource'    Keyword.Namespace
+' '           Text.Whitespace
+'is'          Keyword
+' '           Text.Whitespace
+'Album'       Name
+'\n'          Text.Whitespace
+
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'when'        Keyword
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'principal'   Keyword.Namespace
+' '           Text.Whitespace
+'has'         Keyword
+' '           Text.Whitespace
+'department'  Name
+' '           Text.Whitespace
+'&&'          Operator
+'\n    '      Text.Whitespace
+'principal'   Keyword.Namespace
+'.'           Punctuation
+'department'  Name
+' '           Text.Whitespace
+'like'        Keyword
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'*-photo-*'   Literal.String.Double
+'"'           Literal.String.Double
+' '           Text.Whitespace
+'&&'          Operator
+'\n    '      Text.Whitespace
+'resource'    Keyword.Namespace
+'.'           Punctuation
+'tagCount'    Name
+' '           Text.Whitespace
+'>'           Operator
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
