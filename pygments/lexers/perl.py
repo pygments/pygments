@@ -112,6 +112,10 @@ class PerlLexer(RegexLexer):
             (r'((__(DATA|DIE|WARN)__)|(STD(IN|OUT|ERR)))\b', Name.Builtin.Pseudo),
             (r'(<<)([\'"]?)([a-zA-Z_]\w*)(\2;?\n.*?\n)(\3)(\n)',
              bygroups(String, String, String.Delimiter, String, String.Delimiter, Whitespace)),
+            # the end of an indented here-document can be indented, too
+            (r'(<<~)([\'"]?)([a-zA-Z_]\w*)(\2;?\n)(.*?^)([ \t]*)(\3)(\n)',
+             bygroups(String, String, String.Delimiter, String, String,
+                      Whitespace, String.Delimiter, Whitespace)),
             (r'__END__', Comment.Preproc, 'end-part'),
             (r'[$@%](\^[A-Z\[\\\]^_?]|\{\^[A-Z]\w*\})', Name.Variable.Global),
             (r'(@[-+]|%[-+!])(?=\s*[;,)}\]])', Name.Variable.Global),
@@ -134,7 +138,7 @@ class PerlLexer(RegexLexer):
             (r'(q|qq|qw|qr|qx)\(', String.Other, 'rb-string'),
             (r'(q|qq|qw|qr|qx)\[', String.Other, 'sb-string'),
             (r'(q|qq|qw|qr|qx)<', String.Other, 'lt-string'),
-            (r'(q|qq|qw|qr|qx)([\W_])[\s\S]*?\2', String.Other),
+            (r'(q|qq|qw|qr|qx)([\W_])(?:\\.|(?!\2)[^\\])*\2', String.Other),
             (r'(package)(\s+)([a-zA-Z_]\w*(?:::[a-zA-Z_]\w*)*)',
              bygroups(Keyword, Whitespace, Name.Namespace)),
             (r'(use|require|no)(\s+)([a-zA-Z_]\w*(?:::[a-zA-Z_]\w*)*)',
@@ -190,21 +194,21 @@ class PerlLexer(RegexLexer):
             (r'\\', String.Other),
             (r'\(', String.Other, 'rb-string'),
             (r'\)', String.Other, '#pop'),
-            (r'[^()]+', String.Other)
+            (r'[^()\\]+', String.Other)
         ],
         'sb-string': [
             (r'\\[\[\]\\]', String.Other),
             (r'\\', String.Other),
             (r'\[', String.Other, 'sb-string'),
             (r'\]', String.Other, '#pop'),
-            (r'[^\[\]]+', String.Other)
+            (r'[^\[\]\\]+', String.Other)
         ],
         'lt-string': [
             (r'\\[<>\\]', String.Other),
             (r'\\', String.Other),
             (r'<', String.Other, 'lt-string'),
             (r'>', String.Other, '#pop'),
-            (r'[^<>]+', String.Other)
+            (r'[^<>\\]+', String.Other)
         ],
         'end-part': [
             (r'.+', Comment.Preproc, '#pop')
