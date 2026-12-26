@@ -21,7 +21,7 @@ const vowels = /[[a-z]&&[aeiou]]/gv.test(s);
 ' '           Text.Whitespace
 '/[[a-z]&&[aeiou]]/gv' Literal.String.Regex
 '.'           Punctuation
-'test'        Name.Other
+'test'        Name.Function.Call
 '('           Punctuation
 's'           Name.Other
 ')'           Punctuation
