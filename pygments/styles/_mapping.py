@@ -13,6 +13,7 @@ STYLES = {
     'ColorfulStyle': ('pygments.styles.colorful', 'colorful', ()),
     'DefaultStyle': ('pygments.styles.default', 'default', ()),
     'DraculaStyle': ('pygments.styles.dracula', 'dracula', ()),
+    'EmacsDarkStyle': ('pygments.styles.emacs_dark', 'emacs-dark', ()),
     'EmacsStyle': ('pygments.styles.emacs', 'emacs', ()),
     'EverforestDarkStyle': ('pygments.styles.everforest', 'everforest-dark', ()),
     'EverforestLightStyle': ('pygments.styles.everforest', 'everforest-light', ()),
