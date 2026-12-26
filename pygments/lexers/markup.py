@@ -571,10 +571,11 @@ class MarkdownLexer(RegexLexer):
             # Match fences before setext headings: a block can start with ---.
             # A closing fence needs at least as many backticks as the opener.
             # Highlight extra text after the language name as plain text
-            # (for example, https://docs.enola.dev/use/execmd).
+            # (for example, https://docs.enola.dev/use/execmd).  The language
+            # may contain punctuation, as in ``c++``, ``c#`` and ``vb.net``.
             (r'''(?x)
               ^(?P<initial>[^\S\n]*(?P<fence>`{3,})[^\S\n]*)
-              (?P<lang>[\w\-]+)
+              (?P<lang>[^\s`]+)
               (?P<afterlang>
                  (?P<whitespace>[^\S\n]+)
                  (?P<extra>(?:[^\s`][^`\n]*)?))?
@@ -583,8 +584,8 @@ class MarkdownLexer(RegexLexer):
               (?P<terminator>^[ \t]*(?P=fence)`*[ \t]*(?:\n|\Z)|\Z)
               ''',
              _handle_codeblock),
-            # Even an unrecognized info string (e.g. {note}) opens a block.
-            # Exclude backticks so a one-line code span does not open one.
+            # A fence without a language opens a block too.  Exclude backticks
+            # so a one-line code span does not open one.
             (r'^[^\S\n]*(?P<fence>`{3,})[^`\n]*\n[\s\S]*?'
              r'(?:^[ \t]*(?P=fence)`*[ \t]*(?:\n|\Z)|\Z)',
              String.Backtick),

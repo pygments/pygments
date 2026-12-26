@@ -64,7 +64,13 @@ import this
 
 '\n'          Text.Whitespace
 
-'````{note}\n---\n# Still code\n````\n' Literal.String.Backtick
+'````'        Literal.String.Backtick
+'{note}'      Literal.String.Backtick
+'\n'          Text.Whitespace
+
+'---\n# Still code\n' Literal.String
+
+'````\n'      Literal.String.Backtick
 
 '# After directive' Generic.Heading
 '\n'          Text
