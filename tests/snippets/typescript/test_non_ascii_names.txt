@@ -1,0 +1,38 @@
+---input---
+const größe = { höhe: 1, l\u00e4nge : 2 };
+@größe class Maß {}
+
+---tokens---
+'const'       Keyword.Declaration
+' '           Text.Whitespace
+'größe'       Name.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'höhe'        Name.Other
+':'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'l\\u00e4nge' Name.Other
+' '           Text.Whitespace
+':'           Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Float
+' '           Text.Whitespace
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'@größe'      Keyword.Declaration
+' '           Text.Whitespace
+'class'       Keyword.Declaration
+' '           Text.Whitespace
+'Maß'         Name.Other
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace

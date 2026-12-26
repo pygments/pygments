@@ -68,6 +68,9 @@ class PythonLexer(RegexLexer):
     version_added = '0.10'
 
     uni_name = f"[{uni.xid_start}][{uni.xid_continue}]*"
+    # Takes every non-ASCII character for a part of a name.  This compiles in a
+    # fraction of the time, so it is for rules that have more than a name in them.
+    loose_name = r'(?!\d)(?:[a-zA-Z0-9_]|[^\x00-\x7f\s])+'
 
     def innerstring_rules(ttype):
         # Width and precision can themselves be replacement fields.
@@ -122,7 +125,7 @@ class PythonLexer(RegexLexer):
             (r'#.*$', Comment.Single),
             (r'\\\n', Text),
             (r'\\', Text),
-            (r'(^[ \t\f]*)(@' + uni_name + r')', bygroups(Text, Name.Decorator)),
+            (r'(^[ \t\f]*)(@' + loose_name + r')', bygroups(Text, Name.Decorator)),
             include('keywords'),
             include('soft-keywords'),
             (r'(def)((?:\s|\\\s)+)', bygroups(Keyword, Whitespace), 'funcname'),
@@ -253,7 +256,7 @@ class PythonLexer(RegexLexer):
              r'(?!(?:' +                      # not a keyword, as in `type in x`
              r'|'.join(k for k in keyword.kwlist if k[0].islower()) +
              r')\b)'
-             r'(' + uni_name + r')',          # the type alias name
+             r'(' + loose_name + r')',        # the type alias name
              bygroups(Text, Keyword, Text, Name.Class)),
         ],
         'case-pattern': [
