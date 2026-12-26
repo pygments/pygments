@@ -2,7 +2,7 @@
 provider = aws
 count = length - 1
 foo-bar = -5
-dynamic "x" {
+foo "x" {
   a-b
 }
 
@@ -33,7 +33,7 @@ dynamic "x" {
 '5'           Literal.Number
 '\n'          Text.Whitespace
 
-'dynamic'     Name
+'foo'         Name
 ' '           Text.Whitespace
 '"x"'         Literal.String.Double
 ' '           Text.Whitespace
