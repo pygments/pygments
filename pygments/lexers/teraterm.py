@@ -10,7 +10,7 @@
 
 import re
 
-from pygments.lexer import RegexLexer, include, bygroups
+from pygments.lexer import RegexLexer, include, bygroups, words
 from pygments.token import Text, Comment, Operator, Name, String, \
     Number, Keyword, Error
 
@@ -54,254 +54,70 @@ class TeraTermLexer(RegexLexer):
             (r'(?i)^(\s*)(:[a-z0-9_]+)', bygroups(Text.Whitespace, Name.Label)),
         ],
         'commands': [
-            (
-                r'(?i)\b('
-                r'basename|'
-                r'beep|'
-                r'bplusrecv|'
-                r'bplussend|'
-                r'break|'
-                r'bringupbox|'
+            (words((
+                'basename', 'beep', 'bplusrecv', 'bplussend', 'break',
+                'bringupbox',
                 # 'call' is handled separately.
-                r'callmenu|'
-                r'changedir|'
-                r'checksum16|'
-                r'checksum16file|'
-                r'checksum32|'
-                r'checksum32file|'
-                r'checksum8|'
-                r'checksum8file|'
-                r'clearscreen|'
-                r'clipb2var|'
-                r'closesbox|'
-                r'closett|'
-                r'code2str|'
-                r'connect|'
-                r'continue|'
-                r'crc16|'
-                r'crc16file|'
-                r'crc32|'
-                r'crc32file|'
-                r'cygconnect|'
-                r'delpassword|'
-                r'delpassword2|'
-                r'dirname|'
-                r'dirnamebox|'
-                r'disconnect|'
-                r'dispstr|'
-                r'do|'
-                r'else|'
-                r'elseif|'
-                r'enablekeyb|'
-                r'end|'
-                r'endif|'
-                r'enduntil|'
-                r'endwhile|'
-                r'exec|'
-                r'execcmnd|'
-                r'exit|'
-                r'expandenv|'
-                r'fileclose|'
-                r'fileconcat|'
-                r'filecopy|'
-                r'filecreate|'
-                r'filedelete|'
-                r'filelock|'
-                r'filemarkptr|'
-                r'filenamebox|'
-                r'fileopen|'
-                r'fileread|'
-                r'filereadln|'
-                r'filerename|'
-                r'filesearch|'
-                r'fileseek|'
-                r'fileseekback|'
-                r'filestat|'
-                r'filestrseek|'
-                r'filestrseek2|'
-                r'filetruncate|'
-                r'fileunlock|'
-                r'filewrite|'
-                r'filewriteln|'
-                r'findclose|'
-                r'findfirst|'
-                r'findnext|'
-                r'flushrecv|'
-                r'foldercreate|'
-                r'folderdelete|'
-                r'foldersearch|'
-                r'for|'
-                r'getdate|'
-                r'getdir|'
-                r'getenv|'
-                r'getfileattr|'
-                r'gethostname|'
-                r'getipv4addr|'
-                r'getipv6addr|'
-                r'getmodemstatus|'
-                r'getpassword|'
-                r'getpassword2|'
-                r'getspecialfolder|'
-                r'gettime|'
-                r'gettitle|'
-                r'getttdir|'
-                r'getttpos|'
-                r'getver|'
+                'callmenu', 'changedir', 'checksum16', 'checksum16file',
+                'checksum32', 'checksum32file', 'checksum8', 'checksum8file',
+                'clearscreen', 'clipb2var', 'closesbox', 'closett', 'code2str',
+                'connect', 'continue', 'crc16', 'crc16file', 'crc32',
+                'crc32file', 'cygconnect', 'delpassword', 'delpassword2',
+                'dirname', 'dirnamebox', 'disconnect', 'dispstr', 'do', 'else',
+                'elseif', 'enablekeyb', 'end', 'endif', 'enduntil', 'endwhile',
+                'exec', 'execcmnd', 'exit', 'expandenv', 'fileclose',
+                'fileconcat', 'filecopy', 'filecreate', 'filedelete',
+                'filelock', 'filemarkptr', 'filenamebox', 'fileopen',
+                'fileread', 'filereadln', 'filerename', 'filesearch',
+                'fileseek', 'fileseekback', 'filestat', 'filestrseek',
+                'filestrseek2', 'filetruncate', 'fileunlock', 'filewrite',
+                'filewriteln', 'findclose', 'findfirst', 'findnext',
+                'flushrecv', 'foldercreate', 'folderdelete', 'foldersearch',
+                'for', 'getdate', 'getdir', 'getenv', 'getfileattr',
+                'gethostname', 'getipv4addr', 'getipv6addr', 'getmodemstatus',
+                'getpassword', 'getpassword2', 'getspecialfolder', 'gettime',
+                'gettitle', 'getttdir', 'getttpos', 'getver',
                 # 'goto' is handled separately.
-                r'if|'
-                r'ifdefined|'
-                r'include|'
-                r'inputbox|'
-                r'int2str|'
-                r'intdim|'
-                r'ispassword|'
-                r'ispassword2|'
-                r'kmtfinish|'
-                r'kmtget|'
-                r'kmtrecv|'
-                r'kmtsend|'
-                r'listbox|'
-                r'loadkeymap|'
-                r'logautoclosemode|'
-                r'logclose|'
-                r'loginfo|'
-                r'logopen|'
-                r'logpause|'
-                r'logrotate|'
-                r'logstart|'
-                r'logwrite|'
-                r'loop|'
-                r'makepath|'
-                r'messagebox|'
-                r'mpause|'
-                r'next|'
-                r'passwordbox|'
-                r'pause|'
-                r'quickvanrecv|'
-                r'quickvansend|'
-                r'random|'
-                r'recvfile|'
-                r'recvln|'
-                r'regexoption|'
-                r'restoresetup|'
-                r'return|'
-                r'rotateleft|'
-                r'rotateright|'
-                r'scprecv|'
-                r'scpsend|'
-                r'send|'
-                r'sendbinary|'
-                r'sendbreak|'
-                r'sendbroadcast|'
-                r'sendfile|'
-                r'sendkcode|'
-                r'sendln|'
-                r'sendlnbroadcast|'
-                r'sendlnmulticast|'
-                r'sendmulticast|'
-                r'sendtext|'
-                r'setbaud|'
-                r'setdate|'
-                r'setdebug|'
-                r'setdir|'
-                r'setdlgpos|'
-                r'setdtr|'
-                r'setecho|'
-                r'setenv|'
-                r'setexitcode|'
-                r'setfileattr|'
-                r'setflowctrl|'
-                r'setmulticastname|'
-                r'setpassword|'
-                r'setpassword2|'
-                r'setrts|'
-                r'setserialdelaychar|'
-                r'setserialdelayline|'
-                r'setspeed|'
-                r'setsync|'
-                r'settime|'
-                r'settitle|'
-                r'show|'
-                r'showtt|'
-                r'sprintf|'
-                r'sprintf2|'
-                r'statusbox|'
-                r'str2code|'
-                r'str2int|'
-                r'strcompare|'
-                r'strconcat|'
-                r'strcopy|'
-                r'strdim|'
-                r'strinsert|'
-                r'strjoin|'
-                r'strlen|'
-                r'strmatch|'
-                r'strremove|'
-                r'strreplace|'
-                r'strscan|'
-                r'strspecial|'
-                r'strsplit|'
-                r'strtrim|'
-                r'testlink|'
-                r'then|'
-                r'tolower|'
-                r'toupper|'
-                r'unlink|'
-                r'until|'
-                r'uptime|'
-                r'var2clipb|'
-                r'wait|'
-                r'wait4all|'
-                r'waitevent|'
-                r'waitln|'
-                r'waitn|'
-                r'waitrecv|'
-                r'waitregex|'
-                r'while|'
-                r'xmodemrecv|'
-                r'xmodemsend|'
-                r'yesnobox|'
-                r'ymodemrecv|'
-                r'ymodemsend|'
-                r'zmodemrecv|'
-                r'zmodemsend'
-                r')\b',
-                Keyword,
-            ),
+                'if', 'ifdefined', 'include', 'inputbox', 'int2str', 'intdim',
+                'ispassword', 'ispassword2', 'kmtfinish', 'kmtget', 'kmtrecv',
+                'kmtsend', 'listbox', 'loadkeymap', 'logautoclosemode',
+                'logclose', 'loginfo', 'logopen', 'logpause', 'logrotate',
+                'logstart', 'logwrite', 'loop', 'makepath', 'messagebox',
+                'mpause', 'next', 'passwordbox', 'pause', 'quickvanrecv',
+                'quickvansend', 'random', 'recvfile', 'recvln', 'regexoption',
+                'restoresetup', 'return', 'rotateleft', 'rotateright',
+                'scprecv', 'scpsend', 'send', 'sendbinary', 'sendbreak',
+                'sendbroadcast', 'sendfile', 'sendkcode', 'sendln',
+                'sendlnbroadcast', 'sendlnmulticast', 'sendmulticast',
+                'sendtext', 'setbaud', 'setdate', 'setdebug', 'setdir',
+                'setdlgpos', 'setdtr', 'setecho', 'setenv', 'setexitcode',
+                'setfileattr', 'setflowctrl', 'setmulticastname',
+                'setpassword', 'setpassword2', 'setrts', 'setserialdelaychar',
+                'setserialdelayline', 'setspeed', 'setsync', 'settime',
+                'settitle', 'show', 'showtt', 'sprintf', 'sprintf2',
+                'statusbox', 'str2code', 'str2int', 'strcompare', 'strconcat',
+                'strcopy', 'strdim', 'strinsert', 'strjoin', 'strlen',
+                'strmatch', 'strremove', 'strreplace', 'strscan', 'strspecial',
+                'strsplit', 'strtrim', 'testlink', 'then', 'tolower',
+                'toupper', 'unlink', 'until', 'uptime', 'var2clipb', 'wait',
+                'wait4all', 'waitevent', 'waitln', 'waitn', 'waitrecv',
+                'waitregex', 'while', 'xmodemrecv', 'xmodemsend', 'yesnobox',
+                'ymodemrecv', 'ymodemsend', 'zmodemrecv', 'zmodemsend',
+            ), prefix=r'(?i)\b', suffix=r'\b'),
+             Keyword),
             (r'(?i)(call|goto)([ \t]+)([a-z0-9_]+)',
              bygroups(Keyword, Text.Whitespace, Name.Label)),
         ],
         'builtin-variables': [
-            (
-                r'(?i)('
-                r'groupmatchstr1|'
-                r'groupmatchstr2|'
-                r'groupmatchstr3|'
-                r'groupmatchstr4|'
-                r'groupmatchstr5|'
-                r'groupmatchstr6|'
-                r'groupmatchstr7|'
-                r'groupmatchstr8|'
-                r'groupmatchstr9|'
-                r'inputstr|'
-                r'matchstr|'
-                r'mtimeout|'
-                r'param1|'
-                r'param2|'
-                r'param3|'
-                r'param4|'
-                r'param5|'
-                r'param6|'
-                r'param7|'
-                r'param8|'
-                r'param9|'
-                r'paramcnt|'
-                r'params|'
-                r'result|'
-                r'timeout'
-                r')\b',
-                Name.Builtin
-            ),
+            (words((
+                'groupmatchstr1', 'groupmatchstr2', 'groupmatchstr3',
+                'groupmatchstr4', 'groupmatchstr5', 'groupmatchstr6',
+                'groupmatchstr7', 'groupmatchstr8', 'groupmatchstr9',
+                'inputstr', 'matchstr', 'mtimeout', 'param1', 'param2',
+                'param3', 'param4', 'param5', 'param6', 'param7', 'param8',
+                'param9', 'paramcnt', 'params', 'result', 'timeout',
+            ), prefix=r'(?i)', suffix=r'\b'),
+             Name.Builtin),
         ],
         'user-variables': [
             (r'(?i)[a-z_][a-z0-9_]*', Name.Variable),
