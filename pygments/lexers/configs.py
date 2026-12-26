@@ -239,22 +239,22 @@ class PropertiesLexer(RegexLexer):
             (r'[!#].*|/{2}.*', Comment.Single),
             # ending a comment or whitespace-only line
             (r'\n', Whitespace),
-            # eat whitespace at the beginning of a line
-            (r'^[^\S\n]+', Whitespace),
+            # Properties.load only skips spaces, tabs and form feeds.
+            (r'^[ \t\f]+', Whitespace),
             # start lexing a key
             default('key'),
         ],
         'key': [
             # non-escaped key characters
-            (r'[^\\:=\s]+', Name.Attribute),
+            (r'[^\\:= \t\f\n]+', Name.Attribute),
             # escapes
             include('escapes'),
             # separator is the first non-escaped whitespace or colon or '=' on the line;
             # if it's whitespace, = and : are gobbled after it
-            (r'([^\S\n]*)([:=])([^\S\n]*)',
+            (r'([ \t\f]*)([:=])([ \t\f]*)',
              bygroups(Whitespace, Operator, Whitespace),
              ('#pop', 'value')),
-            (r'[^\S\n]+', Whitespace, ('#pop', 'value')),
+            (r'[ \t\f]+', Whitespace, ('#pop', 'value')),
             # maybe we got no value after all
             (r'\n', Whitespace, '#pop'),
         ],
@@ -268,7 +268,7 @@ class PropertiesLexer(RegexLexer):
         ],
         'escapes': [
             # line continuations; these gobble whitespace at the beginning of the next line
-            (r'(\\\n)([^\S\n]*)', bygroups(String.Escape, Whitespace)),
+            (r'(\\\n)([ \t\f]*)', bygroups(String.Escape, Whitespace)),
             # other escapes
             (r'\\([\s\S])', String.Escape),
         ],
