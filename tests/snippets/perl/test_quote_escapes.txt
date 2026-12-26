@@ -1,0 +1,109 @@
+---input---
+my $a = q(a \) b) . qq[a \] b] . q<a \> b>;
+my $b = q{a \} b} . q/a\/b/ . q!a\!b!;
+my $c = q\a\;
+print <<~EOT;
+    EOT is not here
+      hi there
+    EOT
+print <<~"END";
+hi
+END
+foo();
+
+---tokens---
+'my'          Keyword
+' '           Text.Whitespace
+'$'           Name.Variable
+'a'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'q('          Literal.String.Other
+'a '          Literal.String.Other
+'\\)'         Literal.String.Other
+' b'          Literal.String.Other
+')'           Literal.String.Other
+' '           Text.Whitespace
+'.'           Operator
+' '           Text.Whitespace
+'qq['         Literal.String.Other
+'a '          Literal.String.Other
+'\\]'         Literal.String.Other
+' b'          Literal.String.Other
+']'           Literal.String.Other
+' '           Text.Whitespace
+'.'           Operator
+' '           Text.Whitespace
+'q<'          Literal.String.Other
+'a '          Literal.String.Other
+'\\>'         Literal.String.Other
+' b'          Literal.String.Other
+'>'           Literal.String.Other
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'my'          Keyword
+' '           Text.Whitespace
+'$'           Name.Variable
+'b'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'q{'          Literal.String.Other
+'a '          Literal.String.Other
+'\\}'         Literal.String.Other
+' b'          Literal.String.Other
+'}'           Literal.String.Other
+' '           Text.Whitespace
+'.'           Operator
+' '           Text.Whitespace
+'q/a\\/b/'    Literal.String.Other
+' '           Text.Whitespace
+'.'           Operator
+' '           Text.Whitespace
+'q!a\\!b!'    Literal.String.Other
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'my'          Keyword
+' '           Text.Whitespace
+'$'           Name.Variable
+'c'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'q\\a\\'      Literal.String.Other
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'print'       Keyword
+' '           Text.Whitespace
+'<<~'         Literal.String
+'EOT'         Literal.String.Delimiter
+';\n'         Literal.String
+
+'    EOT is not here\n      hi there\n' Literal.String
+
+'    '        Text.Whitespace
+'EOT'         Literal.String.Delimiter
+'\n'          Text.Whitespace
+
+'print'       Keyword
+' '           Text.Whitespace
+'<<~'         Literal.String
+'"'           Literal.String
+'END'         Literal.String.Delimiter
+'";\n'        Literal.String
+
+'hi\n'        Literal.String
+
+'END'         Literal.String.Delimiter
+'\n'          Text.Whitespace
+
+''            Name
+'foo'         Name
+'('           Punctuation
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
