@@ -8,7 +8,7 @@
     :license: BSD, see LICENSE for details.
 """
 
-from pygments.lexer import RegexLexer, bygroups, include, words
+from pygments.lexer import RegexLexer, bygroups, default, include, words
 from pygments.token import (
     Comment,
     Keyword,
@@ -66,10 +66,12 @@ class MoonBitLexer(RegexLexer):
             # declarations
             (r'\b(impl)(\s+)(\w+)(\s+)(for)(\s+)(\w+)',
              bygroups(Keyword, Whitespace, Name.Class.Ref, Whitespace, Keyword,
-                      Whitespace, Name.Class.Ref)),
-            (r'\b(fn)(\s+)(\w+)',
-             bygroups(Keyword.Declaration, Whitespace, Name.Function)),
-            (r'\b(struct|enum|extenum|suberror|trait|type)(\s+)(\w+)',
+                      Whitespace, Name.Class.Ref), 'impl-tail'),
+            (r'\bimpl\b', Keyword, 'impl-tail'),
+            (r'\bfn\b', Keyword.Declaration, 'function-name'),
+            (r'\b(trait)(\s+)(\w+)',
+             bygroups(Keyword.Declaration, Whitespace, Name.Class), 'trait-header'),
+            (r'\b(struct|enum|extenum|suberror|type)(\s+)(\w+)',
              bygroups(Keyword.Declaration, Whitespace, Name.Class)),
             (r'\b(let)(\s+)(mut)(\s+)(\w+)',
              bygroups(Keyword.Declaration, Whitespace, Keyword, Whitespace,
@@ -99,7 +101,45 @@ class MoonBitLexer(RegexLexer):
             (r'[()\[\]{},;:.]', Punctuation),
             # identifiers
             (r'[A-Z][A-Za-z0-9_]*', Name.Class.Ref),
+            (r'[a-z_]\w*(?=[ \t]*\()', Name.Function.Call),
             (r'[a-z_]\w*', Name),
+        ],
+        'trait-header': [
+            (r'\{', Punctuation, ('#pop', 'trait-body')),
+            (r';', Punctuation, '#pop'),
+            include('root'),
+        ],
+        'trait-body': [
+            (r'\{', Punctuation, 'trait-method-body'),
+            (r'\}', Punctuation, '#pop'),
+            (r'[a-z_]\w*(?=[ \t]*\()', Name.Function),
+            include('root'),
+        ],
+        'trait-method-body': [
+            (r'\{', Punctuation, '#push'),
+            (r'\}', Punctuation, '#pop'),
+            include('root'),
+        ],
+        'impl-tail': [
+            (r'(with)(\s+)(\w+)(?=[ \t]*\()',
+             bygroups(Keyword, Whitespace, Name.Function), '#pop'),
+            (r'[^\S\n]+', Whitespace),
+            (r'\n', Whitespace, '#pop'),
+            (r'[{;]', Punctuation, '#pop'),
+            include('root'),
+        ],
+        'function-name': [
+            (r'\s+', Whitespace),
+            (r'\[', Punctuation, 'function-generics'),
+            (r'(\w+)(::)(\w+)',
+             bygroups(Name.Class.Ref, Punctuation, Name.Function), '#pop'),
+            (r'\w+', Name.Function, '#pop'),
+            default('#pop'),
+        ],
+        'function-generics': [
+            (r'\[', Punctuation, '#push'),
+            (r'\]', Punctuation, '#pop'),
+            include('root'),
         ],
         'multiline-interpolated': [
             (r'\\\{', String.Interpol, 'interpolation'),

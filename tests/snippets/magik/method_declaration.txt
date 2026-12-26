@@ -70,7 +70,7 @@ _endmethod
 ' '           Text.Whitespace
 'my_object'   Name
 '.'           Punctuation
-'method'      Name
+'method'      Name.Function
 '\n'          Text.Whitespace
 
 '_endmethod'  Keyword
@@ -80,7 +80,7 @@ _endmethod
 ' '           Text.Whitespace
 'my_object'   Name
 '.'           Punctuation
-'method'      Name
+'method'      Name.Function
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -92,7 +92,7 @@ _endmethod
 ' '           Text.Whitespace
 'my_object'   Name
 '.'           Punctuation
-'method'      Name
+'method'      Name.Function
 '('           Punctuation
 'a'           Name
 ')'           Punctuation
@@ -105,7 +105,7 @@ _endmethod
 ' '           Text.Whitespace
 'my_object'   Name
 '.'           Punctuation
-'method'      Name
+'method'      Name.Function
 '('           Punctuation
 'a'           Name
 ','           Punctuation
@@ -156,7 +156,7 @@ _endmethod
 ' '           Text.Whitespace
 'my_object'   Name
 '.'           Punctuation
-'method'      Name
+'method'      Name.Function
 '<<'          Operator
 ' '           Text.Whitespace
 'a'           Name
@@ -169,7 +169,7 @@ _endmethod
 ' '           Text.Whitespace
 'my_object'   Name
 '.'           Punctuation
-'method'      Name
+'method'      Name.Function
 '^<<'         Operator
 ' '           Text.Whitespace
 'a'           Name
@@ -210,7 +210,7 @@ _endmethod
 ' '           Text.Whitespace
 'my_object'   Name
 '.'           Punctuation
-'method'      Name
+'method'      Name.Function
 '('           Punctuation
 'a'           Name
 ')'           Punctuation
@@ -226,7 +226,7 @@ _endmethod
 ' '           Text.Whitespace
 'my_object'   Name
 '.'           Punctuation
-'method'      Name
+'method'      Name.Function
 '('           Punctuation
 'a'           Name
 ')'           Punctuation
@@ -242,7 +242,7 @@ _endmethod
 ' '           Text.Whitespace
 'object'      Name
 '.'           Punctuation
-'method'      Name
+'method'      Name.Function
 '('           Punctuation
 '_gather'     Keyword
 ' '           Text.Whitespace
@@ -257,7 +257,7 @@ _endmethod
 ' '           Text.Whitespace
 'object'      Name
 '.'           Punctuation
-'method'      Name
+'method'      Name.Function
 '('           Punctuation
 'first_arg'   Name
 ' '           Text.Whitespace
@@ -274,7 +274,7 @@ _endmethod
 ' '           Text.Whitespace
 'object'      Name
 '.'           Punctuation
-'method'      Name
+'method'      Name.Function
 '('           Punctuation
 '_optional'   Keyword
 ' '           Text.Whitespace
@@ -289,7 +289,7 @@ _endmethod
 ' '           Text.Whitespace
 'object'      Name
 '.'           Punctuation
-'method'      Name
+'method'      Name.Function
 '('           Punctuation
 'first_arg'   Name
 ','           Punctuation
@@ -310,7 +310,7 @@ _endmethod
 ' '           Text.Whitespace
 'object'      Name
 '.'           Punctuation
-'method'      Name
+'method'      Name.Function
 '<<'          Operator
 ' '           Text.Whitespace
 'first_arg'   Name
@@ -326,7 +326,7 @@ _endmethod
 ' '           Text.Whitespace
 'object'      Name
 '.'           Punctuation
-'method'      Name
+'method'      Name.Function
 '^<<'         Operator
 ' '           Text.Whitespace
 'first_arg'   Name
@@ -342,7 +342,7 @@ _endmethod
 ' '           Text.Whitespace
 'object'      Name
 '.'           Punctuation
-'getName'     Name
+'getName'     Name.Function
 '\n'          Text.Whitespace
 
 '_endmethod'  Keyword

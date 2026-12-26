@@ -5,7 +5,7 @@ _thisthread.background_priority
 ---tokens---
 '_thisthread' Name.Builtin
 '.'           Punctuation
-'sleep'       Name
+'sleep'       Name.Function.Call
 '('           Punctuation
 '10'          Literal.Number.Integer
 ')'           Punctuation

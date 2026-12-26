@@ -501,6 +501,8 @@ class VbNetLexer(RegexLexer):
             (r'(\$)(")', bygroups(String.Affix, String), 'interpolated-string'),
             ('"', String, 'string'),
             (r'(_)(\n)', bygroups(Text, Whitespace)),  # Line continuation  (must be before Name)
+            (uni_name + r'(?=[ \t]*\([ \t]*' + uni_name + r'[ \t]*:=)',
+             Name.Function.Call),
             (uni_name + '[%&@!#$]?', Name),
             ('#.*?#', Literal.Date),
             (rf'({digits}\.(?:{digits})?|\.{digits})(F[+-]?[0-9]+)?', Number.Float),

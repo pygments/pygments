@@ -44,7 +44,7 @@ Dim d = $"{New T With {.A = 1}.A:C}" ' comment
 '$'           Literal.String.Affix
 '"'           Literal.String
 '{'           Literal.String.Interpol
-'F'           Name
+'F'           Name.Function.Call
 '('           Punctuation
 'n'           Name
 ':'           Punctuation

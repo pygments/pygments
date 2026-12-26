@@ -55,7 +55,7 @@ $| line \{x + 1} end
 ' '           Text.Whitespace
 '@list'       Name.Namespace
 '.'           Punctuation
-'of'          Name
+'of'          Name.Function.Call
 '('           Punctuation
 '['           Punctuation
 '1'           Literal.Number.Integer

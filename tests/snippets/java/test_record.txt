@@ -60,7 +60,7 @@ String[] record = csvReader.getValues();
 ' '           Text.Whitespace
 'csvReader'   Name
 '.'           Punctuation
-'getValues'   Name.Attribute
+'getValues'   Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation

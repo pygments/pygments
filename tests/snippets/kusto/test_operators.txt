@@ -27,7 +27,7 @@ SigninLogs
 ' '           Text.Whitespace
 '='           Punctuation
 ' '           Text.Whitespace
-'dynamic'     Name
+'dynamic'     Name.Function.Call
 '('           Punctuation
 '['           Punctuation
 '"'           Literal.String
@@ -54,7 +54,7 @@ SigninLogs
 ' '           Text.Whitespace
 '>'           Punctuation
 ' '           Text.Whitespace
-'ago'         Name
+'ago'         Name.Function.Call
 '('           Punctuation
 'window'      Name
 ')'           Punctuation

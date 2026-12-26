@@ -24,7 +24,7 @@
 '}'           Punctuation
 ')'           Punctuation
 '.'           Punctuation
-'trim'        Name.Other
+'trim'        Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '}'           Literal.String.Interpol
@@ -37,7 +37,7 @@
 '${'          Literal.String.Interpol
 'items'       Name.Other
 '.'           Punctuation
-'map'         Name.Other
+'map'         Name.Function.Call
 '('           Punctuation
 'x'           Name.Other
 ' '           Text.Whitespace
@@ -57,7 +57,7 @@
 '}'           Punctuation
 ')'           Punctuation
 '.'           Punctuation
-'join'        Name.Other
+'join'        Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 ','           Literal.String.Double
@@ -89,7 +89,7 @@
 '${'          Literal.String.Interpol
 '/}/'         Literal.String.Regex
 '.'           Punctuation
-'test'        Name.Other
+'test'        Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 '}'           Literal.String.Double

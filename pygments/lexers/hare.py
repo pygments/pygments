@@ -8,7 +8,7 @@
     :license: BSD, see LICENSE for details.
 """
 
-from pygments.lexer import RegexLexer, include, words
+from pygments.lexer import RegexLexer, bygroups, include, words
 from pygments.token import Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Whitespace
 
@@ -53,6 +53,8 @@ class HareLexer(RegexLexer):
             (r'[~!%^&*+=|?:<>/-]', Operator),
             (words(('as', 'is'), suffix=r'\b'), Operator),
             (r'[()\[\],{};]+|\.', Punctuation),
+            (r'(fn)(\s+)([a-zA-Z_]\w*)',
+             bygroups(Keyword, Whitespace, Name.Function)),
             (words(('abort', 'align', 'alloc', 'append', 'assert', 'case',
                 'const', 'def', 'defer', 'delete', 'else', 'enum', 'export',
                 'fn', 'for', 'free', 'if', 'let', 'len', 'match', 'offset',
@@ -62,6 +64,7 @@ class HareLexer(RegexLexer):
             (r'(bool|int|uint|uintptr|u8|u16|u32|u64|i8|i16|i32|i64|f32|f64|null|done|never|void|nullable|rune|size|valist)\b',
              Keyword.Type),
             (r'(true|false|null)\b', Name.Builtin),
+            (r'[a-zA-Z_]\w*(?=[ \t]*\()', Name.Function.Call),
             (r'[a-zA-Z_]\w*', Name),
         ],
         'string': [

@@ -84,6 +84,8 @@ class JavascriptLexer(RegexLexer):
             (r'~|\?\?=?|\?|:|\\(?=\n)|'
              r'(<<|>>>?|==?|!=?|(?:\*\*|\|\||&&|[-<>+*%&|^/]))=?', Operator, 'slashstartsregex'),
             (r'[{(\[;,]', Punctuation, 'slashstartsregex'),
+            (r'(\.)(' + JS_IDENT + r')(?=[ \t]*\()',
+             bygroups(Punctuation, Name.Function.Call)),
             (r'[})\].]', Punctuation),
 
             (r'(typeof|instanceof|in|void|delete|new)\b', Operator.Word, 'slashstartsregex'),
@@ -517,6 +519,10 @@ class DartLexer(RegexLexer):
             (r'[~!%^&*+=|?:<>/-]|as\b', Operator),
             (r'@[a-zA-Z_$]\w*', Name.Decorator),
             (r'[a-zA-Z_$]\w*:', Name.Label),
+            # A type-qualified name can also be a named constructor declaration.
+            (r'([A-Z]\w*)(\.)([a-zA-Z_$]\w*)(?=[ \t]*\()',
+             bygroups(Name, Punctuation, Name)),
+            (r'(?<=\.)[a-zA-Z_$]\w*(?=[ \t]*\()', Name.Function.Call),
             (r'[a-zA-Z_$]\w*', Name),
             (r'0[xX][0-9a-fA-F](?:_*[0-9a-fA-F])*', Number.Hex),
             (rf'{_digits}(?:\.{_digits})?(?:{_exponent})?', Number),

@@ -58,7 +58,7 @@ foo(); /abc\/d/.matches(x)
 ' '           Text.Whitespace
 '/abc\\/d/'   Literal.String
 '.'           Operator
-'matches'     Name.Attribute
+'matches'     Name.Function.Call
 '('           Operator
 'x'           Name
 ')'           Operator

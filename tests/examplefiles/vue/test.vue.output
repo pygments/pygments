@@ -112,17 +112,17 @@
 ' '           Text.Whitespace
 'message'     Name.Other
 '.'           Punctuation
-'split'       Name.Other
+'split'       Name.Function.Call
 '('           Punctuation
 "'"           Literal.String.Single
 "'"           Literal.String.Single
 ')'           Punctuation
 '.'           Punctuation
-'reverse'     Name.Other
+'reverse'     Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '.'           Punctuation
-'join'        Name.Other
+'join'        Name.Function.Call
 '('           Punctuation
 "'"           Literal.String.Single
 "'"           Literal.String.Single

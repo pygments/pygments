@@ -77,6 +77,10 @@ class JavaLexer(RegexLexer):
             (r'"""\n', String, 'multiline_string'),
             (r'"', String, 'string'),
             (r"'\\[0-7]{1,3}'|'\\.'|'[^\\]'|'\\u+[0-9a-fA-F]{4}'", String.Char),
+            (r'(?<![=<>!])(=)(?!=)([ \t]*)((?:[^\W\d]|\$)[\w$]*)(?=[ \t]*\()',
+             bygroups(Operator, Whitespace, Name.Function.Call)),
+            (r'(\.)((?:[^\W\d]|\$)[\w$]*)(?=[ \t]*\()',
+             bygroups(Punctuation, Name.Function.Call)),
             (r'(\.)((?:[^\W\d]|\$)[\w$]*)', bygroups(Punctuation,
                                                      Name.Attribute)),
             (r'([^\W\d]|\$)[\w$]*', Name),
@@ -645,6 +649,8 @@ class GroovyLexer(RegexLexer):
             (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single, ('#pop', 'after-operand')),
             (r"'\\.'|'[^\\]'|'\\u[0-9a-fA-F]{4}'", String.Char,
              ('#pop', 'after-operand')),
+            (r'(\.)([a-zA-Z_]\w*)(?=[ \t]*\()',
+             bygroups(Operator, Name.Function.Call), ('#pop', 'after-operand')),
             (r'(\.)([a-zA-Z_]\w*)', bygroups(Operator, Name.Attribute),
              ('#pop', 'after-operand')),
             (r'[a-zA-Z_]\w*:', Name.Label, ('#pop', 'base')),
@@ -1203,6 +1209,10 @@ class KotlinLexer(RegexLexer):
             # Imports
             (r'(package|import)(\s+)(\S+)', bygroups(Keyword, Whitespace, Name.Namespace)),
             # Dot access
+            (r'(\?\.)((?:[^\W\d]|\$)[\w$]*)(?=[ \t]*\()',
+             bygroups(Operator, Name.Function.Call)),
+            (r'(\.)((?:[^\W\d]|\$)[\w$]*)(?=[ \t]*\()',
+             bygroups(Punctuation, Name.Function.Call)),
             (r'(\?\.)((?:[^\W\d]|\$)[\w$]*)', bygroups(Operator, Name.Attribute)),
             (r'(\.)((?:[^\W\d]|\$)[\w$]*)', bygroups(Punctuation, Name.Attribute)),
             # Annotations

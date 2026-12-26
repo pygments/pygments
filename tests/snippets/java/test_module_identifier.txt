@@ -10,11 +10,11 @@ return module;
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'getClass'    Name
+'getClass'    Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '.'           Punctuation
-'getModule'   Name.Attribute
+'getModule'   Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -22,7 +22,7 @@ return module;
 
 'module'      Name
 '.'           Punctuation
-'addOpens'    Name.Attribute
+'addOpens'    Name.Function.Call
 '('           Punctuation
 'pkg'         Name
 ','           Punctuation

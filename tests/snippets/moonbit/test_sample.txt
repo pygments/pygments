@@ -248,7 +248,7 @@ fn main {
 'MoonBit'     Literal.String
 '"'           Literal.String
 '\n  '        Text.Whitespace
-'println'     Name
+'println'     Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'hello, '     Literal.String

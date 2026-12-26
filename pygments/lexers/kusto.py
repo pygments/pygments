@@ -8,7 +8,7 @@
     :license: BSD, see LICENSE for details.
 """
 
-from pygments.lexer import RegexLexer, words
+from pygments.lexer import RegexLexer, bygroups, words
 from pygments.token import (Comment, Keyword, Name, Number, Punctuation,
                             String, Whitespace)
 
@@ -64,10 +64,13 @@ class KustoLexer(RegexLexer):
             (r"!?in~", Keyword),
             (words(KUSTO_KEYWORDS, suffix=r"\b"), Keyword),
             (r"//.*", Comment),
+            (r"\b(kind)([ \t]*)(=)([ \t]*)([^\W\d]\w*)",
+             bygroups(Name, Whitespace, Punctuation, Whitespace, Name)),
             # Numbers can take the form 1, .1, 1., 1.1, 1.1111, etc.
             (r"\d+[.]\d*|[.]\d+", Number.Float),
             (words(KUSTO_PUNCTUATION), Punctuation),
             # The two sides of a join are named $left and $right.
+            (r"\$?[^\W\d]\w*(?=[ \t]*\()", Name.Function.Call),
             (r"\$?[^\W\d]\w*", Name),
             (r"\d+", Number.Integer),
             (r"'", String, "single_string"),

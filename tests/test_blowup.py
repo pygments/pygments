@@ -165,3 +165,20 @@ def test_running_time(name):
 def test_flex_running_time(make):
     lexer = find_lexer_class('Flex')()
     assert (slow := _slowness(lexer, make)) is None, slow
+
+
+@pytest.mark.parametrize(('name', 'make'), [
+    ('Magik', lambda n: '_method ' + 'a' * n + '!'),
+    ('MoonBit', lambda n: 'impl[X] Trait for T with ' + 'a' * n + '!'),
+    ('Kusto', lambda n: 'print ' + 'a' * n + ' ' * n + '!'),
+    ('Hare', lambda n: 'fn ' + 'a' * n + ' ' * n + '!'),
+    ('Java', lambda n: 'x.' + 'a' * n + ' ' * n + '!'),
+    ('Groovy', lambda n: 'x.' + 'a' * n + ' ' * n + '!'),
+    ('Kotlin', lambda n: 'x.' + 'a' * n + ' ' * n + '!'),
+    ('JavaScript', lambda n: 'x.' + 'a' * n + ' ' * n + '!'),
+    ('Dart', lambda n: 'x.' + 'a' * n + ' ' * n + '!'),
+    ('VB.net', lambda n: 'F(' + 'a' * n + ' ' * n + '!'),
+])
+def test_call_detection_running_time(name, make):
+    lexer = find_lexer_class(name)()
+    assert (slow := _slowness(lexer, make)) is None, f'{name}: {slow}'

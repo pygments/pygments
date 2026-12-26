@@ -1,0 +1,260 @@
+---input---
+fn Point::new(x : Int) -> Point { Point::{ x, y: 0 } }
+fn[X] identity(x : X) -> X { x }
+trait Printable { output(Self) -> Unit; fn show(Self) { println("item") } }
+impl Show for Point with output(self, logger) { println(self) }
+impl[X] Show for Box[X] with output(self, logger) { println(self) }
+  pub impl[X] Show for Box[X] with display(self) { println(self) }
+fn area(s : Shape) -> Double { println(s); 0.0 }
+fn main { let p = Point::new(1); area(p) }
+
+---tokens---
+'fn'          Keyword.Declaration
+' '           Text.Whitespace
+'Point'       Name.Class.Ref
+'::'          Punctuation
+'new'         Name.Function
+'('           Punctuation
+'x'           Name
+' '           Text.Whitespace
+':'           Punctuation
+' '           Text.Whitespace
+'Int'         Keyword.Type
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'Point'       Name.Class.Ref
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'Point'       Name.Class.Ref
+':'           Punctuation
+':'           Punctuation
+'{'           Punctuation
+' '           Text.Whitespace
+'x'           Name
+','           Punctuation
+' '           Text.Whitespace
+'y'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+' '           Text.Whitespace
+'}'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'fn'          Keyword.Declaration
+'['           Punctuation
+'X'           Name.Class.Ref
+']'           Punctuation
+' '           Text.Whitespace
+'identity'    Name.Function
+'('           Punctuation
+'x'           Name
+' '           Text.Whitespace
+':'           Punctuation
+' '           Text.Whitespace
+'X'           Name.Class.Ref
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'X'           Name.Class.Ref
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'trait'       Keyword.Declaration
+' '           Text.Whitespace
+'Printable'   Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'output'      Name.Function
+'('           Punctuation
+'Self'        Name.Builtin.Pseudo
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'Unit'        Keyword.Type
+';'           Punctuation
+' '           Text.Whitespace
+'fn'          Keyword.Declaration
+' '           Text.Whitespace
+'show'        Name.Function
+'('           Punctuation
+'Self'        Name.Builtin.Pseudo
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'println'     Name.Function.Call
+'('           Punctuation
+'"'           Literal.String
+'item'        Literal.String
+'"'           Literal.String
+')'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'impl'        Keyword
+' '           Text.Whitespace
+'Show'        Name.Class.Ref
+' '           Text.Whitespace
+'for'         Keyword
+' '           Text.Whitespace
+'Point'       Name.Class.Ref
+' '           Text.Whitespace
+'with'        Keyword
+' '           Text.Whitespace
+'output'      Name.Function
+'('           Punctuation
+'self'        Name.Builtin.Pseudo
+','           Punctuation
+' '           Text.Whitespace
+'logger'      Name
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'println'     Name.Function.Call
+'('           Punctuation
+'self'        Name.Builtin.Pseudo
+')'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'impl'        Keyword
+'['           Punctuation
+'X'           Name.Class.Ref
+']'           Punctuation
+' '           Text.Whitespace
+'Show'        Keyword.Type
+' '           Text.Whitespace
+'for'         Keyword
+' '           Text.Whitespace
+'Box'         Name.Class.Ref
+'['           Punctuation
+'X'           Name.Class.Ref
+']'           Punctuation
+' '           Text.Whitespace
+'with'        Keyword
+' '           Text.Whitespace
+'output'      Name.Function
+'('           Punctuation
+'self'        Name.Builtin.Pseudo
+','           Punctuation
+' '           Text.Whitespace
+'logger'      Name
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'println'     Name.Function.Call
+'('           Punctuation
+'self'        Name.Builtin.Pseudo
+')'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n  '        Text.Whitespace
+'pub'         Keyword
+' '           Text.Whitespace
+'impl'        Keyword
+'['           Punctuation
+'X'           Name.Class.Ref
+']'           Punctuation
+' '           Text.Whitespace
+'Show'        Keyword.Type
+' '           Text.Whitespace
+'for'         Keyword
+' '           Text.Whitespace
+'Box'         Name.Class.Ref
+'['           Punctuation
+'X'           Name.Class.Ref
+']'           Punctuation
+' '           Text.Whitespace
+'with'        Keyword
+' '           Text.Whitespace
+'display'     Name.Function
+'('           Punctuation
+'self'        Name.Builtin.Pseudo
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'println'     Name.Function.Call
+'('           Punctuation
+'self'        Name.Builtin.Pseudo
+')'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'fn'          Keyword.Declaration
+' '           Text.Whitespace
+'area'        Name.Function
+'('           Punctuation
+'s'           Name
+' '           Text.Whitespace
+':'           Punctuation
+' '           Text.Whitespace
+'Shape'       Name.Class.Ref
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'Double'      Keyword.Type
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'println'     Name.Function.Call
+'('           Punctuation
+'s'           Name
+')'           Punctuation
+';'           Punctuation
+' '           Text.Whitespace
+'0.0'         Literal.Number.Float
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'fn'          Keyword.Declaration
+' '           Text.Whitespace
+'main'        Name.Function
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'p'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'Point'       Name.Class.Ref
+':'           Punctuation
+':'           Punctuation
+'new'         Name.Function.Call
+'('           Punctuation
+'1'           Literal.Number.Integer
+')'           Punctuation
+';'           Punctuation
+' '           Text.Whitespace
+'area'        Name.Function.Call
+'('           Punctuation
+'p'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace

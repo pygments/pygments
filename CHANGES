@@ -134,6 +134,9 @@ Version 2.22.0
 
 - Fixed and updated lexers:
 
+  * Dart, Groovy, Hare, Java, JavaScript, Kotlin, Kusto, Magik, MoonBit and
+    VB.NET: Mark more function calls with ``Name.Function.Call``. Magik also
+    marks ``_self``, ``_super`` and ``_clone`` as pseudo built-ins.
   * ABAP: End a field symbol at its own ``>``, so that ``<node>->get_name( )``
     is a field symbol, the operator ``->`` and a method call, and lex ``->``
     and ``=>`` as one operator each (#3587)
