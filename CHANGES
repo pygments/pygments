@@ -317,6 +317,8 @@ Version 2.22.0
   * HTTP: Look up the lexer of the body by the content type regardless of its
     case, such as ``Application/JSON``, as media types are case-insensitive
     (#3585)
+  * HTTP: Lex a text that starts with headers, without a request or response
+    line, as headers and a body (#938, #3512)
   * IDL: Highlight comments that follow code (#1173, #3388)
   * INI: End a quoted value at the quote that started it, so that
     ``a = "It's"`` and ``a = 'Say "yes"'`` are one string (#3504)

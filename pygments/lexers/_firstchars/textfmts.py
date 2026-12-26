@@ -6,7 +6,6 @@ DATA = {
     '10bd9232b98fe5cd': '@@',
     '13219ec192a7646e': 'CDFFST',
     '13adfae3a080b8d0': None,
-    '153b9c5b6be0d5e1': '--AZ__az',
     '21a0b61ab092221e': '\x0c\x0c',
     '27a07dc553eaf7f7': None,
     '2fac028d65ccae17': '##',

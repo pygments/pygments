@@ -184,9 +184,8 @@ class HttpLexer(RegexLexer):
              bygroups(Keyword.Reserved, Operator, Number, Text, Number, Text,
                       Name.Exception, Text),
              'headers'),
-            # a word that is not a method: take all of it at once, since the
-            # request line rule scans the whole word each time it fails
-            (r'[-_a-zA-Z]+', Error),
+            # headers without a start line
+            default('headers'),
         ],
         'headers': [
             (r'([^\s:]+)( *)(:)( *)([^\r\n]*)(\r?\n|\Z)', header_callback),
