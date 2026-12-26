@@ -1,0 +1,53 @@
+---input---
+let a = #"raw "quoted" \n \#(x)"#
+let b = ##"has "# inside"##
+let c = #"""
+    multi "line" \#t
+    """#
+
+---tokens---
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'a'           Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'#"'          Literal.String
+'raw '        Literal.String
+'"'           Literal.String
+'quoted'      Literal.String
+'"'           Literal.String
+' '           Literal.String
+'\\'          Literal.String
+'n '          Literal.String
+'\\#('        Literal.String.Interpol
+'x'           Name
+')'           Literal.String.Interpol
+'"#'          Literal.String
+'\n'          Text
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'b'           Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'##"has "# inside"##' Literal.String
+'\n'          Text
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'c'           Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'#"""'        Literal.String
+'\n    multi ' Literal.String
+'"'           Literal.String
+'line'        Literal.String
+'"'           Literal.String
+' '           Literal.String
+'\\#t'        Literal.String.Escape
+'\n    '      Literal.String
+'"""#'        Literal.String
+'\n'          Text

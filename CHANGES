@@ -526,6 +526,9 @@ Version 2.22.0
   * Swift: Lex a keyword that is used as an argument label, such as ``for`` in
     ``devices(for: .audio)`` and ``in`` in ``func move(in x: Int)``, as a name
     and not as a keyword (#1079, #3399)
+  * Swift: Lex raw strings with extended delimiters, such as ``#"a "b" c"#``
+    and ``##"""..."""##``, as strings, with interpolation and escapes for the
+    delimiter ``#`` (#3734)
   * SystemVerilog: Fix lexing of DPI imports such as ``import "DPI-C"`` (#2765)
   * Tcl: Allow any character except ``}`` in ``${name}`` variables (#965,
     #3398)
