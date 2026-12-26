@@ -412,6 +412,9 @@ Version 2.22.0
   * Rust: Recognize a character literal after ``:`` or ``->``
     (``Punct { char: '\'' }``) (#3273)
   * Rust: Support non-ASCII identifiers, lifetimes and labels (#3278)
+  * SAS: Highlight ``data``, ``run``, ``quit`` and ``proc`` at the start of the
+    text and right after a ``;``, and not when they are part of a name such as
+    ``metadata`` (#2680, #3439)
   * Sass: Lex a variable declaration whose name contains a hyphen, such as
     ``$my-var: 1``, as a declaration
   * Sass, SCSS: Lex interpolation (``#{...}``) after a selector part or in a
