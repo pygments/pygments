@@ -340,6 +340,8 @@ Version 2.22.0
     (#3710)
   * Makefile: Highlight the GNU make ``sinclude`` directive, which is another
     spelling of ``-include`` (#3716)
+  * Mako: Add ``*.mako`` as a file name pattern, as in ``index.mako`` and
+    Alembic's ``script.py.mako``, next to ``*.mao`` (#1047, #3400)
   * Mason, Myghty: End ``<%args>``, ``<%def .foo>`` and other blocks at their
     closing tags, and fix cubic running time on many blocks (#3616)
   * Nit: Lex strings with lexer states: the expressions in a long string are
