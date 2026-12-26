@@ -424,6 +424,9 @@ Version 2.22.0
     property name as interpolation, not as an ID selector (#957, #3630)
   * Sass, SCSS: Lex a decimal number such as ``1.5rem`` as one float and not
     as an integer followed by a float (#3718)
+  * scdoc: Guess scdoc only for a text that starts with the mandatory header of
+    a document, and not for any text that has a ``_`` or a ``*`` in it, such as
+    a short Python snippet (#2855, #3409)
   * SCSS: Lex a declaration such as ``color: #000000`` as a property and
     its value, not as a selector, so a hex color is no longer an ID selector
     (#1028, #3671)
