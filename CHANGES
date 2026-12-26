@@ -270,6 +270,8 @@ Version 2.22.0
     before it
   * Hare: Lex decimal floats with the ``f32`` or ``f64`` suffix, such as
     ``1.5f32`` and ``3.5e-2f64``, as one number (#3582)
+  * Hare: Lex binary integer literals such as ``0b1010u8`` as one number, and
+    not as ``0`` and a name (#3376, #3401)
   * Haskell: Highlight all the names of a type signature that is shared by
     several functions, as in ``head, last :: [a] -> a``, as functions, and not
     only the first one (#2506, #3394)
