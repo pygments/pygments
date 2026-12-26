@@ -380,6 +380,9 @@ Version 2.22.0
     the next line (#3706)
   * PostScript: Lex immediately evaluated names such as ``//name`` as one token
     (#1487, #3264)
+  * PowerShell: Lex the membership operators ``-in``, ``-notin`` and their
+    case-sensitive and case-insensitive forms (``-cin``, ``-iin``, ...) as
+    operators (#3487)
   * Prolog: Lex the dot after an integer as the end of the clause and not as
     part of the number, and lex escaped quotes in quoted atoms, escapes in
     character codes such as ``0'\n``, backquoted strings and digit groups;
