@@ -125,7 +125,8 @@ Version 2.22.0
 - Updated filters:
 
   * whitespace: The new option ``trailing`` shows only the spaces and tabs at
-    the end of a line, as in ``-F whitespace:spaces=True,trailing=True`` (#3493)
+    the end of a line, as in ``-F whitespace:spaces=True,trailing=True``
+    (#3493)
 
 - Styles: The new methods ``token_style()``, ``iter_styles()`` and
   ``global_colors()`` return the style of a token, of all tokens and the colors
@@ -484,9 +485,8 @@ Version 2.22.0
     ``1.5ri``, and accept uppercase prefixes and ``0o`` and ``0d``
   * Ruby: Do not lex ``#{...}`` in single-quoted strings as interpolation, and
     only ``\\`` and ``\'`` as escape sequences
-  * Ruby console: Recognize the prompts of RVM, such as
-    ``ruby-1.9.2-p180 :001 > `` and ``3.3.0 :001 > ``, and its continuation
-    prompts (#448, #3511)
+  * Ruby console: Recognize the prompts of RVM, which start with the version,
+    such as ``3.3.0 :001 >``, and its continuation prompts (#448, #3511)
   * Rust: Highlight C string literals (``c"..."``) and raw C strings
     (``cr#"..."#``) (#3447)
   * Rust: Recognize a character literal after ``:`` or ``->``
