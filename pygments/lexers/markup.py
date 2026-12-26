@@ -667,7 +667,9 @@ class OrgLexer(RegexLexer):
     version_added = '2.18'
 
     def _inline(start, end):
-        return rf'(?<!\w){start}(.|\n(?!\n))+?{end}(?!\w)'
+        # the length is bounded, as a start without its end is not scanned
+        # to the end of the paragraph from each of many starts
+        return rf'(?<!\w){start}(.|\n(?!\n)){{1,1000}}?{end}(?!\w)'
 
     tokens = {
         'root': [
@@ -752,7 +754,7 @@ class OrgLexer(RegexLexer):
             # Dates
             (r'<[^<>\n]+>', Literal.Date),
             # Macros
-            (r'\{\{\{.+?\}\}\}', Comment.Preproc),
+            (r'\{\{\{.+?(?:\}\}\}|$)', Comment.Preproc),
             # Footnotes
             (r'(?<!\[)\[fn:.+?\]', Name.Tag),
             # Links
@@ -929,7 +931,7 @@ class TiddlyWiki5Lexer(RegexLexer):
             (r'(\[{2})([^\]\|]{1,256})(\|)([^\]\|]{1,256})(\]{2})',
             bygroups(Text, Name.Tag, Text, Name.Attribute, Text)),
             # Transclusion
-            (r'(\{{2})([^}]+)(\}{2})', bygroups(Text, Name.Tag, Text)),
+            (r'(\{{2})([^{}]+)(\}{2})', bygroups(Text, Name.Tag, Text)),
             # URLs
             (r'(\b.?.?tps?://[^\s"]+)', bygroups(Name.Attribute)),
 
@@ -1488,7 +1490,7 @@ class WikitextLexer(RegexLexer):
                 r"""(?x)
                 (\{{3})
                     ([^|]*?)
-                    (?=\}{3}|\|)
+                    (?=\}{3}|\||\Z)
                 """,
                 bygroups(Punctuation, Name.Variable),
                 'parameter-inner',

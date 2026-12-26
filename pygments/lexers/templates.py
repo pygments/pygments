@@ -366,7 +366,7 @@ class DjangoLexer(RegexLexer):
             (r'[^{]+', Other),
             (r'\{\{', Comment.Preproc, 'var'),
             # jinja/django comments
-            (r'\{#.*?#\}', Comment),
+            (r'\{#.*?(?:#\}|\Z)', Comment),
             # django comments
             (r'(\{%)(-?\s*)(comment)(\s*-?)(%\})(.*?)'
              r'(\{%)(-?\s*)(endcomment)(\s*-?)(%\})',
@@ -1892,7 +1892,7 @@ class HandlebarsLexer(RegexLexer):
             (r'(~?)(\}\})', bygroups(Number, Comment.Preproc), '#pop'),
 
             # {{opt=something}}
-            (r'([^\s}]+)(=)', bygroups(Name.Attribute, Operator)),
+            (r'(?<![^\s}])([^\s}]+)(=)', bygroups(Name.Attribute, Operator)),
 
             # Partials {{> ...}}
             (r'(>)(\s*)(@partial-block)', bygroups(Keyword, Text, Keyword)),
@@ -2202,7 +2202,7 @@ class TwigLexer(RegexLexer):
             (r'[^{]+', Other),
             (r'\{\{', Comment.Preproc, 'var'),
             # twig comments
-            (r'\{#.*?#\}', Comment),
+            (r'\{#.*?(?:#\}|\Z)', Comment),
             # raw twig blocks
             (r'(\{%)(-?\s*)(raw)(\s*-?)(%\})(.*?)'
              r'(\{%)(-?\s*)(endraw)(\s*-?)(%\})',

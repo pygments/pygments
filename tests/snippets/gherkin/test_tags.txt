@@ -1,0 +1,48 @@
+---input---
+Feature: Tagged
+  a@b
+  @first @second
+  # note
+  Scenario: S
+    @third
+    Given "@x"
+
+---tokens---
+'Feature'     Keyword
+':'           Keyword
+' Tagged'     Generic.Heading
+'\n'          Text
+
+' '           Text
+' '           Text
+'a'           Text
+'@'           Text
+'b'           Text
+'\n'          Text
+
+'  '          Text
+'@first'      Name.Tag
+' '           Text
+'@second'     Name.Tag
+'\n'          Text
+
+'  # note'    Comment
+'\n'          Text
+
+'  '          Text
+'Scenario'    Keyword
+':'           Keyword
+' S'          Generic.Subheading
+'\n'          Text
+
+'    '        Text
+'@third'      Name.Tag
+'\n'          Text
+
+'    '        Text
+'Given '      Keyword
+'"'           Literal.String
+'@'           Literal.String
+'x'           Literal.String
+'"'           Literal.String
+'\n'          Text

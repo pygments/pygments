@@ -8,7 +8,7 @@
     :license: BSD, see LICENSE for details.
 """
 
-from pygments.lexer import RegexLexer, include, bygroups
+from pygments.lexer import RegexLexer, include, bygroups, default
 from pygments.token import Comment, Keyword, Name, String, Number, Generic, Text
 
 __all__ = ['GherkinLexer', 'TAPLexer']
@@ -40,18 +40,29 @@ class GherkinLexer(RegexLexer):
         'comments': [
             (r'^[ \t]*#.*$', Comment),
         ],
+        # Tags are on a line of their own, so that an ``@`` in the text of a
+        # description is no tag.
+        'tags': [
+            (r'^([ \t]*)(@[^@\r\n\t ]+)', bygroups(Text, Name.Tag), 'tag_line'),
+        ],
+        'tag_line': [
+            (r'([ \t]+)(@[^@\r\n\t ]+)', bygroups(Text, Name.Tag)),
+            default('#pop'),
+        ],
         'feature_elements': [
             (step_keywords, bygroups(Text, Keyword), "step_content_stack"),
             # A `Rule` groups scenarios, so scenario and examples keywords
             # may nest inside a scenario section.
             include('scenario_sections_on_stack'),
             include('comments'),
+            include('tags'),
             (r"\s|.", Text),
         ],
         'feature_elements_on_stack': [
             (step_keywords, bygroups(Text, Keyword), "#pop:2"),
             include('scenario_sections_on_stack'),
             include('comments'),
+            include('tags'),
             (r"\s|.", Text),
         ],
         'examples_table': [
@@ -61,7 +72,7 @@ class GherkinLexer(RegexLexer):
             (r"\s|.", Text),
         ],
         'examples_table_header': [
-            (blank_run_start + '(' + blank + r'+)(\|)(\s*$)',
+            (blank_run_start + '(' + blank + r'*)(\|)(\s*$)',
              bygroups(Text, Keyword, Text), "#pop:2"),
             include('comments'),
             (blank_run_start + '(' + blank + r'*)(\|)',
@@ -84,6 +95,7 @@ class GherkinLexer(RegexLexer):
         'narrative': [
             include('scenario_sections_on_stack'),
             include('comments'),
+            include('tags'),
             (r"\s|.", Text),
         ],
         'table_vars': [
@@ -116,7 +128,7 @@ class GherkinLexer(RegexLexer):
             (r'\s|.', Text),
         ],
         'table_content': [
-            (blank_run_start + '(' + blank + r'+)(\|)(\s*$)',
+            (blank_run_start + '(' + blank + r'*)(\|)(\s*$)',
              bygroups(Text, Keyword, Text), "#pop"),
             include('comments'),
             (r"\\\|", String),
@@ -137,8 +149,7 @@ class GherkinLexer(RegexLexer):
             (r'"', String, "double_string"),
             include('table_vars'),
             include('numbers'),
-            (blank_run_start + '(' + blank + r'*)(@[^@\r\n\t ]+)',
-             bygroups(Text, Name.Tag)),
+            include('tags'),
             (step_keywords, bygroups(Text, Keyword),
              'step_content_root'),
             (feature_keywords, bygroups(Text, Keyword, Keyword, Generic.Heading),

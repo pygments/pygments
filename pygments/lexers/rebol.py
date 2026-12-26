@@ -143,7 +143,8 @@ class RebolLexer(RegexLexer):
             (r'[\[\]()]', Generic.Strong),
             (r'[a-z][^(^{"\s:)\[\]]*://[^(^{"\s)]*', Name.Decorator),  # url
             (r'mailto:[^(^{"@\s)]+@[^(^{"@\s)]+', Name.Decorator),  # url
-            (r'[^(^{"@\s)\[\]]+@[^(^{"@\s)]+', Name.Decorator),     # email
+            (r'(?<![^(^{"@\s)\[\]])[^(^{"@\s)\[\]]+@[^(^{"@\s)]+',
+             Name.Decorator),     # email
             (r'comment\s"', Comment, 'commentString1'),
             (r'comment\s\{', Comment, 'commentString2'),
             (r'comment\s\[', Comment, 'commentBlock'),
@@ -335,7 +336,8 @@ class RedLexer(RegexLexer):
             (r'[\[\]()]', Generic.Strong),
             (r'[a-z][^(^{"\s:)\[\]]*://[^(^{"\s)]*', Name.Decorator),  # url
             (r'mailto:[^(^{"@\s)]+@[^(^{"@\s)]+', Name.Decorator),  # url
-            (r'[^(^{"@\s)\[\]]+@[^(^{"@\s)]+', Name.Decorator),     # email
+            (r'(?<![^(^{"@\s)\[\]])[^(^{"@\s)\[\]]+@[^(^{"@\s)]+',
+             Name.Decorator),     # email
             (r'comment\s"', Comment, 'commentString1'),
             (r'comment\s\{', Comment, 'commentString2'),
             (r'comment\s\[', Comment, 'commentBlock'),

@@ -1,0 +1,46 @@
+---input---
+allow 192.0.0.1;
+deny 10.0.0.0/8;
+listen 127.0.0.1:8080;
+client_max_body_size 10m;
+worker_processes 4;
+root /var/www2;
+
+---tokens---
+'allow'       Keyword
+' '           Text.Whitespace
+'192.0.0.1'   Literal.String
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'deny'        Keyword
+' '           Text.Whitespace
+'10.0.0.0/8'  Literal.String
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'listen'      Keyword
+' '           Text.Whitespace
+'127.0.0.1'   Name
+':'           Punctuation
+'8080'        Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'client_max_body_size' Keyword
+' '           Text.Whitespace
+'10m'         Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'worker_processes' Keyword
+' '           Text.Whitespace
+'4'           Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'root'        Keyword
+' '           Text.Whitespace
+'/var/www2'   Literal.String
+';'           Punctuation
+'\n'          Text.Whitespace

@@ -12,7 +12,7 @@ from pygments.lexers import get_lexer_for_filename, guess_lexer_for_filename
 from pygments.lexers.sql import name_between_bracket_re, \
     name_between_backtick_re, tsql_go_re, tsql_declare_re, \
     tsql_variable_re, MySqlLexer, PostgresConsoleLexer, PostgresLexer, \
-    SqlLexer, TransactSqlLexer
+    SqlLexer, SqliteConsoleLexer, TransactSqlLexer
 from pygments.lexers.templates import SqlJinjaLexer
 
 from pygments.token import Comment, Generic, Name, Number, Punctuation, \
@@ -44,6 +44,16 @@ def _assert_tokens_match(lexer, text, expected_tokens_without_trailing_newline):
         actual_tokens = tuple(actual_tokens[:-1])
     assert expected_tokens_without_trailing_newline == actual_tokens, \
         f'text must yield expected tokens: {text}'
+
+
+def test_sqlite_console_offsets():
+    text = 'SQLite version 3\nsqlite> SELECT\n   ...> 1;\n1\nsqlite> SELECT 2;\n'
+    offset = 0
+    for index, _, value in SqliteConsoleLexer().get_tokens_unprocessed(text):
+        assert index == offset
+        assert text[index:index + len(value)] == value
+        offset += len(value)
+    assert offset == len(text)
 
 
 def test_can_lex_float(lexer):

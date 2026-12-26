@@ -82,7 +82,12 @@ class CSharpLexer(RegexLexer):
                  r'(\s*)(\()',                               # signature start
                  bygroups(Whitespace, using(this), Name.Function, Whitespace,
                           Punctuation)),
-                (r'^([^\S\n]*)(\[.*?\])', bygroups(Whitespace, Name.Attribute)),
+                # string arguments can contain ']'; a `@` is one of the plain
+                # characters unless a verbatim string starts with it; an
+                # attribute without a closing `]` ends after a bounded length
+                (r'^([^\S\n]*)(\[(?:@"(?:""|[^"])*"|"(?:\\.|[^"\\\n])*"|'
+                 r'@(?!")|[^\]"@]){0,500}\])',
+                 bygroups(Whitespace, Name.Attribute)),
                 (r'[^\S\n]+', Whitespace),
                 (r'(\\)(\n)', bygroups(Text, Whitespace)),  # line continuation
                 (r'//.*?\n', Comment.Single),
@@ -135,10 +140,10 @@ class CSharpLexer(RegexLexer):
                     'notnull', 'nuint', 'or', 'scoped', 'unmanaged', 'when',
                     'with'
                 ), suffix=r'\b'), Keyword),
-                # version 1: assumes that 'file' is the only contextual keyword
-                # that is a class modifier
-                (r'(file)(\s+)(record|class|abstract|enum|new|sealed|static)\b',
-                   bygroups(Keyword, Whitespace, Keyword)),
+                # Leave the type keyword for its own rule to handle the name.
+                (r'file(?=\s+(?:record|class|struct|interface|enum|delegate|'
+                 r'abstract|new|partial|readonly|ref|sealed|static|unsafe)\b)',
+                 Keyword),
                 (r'(global)(::)', bygroups(Keyword, Punctuation)),
                 (r'(bool|byte|char|decimal|double|dynamic|float|int|long|object|'
                  r'sbyte|short|string|uint|ulong|ushort|var)\b\??', Keyword.Type),

@@ -657,15 +657,16 @@ class RegexLexerMeta(LexerMeta):
 
     def __call__(cls, *args, **kwds):
         """Instantiate cls after preprocessing its token definitions."""
-        if '_tokens' not in cls.__dict__:
+        variants = getattr(cls, 'token_variants', None)
+        # a lexer with variants has no table of its own, but the variants
+        # that were processed so far are kept in ``_all_tokens``
+        done = '_all_tokens' if variants else '_tokens'
+        if done not in cls.__dict__:
             with _tokendefs_lock:
-                if '_tokens' not in cls.__dict__:
+                if done not in cls.__dict__:
                     cls._all_tokens = {}
                     cls._tmpname = 0
-                    if hasattr(cls, 'token_variants') and cls.token_variants:
-                        # don't process yet
-                        pass
-                    else:
+                    if not variants:
                         cls._tokens = cls.process_tokendef(
                             '', cls.get_tokendefs())
 

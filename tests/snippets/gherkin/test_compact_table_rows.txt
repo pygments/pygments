@@ -1,0 +1,61 @@
+---input---
+Scenario Outline: S
+  Given <v>
+    |a|b|
+  Examples:
+    |v|
+    |1|
+
+Scenario: T
+  Then go
+
+---tokens---
+'Scenario Outline' Keyword
+':'           Keyword
+' S'          Generic.Subheading
+'\n'          Text
+
+'  '          Text
+'Given '      Keyword
+'<v>'         Name.Variable
+''            Keyword
+'\n'          Text
+
+'    '        Text
+'|'           Keyword
+'a'           Literal.String
+'|'           Keyword
+'b'           Literal.String
+'|'           Keyword
+'\n'          Text
+
+'  '          Text
+'Examples'    Keyword
+':'           Keyword
+'\n'          Text
+
+'    '        Text
+'|'           Keyword
+'v'           Name.Variable
+'|'           Keyword
+'\n'          Text
+
+'    '        Text
+'|'           Keyword
+'1'           Literal.String
+'|'           Keyword
+'\n'          Text
+
+'\n'          Text
+
+'Scenario'    Keyword
+':'           Keyword
+' T'          Generic.Subheading
+'\n'          Text
+
+'  '          Text
+'Then '       Keyword
+'g'           Text
+'o'           Text
+''            Keyword
+'\n'          Text

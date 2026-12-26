@@ -120,3 +120,9 @@ def test_concurrent_first_instantiation():
         main_done.set()
         other.join()
     assert results == [expected]
+
+
+def test_instances_of_a_variant_lexer_share_the_token_tables():
+    from pygments.lexers import CSharpLexer
+    assert CSharpLexer()._tokens is CSharpLexer()._tokens
+    assert CSharpLexer(unicodelevel='none')._tokens is not CSharpLexer()._tokens

@@ -221,6 +221,8 @@ Version 2.22.0
     ``1.0f16`` and ``1.5bf16`` (#3751)
   * C, C++: Continue a comment or a preprocessor line at a backslash that is
     followed by blanks and a newline, as compilers do (#2258, #3130)
+  * C, C++: Recognize hexadecimal floats without digits after the point, such
+    as ``0x1.p3`` (#3368)
   * C++: Highlight the first method after an access specifier such as
     ``public:`` as a function; it was a plain name (#791, #3632)
   * C++: Recognize the method after a constructor with a body, and the
@@ -235,6 +237,11 @@ Version 2.22.0
     the dots as an integer (#3777)
   * C#: Recognize hexadecimal and Unicode escapes in character literals, such
     as ``'\x41'``, ``'\u0041'`` and ``'\U00000041'`` (#3448)
+  * C#: Recognize the ``file`` modifier of a ``struct``, ``interface`` or
+    ``delegate``, and highlight the name of a ``file class`` (#3363)
+  * C#: End an attribute at the ``]`` after its arguments, and not at one
+    inside a string argument, such as ``[Route("api/[controller]")]``
+    (#1993, #3375)
   * Clojure: Recognize all number literals, such as ``0x1F``, ``42N``, ``1.5M``,
     ``1e-3``, ``2r1010``, ``017`` and ``+5`` (#3758)
   * CMake: Do not end a quoted argument at an escaped quote, such as
@@ -261,6 +268,7 @@ Version 2.22.0
   * CSS: Refresh the list of known properties (#3294)
   * CSS: Support nested parentheses inside functions such as ``calc()``
     (#3267)
+  * CSS, Less: Recognize the ``revert-layer`` keyword value (#3366)
   * CSS, Sass, SCSS, Less: Lex eight-digit hex colors with an alpha channel as
     one token, and only hexadecimal digits after ``#`` as a hex color (#3609)
   * CSS, Sass, SCSS, Less: Recognize backslash escapes in identifiers, such as
@@ -282,6 +290,8 @@ Version 2.22.0
     ``[trusted=yes]`` like other URIs (#2695, #3431)
   * Delphi: Fix a ``EndOfText`` error when the text ends after the name of a
     function (#3794)
+  * Delphi: Highlight compiler directives such as ``{$IFDEF DEBUG}`` and
+    ``(*$R+*)`` as preprocessor comments (#982, #3374)
   * Devicetree: Support macros and comments in byte strings, such as
     ``[FOO_BYTE 0F /* LUT0 */]`` (#3541)
   * Docker: Recognize the ``--platform`` option of ``FROM`` before the base
@@ -306,6 +316,11 @@ Version 2.22.0
     (#3699)
   * F#: Recognize Unicode escapes in character literals, such as ``'\u0041'``
     (#3745)
+  * Fish: Recognize the braces of a brace expansion, such as ``{a,b}``, as
+    operators (#3798)
+  * Fortran: Lex a backslash in a string as an ordinary character, as GNU
+    Fortran does by default, and add the ``backslash_escapes`` option for code
+    compiled with ``-fbackslash`` (#1508, #3370)
   * GAP: Recognize integers, floats such as ``1.5``, ``2e3`` and ``1_000.5``,
     ranges such as ``[1..5]``, and the operators ``->``, ``<>``, ``<=`` and
     ``>=``; lex ``,`` and ``;`` as punctuation (#2896)
@@ -321,6 +336,10 @@ Version 2.22.0
     (#2477, #3382)
   * Gherkin: Lex a column name in the header of an ``Examples`` table as one
     variable, with the blanks around it as whitespace
+  * Gherkin: Recognize tags before the first step of a scenario and in the
+    description of a feature (#704, #3367)
+  * Gherkin: End a table whose rows have no blank before the closing ``|``,
+    such as ``|a|b|`` (#565, #3371)
   * GLSL, HLSL: Recognize an exponent without a decimal point, such as
     ``1e3``, and the suffixes of numbers, such as ``10u``, ``1.5f`` and
     ``2.0lf``, as part of the number; in HLSL, also numbers such as ``.5``
@@ -448,11 +467,18 @@ Version 2.22.0
   * MATLAB, Octave: Recognize hexadecimal and binary numbers such as ``0xFF``
     and ``0b101``, imaginary numbers such as ``2i`` and ``1.5j``, and in
     Octave, double-quoted strings with an escaped quote (#3772)
+  * Meson: Recognize the integer ``0`` and binary integers such as ``0b1010``
+    (#3795)
+  * Nginx: Lex an address or a name that starts with digits, such as
+    ``192.0.0.1`` or ``10.0.0.0/8``, as one token (#1118, #3372)
   * Nim: Support triple-quoted strings after an identifier (``fmt"""..."""``),
     strings and a plain ``}`` in pragmas, and the number suffixes of the
     manual and user-defined ones, such as ``255'u8`` and ``12'big`` (#2875)
   * Nit: Lex strings with lexer states; lex the operators ``&``, ``|``,
     ``^`` and ``~``
+  * NSIS: Recognize all compile-time commands of the manual, such as
+    ``!tempfile``, ``!delfile``, ``!assert``, ``!finalize`` and ``!pragma``
+    (#3796)
   * OCaml: Lex quoted strings (``{|...|}``, ``{id|...|id}``, ``{%ext|...|}``),
     and the escape sequences ``\o101``, ``\u{1F600}`` (#3691)
   * OCaml, ReasonML: Recognize floats without an exponent and hexadecimal
@@ -585,6 +611,9 @@ Version 2.22.0
   * Ruby: Recognize hash keys and keyword arguments such as ``if:`` and
     ``name:``, ``%i[...]`` and ``%I[...]``, ``defined?``, and method names with
     a leading underscore (#3792)
+  * Ruby: Highlight ``#{...}`` and escape sequences in heredocs, special
+    variables such as ``#$1`` and escapes such as ``\u3042`` in strings, and
+    ``\#{`` in a regular expression as no interpolation (#3797)
   * Ruby console: Recognize the prompts of RVM, which start with the version,
     such as ``3.3.0 :001 >``, and its continuation prompts (#448, #3511)
   * Rust: Highlight C string literals (``c"..."``) and raw C strings
@@ -598,6 +627,8 @@ Version 2.22.0
   * Sass, SCSS: Lex interpolation (``#{...}``) after a selector part or in a
     property name as interpolation (#957, #3630)
   * Sass, SCSS: Recognize a decimal number such as ``1.5rem`` (#3718)
+  * Sass, SCSS: Recognize the attribute selector operator ``$=``, as in
+    ``a[href$=".pdf"]`` (#3800)
   * Scala: Recognize numbers with underscores (``1_000``), binary literals
     (``0b1010``) and the ``L`` suffix of hexadecimal ones (#3761)
   * scdoc: Guess scdoc only for a text that starts with the mandatory header of
@@ -619,6 +650,8 @@ Version 2.22.0
     and not at the end of the text (#1108, #3481)
   * SQL: Recognize the MIME type ``application/sql`` (#3603)
   * SQL: Recognize floats such as ``1.5``, ``.5`` and ``1e-3`` (#3775)
+  * SQLite console: Yield the offsets of the tokens of a command from the
+    start of the text (#3649)
   * Stan: Highlight the names of user-defined functions, and lex a number
     without a decimal point or an exponent, such as ``3`` as int (#3469)
   * Swift: Lex the backslash of a key path, such as ``\.name`` or
@@ -802,6 +835,19 @@ Version 2.22.0
     a comma, and ends at the next one
   * Perl: Fix quadratic running time on many ``<<`` here-documents without
     a delimiter line; such a here-document runs to the end of the text
+  * Delphi, Portugol: Fix quadratic running time on many ``{`` or ``(*``
+    without a closing ``}`` or ``*)``; such a comment runs to the end of the
+    text
+  * Django/Jinja, Twig, Lasso, Modula-2, Component Pascal and the lexers that
+    embed them: Fix quadratic running time on many unclosed ``{#``, ``<!--``
+    or ``(*``; such a comment runs to the end of the text
+  * Haml, Scaml, Pug, Slim: Fix quadratic running time on many ``#{`` without
+    a ``}``; such an interpolation runs to the end of the line
+  * Boogie, Silver, YARA, Handlebars, Org Mode, Red, REBOL, tiddler, Wikitext:
+    Fix quadratic running time on many unclosed ``{``, ``{{`` or ``{{{``, on a
+    long word without ``=`` or ``@``, and in Org Mode on many unclosed ``=``,
+    ``*`` and other markup; the text of Org Mode markup without its end is
+    limited to 1000 characters
 
 - Other fixed bugs:
 

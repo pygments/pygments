@@ -909,7 +909,7 @@ class FishShellLexer(RegexLexer):
             (r'#.*\n', Comment),
             (r'\\[\w\W]', String.Escape),
             (r'(\b\w+)(\s*)(=)', bygroups(Name.Variable, Whitespace, Operator)),
-            (r'[\[\]()=]', Operator),
+            (r'[\[\]{}()=]', Operator),
             heredoc_rule('<<-', r'\t*'),
             heredoc_rule('<<'),
         ],

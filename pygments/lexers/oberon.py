@@ -46,7 +46,7 @@ class ComponentPascalLexer(RegexLexer):
             (r'\s+', Text),  # whitespace
         ],
         'comments': [
-            (r'\(\*([^$].*?)\*\)', Comment.Multiline),
+            (r'\(\*([^$].*?)(?:\*\)|\Z)', Comment.Multiline),
             # TODO: nested comments (* (* ... *) ... (* ... *) *) not supported!
         ],
         'punctuation': [
