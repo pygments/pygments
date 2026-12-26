@@ -26,8 +26,9 @@ Version 2.22.0
   The rules that qualify are found by analyzing their regular expressions,
   and the order of the rules, and so the tokens, stay the same.  For the
   built-in lexers, this analysis is done ahead of time, so that their first
-  use is not slower: after a change to the patterns of a lexer, run
-  ``tox -e firstchars`` (#3262, #3240, implemented by jvoisin)
+  use, and that of lexers that inherit from them, is not slower: after a
+  change to the patterns of a lexer, run ``tox -e firstchars`` (#3262, #3240,
+  implemented by jvoisin)
 
 - Add standard token types ``Name.Function.Call``, ``Name.Class.Ref`` and
   ``Name.Namespace.Ref`` for function calls and references to classes and
