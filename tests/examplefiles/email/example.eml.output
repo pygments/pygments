@@ -1005,12 +1005,7 @@
 
 'Content-Disposition:' Name.Tag
 ' '           Text.Whitespace
-'i'           Text
-'n'           Text
-'l'           Text
-'i'           Text
-'n'           Text
-'e'           Text
+'inline'      Name.Label
 '\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
@@ -1039,30 +1034,12 @@
 
 'Content-Disposition:' Name.Tag
 ' '           Text.Whitespace
-'a'           Text
-'t'           Text
-'t'           Text
-'a'           Text
-'c'           Text
-'h'           Text
-'m'           Text
-'e'           Text
-'n'           Text
-'t'           Text
+'attachment'  Name.Label
 ';'           Text
 ' '           Text.Whitespace
-'f'           Text
-'i'           Text
-'l'           Text
-'e'           Text
-'n'           Text
-'a'           Text
-'m'           Text
-'e'           Text
-'='           Text
-'"'           Text
-'broken.pdf'  Name.Entity
-'"'           Text
+'filename'    Name.Attribute
+'='           Operator
+'"broken.pdf"' Literal.String
 '\n'          Text.Whitespace
 
 '\n'          Text.Whitespace

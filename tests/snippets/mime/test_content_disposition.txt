@@ -1,0 +1,99 @@
+---input---
+Content-Type: multipart/form-data; boundary=X
+
+--X
+Content-Disposition: form-data; name="f"; filename="a;b.txt"
+
+plain
+--X
+Content-Disposition: attachment;
+ filename*=UTF-8''a%20b.txt
+Content-Type: application/json
+
+{"a": false}
+--X
+Content-Disposition: inline
+
+last
+--X--
+
+---tokens---
+'Content-Type:' Name.Tag
+' '           Text.Whitespace
+''            Text.Whitespace
+'multipart'   Name.Label
+'/'           Literal.String.Delimiter
+'form-data'   Name.Label
+';'           Text
+' '           Text.Whitespace
+'boundary'    Name.Attribute
+'='           Operator
+'X'           Literal.String
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+''            Text
+'--X\n'       Literal.String.Delimiter
+
+'Content-Disposition:' Name.Tag
+' '           Text.Whitespace
+'form-data'   Name.Label
+';'           Text
+' '           Text.Whitespace
+'name'        Name.Attribute
+'='           Operator
+'"f"'         Literal.String
+';'           Text
+' '           Text.Whitespace
+'filename'    Name.Attribute
+'='           Operator
+'"a;b.txt"'   Literal.String
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'plain\n'     Text
+
+'--X\n'       Literal.String.Delimiter
+
+'Content-Disposition:' Name.Tag
+' '           Text.Whitespace
+'attachment'  Name.Label
+';'           Text
+'\n '         Text.Whitespace
+'filename*'   Name.Attribute
+'='           Operator
+"UTF-8''a%20b.txt" Literal.String
+'\n'          Text.Whitespace
+
+'Content-Type:' Name.Tag
+' '           Text.Whitespace
+''            Text.Whitespace
+'application' Name.Label
+'/'           Literal.String.Delimiter
+'json'        Name.Label
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'{'           Punctuation
+'"a"'         Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'false'       Keyword.Constant
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'--X\n'       Literal.String.Delimiter
+
+'Content-Disposition:' Name.Tag
+' '           Text.Whitespace
+'inline'      Name.Label
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'last\n'      Text
+
+'--X--\n'     Literal.String.Delimiter

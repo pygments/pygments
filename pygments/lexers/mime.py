@@ -10,7 +10,7 @@
 
 import re
 
-from pygments.lexer import RegexLexer, include
+from pygments.lexer import RegexLexer, bygroups, include
 from pygments.lexers import get_lexer_for_mimetype
 from pygments.token import Text, Name, String, Operator, Comment, Other
 from pygments.util import get_int_opt, ClassNotFound
@@ -52,7 +52,13 @@ class MIMELexer(RegexLexer):
     aliases = ["mime"]
     mimetypes = ["multipart/mixed",
                  "multipart/related",
-                 "multipart/alternative"]
+                 "multipart/alternative",
+                 "multipart/parallel",
+                 "multipart/form-data",
+                 "multipart/byteranges",
+                 "multipart/signed",
+                 "multipart/encrypted",
+                 "multipart/report"]
     url = 'https://en.wikipedia.org/wiki/MIME'
     version_added = '2.5'
 
@@ -180,7 +186,8 @@ class MIMELexer(RegexLexer):
         self.content_transfer_encoding = match.group(0).lower()
         yield match.start(0), Name.Constant, match.group(0)
 
-    attention_headers = {"content-type", "content-transfer-encoding"}
+    attention_headers = {"content-type", "content-transfer-encoding",
+                         "content-disposition"}
 
     tokens = {
         "root": [
@@ -205,6 +212,14 @@ class MIMELexer(RegexLexer):
             (r'(;)((?:[ \t]|\n[ \t])*)([\w:-]+)(=)([\s\S]*?)(?=;|\n(?![ \t]))',
              get_content_type_subtokens),
             (r';[ \t]*\n(?![ \t])', Text, '#pop'),
+        ],
+        "content-disposition": [
+            include("header"),
+            (r"^\s*[\w-]+", Name.Label),
+            # a quoted value can contain a semicolon
+            (r'(;)((?:[ \t]|\n[ \t])*)([\w*-]+)(=)("(?:[^"\\\n]|\\.)*"|[^;\n]*)',
+             bygroups(Text, Text.Whitespace, Name.Attribute, Operator, String)),
+            (r"[^;\n]+|;", Text),
         ],
         "content-transfer-encoding": [
             include("header"),

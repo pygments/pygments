@@ -490,6 +490,9 @@ Version 2.22.0
   * MIME: Stop at 50 levels of nested parts by default, as more exceed the
     recursion limit; the option ``MIME-max-level`` sets another limit, and a
     negative one none (#3342)
+  * MIME: Recognize the ``Content-Disposition`` header and the multipart types
+    ``form-data``, ``byteranges``, ``signed``, ``encrypted``, ``report`` and
+    ``parallel``, also in the body of an HTTP message
   * Nginx: Lex an address or a name that starts with digits, such as
     ``192.0.0.1`` or ``10.0.0.0/8``, as one token (#1118, #3372)
   * Nim: Support triple-quoted strings after an identifier (``fmt"""..."""``),
