@@ -121,6 +121,14 @@ class GAPConsoleLexer(Lexer):
         output = False
         error = False
 
+        def highlight_code():
+            # do_insertions() counts from the start of the code block
+            block_start = start - len(curcode) - sum(
+                len(tokens[0][2]) for _, tokens in insertions)
+            for index, token, value in do_insertions(
+                    insertions, gaplexer.get_tokens_unprocessed(curcode)):
+                yield block_start + index, token, value
+
         for line in text.splitlines(keepends=True):
             if line.startswith('gap> ') or line.startswith('brk> '):
                 insertions.append((len(curcode), [(0, Generic.Prompt, line[:5])]))
@@ -131,9 +139,8 @@ class GAPConsoleLexer(Lexer):
                 insertions.append((len(curcode), [(0, Generic.Prompt, line[:2])]))
                 curcode += line[2:]
             else:
-                if curcode:
-                    yield from do_insertions(
-                        insertions, gaplexer.get_tokens_unprocessed(curcode))
+                if insertions:
+                    yield from highlight_code()
                     curcode = ''
                     insertions = []
                 if line.startswith('Error, ') or error:
@@ -144,9 +151,8 @@ class GAPConsoleLexer(Lexer):
                 output = True
             start += len(line)
 
-        if curcode:
-            yield from do_insertions(
-                insertions, gaplexer.get_tokens_unprocessed(curcode))
+        if insertions:
+            yield from highlight_code()
 
     # the following is needed to distinguish Scilab and GAP .tst files
     def analyse_text(text):

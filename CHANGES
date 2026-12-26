@@ -331,6 +331,8 @@ Version 2.22.0
   * Fortran: Lex a backslash in a string as an ordinary character, as GNU
     Fortran does by default, and add the ``backslash_escapes`` option for code
     compiled with ``-fbackslash`` (#1508, #3370)
+  * GAP session: Keep a prompt without code at the end of the text, and give
+    the positions of the tokens in the whole text (#3807)
   * GAP: Recognize integers, floats such as ``1.5``, ``2e3`` and ``1_000.5``,
     ranges such as ``[1..5]``, and the operators ``->``, ``<>``, ``<=`` and
     ``>=``; lex ``,`` and ``;`` as punctuation (#2896)
