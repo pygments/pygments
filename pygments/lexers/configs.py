@@ -1163,7 +1163,7 @@ class AugeasLexer(RegexLexer):
             (r'[()\[\]{}]', Operator),
             (r'"', String.Double, 'string'),
             (r'/', String.Regex, 'regex'),
-            (r'([A-Z]\w*)(\.)(\w+)', bygroups(Name.Namespace, Punctuation, Name.Variable)),
+            (r'\b([A-Z]\w*)(\.)(\w+)', bygroups(Name.Namespace, Punctuation, Name.Variable)),
             (r'.', Name.Variable),
             (r'\s+', Whitespace),
         ],

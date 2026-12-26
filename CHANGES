@@ -848,6 +848,17 @@ Version 2.22.0
     long word without ``=`` or ``@``, and in Org Mode on many unclosed ``=``,
     ``*`` and other markup; the text of Org Mode markup without its end is
     limited to 1000 characters
+  * AMDGPU, Arturo, Augeas, Bdd, CEL, Common Lisp, DTD, Easytrieve, Gherkin,
+    Ioke, Koka, Kotlin, MAQL, Org Mode, Smali, tiddler, VGL, WebGPU Shading
+    Language, Zeek: Fix quadratic running time on many repetitions of one
+    character, such as ``0``, ``_``, ``<``, ``&`` or a capital letter (#3808)
+  * Mako, Markdown, scdoc: Fix quadratic running time on many blank lines
+    (#3808)
+  * Common Lisp: Highlight the form after ``#+nil`` as a comment (#3808)
+  * Kotlin: Lex ``!!in`` as the operator ``!!`` and the keyword ``in`` (#3808)
+  * Markdown: Recognize a link definition whose name starts with markup, such
+    as ``[`name`]: https://example.com``, on every line (#3808)
+  * Org Mode: Recognize radio targets such as ``<<<target>>>`` (#3808)
 
 - Other fixed bugs:
 

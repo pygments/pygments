@@ -638,7 +638,7 @@ class MakoLexer(RegexLexer):
                  (?=</?%) |          # a python block
                                      # call start or end
                  (?=\$\{) |          # a substitution
-                 (?<=\n)(?=\s*%) |
+                 (?<=\n)(?=[^\S\n]*%) |
                                      # - don't consume
                  (\\\n) |            # an escaped newline
                  \Z                  # end of string

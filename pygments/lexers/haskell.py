@@ -726,7 +726,7 @@ class KokaLexer(RegexLexer):
     symbols = r'[$%&*+@!/\\^~=.:\-?|<>]+'
 
     # symbol boundary: an operator keyword should not be followed by any of these
-    sboundary = '(?!' + symbols + ')'
+    sboundary = r'(?![$%&*+@!/\\^~=.:\-?|<>])'
 
     # name boundary: a keyword should not be followed by any of these
     boundary = r'(?![\w/])'
