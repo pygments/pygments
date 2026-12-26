@@ -1,0 +1,23 @@
+---input---
+let a = r##"has "# inside"##;
+let b = r#"no end
+let c = 1;
+
+---tokens---
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'r##"has "# inside"##' Literal.String
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'r#"no end\nlet c = 1;\n' Literal.String

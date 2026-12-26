@@ -571,6 +571,8 @@ Version 2.22.0
     string of ``for /f`` with many ``%%`` or variables (#3696)
   * PowerShell: Fix quadratic running time on many unterminated ``@'``
     here-strings (#3461)
+  * Rust: Fix quadratic running time on many raw strings with ``#`` without a
+    closing delimiter; such a string runs to the end of the text
 
 - Other fixed bugs:
 

@@ -146,7 +146,8 @@ class RustLexer(RegexLexer):
             # String literals (C strings allow both byte and Unicode escapes)
             (r'[bc]"', String, 'bytestring'),
             (r'"', String, 'string'),
-            (r'(?s)[bc]?r(#*)".*?"\1', String),
+            # a raw string without an end runs to the end of the text
+            (r'(?s)[bc]?r(#*)".*?(?:"\1|\Z)', String),
 
             # Lifetime names
             (r"'", Operator, 'lifetime'),
