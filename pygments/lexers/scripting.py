@@ -2120,9 +2120,12 @@ class OORexxLexer(RegexLexer):
             return 1.0
 
         result = 0.0
+        # [ \t] rather than \s: with re.MULTILINE a \s* at a line start
+        # rescans the whole following run of blank lines at every line,
+        # which is quadratic in a file of blank or blank-indented lines.
         if re.search(
-            r"^\s*::\s*(class|method|routine|requires|attribute|constant|"
-            r"options|resource|package)\b",
+            r"^[ \t]*::[ \t]*(class|method|routine|requires|attribute|"
+            r"constant|options|resource|package)\b",
             text,
             re.IGNORECASE | re.MULTILINE,
         ):
