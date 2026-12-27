@@ -1,0 +1,50 @@
+---input---
+val (x, (y, z)) = f ()
+val ('a, 'b) (p, q) = g ()
+
+---tokens---
+'val'         Keyword.Reserved
+' '           Text
+'('           Punctuation
+'x'           Name
+','           Punctuation
+' '           Text
+'('           Punctuation
+'y'           Name
+','           Punctuation
+' '           Text
+'z'           Name
+')'           Punctuation
+')'           Punctuation
+' '           Text
+'='           Punctuation
+' '           Text
+'f'           Name
+' '           Text
+'('           Punctuation
+')'           Punctuation
+'\n'          Text
+
+'val'         Keyword.Reserved
+' '           Text
+'('           Punctuation
+"'a"          Name.Decorator
+','           Punctuation
+' '           Text
+"'b"          Name.Decorator
+')'           Punctuation
+' '           Text
+'('           Punctuation
+'p'           Name
+','           Punctuation
+' '           Text
+'q'           Name
+')'           Punctuation
+' '           Text
+'='           Punctuation
+' '           Text
+'g'           Name
+' '           Text
+'('           Punctuation
+')'           Punctuation
+'\n'          Text
