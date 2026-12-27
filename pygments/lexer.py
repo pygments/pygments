@@ -305,7 +305,7 @@ class DelegatingLexer(Lexer):
 #
 
 
-class include(str):  # pylint: disable=invalid-name
+class include(str):
     """
     Indicates that a state should include rules from another state.
     """
@@ -319,10 +319,10 @@ class _inherit:
     def __repr__(self):
         return 'inherit'
 
-inherit = _inherit()  # pylint: disable=invalid-name
+inherit = _inherit()
 
 
-class combined(tuple):  # pylint: disable=invalid-name
+class combined(tuple):
     """
     Indicates a state combined from multiple states.
     """

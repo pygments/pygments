@@ -875,3 +875,38 @@ contribute a new lexer, but you might find it useful in any case.
          (r'[^*]+', Comment.Multiline),
          (r'\*', Comment.Multiline),
      ]
+
+* Not only exponential, but also quadratic running time is a bug: a lexer
+  should need twice the time for twice the text.  A rule that does not match is
+  tried again at the next position, so a rule that reads far ahead before it
+  fails makes the lexer slow when the text has many places where it starts.
+  The usual case is a construct whose end is missing::
+
+     (r'/\*[\s\S]*?\*/', Comment.Multiline),
+
+  On a text of many ``/*`` and no ``*/``, this rule scans to the end of the
+  text from each ``/*`` and fails each time.  Let the construct end at the end
+  of the text as well, which also keeps the rest of the file from turning into
+  error tokens::
+
+     (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
+
+  A dedicated state, as above, is better yet: it consumes what is there and
+  cannot fail.  A string that cannot span lines should not read past the end
+  of its line, ``"[^"\n]*"``.
+
+* Do not rely on the flags of the lexer for the meaning of a rule.  ``.`` does
+  not match a newline unless the lexer has ``re.DOTALL``, and ``\s`` matches
+  newlines even if it has not.  Write ``[\s\S]`` for any character and
+  ``[^\S\n]`` (or ``[ \t]``) for a blank, so that the rule still means the
+  same if it is copied into another lexer.
+
+* The ``analyse_text()`` method of every lexer is run on the whole input by
+  ``guess_lexer()``, so its patterns must be linear too.  A pattern such as
+  ``^\s*import`` (with ``re.MULTILINE``) is quadratic on a text of many blank
+  lines, as ``\s*`` crosses the newlines and fails at the end; write
+  ``^[ \t]*import``.
+
+* To test common problematic patterns against a lexer, run
+  ``tox -e blowup -- -k Name``; this can not find problems with new patterns
+  though.
