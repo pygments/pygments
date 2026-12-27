@@ -266,6 +266,9 @@ Version 2.22.0
   * C++: Recognize the method after a constructor with a body, and the
     definition of a member function outside its class, such as
     ``void A::f()`` (#2547, #3395)
+  * C++: Highlight constructors and destructors, also when qualified, such as
+    ``A::~A()``, and the function after an attribute list such as
+    ``[[using gnu: pure]]`` (#1729, #2703)
   * C#: Recognize the ``u8`` suffix of UTF-8 string literals, such as
     ``"hello"u8`` (#3767)
   * C#: Lex the expressions in the holes of interpolated strings, such as

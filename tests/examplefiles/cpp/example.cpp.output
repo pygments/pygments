@@ -172,10 +172,7 @@
 
 '\n'          Text.Whitespace
 
-'AnsiGenerator' Name.Namespace.Ref
-':'           Operator
-':'           Operator
-'AnsiGenerator' Name
+'AnsiGenerator::AnsiGenerator' Name.Function
 '('           Punctuation
 'const'       Keyword
 ' '           Text.Whitespace
@@ -469,10 +466,7 @@
 
 '\n'          Text.Whitespace
 
-'AnsiGenerator' Name.Namespace.Ref
-':'           Operator
-':'           Operator
-'AnsiGenerator' Name
+'AnsiGenerator::AnsiGenerator' Name.Function
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -480,11 +474,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'AnsiGenerator' Name.Namespace.Ref
-':'           Operator
-':'           Operator
-'~'           Operator
-'AnsiGenerator' Name
+'AnsiGenerator::~AnsiGenerator' Name.Function
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -828,8 +818,7 @@
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'~'           Operator
-'AnsiGenerator' Name
+'~AnsiGenerator' Name.Function
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -2145,10 +2134,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'ASBeautifier' Name.Namespace.Ref
-':'           Operator
-':'           Operator
-'ASBeautifier' Name
+'ASBeautifier::ASBeautifier' Name.Function
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -2418,10 +2404,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'ASBeautifier' Name.Namespace.Ref
-':'           Operator
-':'           Operator
-'ASBeautifier' Name
+'ASBeautifier::ASBeautifier' Name.Function
 '('           Punctuation
 'const'       Keyword
 ' '           Text.Whitespace
@@ -3373,11 +3356,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'ASBeautifier' Name.Namespace.Ref
-':'           Operator
-':'           Operator
-'~'           Operator
-'ASBeautifier' Name
+'ASBeautifier::~ASBeautifier' Name.Function
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -16275,8 +16254,7 @@
 '      '      Text.Whitespace
 'virtual'     Keyword
 ' '           Text.Whitespace
-'~'           Operator
-'ASBeautifier' Name
+'~ASBeautifier' Name.Function
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation

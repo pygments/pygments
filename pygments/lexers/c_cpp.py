@@ -414,6 +414,22 @@ class CppLexer(CFamilyLexer):
     version_added = ''
     priority = 0.1
 
+    # Constructors and destructors have no return type, so the function rules
+    # of C do not see them.  The name can be qualified (``A::A``, ``A::~A``),
+    # and it is not a keyword that has a parenthesis after it, also one of the
+    # languages that build on this one, such as ``lambda`` in Pike.
+    _ctor_name = (
+        r'(?!(?:alignas|alignof|asm|catch|co_await|co_return|co_yield|decltype'
+        r'|delete|for|foreach|gauge|if|lambda|new|noexcept|operator|requires'
+        r'|return|sizeof|static_assert|switch|throw|typeid|while)\b)'
+        rf'(?:{CFamilyLexer._ident}\s*::\s*)*~?{CFamilyLexer._ident}')
+    # A parameter list that stops at a ``{`` or ``;``, so that an attempt that
+    # fails does not scan the rest of the text.
+    _ctor_signature = (
+        r'\((?:[^;{}/"\')]|/(?!/|(?:\\\n)?[*])|'
+        rf'{CFamilyLexer._comment_single}(?<!\\\n)|'
+        rf'{CFamilyLexer._comment_multiline})*\)')
+
     tokens = {
         'statement': [
             (r'\}', Punctuation, '#pop'),
@@ -435,6 +451,35 @@ class CppLexer(CFamilyLexer):
         'root': [
             (r'(public|protected|private)(' + CFamilyLexer._possible_comments + r')(:)(?!:)',
              bygroups(Keyword, using(this, state='whitespace'), Operator)),
+            # C++26 annotations and C++11 attributes before a declaration
+            (r'(\[\[)(=)(' + CFamilyLexer._ident + r')',
+             bygroups(Punctuation, Punctuation, Name.Decorator), 'annotation'),
+            (r'\[\[(?=[^\[\]]*\]\])', Punctuation, 'attribute'),
+            # A constructor or destructor with a body, after the optional
+            # ``noexcept`` and the initializer list of a constructor.  The two
+            # are lexed apart, as ``noexcept :`` at the start of a text looks
+            # like a label.
+            (rf'({_ctor_name})({CFamilyLexer._possible_comments})'
+             rf'({_ctor_signature})'
+             rf'(\s*noexcept\b(?:\s*\([^;{{}}()]*\))?)?'
+             rf'(\s*:(?!:)[^;{{/"\']*)?(\s*)(\{{)',
+             bygroups(Name.Function, using(this, state='whitespace'),
+                      using(this), using(this, state='statement'),
+                      using(this, state='statement'),
+                      using(this, state='whitespace'), Punctuation),
+             'function'),
+            # ``= default;`` and ``= delete;``
+            (rf'({_ctor_name})({CFamilyLexer._possible_comments})'
+             rf'({_ctor_signature})(?=\s*=\s*(?:default|delete)\s*;)',
+             bygroups(Name.Function, using(this, state='whitespace'),
+                      using(this))),
+            # The declaration of a destructor, which is not a call of a macro
+            # because of the ``~``.
+            (rf'((?:{CFamilyLexer._ident}\s*::\s*)*~{CFamilyLexer._ident})'
+             rf'({CFamilyLexer._possible_comments})({_ctor_signature})'
+             r'(?=\s*(?:noexcept\b[^;{}]*)?;)',
+             bygroups(Name.Function, using(this, state='whitespace'),
+                      using(this))),
             inherit,
             # C++ Microsoft-isms
             (words(('virtual_inheritance', 'uuidof', 'super', 'extends', 'single_inheritance',
