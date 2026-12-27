@@ -123,6 +123,14 @@ def test_can_analyze_text():
         assert expected_lexer.name == best_lexer_name, message
 
 
+def test_sql_object_literal_braces():
+    # CrateDB object literals in VALUES (issue #1818).
+    sql = """INSERT INTO t VALUES ({"label"='{}', "size"=7});"""
+    braces = [(kind, value) for kind, value in SqlLexer().get_tokens(sql)
+              if value in ('{', '}')]
+    assert braces == [(Punctuation, '{'), (Punctuation, '}')]
+
+
 def test_sql_filename_defaults_to_sql_lexer():
     ansi_sql = '-- comment\nSELECT * FROM users WHERE id = 1;\n'
     assert isinstance(get_lexer_for_filename('demo.sql'), SqlLexer)
