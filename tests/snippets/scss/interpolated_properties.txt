@@ -1,0 +1,72 @@
+---input---
+.a {
+  margin-#{$side}: 2px;
+  #{$prop} : 1.5em solid #{$c};
+  border-#{$x}-#{$y}-radius: $r;
+  #{$sel}:hover { top: 0 }
+}
+
+---tokens---
+'.'           Punctuation
+'a'           Name.Class.Ref
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'margin-'     Name.Attribute
+'#{'          Literal.String.Interpol
+'$side'       Name.Variable
+'}'           Literal.String.Interpol
+':'           Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+'px'          Keyword.Type
+';'           Punctuation
+'\n  '        Text.Whitespace
+'#{'          Literal.String.Interpol
+'$prop'       Name.Variable
+'}'           Literal.String.Interpol
+' '           Text.Whitespace
+':'           Operator
+' '           Text.Whitespace
+'1.5'         Literal.Number.Float
+'em'          Keyword.Type
+' '           Text.Whitespace
+'solid'       Name.Constant
+' '           Text.Whitespace
+'#{'          Literal.String.Interpol
+'$c'          Name.Variable
+'}'           Literal.String.Interpol
+';'           Punctuation
+'\n  '        Text.Whitespace
+'border-'     Name.Attribute
+'#{'          Literal.String.Interpol
+'$x'          Name.Variable
+'}'           Literal.String.Interpol
+'-'           Name.Attribute
+'#{'          Literal.String.Interpol
+'$y'          Name.Variable
+'}'           Literal.String.Interpol
+'-radius'     Name.Attribute
+':'           Operator
+' '           Text.Whitespace
+'$r'          Name.Variable
+';'           Punctuation
+'\n  '        Text.Whitespace
+'#{'          Literal.String.Interpol
+'$sel'        Name.Variable
+'}'           Literal.String.Interpol
+':'           Name.Decorator
+'hover'       Name.Decorator
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'top'         Name.Attribute
+':'           Operator
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

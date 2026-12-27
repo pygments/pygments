@@ -15,16 +15,16 @@
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n  '        Text.Whitespace
-'-webkit-'    Name.Tag
+'-webkit-'    Name.Attribute
 '#{'          Literal.String.Interpol
 '$name'       Name.Variable
 '}'           Literal.String.Interpol
-':'           Name.Decorator
+':'           Operator
 ' '           Text.Whitespace
 '#{'          Literal.String.Interpol
 '$argument'   Name.Variable
 '}'           Literal.String.Interpol
-';'           Operator
+';'           Punctuation
 '\n'          Text.Whitespace
 
 '}'           Punctuation

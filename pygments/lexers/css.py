@@ -616,7 +616,18 @@ class ScssLexer(RegexLexer):
             # A declaration ends with ``;`` or ``}`` before any ``{`` opens a block.
             (r'([\w-]+)([ \t]*)(:)(?=(?:#\{[^}]*\}|[^;{}])*[;}])',
              bygroups(Name.Attribute, Whitespace, Operator), 'value'),
+            # The same for a property name with interpolation in it.
+            (r'([\w-]*)(?=(?:#\{[^}]*\}[\w-]*)+[ \t]*:'
+             r'(?:#\{[^}]*\}|[^;{}])*[;}])',
+             bygroups(Name.Attribute), 'interpolated-attr'),
             default('selector'),
+        ],
+
+        'interpolated-attr': [
+            (r'#\{', String.Interpol, 'interpolation'),
+            (r'[\w-]+', Name.Attribute),
+            (r'([ \t]*)(:)', bygroups(Whitespace, Operator), ('#pop', 'value')),
+            default('#pop'),
         ],
 
         'attr': [
