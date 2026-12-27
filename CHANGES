@@ -792,6 +792,8 @@ Version 2.22.0
   * YAML: Highlight block plain scalars as strings (#2149, #3443)
   * YAML: Lex an anchor or alias name that contains punctuation, such as
     ``&foo.bar`` or ``*foo/bar``, as one name (#3465)
+  * YAML: Recognize a key that has brackets, commas, quotes, ``?`` or ``#``
+    after its first character, such as ``/pets/{petId}:`` (#3816, #3825)
   * YARA: Support escaped quotes in strings, such as ``"a \"b\""`` (#2877)
 
 - Fixed superlinear regex blowup bugs and infinite loops:
