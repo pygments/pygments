@@ -98,7 +98,11 @@ class CFamilyLexer(RegexLexer):
             include('keywords'),
             include('types'),
             (r'([LuU]|u8)?(")', bygroups(String.Affix, String), 'string'),
-            (r"([LuU]|u8)?(')(\\.|\\[0-7]{1,3}|\\x[a-fA-F0-9]{1,2}|[^\\\'\n])(')",
+            # Every character or escape can be matched in one way only, and a
+            # quote after a backslash does not start a literal that would run
+            # over all the escaped quotes after it, so that a literal without
+            # its closing quote fails in linear time.
+            (r"(?<!\\)([LuU]|u8)?(')((?:\\.|[^\\\'\n])+)(')",
              bygroups(String.Affix, String.Char, String.Char, String.Char)),
 
              # Hexadecimal floating-point literals (C11, C++17)

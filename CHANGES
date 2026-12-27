@@ -228,6 +228,8 @@ Version 2.22.0
     as ``0x1.p3`` (#3368)
   * C, C++: Lex the ``-`` before a number as an operator, so that ``1-2`` is
     three tokens, as ``1 - 2`` (#2096, #3339)
+  * C, C++: Recognize multi-character literals such as ``'ABCD'`` (#3116,
+    #3123, #3297)
   * C++: Highlight the first method after an access specifier such as
     ``public:`` as a function; it was a plain name (#791, #3632)
   * C++: Recognize the method after a constructor with a body, and the

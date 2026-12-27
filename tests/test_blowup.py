@@ -69,6 +69,7 @@ PAYLOADS = {
     'escaped backslashes and quotes': lambda n: '\\\\"' * (n // 3),
     'escaped backslashes and escaped quotes': lambda n: '\\\\\\"' * (n // 4),
     'JSON with escaped quotes': lambda n: r'{\"id\": 1, \"a\": \"b\"}, ' * (n // 27),
+    'quote and escapes': lambda n: "'" + '\\1' * (n // 2),
     'closing braces': lambda n: '}' * n,
     'backticks': lambda n: '`' * n,
     'capital letters': lambda n: 'S' * n + 'L' * n,
