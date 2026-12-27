@@ -652,9 +652,18 @@ def main(args=sys.argv):
     argns = parser.parse_args(args[1:])
 
     try:
-        return main_inner(parser, argns)
+        code = main_inner(parser, argns)
+        # A short output is written when stdout is flushed: do it here, so
+        # that a closed pipe is found in this try block.
+        sys.stdout.flush()
+        return code
     except BrokenPipeError:
-        # someone closed our stdout, e.g. by quitting a pager.
+        # someone closed our stdout, e.g. by quitting a pager.  Python flushes
+        # stdout again when it exits; that would raise another
+        # BrokenPipeError, so point stdout to the null device, as described in
+        # https://docs.python.org/3/library/signal.html#note-on-sigpipe
+        devnull = os.open(os.devnull, os.O_WRONLY)
+        os.dup2(devnull, sys.stdout.fileno())
         return 0
     except Exception:
         if argns.v:

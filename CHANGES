@@ -1087,6 +1087,8 @@ Version 2.22.0
   * pygmentize: Report an invalid option of a filter, as in
     ``-F keywordcase:case=bad``, as an error with the message of the filter
     (#3576)
+  * pygmentize: Print no message at exit when the output pipe is closed, for
+    example by quitting a pager (#1420)
   * RTF formatter: Fix a ``KeyError`` for token types that the style does not
     know, such as ``Token.Pitch`` in the LilyPond lexer (#3662, #3663)
   * RTF formatter: Close the highlighted last line of a text without a final
