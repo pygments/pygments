@@ -65,7 +65,7 @@ class CFamilyLexer(RegexLexer):
     # Skip complete comments so their ')' cannot end the parameter list.
     # Even when backtracking, a comment opener cannot be division and
     # a // comment cannot end at an escaped newline.
-    _signature = (r'\((?:[^;/"\')]|/(?!/|(?:\\\n)?[*])|'
+    _signature = (r'\((?!\s*[-+]?\.?\d)(?:[^;/"\')]|/(?!/|(?:\\\n)?[*])|'
                   rf'{_comment_single}(?<!\\\n)|{_comment_multiline})*\)')
 
     tokens = {

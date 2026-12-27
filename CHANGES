@@ -280,6 +280,8 @@ Version 2.22.0
     three tokens, as ``1 - 2`` (#2096, #3339)
   * C, C++: Recognize multi-character literals such as ``'ABCD'`` (#3116,
     #3123, #3297)
+  * C, C++: Recognize a variable that is initialized with a number in
+    parentheses, such as ``long x(42);`` (#2035)
   * C++: Highlight the first method after an access specifier such as
     ``public:`` as a function; it was a plain name (#791, #3632)
   * C++: Recognize the method after a constructor with a body, and the
