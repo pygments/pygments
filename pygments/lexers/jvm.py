@@ -1305,12 +1305,17 @@ class KotlinLexer(RegexLexer):
         ],
         'generic': [
             (r'<', Operator, '#push'),
+            # The arrow of a function type, as in <T : (Int) -> Unit>
+            (r'->', Operator),
             (r'(>)(\s*)', bygroups(Operator, Whitespace), '#pop'),
             (r':', Punctuation),
             (r'(reified|out|in)\b', Keyword),
-            (r',', Punctuation),
+            (r'[,.()]', Punctuation),
+            # Star projections and nullable types, as in List<*> and (() -> Unit)?
+            (r'[*?]', Operator),
             (r'\s+', Whitespace),
-            (kt_id, Name)
+            # A trailing ``?`` marks a nullable type, as in <T : Closeable?>
+            (kt_id + r'\??', Name)
         ],
         'modifiers': [
             (r'\w+', Keyword.Declaration),
