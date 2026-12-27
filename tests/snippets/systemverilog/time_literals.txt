@@ -1,0 +1,37 @@
+---input---
+timeunit 1ns / 1ps;
+#1fs;
+#2.5us;
+#1_000ms;
+#1s;
+
+---tokens---
+'timeunit'    Keyword
+' '           Text.Whitespace
+'1ns'         Literal.Number
+' '           Text.Whitespace
+'/'           Operator
+' '           Text.Whitespace
+'1ps'         Literal.Number
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'#'           Punctuation
+'1fs'         Literal.Number
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'#'           Punctuation
+'2.5us'       Literal.Number
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'#'           Punctuation
+'1_000ms'     Literal.Number
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'#'           Punctuation
+'1s'          Literal.Number
+';'           Punctuation
+'\n'          Text.Whitespace
