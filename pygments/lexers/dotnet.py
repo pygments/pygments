@@ -219,7 +219,7 @@ class CSharpLexer(RegexLexer):
 
     def __init__(self, **options):
         level = get_choice_opt(options, 'unicodelevel', list(self.tokens), 'basic')
-        self._tokens = self.__class__.get_variant_tokens(level)
+        self._use_variant(level)
 
         RegexLexer.__init__(self, **options)
 
@@ -387,7 +387,7 @@ class NemerleLexer(RegexLexer):
     def __init__(self, **options):
         level = get_choice_opt(options, 'unicodelevel', list(self.tokens),
                                'basic')
-        self._tokens = self.__class__.get_variant_tokens(level)
+        self._use_variant(level)
 
         RegexLexer.__init__(self, **options)
 

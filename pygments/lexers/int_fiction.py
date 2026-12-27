@@ -733,7 +733,7 @@ class Inform7Lexer(RegexLexer):
 
     def __init__(self, **options):
         level = options.get('i6t', '+i6t-not-inline')
-        self._tokens = self.__class__.get_variant_tokens(level)
+        self._use_variant(level)
         RegexLexer.__init__(self, **options)
 
 

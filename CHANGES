@@ -1061,6 +1061,9 @@ Version 2.22.0
   * RegexLexer: Make the lazy processing of the token definitions thread-safe,
     so that using a lexer class from several threads can no longer produce
     wrong token tables (#3346)
+  * RegexLexer: Support pickling lexers and using them in another process, as
+    with ``multiprocessing`` and ``spawn``, also the ones with token variants
+    (C#, Fortran, Inform 6 template, Nemerle) (#2057, #3355)
   * ``guess_lexer()`` and ``pygmentize -C``: Accept ``guess`` and ``chardet``
     as the input encoding of bytes, as the lexers do (#3575)
   * LaTeX formatter: Escape ``Token.Escape`` tokens unless the

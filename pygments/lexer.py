@@ -8,6 +8,7 @@
     :license: BSD, see LICENSE for details.
 """
 
+import copyreg
 import re
 import sys
 import threading
@@ -655,8 +656,8 @@ class RegexLexerMeta(LexerMeta):
 
         return tokens
 
-    def __call__(cls, *args, **kwds):
-        """Instantiate cls after preprocessing its token definitions."""
+    def _prepare_tokens(cls):
+        """Lazily preprocess the token definitions of this class."""
         variants = getattr(cls, 'token_variants', None)
         # a lexer with variants has no table of its own, but the variants
         # that were processed so far are kept in ``_all_tokens``
@@ -670,6 +671,9 @@ class RegexLexerMeta(LexerMeta):
                         cls._tokens = cls.process_tokendef(
                             '', cls.get_tokendefs())
 
+    def __call__(cls, *args, **kwds):
+        """Instantiate cls after preprocessing its token definitions."""
+        cls._prepare_tokens()
         return type.__call__(cls, *args, **kwds)
 
 
@@ -707,6 +711,44 @@ class RegexLexer(Lexer, metaclass=RegexLexerMeta):
     #: case the rules from the state named by the string are included in the
     #: current one.
     tokens = {}
+
+    def _use_variant(self, name):
+        """
+        Use the token definitions of the variant *name*, for a lexer with
+        ``token_variants``.  Meant to be called from ``__init__``.
+        """
+        self._variant = name
+        self._tokens = type(self).get_variant_tokens(name)
+
+    def __getstate__(self):
+        state = self.__dict__.copy()
+        if '_variant' in state:
+            # the table of a variant has callbacks that cannot be pickled,
+            # and ``__setstate__`` gets it again from the name of the variant
+            del state['_tokens']
+        # Before Python 3.11, there is no ``object.__getstate__`` that gives
+        # the slots too.  When 3.11 is the minimum, use ``super().__getstate__()``
+        # (a dict, or a tuple of the dict and the slots) instead of the slots
+        # here, and remove ``_tokens`` from its dict.
+        slots = {name: getattr(self, name)
+                 for name in copyreg._slotnames(type(self))
+                 if hasattr(self, name)}
+        return (state, slots) if slots else state
+
+    def __setstate__(self, state):
+        # Unpickling bypasses the metaclass's __call__, so a fresh process
+        # needs to prepare the class without repeating instance initialization.
+        type(self)._prepare_tokens()
+        if isinstance(state, tuple):
+            state, slots = state
+        else:
+            slots = {}
+        if state is not None:
+            self.__dict__.update(state)
+        for name, value in slots.items():
+            setattr(self, name, value)
+        if '_variant' in self.__dict__:
+            self._tokens = type(self).get_variant_tokens(self._variant)
 
     def get_tokens_unprocessed(self, text, stack=('root',)):
         """

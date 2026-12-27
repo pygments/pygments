@@ -42,8 +42,7 @@ class FortranLexer(RegexLexer):
 
     def __init__(self, **options):
         escapes = get_bool_opt(options, 'backslash_escapes', False)
-        self._tokens = self.__class__.get_variant_tokens(
-            'escapes' if escapes else 'literal')
+        self._use_variant('escapes' if escapes else 'literal')
         RegexLexer.__init__(self, **options)
 
     # Data Types: INTEGER, REAL, COMPLEX, LOGICAL, CHARACTER and DOUBLE PRECISION
