@@ -371,7 +371,7 @@ class RubyLexer(ExtendedRegexLexer):
              r'((?<![^\W\d])![=~]?|[-+*/%=<&^~]{1,3}|<=>|(?<![=-])>[>=]?|'
              r'\|\||\.{1,3}))' + RUBY_OPERAND,
              bygroups(Punctuation, Operator, *RUBY_OPERAND_TOKENS)),
-            (r'(\[|\]|\*\*|<<?|>>?|>=|<=|<=>|=~|={3}|'
+            (r'(\[|\]|\*\*|<=>|=>|>=|<=|<<?|>>?|=~|={3}|'
              r'!~|&&?|\|\||\.{1,3})', Operator),
             (r'[-+/*%=<>&!^|~]=?', Operator),
             (r'[(){};,/?:\\]', Punctuation),

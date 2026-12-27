@@ -110,8 +110,7 @@ x = y>=0.5?1.0:2.0
 '='           Operator
 ' '           Text.Whitespace
 'y'           Name
-'>'           Operator
-'='           Operator
+'>='          Operator
 '0.5'         Literal.Number.Float
 '?'           Operator
 '1.0'         Literal.Number.Float

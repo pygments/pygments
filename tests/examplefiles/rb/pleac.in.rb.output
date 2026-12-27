@@ -1602,8 +1602,7 @@
 '.'           Operator
 'length'      Name
 ' '           Text.Whitespace
-'>'           Operator
-'='           Operator
+'>='          Operator
 ' '           Text.Whitespace
 'max_size'    Name
 '\n            ' Text.Whitespace
@@ -2954,8 +2953,7 @@
 ' '           Text.Whitespace
 'remains'     Name
 ' '           Text.Whitespace
-'>'           Operator
-'='           Operator
+'>='          Operator
 ' '           Text.Whitespace
 'num'         Name
 '\n                ' Text.Whitespace
@@ -3591,8 +3589,7 @@
 '('           Punctuation
 'w'           Name
 ' '           Text.Whitespace
-'>'           Operator
-'='           Operator
+'>='          Operator
 ' '           Text.Whitespace
 '1'           Literal.Number.Integer
 ')'           Punctuation
@@ -4557,8 +4554,7 @@
 ' '           Text.Whitespace
 'sqi'         Name
 ' '           Text.Whitespace
-'<'           Operator
-'='           Operator
+'<='          Operator
 ' '           Text.Whitespace
 'n'           Name
 ' '           Text.Whitespace
@@ -7851,9 +7847,7 @@
 ' '           Text.Whitespace
 'b'           Name
 ' '           Text.Whitespace
-'<'           Operator
-'='           Operator
-'>'           Operator
+'<=>'         Operator
 ' '           Text.Whitespace
 'a'           Name
 ' '           Text.Whitespace
@@ -8152,8 +8146,7 @@
 '.'           Operator
 'income'      Name
 ' '           Text.Whitespace
-'>'           Operator
-'='           Operator
+'>='          Operator
 ' '           Text.Whitespace
 '26_000'      Literal.Number.Integer
 ' '           Text.Whitespace
@@ -8215,9 +8208,7 @@
 '.'           Operator
 'to_f'        Name
 ' '           Text.Whitespace
-'<'           Operator
-'='           Operator
-'>'           Operator
+'<=>'         Operator
 ' '           Text.Whitespace
 'b'           Name
 '.'           Operator
@@ -8306,9 +8297,7 @@
 '.'           Operator
 'to_i'        Name
 ' '           Text.Whitespace
-'<'           Operator
-'='           Operator
-'>'           Operator
+'<=>'         Operator
 ' '           Text.Whitespace
 'b'           Name
 '.'           Operator
@@ -8426,9 +8415,7 @@
 '.'           Operator
 'to_f'        Name
 ' '           Text.Whitespace
-'<'           Operator
-'='           Operator
-'>'           Operator
+'<=>'         Operator
 ' '           Text.Whitespace
 'a'           Name
 '.'           Operator
@@ -8511,9 +8498,7 @@
 '0'           Literal.Number.Integer
 ']'           Operator
 ' '           Text.Whitespace
-'<'           Operator
-'='           Operator
-'>'           Operator
+'<=>'         Operator
 ' '           Text.Whitespace
 'b'           Name
 '['           Operator
@@ -8584,9 +8569,7 @@
 '0'           Literal.Number.Integer
 ']'           Operator
 ' '           Text.Whitespace
-'<'           Operator
-'='           Operator
-'>'           Operator
+'<=>'         Operator
 ' '           Text.Whitespace
 'b'           Name
 '['           Operator
@@ -8634,9 +8617,7 @@
 '.'           Operator
 'name'        Name
 ' '           Text.Whitespace
-'<'           Operator
-'='           Operator
-'>'           Operator
+'<=>'         Operator
 ' '           Text.Whitespace
 'b'           Name
 '.'           Operator
@@ -8701,9 +8682,7 @@
 '.'           Operator
 'name'        Name
 ' '           Text.Whitespace
-'<'           Operator
-'='           Operator
-'>'           Operator
+'<=>'         Operator
 ' '           Text.Whitespace
 'b'           Name
 '.'           Operator
@@ -8718,9 +8697,7 @@
 '.'           Operator
 'age'         Name
 ' '           Text.Whitespace
-'<'           Operator
-'='           Operator
-'>'           Operator
+'<=>'         Operator
 ' '           Text.Whitespace
 'a'           Name
 '.'           Operator
@@ -8790,9 +8767,7 @@
 '0'           Literal.Number.Integer
 ']'           Operator
 ' '           Text.Whitespace
-'<'           Operator
-'='           Operator
-'>'           Operator
+'<=>'         Operator
 ' '           Text.Whitespace
 'b'           Name
 '['           Operator
@@ -8845,9 +8820,7 @@
 '1'           Literal.Number.Integer
 ']'           Operator
 ' '           Text.Whitespace
-'<'           Operator
-'='           Operator
-'>'           Operator
+'<=>'         Operator
 ' '           Text.Whitespace
 'b'           Name
 '['           Operator
@@ -8880,9 +8853,7 @@
 '.'           Operator
 'length'      Name
 ' '           Text.Whitespace
-'<'           Operator
-'='           Operator
-'>'           Operator
+'<=>'         Operator
 ' '           Text.Whitespace
 'b'           Name
 '.'           Operator
@@ -8935,9 +8906,7 @@
 '0'           Literal.Number.Integer
 ']'           Operator
 ' '           Text.Whitespace
-'<'           Operator
-'='           Operator
-'>'           Operator
+'<=>'         Operator
 ' '           Text.Whitespace
 'b'           Name
 '['           Operator
@@ -9015,9 +8984,7 @@
 '0'           Literal.Number.Integer
 ']'           Operator
 ' '           Text.Whitespace
-'<'           Operator
-'='           Operator
-'>'           Operator
+'<=>'         Operator
 ' '           Text.Whitespace
 'b'           Name
 '['           Operator
@@ -9101,9 +9068,7 @@
 '1'           Literal.Number.Integer
 ']'           Operator
 ' '           Text.Whitespace
-'<'           Operator
-'='           Operator
-'>'           Operator
+'<=>'         Operator
 ' '           Text.Whitespace
 'b'           Name
 '['           Operator
@@ -9121,9 +9086,7 @@
 '2'           Literal.Number.Integer
 ']'           Operator
 ' '           Text.Whitespace
-'<'           Operator
-'='           Operator
-'>'           Operator
+'<=>'         Operator
 ' '           Text.Whitespace
 'b'           Name
 '['           Operator
@@ -9140,9 +9103,7 @@
 '3'           Literal.Number.Integer
 ']'           Operator
 ' '           Text.Whitespace
-'<'           Operator
-'='           Operator
-'>'           Operator
+'<=>'         Operator
 ' '           Text.Whitespace
 'b'           Name
 '['           Operator

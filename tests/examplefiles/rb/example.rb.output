@@ -2235,8 +2235,7 @@
 ' '           Text.Whitespace
 'size'        Name
 ' '           Text.Whitespace
-'<'           Operator
-'='           Operator
+'<='          Operator
 ' '           Text.Whitespace
 'set'         Name
 '.'           Operator
@@ -2359,8 +2358,7 @@
 '.'           Operator
 'size'        Name
 ' '           Text.Whitespace
-'<'           Operator
-'='           Operator
+'<='          Operator
 ' '           Text.Whitespace
 'size'        Name
 '\n    '      Text.Whitespace
@@ -6643,8 +6641,7 @@
 ' '           Text.Whitespace
 'Exception'   Name.Constant
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 'exception'   Name
 '\n            ' Text.Whitespace

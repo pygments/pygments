@@ -742,6 +742,8 @@ Version 2.22.0
     ``1.5ri``, and accept uppercase prefixes and ``0o`` and ``0d``
   * Ruby: Do not lex ``#{...}`` in single-quoted strings as interpolation, and
     only ``\\`` and ``\'`` as escape sequences
+  * Ruby: Recognize ``<=>``, ``=>``, ``<=`` and ``>=`` as single operators
+    (#2791, #3137)
   * Ruby: Recognize hash keys and keyword arguments such as ``if:`` and
     ``name:``, ``%i[...]`` and ``%I[...]``, ``defined?``, and method names with
     a leading underscore (#3792)
