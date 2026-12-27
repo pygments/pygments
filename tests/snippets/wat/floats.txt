@@ -1,0 +1,18 @@
+---input---
+1. 1e5 -1.5e-3 0x1.8p3 +inf nan:0x1 nan:canonical
+
+---tokens---
+'1.'          Literal.Number.Float
+' '           Text
+'1e5'         Literal.Number.Float
+' '           Text
+'-1.5e-3'     Literal.Number.Float
+' '           Text
+'0x1.8p3'     Literal.Number.Float
+' '           Text
+'+inf'        Literal.Number.Float
+' '           Text
+'nan:0x1'     Literal.Number.Float
+' '           Text
+'nan:canonical' Literal.Number.Float
+'\n'          Text

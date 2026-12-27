@@ -869,6 +869,10 @@ Version 2.22.0
     ``16#F.FF#E+2`` and ``2#1_0#E+3`` (#3828)
   * VimL: Add the aliases ``vimscript`` and ``viml`` (#3193)
   * Vyper: Recognize the operators ``^`` and ``~`` (#3821)
+  * WebAssembly: Recognize version 3 and the component model: all
+    instructions, the vector and reference types, and the other keywords. Also
+    recognize annotations, quoted identifiers, and floats such as ``1e5`` and
+    ``1.`` (#3837, #3836)
   * Wikitext: Lex the content of a ``<graph>`` tag as plain text, as for the
     other such tags (#3292)
   * X10: Highlight ``void`` as a type
