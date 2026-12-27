@@ -489,6 +489,9 @@ Version 2.22.0
     a backslash before a quote in a raw string as an escape
   * Kotlin: Highlight the names of named arguments as variables (#2833,
     #3393)
+  * Kotlin: Recognize nullable, qualified and function types and star
+    projections in the type parameters of a function, such as
+    ``<T : Closeable?>`` and ``<F : (Int) -> Unit>`` (#3845)
   * Kotlin: Support a character literal with a Unicode escape, such as
     ``'\u0041'`` (#3452)
   * Kotlin: Support nested type arguments in the bounds of the type parameters
