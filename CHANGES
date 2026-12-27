@@ -760,7 +760,9 @@ Version 2.22.0
   * Typst: Lex chained inline code such as ``#datetime.today().display("foo")``,
     end inline code at a ``;``, and lex ``==`` and ``=>`` as single operators
     (#2874)
-  * Uxntal: Support a named comment such as ``(doc ... )``, and any other
+  * Typst: Recognize escaped characters in markup, such as ``\$`` and
+    ``\u{1F600}``, and the division operator ``/`` in code (#3823)
+  *Uxntal: Support a named comment such as ``(doc ... )``, and any other
     comment that starts with a token that begins with ``(`` (#2901, #3385)
   * Vala: Recognize identifiers with an ``@`` prefix, such as ``@class``
     (#2859, #2862)

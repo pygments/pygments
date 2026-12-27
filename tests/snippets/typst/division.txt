@@ -1,0 +1,16 @@
+---input---
+#let ratio = 16 / 9
+
+---tokens---
+'#let'        Keyword.Declaration
+' '           Text.Whitespace
+'ratio'       Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'16'          Literal.Number.Integer
+' '           Text.Whitespace
+'/'           Operator
+' '           Text.Whitespace
+'9'           Literal.Number.Integer
+'\n'          Text.Whitespace
