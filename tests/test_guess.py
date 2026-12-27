@@ -22,6 +22,7 @@ from pygments.lexers import (
 )
 from pygments.lexers.basic import CbmBasicV2Lexer
 from pygments.lexers.ecl import ECLLexer
+from pygments.lexers.idl import IDLLexer
 from pygments.lexers.redis import RedisLexer
 from pygments.lexers.scdoc import ScdocLexer
 
@@ -483,3 +484,18 @@ def test_python_underscore_is_not_scdoc():
 def test_guess_python_function_header():
     text = 'def my_func(param1, param2):\n  print(f"{param1} {param2}")'
     assert guess_lexer(text).name == 'Python'
+
+
+def test_pro_file_of_idl_is_not_prolog():
+    text = ('pro hello, x\n'
+            '  compile_opt idl2\n'
+            '  print, x\n'
+            'end\n')
+    assert isinstance(get_lexer_for_filename('hello.pro', text), IDLLexer)
+    assert isinstance(guess_lexer_for_filename('hello.pro', text), IDLLexer)
+
+
+def test_pro_file_of_prolog_is_not_idl():
+    text = 'parent(X, Y) :- father(X, Y).\nprofile(a).\n'
+    assert not isinstance(get_lexer_for_filename('family.pro', text), IDLLexer)
+    assert IDLLexer.analyse_text('program foo\nfunction foo(x)\n  pro = 1\n') == 0

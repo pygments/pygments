@@ -478,6 +478,8 @@ Version 2.22.0
   * HTTP: Recognize the pseudo-header names of HTTP/2, such as ``:authority``
     (#1523, #3351)
   * IDL: Highlight comments that follow code (#1173, #3388)
+  * IDL: Guess the lexer for a ``*.pro`` file with a ``pro`` or ``function``
+    header or ``compile_opt`` (#1100)
   * INI: End a quoted value at the quote that started it, so that
     ``a = "It's"`` and ``a = 'Say "yes"'`` are one string (#3504)
   * INI: Lex a quoted string on a line of its own, such as an item of a

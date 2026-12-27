@@ -272,12 +272,22 @@ class IDLLexer(RegexLexer):
     }
 
     def analyse_text(text):
-        """endelse seems to be unique to IDL, endswitch is rare at least."""
+        """endelse seems to be unique to IDL, endswitch is rare at least.
+
+        Competes with Prolog and Visual Prolog on ``*.pro``: a ``pro`` or
+        ``function name, arguments`` header and ``compile_opt`` are typical.
+        """
         result = 0
 
         if 'endelse' in text:
             result += 0.2
         if 'endswitch' in text:
             result += 0.01
+        if re.search(r'^[ \t]*(?:pro[ \t]+[a-z_][\w$:]*[ \t]*(?:[,;]|$)|'
+                     r'function[ \t]+[a-z_][\w$:]*[ \t]*,)',
+                     text, re.IGNORECASE | re.MULTILINE):
+            result += 0.4
+        if re.search(r'^[ \t]*compile_opt\b', text, re.IGNORECASE | re.MULTILINE):
+            result += 0.4
 
         return result
