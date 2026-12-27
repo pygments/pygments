@@ -39,7 +39,7 @@ class CFamilyLexer(RegexLexer):
     # This includes decimal separators matching.
     _decpart = r'\d(\'?\d)*'
     # Integer literal suffix (e.g. 'ull' or 'll').
-    _intsuffix = r'(([uU]?[zZ])|([zZ][uU])|([uU][lL]{0,2})|([lL]{1,2}[uU]?))?'
+    _intsuffix = r'(([uU][zZ])|([zZ][uU]?)|([uU][lL]{0,2})|([lL]{1,2}[uU]?))?'
     # Floating-point literal suffix, with the extended floating-point
     # suffixes of C++23 (e.g. 'f16' or 'bf16').
     _floatsuffix = r'(?:[fF](?:16|32|64|128)|bf16|BF16|[fFlL])?'
@@ -112,7 +112,7 @@ class CFamilyLexer(RegexLexer):
             (r'(' + _decpart + r'\.' + _decpart + r'|\.' + _decpart + r'|' +
              _decpart + r')[eE][+-]?' + _decpart + _floatsuffix, Number.Float),
             (r'((' + _decpart + r'\.(' + _decpart + r')?|\.' +
-             _decpart + r')' + _floatsuffix + r')|(' + _decpart + r'[fFlL])', Number.Float),
+             _decpart + r')' + _floatsuffix + r')|(' + _decpart + r'[fF])', Number.Float),
             (r'0[xX]' + _hexpart + _intsuffix, Number.Hex),
             (r'0[bB][01](\'?[01])*' + _intsuffix, Number.Bin),
             (r'0(\'?[0-7])+' + _intsuffix, Number.Oct),

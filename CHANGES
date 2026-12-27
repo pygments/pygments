@@ -259,6 +259,8 @@ Version 2.22.0
     (#1729, #3583)
   * C, C++: Support the extended floating-point suffixes of C++23, such as
     ``1.0f16`` and ``1.5bf16`` (#3751)
+  * C, C++: Recognize integer literals with the suffixes ``l``, ``lu``, ``llu``
+    and ``zu`` as integers (#1847, #3128)
   * C, C++: Continue a comment or a preprocessor line at a backslash that is
     followed by blanks and a newline, as compilers do (#2258, #3130)
   * C, C++: Recognize hexadecimal floats without digits after the point, such

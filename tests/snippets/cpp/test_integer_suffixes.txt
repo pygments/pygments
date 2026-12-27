@@ -1,0 +1,22 @@
+---input---
+12l 12llu 12lu 12ul 12z 12zu 12uz 12.0l 12f
+
+---tokens---
+'12l'         Literal.Number.Integer
+' '           Text.Whitespace
+'12llu'       Literal.Number.Integer
+' '           Text.Whitespace
+'12lu'        Literal.Number.Integer
+' '           Text.Whitespace
+'12ul'        Literal.Number.Integer
+' '           Text.Whitespace
+'12z'         Literal.Number.Integer
+' '           Text.Whitespace
+'12zu'        Literal.Number.Integer
+' '           Text.Whitespace
+'12uz'        Literal.Number.Integer
+' '           Text.Whitespace
+'12.0l'       Literal.Number.Float
+' '           Text.Whitespace
+'12f'         Literal.Number.Float
+'\n'          Text.Whitespace
