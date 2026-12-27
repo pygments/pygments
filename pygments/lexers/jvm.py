@@ -1234,6 +1234,8 @@ class KotlinLexer(RegexLexer):
             (r'@[^\W\d][\w.]*', Name.Decorator),
             # Labels
             (r'[^\W\d][\w.]+@', Name.Decorator),
+            # Class literals (Foo::class)
+            (r'(::)(class)\b', bygroups(Operator, Keyword)),
             # Object expression
             (r'(object)(\s+)(:)(\s+)', bygroups(Keyword, Whitespace, Punctuation, Whitespace), 'class'),
             # Types
@@ -1286,6 +1288,8 @@ class KotlinLexer(RegexLexer):
         ],
         'class': [
             (r'\{', Punctuation, '#pop'),
+            # companion object : Base
+            (r'(:)(\s+)', bygroups(Punctuation, Whitespace)),
             (kt_id, Name.Class, '#pop')
         ],
         'variable': [
