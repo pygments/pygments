@@ -796,6 +796,8 @@ Version 2.22.0
   * Shen: Fix input that ends inside a declaration, such as ``(define`` (#3793)
   * Smalltalk: Recognize the receiver of a message with keyword selectors
     that starts on its own line (#911, #3495)
+  * Solidity: Recognize more keywords, digit separators and exponents in
+    numbers, and ``address payable`` (#3239)
   * SPARQL, Turtle, ShExC: End a triple-quoted string at its closing quotes,
     and not at the end of the text (#1108, #3481)
   * SPARQL: Recognize the property path operators ``?`` and ``|`` (#1903, #3340)
