@@ -387,7 +387,8 @@ class StanLexer(RegexLexer):
             return 1.0
         else:
             return 0.0
-            
+
+
 class UmpleLexer(JavaLexer):
     """
     For Umple source code.

@@ -27,16 +27,18 @@ class OCLLexer(RegexLexer):
     url = 'https://www.omg.org/spec/OCL/2.4'
     version_added = '2.22'
 
+    # The reserved words, except the operators and the constants.
     _keywords = (
-        'attr', 'body', 'context', 'def', 'derive', 'else', 'endif',
-        'endpackage', 'if', 'import', 'in', 'init', 'inv', 'let', 'oper',
-        'package', 'post', 'pre', 'static', 'then',
+        'body', 'context', 'def', 'derive', 'else', 'endif', 'endpackage',
+        'if', 'in', 'init', 'inv', 'let', 'package', 'post', 'pre', 'static',
+        'then',
     )
 
+    # The restricted words that are the names of types.
     _types = (
         'Bag', 'Boolean', 'Collection', 'Integer', 'OclAny', 'OclInvalid',
-        'OclMessage', 'OclState', 'OclVoid', 'OrderedSet', 'Real', 'Sequence',
-        'Set', 'String', 'Tuple', 'TupleType', 'UnlimitedNatural',
+        'OclMessage', 'OclVoid', 'OrderedSet', 'Real', 'Sequence', 'Set',
+        'String', 'Tuple', 'UnlimitedNatural',
     )
 
     _operators = ('and', 'implies', 'not', 'or', 'xor')
@@ -90,8 +92,7 @@ class OCLLexer(RegexLexer):
             (words(_operators, suffix=r'\b'), Operator.Word),
             (words(_keywords, suffix=r'\b'), Keyword),
             (words(_types, suffix=r'\b'), Keyword.Type),
-            (r'(?:true|false|null|invalid|self|result)\b',
-             Name.Builtin.Pseudo),
+            (r'(?:true|false|null|invalid|self)\b', Name.Builtin.Pseudo),
             (r'[^\W\d]\w*(?=\s*\()', Name.Function.Call),
             (r'[^\W\d]\w*', Name),
             (r'->|\^\^|<>|<=|>=|::|\.\.|[-+*/=<>^|.]', Operator),
