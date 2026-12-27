@@ -300,6 +300,8 @@ Version 2.22.0
     (#1993, #3375)
   * C#: Recognize the ``required`` modifier of a member, such as
     ``public required string Name`` (#3804)
+  * C#: Recognize an index initializer such as ``["key"] = value`` at the start
+    of a line (#845)
   * Clojure: Recognize all number literals, such as ``0x1F``, ``42N``, ``1.5M``,
     ``1e-3``, ``2r1010``, ``017`` and ``+5`` (#3758)
   * CMake: Do not end a quoted argument at an escaped quote, such as

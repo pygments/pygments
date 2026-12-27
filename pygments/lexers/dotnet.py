@@ -84,9 +84,10 @@ class CSharpLexer(RegexLexer):
                           Punctuation)),
                 # string arguments can contain ']'; a `@` is one of the plain
                 # characters unless a verbatim string starts with it; an
-                # attribute without a closing `]` ends after a bounded length
+                # attribute without a closing `]` ends after a bounded length;
+                # `[key] = value` is an index initializer, not an attribute
                 (r'^([^\S\n]*)(\[(?:@"(?:""|[^"])*"|"(?:\\.|[^"\\\n])*"|'
-                 r'@(?!")|[^\]"@]){0,500}\])',
+                 r'@(?!")|[^\]"@]){0,500}\])(?![^\S\n]*=(?![=>]))',
                  bygroups(Whitespace, Name.Attribute)),
                 (r'[^\S\n]+', Whitespace),
                 (r'(\\)(\n)', bygroups(Text, Whitespace)),  # line continuation

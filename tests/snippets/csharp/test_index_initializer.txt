@@ -1,0 +1,81 @@
+---input---
+var d = new Dictionary<string, string> {
+    ["love"] = $"{a}",
+    [i] = "x",
+};
+[Obsolete]
+class A {}
+[Flags] enum E { }
+
+---tokens---
+'var'         Keyword.Type
+' '           Text.Whitespace
+'d'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'new'         Keyword
+' '           Text.Whitespace
+'Dictionary'  Name
+'<'           Operator
+'string'      Keyword.Type
+','           Punctuation
+' '           Text.Whitespace
+'string'      Keyword.Type
+'>'           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'"love"'      Literal.String
+']'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$'           Literal.String.Affix
+'"'           Literal.String.Double
+'{'           Literal.String.Interpol
+'a'           Name
+'}'           Literal.String.Interpol
+'"'           Literal.String.Double
+','           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'i'           Name
+']'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"x"'         Literal.String
+','           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'[Obsolete]'  Name.Attribute
+'\n'          Text.Whitespace
+
+'class'       Keyword
+' '           Text.Whitespace
+'A'           Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'[Flags]'     Name.Attribute
+' '           Text.Whitespace
+'enum'        Keyword
+' '           Text.Whitespace
+'E'           Name
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
