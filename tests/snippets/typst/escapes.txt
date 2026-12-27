@@ -1,0 +1,17 @@
+---input---
+Price: \$54\,072 \* 2 \u{1F600}
+
+---tokens---
+'Price:'      Text
+' '           Text.Whitespace
+'\\$'         Text
+'54'          Text
+'\\,'         Text
+'072'         Text
+' '           Text.Whitespace
+'\\*'         Text
+' '           Text.Whitespace
+'2'           Text
+' '           Text.Whitespace
+'\\u{1F600}'  Text
+'\n'          Text.Whitespace
