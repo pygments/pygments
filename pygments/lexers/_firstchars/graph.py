@@ -19,6 +19,7 @@ DATA = {
     '884a26e4ad1c98b8': 'DDdd',
     '890c5c67a87e44ad': '(),,:>||',
     '95ebed83cdac5442': '//',
+    '9833356ca430ed5b': '%%++--//^^',
     '9a6273e1be066877': 'UUuu',
     '9e072e5f2bb98b9c': 'SSss\U0010ffff\U0010ffff',
     '9e68b231a61f04ba': 'UUuu',

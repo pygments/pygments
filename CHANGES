@@ -335,6 +335,8 @@ Version 2.22.0
     (#3725)
   * Cypher: Recognize floats such as ``3.14`` and ``6.022E23``, and
     hexadecimal and octal numbers such as ``0x13FC3`` and ``0o1372`` (#3788)
+  * Cypher: Recognize the arithmetic operators ``+``, ``-``, ``/``, ``%``,
+    ``^`` and ``+=`` (#2694, #3243)
   * Dart: Lex digit separators in number literals (``1_000_000``,
     ``0xFF_00``, ``3.14_15``), and a ``.`` that no digit follows as
     punctuation (#3669)
