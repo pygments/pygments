@@ -277,6 +277,7 @@ Version 2.22.0
     (#3294)
   * CSS: Lex nested rules, and nested at-rules such as ``@media`` inside a
     rule; the block of an at-rule can hold declarations as well (#3294)
+  * CSS: Recognize nested at-rules that start in the first column (#3843)
   * CSS: Lex numbers and units in at-rule conditions such as
     ``@media (min-width:40rem)``, the declarations inside ``@font-face``,
     ``@property`` and similar at-rules, and the percentages in ``@keyframes``

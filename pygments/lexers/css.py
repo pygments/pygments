@@ -254,7 +254,6 @@ class CssLexer(RegexLexer):
             (r'\s+', Whitespace),
             (r'\}', Punctuation, '#pop'),
             (r';', Punctuation),
-            (r'^@.*?$', Comment.Preproc),
 
             (words(_vendor_prefixes,), Keyword.Pseudo),
             (r'('+r'|'.join(_css_properties)+r')(\s*)(:)',
