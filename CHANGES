@@ -239,6 +239,7 @@ Version 2.22.0
   * Bash: Support the arithmetic command ``(( ... ))``, also in
     ``for ((;;))`` (#1068, #3733)
   * Bash: Recognize ``coproc`` as a keyword (#3790)
+  * Bash: Recognize decimal numbers such as ``1.5`` (#1094)
   * Bash: Recognize the file name ``bash.bashrc`` (#804)
   * Bash: Highlight the redirections and pipelines after the delimiter of a
     here-document, such as ``cat <<EOF >out.txt`` (#326, #3423)

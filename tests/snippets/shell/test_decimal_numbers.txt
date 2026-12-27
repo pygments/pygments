@@ -1,0 +1,19 @@
+---input---
+a=1.5
+sleep 0.25; echo 7
+
+---tokens---
+'a'           Name.Variable
+'='           Operator
+'1.5'         Literal.Number.Float
+'\n'          Text.Whitespace
+
+'sleep'       Text
+' '           Text.Whitespace
+'0.25'        Literal.Number.Float
+';'           Punctuation
+' '           Text.Whitespace
+'echo'        Name.Builtin
+' '           Text.Whitespace
+'7'           Literal.Number
+'\n'          Text.Whitespace

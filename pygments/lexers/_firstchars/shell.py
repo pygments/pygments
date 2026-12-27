@@ -122,6 +122,7 @@ DATA = {
     '9d1a21e6eef54581': 'GGgg',
     '9d4c422ed1005639': '<<',
     '9e02bb2c6d459048': '[[',
+    '9f66690a9a39ff86': '09\U0010ffff\U0010ffff',
     'a0bf437dfc3e6ae9': '09AZ__az\U0010ffff\U0010ffff',
     'a3c94d5cdff0b2fe': '<<',
     'a3fd9d0365ed4737': None,
