@@ -296,6 +296,11 @@ class ABAPLexer(RegexLexer):
             (r'(TEXT)(-)(\w{3})',
              bygroups(Keyword, Punctuation, Name.Variable)),
 
+            # the function code that follows USER-COMMAND is a name chosen by
+            # the program, not a keyword or a number
+            (r'(USER-COMMAND)(\s+)(\w+)',
+             bygroups(Keyword, Whitespace, Name.Variable)),
+
             # keywords with dashes in them.
             # these need to be first, because for instance the -ID part
             # of MESSAGE-ID wouldn't get highlighted if MESSAGE was

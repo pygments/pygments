@@ -1,0 +1,57 @@
+---input---
+SELECTION-SCREEN PUSHBUTTON 1(3) TEXT-007 USER-COMMAND 7.
+selection-screen pushbutton 14(3) text-013 user-command clear.
+PARAMETERS p_chk AS CHECKBOX USER-COMMAND ucom.
+AT USER-COMMAND.
+
+
+---tokens---
+'SELECTION-SCREEN PUSHBUTTON' Keyword
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'('           Punctuation
+'3'           Literal.Number.Integer
+')'           Punctuation
+' '           Text.Whitespace
+'TEXT'        Keyword
+'-'           Punctuation
+'007'         Literal.Number.Integer
+' '           Text.Whitespace
+'USER-COMMAND' Keyword
+' '           Text.Whitespace
+'7'           Name.Variable
+'.'           Punctuation
+'\n'          Text.Whitespace
+
+'selection-screen pushbutton' Keyword
+' '           Text.Whitespace
+'14'          Literal.Number.Integer
+'('           Punctuation
+'3'           Literal.Number.Integer
+')'           Punctuation
+' '           Text.Whitespace
+'text'        Keyword
+'-'           Punctuation
+'013'         Literal.Number.Integer
+' '           Text.Whitespace
+'user-command' Keyword
+' '           Text.Whitespace
+'clear'       Name.Variable
+'.'           Punctuation
+'\n'          Text.Whitespace
+
+'PARAMETERS'  Keyword
+' '           Text.Whitespace
+'p_chk'       Name.Variable
+' '           Text.Whitespace
+'AS CHECKBOX' Keyword
+' '           Text.Whitespace
+'USER-COMMAND' Keyword
+' '           Text.Whitespace
+'ucom'        Name.Variable
+'.'           Punctuation
+'\n'          Text.Whitespace
+
+'AT USER-COMMAND' Keyword
+'.'           Punctuation
+'\n'          Text.Whitespace

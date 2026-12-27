@@ -60,6 +60,7 @@ DATA = {
     '9a872c3bda2a656c': '//',
     '9edd969c4aba0b54': 'FFff',
     'a14af971edc2b795': '\t\r\x1c \U0010ffff\U0010ffff',
+    'a519c7b8cdd59de6': 'UUuu',
     'a6f1e8c27333b646': 'BCPPbcpp',
     'aeea5145c8760b04': 'AYay\U0010ffff\U0010ffff',
     'af0c08f379983267': '{{',
