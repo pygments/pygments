@@ -480,12 +480,14 @@ class BooLexer(RegexLexer):
 class VbNetLexer(RegexLexer):
     """
     For Visual Basic.NET source code.
-    Also LibreOffice Basic, OpenOffice Basic, and StarOffice Basic.
+    Also LibreOffice Basic, OpenOffice Basic, and StarOffice Basic, and
+    Visual Basic for Applications (VBA).
     """
 
     name = 'VB.net'
     url = 'https://docs.microsoft.com/en-us/dotnet/visual-basic/'
-    aliases = ['vb.net', 'vbnet', 'lobas', 'oobas', 'sobas', 'visual-basic', 'visualbasic']
+    aliases = ['vb.net', 'vbnet', 'lobas', 'oobas', 'sobas', 'visual-basic',
+               'visualbasic', 'vba']
     filenames = ['*.vb', '*.bas']
     mimetypes = ['text/x-vbnet', 'text/x-vba']  # (?)
     version_added = ''
