@@ -1,5 +1,5 @@
 from pygments.lexers.diff import DiffLexer
-from pygments.token import Generic, Keyword, Name, String
+from pygments.token import Error, Generic, Keyword, Name, String, Text
 
 
 def test_diff_with_code_highlighting():
@@ -30,3 +30,13 @@ def test_diff_keeps_multiline_lexer_state_separate_for_each_side():
     assert any(token in String and value == 'old' for _, token, value in tokens)
     assert (text.index('context'), Name, 'context') in tokens
     assert ''.join(value for _, _, value in tokens) == text
+
+
+def test_diff_ending_at_no_newline_marker_without_trailing_newline():
+    marker = '\\ No newline at end of file'
+    text = f'@@ -1 +1 @@\n-old\n{marker}\n+new\n{marker}'
+    tokens = list(DiffLexer(language='python').get_tokens_unprocessed(text))
+    assert ''.join(value for _, _, value in tokens) == text
+    assert not any(token is Error for _, token, _ in tokens)
+    assert (text.index(marker), Text, marker) in tokens
+    assert (text.rindex(marker), Text, marker) in tokens

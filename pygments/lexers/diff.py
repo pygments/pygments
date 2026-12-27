@@ -86,7 +86,7 @@ class DiffLexer(RegexLexer):
                     hunk.append((offset, line))
                     offset += len(line)
                     continue
-                yield from self._highlight_hunk(hunk, stack)
+                yield from self._highlight_hunk(hunk)
                 hunk = []
                 old_left = new_left = 0
 
@@ -97,9 +97,9 @@ class DiffLexer(RegexLexer):
             if header:
                 old_left, new_left = (int(count or '1') for count in header.groups())
 
-        yield from self._highlight_hunk(hunk, stack)
+        yield from self._highlight_hunk(hunk)
 
-    def _highlight_hunk(self, hunk, stack):
+    def _highlight_hunk(self, hunk):
         if not hunk:
             return
         old_tokens = self._highlight_side(hunk, ' -')
@@ -107,8 +107,12 @@ class DiffLexer(RegexLexer):
         for offset, line in hunk:
             prefix = line[0]
             if prefix == '\\':
-                for pos, token, value in super().get_tokens_unprocessed(line, stack):
-                    yield offset + pos, token, value
+                # The marker can end the input without a newline, which the
+                # rules in `tokens` require.
+                marker = line.rstrip('\n')
+                yield offset, Text, marker
+                if marker != line:
+                    yield offset + len(marker), Whitespace, '\n'
                 continue
             yield offset, self._line_marker[prefix], prefix
             yield from (old_tokens if prefix == '-' else new_tokens)[offset]
