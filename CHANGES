@@ -414,6 +414,8 @@ Version 2.22.0
   * GraphQL: Lex type system definitions and block strings, and fix floats
   * GraphQL: Recognize directives on an operation and on a variable, and a
     directive without arguments (#3332)
+  * GraphQL: Recognize an inline fragment without a type condition, such as
+    ``... { id }`` and ``... @include(if: $x) { name }`` (#3844)
   * Groovy: Fix recognition of division operator (#538, #3659)
   * Groovy: Recognize numbers with ``_``, binary and octal numbers, the
     suffixes ``G``, ``L``, ``I``, ``F`` and ``D``, and exponents, such as

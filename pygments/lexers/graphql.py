@@ -176,6 +176,9 @@ class GraphQLLexer(RegexLexer):
             include("ignored_tokens"),
             (r"@[a-zA-Z_]\w*", Name.Decorator, "directive"),
             (r"[a-zA-Z_]\w*", Name, "#pop"),  # Fragment name
+            # An inline fragment without a type condition, as in `... {`
+            # or `... @include(if: $foo) {`.
+            (r"\{", Punctuation, ("#pop", "selection_set")),
         ],
         "inline_fragment": [
             include("ignored_tokens"),
