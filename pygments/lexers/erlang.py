@@ -239,9 +239,10 @@ def gen_elixir_string_rules(name, symbol, token):
     states['string_' + name] = [
         (rf'[^#{symbol}\\]+', token),
         include('escapes'),
-        (r'\\.', token),
+        (r'\\[\s\S]', token),
         (rf'({symbol})', bygroups(token), "#pop"),
-        include('interpol')
+        include('interpol'),
+        (r'#', token),
     ]
     return states
 
@@ -251,14 +252,15 @@ def gen_elixir_sigstr_rules(term, term_class, token, interpol=True):
         return [
             (rf'[^#{term_class}\\]+', token),
             include('escapes'),
-            (r'\\.', token),
+            (r'\\[\s\S]', token),
             (rf'{term}[a-zA-Z]*', token, '#pop'),
-            include('interpol')
+            include('interpol'),
+            (r'#', token),
         ]
     else:
         return [
             (rf'[^{term_class}\\]+', token),
-            (r'\\.', token),
+            (r'\\[\s\S]', token),
             (rf'{term}[a-zA-Z]*', token, '#pop'),
         ]
 
@@ -468,13 +470,14 @@ class ElixirLexer(RegexLexer):
         'heredoc_interpol': [
             (r'[^#\\\n]+', String.Heredoc),
             include('escapes'),
-            (r'\\.', String.Heredoc),
+            (r'\\[\s\S]', String.Heredoc),
             (r'\n+', String.Heredoc),
             include('interpol'),
+            (r'#', String.Heredoc),
         ],
         'heredoc_no_interpol': [
             (r'[^\\\n]+', String.Heredoc),
-            (r'\\.', String.Heredoc),
+            (r'\\[\s\S]', String.Heredoc),
             (r'\n+', Whitespace),
         ],
         'escapes': [
