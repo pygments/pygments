@@ -54,11 +54,25 @@ def test_blank_line_retains_its_own_token_type():
     assert output.getvalue().count('\n') == 3
 
 
-def test_unstyled_blank_lines_unchanged():
-    formatter = HtmlFormatter(nowrap=True)
+@pytest.mark.parametrize('ttype', [Token.Text, Token.Text.Whitespace])
+@pytest.mark.parametrize('noclasses', [False, True])
+def test_text_blank_lines_unchanged(ttype, noclasses):
+    formatter = HtmlFormatter(nowrap=True, noclasses=noclasses)
     output = StringIO()
-    formatter.format([(Token.Text, '\n\n')], output)
+    formatter.format([(ttype, '\n\n')], output)
     assert output.getvalue() == '\n\n'
+
+
+@pytest.mark.parametrize('noclasses', [False, True])
+def test_python_blank_line_has_no_empty_span(noclasses):
+    formatter = HtmlFormatter(nowrap=True, noclasses=noclasses)
+    output = StringIO()
+    formatter.format(PythonLexer().get_tokens('def f():\n    x = 1\n\n    return x\n'), output)
+    result = output.getvalue()
+    assert '<span></span>' not in result
+    assert '<span class="w"></span>' not in result
+    assert '<span style=' not in result.splitlines()[2]
+    assert result.splitlines()[2] == ''
 
 
 with open(TESTFILE, encoding='utf-8') as fp:
