@@ -779,6 +779,8 @@ Version 2.22.0
     (#3574)
   * VHDL: Recognize decimal literals with a fraction or an exponent and digit
     separators, such as ``3.14159``, ``1.0E-3`` and ``10_000e+3`` (#3533)
+  * VHDL: Recognize based literals with a fraction or an exponent, such as
+    ``16#F.FF#E+2`` and ``2#1_0#E+3`` (#3828)
   * VimL: Add the aliases ``vimscript`` and ``viml`` (#3193)
   * Wikitext: Lex the content of a ``<graph>`` tag as plain text, as for the
     other such tags (#3292)
