@@ -96,7 +96,7 @@ class JavaLexer(RegexLexer):
             (r'0[xX][0-9a-fA-F][0-9a-fA-F_]*[lL]?', Number.Hex),
             (r'0[bB][01][01_]*[lL]?', Number.Bin),
             (r'0[0-7_]+[lL]?', Number.Oct),
-            (r'0|[1-9][0-9_]*[lL]?', Number.Integer),
+            (r'(?:0|[1-9][0-9_]*)[lL]?', Number.Integer),
             (r'[~^*!%&\[\]<>|+=/?-]', Operator),
             (r'[{}();:.,]', Punctuation),
             (r'\n', Whitespace)
@@ -1185,10 +1185,9 @@ class KotlinLexer(RegexLexer):
                '[' + uni.combine('Lu', 'Ll', 'Lt', 'Lm', 'Nl', 'Nd', 'Pc', 'Cf',
                                  'Mn', 'Mc') + ']*')
 
-    kt_space_name = ('@?[_' + uni.combine('Lu', 'Ll', 'Lt', 'Lm', 'Nl') + ']' +
-               '[' + uni.combine('Lu', 'Ll', 'Lt', 'Lm', 'Nl', 'Nd', 'Pc', 'Cf',
-                                 'Mn', 'Mc', 'Zs')
-                + r'\'~!%^&*()+=|\[\]:;,.<>/\?-]*')
+    # A backquoted name may hold any character but a backtick or a line break,
+    # such as the test name `4xx is not retried` or `returns "$value"`.
+    kt_space_name = r'[^`\r\n]+'
 
     kt_id = '(' + kt_name + '|`' + kt_space_name + '`)'
 

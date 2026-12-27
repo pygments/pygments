@@ -353,6 +353,8 @@ Version 2.22.0
     description of a feature (#704, #3367)
   * Gherkin: End a table whose rows have no blank before the closing ``|``,
     such as ``|a|b|`` (#565, #3371)
+  * Gherkin: Highlight the steps after a scenario without steps and after the
+    first scenario of a rule (#3826)
   * GLSL, HLSL: Recognize an exponent without a decimal point, such as
     ``1e3``, and the suffixes of numbers, such as ``10u``, ``1.5f`` and
     ``2.0lf``, as part of the number; in HLSL, also numbers such as ``.5``
@@ -407,6 +409,7 @@ Version 2.22.0
     operator (#1149, #3412)
   * Java: Recognize floats with more than one digit before the exponent or
     the suffix, such as ``12e3`` and ``1_000F`` (#3450)
+  * Java: Recognize the ``L`` suffix of the literal ``0L`` (#3829)
   * Java: Lex octal escapes such as ``'\123'`` in character literals, and
     Unicode escapes with more than one ``u`` (``'\uuuu0041'``) (#3713)
   * Java: Lex ``module`` as a name unless it starts an actual module
@@ -450,6 +453,8 @@ Version 2.22.0
     of a function, such as ``fun <T : Comparable<T>> maximum()`` (#1155, #3522)
   * Kotlin: Recognize ``!!`` and ``in`` in ``a!!in b`` as an operator and a
     keyword (#3808)
+  * Kotlin: Recognize any character in a name in backticks, such as
+    ``4xx is not retried`` and ``Builder$`` (#3822)
   * Kuin: Don't accept a colon before the exponent of a float literal
     (``1.5:e+3``)
   * Kusto: Lex ``$left`` and ``$right``, ``in~`` and ``!in~`` and more string
@@ -581,6 +586,8 @@ Version 2.22.0
     variables, such as ``$using:name`` (#3572)
   * PowerShell: Highlight numbers, with type suffixes and multipliers, such as
     ``1.5``, ``0xFF``, ``0b101``, ``100l`` and ``10MB`` (#3760)
+  * Procfile: Recognize comments, ``${...}`` and any character in a command,
+    and digits, ``_`` and ``-`` in the name of a process (#3824)
   * Prolog: Lex the dot after an integer as the end of the clause and not as
     part of the number, and lex escaped quotes in quoted atoms, escapes in
     character codes such as ``0'\n``, backquoted strings and digit groups;
@@ -668,6 +675,10 @@ Version 2.22.0
   * Rust: Recognize raw identifiers such as ``r#type``, also as the name of a
     function, type or module (#3803)
   * Rust: Support non-ASCII identifiers, lifetimes and labels (#3278)
+  * Rust: Recognize underscores in Unicode escapes, such as ``'\u{1F_600}'``
+    (#3827)
+  * Rust: Recognize Unicode escapes in strings, characters and C strings, and
+    not in byte strings and byte characters (#3827)
   * SAS: Highlight ``data``, ``run``, ``quit`` and ``proc`` at the start of the
     text and right after a ``;`` (#2680, #3439)
   * Sass: Lex a variable declaration whose name contains a hyphen, such as
@@ -743,6 +754,8 @@ Version 2.22.0
   * TOML: Keep up to two quotes before the closing delimiter of a multiline
     string inside the string, so that a following comment or key is no longer
     swallowed (#3633)
+  * TOML: Lex the whitespace and the newlines after a line-ending backslash
+    in a multiline string as whitespace (#3817)
   * T-SQL: Lex ``LEFT`` and ``RIGHT`` before ``JOIN`` or ``OUTER JOIN``,
     possibly with a join hint such as ``MERGE``, as keywords (#1540, #3444)
   * T-SQL: Support the ``N`` of a Unicode string such as ``N'text'`` (#3403)
@@ -753,7 +766,9 @@ Version 2.22.0
   * Typst: Lex chained inline code such as ``#datetime.today().display("foo")``,
     end inline code at a ``;``, and lex ``==`` and ``=>`` as single operators
     (#2874)
-  * Uxntal: Support a named comment such as ``(doc ... )``, and any other
+  * Typst: Recognize escaped characters in markup, such as ``\$`` and
+    ``\u{1F600}``, and the division operator ``/`` in code (#3823)
+  *Uxntal: Support a named comment such as ``(doc ... )``, and any other
     comment that starts with a token that begins with ``(`` (#2901, #3385)
   * Vala: Recognize identifiers with an ``@`` prefix, such as ``@class``
     (#2859, #2862)
@@ -778,13 +793,18 @@ Version 2.22.0
     (#3574)
   * VHDL: Recognize decimal literals with a fraction or an exponent and digit
     separators, such as ``3.14159``, ``1.0E-3`` and ``10_000e+3`` (#3533)
+  * VHDL: Recognize based literals with a fraction or an exponent, such as
+    ``16#F.FF#E+2`` and ``2#1_0#E+3`` (#3828)
   * VimL: Add the aliases ``vimscript`` and ``viml`` (#3193)
+  * Vyper: Recognize the operators ``^`` and ``~`` (#3821)
   * Wikitext: Lex the content of a ``<graph>`` tag as plain text, as for the
     other such tags (#3292)
   * X10: Highlight ``void`` as a type
   * YAML: Highlight block plain scalars as strings (#2149, #3443)
   * YAML: Lex an anchor or alias name that contains punctuation, such as
     ``&foo.bar`` or ``*foo/bar``, as one name (#3465)
+  * YAML: Recognize a key that has brackets, commas, quotes, ``?`` or ``#``
+    after its first character, such as ``/pets/{petId}:`` (#3816, #3825)
   * YARA: Support escaped quotes in strings, such as ``"a \"b\""`` (#2877)
 
 - Fixed superlinear regex blowup bugs and infinite loops:

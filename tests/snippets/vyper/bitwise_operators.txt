@@ -1,0 +1,36 @@
+---input---
+mask: uint256 = ~a
+flip: uint256 = a ^ b
+flags ^= mask
+
+---tokens---
+'mask:'       Name.Variable
+' '           Text.Whitespace
+'uint256'     Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'~'           Operator
+'a'           Name
+'\n'          Text.Whitespace
+
+'flip:'       Name.Variable
+' '           Text.Whitespace
+'uint256'     Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'^'           Operator
+' '           Text.Whitespace
+'b'           Name
+'\n'          Text.Whitespace
+
+'flags'       Name
+' '           Text.Whitespace
+'^'           Operator
+'='           Operator
+' '           Text.Whitespace
+'mask'        Name
+'\n'          Text.Whitespace
