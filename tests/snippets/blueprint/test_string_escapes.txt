@@ -1,0 +1,34 @@
+---input---
+Label {
+  label: "a \"quoted\" word";
+  tooltip-text: 'it\'s';
+  name: "Hello,\
+world!";
+}
+
+---tokens---
+'Label'       Name.Class.Ref
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'label'       Name.Property
+':'           Punctuation
+' '           Text.Whitespace
+'"a \\"quoted\\" word"' Literal.String.Double
+';'           Punctuation
+'\n  '        Text.Whitespace
+'tooltip-text' Name.Property
+':'           Punctuation
+' '           Text.Whitespace
+"'it\\'s'"    Literal.String.Single
+';'           Punctuation
+'\n  '        Text.Whitespace
+'name'        Name.Property
+':'           Punctuation
+' '           Text.Whitespace
+'"Hello,\\\nworld!"' Literal.String.Double
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
