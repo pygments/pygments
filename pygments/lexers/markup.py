@@ -590,14 +590,23 @@ class MarkdownLexer(RegexLexer):
              r'(?:^[ \t]*(?P=fence)`*[ \t]*(?:\n|\Z)|\Z)',
              String.Backtick),
 
+            # The text of a heading stops at the first '<!--', so that a line
+            # with many of them is scanned once, and a comment can end the line.
             # heading with '#' prefix (atx-style)
-            (r'(^#[^#].+)(\n)', bygroups(Generic.Heading, Text)),
+            (r'(^#[^#](?=[^\n])(?:(?!<!--)[^\n])*)(<!--[^\n]*?-->)?'
+             r'([^\n]*)(\n|\Z)',
+             bygroups(Generic.Heading, Comment, Generic.Heading, Text)),
             # subheading with '#' prefix (atx-style)
-            (r'(^#{2,6}[^#].+)(\n)', bygroups(Generic.Subheading, Text)),
+            (r'(^#{2,6}[^#](?=[^\n])(?:(?!<!--)[^\n])*)(<!--[^\n]*?-->)?'
+             r'([^\n]*)(\n|\Z)',
+             bygroups(Generic.Subheading, Comment, Generic.Subheading, Text)),
             # heading with '=' underlines (Setext-style)
-            (r'^(.+)(\n)(=+)(\n)', bygroups(Generic.Heading, Text, Generic.Heading, Text)),
+            (r'^((?:(?!<!--)[^\n])+)(<!--[^\n]*?-->)?(\n)(=+)(\n)',
+             bygroups(Generic.Heading, Comment, Text, Generic.Heading, Text)),
             # subheading with '-' underlines (Setext-style)
-            (r'^(.+)(\n)(-+)(\n)', bygroups(Generic.Subheading, Text, Generic.Subheading, Text)),
+            (r'^((?:(?!<!--)[^\n])+)(<!--[^\n]*?-->)?(\n)(-+)(\n)',
+             bygroups(Generic.Subheading, Comment, Text, Generic.Subheading,
+                      Text)),
             # task list
             (r'^([^\S\n]*)([*-] )(\[[ xX]\])( .+\n)',
             bygroups(Whitespace, Keyword, Keyword, using(this, state='inline'))),
@@ -646,6 +655,9 @@ class MarkdownLexer(RegexLexer):
             #   [an example][id]
             (r'(\[)([^]]+)(\])(\[)([^]]*)(\])',
              bygroups(Text, Name.Tag, Text, Text, Name.Label, Text)),
+            # an HTML comment, which can span lines; an unterminated one ends
+            # at the end of the text
+            (r'<!--[\s\S]*?(?:-->|\Z)', Comment),
 
             # general text, must come last!
             (r'[^\\\s]+', Text),

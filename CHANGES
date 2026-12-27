@@ -553,6 +553,8 @@ Version 2.22.0
     languages such as ``c++``, ``vb.net`` or ``{note}`` (#3749, #3743)
   * Markdown: Recognize a link definition on every line, also when its name
     starts with markup, such as ``[`name`]: https://example.com`` (#3808)
+  * Markdown: Recognize HTML comments, which can span lines and end a heading
+    line (#2273, #2316)
   * Mathematica: Recognize numbers with a base, a precision or an exponent,
     such as ``16^^FF``, ``1.5`20`` and ``1.5*^3``, strings with escaped quotes
     or on more than one line, and nested comments (#3784)
