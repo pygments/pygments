@@ -499,3 +499,18 @@ def test_pro_file_of_prolog_is_not_idl():
     text = 'parent(X, Y) :- father(X, Y).\nprofile(a).\n'
     assert not isinstance(get_lexer_for_filename('family.pro', text), IDLLexer)
     assert IDLLexer.analyse_text('program foo\nfunction foo(x)\n  pro = 1\n') == 0
+
+
+@pytest.mark.parametrize('shebang, name', [
+    ('#!/usr/bin/env lua', 'Lua'),
+    ('#!/usr/bin/lua5.4', 'Lua'),
+    ('#!/usr/bin/env luajit', 'Lua'),
+    ('#!/usr/bin/env moon', 'MoonScript'),
+])
+def test_guess_lua_shebang(shebang, name):
+    assert guess_lexer(f'{shebang}\nprint(1)\n').name == name
+
+
+def test_guess_lua_vim_modeline():
+    text = "local foo = 'bar'\n-- vim: set syntax=lua:\n"
+    assert guess_lexer(text).name == 'Lua'

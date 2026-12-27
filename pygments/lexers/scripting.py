@@ -14,7 +14,7 @@ from pygments.lexer import RegexLexer, include, bygroups, default, combined, \
     words
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Error, Whitespace, Other
-from pygments.util import get_bool_opt, get_list_opt
+from pygments.util import get_bool_opt, get_list_opt, shebang_matches
 
 __all__ = ['LuaLexer', 'LuauLexer', 'MoonScriptLexer', 'ChaiscriptLexer', 'LSLLexer',
            'AppleScriptLexer', 'RexxLexer', 'MOOCodeLexer', 'HybrisLexer',
@@ -197,6 +197,10 @@ class LuaLexer(RegexLexer):
                     yield index, Name, value
                 continue
             yield index, token, value
+
+    def analyse_text(text):
+        return shebang_matches(text, r'lua(jit)?[\d.-]*')
+
 
 def _luau_make_expression(should_pop, _s, _s_la):
     temp_list = [
@@ -619,6 +623,9 @@ class MoonScriptLexer(LuaLexer):
             if token == Punctuation and value == ".":
                 token = Operator
             yield index, token, value
+
+    def analyse_text(text):
+        return shebang_matches(text, r'moon')
 
 
 class ChaiscriptLexer(RegexLexer):

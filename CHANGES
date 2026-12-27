@@ -568,6 +568,7 @@ Version 2.22.0
   * Lua: Recognize a long string right after ``(``, ``{`` or ``,``, such as
     ``f([[text]])``, and a comparison such as ``a < 0 and b > -10`` (#3830,
     #3831)
+  * Lua, MoonScript: Recognize a shebang line when guessing the lexer (#1897)
   * Luau: Recognize long strings, escapes such as ``\x41`` and ``\u{48}``, the
     length operator ``#``, optional, pack and variadic types such as ``T?``,
     ``type function`` and attributes such as ``@native`` (#3832, #3833)
