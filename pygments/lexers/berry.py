@@ -93,7 +93,7 @@ class BerryLexer(RegexLexer):
             (rf'(?<=\.){_name}\b(?!\()', Name.Attribute, '#pop')
         ],
         'strings': [
-            (r'"([^\\]|\\.)*?"', String.Double, '#pop'),
-            (r'\'([^\\]|\\.)*?\'', String.Single, '#pop')
+            (r'(?<!\\)"([^\\]|\\.)*?"', String.Double, '#pop'),
+            (r'(?<!\\)\'([^\\]|\\.)*?\'', String.Single, '#pop')
         ]
     }

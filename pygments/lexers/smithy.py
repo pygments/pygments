@@ -79,8 +79,8 @@ class SmithyLexer(RegexLexer):
             # Text block: """...""", spanning escapes, lone 1-2 quotes, and any
             # other character up to the closing triple quote.
             (r'"""(?:\\.|"{1,2}(?!")|[^"\\])*"""', String.Doc),
-            (r'"(?:\\[\s\S]|[^"\\])*"', String.Double),
-            (r"'(?:\\[\s\S]|[^'\\])*'", String.Single),
+            (r'(?<!\\)"(?:\\[\s\S]|[^"\\])*"', String.Double),
+            (r"(?<!\\)'(?:\\[\s\S]|[^'\\])*'", String.Single),
             (r'[:,]+', Punctuation),
             (r'\s+', Whitespace),
         ]

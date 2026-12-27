@@ -1,0 +1,40 @@
+A quote after a backslash doesn't start a string, so the next real string is
+recognized.
+
+---input---
+{\"id\": 1, "name": "abc", \'x\': 'y'}
+
+---tokens---
+'{'           Punctuation
+'\\'          Error
+'"'           Error
+'id'          Name.Other
+'\\'          Error
+'"'           Error
+':'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'name'        Literal.String.Double
+'"'           Literal.String.Double
+':'           Operator
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'abc'         Literal.String.Double
+'"'           Literal.String.Double
+','           Punctuation
+' '           Text.Whitespace
+'\\'          Error
+"'"           Error
+'x'           Name.Other
+'\\'          Error
+"'"           Error
+':'           Operator
+' '           Text.Whitespace
+"'"           Literal.String.Single
+'y'           Literal.String.Single
+"'"           Literal.String.Single
+'}'           Punctuation
+'\n'          Text.Whitespace

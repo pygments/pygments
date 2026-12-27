@@ -680,8 +680,8 @@ class TcshLexer(RegexLexer):
             (r';', Punctuation),
         ],
         'data': [
-            (r'(?s)"(\\.|[^"\\])*"', String.Double),
-            (r"(?s)'(\\.|[^'\\])*'", String.Single),
+            (r'(?s)(?<!\\)"(\\.|[^"\\])*"', String.Double),
+            (r"(?s)(?<!\\)'(\\.|[^'\\])*'", String.Single),
             (r'\s+', Text),
             (r'[^=\s\[\]{}()$"\'`\\;#]+', Text),
             (r'\d+(?= |\Z)', Number),

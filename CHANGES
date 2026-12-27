@@ -253,6 +253,8 @@ Version 2.22.0
     ``1e-3``, ``2r1010``, ``017`` and ``+5`` (#3758)
   * CMake: Do not end a quoted argument at an escaped quote, such as
     ``"say \"hello\""`` (#3437)
+  * CMake: Recognize escape sequences in arguments without quotes, such as
+    ``-DNAME=\"text\"`` (#3813)
   * COBOL: Lex a name that starts with digits, such as ``800-CURRENT-DATE`` or
     ``88-Switch-Is-Good``, as a name, in fixed and free format (#1926, #3513)
   * Common Lisp: Recognize the form after ``#+nil`` as a comment (#3808)
@@ -459,6 +461,8 @@ Version 2.22.0
     (``1.5:e+3``)
   * Kusto: Lex ``$left`` and ``$right``, ``in~`` and ``!in~`` and more string
     and range operators, and fix the ``*.csl`` file name pattern (#3705)
+  * LDIF: Recognize values with blanks at the end of the line, and empty
+    values (#3813)
   * Less: Lex the values of variable definitions and the variable references
     in values; a hex color in a variable is no longer an ID selector
   * Less: Lex the blocks of at-rules like ``@media``, and nested rules, mixin
@@ -917,6 +921,10 @@ Version 2.22.0
     or ``(*``; such a comment runs to the end of the text
   * Haml, Scaml, Pug, Slim: Fix quadratic running time on many ``#{`` without
     a ``}``; such an interpolation runs to the end of the line
+  * 125 lexers, among them CSS, Django/Jinja, Groovy, JavaScript, Perl, Scala,
+    TypeScript and VimL: Fix quadratic running time on many escaped quotes
+    outside of a string, such as JSON in a line of a log file; in most of them
+    a quote after a backslash does not start a string (#3813)
   * Boogie, Silver, YARA, Handlebars, Org Mode, Red, REBOL, tiddler, Wikitext:
     Fix quadratic running time on many unclosed ``{``, ``{{`` or ``{{{``, on a
     long word without ``=`` or ``@``, and in Org Mode on many unclosed ``=``,

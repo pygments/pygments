@@ -50,7 +50,7 @@ class MesonLexer(RegexLexer):
         ],
         'string': [
             (r"[']{3}([']{0,2}([^\\']|\\([\s\S])))*[']{3}", String),
-            (r"'.*?(?<!\\)(\\\\)*?'", String),
+            (r"(?<!\\)'.*?(?<!\\)(\\\\)*?'", String),
         ],
         'keywords': [
             (words((
