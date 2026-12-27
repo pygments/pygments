@@ -164,6 +164,7 @@ Version 2.22.0
   * codetagify: Support tags with punctuation, such as ``TODO:`` and
     ``@todo``; the longest tag wins, and an empty ``codetags`` list does
     nothing (#3565)
+  * gobble: Reject a negative ``n`` with an ``OptionError`` (#3840)
 
 - Styles: The new methods ``token_style()``, ``iter_styles()`` and
   ``global_colors()`` return the style of a token, of all tokens and the colors

@@ -965,6 +965,8 @@ class GobbleFilter(Filter):
     def __init__(self, **options):
         Filter.__init__(self, **options)
         self.n = get_int_opt(options, 'n', 0)
+        if self.n < 0:
+            raise OptionError(f'Value for option n must be non-negative, got {self.n}')
 
     def gobble(self, value, left):
         if left < len(value):
