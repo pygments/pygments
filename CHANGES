@@ -353,6 +353,8 @@ Version 2.22.0
     description of a feature (#704, #3367)
   * Gherkin: End a table whose rows have no blank before the closing ``|``,
     such as ``|a|b|`` (#565, #3371)
+  * Gherkin: Highlight the steps after a scenario without steps and after the
+    first scenario of a rule (#3826)
   * GLSL, HLSL: Recognize an exponent without a decimal point, such as
     ``1e3``, and the suffixes of numbers, such as ``10u``, ``1.5f`` and
     ``2.0lf``, as part of the number; in HLSL, also numbers such as ``.5``
