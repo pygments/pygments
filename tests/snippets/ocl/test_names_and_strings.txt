@@ -1,0 +1,109 @@
+A name can have digits, a name after a dot is a property even if it is a
+keyword, a string can have escapes, and a string without its closing quote ends
+at the end of its line.
+
+---input---
+context A::f(x1: Integer): Boolean
+pre: x1 > 0 implies self.context = 'a\'b'
+inv: Set{1..3}->select(i1 | i1 > 0)->size() = 3 -- count
+inv: s = 'unterminated \
+inv: t = "double"
+
+---tokens---
+'context'     Keyword
+' '           Text.Whitespace
+'A'           Name
+'::'          Operator
+'f'           Name.Function.Call
+'('           Punctuation
+'x1'          Name
+':'           Punctuation
+' '           Text.Whitespace
+'Integer'     Keyword.Type
+')'           Punctuation
+':'           Punctuation
+' '           Text.Whitespace
+'Boolean'     Keyword.Type
+'\n'          Text.Whitespace
+
+'pre'         Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'x1'          Name
+' '           Text.Whitespace
+'>'           Operator
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+' '           Text.Whitespace
+'implies'     Operator.Word
+' '           Text.Whitespace
+'self'        Name.Builtin.Pseudo
+'.'           Operator
+'context'     Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'"           Literal.String.Single
+'a'           Literal.String.Single
+"\\'"         Literal.String.Escape
+'b'           Literal.String.Single
+"'"           Literal.String.Single
+'\n'          Text.Whitespace
+
+'inv'         Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'Set'         Keyword.Type
+'{'           Punctuation
+'1'           Literal.Number.Integer
+'..'          Operator
+'3'           Literal.Number.Integer
+'}'           Punctuation
+'->'          Operator
+'select'      Name.Builtin
+'('           Punctuation
+'i1'          Name
+' '           Text.Whitespace
+'|'           Operator
+' '           Text.Whitespace
+'i1'          Name
+' '           Text.Whitespace
+'>'           Operator
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+')'           Punctuation
+'->'          Operator
+'size'        Name.Builtin
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'3'           Literal.Number.Integer
+' '           Text.Whitespace
+'-- count'    Comment.Single
+'\n'          Text.Whitespace
+
+'inv'         Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'s'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'"           Literal.String.Single
+'unterminated ' Literal.String.Single
+'\\'          Literal.String.Escape
+'\n'          Text.Whitespace
+
+'inv'         Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'t'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'double'      Literal.String.Double
+'"'           Literal.String.Double
+'\n'          Text.Whitespace

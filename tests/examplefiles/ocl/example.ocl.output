@@ -1,0 +1,97 @@
+'-- this file contains some OCL constraints,' Comment.Single
+'\n\n'        Text.Whitespace
+
+'context'     Keyword
+' '           Text.Whitespace
+'UseCase'     Name
+'::'          Operator
+'specificationPath' Name
+':'           Punctuation
+'Set'         Keyword.Type
+'('           Punctuation
+'Namespace'   Name
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'-- [1] The operation specificationPath results in a set containing all surrounding Namespaces that are not instances of Package.' Comment.Single
+'\n'          Text.Whitespace
+
+'post'        Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'result'      Name.Builtin.Pseudo
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'self'        Name.Builtin.Pseudo
+'.'           Operator
+'allSurroundingNamespaces' Name.Attribute
+'->'          Operator
+'select'      Name.Builtin
+'('           Punctuation
+'n'           Name
+' '           Text.Whitespace
+'|'           Operator
+' '           Text.Whitespace
+'n'           Name
+'.'           Operator
+'oclIsKindOf' Name.Builtin
+'('           Punctuation
+'Subsystem'   Name
+')'           Punctuation
+' '           Text.Whitespace
+'or'          Operator.Word
+' '           Text.Whitespace
+'n'           Name
+'.'           Operator
+'oclIsKindOf' Name.Builtin
+'('           Punctuation
+'Class'       Name
+')'           Punctuation
+')'           Punctuation
+'\n\n'        Text.Whitespace
+
+'context'     Keyword
+' '           Text.Whitespace
+'ActivityGraph' Name
+'\n'          Text.Whitespace
+
+'-- [1] An ActivityGraph specifies the dynamics of (i) a Package, or (ii) a Classifier (including UseCase), or (iii) a BehavioralFeature.' Comment.Single
+'\n'          Text.Whitespace
+
+'inv'         Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'('           Punctuation
+'self'        Name.Builtin.Pseudo
+'.'           Operator
+'context'     Name.Attribute
+'.'           Operator
+'oclIsTypeOf' Name.Builtin
+'('           Punctuation
+'Package'     Name
+')'           Punctuation
+' '           Text.Whitespace
+'xor'         Operator.Word
+' \n\t'       Text.Whitespace
+'self'        Name.Builtin.Pseudo
+'.'           Operator
+'context'     Name.Attribute
+'.'           Operator
+'oclIsKindOf' Name.Builtin
+'('           Punctuation
+'Classifier'  Name
+')'           Punctuation
+' '           Text.Whitespace
+'xor'         Operator.Word
+' \n\t'       Text.Whitespace
+'self'        Name.Builtin.Pseudo
+'.'           Operator
+'context'     Name.Attribute
+'.'           Operator
+'oclIsKindOf' Name.Builtin
+'('           Punctuation
+'BehavioralFeature' Name
+')'           Punctuation
+')'           Punctuation
+'\n'          Text.Whitespace
