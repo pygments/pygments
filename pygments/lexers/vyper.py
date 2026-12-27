@@ -104,7 +104,7 @@ class VyperLexer(RegexLexer):
                       Keyword.Type, Punctuation)),
 
             # Operators and Punctuation
-            (r'\+|\-|\*|/|<=?|>=?|==|!=|=|\||&|%', Operator),
+            (r'\+|\-|\*|/|<=?|>=?|==|!=|=|\||&|%|\^|~', Operator),
             (r'[.,:;()\[\]{}]', Punctuation),
 
             # Other variable names and types
