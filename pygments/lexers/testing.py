@@ -8,7 +8,7 @@
     :license: BSD, see LICENSE for details.
 """
 
-from pygments.lexer import RegexLexer, include, bygroups
+from pygments.lexer import RegexLexer, include, bygroups, default
 from pygments.token import Comment, Keyword, Name, String, Number, Generic, Text
 
 __all__ = ['GherkinLexer', 'TAPLexer']
@@ -40,18 +40,29 @@ class GherkinLexer(RegexLexer):
         'comments': [
             (r'^[ \t]*#.*$', Comment),
         ],
+        # Tags are on a line of their own, so that an ``@`` in the text of a
+        # description is no tag.
+        'tags': [
+            (r'^([ \t]*)(@[^@\r\n\t ]+)', bygroups(Text, Name.Tag), 'tag_line'),
+        ],
+        'tag_line': [
+            (r'([ \t]+)(@[^@\r\n\t ]+)', bygroups(Text, Name.Tag)),
+            default('#pop'),
+        ],
         'feature_elements': [
             (step_keywords, bygroups(Text, Keyword), "step_content_stack"),
             # A `Rule` groups scenarios, so scenario and examples keywords
             # may nest inside a scenario section.
             include('scenario_sections_on_stack'),
             include('comments'),
+            include('tags'),
             (r"\s|.", Text),
         ],
         'feature_elements_on_stack': [
             (step_keywords, bygroups(Text, Keyword), "#pop:2"),
             include('scenario_sections_on_stack'),
             include('comments'),
+            include('tags'),
             (r"\s|.", Text),
         ],
         'examples_table': [
@@ -61,13 +72,15 @@ class GherkinLexer(RegexLexer):
             (r"\s|.", Text),
         ],
         'examples_table_header': [
-            (blank_run_start + '(' + blank + r'+)(\|)(\s*$)',
+            (blank_run_start + '(' + blank + r'*)(\|)(\s*$)',
              bygroups(Text, Keyword, Text), "#pop:2"),
             include('comments'),
-            (r"\\\|", Name.Variable),
             (blank_run_start + '(' + blank + r'*)(\|)',
              bygroups(Text, Keyword)),
-            (r"[^|]", Name.Variable),
+            # A column name is a variable; it can have blanks inside.
+            (rf'(?:\\\||[^|\s])+(?:{blank}+(?:\\\||[^|\s])+)*', Name.Variable),
+            (blank + '+', Text),
+            (r'\n', Text),
         ],
         'scenario_sections_on_stack': [
             (feature_element_keywords,
@@ -82,10 +95,11 @@ class GherkinLexer(RegexLexer):
         'narrative': [
             include('scenario_sections_on_stack'),
             include('comments'),
+            include('tags'),
             (r"\s|.", Text),
         ],
         'table_vars': [
-            (r'<[^>]+>', Name.Variable),
+            (r'<[^<>]+>', Name.Variable),
         ],
         'numbers': [
             (r'(\d+\.?\d*|\d*\.\d+)([eE][+-]?[0-9]+)?', Number),
@@ -114,7 +128,7 @@ class GherkinLexer(RegexLexer):
             (r'\s|.', Text),
         ],
         'table_content': [
-            (blank_run_start + '(' + blank + r'+)(\|)(\s*$)',
+            (blank_run_start + '(' + blank + r'*)(\|)(\s*$)',
              bygroups(Text, Keyword, Text), "#pop"),
             include('comments'),
             (r"\\\|", String),
@@ -135,8 +149,7 @@ class GherkinLexer(RegexLexer):
             (r'"', String, "double_string"),
             include('table_vars'),
             include('numbers'),
-            (blank_run_start + '(' + blank + r'*)(@[^@\r\n\t ]+)',
-             bygroups(Text, Name.Tag)),
+            include('tags'),
             (step_keywords, bygroups(Text, Keyword),
              'step_content_root'),
             (feature_keywords, bygroups(Text, Keyword, Keyword, Generic.Heading),
@@ -167,25 +180,35 @@ class TAPLexer(RegexLexer):
 
     tokens = {
         'root': [
+            # YAML diagnostics may contain text that looks like nested TAP.
+            # A block ends at its closing marker or at the next opening
+            # marker with the same indentation, so that a run of opening
+            # markers without a closing one is not scanned again and again.
+            (r'^((?: {4})*  )---\n'
+             r'(?:(?!\1---\n)(?=\1|[ \t]*\n).*\n)*?^\1\.\.\.\n', Text),
+
+            # Subtests indent their TAP stream by four spaces per level.
             # A TAP version may be specified.
-            (r'^TAP version \d+\n', Name.Namespace),
+            (r'^((?: {4})*)(TAP version \d+\n)',
+             bygroups(Text, Name.Namespace)),
 
             # Specify a plan with a plan line.
-            (r'^1\.\.\d+', Keyword.Declaration, 'plan'),
+            (r'^((?: {4})*)(1\.\.\d+)',
+             bygroups(Text, Keyword.Declaration), 'plan'),
 
             # A test failure
-            (r'^(not ok)([^\S\n]*)(\d*)',
-             bygroups(Generic.Error, Text, Number.Integer), 'test'),
+            (r'^((?: {4})*)(not ok)([^\S\n]*)(\d*)',
+             bygroups(Text, Generic.Error, Text, Number.Integer), 'test'),
 
             # A test success
-            (r'^(ok)([^\S\n]*)(\d*)',
-             bygroups(Keyword.Reserved, Text, Number.Integer), 'test'),
+            (r'^((?: {4})*)(ok)([^\S\n]*)(\d*)',
+             bygroups(Text, Keyword.Reserved, Text, Number.Integer), 'test'),
 
             # Diagnostics start with a hash.
-            (r'^#.*\n', Comment),
+            (r'^((?: {4})*)(#.*\n)', bygroups(Text, Comment)),
 
             # TAP's version of an abort statement.
-            (r'^Bail out!.*\n', Generic.Error),
+            (r'^((?: {4})*)(Bail out!.*\n)', bygroups(Text, Generic.Error)),
 
             # TAP ignores any unrecognized lines.
             (r'^.*\n', Text),

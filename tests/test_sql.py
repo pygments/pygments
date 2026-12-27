@@ -11,10 +11,12 @@ import pytest
 from pygments.lexers import get_lexer_for_filename, guess_lexer_for_filename
 from pygments.lexers.sql import name_between_bracket_re, \
     name_between_backtick_re, tsql_go_re, tsql_declare_re, \
-    tsql_variable_re, MySqlLexer, SqlLexer, TransactSqlLexer
+    tsql_variable_re, MySqlLexer, PostgresConsoleLexer, PostgresLexer, \
+    SqlLexer, SqliteConsoleLexer, TransactSqlLexer
 from pygments.lexers.templates import SqlJinjaLexer
 
-from pygments.token import Comment, Name, Number, Punctuation, Whitespace
+from pygments.token import Comment, Generic, Name, Number, Punctuation, \
+    Whitespace
 
 
 @pytest.fixture(scope='module')
@@ -42,6 +44,16 @@ def _assert_tokens_match(lexer, text, expected_tokens_without_trailing_newline):
         actual_tokens = tuple(actual_tokens[:-1])
     assert expected_tokens_without_trailing_newline == actual_tokens, \
         f'text must yield expected tokens: {text}'
+
+
+def test_sqlite_console_offsets():
+    text = 'SQLite version 3\nsqlite> SELECT\n   ...> 1;\n1\nsqlite> SELECT 2;\n'
+    offset = 0
+    for index, _, value in SqliteConsoleLexer().get_tokens_unprocessed(text):
+        assert index == offset
+        assert text[index:index + len(value)] == value
+        offset += len(value)
+    assert offset == len(text)
 
 
 def test_can_lex_float(lexer):
@@ -124,3 +136,21 @@ def test_sql_filename_defaults_to_sql_lexer():
     jinja_sql = "SELECT * FROM {{ ref('users') }}\n"
     assert isinstance(get_lexer_for_filename('demo.sql', jinja_sql), SqlJinjaLexer)
     assert isinstance(get_lexer_for_filename('demo.sql.j2', ansi_sql), SqlJinjaLexer)
+
+
+def test_postgres_delegated_body_offsets():
+    # the tokens of a function body have their positions in the whole text
+    text = 'CREATE FUNCTION f() RETURNS int AS $$\nSELECT 1\n$$ LANGUAGE sql;\n'
+    pos = 0
+    for index, _, value in PostgresLexer().get_tokens_unprocessed(text):
+        assert index == pos
+        pos += len(value)
+    assert pos == len(text)
+
+
+def test_psql_prompts_in_delegated_body():
+    text = ('db=> CREATE FUNCTION f() RETURNS int AS $body$\n'
+            'db$> SELECT 42\n'
+            'db$> $body$ LANGUAGE sql;\n')
+    tokens = list(PostgresConsoleLexer().get_tokens(text))
+    assert [v for t, v in tokens if t is Generic.Prompt] == ['db=>', 'db$>', 'db$>']

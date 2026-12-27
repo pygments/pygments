@@ -13,6 +13,7 @@ import re
 from pygments.lexer import RegexLexer, bygroups, include, words, using, default
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Generic
+from pygments.util import get_bool_opt
 
 __all__ = ['FortranLexer', 'FortranFixedLexer']
 
@@ -20,6 +21,16 @@ __all__ = ['FortranLexer', 'FortranFixedLexer']
 class FortranLexer(RegexLexer):
     """
     Lexer for FORTRAN 90 code.
+
+    Additional options accepted:
+
+    `backslash_escapes`
+        Treat backslashes in strings as escape characters (default: ``False``).
+        A backslash is an ordinary character in Fortran, and in GNU Fortran
+        unless it is compiled with ``-fbackslash``; set this to ``True`` for
+        code that is compiled with it, or for a compiler with C-style strings.
+
+        .. versionadded:: 2.22
     """
     name = 'Fortran'
     url = 'https://fortran-lang.org/'
@@ -29,6 +40,12 @@ class FortranLexer(RegexLexer):
     version_added = '0.10'
     flags = re.IGNORECASE | re.MULTILINE
 
+    def __init__(self, **options):
+        escapes = get_bool_opt(options, 'backslash_escapes', False)
+        self._tokens = self.__class__.get_variant_tokens(
+            'escapes' if escapes else 'literal')
+        RegexLexer.__init__(self, **options)
+
     # Data Types: INTEGER, REAL, COMPLEX, LOGICAL, CHARACTER and DOUBLE PRECISION
     # Operators: **, *, +, -, /, <, >, <=, >=, ==, /=
     # Logical (?): NOT, AND, OR, EQV, NEQV
@@ -36,7 +53,8 @@ class FortranLexer(RegexLexer):
     # Builtins:
     # http://gcc.gnu.org/onlinedocs/gcc-3.4.6/g77/Table-of-Intrinsic-Functions.html
 
-    tokens = {
+    token_variants = True
+    _states = {
         'root': [
             (r'^#.*\n', Comment.Preproc),
             (r'!.*\n', Comment),
@@ -155,11 +173,6 @@ class FortranLexer(RegexLexer):
             (r'\.(eq|ne|lt|le|gt|ge|not|and|or|eqv|neqv)\.', Operator.Word),
         ],
 
-        'strings': [
-            (r'(?s)"(\\.|[^"\\])*"', String.Double),
-            (r"(?s)'(\\.|[^'\\])*'", String.Single),
-        ],
-
         'nums': [
             (r'\d+(?![.e])(_([1-9]|[a-z]\w*))?', Number.Integer),
             (r'[+-]?\d*\.\d+([ed][-+]?\d+)?(_([1-9]|[a-z]\w*))?', Number.Float),
@@ -168,10 +181,32 @@ class FortranLexer(RegexLexer):
         ],
     }
 
+    tokens = {
+        # a quote is written twice inside a string
+        'literal': {
+            **_states,
+            'strings': [
+                (r'"(?:""|[^"])*"', String.Double),
+                (r"'(?:''|[^'])*'", String.Single),
+            ],
+        },
+        'escapes': {
+            **_states,
+            # an unterminated string ends at the end of the text
+            'strings': [
+                (r'(?s)"(?:\\.|[^"\\])*(?:"|\\?\Z)', String.Double),
+                (r"(?s)'(?:\\.|[^'\\])*(?:'|\\?\Z)", String.Single),
+            ],
+        },
+    }
+    del _states
+
 
 class FortranFixedLexer(RegexLexer):
     """
     Lexer for fixed format Fortran.
+
+    Accepts the `backslash_escapes` option documented for `FortranLexer`.
     """
     name = 'FortranFixed'
     aliases = ['fortranfixed']
@@ -183,7 +218,7 @@ class FortranFixedLexer(RegexLexer):
 
     def _lex_fortran(self, match, ctx=None):
         """Lex a line just as free form fortran without line break."""
-        lexer = FortranLexer()
+        lexer = FortranLexer(**self.options)
         text = match.group(0) + "\n"
         for index, token, value in lexer.get_tokens_unprocessed(text):
             value = value.replace('\n', '')

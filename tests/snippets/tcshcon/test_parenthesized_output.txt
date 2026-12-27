@@ -1,0 +1,38 @@
+---input---
+host> echo result
+plain result
+(cached) result
+(notice)
+(venv) host> echo result
+(cached) result
+(any)> ls -lh
+
+---tokens---
+'host>'       Generic.Prompt
+' '           Text
+'echo '       Name.Builtin
+'result'      Text
+'\n'          Text
+
+'plain result\n' Generic.Output
+
+'(cached) result\n' Generic.Output
+
+'(notice)\n'  Generic.Output
+
+'(venv)'      Generic.Prompt.VirtualEnv
+' '           Text
+'host>'       Generic.Prompt
+' '           Text
+'echo '       Name.Builtin
+'result'      Text
+'\n'          Text
+
+'(cached) result\n' Generic.Output
+
+'(any)>'      Generic.Prompt
+' '           Text
+'ls'          Text
+' '           Text
+'-lh'         Text
+'\n'          Text

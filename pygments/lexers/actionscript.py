@@ -35,7 +35,7 @@ class ActionScriptLexer(RegexLexer):
         'root': [
             (r'\s+', Whitespace),
             (r'//.*?\n', Comment.Single),
-            (r'/\*.*?\*/', Comment.Multiline),
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
             (r'/(\\\\|\\[^\\]|[^/\\\n])*/[gim]*', String.Regex),
             (r'[~^*!%&<>|+=:;,/?\\-]+', Operator),
             (r'[{}\[\]();.]+', Punctuation),
@@ -147,7 +147,7 @@ class ActionScript3Lexer(RegexLexer):
             (r'(new)(\s+)(' + typeidentifier + r')(\s*)(\()',
              bygroups(Keyword, Whitespace, Keyword.Type, Whitespace, Operator)),
             (r'//.*?\n', Comment.Single),
-            (r'/\*.*?\*/', Comment.Multiline),
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
             (r'/(\\\\|\\[^\\]|[^\\\n])*/[gisx]*', String.Regex),
             (r'(\.)(' + identifier + r')', bygroups(Operator, Name.Attribute)),
             (r'(case|default|for|each|in|while|do|break|return|continue|if|else|'

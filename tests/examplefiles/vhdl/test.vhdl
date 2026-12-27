@@ -110,6 +110,8 @@ end testbench_for_top;
 function compare(A: std_logic, B: std_Logic) return std_logic is
     constant pi : real := 3.14159;
     constant half_pi : real := pi / 2.0;
+    constant clock_hz : integer := 10_000e+3;
+    constant tolerance : real := 1.0_5E-6;
     constant cycle_time : time := 2 ns;
     constant N, N5 : integer := 5;
 begin

@@ -39,7 +39,7 @@ class WhileyLexer(RegexLexer):
             # don't parse empty comment as doc comment
             (r'/\*\*/', Comment.Multiline),
             (r'(?s)/\*\*.*?\*/', String.Doc),
-            (r'(?s)/\*.*?\*/', Comment.Multiline),
+            (r'(?s)/\*.*?(?:\*/|\Z)', Comment.Multiline),
 
             # Keywords
             (words((

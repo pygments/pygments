@@ -33,6 +33,13 @@ JS_IDENT = JS_IDENT_START + '(?:' + JS_IDENT_PART + ')*'
 JS_IDENT_LOOSE = r'(?!\d)(?:[$a-zA-Z0-9_]|[^\x00-\x7f\s]|\\u[a-fA-F0-9]{4})+'
 JS_ESCAPE = r'\\(?:x[0-9a-fA-F]{2}|u(?:[0-9a-fA-F]{4}|\{[0-9a-fA-F]+\})|\r\n|.)'
 
+# ES2021 lets a single "_" separate digits of a numeric literal, but not lead
+# it, trail it or double up, so each run of digits is "digit (_? digit)*".
+JS_DEC = r'[0-9](?:_?[0-9])*'
+JS_BIN = r'[01](?:_?[01])*'
+JS_OCT = r'[0-7](?:_?[0-7])*'
+JS_HEX = r'[0-9a-fA-F](?:_?[0-9a-fA-F])*'
+
 
 class JavascriptLexer(RegexLexer):
     """
@@ -54,7 +61,7 @@ class JavascriptLexer(RegexLexer):
             (r'\s+', Whitespace),
             (r'<!--', Comment),
             (r'//.*?$', Comment.Single),
-            (r'/\*.*?\*/', Comment.Multiline)
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline)
         ],
         'slashstartsregex': [
             include('commentsandwhitespace'),
@@ -72,14 +79,16 @@ class JavascriptLexer(RegexLexer):
             include('commentsandwhitespace'),
 
             # Numeric literals
-            (r'0[bB][01]+n?', Number.Bin),
-            (r'0[oO]?[0-7]+n?', Number.Oct),  # Browsers support "0o7" and "07" (< ES5) notations
-            (r'0[xX][0-9a-fA-F]+n?', Number.Hex),
-            (r'[0-9]+n', Number.Integer),  # Javascript BigInt requires an "n" postfix
+            (r'0[bB]' + JS_BIN + r'n?', Number.Bin),
+            (r'0[oO]' + JS_OCT + r'n?', Number.Oct),
+            (r'0[0-7]+n?', Number.Oct),  # legacy octal: "07", without separators
+            (r'0[xX]' + JS_HEX + r'n?', Number.Hex),
+            (r'' + JS_DEC + r'n', Number.Integer),  # Javascript BigInt requires an "n" postfix
             # Javascript doesn't have actual integer literals, so every other
             # numeric literal is handled by the regex below (including "normal")
             # integers
-            (r'(\.[0-9]+|[0-9]+\.[0-9]*|[0-9]+)([eE][-+]?[0-9]+)?', Number.Float),
+            (r'(\.' + JS_DEC + r'|' + JS_DEC + r'\.(?:' + JS_DEC + r')?|' + JS_DEC +
+             r')(?:[eE][-+]?' + JS_DEC + r')?', Number.Float),
 
             (r'\.\.\.|=>', Punctuation),
             # after x++ or x--, a slash is a division
@@ -87,7 +96,7 @@ class JavascriptLexer(RegexLexer):
             (r'~|\?\?=?|\?|:|\\(?=\n)|'
              r'(<<|>>>?|==?|!=?|(?:\*\*|\|\||&&|[-<>+*%&|^/]))=?', Operator, 'slashstartsregex'),
             (r'[{(\[;,]', Punctuation, 'slashstartsregex'),
-            (r'(\.)(' + JS_IDENT + r')(?=[ \t]*\()',
+            (r'(\.)(' + JS_IDENT_LOOSE + r')(?=[ \t]*\()',
              bygroups(Punctuation, Name.Function.Call)),
             (r'[})\].]', Punctuation),
 
@@ -132,7 +141,7 @@ class JavascriptLexer(RegexLexer):
             (r"'(?=(?:[^'\\\n]|\\.)*')", String.Single, 'string-single'),
             (r'`', String.Backtick, 'interp'),
             # private identifier
-            (r'#' + JS_IDENT, Name),
+            (r'#' + JS_IDENT_LOOSE, Name),
         ],
         # a string does not continue after an unescaped newline
         'string-double': [
@@ -380,7 +389,7 @@ class LiveScriptLexer(RegexLexer):
     tokens = {
         'commentsandwhitespace': [
             (r'\s+', Whitespace),
-            (r'/\*.*?\*/', Comment.Multiline),
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
             (r'(#.*?)(\n)', bygroups(Comment.Single, Whitespace)),
         ],
         'multilineregex': [
@@ -504,7 +513,7 @@ class DartLexer(RegexLexer):
             (r'\b(library|source|part of|part)\b', Keyword),
             (r'[^\S\n]+', Whitespace),
             (r'(//.*?)(\n)', bygroups(Comment.Single, Whitespace)),
-            (r'/\*.*?\*/', Comment.Multiline),
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
             (r'\b(mixin)(\s+)(class)\b(\s+)',
              bygroups(Keyword.Declaration, Whitespace, Keyword.Declaration,
                       Whitespace), 'class'),
@@ -544,14 +553,19 @@ class DartLexer(RegexLexer):
             # pseudo-keyword negate intentionally left out
         ],
         'class': [
+            # unnamed extension: "extension on Type"
+            (r'on(?=\s+[a-zA-Z_$])', Keyword.Declaration, '#pop'),
             (r'[a-zA-Z_$]\w*', Name.Class, '#pop')
         ],
         'import_decl': [
             include('string_literal'),
             (r'\s+', Whitespace),
-            (r'\b(as|deferred|show|hide)\b', Keyword),
+            (r'(//.*?)(\n)', bygroups(Comment.Single, Whitespace)),
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
+            (r'\b(as|deferred|if|show|hide)\b', Keyword),
             (r'[a-zA-Z_$]\w*', Name),
-            (r',', Punctuation),
+            (r'==', Operator),
+            (r'[(),.]', Punctuation),
             (r';', Punctuation, '#pop')
         ],
         'string_literal': [
@@ -649,14 +663,14 @@ class LassoLexer(RegexLexer):
             (r'\[noprocess\]', Comment.Preproc, 'noprocess'),
             (r'\[', Comment.Preproc, 'squarebrackets'),
             (r'<\?(lasso(script)?|=)', Comment.Preproc, 'anglebrackets'),
-            (r'<(!--.*?-->)?', Other),
+            (r'<(!--.*?(?:-->|\Z))?', Other),
             (r'[^[<]+', Other),
         ],
         'nosquarebrackets': [
             (r'\[noprocess\]', Comment.Preproc, 'noprocess'),
             (r'\[', Other),
             (r'<\?(lasso(script)?|=)', Comment.Preproc, 'anglebrackets'),
-            (r'<(!--.*?-->)?', Other),
+            (r'<(!--.*?(?:-->|\Z))?', Other),
             (r'[^[<]+', Other),
         ],
         'noprocess': [
@@ -680,7 +694,7 @@ class LassoLexer(RegexLexer):
             (r'\s+', Whitespace),
             (r'(//.*?)(\s*)$', bygroups(Comment.Single, Whitespace)),
             (r'/\*\*!.*?\*/', String.Doc),
-            (r'/\*.*?\*/', Comment.Multiline),
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
         ],
         'lasso': [
             # whitespace/comments
@@ -930,7 +944,7 @@ class ObjectiveJLexer(RegexLexer):
             (r'(\\)(\n)',
                 bygroups(String.Escape, Whitespace)),  # line continuation
             (r'//(\n|[\s\S]*?[^\\]\n)', Comment.Single),
-            (r'/(\\\n)?[*][\s\S]*?[*](\\\n)?/', Comment.Multiline),
+            (r'/(\\\n)?[*][\s\S]*?(?:[*](\\\n)?/|\Z)', Comment.Multiline),
             (r'<!--', Comment),
         ],
         'slashstartsregex': [
@@ -1083,7 +1097,7 @@ class ObjectiveJLexer(RegexLexer):
         ],
         'macro': [
             (r'[^/\n]+', Comment.Preproc),
-            (r'/[*][\s\S]*?[*]/', Comment.Multiline),
+            (r'/[*][\s\S]*?(?:[*]/|\Z)', Comment.Multiline),
             (r'(//.*?)(\n)', bygroups(Comment.Single, Whitespace), '#pop'),
             (r'/', Comment.Preproc),
             (r'(?<=\\)\n', Whitespace),
@@ -1235,7 +1249,7 @@ class MaskLexer(RegexLexer):
         'root': [
             (r'\s+', Whitespace),
             (r'(//.*?)(\n)', bygroups(Comment.Single, Whitespace)),
-            (r'/\*.*?\*/', Comment.Multiline),
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
             (r'[{};>]', Punctuation),
             (r"'''", String, 'string-trpl-single'),
             (r'"""', String, 'string-trpl-double'),
@@ -1578,7 +1592,7 @@ class JuttleLexer(RegexLexer):
         'commentsandwhitespace': [
             (r'\s+', Whitespace),
             (r'(//.*?)(\n)', bygroups(Comment.Single, Whitespace)),
-            (r'/\*.*?\*/', Comment.Multiline)
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline)
         ],
         'slashstartsregex': [
             include('commentsandwhitespace'),
@@ -1654,6 +1668,7 @@ class NodeConsoleLexer(Lexer):
 
         curcode = ''
         insertions = []
+        offset = 0
 
         for match in all_lines_re.finditer(text):
             line = match.group()
@@ -1674,15 +1689,18 @@ class NodeConsoleLexer(Lexer):
                 curcode += code
             else:
                 if curcode:
-                    yield from do_insertions(insertions,
-                        jslexer.get_tokens_unprocessed(curcode))
+                    for i, t, v in do_insertions(insertions,
+                            jslexer.get_tokens_unprocessed(curcode)):
+                        yield offset + i, t, v
 
                     curcode = ''
                     insertions = []
 
-                yield from do_insertions([],
-                    jslexer.get_tokens_unprocessed(line))
+                for i, t, v in jslexer.get_tokens_unprocessed(line):
+                    yield match.start() + i, t, v
+                offset = match.end()
 
         if curcode or insertions:
-            yield from do_insertions(insertions,
-                jslexer.get_tokens_unprocessed(curcode))
+            for i, t, v in do_insertions(insertions,
+                    jslexer.get_tokens_unprocessed(curcode)):
+                yield offset + i, t, v

@@ -626,7 +626,7 @@ class ChaiscriptLexer(RegexLexer):
         'commentsandwhitespace': [
             (r'\s+', Text),
             (r'//.*?\n', Comment.Single),
-            (r'/\*.*?\*/', Comment.Multiline),
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
             (r'^#.*?\n', Comment.Single)
         ],
         'slashstartsregex': [
@@ -1268,7 +1268,7 @@ class HybrisLexer(RegexLexer):
              r'(\s*)(\()', bygroups(Keyword, Name.Function, Text, Operator)),
             (r'[^\S\n]+', Text),
             (r'//.*?\n', Comment.Single),
-            (r'/\*.*?\*/', Comment.Multiline),
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
             (r'@[a-zA-Z_][\w.]*', Name.Decorator),
             (r'(break|case|catch|next|default|do|else|finally|for|foreach|of|'
              r'unless|if|new|return|switch|me|throw|try|while)\b', Keyword),
@@ -1413,7 +1413,7 @@ class EasytrieveLexer(RegexLexer):
             (r'\*.*\n', Comment.Single),
             (r'\n+', Whitespace),
             # Macro argument
-            (r'&' + _NON_DELIMITER_OR_COMMENT_PATTERN + r'+\.', Name.Variable,
+            (r'&[^&' + _DELIMITERS_OR_COMENT + r']+\.', Name.Variable,
              'after_macro_argument'),
             # Macro call
             (r'%' + _NON_DELIMITER_OR_COMMENT_PATTERN + r'+', Name.Variable),
@@ -1427,8 +1427,8 @@ class EasytrieveLexer(RegexLexer):
             # Procedure declaration
             # The name must not contain whitespace, and the whitespace after the
             # optional dot belongs to the dot, so a run of whitespace can only be
-            # matched in one way.
-            (r'([^\s\'.,():*]+)(\s*)(?:(\.)(\s*))?(PROC)(\s*\n)',
+            # matched in one way. A name starts at the start of a word.
+            (r'(?<![^\s\'.,():*])([^\s\'.,():*]+)(\s*)(?:(\.)(\s*))?(PROC)(\s*\n)',
              bygroups(Name.Function, Whitespace, Operator, Whitespace,
                       Keyword.Declaration, Whitespace)),
             (r'[0-9]+\.[0-9]*', Number.Float),

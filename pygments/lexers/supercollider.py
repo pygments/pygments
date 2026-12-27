@@ -35,7 +35,7 @@ class SuperColliderLexer(RegexLexer):
             (r'\s+', Text),
             (r'<!--', Comment),
             (r'//.*?\n', Comment.Single),
-            (r'/\*.*?\*/', Comment.Multiline)
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline)
         ],
         'slashstartsregex': [
             include('commentsandwhitespace'),

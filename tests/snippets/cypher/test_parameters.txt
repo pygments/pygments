@@ -23,10 +23,10 @@ SET f.`key` = $`odd name`
 ':'           Punctuation
 'KNOWS'       Name
 '*'           Punctuation
-'1'           Literal.Number
+'1'           Literal.Number.Integer
 '.'           Punctuation
 '.'           Punctuation
-'3'           Literal.Number
+'3'           Literal.Number.Integer
 ' '           Text.Whitespace
 '{'           Punctuation
 'since'       Name

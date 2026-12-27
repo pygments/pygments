@@ -103,7 +103,10 @@ class CypherLexer(RegexLexer):
         ],
         'barewords': [
             (r'[a-z]\w*', Name),
-            (r'\d+', Number),
+            (r'0x[0-9a-f]+', Number.Hex),
+            (r'0o[0-7]+', Number.Oct),
+            (r'\d+(?:\.\d+(?:e[+-]?\d+)?|e[+-]?\d+)', Number.Float),
+            (r'\d+', Number.Integer),
         ],
         'comment': [
             (r'//.*$', Comment.Single),

@@ -1265,7 +1265,7 @@ class Tads3Lexer(RegexLexer):
             (rf'^{_ws_pp}*#({_comment_multiline}|[^\n]|(?<=\\)\n)*\n?',
              Comment.Preproc),
             (_comment_single, Comment.Single),
-            (_comment_multiline, Comment.Multiline),
+            (r'/\*(?:[^*]|\*(?!/))*(?:\*/|\Z)', Comment.Multiline),
             (rf'\\+\n+{_ws_pp}*#?|\n+|([^\S\n]|\\)+', Text)
         ],
 

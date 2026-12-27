@@ -14,7 +14,8 @@ from pygments.lexer import Lexer, RegexLexer, include, bygroups, default, \
     using, this, words, do_insertions, all_lines_re
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Other, Generic
-from pygments.util import get_bool_opt, get_list_opt, shebang_matches
+from pygments.util import get_bool_opt, get_list_opt, shebang_matches, \
+    heredoc_rule
 
 __all__ = ['ZephirLexer', 'PsyshConsoleLexer', 'PhpLexer']
 
@@ -42,7 +43,7 @@ class ZephirLexer(RegexLexer):
         'commentsandwhitespace': [
             (r'\s+', Text),
             (r'//.*?\n', Comment.Single),
-            (r'/\*.*?\*/', Comment.Multiline)
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline)
         ],
         'slashstartsregex': [
             include('commentsandwhitespace'),
@@ -188,10 +189,8 @@ class PhpLexer(RegexLexer):
         'php': [
             (r'\?>', Comment.Preproc, '#pop'),
             # a heredoc without a terminator extends to the end of the text
-            (r'(<<<)([\'"]?)(' + _ident_nons + r')'
-             r'(?:(\2\n.*?\n[^\S\n]*)(\3)(?!\w|[^\x00-\x7f])(;?)(\n?)|(\2\n.*\Z))',
-             bygroups(String, String, String.Delimiter, String, String.Delimiter,
-                      Punctuation, Text, String)),
+            heredoc_rule('<<<', r'[^\S\n]*', suffix='', name=_ident_nons,
+                         end=r'(?!\w|[^\x00-\x7f])', space=''),
             (r'\s+', Text),
             (r'#\[', Punctuation, 'attribute'),
             # a closing tag ends the comment as well
@@ -204,9 +203,9 @@ class PhpLexer(RegexLexer):
             (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
             (r'(->|::)(\s*)(' + _ident_nons + ')',
              bygroups(Operator, Text, Name.Attribute)),
-            # stop before a comment or a heredoc
-            (r'[~!%^&*+=|:.<>/@-]'
-             r'(?:(?!//|/\*|<<<[\'"]?(?:[_a-z]|[^\x00-\x7f]))[~!%^&*+=|:.<>/@-])*',
+            # stop before a comment, a heredoc or a float
+            (r'(?!\.\d)[~!%^&*+=|:.<>/@-]'
+             r'(?:(?!//|/\*|\.\d|<<<[\'"]?(?:[_a-z]|[^\x00-\x7f]))[~!%^&*+=|:.<>/@-])*',
              Operator),
             (r'\?', Operator),  # don't add to the charclass above!
             (r'[\[\]{}();,]+', Punctuation),
@@ -228,7 +227,8 @@ class PhpLexer(RegexLexer):
              r'array|E_ALL|NULL|final|php_user_filter|interface|'
              r'implements|public|private|protected|abstract|clone|try|'
              r'catch|throw|this|use|namespace|trait|yield( from)?|'
-             r'finally|match|readonly)\b', Keyword),
+             r'finally|match|readonly|callable|enum|fn|goto|instanceof|'
+             r'insteadof)\b', Keyword),
             (r'(true|false|null)\b', Keyword.Constant),
             include('magicconstants'),
             (r'\$\{', Name.Variable, 'variablevariable'),
@@ -276,7 +276,8 @@ class PhpLexer(RegexLexer):
         'string': [
             (r'"', String.Double, '#pop'),
             (r'[^{$"\\]+', String.Double),
-            (r'\\([nrt"$\\]|[0-7]{1,3}|x[0-9a-f]{1,2})', String.Escape),
+            (r'\\([nrtvef"$\\]|[0-7]{1,3}|x[0-9a-f]{1,2}|u\{[0-9a-f]+\})',
+             String.Escape),
             (r'\$' + _ident_nons + r'(\[\S+?\]|->' + _ident_nons + ')?',
              String.Interpol),
             (r'(\{\$\{)(.*?)(\}\})',

@@ -9,7 +9,7 @@
 """
 
 from pygments.plugin import find_plugin_styles
-from pygments.util import ClassNotFound
+from pygments.util import ClassNotFound, load_class_from_file
 from pygments.styles._mapping import STYLES
 
 #: A dictionary of built-in styles, mapping style names to
@@ -51,6 +51,23 @@ def get_style_by_name(name):
         return getattr(mod, cls)
     except AttributeError:
         raise ClassNotFound(f"Could not find style class {cls!r} in style module.")
+
+
+def load_style_from_file(filename, stylename="CustomStyle"):
+    """
+    Return a style class loaded from the provided file, relative to the current
+    directory.
+
+    The file is expected to contain a Style class named ``stylename`` (by
+    default, CustomStyle). Users should be very careful with the input, because
+    this method is equivalent to running ``eval()`` on the input file.
+
+    Will raise :exc:`pygments.util.ClassNotFound` if there are any errors
+    loading the style.
+
+    .. versionadded:: 2.22
+    """
+    return load_class_from_file(filename, stylename, 'style')
 
 
 def get_all_styles():

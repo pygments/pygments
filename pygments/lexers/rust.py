@@ -114,7 +114,7 @@ class RustLexer(RegexLexer):
             # Prelude (taken from Rust's src/libstd/prelude.rs)
             builtin_funcs_types,
             builtin_macros,
-            (r'(?:r#)?[a-zA-Z_\u0080-\U0010ffff]\w*(?=\s*::)', Name.Namespace.Ref),
+            (r'(?:r#)?' + ident + r'(?=\s*::)', Name.Namespace.Ref),
             # Path separators, so types don't catch them.
             (r'::\b', Punctuation),
             # Types in positions.
@@ -146,7 +146,8 @@ class RustLexer(RegexLexer):
             # String literals (C strings allow both byte and Unicode escapes)
             (r'[bc]"', String, 'bytestring'),
             (r'"', String, 'string'),
-            (r'(?s)[bc]?r(#*)".*?"\1', String),
+            # a raw string without an end runs to the end of the text
+            (r'(?s)[bc]?r(#*)".*?(?:"\1|\Z)', String),
 
             # Lifetime names
             (r"'", Operator, 'lifetime'),
@@ -156,10 +157,10 @@ class RustLexer(RegexLexer):
             (r'[{}()\[\],.;]', Punctuation),
             (r'[+\-*/%&|<>^!~@=:?]', Operator),
 
+            # Raw identifiers (before plain identifiers, which would take the r)
+            (r'r#' + ident, Name),
             # Identifiers
             (ident, Name),
-            # Raw identifiers
-            (r'r#' + ident, Name),
 
             # Attributes
             (r'#!?\[', Comment.Preproc, 'attribute['),
@@ -183,7 +184,7 @@ class RustLexer(RegexLexer):
         ],
         'modname': [
             (r'\s+', Whitespace),
-            (ident, Name.Namespace, '#pop'),
+            (r'(?:r#)?' + ident, Name.Namespace, '#pop'),
             default('#pop'),
         ],
         'use-path': [
@@ -193,8 +194,8 @@ class RustLexer(RegexLexer):
             (r'/\*', Comment.Multiline, 'comment'),
             (r'as\b', Keyword, 'use-alias'),
             (r'\b(?:self|super|crate)\b', Keyword),
-            (r'(?:r#)?[a-zA-Z_\u0080-\U0010ffff]\w*(?=\s*::)', Name.Namespace),
-            (r'(?:r#)?[a-zA-Z_\u0080-\U0010ffff]\w*', use_name),
+            (r'(?:r#)?' + ident + r'(?=\s*::)', Name.Namespace),
+            (r'(?:r#)?' + ident, use_name),
             (r'::|[{},*]', Punctuation),
             default('#pop'),
         ],
@@ -202,12 +203,12 @@ class RustLexer(RegexLexer):
             (r'\s+', Whitespace),
             (r'//[^\n]*', Comment.Single),
             (r'/\*', Comment.Multiline, 'comment'),
-            (r'(?:r#)?[a-zA-Z_\u0080-\U0010ffff]\w*', Name, '#pop'),
+            (r'(?:r#)?' + ident, Name, '#pop'),
             default('#pop'),
         ],
         'funcname': [
             (r'\s+', Whitespace),
-            (ident, Name.Function, '#pop'),
+            (r'(?:r#)?' + ident, Name.Function, '#pop'),
             default('#pop'),
         ],
         'typename': [
@@ -220,15 +221,15 @@ class RustLexer(RegexLexer):
             (r"'", Operator, 'lifetime'),
             builtin_funcs_types,
             keyword_types,
-            (ident, Name.Class, '#pop'),
+            (r'(?:r#)?' + ident, Name.Class, '#pop'),
             default('#pop'),
         ],
         'type-reference': [
-            (r'(?:r#)?[a-zA-Z_\u0080-\U0010ffff]\w*(?=\s*::)', Name.Namespace.Ref),
+            (r'(?:r#)?' + ident + r'(?=\s*::)', Name.Namespace.Ref),
             (r'::', Punctuation),
             builtin_funcs_types,
             keyword_types,
-            (r'(?:r#)?[a-zA-Z_\u0080-\U0010ffff]\w*', Name.Class.Ref, '#pop'),
+            (r'(?:r#)?' + ident, Name.Class.Ref, '#pop'),
             include('typename'),
         ],
         'lifetime': [

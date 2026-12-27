@@ -1,0 +1,64 @@
+---input---
+Scenario Outline: a
+  Given <first name> and <x>
+  Examples:
+    | first name |  x | a\|b |
+    | foo        |  1 | 2    |
+
+---tokens---
+'Scenario Outline' Keyword
+':'           Keyword
+' a'          Generic.Subheading
+'\n'          Text
+
+'  '          Text
+'Given '      Keyword
+'<first name>' Name.Variable
+' '           Text
+'a'           Text
+'n'           Text
+'d'           Text
+' '           Text
+'<x>'         Name.Variable
+''            Keyword
+'\n'          Text
+
+'  '          Text
+'Examples'    Keyword
+':'           Keyword
+'\n'          Text
+
+'    '        Text
+'|'           Keyword
+' '           Text
+'first name'  Name.Variable
+' '           Text
+'|'           Keyword
+'  '          Text
+'x'           Name.Variable
+' '           Text
+'|'           Keyword
+' '           Text
+'a\\|b'       Name.Variable
+' '           Text
+'|'           Keyword
+'\n'          Text
+
+'    '        Text
+'|'           Keyword
+' '           Literal.String
+'f'           Literal.String
+'o'           Literal.String
+'o'           Literal.String
+'        '    Text
+'|'           Keyword
+' '           Literal.String
+' '           Literal.String
+'1'           Literal.String
+' '           Text
+'|'           Keyword
+' '           Literal.String
+'2'           Literal.String
+'    '        Text
+'|'           Keyword
+'\n'          Text

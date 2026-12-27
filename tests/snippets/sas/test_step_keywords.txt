@@ -116,7 +116,7 @@ procedure;
 "'"           Literal.String
 '\n'          Text.Whitespace
 
-'/* quit; */' Comment
+'/* quit; */' Comment.Multiline
 '\n'          Text.Whitespace
 
 '* proc print;' Comment

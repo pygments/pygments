@@ -1,0 +1,92 @@
+---input---
+numbers = [ 42, 0xFF, 1.5, 1.5e3, 1e-3 ]
+chars = [ 'a', '\n', '\'', '\u{1F600}', '"' ]
+string = "tab\t quote\" \u{00E9}"
+triple = """
+say "hello" \t
+"""
+x = y
+
+---tokens---
+'numbers'     Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'['           Punctuation
+' '           Text.Whitespace
+'42'          Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'0xFF'        Literal.Number.Hex
+','           Punctuation
+' '           Text.Whitespace
+'1.5'         Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1.5e3'       Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1e-3'        Literal.Number.Float
+' '           Text.Whitespace
+']'           Punctuation
+'\n'          Text.Whitespace
+
+'chars'       Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'['           Punctuation
+' '           Text.Whitespace
+"'a'"         Literal.String.Char
+','           Punctuation
+' '           Text.Whitespace
+"'\\n'"       Literal.String.Char
+','           Punctuation
+' '           Text.Whitespace
+"'\\''"       Literal.String.Char
+','           Punctuation
+' '           Text.Whitespace
+"'\\u{1F600}'" Literal.String.Char
+','           Punctuation
+' '           Text.Whitespace
+'\'"\''       Literal.String.Char
+' '           Text.Whitespace
+']'           Punctuation
+'\n'          Text.Whitespace
+
+'string'      Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"'           Literal.String
+'tab'         Literal.String
+'\\t'         Literal.String.Escape
+' quote'      Literal.String
+'\\"'         Literal.String.Escape
+' '           Literal.String
+'\\u{00E9}'   Literal.String.Escape
+'"'           Literal.String
+'\n'          Text.Whitespace
+
+'triple'      Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"""'         Literal.String
+'\nsay '      Literal.String
+'"'           Literal.String
+'hello'       Literal.String
+'"'           Literal.String
+' '           Literal.String
+'\\t'         Literal.String.Escape
+'\n'          Literal.String
+
+'"""'         Literal.String
+'\n'          Text.Whitespace
+
+'x'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'y'           Name.Variable
+'\n'          Text.Whitespace

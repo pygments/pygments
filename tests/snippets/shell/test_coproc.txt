@@ -1,0 +1,23 @@
+---input---
+coproc mycat { cat; }
+coproc sleep 1
+
+---tokens---
+'coproc'      Keyword
+' '           Text.Whitespace
+'mycat'       Text
+' '           Text.Whitespace
+'{'           Operator
+' '           Text.Whitespace
+'cat'         Text
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Operator
+'\n'          Text.Whitespace
+
+'coproc'      Keyword
+' '           Text.Whitespace
+'sleep'       Text
+' '           Text.Whitespace
+'1'           Literal.Number
+'\n'          Text.Whitespace

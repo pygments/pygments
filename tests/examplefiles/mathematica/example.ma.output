@@ -4,7 +4,9 @@
 ' '           Text.Whitespace
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
-'(* This is a comment *)' Comment
+'(*'          Comment
+' This is a comment ' Comment
+'*)'          Comment
 '\n'          Text.Whitespace
 
 'Global`'     Name.Namespace

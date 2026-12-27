@@ -340,7 +340,7 @@ class MCSchemaLexer(RegexLexer):
         'commentsandwhitespace': [
             (r'\s+', Whitespace),
             (r'//[^\n]*$', Comment.Single),
-            (r'/\*.*?\*/', Comment.Multiline)
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline)
         ],
         'slashstartsregex': [
             include('commentsandwhitespace'),

@@ -29,6 +29,15 @@ def test_options_are_escaped_by_default(option):
     assert '&quot;&gt;&lt;g x=&quot;' in svg
 
 
+def test_adjacent_tokens_with_the_same_style_are_one_tspan():
+    outfile = StringIO()
+    SvgFormatter(nowrap=True).format(
+        [(Token.Keyword, 'if'), (Token.Keyword.Constant, 'None'),
+         (Token.Text, ''), (Token.Keyword, ' or')], outfile)
+    assert outfile.getvalue().count('<tspan') == 1
+    assert 'ifNone&#160;or</tspan>' in outfile.getvalue()
+
+
 @pytest.mark.parametrize('option', ['fontfamily', 'fontsize'])
 def test_raw_options(option):
     svg = _format(raw_options=True, **{option: INJECTION})

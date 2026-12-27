@@ -44,7 +44,7 @@ class SourcePawnLexer(RegexLexer):
             (r'\s+', Text),
             (r'\\\n', Text),  # line continuation
             (r'/(\\\n)?/(\n|[\s\S]*?[^\\]\n)', Comment.Single),
-            (r'/(\\\n)?\*[\s\S]*?\*(\\\n)?/', Comment.Multiline),
+            (r'/(\\\n)?\*[\s\S]*?(?:\*(\\\n)?/|\Z)', Comment.Multiline),
             (r'[{}]', Punctuation),
             (r'L?"', String, 'string'),
             (r"L?'(\\.|\\[0-7]{1,3}|\\x[a-fA-F0-9]{1,2}|[^\\\'\n])'", String.Char),
@@ -71,7 +71,7 @@ class SourcePawnLexer(RegexLexer):
         ],
         'macro': [
             (r'[^/\n]+', Comment.Preproc),
-            (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
             (r'//[^\n]*\n', Comment.Single, '#pop'),
             (r'/', Comment.Preproc),
             (r'(?<=\\)\n', Comment.Preproc),
@@ -155,7 +155,7 @@ class PawnLexer(RegexLexer):
             (r'\s+', Text),
             (r'\\\n', Text),  # line continuation
             (r'/(\\\n)?/(\n|[\s\S]*?[^\\]\n)', Comment.Single),
-            (r'/(\\\n)?\*[\w\W]*?\*(\\\n)?/', Comment.Multiline),
+            (r'/(\\\n)?\*[\w\W]*?(?:\*(\\\n)?/|\Z)', Comment.Multiline),
             (r'[{}]', Punctuation),
             (r'L?"', String, 'string'),
             (r"L?'(\\.|\\[0-7]{1,3}|\\x[a-fA-F0-9]{1,2}|[^\\\'\n])'", String.Char),
@@ -182,7 +182,7 @@ class PawnLexer(RegexLexer):
         ],
         'macro': [
             (r'[^/\n]+', Comment.Preproc),
-            (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
             (r'//[^\n]*\n', Comment.Single, '#pop'),
             (r'/', Comment.Preproc),
             (r'(?<=\\)\n', Comment.Preproc),

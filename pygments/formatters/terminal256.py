@@ -247,6 +247,7 @@ class Terminal256Formatter(Formatter):
         return Formatter.format(self, tokensource, outfile)
 
     def format_unencoded(self, tokensource, outfile):
+        self._lineno = 0
         if self.linenos:
             self._write_lineno(outfile)
 

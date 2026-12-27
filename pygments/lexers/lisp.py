@@ -496,7 +496,7 @@ class CommonLispLexer(RegexLexer):
             (r'#\d+#', Operator),
 
             # read-time comment
-            (r'#+nil' + terminated + r'\s*\(', Comment.Preproc, 'commented-form'),
+            (r'#\+nil' + terminated + r'\s*\(', Comment.Preproc, 'commented-form'),
 
             # read-time conditional
             (r'#[+-]', Operator),
@@ -2469,6 +2469,8 @@ class ShenLexer(RegexLexer):
             if self._relevant(token):
                 break
             yield index, token, value
+        else:
+            return  # the input ends before the declared name
 
         if declaration == 'datatype':
             prev_was_colon = False
@@ -2490,6 +2492,8 @@ class ShenLexer(RegexLexer):
                 if self._relevant(token):
                     break
                 yield index, token, value
+            else:
+                return  # the input ends after the name
             if value == '{' and token == Literal:
                 yield index, Punctuation, value
                 for index, token, value in self._process_signature(tokens):

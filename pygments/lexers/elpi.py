@@ -105,7 +105,8 @@ class ElpiLexer(RegexLexer):
         ],
         '_elpi-comment': [
             (r'%[^\n]*\n', Comment),
-            (r'/(?:\\\n)?[*](?:[^*]|[*](?!(?:\\\n)?/))*[*](?:\\\n)?/', Comment),
+            (r'/(?:\\\n)?[*](?:[^*]|[*](?!(?:\\\n)?/))*'
+             r'(?:[*](?:\\\n)?/|\Z)', Comment),
             (r"\s+", Text.Whitespace),
         ],
         'elpi-indexing-expr':[

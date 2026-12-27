@@ -110,7 +110,7 @@ class LogtalkLexer(RegexLexer):
             (r'^\s*:-\s', Punctuation, 'directive'),
             # Comments
             (r'%[^\n]*\n', Comment),
-            (r'/\*[\s\S]*?\*/', Comment),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment),
             # Whitespace
             (r'\n', Text),
             (r'\s+', Text),
@@ -302,7 +302,7 @@ class LogtalkLexer(RegexLexer):
             (r'[()\[\],.|]', Text),
             # Comments
             (r'%[^\n]*\n', Comment),
-            (r'/\*[\s\S]*?\*/', Comment),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment),
             # Whitespace
             (r'\n', Text),
             (r'\s+', Text),

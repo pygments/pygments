@@ -71,7 +71,7 @@ class SoongLexer(RegexLexer):
         ],
         'comments': [
             (r'//.*', Comment.Single),
-            (r'/(\\\n)?[*][\s\S]*?[*](\\\n)?/', Comment.Multiline),
+            (r'/(\\\n)?[*][\s\S]*?(?:[*](\\\n)?/|\Z)', Comment.Multiline),
         ],
         'expr': [
             (r'(true|false)\b', Name.Builtin),

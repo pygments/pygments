@@ -1,0 +1,36 @@
+---input---
+a[href$=".pdf"], input[name$=title] {
+  color: $link-color;
+}
+
+---tokens---
+'a'           Name.Tag
+'['           Operator
+'href'        Name.Tag
+'$'           Operator
+'='           Operator
+'"'           Literal.String.Double
+'.pdf'        Literal.String.Double
+'"'           Literal.String.Double
+']'           Operator
+','           Operator
+' '           Text.Whitespace
+'input'       Name.Tag
+'['           Operator
+'name'        Name.Tag
+'$'           Operator
+'='           Operator
+'title'       Name.Tag
+']'           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'color'       Name.Attribute
+':'           Operator
+' '           Text.Whitespace
+'$link-color' Name.Variable
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

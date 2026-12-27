@@ -297,7 +297,7 @@ class FactorLexer(RegexLexer):
             # comments
             (r'!\s+.*$', Comment),
             (r'#!\s+.*$', Comment),
-            (r'/\*\s+[\s\S]*?\s\*/', Comment),
+            (r'/\*\s+[\s\S]*?(?:\s\*/|\Z)', Comment),
 
             # boolean constants
             (r'[tf]\b', Name.Constant),

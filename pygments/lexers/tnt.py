@@ -194,6 +194,9 @@ class TNTLexer(Lexer):
         self.cur = []
         start = end = self.whitespace(0, text)
         while start <= end < len(text):
+            # the tokens that the handler of IndexError discards start here,
+            # until the next step of the line sets another mark
+            orig = len(self.cur)
             try:
                 # try line number
                 while text[end] in self.NUMBERS:
@@ -208,6 +211,8 @@ class TNTLexer(Lexer):
                         del self.cur[orig:]
                         start = end = self.error_till_line_end(end, text)
                         continue
+                if start >= len(text):  # a line number ends the text
+                    break
                 # at this point it could be a comment
                 match = self.COMMENT.match(text, start)
                 if match is not None:
@@ -252,7 +257,7 @@ class TNTLexer(Lexer):
                 # skip whitespace after rule
                 start = end = self.whitespace(end, text)
                 # line marker
-                if text[start] == '(':
+                if start < len(text) and text[start] == '(':
                     orig = len(self.cur)
                     try:
                         start = end = self.lineno(start, text)
@@ -262,9 +267,6 @@ class TNTLexer(Lexer):
                         continue
                     start = end = self.whitespace(start, text)
             except IndexError:
-                try:
-                    del self.cur[orig:]
-                except NameError:
-                    pass  # if orig was never defined, fine
+                del self.cur[orig:]
                 start = end = self.error_till_line_end(start, text)
         return self.cur

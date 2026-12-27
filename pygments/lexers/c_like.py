@@ -35,6 +35,7 @@ class PikeLexer(CppLexer):
 
     tokens = {
         'statements': [
+            (r'case\b', Keyword, 'case-value'),
             (words((
                 'catch', 'new', 'private', 'protected', 'public', 'gauge',
                 'throw', 'throws', 'class', 'interface', 'implement', 'abstract',
@@ -106,7 +107,7 @@ class ClayLexer(RegexLexer):
         'root': [
             (r'\s+', Whitespace),
             (r'//[^\n]*$', Comment.Single),
-            (r'/(\\\n)?[*][\s\S]*?[*](\\\n)?/', Comment.Multiline),
+            (r'/(\\\n)?[*][\s\S]*?(?:[*](\\\n)?/|\Z)', Comment.Multiline),
             (words(('public', 'private', 'import', 'as', 'record', 'variant',
                     'instance', 'define', 'overload', 'default',
                     'external', 'alias', 'rvalue', 'ref',
@@ -199,7 +200,7 @@ class ValaLexer(RegexLexer):
             (r'\s+', Whitespace),
             (r'\\\n', Text),  # line continuation
             (r'//(\n|[\s\S]*?[^\\]\n)', Comment.Single),
-            (r'/(\\\n)?[*][\s\S]*?[*](\\\n)?/', Comment.Multiline),
+            (r'/(\\\n)?[*][\s\S]*?(?:[*](\\\n)?/|\Z)', Comment.Multiline),
         ],
         'statements': [
             (r'(?s)""".*?"""', String),  # verbatim strings
@@ -211,18 +212,23 @@ class ValaLexer(RegexLexer):
             (r'0x[0-9a-fA-F]+[Ll]?', Number.Hex),
             (r'0[0-7]+[Ll]?', Number.Oct),
             (r'\d+[Ll]?', Number.Integer),
-            (r'[~!%^&*+=|?:<>/-]', Operator),
+            # A slash after a postfix increment or decrement means division.
+            (r'\+\+|--', Operator),
+            (r'\?\?|&&|\|\||[!=<>+-]', Operator, 'possible-regex'),
+            (r'[~%^&*|?:/]', Operator),
             (r'(\[)(Compact|Immutable|(?:Boolean|Simple)Type)(\])',
              bygroups(Punctuation, Name.Decorator, Punctuation)),
             # TODO: "correctly" parse complex code attributes
             (r'(\[)(CCode|(?:Integer|Floating)Type)',
              bygroups(Punctuation, Name.Decorator)),
-            (r'[()\[\],.]', Punctuation),
+            (r'[(,{]', Punctuation, 'possible-regex'),
+            (r'[)\[\].]', Punctuation),
+            (r'return\b', Keyword, 'possible-regex'),
             (words((
                 'as', 'base', 'break', 'case', 'catch', 'construct', 'continue',
                 'default', 'delete', 'do', 'else', 'enum', 'finally', 'for',
                 'foreach', 'get', 'if', 'in', 'is', 'lock', 'new', 'out', 'params',
-                'return', 'set', 'sizeof', 'switch', 'this', 'throw', 'try',
+                'set', 'sizeof', 'switch', 'this', 'throw', 'try',
                 'typeof', 'while', 'yield'), suffix=r'\b'),
              Keyword),
             (words((
@@ -245,7 +251,7 @@ class ValaLexer(RegexLexer):
                 'ulong', 'unichar', 'ushort'), suffix=r'\b'),
              Keyword.Type),
             (r'(true|false|null)\b', Name.Builtin),
-            (r'[a-zA-Z_]\w*', Name),
+            (r'@?[a-zA-Z_]\w*', Name),
         ],
         'root': [
             include('whitespace'),
@@ -254,8 +260,13 @@ class ValaLexer(RegexLexer):
         'statement': [
             include('whitespace'),
             include('statements'),
-            ('[{}]', Punctuation),
+            (r'\}', Punctuation),
             (';', Punctuation, '#pop'),
+        ],
+        'possible-regex': [
+            include('whitespace'),
+            (r'/(?:[^/\\\n]|\\.)+/[ismxo]*', String.Regex, '#pop'),
+            default('#pop'),
         ],
         'string': [
             (r'"', String, '#pop'),
@@ -741,13 +752,26 @@ class PromelaLexer(CLexer):
     }
 
 
+class _FlexCLexer(CLexer):
+    tokens = {
+        'keywords': [
+            (words(('yylex', 'yyleng', 'yytext', 'yymore', 'yyless', 'yywrap',
+                    'yyin', 'yyout', 'yylineno', 'YYSTATE', 'YY_START',
+                    'BEGIN', 'INITIAL', 'REJECT', 'ECHO', 'input', 'unput',
+                    'yyinput', 'yyunput', 'yy_push_state', 'yy_pop_state',
+                    'yy_top_state'), suffix=r'\b'), Name.Builtin),
+            inherit,
+        ],
+    }
+
+
 class FlexLexer(RegexLexer):
     """
     Lexer for `Flex <https://github.com/westes/flex>`_ scanner definitions.
     """
 
     name = 'Flex'
-    aliases = ['flex']
+    aliases = ['flex', 'lex']
     filenames = ['*.lex', '*.l']
     mimetypes = ['text/x-lex']
     url = 'https://github.com/westes/flex'
@@ -762,7 +786,7 @@ class FlexLexer(RegexLexer):
             (r'^(%option|%s|%x|%array|%pointer)\b', Keyword, 'directive'),
             (r'^([a-zA-Z_][\w-]*)([ \t]+)',
              bygroups(Name.Constant, Whitespace), 'definition-pattern'),
-            (r'^[ \t]+[^\n]*', using(CLexer)),
+            (r'^[ \t]+[^\n]*', using(_FlexCLexer)),
             (r'/\*', Comment.Multiline, 'comment'),
             (r'[ \t\r]+|\n', Whitespace),
             (r'\S+', Text),
@@ -778,19 +802,27 @@ class FlexLexer(RegexLexer):
         # Flex copies everything in %{ ... %} to the generated C source.
         'verbatim': [
             (r'^%\}[^\S\n]*(?:\n|$)', Comment.Preproc, '#pop'),
-            (r'(?s:.+?)(?=^%\}[^\S\n]*(?:\n|$)|\Z)', using(CLexer)),
+            (r'(?s:.+?)(?=^%\}[^\S\n]*(?:\n|$)|\Z)', using(_FlexCLexer)),
         ],
         'rules': [
             (r'^%%[ \t]*(?:\r?\n|$)', Comment.Preproc, ('#pop', 'usercode')),
             (r'^%\{[^\S\n]*(?:\n|$)', Comment.Preproc, 'verbatim'),
             # Start condition scopes enclose rules, not C statements.
             (r'^(<[^>\n]*>)([ \t]*)(\{)([ \t]*)(\n|$)',
-             bygroups(Name.Label, Whitespace, Punctuation, Whitespace, Whitespace)),
+             bygroups(Name.Label, Whitespace, Punctuation, Whitespace, Whitespace), 'scope'),
             (r'^\}[ \t]*(?:\r?\n|$)', Punctuation),
-            (r'^[ \t]+[^\n]*', using(CLexer)),
+            (r'^[ \t]+[^\n]*', using(_FlexCLexer)),
             (r'[ \t\r]+', Whitespace),
             (r'\n', Whitespace),
             default('rule-pattern'),
+        ],
+        'scope': [
+            (r'^[ \t]*\}[ \t]*(?:\r?\n|$)', Punctuation, '#pop'),
+            (r'^([ \t]*)(<[^>\n]*>)([ \t]*)(\{)([ \t]*)(\n|$)',
+             bygroups(Whitespace, Name.Label, Whitespace, Punctuation,
+                      Whitespace, Whitespace), 'scope'),
+            (r'^[ \t]+(?=\S)', Whitespace),
+            include('rules'),
         ],
         'definition-pattern': [
             (r'\n', Whitespace, '#pop'),
@@ -854,21 +886,21 @@ class FlexLexer(RegexLexer):
             (r'"', String.Double, 'c-string'),
             (r"'", String.Char, 'c-char'),
             (r'\\\n', Whitespace),
-            (r'[^\'"/\n\\]+', using(CLexer)),
-            (r'[/\\]', using(CLexer)),
+            (r'[^\'"/\n\\]+', using(_FlexCLexer)),
+            (r'[/\\]', using(_FlexCLexer)),
             (r'\n', Whitespace, '#pop'),
         ],
         # Consume C strings and comments before braces so they cannot affect
         # nesting. Other C fragments are delegated to the C lexer.
         'c-block': [
-            (r'^[ \t]*\#(?:[^\n\\]|\\[^\n]|\\\n)*', using(CLexer)),
+            (r'^[ \t]*\#(?:[^\n\\]|\\[^\n]|\\\n)*', using(_FlexCLexer)),
             (r'/\*', Comment.Multiline, 'comment'),
             (r'//[^\n]*', Comment.Single),
             (r'"', String.Double, 'c-string'),
             (r"'", String.Char, 'c-char'),
             (r'\{', Punctuation, '#push'),
             (r'\}', Punctuation, '#pop'),
-            (r'[^{}\'"/\n]+', using(CLexer)),
+            (r'[^{}\'"/\n]+', using(_FlexCLexer)),
             (r'\n', Whitespace),
             (r'/', Operator),
         ],
@@ -890,6 +922,6 @@ class FlexLexer(RegexLexer):
             (r'\*', Comment.Multiline),
         ],
         'usercode': [
-            (r'[\s\S]+', using(CLexer)),
+            (r'[\s\S]+', using(_FlexCLexer)),
         ],
     }

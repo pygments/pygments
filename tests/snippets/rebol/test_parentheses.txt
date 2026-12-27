@@ -1,0 +1,30 @@
+---input---
+files: [%"Photos (2026)/family (1).jpg" %"a^"b (c)"]
+comment [print (1 + 2)]
+print 1
+
+---tokens---
+'files:'      Generic.Subheading
+' '           Text
+'['           Generic.Strong
+'%"'          Name.Decorator
+'Photos (2026)/family (1).jpg' Name.Decorator
+'"'           Name.Decorator
+' '           Text
+'%"'          Name.Decorator
+'a'           Name.Decorator
+'^"'          Name.Decorator
+'b (c)'       Name.Decorator
+'"'           Name.Decorator
+']'           Generic.Strong
+'\n'          Text
+
+'comment ['   Comment
+'print (1 + 2)' Comment
+']'           Comment
+'\n'          Text
+
+'print'       Name.Builtin
+' '           Text
+'1'           Literal.Number
+'\n'          Text

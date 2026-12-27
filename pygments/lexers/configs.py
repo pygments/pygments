@@ -51,8 +51,15 @@ class IniLexer(RegexLexer):
         'root': [
             (r'\s+', Whitespace),
             (r'[;#].*', Comment.Single),
+            # a quoted string on a line of its own, such as an item of a list
+            (r'''("[^"\n]*"|'[^'\n]*')(,?)([ \t]*)([;#].*)?$''',
+             bygroups(String, String, Whitespace, Comment.Single)),
             (r'(\[.*?\])([ \t]*)$', bygroups(Keyword, Whitespace)),
-            (rf'''{_key}([ \t]*)([=:])([ \t]*)(["'])''',
+            # a quoted key can have a delimiter inside
+            (r'''("[^"\n]*"|'[^'\n]*')([ \t]*)([=:])([ \t]*)(["'])''',
+             bygroups(Name.Attribute, Whitespace, Operator, Whitespace, String),
+             "quoted_value"),
+            (rf'''(?!["']){_key}([ \t]*)([=:])([ \t]*)(["'])''',
              bygroups(Name.Attribute, Whitespace, Operator, Whitespace, String),
              "quoted_value"),
             (rf'{_first_key}([ \t]*)([=:])([ \t]*)((?:[^;#\n \t][^;#\n]*)?)(\\)(\s+)',
@@ -655,7 +662,7 @@ class NginxConfLexer(RegexLexer):
              bygroups(Name, Punctuation, Number.Integer)),
             (r'[a-z-]+/[a-z-+]+', String),  # mimetype
             # (r'[a-zA-Z._-]+', Keyword),
-            (r'[0-9]+[km]?\b', Number.Integer),
+            (r'[0-9]+[km]?(?=[\s;#{}]|$)', Number.Integer),
             (r'(~)(\s*)([^\s{]+)', bygroups(Punctuation, Whitespace, String.Regex)),
             (r'[:=~]', Punctuation),
             (r'[^\s;#{}$]+', String),  # catch all
@@ -746,8 +753,8 @@ class TerraformLexer(ExtendedRegexLexer):
     mimetypes = ['application/x-tf', 'application/x-terraform']
     version_added = '2.1'
 
-    classes = ('backend', 'data', 'module', 'output', 'provider',
-               'provisioner', 'resource', 'variable')
+    classes = ('backend', 'check', 'data', 'dynamic', 'module', 'output',
+               'provider', 'provisioner', 'resource', 'variable')
     classes_re = "({})".format(('|').join(classes))
 
     types = ('string', 'number', 'bool', 'list', 'tuple', 'map', 'set', 'object', 'null')
@@ -845,6 +852,12 @@ class TerraformLexer(ExtendedRegexLexer):
             include('basic'),
             include('whitespace'),
 
+            # A minus sign is an operator here, not part of a name.  The
+            # block and assignment rules in ``basic`` scan a whole word
+            # before they fail on it, so matching a run of dashes keeps a
+            # long run from being re-scanned at every position.
+            (r'-+', Operator),
+
             # Strings
             (r'(".*")', bygroups(String.Double)),
 
@@ -857,9 +870,12 @@ class TerraformLexer(ExtendedRegexLexer):
             include('identifier'),
             include('punctuation'),
             (r'[0-9]+', Number),
-            # A word that no rule accepts: take all of it at once, since the
-            # rules of the 'basic' state scan the whole word each time they fail.
-            (r'[0-9a-zA-Z_-]+', Error),
+
+            # Bare words, e.g. the provider reference in ``provider = aws``.
+            # Taking the whole word at once also keeps the rules of 'basic',
+            # which scan the whole word each time they fail, from re-scanning
+            # the rest of it at every position.
+            (r'[a-zA-Z_][\w-]*', Name),
         ],
         'basic': [
             (r'\s*/\*', Comment.Multiline, 'comment'),
@@ -1147,7 +1163,7 @@ class AugeasLexer(RegexLexer):
             (r'[()\[\]{}]', Operator),
             (r'"', String.Double, 'string'),
             (r'/', String.Regex, 'regex'),
-            (r'([A-Z]\w*)(\.)(\w+)', bygroups(Name.Namespace, Punctuation, Name.Variable)),
+            (r'\b([A-Z]\w*)(\.)(\w+)', bygroups(Name.Namespace, Punctuation, Name.Variable)),
             (r'.', Name.Variable),
             (r'\s+', Whitespace),
         ],

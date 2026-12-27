@@ -50,7 +50,7 @@ class WebIDLLexer(RegexLexer):
     tokens = {
         'common': [
             (r'\s+', Text),
-            (r'(?s)/\*.*?\*/', Comment.Multiline),
+            (r'(?s)/\*.*?(?:\*/|\Z)', Comment.Multiline),
             (r'//.*', Comment.Single),
             (r'^#.*', Comment.Preproc),
         ],

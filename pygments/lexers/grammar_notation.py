@@ -153,7 +153,7 @@ class JsgfLexer(RegexLexer):
         ],
         'comments': [
             (r'/\*\*(?!/)', Comment.Multiline, 'documentation comment'),
-            (r'/\*[\w\W]*?\*/', Comment.Multiline),
+            (r'/\*[\w\W]*?(?:\*/|\Z)', Comment.Multiline),
             (r'//.*$', Comment.Single),
         ],
         'non-comments': [

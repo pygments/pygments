@@ -12,7 +12,7 @@ DATA = {
     '2106e36a68edf00f': '%%',
     '21f41a91de5e1f23': '**//',
     '26a5ced6c3cde9d6': 'll',
-    '27d804652628368d': '//',
+    '28248cc32acd5850': '//',
     '2a410a2abea9ac3d': 'ccss',
     '2cb2ea843f3907bf': None,
     '2e0b4edb8f6d3512': 'aa',

@@ -21,6 +21,9 @@ from pygments.lexers.modula2 import Modula2Lexer # noqa: F401
 
 __all__ = ['DelphiLexer', 'PortugolLexer']
 
+# a comment without its end ends at the end of the text
+_comment = r'\{.*?(?:\}|\Z)|\(\*.*?(?:\*\)|\Z)'
+
 
 class PortugolLexer(Lexer):
     """For Portugol, a Pascal dialect with keywords in Portuguese."""
@@ -437,8 +440,8 @@ class DelphiLexer(Lexer):
             if stack[-1] == 'initial':
                 if scanner.scan(r'\s+'):
                     token = Whitespace
-                elif not self.is_portugol and scanner.scan(r'\{.*?\}|\(\*.*?\*\)'):
-                    if scanner.match.startswith('$'):
+                elif not self.is_portugol and scanner.scan(_comment):
+                    if scanner.match.startswith(('{$', '(*$')):
                         token = Comment.Preproc
                     else:
                         token = Comment.Multiline
@@ -520,7 +523,8 @@ class DelphiLexer(Lexer):
                         # Look if the next token is a dot. If yes it's
                         # not a function, but a class name and the
                         # part after the dot a function name
-                        if not self.is_portugol and scanner.test(r'\s*\.\s*'):
+                        if not self.is_portugol and not scanner.eos \
+                                and scanner.test(r'\s*\.\s*'):
                             token = Name.Class
                         # it's not a dot, our job is done
                         else:
@@ -603,8 +607,8 @@ class DelphiLexer(Lexer):
                 elif scanner.scan(r'end'):
                     token = Keyword
                     stack.pop()
-                elif scanner.scan(r'\{.*?\}|\(\*.*?\*\)'):
-                    if scanner.match.startswith('$'):
+                elif scanner.scan(_comment):
+                    if scanner.match.startswith(('{$', '(*$')):
                         token = Comment.Preproc
                     else:
                         token = Comment.Multiline

@@ -437,10 +437,12 @@ class SwiftLexer(RegexLexer):
             # Octal Literal
             (r'0o[0-7_]+', Number.Oct),
             # Hexadecimal Literal
+            (r'0x[0-9a-fA-F][0-9a-fA-F_]*(?:\.[0-9a-fA-F][0-9a-fA-F_]*)?'
+             r'[pP][+\-]?[0-9][0-9_]*', Number.Float),
             (r'0x[0-9a-fA-F_]+', Number.Hex),
-            # Decimal Literal
-            (r'[0-9][0-9_]*(\.[0-9_]+[eE][+\-]?[0-9_]+|'
-             r'\.[0-9_]*|[eE][+\-]?[0-9_]+)', Number.Float),
+            # Decimal Literal; the dot can also start a range or a member
+            (r'[0-9][0-9_]*(?:\.[0-9][0-9_]*(?:[eE][+\-]?[0-9][0-9_]*)?|'
+             r'[eE][+\-]?[0-9][0-9_]*)', Number.Float),
             (r'[0-9][0-9_]*', Number.Integer),
             # String Literal
             (r'"""', String, 'string-multi'),
@@ -519,7 +521,8 @@ class SwiftLexer(RegexLexer):
             (r'[^*/]+', Comment.Multiline),
             (r'/\*', Comment.Multiline, '#push'),
             (r'\*/', Comment.Multiline, '#pop'),
-            (r'[*/]+', Comment.Multiline)
+            # a run of slashes and asterisks that stops before a delimiter
+            (r'(?:/(?!\*)|\*(?!/))+', Comment.Multiline)
         ],
         'module': [
             (r'\n', Whitespace, '#pop'),
@@ -543,6 +546,7 @@ class SwiftLexer(RegexLexer):
         'string-common': [
             (r'\\\(', String.Interpol, 'string-intp'),
             (r"""\\['"\\nrt]|\\x[0-9a-fA-F]{2}|\\[0-7]{1,3}"""
+             r"""|\\u\{[0-9a-fA-F]{1,8}\}"""
              r"""|\\u[0-9a-fA-F]{4}|\\U[0-9a-fA-F]{8}""", String.Escape),
             (r'[^\\"]+', String),
             (r'\\', String)

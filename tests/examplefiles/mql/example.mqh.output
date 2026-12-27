@@ -409,7 +409,8 @@
 '                       ' Text.Whitespace
 'm_sort_mode' Name
 '('           Punctuation
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -453,10 +454,7 @@
 
 'bool'        Keyword.Type
 ' '           Text.Whitespace
-'CArray'      Name.Namespace.Ref
-':'           Operator
-':'           Operator
-'Step'        Name
+'CArray::Step' Name.Function
 '('           Punctuation
 'const'       Keyword
 ' '           Text.Whitespace
@@ -526,10 +524,7 @@
 
 'void'        Keyword.Type
 ' '           Text.Whitespace
-'CArray'      Name.Namespace.Ref
-':'           Operator
-':'           Operator
-'Sort'        Name
+'CArray::Sort' Name.Function
 '('           Punctuation
 'const'       Keyword
 ' '           Text.Whitespace
@@ -590,7 +585,8 @@
 '0'           Literal.Number.Integer
 ','           Punctuation
 'm_data_total' Name
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ','           Punctuation
 'mode'        Name
 ')'           Punctuation
@@ -609,10 +605,7 @@
 
 'bool'        Keyword.Type
 ' '           Text.Whitespace
-'CArray'      Name.Namespace.Ref
-':'           Operator
-':'           Operator
-'Save'        Name
+'CArray::Save' Name.Function
 '('           Punctuation
 'const'       Keyword
 ' '           Text.Whitespace
@@ -652,7 +645,8 @@
 '('           Punctuation
 'file_handle' Name
 ','           Punctuation
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
 '='           Operator
 '='           Operator
@@ -727,10 +721,7 @@
 
 'bool'        Keyword.Type
 ' '           Text.Whitespace
-'CArray'      Name.Namespace.Ref
-':'           Operator
-':'           Operator
-'Load'        Name
+'CArray::Load' Name.Function
 '('           Punctuation
 'const'       Keyword
 ' '           Text.Whitespace
@@ -772,7 +763,8 @@
 ')'           Punctuation
 '='           Operator
 '='           Operator
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text.Whitespace
 

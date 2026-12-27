@@ -1,0 +1,9 @@
+---input---
+(define \\ name follows
+
+---tokens---
+'('           Punctuation
+'define'      Keyword
+' '           Text.Whitespace
+'\\\\ name follows' Comment.Single
+'\n'          Text.Whitespace

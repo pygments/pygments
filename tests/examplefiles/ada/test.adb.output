@@ -582,16 +582,12 @@
 ' '           Text
 'range'       Keyword.Reserved
 ' '           Text
-"'"           Punctuation
-'0'           Name.Attribute
-"'"           Punctuation
+"'0'"         Literal.String.Character
 ' '           Text
 '.'           Punctuation
 '.'           Punctuation
 ' '           Text
-"'"           Punctuation
-'9'           Name.Attribute
-"'"           Punctuation
+"'9'"         Literal.String.Character
 ';'           Punctuation
 '\n'          Text
 

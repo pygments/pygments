@@ -1,0 +1,75 @@
+---input---
+sql = <<~SQL
+  SELECT #{names.join(", ")} FROM t # not a comment
+  WHERE a = '\t\#{b}' AND c = #@d \
+SQL
+puts(<<-'RAW', <<"END")
+  #{a} \n
+  RAW
+#{a} \n
+END
+
+---tokens---
+'sql'         Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'<<~'         Operator
+''            Literal.String.Heredoc
+'SQL'         Literal.String.Delimiter
+''            Literal.String.Heredoc
+'\n'          Text.Whitespace
+
+'  SELECT '   Literal.String.Heredoc
+'#{'          Literal.String.Interpol
+'names'       Name
+'.'           Operator
+'join'        Name
+'('           Punctuation
+'"'           Literal.String.Double
+', '          Literal.String.Double
+'"'           Literal.String.Double
+')'           Punctuation
+'}'           Literal.String.Interpol
+' FROM t '    Literal.String.Heredoc
+'#'           Literal.String.Heredoc
+' not a comment\n' Literal.String.Heredoc
+
+"  WHERE a = '" Literal.String.Heredoc
+'\\t'         Literal.String.Escape
+'\\#'         Literal.String.Escape
+"{b}' AND c = " Literal.String.Heredoc
+'#@d'         Literal.String.Interpol
+' '           Literal.String.Heredoc
+'\\'          Literal.String.Heredoc
+'\n'          Literal.String.Heredoc
+
+'SQL\n'       Literal.String.Delimiter
+
+'puts'        Name.Builtin
+'('           Punctuation
+'<<-'         Operator
+"'"           Literal.String.Heredoc
+'RAW'         Literal.String.Delimiter
+"'"           Literal.String.Heredoc
+','           Punctuation
+' '           Text.Whitespace
+'<<'          Operator
+'"'           Literal.String.Heredoc
+'END'         Literal.String.Delimiter
+'"'           Literal.String.Heredoc
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'  #{a} \\n\n' Literal.String.Heredoc
+
+'  RAW\n'     Literal.String.Delimiter
+
+'#{'          Literal.String.Interpol
+'a'           Name
+'}'           Literal.String.Interpol
+' '           Literal.String.Heredoc
+'\\n'         Literal.String.Escape
+'\n'          Literal.String.Heredoc
+
+'END\n'       Literal.String.Delimiter

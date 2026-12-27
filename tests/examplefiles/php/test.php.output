@@ -3140,22 +3140,19 @@
 '\n\n     Test the heredocs...\n\n     ' Literal.String
 'EOF'         Literal.String.Delimiter
 ';'           Punctuation
-'\n'          Text
-
-'\n'          Text
+'\n\n'        Text
 
 'echo'        Keyword
 ' '           Text
 '<<<'         Literal.String
 '"'           Literal.String
 'some_delimiter' Literal.String.Delimiter
-'"\nmore heredoc testing\ncontinues on this line\n' Literal.String
+'"'           Literal.String
+'\nmore heredoc testing\ncontinues on this line\n' Literal.String
 
 'some_delimiter' Literal.String.Delimiter
 ';'           Punctuation
-'\n'          Text
-
-'\n'          Text
+'\n\n'        Text
 
 '?>'          Comment.Preproc
 '\n'          Other

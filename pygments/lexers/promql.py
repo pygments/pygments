@@ -41,7 +41,7 @@ class PromQLLexer(RegexLexer):
                 "on",
                 "without",
             ),
-            suffix=r"\b",
+            suffix=r"\b(?!:)",
         ),
         Keyword,
     )
@@ -62,7 +62,7 @@ class PromQLLexer(RegexLexer):
                 "topk",
                 "quantile",
             ),
-            suffix=r"\b",
+            suffix=r"\b(?!:)",
         ),
         Keyword,
     )
@@ -118,10 +118,12 @@ class PromQLLexer(RegexLexer):
                 "vector",
                 "year",
             ),
-            suffix=r"\b",
+            suffix=r"\b(?!:)",
         ),
         Keyword.Reserved,
     )
+
+    _digits = r"[0-9]+(?:_[0-9]+)*"
 
     tokens = {
         "root": [
@@ -133,20 +135,27 @@ class PromQLLexer(RegexLexer):
             aggregator_keywords,
             function_keywords,
             # Offsets
-            (r"[1-9][0-9]*[smhdwy]", String),
+            (r"-?(?:[0-9]+(?:ms|[smhdwy]))+", String),
             # Numbers
-            (r"-?[0-9]+\.[0-9]+", Number.Float),
-            (r"-?[0-9]+", Number.Integer),
+            (r"-?0[xX][0-9a-fA-F]+(?:_[0-9a-fA-F]+)*", Number.Hex),
+            (rf"-?(?:{_digits}\.(?:{_digits})?|\.{_digits})"
+             rf"(?:[eE][+-]?{_digits})?", Number.Float),
+            (rf"-?{_digits}[eE][+-]?{_digits}", Number.Float),
+            (rf"-?{_digits}", Number.Integer),
+            (r"(?i:inf|nan)\b(?!:)", Number.Float),
             # Comments
             (r"#[^\n]*$", Comment.Single),
             # Operators
-            (r"[+\-*/%^]", Operator),
+            (r"[+\-*/%^@]", Operator),
             (r"==|!=|>=|<=|<|>", Operator),
-            (r"and|or|unless", Operator.Word),
-            # Metrics
-            (r"[_a-zA-Z][a-zA-Z0-9_]+", Name.Variable),
-            # Params
-            (r'(["\'])(.*?)(["\'])', bygroups(Punctuation, String, Punctuation)),
+            (r"(?:and|or|unless)\b(?!:)", Operator.Word),
+            # Metrics; recording rules have colons in their names
+            (r"[_a-zA-Z:][a-zA-Z0-9_:]*", Name.Variable),
+            # Params; a string without its closing quote ends with the line
+            (r'(")((?:[^"\\\n]|\\.?)*)("?)',
+             bygroups(Punctuation, String, Punctuation)),
+            (r"(')((?:[^'\\\n]|\\.?)*)('?)",
+             bygroups(Punctuation, String, Punctuation)),
             # Other states
             (r"\(", Operator, "function"),
             (r"\)", Operator),
@@ -158,7 +167,12 @@ class PromQLLexer(RegexLexer):
             (r"\n", Whitespace),
             (r"\s+", Whitespace),
             (r",", Punctuation),
-            (r'([_a-zA-Z][a-zA-Z0-9_]*)(\s*)(=~|!=|=|!~)(\s*)(["\'])(.*?)(["\'])',
+            (r'([_a-zA-Z][a-zA-Z0-9_]*)(\s*)(=~|!=|=|!~)(\s*)'
+             r'(")((?:[^"\\\n]|\\.?)*)("?)',
+             bygroups(Name.Label, Whitespace, Operator, Whitespace,
+                      Punctuation, String, Punctuation)),
+            (r'([_a-zA-Z][a-zA-Z0-9_]*)(\s*)(=~|!=|=|!~)(\s*)'
+             r"(')((?:[^'\\\n]|\\.?)*)('?)",
              bygroups(Name.Label, Whitespace, Operator, Whitespace,
                       Punctuation, String, Punctuation)),
             # a label without a matcher; taking the whole word keeps the rule
@@ -167,7 +181,9 @@ class PromQLLexer(RegexLexer):
         ],
         "range": [
             (r"\]", Punctuation, "#pop"),
-            (r"[1-9][0-9]*[smhdwy]", String),
+            (r"\s+", Whitespace),
+            (r":", Punctuation),
+            (r"(?:[0-9]+(?:ms|[smhdwy]))+", String),
         ],
         "function": [
             (r"\)", Operator, "#pop"),

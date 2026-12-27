@@ -63,18 +63,20 @@ class AdaLexer(RegexLexer):
             (words(KEYWORD_LIST, prefix=r'\b', suffix=r'\b'),
              Keyword.Reserved),
             (r'"[^"]*"', String),
+            # after a name, the quote belongs to an attribute or a qualified
+            # expression such as Character'('a')
+            (r"(?<![\w)])'.'", String.Character),
             include('attribute'),
             include('numbers'),
-            (r"'[^']'", String.Character),
             (r'(\w+)(\s*|[(,])', bygroups(Name, using(this))),
             (r"<>|=>|:=|@|[\[\]]|[()|:;,.']", Punctuation),
             (r'[*<>+=/&-]', Operator),
             (r'\n+', Text),
         ],
         'numbers': [
-            (r'[0-9_]+#[0-9a-f_\.]+#', Number.Hex),
-            (r'[0-9_]+\.[0-9_]*', Number.Float),
-            (r'[0-9_]+', Number.Integer),
+            (r'[0-9_]+#[0-9a-f_\.]+#(?:e[+-]?[0-9_]+)?', Number.Hex),
+            (r'[0-9_]+\.[0-9][0-9_]*(?:e[+-]?[0-9_]+)?', Number.Float),
+            (r'[0-9_]+(?:e\+?[0-9_]+)?', Number.Integer),
         ],
         'attribute': [
             (r"(')(\w+)", bygroups(Punctuation, Name.Attribute)),

@@ -1,0 +1,78 @@
+Executable definitions and lhs2TeX specification examples.
+
+---input---
+This definition is compiled.
+
+> actual :: Integer
+> actual = 1
+
+These examples are typeset but not compiled by lhs2TeX.
+
+< example :: Integer
+< example = let x = 2
+<           in x + 3
+
+Back to prose.
+
+---tokens---
+'This definition is compiled.\n' Text
+
+'\n'          Text
+
+'> '          Comment.Special
+'actual'      Name.Function
+' '           Text.Whitespace
+'::'          Operator.Word
+' '           Text.Whitespace
+'Integer'     Keyword.Type
+'\n'          Text.Whitespace
+
+'> '          Comment.Special
+'actual'      Name.Function
+' '           Text.Whitespace
+'='           Operator.Word
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'\n'          Text
+
+'These examples are typeset but not compiled by lhs2TeX.\n' Text
+
+'\n'          Text
+
+'< '          Comment.Special
+'example'     Name.Function
+' '           Text.Whitespace
+'::'          Operator.Word
+' '           Text.Whitespace
+'Integer'     Keyword.Type
+'\n'          Text.Whitespace
+
+'< '          Comment.Special
+'example'     Name.Function
+' '           Text.Whitespace
+'='           Operator.Word
+' '           Text.Whitespace
+'let'         Keyword.Reserved
+' '           Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+'='           Operator.Word
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'<           ' Comment.Special
+'in'          Keyword.Reserved
+' '           Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'3'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'\n'          Text
+
+'Back to prose.\n' Text

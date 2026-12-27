@@ -32,8 +32,8 @@ class ErlangLexer(RegexLexer):
     version_added = '0.9'
 
     keywords = (
-        'after', 'begin', 'case', 'catch', 'cond', 'end', 'fun', 'if',
-        'let', 'of', 'query', 'receive', 'try', 'when',
+        'after', 'begin', 'case', 'catch', 'cond', 'else', 'end', 'fun', 'if',
+        'let', 'maybe', 'of', 'query', 'receive', 'try', 'when',
     )
 
     builtins = (  # See erlang(3) man page
@@ -66,7 +66,8 @@ class ErlangLexer(RegexLexer):
         'universaltime_to_localtime', 'unlink', 'unregister', 'whereis'
     )
 
-    operators = r'(\+\+?|--?|\*|/|<|>|/=|=:=|=/=|=<|>=|==?|<-|!|\?)'
+    operators = (r'(\+\+?|--?|\*|/|<:[-=]|<|>|/=|=:=|=/=|=<|>=|==?|<-|!|&&|'
+                 r'\?=|\?)')
     word_operators = (
         'and', 'andalso', 'band', 'bnot', 'bor', 'bsl', 'bsr', 'bxor',
         'div', 'not', 'or', 'orelse', 'rem', 'xor'
@@ -437,9 +438,9 @@ class ElixirLexer(RegexLexer):
             (op1_re, Operator),
 
             # numbers
-            (r'0b[01]+', Number.Bin),
-            (r'0o[0-7]+', Number.Oct),
-            (r'0x[\da-fA-F]+', Number.Hex),
+            (r'0b[01](_?[01])*', Number.Bin),
+            (r'0o[0-7](_?[0-7])*', Number.Oct),
+            (r'0x[\da-fA-F](_?[\da-fA-F])*', Number.Hex),
             (r'\d(_?\d)*\.\d(_?\d)*([eE][-+]?\d(_?\d)*)?', Number.Float),
             (r'\d(_?\d)*', Number.Integer),
 

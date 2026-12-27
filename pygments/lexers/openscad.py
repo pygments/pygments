@@ -68,7 +68,8 @@ class OpenScadLexer(RegexLexer):
             (r"\bchildren\b", Name.Builtin.Pseudo),
             (r'""".*?"""', String.Double),
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
-            (r"-?\d+(\.\d+)?(e[+-]?\d+)?", Number),
+            (r"-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?", Number),
+            (r"\.", Punctuation),
             (r"\w+", Name),
         ],
         "includes": [

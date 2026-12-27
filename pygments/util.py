@@ -13,6 +13,8 @@ import functools
 from io import TextIOWrapper
 import html
 
+from pygments.token import String
+
 
 split_path_re = re.compile(r'[/\\ ]')
 doctype_lookup_re = re.compile(r'''
@@ -267,9 +269,9 @@ def duplicates_removed(it, already_seen=()):
     Order is preserved.
     """
     lst = []
-    seen = set()
+    seen = set(already_seen)
     for i in it:
-        if i in seen or i in already_seen:
+        if i in seen:
             continue
         lst.append(i)
         seen.add(i)
@@ -284,6 +286,38 @@ class Future:
     """
     def get(self):
         raise NotImplementedError
+
+
+def load_class_from_file(filename, classname, kind, options=None):
+    """Run the file *filename* and return the class *classname* from it.
+
+    This is what ``load_lexer_from_file()`` and the functions for formatters,
+    styles and filters do; *kind* is the name of the sort of class for the
+    error messages.  If *options* is a dict, an instance of the class is
+    created with it and returned.
+
+    Raises :exc:`ClassNotFound` if there are any problems with the file or
+    the class.
+    """
+    try:
+        # This empty dict will contain the namespace for the exec'd file
+        custom_namespace = {}
+        with open(filename, 'rb') as f:
+            exec(f.read(), custom_namespace)
+        # Retrieve the class `classname` from that namespace
+        if classname not in custom_namespace:
+            raise ClassNotFound(f'no valid {classname} class found in {filename}')
+        cls = custom_namespace[classname]
+        if options is None:
+            return cls
+        # And finally instantiate it with the options
+        return cls(**options)
+    except OSError as err:
+        raise ClassNotFound(f'cannot read {filename}: {err}')
+    except ClassNotFound:
+        raise
+    except Exception as err:
+        raise ClassNotFound(f'error when loading custom {kind}: {err}')
 
 
 def guess_decode(text):
@@ -305,6 +339,39 @@ def guess_decode(text):
         except (UnicodeDecodeError, LookupError):
             text = text.decode('latin1')
             return text, 'latin1'
+
+
+_encoding_map = [(b'\xef\xbb\xbf', 'utf-8'),
+                 (b'\xff\xfe\0\0', 'utf-32'),
+                 (b'\0\0\xfe\xff', 'utf-32be'),
+                 (b'\xff\xfe', 'utf-16'),
+                 (b'\xfe\xff', 'utf-16be')]
+
+
+def decode_text(text, encoding):
+    """Decode the bytes *text* with the encoding option *encoding*.
+
+    Besides the name of a codec, *encoding* can be ``'guess'``, which uses
+    :func:`guess_decode`, or ``'chardet'``, which uses the chardet library
+    unless the text starts with a byte order mark.
+    """
+    if encoding == 'guess':
+        return guess_decode(text)[0]
+    if encoding == 'chardet':
+        try:
+            import chardet
+        except ImportError as e:
+            raise ImportError('To enable chardet encoding guessing, '
+                              'please install the chardet library '
+                              'from http://chardet.feedparser.org/') from e
+        # check for BOM first
+        for bom, bom_encoding in _encoding_map:
+            if text.startswith(bom):
+                return text[len(bom):].decode(bom_encoding, 'replace')
+        # no BOM found, so use chardet
+        enc = chardet.detect(text[:1024])  # Guess using first 1KB
+        return text.decode(enc.get('encoding') or 'utf-8', 'replace')
+    return text.decode(encoding)
 
 
 def guess_decode_from_terminal(text, term):
@@ -391,3 +458,45 @@ def escape_option(string, raw=False) -> str:
     if raw:
         return '' if string is None else string
     return html_escape(string)
+
+
+
+def heredoc_rule(start=r'<<', indent='', suffix=r'[^\n]*', suffix_action=String,
+                 name=r'\w+', end=r'$', space=r'[^\S\n]*'):
+    r"""
+    Return the rule, a regex and its action, for a here-document, from its
+    delimiter to the line that ends it, or to the end of the text if there is
+    no such line.
+
+    `start` is the operator, `indent` the blanks that may come before the
+    terminating line, as ``\t*`` for ``<<-``, `suffix` the part of the first
+    line after the delimiter up to its end, which is lexed by `suffix_action`,
+    `name` the name of the delimiter, `end` what must follow the name on the
+    terminating line, and `space` what may be between the operator and the
+    delimiter.
+
+    The name of the delimiter and the name on the terminating line are
+    `String.Delimiter`, and the rest is `String`.  The regex has the groups
+
+    1. the operator and the space,
+    2. the quote of the delimiter,
+    3. the delimiter, with a backslash in front of it as in ``<<\EOF``,
+    4. the name in it,
+    5. the quote after the delimiter,
+    6. the suffix,
+    7. the body, from the end of the first line to the name on the
+       terminating line, and
+    8. the name on the terminating line,
+
+    where 8 is missing if the here-document is not terminated.
+
+    The lookahead in the regex rejects a delimiter whose line has no end in
+    one scan, and not by trying the groups for each `start` in a text.
+    """
+    from pygments.lexer import bygroups  # not at the top, as it imports util
+    regex = (rf'(?={start}{space}[\'"]?\\?{name}\b[^\n]*\n)'
+             rf'({start}{space})([\'"]?)(\\?({name}))\b(\2)({suffix})(?=\n)'
+             rf'((?:\n(?!{indent}\4{end})[^\n]*)*(?:\n{indent}(?=\4{end}))?)'
+             rf'(?:(\4){end})?')
+    return (regex, bygroups(String, String, String.Delimiter, None, String,
+                            suffix_action, String, String.Delimiter))

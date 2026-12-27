@@ -1,0 +1,79 @@
+---input---
+%option noyywrap prefix="scan"
+%s ACTIVE
+%x STR
+%{
+#include <stdio.h>
+%}
+DIGIT [[:digit:]]
+%%
+{DIGIT}{2,4} return 1;
+%%
+int main(void) { return 0; }
+
+---tokens---
+'%option'     Keyword
+' '           Text.Whitespace
+'noyywrap'    Name.Attribute
+' '           Text.Whitespace
+'prefix'      Name.Attribute
+'='           Operator
+'"scan"'      Literal.String
+'\n'          Text.Whitespace
+
+'%s'          Keyword
+' '           Text.Whitespace
+'ACTIVE'      Name.Attribute
+'\n'          Text.Whitespace
+
+'%x'          Keyword
+' '           Text.Whitespace
+'STR'         Name.Attribute
+'\n'          Text.Whitespace
+
+'%{\n'        Comment.Preproc
+
+'#'           Comment.Preproc
+'include'     Comment.Preproc
+' '           Text.Whitespace
+'<stdio.h>'   Comment.PreprocFile
+'\n'          Text.Whitespace
+
+'%}\n'        Comment.Preproc
+
+'DIGIT'       Name.Constant
+' '           Text.Whitespace
+'['           Literal.String.Regex
+'[:digit:]'   Literal.String.Regex
+']'           Literal.String.Regex
+'\n'          Text.Whitespace
+
+'%%\n'        Comment.Preproc
+
+'{DIGIT}'     Name.Constant
+'{2,4}'       Literal.Number
+' '           Text.Whitespace
+'return'      Keyword
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'%%\n'        Comment.Preproc
+
+'int'         Keyword.Type
+' '           Text.Whitespace
+'main'        Name.Function
+'('           Punctuation
+'void'        Keyword.Type
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'return'      Keyword
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace

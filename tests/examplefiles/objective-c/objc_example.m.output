@@ -17,11 +17,10 @@
 '\n'          Text.Whitespace
 
 '#'           Comment.Preproc
-'\\'          Comment.Preproc
-'\n'          Comment.Preproc
+'\\\n'        Comment.Preproc
 
-'  import \\' Comment.Preproc
-'\n'          Comment.Preproc
+'  import '   Comment.Preproc
+'\\\n'        Comment.Preproc
 
 '  "stdlib.h"' Comment.Preproc
 '\n'          Text.Whitespace
@@ -29,13 +28,13 @@
 '#'           Comment.Preproc
 ' '           Comment.Preproc
 '/*line1*/'   Comment.Multiline
-' \\'         Comment.Preproc
-'\n'          Comment.Preproc
+' '           Comment.Preproc
+'\\\n'        Comment.Preproc
 
 'import '     Comment.Preproc
 '/* line 2 */' Comment.Multiline
-' \\'         Comment.Preproc
-'\n'          Comment.Preproc
+' '           Comment.Preproc
+'\\\n'        Comment.Preproc
 
 '"stdlib.h" ' Comment.Preproc
 '// line 3\n' Comment.Single
@@ -55,8 +54,7 @@
 
 ' '           Text.Whitespace
 '#'           Comment.Preproc
-'\\'          Comment.Preproc
-'\n'          Comment.Preproc
+'\\\n'        Comment.Preproc
 
 '  if 1'      Comment.Preproc
 '\n'          Text.Whitespace

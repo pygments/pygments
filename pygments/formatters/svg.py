@@ -145,13 +145,8 @@ class SvgFormatter(Formatter):
             counter += 1
 
         outfile.write(f'<text x="{line_x}" y="{y}" xml:space="preserve">')
-        for ttype, value in tokensource:
-            style = self._get_style(ttype)
-            tspan = style and '<tspan' + style + '>' or ''
+        for tspan, value in self._merge_spans(tokensource):
             tspanend = tspan and '</tspan>' or ''
-            value = html_escape(value)
-            if self.spacehack:
-                value = value.expandtabs().replace(' ', '&#160;')
             parts = value.split('\n')
             for part in parts[:-1]:
                 outfile.write(tspan + part + tspanend)
@@ -167,6 +162,34 @@ class SvgFormatter(Formatter):
 
         if not self.nowrap:
             outfile.write('</g></svg>\n')
+
+    def _merge_spans(self, tokensource):
+        """
+        Yield ``(tspan, text)`` for ``tokensource``, with the text of
+        adjacent tokens that have the same style as one.
+        """
+        tspans = {}
+        last_tspan = ''
+        parts = []
+        for ttype, value in tokensource:
+            if not value:
+                continue
+            tspan = tspans.get(ttype)
+            if tspan is None:
+                style = self._get_style(ttype)
+                tspan = tspans[ttype] = style and '<tspan' + style + '>' or ''
+            value = html_escape(value)
+            if self.spacehack:
+                value = value.expandtabs().replace(' ', '&#160;')
+            if parts and tspan == last_tspan:
+                parts.append(value)
+                continue
+            if parts:
+                yield last_tspan, ''.join(parts)
+            last_tspan = tspan
+            parts = [value]
+        if parts:
+            yield last_tspan, ''.join(parts)
 
     def _get_style(self, tokentype):
         if tokentype in self._stylecache:

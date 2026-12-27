@@ -39,7 +39,7 @@ class ModelicaLexer(RegexLexer):
         'whitespace': [
             (r'[\s\ufeff]+', Text),
             (r'//[^\n]*\n?', Comment.Single),
-            (r'/\*.*?\*/', Comment.Multiline)
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline)
         ],
         'root': [
             include('whitespace'),
@@ -252,7 +252,7 @@ class JagsLexer(RegexLexer):
         ],
         'comments': [
             # do not use stateful comments
-            (r'(?s)/\*.*?\*/', Comment.Multiline),
+            (r'(?s)/\*.*?(?:\*/|\Z)', Comment.Multiline),
             # Comments
             (r'#.*$', Comment.Single),
         ],
@@ -316,7 +316,7 @@ class StanLexer(RegexLexer):
             (r"\s+", Text),
         ],
         'comments': [
-            (r'(?s)/\*.*?\*/', Comment.Multiline),
+            (r'(?s)/\*.*?(?:\*/|\Z)', Comment.Multiline),
             # Comments
             (r'(//|#).*$', Comment.Single),
         ],

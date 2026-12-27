@@ -1,0 +1,72 @@
+---input---
+var a = x[1..2];
+var b = x[..3];
+var c = x[1..^2];
+var d = .5 + 1.5 + .5e3f;
+
+---tokens---
+'var'         Keyword.Type
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'x'           Name
+'['           Punctuation
+'1'           Literal.Number.Integer
+'.'           Punctuation
+'.'           Punctuation
+'2'           Literal.Number.Integer
+']'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'var'         Keyword.Type
+' '           Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'x'           Name
+'['           Punctuation
+'.'           Punctuation
+'.'           Punctuation
+'3'           Literal.Number.Integer
+']'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'var'         Keyword.Type
+' '           Text.Whitespace
+'c'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'x'           Name
+'['           Punctuation
+'1'           Literal.Number.Integer
+'.'           Punctuation
+'.'           Punctuation
+'^'           Operator
+'2'           Literal.Number.Integer
+']'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'var'         Keyword.Type
+' '           Text.Whitespace
+'d'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'.5'          Literal.Number.Float
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1.5'         Literal.Number.Float
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'.5e3f'       Literal.Number.Float
+';'           Punctuation
+'\n'          Text.Whitespace

@@ -9,9 +9,9 @@ DATA = {
     '89e24eba7f9d5680': 'AAHHLLOPSSWWaahhllopssww\U0010ffff\U0010ffff',
     '8cc962a6ef31d4fd': '--',
     '9055f723ead02c72': '@@',
-    '95be901dbbce6b99': '//',
     'ac4745174b2420e7': 'ABGHLMOOSSabghlmooss\U0010ffff\U0010ffff',
     'd590ce6b5d471422': '(-//:>||',
     'da3720cbd0d0a596': 'AJLWajlw\U0010ffff\U0010ffff',
     'e0c05daafb978f71': '--<<',
+    'f8789f112899e165': '//',
 }

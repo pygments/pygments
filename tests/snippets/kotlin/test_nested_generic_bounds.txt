@@ -1,0 +1,107 @@
+---input---
+fun <T : Comparable<T>> maximum(a: T, b: T): T = a
+fun <R, T : Map<String, List<T>>> T.example(value: T): R = value
+fun < T : Comparable < T > > spaced() = 1
+
+---tokens---
+'fun'         Keyword.Declaration
+' '           Text.Whitespace
+'<'           Operator
+'T'           Name
+' '           Text.Whitespace
+':'           Punctuation
+' '           Text.Whitespace
+'Comparable'  Name
+'<'           Operator
+'T'           Name
+'>'           Operator
+'>'           Operator
+' '           Text.Whitespace
+'maximum'     Name.Function
+'('           Punctuation
+'a'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'T'           Name
+','           Punctuation
+' '           Text.Whitespace
+'b'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'T'           Name
+')'           Punctuation
+':'           Punctuation
+' '           Text.Whitespace
+'T'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'a'           Name
+'\n'          Text.Whitespace
+
+'fun'         Keyword.Declaration
+' '           Text.Whitespace
+'<'           Operator
+'R'           Name
+','           Punctuation
+' '           Text.Whitespace
+'T'           Name
+' '           Text.Whitespace
+':'           Punctuation
+' '           Text.Whitespace
+'Map'         Name
+'<'           Operator
+'String'      Name
+','           Punctuation
+' '           Text.Whitespace
+'List'        Name
+'<'           Operator
+'T'           Name
+'>'           Operator
+'>'           Operator
+'>'           Operator
+' '           Text.Whitespace
+'T'           Name
+'.'           Punctuation
+'example'     Name.Function
+'('           Punctuation
+'value'       Name
+':'           Punctuation
+' '           Text.Whitespace
+'T'           Name
+')'           Punctuation
+':'           Punctuation
+' '           Text.Whitespace
+'R'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'value'       Keyword.Declaration
+'\n'          Text.Whitespace
+
+'fun'         Keyword.Declaration
+' '           Text.Whitespace
+'<'           Operator
+' '           Text.Whitespace
+'T'           Name
+' '           Text.Whitespace
+':'           Punctuation
+' '           Text.Whitespace
+'Comparable'  Name
+' '           Text.Whitespace
+'<'           Operator
+' '           Text.Whitespace
+'T'           Name
+' '           Text.Whitespace
+'>'           Operator
+' '           Text.Whitespace
+'>'           Operator
+' '           Text.Whitespace
+'spaced'      Name.Function
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace

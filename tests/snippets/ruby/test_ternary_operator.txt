@@ -1,0 +1,231 @@
+---input---
+x ?  nil: y
+x ?nil:y
+n > 0 ?
+  name: z
+@a? true: z
+x ? # Note: z
+  id: y
+x ? !nil: z
+x ? y == nil: z
+x ? y || nil: z
+x ? y > nil: z
+x ? y <=> nil: z
+x ? y % nil: z
+x ? y / nil: z
+x ? 1 / nil: z
+x ? y..nil: z
+x ? y ? 1 : nil: z
+name? nil: y
+new! name: y
+
+---tokens---
+'x'           Name
+' '           Text.Whitespace
+'?'           Punctuation
+'  '          Text.Whitespace
+'nil'         Keyword.Pseudo
+':'           Punctuation
+' '           Text.Whitespace
+'y'           Name
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'?'           Punctuation
+'nil'         Keyword.Pseudo
+':'           Punctuation
+'y'           Name
+'\n'          Text.Whitespace
+
+'n'           Name
+' '           Text.Whitespace
+'>'           Operator
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+' '           Text.Whitespace
+'?'           Operator
+'\n  '        Text.Whitespace
+'name'        Name.Builtin
+':'           Punctuation
+' '           Text.Whitespace
+'z'           Name
+'\n'          Text.Whitespace
+
+'@a'          Name.Variable.Instance
+'?'           Operator
+' '           Text.Whitespace
+'true'        Keyword.Pseudo
+':'           Punctuation
+' '           Text.Whitespace
+'z'           Name
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'?'           Punctuation
+' '           Text.Whitespace
+'# Note: z'   Comment.Single
+'\n  '        Text.Whitespace
+'id'          Name.Builtin
+':'           Punctuation
+' '           Text.Whitespace
+'y'           Name
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'?'           Punctuation
+' '           Text.Whitespace
+'!'           Operator
+'nil'         Keyword.Pseudo
+':'           Punctuation
+' '           Text.Whitespace
+'z'           Name
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'?'           Punctuation
+' '           Text.Whitespace
+'y'           Name
+' '           Text.Whitespace
+'=='          Operator
+' '           Text.Whitespace
+'nil'         Keyword.Pseudo
+':'           Punctuation
+' '           Text.Whitespace
+'z'           Name
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'?'           Punctuation
+' '           Text.Whitespace
+'y'           Name
+' '           Text.Whitespace
+'||'          Operator
+' '           Text.Whitespace
+'nil'         Keyword.Pseudo
+':'           Punctuation
+' '           Text.Whitespace
+'z'           Name
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'?'           Punctuation
+' '           Text.Whitespace
+'y'           Name
+' '           Text.Whitespace
+'>'           Operator
+' '           Text.Whitespace
+'nil'         Keyword.Pseudo
+':'           Punctuation
+' '           Text.Whitespace
+'z'           Name
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'?'           Punctuation
+' '           Text.Whitespace
+'y'           Name
+' '           Text.Whitespace
+'<=>'         Operator
+' '           Text.Whitespace
+'nil'         Keyword.Pseudo
+':'           Punctuation
+' '           Text.Whitespace
+'z'           Name
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'?'           Punctuation
+' '           Text.Whitespace
+'y'           Name
+' '           Text.Whitespace
+'%'           Operator
+' '           Text.Whitespace
+'nil'         Keyword.Pseudo
+':'           Punctuation
+' '           Text.Whitespace
+'z'           Name
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'?'           Punctuation
+' '           Text.Whitespace
+'y'           Name
+' '           Text.Whitespace
+'/'           Operator
+' '           Text.Whitespace
+'nil'         Keyword.Pseudo
+':'           Punctuation
+' '           Text.Whitespace
+'z'           Name
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'?'           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'/'           Operator
+' '           Text.Whitespace
+'nil'         Keyword.Pseudo
+':'           Punctuation
+' '           Text.Whitespace
+'z'           Name
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'?'           Punctuation
+' '           Text.Whitespace
+'y'           Name
+'..'          Operator
+'nil'         Keyword.Pseudo
+':'           Punctuation
+' '           Text.Whitespace
+'z'           Name
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'?'           Punctuation
+' '           Text.Whitespace
+'y'           Name
+' '           Text.Whitespace
+'?'           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+':'           Punctuation
+' '           Text.Whitespace
+'nil'         Keyword.Pseudo
+':'           Punctuation
+' '           Text.Whitespace
+'z'           Name
+'\n'          Text.Whitespace
+
+'name'        Name.Builtin
+'?'           Punctuation
+' '           Text.Whitespace
+'nil'         Literal.String.Symbol
+':'           Punctuation
+' '           Text.Whitespace
+'y'           Name
+'\n'          Text.Whitespace
+
+'new'         Keyword.Pseudo
+'!'           Operator
+' '           Text.Whitespace
+'name'        Literal.String.Symbol
+':'           Punctuation
+' '           Text.Whitespace
+'y'           Name
+'\n'          Text.Whitespace

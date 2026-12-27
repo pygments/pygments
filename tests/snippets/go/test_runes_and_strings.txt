@@ -1,0 +1,83 @@
+---input---
+_ = []rune{'a', 'ä', '\n', '\'', '\377', '\x07', '\u12e4', '\U00101234'}
+_ = "plain"
+_ = "tab\t \" \000 \xff \u12e4 end"
+_ = `raw \n "text"`
+
+---tokens---
+'_'           Name.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'['           Punctuation
+']'           Punctuation
+'rune'        Keyword.Type
+'{'           Punctuation
+"'a'"         Literal.String.Char
+','           Punctuation
+' '           Text.Whitespace
+"'ä'"         Literal.String.Char
+','           Punctuation
+' '           Text.Whitespace
+"'"           Literal.String.Char
+'\\n'         Literal.String.Escape
+"'"           Literal.String.Char
+','           Punctuation
+' '           Text.Whitespace
+"'"           Literal.String.Char
+"\\'"         Literal.String.Escape
+"'"           Literal.String.Char
+','           Punctuation
+' '           Text.Whitespace
+"'"           Literal.String.Char
+'\\377'       Literal.String.Escape
+"'"           Literal.String.Char
+','           Punctuation
+' '           Text.Whitespace
+"'"           Literal.String.Char
+'\\x07'       Literal.String.Escape
+"'"           Literal.String.Char
+','           Punctuation
+' '           Text.Whitespace
+"'"           Literal.String.Char
+'\\u12e4'     Literal.String.Escape
+"'"           Literal.String.Char
+','           Punctuation
+' '           Text.Whitespace
+"'"           Literal.String.Char
+'\\U00101234' Literal.String.Escape
+"'"           Literal.String.Char
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'_'           Name.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"plain"'     Literal.String
+'\n'          Text.Whitespace
+
+'_'           Name.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"'           Literal.String
+'tab'         Literal.String
+'\\t'         Literal.String.Escape
+' '           Literal.String
+'\\"'         Literal.String.Escape
+' '           Literal.String
+'\\000'       Literal.String.Escape
+' '           Literal.String
+'\\xff'       Literal.String.Escape
+' '           Literal.String
+'\\u12e4'     Literal.String.Escape
+' end"'       Literal.String
+'\n'          Text.Whitespace
+
+'_'           Name.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'`raw \\n "text"`' Literal.String.Backtick
+'\n'          Text.Whitespace

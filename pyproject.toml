@@ -44,6 +44,7 @@ classifiers = [
 [project.optional-dependencies]
 plugins = [] # kept for backwards compatibility
 windows-terminal = ["colorama >= 0.4.6"]
+chardet = ["chardet"]
 
 [project.urls]
 Homepage = "https://pygments.org"

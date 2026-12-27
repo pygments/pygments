@@ -108,7 +108,7 @@ class TypstLexer(RegexLexer):
         ],
         'comment': [
             (r'//.*$', Comment.Single),
-            (r'/[*][\s\S]*?[*]/', Comment.Multiline),
+            (r'/[*][\s\S]*?(?:[*]/|\Z)', Comment.Multiline),
         ],
         'code': [
             include('comment'),

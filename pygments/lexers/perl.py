@@ -14,7 +14,7 @@ from pygments.lexer import RegexLexer, ExtendedRegexLexer, include, bygroups, \
     using, this, default, words
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Whitespace
-from pygments.util import shebang_matches
+from pygments.util import shebang_matches, heredoc_rule
 
 __all__ = ['PerlLexer', 'Perl6Lexer']
 
@@ -118,8 +118,12 @@ class PerlLexer(RegexLexer):
                 'utime', 'values', 'vec', 'wait', 'waitpid', 'wantarray', 'warn', 'write'), suffix=r'\b'),
              Name.Builtin),
             (r'((__(DATA|DIE|WARN)__)|(STD(IN|OUT|ERR)))\b', Name.Builtin.Pseudo),
-            (r'(<<)([\'"]?)([a-zA-Z_]\w*)(\2;?\n.*?\n)(\3)(\n)',
-             bygroups(String, String, String.Delimiter, String, String.Delimiter, Whitespace)),
+            # a here-document without its delimiter line extends to the end
+            heredoc_rule('<<', suffix=';?', suffix_action=Punctuation,
+                         name=r'[a-zA-Z_]\w*', end=r'(?=\n)', space=''),
+            # the end of an indented here-document can be indented, too
+            heredoc_rule('<<~', r'[ \t]*', suffix=';?', suffix_action=Punctuation,
+                         name=r'[a-zA-Z_]\w*', end=r'(?=\n)', space=''),
             (r'__END__', Comment.Preproc, 'end-part'),
             (r'[$@%](\^[A-Z\[\\\]^_?]|\{\^[A-Z]\w*\})', Name.Variable.Global),
             (r'(@[-+]|%[-+!])(?=\s*[;,)}\]])', Name.Variable.Global),
@@ -127,7 +131,11 @@ class PerlLexer(RegexLexer):
             # modulus, not the sigil of a hash
             (r'%=|%(?=\s)|(?<=[)\]}\d])%', Operator),
             (r'[$@%#]+', Name.Variable, 'varname'),
+            (r'0o[0-7]+(?:_[0-7]+)*', Number.Oct),
             (r'0_?[0-7]+(_[0-7]+)*', Number.Oct),
+            # hexadecimal floating point: the binary exponent is required
+            (r'0x[0-9A-Fa-f]+(?:_[0-9A-Fa-f]+)*(?:\.[0-9A-Fa-f]*(?:_[0-9A-Fa-f]+)*)?'
+             r'[pP][+-]?\d+', Number.Float),
             (r'0x[0-9A-Fa-f]+(_[0-9A-Fa-f]+)*', Number.Hex),
             (r'0b[01]+(_[01]+)*', Number.Bin),
             (r'(?i)(\d*(_\d*)*\.\d+(_\d*)*|\d+(_\d*)*\.\d+(_\d*)*)(e[+-]?\d+)?',
@@ -142,7 +150,7 @@ class PerlLexer(RegexLexer):
             (r'(q|qq|qw|qr|qx)\(', String.Other, 'rb-string'),
             (r'(q|qq|qw|qr|qx)\[', String.Other, 'sb-string'),
             (r'(q|qq|qw|qr|qx)<', String.Other, 'lt-string'),
-            (r'(q|qq|qw|qr|qx)([\W_])[\s\S]*?\2', String.Other),
+            (r'(q|qq|qw|qr|qx)([\W_])(?:\\.|(?!\2)[^\\])*\2', String.Other),
             (r'(package)(\s+)([a-zA-Z_]\w*(?:::[a-zA-Z_]\w*)*)',
              bygroups(Keyword, Whitespace, Name.Namespace)),
             (r'(use|require|no)(\s+)([a-zA-Z_]\w*(?:::[a-zA-Z_]\w*)*)',
@@ -198,21 +206,21 @@ class PerlLexer(RegexLexer):
             (r'\\', String.Other),
             (r'\(', String.Other, 'rb-string'),
             (r'\)', String.Other, '#pop'),
-            (r'[^()]+', String.Other)
+            (r'[^()\\]+', String.Other)
         ],
         'sb-string': [
             (r'\\[\[\]\\]', String.Other),
             (r'\\', String.Other),
             (r'\[', String.Other, 'sb-string'),
             (r'\]', String.Other, '#pop'),
-            (r'[^\[\]]+', String.Other)
+            (r'[^\[\]\\]+', String.Other)
         ],
         'lt-string': [
             (r'\\[<>\\]', String.Other),
             (r'\\', String.Other),
             (r'<', String.Other, 'lt-string'),
             (r'>', String.Other, '#pop'),
-            (r'[^<>]+', String.Other)
+            (r'[^<>\\]+', String.Other)
         ],
         'end-part': [
             (r'.+', Comment.Preproc, '#pop')

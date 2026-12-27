@@ -1,0 +1,52 @@
+---input---
+!tempfile TMPFILE
+!delfile "${TMPFILE}"
+!pragma warning disable 6010
+!assert 1 < 2 "math works"
+!finalize 'sign.bat "%1"'
+!macroundef MyMacro
+
+---tokens---
+'!tempfile'   Comment.Preproc
+' '           Text.Whitespace
+'TMPFILE'     Text
+'\n'          Text.Whitespace
+
+'!delfile'    Comment.Preproc
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'${TMPFILE}'  Literal.String.Double
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'!pragma'     Comment.Preproc
+' '           Text.Whitespace
+'warning'     Text
+' '           Text.Whitespace
+'disable'     Text
+' '           Text.Whitespace
+'6010'        Text
+'\n'          Text.Whitespace
+
+'!assert'     Comment.Preproc
+' '           Text.Whitespace
+'1'           Text
+' '           Text.Whitespace
+'<'           Operator
+' '           Text.Whitespace
+'2'           Text
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'math works'  Literal.String.Double
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'!finalize'   Comment.Preproc
+' '           Text.Whitespace
+'\'sign.bat "%1"\'' Literal.String.Single
+'\n'          Text.Whitespace
+
+'!macroundef' Comment.Preproc
+' '           Text.Whitespace
+'MyMacro'     Text
+'\n'          Text.Whitespace

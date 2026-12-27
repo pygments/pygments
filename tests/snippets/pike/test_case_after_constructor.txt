@@ -1,0 +1,55 @@
+---input---
+create() {} mixed cast(string to) { switch(to) { case "string": return 1; case STRING_TYPE: return 2; } }
+
+---tokens---
+'create'      Name
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+' '           Text.Whitespace
+'mixed'       Keyword.Type
+' '           Text.Whitespace
+'cast'        Name.Function
+'('           Punctuation
+'string'      Keyword.Type
+' '           Text.Whitespace
+'to'          Name
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'switch'      Keyword
+'('           Punctuation
+'to'          Name
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'case'        Keyword
+' '           Text.Whitespace
+'"'           Literal.String
+'string'      Literal.String
+'"'           Literal.String
+':'           Punctuation
+' '           Text.Whitespace
+'return'      Keyword
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+';'           Punctuation
+' '           Text.Whitespace
+'case'        Keyword
+' '           Text.Whitespace
+'STRING_TYPE' Name.Constant
+':'           Punctuation
+' '           Text.Whitespace
+'return'      Keyword
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace

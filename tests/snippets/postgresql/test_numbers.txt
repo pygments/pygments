@@ -1,0 +1,63 @@
+---input---
+SELECT a.b, 42, 1_000, 1.5, .5, 2., 1.5e3, 1e-3;
+SELECT 0xFF, 0x_1F, 0o17, 0b1010;
+FOR i IN 1..10 LOOP
+
+---tokens---
+'SELECT'      Keyword
+' '           Text.Whitespace
+'a'           Name
+'.'           Punctuation
+'b'           Name
+','           Punctuation
+' '           Text.Whitespace
+'42'          Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'1_000'       Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'1.5'         Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'.5'          Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'2.'          Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1.5e3'       Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1e-3'        Literal.Number.Float
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'SELECT'      Keyword
+' '           Text.Whitespace
+'0xFF'        Literal.Number.Hex
+','           Punctuation
+' '           Text.Whitespace
+'0x_1F'       Literal.Number.Hex
+','           Punctuation
+' '           Text.Whitespace
+'0o17'        Literal.Number.Oct
+','           Punctuation
+' '           Text.Whitespace
+'0b1010'      Literal.Number.Bin
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'FOR'         Keyword
+' '           Text.Whitespace
+'i'           Name
+' '           Text.Whitespace
+'IN'          Keyword
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'.'           Punctuation
+'.'           Punctuation
+'10'          Literal.Number.Integer
+' '           Text.Whitespace
+'LOOP'        Name
+'\n'          Text.Whitespace

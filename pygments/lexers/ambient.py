@@ -38,7 +38,7 @@ class AmbientTalkLexer(RegexLexer):
         'root': [
             (r'\s+', Whitespace),
             (r'//.*?\n', Comment.Single),
-            (r'/\*.*?\*/', Comment.Multiline),
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
             (r'(def)(\s+)([a-zA-Z_]\w*:)',
              bygroups(Keyword, Whitespace, Name.Function), 'method-signature'),
             (r'(def)(\s+)([a-zA-Z_]\w*)(?=\s*\()',

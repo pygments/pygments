@@ -1,0 +1,115 @@
+---input---
+orders_total and android_users or unless_x unless x
+job:http_requests:rate5m{job="a\"b", path!~'c\'d'}
+rate(orders_total[1h30m]) + max_over_time(up[30m:1m])
+up offset 1h30m > 0x1F + 1.5e3 + 1e-3 + .5 + 1_000 + Inf
+up @ 1609746000
+sum:http_requests:rate5m + rate:up
+x == "abc\
+
+---tokens---
+'orders_total' Name.Variable
+' '           Text.Whitespace
+'and'         Operator.Word
+' '           Text.Whitespace
+'android_users' Name.Variable
+' '           Text.Whitespace
+'or'          Operator.Word
+' '           Text.Whitespace
+'unless_x'    Name.Variable
+' '           Text.Whitespace
+'unless'      Operator.Word
+' '           Text.Whitespace
+'x'           Name.Variable
+'\n'          Text.Whitespace
+
+'job:http_requests:rate5m' Name.Variable
+'{'           Punctuation
+'job'         Name.Label
+'='           Operator
+'"'           Punctuation
+'a\\"b'       Literal.String
+'"'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'path'        Name.Label
+'!~'          Operator
+"'"           Punctuation
+"c\\'d"       Literal.String
+"'"           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'rate'        Keyword.Reserved
+'('           Operator
+'orders_total' Name.Variable
+'['           Punctuation
+'1h30m'       Literal.String
+']'           Punctuation
+')'           Operator
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'max_over_time' Keyword.Reserved
+'('           Operator
+'up'          Name.Variable
+'['           Punctuation
+'30m'         Literal.String
+':'           Punctuation
+'1m'          Literal.String
+']'           Punctuation
+')'           Operator
+'\n'          Text.Whitespace
+
+'up'          Name.Variable
+' '           Text.Whitespace
+'offset'      Keyword
+' '           Text.Whitespace
+'1h30m'       Literal.String
+' '           Text.Whitespace
+'>'           Operator
+' '           Text.Whitespace
+'0x1F'        Literal.Number.Hex
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1.5e3'       Literal.Number.Float
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1e-3'        Literal.Number.Float
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'.5'          Literal.Number.Float
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1_000'       Literal.Number.Integer
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'Inf'         Literal.Number.Float
+'\n'          Text.Whitespace
+
+'up'          Name.Variable
+' '           Text.Whitespace
+'@'           Operator
+' '           Text.Whitespace
+'1609746000'  Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'sum:http_requests:rate5m' Name.Variable
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'rate:up'     Name.Variable
+'\n'          Text.Whitespace
+
+'x'           Name.Variable
+' '           Text.Whitespace
+'=='          Operator
+' '           Text.Whitespace
+'"'           Punctuation
+'abc\\'       Literal.String
+'\n'          Text.Whitespace

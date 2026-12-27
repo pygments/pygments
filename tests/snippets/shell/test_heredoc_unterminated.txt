@@ -6,4 +6,12 @@ echo still in the here-document
 ---tokens---
 'cat'         Text
 ' '           Text.Whitespace
-'<<EOF | grep x\nno end here\necho still in the here-document\n' Literal.String
+'<<'          Literal.String
+'EOF'         Literal.String.Delimiter
+' '           Text.Whitespace
+'|'           Punctuation
+' '           Text.Whitespace
+'grep'        Text
+' '           Text.Whitespace
+'x'           Text
+'\nno end here\necho still in the here-document\n' Literal.String

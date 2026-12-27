@@ -94,7 +94,7 @@ class GasLexer(RegexLexer):
             (r'\n', Whitespace),
             (r'\s+', Whitespace),
             (r'([;#]|//)[^\n]*\n', Comment.Single),
-            (r'/[*][\w\W]*?[*]/', Comment.Multiline)
+            (r'/[*][\w\W]*?(?:[*]/|\Z)', Comment.Multiline)
         ],
         'punctuation': [
             (r'[-*,.()\[\]!:{}]+', Punctuation)
@@ -288,7 +288,7 @@ class HsailLexer(RegexLexer):
             (r'\s+', Whitespace),
         ],
         'comments': [
-            (r'/\*.*?\*/', Comment.Multiline),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
             (r'//[^\n]*\n', Comment.Single),
         ],
         'keyword': [

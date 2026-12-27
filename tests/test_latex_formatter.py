@@ -19,6 +19,7 @@ from pygments.cmdline import main
 from pygments.formatters import LatexFormatter
 from pygments.formatters.latex import LatexEmbeddedLexer
 from pygments.lexers import CppLexer, JavaLexer, PythonLexer, PythonConsoleLexer
+from pygments.style import Style
 from pygments.token import Token
 
 TESTDIR = path.dirname(path.abspath(__file__))
@@ -34,6 +35,16 @@ def test_correct_output():
 
     assert r'\begin{Verbatim}' not in houtfile.getvalue()
     assert r'\end{Verbatim}' not in houtfile.getvalue()
+
+
+def test_font_families():
+    class FontStyle(Style):
+        styles = {Token.Name: 'mono', Token.Keyword: 'sans', Token.Comment: 'roman'}
+
+    definitions = LatexFormatter(style=FontStyle).get_style_defs()
+    assert r'\@namedef{PY@tok@n}{\let\PY@ff=\texttt}' in definitions
+    assert r'\@namedef{PY@tok@k}{\let\PY@ff=\textsf}' in definitions
+    assert r'\@namedef{PY@tok@c}{\let\PY@ff=\textrm}' in definitions
 
 
 def test_valid_output():

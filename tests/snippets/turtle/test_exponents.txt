@@ -1,0 +1,42 @@
+---input---
+:a :b 1.5e3 , 1.5E-3 , 1e3 , 1.E3 , .5e3 , -1.5e3 , 1.5 , 42 .
+
+---tokens---
+':'           Punctuation
+'a'           Name.Tag
+' '           Text
+':'           Punctuation
+'b'           Name.Tag
+' '           Text
+'1.5e3'       Literal.Number.Float
+' '           Text
+','           Punctuation
+' '           Text
+'1.5E-3'      Literal.Number.Float
+' '           Text
+','           Punctuation
+' '           Text
+'1e3'         Literal.Number.Float
+' '           Text
+','           Punctuation
+' '           Text
+'1.E3'        Literal.Number.Float
+' '           Text
+','           Punctuation
+' '           Text
+'.5e3'        Literal.Number.Float
+' '           Text
+','           Punctuation
+' '           Text
+'-1.5e3'      Literal.Number.Float
+' '           Text
+','           Punctuation
+' '           Text
+'1.5'         Literal.Number.Float
+' '           Text
+','           Punctuation
+' '           Text
+'42'          Literal.Number.Integer
+' '           Text
+'.'           Punctuation
+'\n'          Text

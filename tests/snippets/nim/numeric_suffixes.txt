@@ -1,0 +1,117 @@
+The apostrophe of a suffix does not start a character literal.
+
+---input---
+let a = 0xFF'u8 + 10'u + 7'i64 + 5'i8 + 3u16
+let b = 1.5'd + 1'f + 2'f32 + 3e4'f64 + 0b11'f32 + 4d
+let c = 12'big + 1.5'dec + 0x1F'big
+let d = 'a'
+let e = 1
+
+---tokens---
+'let'         Keyword
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0xFF'        Literal.Number.Hex
+"'u8"         Literal.Number.Integer
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'10'          Literal.Number.Integer
+"'u"          Literal.Number.Integer
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'7'           Literal.Number.Integer
+"'i64"        Literal.Number.Integer.Long
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'5'           Literal.Number.Integer
+"'i8"         Literal.Number.Integer
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'3'           Literal.Number.Integer
+'u16'         Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'let'         Keyword
+' '           Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Float
+'.5'          Literal.Number.Float
+"'d"          Literal.Number.Float
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Float
+"'f"          Literal.Number.Float
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Float
+"'f32"        Literal.Number.Float
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'3'           Literal.Number.Float
+'e4'          Literal.Number.Float
+"'f64"        Literal.Number.Float
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'0b11'        Literal.Number.Bin
+"'f32"        Literal.Number.Float
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'4'           Literal.Number.Float
+'d'           Literal.Number.Float
+'\n'          Text.Whitespace
+
+'let'         Keyword
+' '           Text.Whitespace
+'c'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'12'          Literal.Number.Integer
+"'big"        Literal.Number.Integer
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Float
+'.5'          Literal.Number.Float
+"'dec"        Literal.Number.Float
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'0x1F'        Literal.Number.Hex
+"'big"        Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'let'         Keyword
+' '           Text.Whitespace
+'d'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'"           Literal.String.Char
+'a'           Literal.String.Char
+"'"           Literal.String.Char
+'\n'          Text.Whitespace
+
+'let'         Keyword
+' '           Text.Whitespace
+'e'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace

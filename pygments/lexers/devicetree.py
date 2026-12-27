@@ -119,8 +119,12 @@ class DevicetreeLexer(RegexLexer):
             (r'\\', String),  # stray backslash
         ],
         'bytestring': [
+            include('whitespace'),
             (r'\]', Punctuation, '#pop'),
-            (r'[0-9a-fA-F]{2}', Number.Hex),
-            (r'\s+', Whitespace),
+            # a word of hex pairs is one token, so that a long one is not
+            # scanned again for every pair
+            (r'(?:[0-9a-fA-F]{2})+\b', Number.Hex),
+            # C preprocessor macros, e.g. [FOO_BYTE 01]
+            (r'[a-zA-Z_]\w*', Name.Attribute),
         ],
     }

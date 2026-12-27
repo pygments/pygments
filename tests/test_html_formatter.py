@@ -129,7 +129,16 @@ def test_lineanchors():
     fmt = HtmlFormatter(**optdict)
     fmt.format(tokensource, outfile)
     html = outfile.getvalue()
-    assert re.search("<pre>\\s*<span>\\s*</span>\\s*<a id=\"foo-1\" name=\"foo-1\" href=\"#foo-1\">", html)
+    assert re.search("<pre>\\s*<span>\\s*</span>\\s*<a id=\"foo-1\" name=\"foo-1\" "
+                     "href=\"#foo-1\" tabindex=\"-1\" aria-hidden=\"true\"></a>", html)
+
+
+def test_lineanchors_with_linenos():
+    # the empty anchor is hidden from assistive technology, and it is not a
+    # link if the line numbers are
+    outfile = StringIO()
+    HtmlFormatter(lineanchors="foo", linenos=True).format(tokensource, outfile)
+    assert '<a id="foo-1" name="foo-1" aria-hidden="true"></a>' in outfile.getvalue()
 
 
 def test_lineanchors_with_startnum():
@@ -138,7 +147,7 @@ def test_lineanchors_with_startnum():
     fmt = HtmlFormatter(**optdict)
     fmt.format(tokensource, outfile)
     html = outfile.getvalue()
-    assert re.search("<pre>\\s*<span>\\s*</span>\\s*<a id=\"foo-5\" name=\"foo-5\" href=\"#foo-5\">", html)
+    assert re.search("<pre>\\s*<span>\\s*</span>\\s*<a id=\"foo-5\" name=\"foo-5\" href=\"#foo-5\" ", html)
 
 
 def test_valid_output():
@@ -166,6 +175,32 @@ def test_valid_output():
         assert not ret, 'nsgmls run reported errors'
 
     os.unlink(pathname)
+
+
+@pytest.mark.parametrize('linenos', ['inline', 'table'])
+def test_noclasses_escapes_style_attributes(linenos):
+    color = 'var(--accent,/*"A&B"*/red)'
+    escaped_color = 'var(--accent,/*&quot;A&amp;B&quot;*/red)'
+
+    class CustomStyle(Style):
+        background_color = color
+        highlight_color = color
+        line_number_color = color
+        line_number_special_background_color = color
+        styles = {Name: color}
+
+    fmt = HtmlFormatter(style=CustomStyle, noclasses=True, linenos=linenos, linenospecial=2,
+                        hl_lines=[1], cssstyles=f'outline-color: {color}')
+    outfile = StringIO()
+    fmt.format(PythonLexer().get_tokens('hello\nworld\n'), outfile)
+    output = outfile.getvalue()
+
+    assert f'style="background: {escaped_color}; outline-color: {escaped_color}"' in output
+    assert f'style="background-color: {escaped_color}"' in output
+    assert f'style="color: {escaped_color}">hello</span>' in output
+    assert f'style="color: {escaped_color}; background-color: transparent;' in output
+    assert f'style="color: #000; background-color: {escaped_color};' in output
+    assert f'.n {{ color: {color} }}' in fmt.get_style_defs()
 
 
 def test_get_style_defs_contains_pre_style():

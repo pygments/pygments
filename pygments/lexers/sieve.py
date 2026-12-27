@@ -62,7 +62,7 @@ class SieveLexer(RegexLexer):
             # comment:
             (r'#.*$',
              Comment.Single),
-            (r'/\*.*\*/',
+            (r'/\*[\s\S]*?(?:\*/|\Z)',
              Comment.Multiline),
             # string:
             (r'"[^"]*?"',

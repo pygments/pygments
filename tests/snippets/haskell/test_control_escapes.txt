@@ -1,0 +1,30 @@
+---input---
+fs = "\^\"
+s = "a\^\b\^A\^["
+
+---tokens---
+'fs'          Name.Function
+' '           Text.Whitespace
+'='           Operator.Word
+' '           Text.Whitespace
+'"'           Literal.String
+'\\'          Literal.String.Escape
+'^\\'         Literal.String.Escape
+'"'           Literal.String
+'\n'          Text.Whitespace
+
+'s'           Name.Function
+' '           Text.Whitespace
+'='           Operator.Word
+' '           Text.Whitespace
+'"'           Literal.String
+'a'           Literal.String
+'\\'          Literal.String.Escape
+'^\\'         Literal.String.Escape
+'b'           Literal.String
+'\\'          Literal.String.Escape
+'^A'          Literal.String.Escape
+'\\'          Literal.String.Escape
+'^['          Literal.String.Escape
+'"'           Literal.String
+'\n'          Text.Whitespace

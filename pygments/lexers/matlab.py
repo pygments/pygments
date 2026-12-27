@@ -68,9 +68,11 @@ class MatlabLexer(RegexLexer):
             # `\b` due to e.g. `5. + .5`).  The negative lookahead on operators
             # avoids including the dot in `1./x` (the dot is part of `./`).
             (rf'(?<!\w)((\d+\.\d+)|(\d*\.\d+)|(\d+\.(?!{_operators})))'
-             r'([eEf][+-]?\d+)?(?!\w)', Number.Float),
-            (r'\b\d+[eEf][+-]?[0-9]+\b', Number.Float),
-            (r'\b\d+\b', Number.Integer),
+             r'([eEf][+-]?\d+)?[ij]?(?!\w)', Number.Float),
+            (r'\b\d+[eEf][+-]?[0-9]+[ij]?\b', Number.Float),
+            (r'\b0[xX][\da-fA-F]+(?:[us](?:8|16|32|64))?\b', Number.Hex),
+            (r'\b0[bB][01]+(?:[us](?:8|16|32|64))?\b', Number.Bin),
+            (r'\b\d+[ij]?\b', Number.Integer),
 
             # punctuation:
             (r'[\[\](){}:@.,]', Punctuation),
@@ -93,11 +95,18 @@ class MatlabLexer(RegexLexer):
             (r'^!.*', String.Other),
             (r'%\{\s*\n', Comment.Multiline, 'blockcomment'),
             (r'%.*$', Comment),
-            (r'(?:^|(?=\n))(\n?[^\S\n]*)(function)\b', bygroups(Whitespace, Keyword), 'deffunc'),
-            (r'(?:^|(?=\n))(\n?[^\S\n]*)(properties)(\s+)(\()',
+            # Blank lines before these must be matched here, since the generic
+            # whitespace rule would consume the indentation along with them.
+            (r'(^[^\S\n]*|\s*\n[^\S\n]*)(function)\b',
+             bygroups(Whitespace, Keyword), 'deffunc'),
+            # A properties block can have attributes. The expression
+            # properties(obj) calls the built-in function.
+            (r'(^[^\S\n]*|\s*\n[^\S\n]*)(properties)([ \t]*)(\()'
+             r'(?=[ \t]*(?:\w+[ \t]*[=,]|\.\.\.|$|(?:AbortSet|Abstract|Constant|'
+             r'Dependent|GetObservable|Hidden|NonCopyable|SetObservable|Transient|WeakHandle)[ \t]*\)))',
              bygroups(Whitespace, Keyword, Whitespace, Punctuation),
              ('defprops', 'propattrs')),
-            (r'(?:^|(?=\n))(\n?[^\S\n]*)(properties)\b',
+            (r'(^[^\S\n]*|\s*\n[^\S\n]*)(properties)(?=[^\S\n]*(?:$|[%,;]|\.\.\.))',
              bygroups(Whitespace, Keyword), 'defprops'),
 
             # from 'iskeyword' on version 9.4 (R2018a):
@@ -3198,11 +3207,14 @@ class OctaveLexer(RegexLexer):
             (r'[\[\](){}:@.,]', Punctuation),
             (r'[=:;]', Punctuation),
 
-            (r'"[^"]*"', String),
+            # the closing quote is missing in an incomplete string
+            (r'"(?:""|\\[\s\S]|[^"\\\n])*"?', String),
 
-            (r'(\d+\.\d*|\d*\.\d+)([eEf][+-]?[0-9]+)?', Number.Float),
-            (r'\d+[eEf][+-]?[0-9]+', Number.Float),
-            (r'\d+', Number.Integer),
+            (r'(\d+\.\d*|\d*\.\d+)([eEf][+-]?[0-9]+)?(?:[ijIJ]\b)?', Number.Float),
+            (r'\d+[eEf][+-]?[0-9]+(?:[ijIJ]\b)?', Number.Float),
+            (r'0[xX][\da-fA-F]+(?:[us](?:8|16|32|64))?', Number.Hex),
+            (r'0[bB][01]+(?:[us](?:8|16|32|64))?', Number.Bin),
+            (r'\d+(?:[ijIJ]\b)?', Number.Integer),
 
             # quote can be transpose, instead of string:
             # (not great, but handles common cases...)

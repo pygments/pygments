@@ -5,6 +5,10 @@
     key 3 = "value3 ; value 3bis" ; comment
     author = "It's #1" ; after
     title = 'Say "yes"; again' # after
+    key 4 = [
+        'value4:',
+        'value5:foobar',
+    ]
 
 ---tokens---
 '[section]'   Keyword
@@ -56,4 +60,18 @@
 "'"           Literal.String
 ' '           Text.Whitespace
 '# after'     Comment.Single
+'\n    '      Text.Whitespace
+'key 4'       Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'['           Literal.String
+'\n        '  Text.Whitespace
+"'value4:'"   Literal.String
+','           Literal.String
+'\n        '  Text.Whitespace
+"'value5:foobar'" Literal.String
+','           Literal.String
+'\n    '      Text.Whitespace
+']'           Name.Attribute
 '\n'          Text.Whitespace

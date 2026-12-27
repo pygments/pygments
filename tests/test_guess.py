@@ -22,6 +22,7 @@ from pygments.lexers import (
 )
 from pygments.lexers.basic import CbmBasicV2Lexer
 from pygments.lexers.ecl import ECLLexer
+from pygments.lexers.redis import RedisLexer
 from pygments.lexers.scdoc import ScdocLexer
 
 TESTDIR = Path(__file__).resolve().parent
@@ -109,6 +110,24 @@ def test_guess_zsh_completion(header):
 @pytest.mark.parametrize('text', ['#compdefinition xcodebuild', '# comment\n#compdef xcodebuild'])
 def test_zsh_completion_requires_initial_directive(text):
     assert not get_lexer_by_name('zsh').analyse_text(text)
+
+
+def test_guess_lexer_hlsl():
+    assert guess_lexer(get_input('hlsl', 'example.hlsl')).name == 'HLSL'
+    assert guess_lexer(
+        '[NUMTHREADS(GROUP_SIZE, 1, 1)]\nvoid run(uint3 id : sv_groupid) {}'
+    ).name == 'HLSL'
+
+
+@pytest.mark.parametrize('text', [
+    '[numthreads(8, 1, 1)]\nsemantic: SV_DispatchThreadID',
+    "SELECT '[numthreads(8, 1, 1)]' AS attribute, ': SV_GroupIndex' AS semantic;",
+    '-- [numthreads(8, 1, 1)]\n-- semantic: SV_GroupID\nSELECT 42;',
+    '[numthreads(8, 1, 1)]\nvoid run() {}\n// semantic: SV_GroupIndex',
+    'class T {\n [NumThreads(8,1,1)]\n void Run(uint id /* semantic: SV_GroupID */) {}\n}',
+])
+def test_hlsl_does_not_guess_from_unrelated_names(text):
+    assert get_lexer_by_name('hlsl').analyse_text(text) == 0
 
 
 def test_guess_lexer_singularity():
@@ -281,6 +300,14 @@ def test_guess_carbon_lexer():
     assert lexer.__class__.__name__ == 'CarbonLexer'
 
 
+def test_fasta_analyse_text():
+    analyse = get_lexer_by_name('fasta').analyse_text
+    assert analyse('>seq description\nACGTNN--\n>other\nMELK*\n') == 0.1
+    assert analyse('> quoted text\nordinary prose\n') == 0.0
+    assert analyse('>seq\nnot a sequence!\n') == 0.0
+    assert analyse('>seq\n') == 0.0
+
+
 @pytest.mark.parametrize(
     'filename, code, expected',
     [
@@ -385,6 +412,14 @@ def test_filename_matching(example_file):
             matches.append(pattern)
 
     assert matches, f"No {klass.filenames} patterns matches {example_file.name!r}"
+
+
+def test_guess_lexer_redis():
+    session = '127.0.0.1:6379> SET k v\nOK\n'
+    assert RedisLexer.analyse_text(session) > 0
+    chat = '12:30> good morning\n12:31> how are you\n'
+    assert RedisLexer.analyse_text(chat) == 0
+    assert guess_lexer(chat).name != 'Redis'
 
 
 def test_objc_file():

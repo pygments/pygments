@@ -70,10 +70,10 @@ DOC_TEMPLATE = r'''
 # is not defined.  Here, the classes are there too and use the same short
 # forms given in token.STANDARD_TYPES.
 #
-# Highlighted code now only uses one custom command, which by default is
-# \PY and selectable by the commandprefix option (and in addition the
-# escapes \PYZat, \PYZlb and \PYZrb which haven't been renamed for
-# backwards compatibility purposes).
+# Highlighted code uses the custom command \PY by default, selectable by the
+# commandprefix option, and escape commands for special characters. The
+# Verbatim command characters are backslash and braces, so @ and square
+# brackets can be written literally.
 #
 # \PY has two arguments: the classes, separated by +, and the text to
 # render in that style.  The classes are resolved into the respective
@@ -124,10 +124,6 @@ STYLE_TEMPLATE = r'''
 \def\%(cp)sZsq{\char`\'}
 \def\%(cp)sZdq{\char`\"}
 \def\%(cp)sZti{\char`\~}
-%% for compatibility with earlier versions
-\def\%(cp)sZat{@}
-\def\%(cp)sZlb{[}
-\def\%(cp)sZrb{]}
 \makeatother
 '''
 
@@ -319,7 +315,7 @@ class LatexFormatter(Formatter):
             if ndef.sans:
                 cmndef += r'\let\$$@ff=\textsf'
             if ndef.mono:
-                cmndef += r'\let\$$@ff=\textsf'
+                cmndef += r'\let\$$@ff=\texttt'
             if ndef.color:
                 cmndef += (rf'\def\$$@tc##1{{\textcolor[rgb]{{{rgbcolor(ndef.color)}}}{{##1}}}}')
             if ndef.border:
@@ -364,7 +360,7 @@ class LatexFormatter(Formatter):
                               (step and ',stepnumber=%d' % step or ''))
             if self.mathescape or self.texcomments or self.escapeinside:
                 outfile.write(',codes={\\catcode`\\$=3\\catcode`\\^=7'
-                              '\\catcode`\\_=8\\relax}')
+                              '\\catcode`\\_=8\\catcode`\\&=4\\relax}')
             if self.verboptions:
                 outfile.write(',' + self.verboptions)
             outfile.write(']\n')

@@ -838,7 +838,7 @@ class QmlLexer(RegexLexer):
             (r'\s+', Text),
             (r'<!--', Comment),
             (r'//.*?\n', Comment.Single),
-            (r'/\*.*?\*/', Comment.Multiline)
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline)
         ],
         'slashstartsregex': [
             include('commentsandwhitespace'),
@@ -998,7 +998,8 @@ class SlimLexer(ExtendedRegexLexer):
 
         'plain': [
             (r'([^#\n]|#[^{\n]|(\\\\)*\\#\{)+', Text),
-            (r'(#\{)(.*?)(\})',
+            # an interpolation without its end runs to the end of the line
+            (r'(#\{)([^}\n]*)(\})?',
              bygroups(String.Interpol, using(RubyLexer), String.Interpol)),
             (r'\n', Text, 'root'),
         ],

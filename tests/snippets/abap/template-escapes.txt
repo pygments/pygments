@@ -1,0 +1,40 @@
+---input---
+WRITE |A\|B: \{literal\} { lv_value } \| \{x\}|.
+WRITE |path\\|.
+WRITE |path\\{ lv_value }|.
+
+---tokens---
+'WRITE'       Keyword
+' '           Text.Whitespace
+'|'           Punctuation
+'A\\|B: \\{literal\\} ' Literal.String.Single
+'{'           Punctuation
+' '           Text.Whitespace
+'lv_value'    Name.Variable
+' '           Text.Whitespace
+'}'           Punctuation
+' \\| \\{x\\}' Literal.String.Single
+'|'           Punctuation
+'.'           Punctuation
+'\n'          Text.Whitespace
+
+'WRITE'       Keyword
+' '           Text.Whitespace
+'|'           Punctuation
+'path\\\\'    Literal.String.Single
+'|'           Punctuation
+'.'           Punctuation
+'\n'          Text.Whitespace
+
+'WRITE'       Keyword
+' '           Text.Whitespace
+'|'           Punctuation
+'path\\\\'    Literal.String.Single
+'{'           Punctuation
+' '           Text.Whitespace
+'lv_value'    Name.Variable
+' '           Text.Whitespace
+'}'           Punctuation
+'|'           Punctuation
+'.'           Punctuation
+'\n'          Text.Whitespace

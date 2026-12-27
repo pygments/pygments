@@ -54,7 +54,7 @@ class X10Lexer(RegexLexer):
         'root': [
             (r'[^\S\n]+', Text),
             (r'//[^\n]*\n', Comment.Single),
-            (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
             (r'\b({})\b'.format('|'.join(keywords)), Keyword),
             (r'\b({})\b'.format('|'.join(types)), Keyword.Type),
             (r'\b({})\b'.format('|'.join(values)), Keyword.Constant),

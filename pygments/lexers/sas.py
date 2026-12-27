@@ -130,9 +130,8 @@ class SASLexer(RegexLexer):
         # SAS is multi-line regardless, but * is ended by ;
         'comments': [
             (r'^[^\S\n]*\*.*?;', Comment),
-            (r'/\*.*?\*/', Comment),
             (r'^[^\S\n]*\*[\s\S]*?;', Comment.Multiline),
-            (r'/[*][\s\S]*?[*]/', Comment.Multiline),
+            (r'/[*][\s\S]*?(?:[*]/|\Z)', Comment.Multiline),
         ],
         # Special highlight for proc, data, quit, run
         'proc-data': [

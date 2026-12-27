@@ -1,0 +1,18 @@
+---input---
+Traceback (most recent call last):
+  File "x.py", line 1, in <module>
+例外.Échec
+
+---tokens---
+'Traceback (most recent call last):\n' Generic.Traceback
+
+'  File '     Text
+'"x.py"'      Name.Builtin
+', line '     Text
+'1'           Literal.Number
+', in '       Text
+'<module>'    Name
+'\n'          Text.Whitespace
+
+'例外.Échec'    Generic.Error
+'\n'          Text.Whitespace

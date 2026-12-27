@@ -164,7 +164,7 @@ class HaskellLexer(RegexLexer):
         ],
         'escape': [
             (r'[abfnrtv"\'&\\]', String.Escape, '#pop'),
-            (r'\^[][' + uni.Lu + r'@^_]', String.Escape, '#pop'),
+            (r'\^[][' + uni.Lu + r'@^_\\]', String.Escape, '#pop'),
             ('|'.join(ascii), String.Escape, '#pop'),
             (r'o[0-7]+', String.Escape, '#pop'),
             (r'x[\da-fA-F]+', String.Escape, '#pop'),
@@ -584,6 +584,9 @@ class LiterateHaskellLexer(LiterateLexer):
     """
     For Literate Haskell (Bird-style or LaTeX) source.
 
+    Bird-style specification lines prefixed with ``<`` (as supported by
+    lhs2TeX) are highlighted as Haskell, just like executable ``>`` lines.
+
     Additional options accepted:
 
     `litstyle`
@@ -597,6 +600,8 @@ class LiterateHaskellLexer(LiterateLexer):
     mimetypes = ['text/x-literate-haskell']
     url = 'https://wiki.haskell.org/Literate_programming'
     version_added = '0.9'
+
+    bird_re = re.compile(r'([><][ \t]*)(.*\n)')
 
     def __init__(self, **options):
         hslexer = HaskellLexer(**options)
@@ -721,7 +726,7 @@ class KokaLexer(RegexLexer):
     symbols = r'[$%&*+@!/\\^~=.:\-?|<>]+'
 
     # symbol boundary: an operator keyword should not be followed by any of these
-    sboundary = '(?!' + symbols + ')'
+    sboundary = r'(?![$%&*+@!/\\^~=.:\-?|<>])'
 
     # name boundary: a keyword should not be followed by any of these
     boundary = r'(?![\w/])'

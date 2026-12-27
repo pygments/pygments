@@ -38,6 +38,22 @@ def test_lexer_instantiate_all(name):
     getattr(lexers, name)
 
 
+@pytest.mark.parametrize('option', ['encoding', 'inencoding'])
+@pytest.mark.parametrize('encoding', ['guess', 'chardet'])
+def test_guess_lexer_with_pseudo_encoding(option, encoding):
+    if encoding == 'chardet':
+        pytest.importorskip('chardet')
+    code = '#!/usr/bin/perl\n# música\n'.encode()
+    lexer = lexers.guess_lexer(code, **{option: encoding})
+    assert isinstance(lexer, lexers.PerlLexer)
+
+
+def test_lexer_chardet_encoding():
+    pytest.importorskip('chardet')
+    lexer = lexers.PythonLexer(encoding='chardet')
+    assert ''.join(v for _, v in lexer.get_tokens(b'x = 1\n')) == 'x = 1\n'
+
+
 major, minor, micro = (int(x) for x in __version__.split("."))
 
 @pytest.mark.parametrize('cls', tuple(lexers._iter_lexerclasses(plugins=False)))
@@ -208,6 +224,20 @@ def test_raw_token_lexer_last_line_without_newline():
     assert [(t, v) for _, t, v in tokens] == [(Name, 'a'), (Text, 'b')]
 
 
+def test_pony_comment_without_newline():
+    text = '// \\nodoc\\'
+    tokens = list(lexers.PonyLexer(ensurenl=False).get_tokens(text))
+    assert tokens == [(Token.Comment.Single, text)]
+
+
+@pytest.mark.parametrize('code', ['procedure i', 'function Foo',
+                                  'class procedure A.B'])
+def test_delphi_input_ends_after_function_name(code):
+    tokens = list(lexers.DelphiLexer(ensurenl=False).get_tokens(code))
+    assert ''.join(value for _, value in tokens) == code
+    assert tokens[-1][0] is Name.Function
+
+
 @pytest.mark.parametrize('cls', tuple(lexers._iter_lexerclasses(plugins=False)))
 def test_lexer_options(cls):
     if cls.__name__ == 'RawTokenLexer':
@@ -358,6 +388,26 @@ def test_formatter_public_api(cls):
         inst.format(ts, string_out)
     else:
         inst.format(ts, bytes_out)
+
+
+@pytest.mark.parametrize('cls', [getattr(formatters, name)
+                                 for name in formatters.FORMATTERS])
+@pytest.mark.parametrize('options', [
+    {}, {'linenos': True}, {'linenos': True, 'wrap': 10}])
+def test_formatter_reuse(cls, options):
+    # a formatter that has formatted another text gives the same output as a
+    # new one, also if that text did not end with a newline
+    before = list(lexers.PythonLexer(ensurenl=False).get_tokens(
+        'x = [1,\n     2]\nprint("a long line to wrap")'))
+    tokens = list(lexers.PythonLexer().get_tokens('def f():\n    pass\n'))
+    try:
+        reused = cls(**options)
+        expected = format(tokens, cls(**options))
+    except (ImportError, FontNotFound) as e:
+        pytest.skip(str(e))
+
+    format(before, reused)
+    assert format(tokens, reused) == expected
 
 
 def test_formatter_encodings():
@@ -578,6 +628,19 @@ class TestFilters:
         text = '# DEBUG: text'
         tokens = list(lx.get_tokens(text))
         assert '# DEBUG: text' == tokens[0][1]
+
+    def test_codetag_punctuation(self):
+        # the longest tag wins, and a tag does not start after a word character
+        lx = lexers.PythonLexer()
+        lx.add_filter('codetagify', codetags=['TODO', 'TODO:', '@todo'])
+        tokens = list(lx.get_tokens('# TODO:fix me@todo.org @todo'))
+        assert [v for t, v in tokens if t is Token.Comment.Special] == \
+            ['TODO:', '@todo']
+
+    def test_codetag_empty(self):
+        lx = lexers.PythonLexer()
+        lx.add_filter('codetagify', codetags=[])
+        assert Token.Comment.Special not in [t[0] for t in lx.get_tokens('# x')]
 
     def test_symbols(self):
         lx = lexers.IsabelleLexer()

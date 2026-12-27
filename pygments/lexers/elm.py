@@ -52,7 +52,11 @@ class ElmLexer(RegexLexer):
             # Whitespace
             (r'\s+', Whitespace),
 
+            # Characters
+            (r"'(?:[^'\\\n]|\\(?:u\{[0-9a-fA-F]+\}|[nrt\"'\\]))'", String.Char),
+
             # Strings
+            (r'"""', String, 'triplequote'),
             (r'"', String, 'doublequote'),
 
             # Modules
@@ -100,10 +104,22 @@ class ElmLexer(RegexLexer):
         ],
 
         'doublequote': [
-            (r'\\u[0-9a-fA-F]{4}', String.Escape),
-            (r'\\[nrfvb\\"]', String.Escape),
-            (r'[^"]', String),
+            include('escapes'),
+            (r'[^"\\]+', String),
+            (r'\\', String),
             (r'"', String, '#pop'),
+        ],
+
+        'triplequote': [
+            include('escapes'),
+            (r'[^"\\]+', String),
+            (r'"""', String, '#pop'),
+            (r'["\\]', String),
+        ],
+
+        'escapes': [
+            (r'\\u(?:[0-9a-fA-F]{4}|\{[0-9a-fA-F]+\})', String.Escape),
+            (r'\\[nrtfvb\\"\']', String.Escape),
         ],
 
         'imports': [
@@ -111,7 +127,8 @@ class ElmLexer(RegexLexer):
         ],
 
         'numbers': [
-            (r'_?\d+\.(?=\d+)', Number.Float),
+            (r'0x[0-9a-fA-F]+', Number.Hex),
+            (r'_?\d+(?:\.\d+(?:[eE][+-]?\d+)?|[eE][+-]?\d+)', Number.Float),
             (r'_?\d+', Number.Integer),
         ],
 

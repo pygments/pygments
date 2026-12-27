@@ -1,0 +1,74 @@
+---input---
+XREAD COUNT 2 STREAMS s 0
+BITOP AND dest a b
+AUTH secret
+INFO memory
+CONFIG GET maxmemory
+SCAN 0 MATCH k*
+SET key v
+OBJECT ENCODING key
+
+---tokens---
+'XREAD'       Keyword
+' '           Text.Whitespace
+'COUNT'       Keyword.Pseudo
+' '           Text.Whitespace
+'2'           Literal.Number
+' '           Text.Whitespace
+'STREAMS'     Keyword.Pseudo
+' '           Text.Whitespace
+'s'           Text
+' '           Text.Whitespace
+'0'           Literal.Number
+'\n'          Text.Whitespace
+
+'BITOP'       Keyword
+' '           Text.Whitespace
+'AND'         Text
+' '           Text.Whitespace
+'dest'        Text
+' '           Text.Whitespace
+'a'           Text
+' '           Text.Whitespace
+'b'           Text
+'\n'          Text.Whitespace
+
+'AUTH'        Keyword
+' '           Text.Whitespace
+'secret'      Text
+'\n'          Text.Whitespace
+
+'INFO'        Keyword
+' '           Text.Whitespace
+'memory'      Text
+'\n'          Text.Whitespace
+
+'CONFIG'      Keyword
+' '           Text.Whitespace
+'GET'         Keyword
+' '           Text.Whitespace
+'maxmemory'   Text
+'\n'          Text.Whitespace
+
+'SCAN'        Keyword
+' '           Text.Whitespace
+'0'           Literal.Number
+' '           Text.Whitespace
+'MATCH'       Keyword.Pseudo
+' '           Text.Whitespace
+'k*'          Text
+'\n'          Text.Whitespace
+
+'SET'         Keyword
+' '           Text.Whitespace
+'key'         Name.Variable
+' '           Text.Whitespace
+'v'           Text
+'\n'          Text.Whitespace
+
+'OBJECT'      Keyword
+' '           Text.Whitespace
+'ENCODING'    Keyword
+' '           Text.Whitespace
+'key'         Name.Variable
+'\n'          Text.Whitespace

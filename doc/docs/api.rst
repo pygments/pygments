@@ -81,6 +81,7 @@ Functions from :mod:`pygments.formatters`:
 Functions from :mod:`pygments.styles`:
 
 .. autofunction:: get_style_by_name
+.. autofunction:: load_style_from_file
 .. autofunction:: get_all_styles
 .. autodata:: STYLE_MAP
 

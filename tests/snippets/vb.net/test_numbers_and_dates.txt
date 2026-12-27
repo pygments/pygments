@@ -1,0 +1,91 @@
+---input---
+Dim ints = {42, 1_000, 1L, 1US, &HFF}
+Dim floats = {1.5, .5, 1.5E3, 1.5E-3, 1E5, 1.5F, 1.5D, 1.5R, 2D}
+Dim dates = {#1/2/2020#, #2020-01-02 10:30:00 PM#}
+Dim s = 1.ToString()
+
+---tokens---
+'Dim'         Keyword
+' '           Text.Whitespace
+'ints'        Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+'42'          Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'1_000'       Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'1L'          Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'1US'         Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'&HFF'        Literal.Number.Integer
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'Dim'         Keyword
+' '           Text.Whitespace
+'floats'      Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+'1.5'         Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'.5'          Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1.5E3'       Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1.5E-3'      Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1E5'         Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1.5F'        Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1.5D'        Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1.5R'        Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'2D'          Literal.Number.Float
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'Dim'         Keyword
+' '           Text.Whitespace
+'dates'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+'#1/2/2020#'  Literal.Date
+','           Punctuation
+' '           Text.Whitespace
+'#2020-01-02 10:30:00 PM#' Literal.Date
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'Dim'         Keyword
+' '           Text.Whitespace
+'s'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'.'           Punctuation
+'ToString'    Name
+'('           Punctuation
+')'           Punctuation
+'\n'          Text.Whitespace

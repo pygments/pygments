@@ -53,7 +53,7 @@ class TypoScriptCssDataLexer(RegexLexer):
             # whitespace
             (r'\s+', Text),
             # comments
-            (r'/\*(?:(?!\*/).)*\*/', Comment),
+            (r'/\*(?:(?!\*/)[\s\S])*(?:\*/|\Z)', Comment),
             (r'(?<![#\'"])(?:#(?!(?:[a-fA-F0-9]{6}|[a-fA-F0-9]{3}))[^\n#]+|//[^\n]*)',
              Comment),
             # other
@@ -211,7 +211,7 @@ class TypoScriptLexer(RegexLexer):
         'comment': [
             (r'(?<![#\'"])(?:#(?!(?:[a-fA-F0-9]{6}|[a-fA-F0-9]{3}))[^\n#]+|//[^\n]*)',
              Comment),
-            (r'/\*(?:(?!\*/).)*\*/', Comment),
+            (r'/\*(?:(?!\*/).)*(?:\*/|\Z)', Comment),
             (r'\s*#\s*\n', Comment),
         ],
         'other': [

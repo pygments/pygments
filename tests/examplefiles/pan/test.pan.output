@@ -286,7 +286,12 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'<<EOF;\n; This example demonstrates an in-line heredoc style config file\n[main]\nawesome = true\nEOF' Literal.String
+'<<'          Literal.String
+'EOF'         Literal.String.Delimiter
+';'           Literal.String
+'\n; This example demonstrates an in-line heredoc style config file\n[main]\nawesome = true\n' Literal.String
+
+'EOF'         Literal.String.Delimiter
 '\n\n'        Text.Whitespace
 
 'variable'    Keyword

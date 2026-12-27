@@ -14,6 +14,7 @@ from pygments.lexer import ExtendedRegexLexer, RegexLexer, bygroups, words, \
     include, default, this, using, combined
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Whitespace, Error
+from pygments.util import heredoc_rule
 
 __all__ = ['ProtoBufLexer', 'ZeekLexer', 'PuppetLexer', 'RslLexer',
            'MscgenLexer', 'VGLLexer', 'AlloyLexer', 'PanLexer',
@@ -36,7 +37,7 @@ class ProtoBufLexer(RegexLexer):
             (r'[ \t]+', Whitespace),
             (r'[,;{}\[\]()<>]', Punctuation),
             (r'/(\\\n)?/(\n|[\s\S]*?[^\\]\n)', Comment.Single),
-            (r'/(\\\n)?\*[\s\S]*?\*(\\\n)?/', Comment.Multiline),
+            (r'/(\\\n)?\*[\s\S]*?(?:\*(\\\n)?/|\Z)', Comment.Multiline),
             (words((
                 'import', 'option', 'optional', 'required', 'repeated',
                 'reserved', 'default', 'packed', 'ctype', 'extensions', 'to',
@@ -121,7 +122,7 @@ class ThriftLexer(RegexLexer):
         'comments': [
             (r'#.*$', Comment),
             (r'//.*?\n', Comment),
-            (r'/\*[\w\W]*?\*/', Comment.Multiline),
+            (r'/\*[\w\W]*?(?:\*/|\Z)', Comment.Multiline),
         ],
         'stringescape': [
             (r'\\([\\nrt"\'])', String.Escape),
@@ -292,7 +293,7 @@ class ZeekLexer(RegexLexer):
             # Not the greatest match for patterns, but generally helps
             # disambiguate between start of a pattern and just a division
             # operator.
-            (r'/(?=.*/)', String.Regex, 'regex'),
+            (r'/(?=[^/\n]*/)', String.Regex, 'regex'),
 
             (r'[TF]\b', Keyword.Constant),
 
@@ -388,7 +389,7 @@ class PuppetLexer(RegexLexer):
 
         'comments': [
             (r'(\s*)(#.*)$', bygroups(Whitespace, Comment)),
-            (r'/(\\\n)?[*][\s\S]*?[*](\\\n)?/', Comment.Multiline),
+            (r'/(\\\n)?[*][\s\S]*?(?:[*](\\\n)?/|\Z)', Comment.Multiline),
         ],
 
         'operators': [
@@ -484,7 +485,7 @@ class RslLexer(RegexLexer):
             (r'--.*?\n', Comment),
             (r'<:.*?:>', Comment),
             (r'\{!.*?!\}', Comment),
-            (r'/\*.*?\*/', Comment),
+            (r'/\*.*?(?:\*/|\Z)', Comment),
             (r'^([ \t]*)([\w]+)([ \t]*)(:[^:])', bygroups(Whitespace,
                 Name.Function, Whitespace, Text)),
             (r'(^[ \t]*)([\w]+)([ \t]*)(\([\w\s,]*\))([ \t]*)(is|as)',
@@ -559,7 +560,7 @@ class MscgenLexer(RegexLexer):
         ],
         'comments': [
             (r'(?://|#).*?\n', Comment.Single),
-            (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
             (r'[ \t\r\n]+', Whitespace)
         ]
     }
@@ -579,7 +580,8 @@ class VGLLexer(RegexLexer):
 
     tokens = {
         'root': [
-            (r'\{[^}]*\}', Comment.Multiline),
+            # a comment without its end goes to the end of the text
+            (r'\{[^}]*\}?', Comment.Multiline),
             (r'declare', Keyword.Constant),
             (r'(if|then|else|endif|while|do|endwhile|and|or|prompt|object'
              r'|create|on|line|with|global|routine|value|endroutine|constant'
@@ -640,7 +642,7 @@ class AlloyLexer(RegexLexer):
         'root': [
             (r'--.*?$', Comment.Single),
             (r'//.*?$', Comment.Single),
-            (r'/\*.*?\*/', Comment.Multiline),
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
             text_tuple,
             (r'(module|open)(\s+)', bygroups(Keyword.Namespace, Whitespace),
                 'module'),
@@ -709,7 +711,7 @@ class PanLexer(RegexLexer):
             (r'\\[\w\W]', String.Escape),
             (r'(\b\w+)(\s*)(=)', bygroups(Name.Variable, Whitespace, Operator)),
             (r'[\[\]{}()=]+', Operator),
-            (r'<<\s*(\'?)\\?(\w+)\b[\w\W]+?\2', String),
+            heredoc_rule('<<'),
             (r';', Punctuation),
         ],
         'data': [
@@ -945,7 +947,7 @@ class SnowballLexer(ExtendedRegexLexer):
             (r'\d+', Number.Integer),
             (r"'", String.Single, 'string'),
             (r'[()]', Punctuation),
-            (r'/\*[\w\W]*?\*/', Comment.Multiline),
+            (r'/\*[\w\W]*?(?:\*/|\Z)', Comment.Multiline),
             (r'//.*', Comment.Single),
             (r'[!*+\-/<=>]=|[-=]>|<[+-]|[$*+\-/<=>?\[\]]', Operator),
             (words(('as', 'get', 'hex', 'among', 'define', 'decimal',

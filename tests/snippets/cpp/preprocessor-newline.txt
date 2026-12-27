@@ -5,8 +5,8 @@ int n;
 
 ---tokens---
 '#'           Comment.Preproc
-'define N \\' Comment.Preproc
-'\n'          Comment.Preproc
+'define N '   Comment.Preproc
+'\\\n'        Comment.Preproc
 
 '1'           Comment.Preproc
 '\n'          Text.Whitespace

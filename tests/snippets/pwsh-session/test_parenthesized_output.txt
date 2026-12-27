@@ -1,0 +1,28 @@
+---input---
+PS> echo result
+plain result
+(cached) result
+(notice)
+(venv) PS> echo result
+(cached) result
+
+---tokens---
+'PS> '        Generic.Prompt
+'echo '       Name.Builtin
+'result'      Name
+'\n'          Text
+
+'plain result\n' Generic.Output
+
+'(cached) result\n' Generic.Output
+
+'(notice)\n'  Generic.Output
+
+'(venv)'      Generic.Prompt.VirtualEnv
+' '           Text
+'PS> '        Generic.Prompt
+'echo '       Name.Builtin
+'result'      Name
+'\n'          Text
+
+'(cached) result\n' Generic.Output

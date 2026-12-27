@@ -105,7 +105,7 @@ class EmailHeaderLexer(RegexLexer):
 
             # others
             (r'[\s]+', Text.Whitespace),
-            (r'[\S]', Text),
+            (r'\w+|\S', Text),
         ],
     }
 

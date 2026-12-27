@@ -1,0 +1,43 @@
+---input---
+RETURN 42, 3.14, 6.022E23, 1e-3, 0x13FC3, 0o1372
+MATCH (a)-[:KNOWS*1..3]->(b)
+
+---tokens---
+'RETURN'      Keyword
+' '           Text.Whitespace
+'42'          Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'3.14'        Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'6.022E23'    Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1e-3'        Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'0x13FC3'     Literal.Number.Hex
+','           Punctuation
+' '           Text.Whitespace
+'0o1372'      Literal.Number.Oct
+'\n'          Text.Whitespace
+
+'MATCH'       Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'a'           Name
+')'           Punctuation
+'-['          Operator
+':'           Punctuation
+'KNOWS'       Name
+'*'           Punctuation
+'1'           Literal.Number.Integer
+'.'           Punctuation
+'.'           Punctuation
+'3'           Literal.Number.Integer
+']->'         Operator
+'('           Punctuation
+'b'           Name
+')'           Punctuation
+'\n'          Text.Whitespace

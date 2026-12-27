@@ -443,7 +443,9 @@ class ABAPLexer(RegexLexer):
             (r'[=\-]>|[?*<>=\-+&]', Operator),
             (r"'(''|[^'])*'", String.Single),
             (r"`([^`])*`", String.Single),
-            (r"([|}])([^{}|]*?)([|{])",
+            # string template, which ends at the end of its line if it has no
+            # closing delimiter
+            (r"([|}])((?:[^{}|\\\n]|\\.)*\\?)([|{]|$)",
              bygroups(Punctuation, String.Single, Punctuation)),
             (r'[/;:()\[\],.]', Punctuation),
             (r'(!)(\w+)', bygroups(Operator, Name)),
@@ -584,7 +586,7 @@ class MaqlLexer(RegexLexer):
             # IDENTITY
             (r'IDENTIFIER\b', Name.Builtin),
             # IDENTIFIER
-            (r'\{[^}]+\}', Name.Variable),
+            (r'\{[^{}]+\}', Name.Variable),
             # NUMBER
             (r'[0-9]+(?:\.[0-9]+)?(?:e[+-]?[0-9]{1,3})?', Number),
             # STRING
@@ -595,7 +597,7 @@ class MaqlLexer(RegexLexer):
             # :=
             (r':=', Operator),
             # OBJECT
-            (r'\[[^]]+\]', Name.Variable.Class),
+            (r'\[[^\[\]]+\]', Name.Variable.Class),
             # keywords
             (words((
                 'DIMENSION', 'DIMENSIONS', 'BOTTOM', 'METRIC', 'COUNT', 'OTHER',

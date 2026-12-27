@@ -44,7 +44,7 @@ class OocLexer(RegexLexer):
             (r'\bfunc\b', Keyword),
             # Note: %= not listed on https://ooc-lang.github.io/docs/lang/operators/
             (r'//.*', Comment),
-            (r'(?s)/\*.*?\*/', Comment.Multiline),
+            (r'(?s)/\*.*?(?:\*/|\Z)', Comment.Multiline),
             (r'(==?|\+=?|-[=>]?|\*=?|/=?|:=|!=?|%=?|\?|>{1,3}=?|<{1,3}=?|\.\.|'
              r'&&?|\|\|?|\^=?)', Operator),
             (r'(\.)([ \t]*)([a-z]\w*)(?=[ \t]*\()',

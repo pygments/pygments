@@ -1,0 +1,56 @@
+---input---
+/***/
+let a = 1
+/* outer //* inner */ still outer */
+let b = 2
+/* text **/
+let c = 3
+
+---tokens---
+'/*'          Comment.Multiline
+'*'           Comment.Multiline
+'*/'          Comment.Multiline
+'\n'          Text
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'a'           Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n'          Text
+
+'/*'          Comment.Multiline
+' outer '     Comment.Multiline
+'/'           Comment.Multiline
+'/*'          Comment.Multiline
+' inner '     Comment.Multiline
+'*/'          Comment.Multiline
+' still outer ' Comment.Multiline
+'*/'          Comment.Multiline
+'\n'          Text
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'b'           Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+'\n'          Text
+
+'/*'          Comment.Multiline
+' text '      Comment.Multiline
+'*'           Comment.Multiline
+'*/'          Comment.Multiline
+'\n'          Text
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'c'           Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'3'           Literal.Number.Integer
+'\n'          Text

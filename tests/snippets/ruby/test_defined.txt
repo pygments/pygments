@@ -1,0 +1,24 @@
+---input---
+defined?(@x)
+defined? x
+x.defined?(y)
+
+---tokens---
+'defined?'    Keyword
+'('           Punctuation
+'@x'          Name.Variable.Instance
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'defined?'    Keyword
+' '           Text.Whitespace
+'x'           Name
+'\n'          Text.Whitespace
+
+'x'           Name
+'.'           Operator
+'defined?'    Name
+'('           Punctuation
+'y'           Name
+')'           Punctuation
+'\n'          Text.Whitespace

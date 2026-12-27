@@ -45,16 +45,20 @@ class JsonnetLexer(RegexLexer):
         # Not used by itself
         '_comments': [
             (r'(//|#).*\n', Comment.Single),
-            (r'/\*\*([^/]|/(?!\*))*\*/', String.Doc),
-            (r'/\*([^/]|/(?!\*))*\*/', Comment),
+            (r'/\*\*(?!/)[\s\S]*?(?:\*/|\Z)', String.Doc),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment),
         ],
         'root': [
             include('_comments'),
-            (r"@'.*'", String),
-            (r'@".*"', String),
+            # Verbatim strings, where a doubled quote stands for one quote
+            (r"@'(?:[^']|'')*'?", String),
+            (r'@"(?:[^"]|"")*"?', String),
             (r"'", String, 'singlestring'),
             (r'"', String, 'doublestring'),
-            (r'\|\|\|([\s\S])*\|\|\|', String),
+            # A text block goes on as long as its lines are empty or start with
+            # the indentation of its first line
+            (r'\|\|\|-?[ \t]*\n+([ \t]+)(?![ \t]).*\n(?:(?:\1.*)?\n)*'
+             r'(?:[ \t]*\|\|\|)?', String),
             # Jsonnet has no integers, only an IEEE754 64-bit float
             (r'[+-]?[0-9]+(\.[0-9]+)?', Number.Float),
             (r'[!$~+\-&|^=<>*/%:]', Operator),
@@ -121,6 +125,8 @@ class JsonnetLexer(RegexLexer):
             (r'\}', Punctuation, '#pop'),
             (r'"', Name.Variable, 'double_field_name'),
             (r"'", Name.Variable, 'single_field_name'),
+            (r"@'(?:[^']|'')*'?|@\"(?:[^\"]|\"\")*\"?", Name.Variable,
+             ('field_name', 'field_separator')),
             include('_comments'),
         ],
         'field_name': [

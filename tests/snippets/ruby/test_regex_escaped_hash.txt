@@ -1,0 +1,49 @@
+---input---
+/^\#$/ =~ a
+/\#{a}\\#{b}/
+%r{\#{a}\\#{b}}
+%r!\#{a}\\#{b}!
+
+---tokens---
+'/'           Literal.String.Regex
+'^'           Literal.String.Regex
+'\\#'         Literal.String.Regex
+'$'           Literal.String.Regex
+'/'           Literal.String.Regex
+' '           Text.Whitespace
+'=~'          Operator
+' '           Text.Whitespace
+'a'           Name
+'\n'          Text.Whitespace
+
+'/'           Literal.String.Regex
+'\\#'         Literal.String.Regex
+'{a}'         Literal.String.Regex
+'\\\\'        Literal.String.Regex
+'#{'          Literal.String.Interpol
+'b'           Name
+'}'           Literal.String.Interpol
+'/'           Literal.String.Regex
+'\n'          Text.Whitespace
+
+'%r{'         Literal.String.Regex
+'\\#'         Literal.String.Regex
+'{'           Literal.String.Regex
+'a'           Literal.String.Regex
+'}'           Literal.String.Regex
+'\\\\'        Literal.String.Regex
+'#{'          Literal.String.Interpol
+'b'           Name
+'}'           Literal.String.Interpol
+'}'           Literal.String.Regex
+'\n'          Text.Whitespace
+
+'%r!'         Literal.String.Regex
+'\\#'         Literal.String.Regex
+'{a}'         Literal.String.Regex
+'\\\\'        Literal.String.Regex
+'#{'          Literal.String.Interpol
+'b'           Name
+'}'           Literal.String.Interpol
+'!'           Literal.String.Regex
+'\n'          Text.Whitespace

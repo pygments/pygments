@@ -1,5 +1,5 @@
 ---input---
-42 23.42 23. .42 023 0xdeadbeef 23e+42 42e-23
+42 23.42 23. .42 023 0xdeadbeef 23e+42 42e-23 0x1.8p3 0x1.p3 0XAB.P-2 0x.8p1 0x1.p+3f
 
 ---tokens---
 '42'          Literal.Number.Integer
@@ -17,4 +17,14 @@
 '23e+42'      Literal.Number.Float
 ' '           Text.Whitespace
 '42e-23'      Literal.Number.Float
+' '           Text.Whitespace
+'0x1.8p3'     Literal.Number.Float
+' '           Text.Whitespace
+'0x1.p3'      Literal.Number.Float
+' '           Text.Whitespace
+'0XAB.P-2'    Literal.Number.Float
+' '           Text.Whitespace
+'0x.8p1'      Literal.Number.Float
+' '           Text.Whitespace
+'0x1.p+3f'    Literal.Number.Float
 '\n'          Text.Whitespace

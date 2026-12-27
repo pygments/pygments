@@ -1,0 +1,22 @@
+---input---
+%%
+foo\ bar[[:digit:]][^]]+ return 1;
+
+---tokens---
+'%%\n'        Comment.Preproc
+
+'foo'         Literal.String.Regex
+'\\ '         Literal.String.Escape
+'bar'         Literal.String.Regex
+'['           Literal.String.Regex
+'[:digit:]'   Literal.String.Regex
+']'           Literal.String.Regex
+'[^]'         Literal.String.Regex
+']'           Literal.String.Regex
+'+'           Operator
+' '           Text.Whitespace
+'return'      Keyword
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace

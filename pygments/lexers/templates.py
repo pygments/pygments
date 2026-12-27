@@ -366,7 +366,7 @@ class DjangoLexer(RegexLexer):
             (r'[^{]+', Other),
             (r'\{\{', Comment.Preproc, 'var'),
             # jinja/django comments
-            (r'\{#.*?#\}', Comment),
+            (r'\{#.*?(?:#\}|\Z)', Comment),
             # django comments
             (r'(\{%)(-?\s*)(comment)(\s*-?)(%\})(.*?)'
              r'(\{%)(-?\s*)(endcomment)(\s*-?)(%\})',
@@ -638,7 +638,7 @@ class MakoLexer(RegexLexer):
                  (?=</?%) |          # a python block
                                      # call start or end
                  (?=\$\{) |          # a substitution
-                 (?<=\n)(?=\s*%) |
+                 (?<=\n)(?=[^\S\n]*%) |
                                      # - don't consume
                  (\\\n) |            # an escaped newline
                  \Z                  # end of string
@@ -1568,7 +1568,7 @@ class ColdfusionLexer(RegexLexer):
     tokens = {
         'root': [
             (r'//.*?\n', Comment.Single),
-            (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
             (r'\+\+|--', Operator),
             (r'[-+*/^&=!]', Operator),
             (r'<=|>=|<|>|==', Operator),
@@ -1892,7 +1892,7 @@ class HandlebarsLexer(RegexLexer):
             (r'(~?)(\}\})', bygroups(Number, Comment.Preproc), '#pop'),
 
             # {{opt=something}}
-            (r'([^\s}]+)(=)', bygroups(Name.Attribute, Operator)),
+            (r'(?<![^\s}])([^\s}]+)(=)', bygroups(Name.Attribute, Operator)),
 
             # Partials {{> ...}}
             (r'(>)(\s*)(@partial-block)', bygroups(Keyword, Text, Keyword)),
@@ -1981,9 +1981,9 @@ class LiquidLexer(RegexLexer):
         'root': [
             (r'[^{]+', Text),
             # tags and block tags
-            (r'(\{%)(\s*)', bygroups(Punctuation, Whitespace), 'tag-or-block'),
+            (r'(\{%-?)(\s*)', bygroups(Punctuation, Whitespace), 'tag-or-block'),
             # output tags
-            (r'(\{\{)(\s*)([^\s}]+)',
+            (r'(\{\{-?)(\s*)([^\s}]+)',
              bygroups(Punctuation, Whitespace, using(this, state = 'generic')),
              'output'),
             (r'\{', Text)
@@ -1994,22 +1994,22 @@ class LiquidLexer(RegexLexer):
             (r'(if|unless|elsif|case)(?=\s+)', Keyword.Reserved, 'condition'),
             (r'(when)(\s+)', bygroups(Keyword.Reserved, Whitespace),
              combined('end-of-block', 'whitespace', 'generic')),
-            (r'(else)(\s*)(%\})',
+            (r'(else)(\s*)(-?%\})',
              bygroups(Keyword.Reserved, Whitespace, Punctuation), '#pop'),
 
             # other builtin blocks
-            (r'(capture)(\s+)([^\s%]+)(\s*)(%\})',
+            (r'(capture)(\s+)([^\s%]+)(\s*)(-?%\})',
              bygroups(Name.Tag, Whitespace, using(this, state = 'variable'),
                       Whitespace, Punctuation), '#pop'),
-            (r'(comment)(\s*)(%\})',
+            (r'(comment)(\s*)(-?%\})',
              bygroups(Name.Tag, Whitespace, Punctuation), 'comment'),
-            (r'(raw)(\s*)(%\})',
+            (r'(raw)(\s*)(-?%\})',
              bygroups(Name.Tag, Whitespace, Punctuation), 'raw'),
 
             # end of block
-            (r'(end(case|unless|if))(\s*)(%\})',
+            (r'(end(case|unless|if))(\s*)(-?%\})',
              bygroups(Keyword.Reserved, None, Whitespace, Punctuation), '#pop'),
-            (r'(end([^\s%]+))(\s*)(%\})',
+            (r'(end([^\s%]+))(\s*)(-?%\})',
              bygroups(Name.Tag, None, Whitespace, Punctuation), '#pop'),
 
             # builtin tags (assign and include are handled together with usual tags)
@@ -2024,14 +2024,14 @@ class LiquidLexer(RegexLexer):
 
         'output': [
             include('whitespace'),
-            (r'\}\}', Punctuation, '#pop'),  # end of output
+            (r'-?\}\}', Punctuation, '#pop'),  # end of output
 
             (r'\|', Punctuation, 'filters')
         ],
 
         'filters': [
             include('whitespace'),
-            (r'\}\}', Punctuation, ('#pop', '#pop')),  # end of filters and output
+            (r'-?\}\}', Punctuation, ('#pop', '#pop')),  # end of filters and output
 
             (r'([^\s|:]+)(:?)(\s*)',
              bygroups(Name.Function.Call, Punctuation, Whitespace), 'filter-markup')
@@ -2047,7 +2047,7 @@ class LiquidLexer(RegexLexer):
             include('end-of-block'),
             include('whitespace'),
 
-            (r'([^\s=!><]+)(\s*)([=!><]=?)(\s*)(\S+)(\s*)(%\})',
+            (r'([^\s=!><]+)(\s*)([=!><]=?)(\s*)(\S+)(\s*)(-?%\})',
              bygroups(using(this, state = 'generic'), Whitespace, Operator,
                       Whitespace, using(this, state = 'generic'), Whitespace,
                       Punctuation)),
@@ -2074,11 +2074,11 @@ class LiquidLexer(RegexLexer):
         ],
 
         'end-of-tag': [
-            (r'\}\}', Punctuation, '#pop')
+            (r'-?\}\}', Punctuation, '#pop')
         ],
 
         'end-of-block': [
-            (r'%\}', Punctuation, ('#pop', '#pop'))
+            (r'-?%\}', Punctuation, ('#pop', '#pop'))
         ],
 
         'end-at-whitespace': [
@@ -2088,8 +2088,9 @@ class LiquidLexer(RegexLexer):
         # states for unknown markup
         'param-markup': [
             include('whitespace'),
-            # params with colons or equals
-            (r'([^\s=:]+)(\s*)([=:])',
+            # params with colons or equals; the name starts after a blank or a
+            # comma, so that it is not looked for again in a word that has none
+            (r'(?<![^\s,])([^\s=:,]+)(\s*)([=:])',
              bygroups(Name.Attribute, Whitespace, Operator)),
             # explicit variables
             (r'(\{\{)(\s*)([^\s}])(\s*)(\}\})',
@@ -2114,12 +2115,12 @@ class LiquidLexer(RegexLexer):
         ],
 
         'tag-markup': [
-            (r'%\}', Punctuation, ('#pop', '#pop')),  # end of tag
+            (r'-?%\}', Punctuation, ('#pop', '#pop')),  # end of tag
             include('default-param-markup')
         ],
 
         'variable-tag-markup': [
-            (r'%\}', Punctuation, ('#pop', '#pop')),  # end of tag
+            (r'-?%\}', Punctuation, ('#pop', '#pop')),  # end of tag
             include('variable-param-markup')
         ],
 
@@ -2156,7 +2157,7 @@ class LiquidLexer(RegexLexer):
 
         # states for builtin blocks
         'comment': [
-            (r'(\{%)(\s*)(endcomment)(\s*)(%\})',
+            (r'(\{%-?)(\s*)(endcomment)(\s*)(-?%\})',
              bygroups(Punctuation, Whitespace, Name.Tag, Whitespace,
                       Punctuation), ('#pop', '#pop')),
             (r'[^\n{]+', Comment),
@@ -2165,7 +2166,7 @@ class LiquidLexer(RegexLexer):
 
         'raw': [
             (r'[^{]+', Text),
-            (r'(\{%)(\s*)(endraw)(\s*)(%\})',
+            (r'(\{%-?)(\s*)(endraw)(\s*)(-?%\})',
              bygroups(Punctuation, Whitespace, Name.Tag, Whitespace,
                       Punctuation), '#pop'),
             (r'\{', Text)
@@ -2201,7 +2202,7 @@ class TwigLexer(RegexLexer):
             (r'[^{]+', Other),
             (r'\{\{', Comment.Preproc, 'var'),
             # twig comments
-            (r'\{#.*?#\}', Comment),
+            (r'\{#.*?(?:#\}|\Z)', Comment),
             # raw twig blocks
             (r'(\{%)(-?\s*)(raw)(\s*-?)(%\})(.*?)'
              r'(\{%)(-?\s*)(endraw)(\s*-?)(%\})',

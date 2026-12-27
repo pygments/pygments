@@ -53,7 +53,7 @@ class CFamilyLexer(RegexLexer):
     # are embedded in larger regexes, that can cause the stuff*? to
     # match more than it would have if the regex had been used in
     # a standalone way ...
-    _comment_single = r'//(?:.|(?<=\\)\n)*\n'
+    _comment_single = r'//(?:\\[^\S\n]*\n|[^\n])*\n'
     _comment_multiline = r'/(?:\\\n)?[*](?:[^*]|[*](?!(?:\\\n)?/))*[*](?:\\\n)?/'
 
     # Regex to match optional comments
@@ -88,7 +88,7 @@ class CFamilyLexer(RegexLexer):
              bygroups(Whitespace, Name.Label, Whitespace, Punctuation)),
             (r'\n', Whitespace),
             (r'[^\S\n]+', Whitespace),
-            (r'\\\n', Text),  # line continuation
+            (r'\\[^\S\n]*\n', Text),  # line continuation
             (_comment_single, Comment.Single),
             (_comment_multiline, Comment.Multiline),
             # Open until EOF, so no ending delimiter
@@ -102,17 +102,17 @@ class CFamilyLexer(RegexLexer):
              bygroups(String.Affix, String.Char, String.Char, String.Char)),
 
              # Hexadecimal floating-point literals (C11, C++17)
-            (r'0[xX](' + _hexpart + r'\.' + _hexpart + r'|\.' + _hexpart +
+            (r'0[xX](' + _hexpart + r'\.(' + _hexpart + r')?|\.' + _hexpart +
              r'|' + _hexpart + r')[pP][+-]?' + _hexpart + r'[lL]?', Number.Float),
 
-            (r'(-)?(' + _decpart + r'\.' + _decpart + r'|\.' + _decpart + r'|' +
+            (r'(' + _decpart + r'\.' + _decpart + r'|\.' + _decpart + r'|' +
              _decpart + r')[eE][+-]?' + _decpart + _floatsuffix, Number.Float),
-            (r'(-)?((' + _decpart + r'\.(' + _decpart + r')?|\.' +
+            (r'((' + _decpart + r'\.(' + _decpart + r')?|\.' +
              _decpart + r')' + _floatsuffix + r')|(' + _decpart + r'[fFlL])', Number.Float),
-            (r'(-)?0[xX]' + _hexpart + _intsuffix, Number.Hex),
-            (r'(-)?0[bB][01](\'?[01])*' + _intsuffix, Number.Bin),
-            (r'(-)?0(\'?[0-7])+' + _intsuffix, Number.Oct),
-            (r'(-)?' + _decpart + _intsuffix, Number.Integer),
+            (r'0[xX]' + _hexpart + _intsuffix, Number.Hex),
+            (r'0[bB][01](\'?[01])*' + _intsuffix, Number.Bin),
+            (r'0(\'?[0-7])+' + _intsuffix, Number.Oct),
+            (_decpart + _intsuffix, Number.Integer),
             (r'[~!%^&*+=|?:<>/-]', Operator),
             (r'[()\[\],.]', Punctuation),
             (r'(true|false|NULL|nullptr)\b', Name.Builtin),
@@ -219,11 +219,12 @@ class CFamilyLexer(RegexLexer):
             (r'('+_ws1+r')(include)('+_ws1+r')("[^"]+"|<[^>]+>)([^\S\n]*)([^\n]*)',
                 bygroups(using(this), Comment.Preproc, using(this),
                          Comment.PreprocFile, using(this), Comment.Single)),
-            (r'[^/\n]+', Comment.Preproc),
-            (r'/[*][\s\S]*?[*]/', Comment.Multiline),
+            # a backslash that does not start a line continuation
+            (r'(?:[^/\\\n]|\\(?![^\S\n]*\n))+', Comment.Preproc),
+            (r'/[*][\s\S]*?(?:[*]/|\Z)', Comment.Multiline),
             (r'//[^\n]*\n', Comment.Single, '#pop'),
             (r'/', Comment.Preproc),
-            (r'(?<=\\)\n', Comment.Preproc),
+            (r'\\[^\S\n]*\n', Comment.Preproc),
             (r'\n', Whitespace, '#pop'),
         ],
         'if0': [
@@ -410,6 +411,10 @@ class CppLexer(CFamilyLexer):
     priority = 0.1
 
     tokens = {
+        'statement': [
+            (r'\}', Punctuation, '#pop'),
+            inherit,
+        ],
         'statements': [
             # C++11 raw strings
             (r'((?:[LuU]|u8)?R)(")([^\\()\s]{,16})(\()([\s\S]*?)(\)\3)(")',

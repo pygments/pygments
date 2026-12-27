@@ -44,7 +44,7 @@ class FantomLexer(RegexLexer):
 
     tokens = {
         'comments': [
-            (r'(?s)/\*.*?\*/', Comment.Multiline),           # Multiline
+            (r'(?s)/\*.*?(?:\*/|\Z)', Comment.Multiline),           # Multiline
             (r'//[^\n]*$', Comment.Single),                    # Single line
             # TODO: highlight references in fandocs
             (r'\*\*[^\n]*$', Comment.Special),                 # Fandoc

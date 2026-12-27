@@ -60,7 +60,7 @@
 '"'           Literal.String.Double
 ','           Punctuation
 ' '           Text.Whitespace
-'yytext'      Name
+'yytext'      Name.Builtin
 ','           Punctuation
 '\n'          Text.Whitespace
 
@@ -68,7 +68,7 @@
 'atoi'        Name
 '('           Punctuation
 ' '           Text.Whitespace
-'yytext'      Name
+'yytext'      Name.Builtin
 ' '           Text.Whitespace
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -103,7 +103,7 @@
 '"'           Literal.String.Double
 ','           Punctuation
 ' '           Text.Whitespace
-'yytext'      Name
+'yytext'      Name.Builtin
 ','           Punctuation
 '\n'          Text.Whitespace
 
@@ -111,7 +111,7 @@
 'atof'        Name
 '('           Punctuation
 ' '           Text.Whitespace
-'yytext'      Name
+'yytext'      Name.Builtin
 ' '           Text.Whitespace
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -150,7 +150,7 @@
 '"'           Literal.String.Double
 ','           Punctuation
 ' '           Text.Whitespace
-'yytext'      Name
+'yytext'      Name.Builtin
 ' '           Text.Whitespace
 ')'           Punctuation
 ';'           Punctuation
@@ -173,7 +173,7 @@
 '"'           Literal.String.Double
 ','           Punctuation
 ' '           Text.Whitespace
-'yytext'      Name
+'yytext'      Name.Builtin
 ' '           Text.Whitespace
 ')'           Punctuation
 ';'           Punctuation
@@ -206,7 +206,7 @@
 '"'           Literal.String.Double
 ','           Punctuation
 ' '           Text.Whitespace
-'yytext'      Name
+'yytext'      Name.Builtin
 ' '           Text.Whitespace
 ')'           Punctuation
 ';'           Punctuation
@@ -258,7 +258,7 @@
 '"'           Literal.String.Double
 ','           Punctuation
 ' '           Text.Whitespace
-'yytext'      Name
+'yytext'      Name.Builtin
 ' '           Text.Whitespace
 ')'           Punctuation
 ';'           Punctuation
@@ -328,7 +328,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'yyin'        Name
+'yyin'        Name.Builtin
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
@@ -354,7 +354,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'yyin'        Name
+'yyin'        Name.Builtin
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
@@ -365,7 +365,7 @@
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'yylex'       Name
+'yylex'       Name.Builtin
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation

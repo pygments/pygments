@@ -42,7 +42,7 @@ class ScdocLexer(RegexLexer):
             (r'^([^\S\n]*)(\.+\.)( .+\n)',
             bygroups(Text, Keyword, using(this, state='inline'))),
             # quote
-            (r'^(\s*>\s)(.+\n)', bygroups(Keyword, Generic.Emph)),
+            (r'^([^\S\n]*>\s)(.+\n)', bygroups(Keyword, Generic.Emph)),
             # text block
             (r'^(```\n)([\w\W]*?)(^```$)', bygroups(String, Text, String)),
 

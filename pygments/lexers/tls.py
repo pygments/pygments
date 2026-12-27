@@ -33,7 +33,7 @@ class TlsLexer(RegexLexer):
         'root': [
             (r'\s+', Whitespace),
             # comments
-            (r'/[*].*?[*]/', Comment.Multiline),
+            (r'/[*].*?(?:[*]/|\Z)', Comment.Multiline),
             # Keywords
             (words(('struct', 'enum', 'select', 'case'), suffix=r'\b'),
              Keyword),
