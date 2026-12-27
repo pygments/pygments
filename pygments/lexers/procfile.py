@@ -9,7 +9,7 @@
 """
 
 from pygments.lexer import RegexLexer, bygroups
-from pygments.token import Name, Number, String, Text, Punctuation
+from pygments.token import Comment, Name, Number, String, Text, Punctuation
 
 __all__ = ["ProcfileLexer"]
 
@@ -29,13 +29,18 @@ class ProcfileLexer(RegexLexer):
 
     tokens = {
         'root': [
-            (r'^([a-z]+)(:)', bygroups(Name.Label, Punctuation)),
+            (r'^([^\S\n]*)(#.*)$', bygroups(Text.Whitespace, Comment.Single)),
+            # Foreman and Honcho accept letters, digits, '_' and '-' in a process type
+            (r'^([\w-]+)(:)', bygroups(Name.Label, Punctuation)),
             (r'\s+', Text.Whitespace),
             (r'"[^"]*"', String),
             (r"'[^']*'", String),
             (r'[0-9]+', Number.Integer),
             (r'\$[a-zA-Z_][\w]*', Name.Variable),
+            (r'\$\{[^}\n]*\}', Name.Variable),
             (r'(\w+)(=)(\w+)', bygroups(Name.Variable, Punctuation, String)),
             (r'[\w\-\./]+', Text),
+            # the rest of a command, such as the ':' in 'gunicorn app:app'
+            (r'\S', Text),
         ],
     }
