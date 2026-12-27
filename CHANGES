@@ -243,6 +243,8 @@ Version 2.22.0
     prompts that follow a ``[...]`` prefix without a space (#3194)
   * Bash Session, MSDOS Session, PowerShell Session, Tcsh Session: Include the
     space after a virtualenv name in the prompt token (#2496, #2500)
+  * Bash Session, MSDOS Session, PowerShell Session, Tcsh Session: Add the
+    ``single_prompt`` option to recognize only the first prompt (#2497, #2500)
   * BibTeX: Add a ``startinline`` option for field-only snippets (#1805, #3530)
   * BitBake: Recognize a ``$`` in a string that does not start an expansion,
     and nested expansions such as ``${A:${B}}`` (#3284, #3812)

@@ -14,7 +14,7 @@ from pygments.lexer import Lexer, RegexLexer, do_insertions, bygroups, \
     include, default, this, using, words, all_lines_re
 from pygments.token import Punctuation, Whitespace, \
     Text, Comment, Operator, Keyword, Name, String, Number, Generic
-from pygments.util import shebang_matches, heredoc_rule
+from pygments.util import shebang_matches, heredoc_rule, get_bool_opt
 
 __all__ = ['BashLexer', 'BashSessionLexer', 'TcshLexer', 'BatchLexer',
            'SlurmBashLexer', 'MSDOSSessionLexer', 'PowerShellLexer',
@@ -196,24 +196,34 @@ class ShellSessionBaseLexer(Lexer):
     _bare_continuation = False
     _venv = re.compile(r'^(\([^)]*\))(\s*)')
 
+    def __init__(self, **options):
+        super().__init__(**options)
+        self.single_prompt = get_bool_opt(options, 'single_prompt', False)
+
     def get_tokens_unprocessed(self, text):
         innerlexer = self._innerLexerCls(**self.options)
 
         pos = 0
         curcode = ''
         insertions = []
+        prompt_found = False
         backslash_continuation = False
 
         for match in all_lines_re.finditer(text):
             line = match.group()
 
-            venv_match = self._venv.match(line)
-            prompt_line = line[venv_match.end():] if venv_match else line
-            m = self._ps1rgx.match(prompt_line)
-            if venv_match and not m:
-                venv_match = None
-                m = self._ps1rgx.match(line)
+            # with ``single_prompt``, only the first prompt is one
+            if self.single_prompt and prompt_found:
+                venv_match = m = None
+            else:
+                venv_match = self._venv.match(line)
+                prompt_line = line[venv_match.end():] if venv_match else line
+                m = self._ps1rgx.match(prompt_line)
+                if venv_match and not m:
+                    venv_match = None
+                    m = self._ps1rgx.match(line)
             if m:
+                prompt_found = True
                 # To support output lexers (say diff output), the output
                 # needs to be broken by prompts whenever the output lexer
                 # changes.
@@ -262,6 +272,15 @@ class BashSessionLexer(ShellSessionBaseLexer):
     """
     Lexer for Bash shell sessions, i.e. command lines, including a
     prompt, interspersed with output.
+
+    Additional options accepted:
+
+    `single_prompt`
+        Recognize only the first prompt of the text, so that a line of the
+        output that looks like a prompt, such as ``# comment``, stays output.
+        (default: ``False``).
+
+        .. versionadded:: 2.22
     """
 
     name = 'Bash Session'
@@ -620,6 +639,15 @@ class MSDOSSessionLexer(ShellSessionBaseLexer):
     """
     Lexer for MS DOS shell sessions, i.e. command lines, including a
     prompt, interspersed with output.
+
+    Additional options accepted:
+
+    `single_prompt`
+        Recognize only the first prompt of the text, so that a line of the
+        output that looks like a prompt, such as ``# comment``, stays output.
+        (default: ``False``).
+
+        .. versionadded:: 2.22
     """
 
     name = 'MSDOS Session'
@@ -707,6 +735,15 @@ class TcshSessionLexer(ShellSessionBaseLexer):
     """
     Lexer for Tcsh sessions, i.e. command lines, including a
     prompt, interspersed with output.
+
+    Additional options accepted:
+
+    `single_prompt`
+        Recognize only the first prompt of the text, so that a line of the
+        output that looks like a prompt, such as ``# comment``, stays output.
+        (default: ``False``).
+
+        .. versionadded:: 2.22
     """
 
     name = 'Tcsh Session'
@@ -851,6 +888,15 @@ class PowerShellSessionLexer(ShellSessionBaseLexer):
     """
     Lexer for PowerShell sessions, i.e. command lines, including a
     prompt, interspersed with output.
+
+    Additional options accepted:
+
+    `single_prompt`
+        Recognize only the first prompt of the text, so that a line of the
+        output that looks like a prompt, such as ``# comment``, stays output.
+        (default: ``False``).
+
+        .. versionadded:: 2.22
     """
 
     name = 'PowerShell Session'

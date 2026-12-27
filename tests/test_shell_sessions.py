@@ -35,3 +35,20 @@ def test_virtualenv_prompt_keeps_its_position(lexer_cls, prompt, previous_output
         assert index == position
         position += len(value)
     assert ''.join(value for _, _, value in tokens) == text
+
+
+@pytest.mark.parametrize('lexer_cls,prompt', SESSIONS)
+def test_single_prompt(lexer_cls, prompt):
+    text = prompt + 'echo one\noutput\n' + prompt + 'echo two\n'
+
+    def count_prompts(lexer):
+        return sum(1 for _, token, _ in lexer.get_tokens_unprocessed(text)
+                   if token is Generic.Prompt)
+
+    assert count_prompts(lexer_cls()) == 2
+    # the second prompt is a line of the output
+    lexer = lexer_cls(single_prompt=True)
+    assert count_prompts(lexer) == 1
+    tokens = list(lexer.get_tokens_unprocessed(text))
+    assert tokens[-1][1:] == (Generic.Output, prompt + 'echo two\n')
+    assert ''.join(value for _, _, value in tokens) == text
