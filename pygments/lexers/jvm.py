@@ -96,7 +96,7 @@ class JavaLexer(RegexLexer):
             (r'0[xX][0-9a-fA-F][0-9a-fA-F_]*[lL]?', Number.Hex),
             (r'0[bB][01][01_]*[lL]?', Number.Bin),
             (r'0[0-7_]+[lL]?', Number.Oct),
-            (r'0|[1-9][0-9_]*[lL]?', Number.Integer),
+            (r'(?:0|[1-9][0-9_]*)[lL]?', Number.Integer),
             (r'[~^*!%&\[\]<>|+=/?-]', Operator),
             (r'[{}();:.,]', Punctuation),
             (r'\n', Whitespace)
