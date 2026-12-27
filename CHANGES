@@ -961,6 +961,9 @@ Version 2.22.0
     followed by punctuation
   * Bash, Fish, Pan, Tcsh: Fix cubic running time on ``<<`` followed by a long
     word without a line break
+  * Bash, Fish, Pan, Perl, PHP, Tcsh: Fix quadratic running time on many
+    here-document openers such as ``<<EOF`` on a long line, also on the last
+    line of a text that has no final newline
   * Vue: Lex the ``#`` shorthand for ``v-slot`` (``#header``) like ``:`` and
     ``@``, and fix quadratic running time on many unclosed dynamic arguments
     such as ``:[`` (#3079, #3318)
