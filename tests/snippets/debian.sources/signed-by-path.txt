@@ -1,0 +1,41 @@
+---input---
+# Ubuntu archive
+Types: deb
+URIs: http://archive.ubuntu.com/ubuntu/
+Suites: noble noble-updates
+Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+Components: main restricted
+
+---tokens---
+'# Ubuntu archive' Comment.Single
+'\n'          Text.Whitespace
+
+'Types'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'deb'         Literal.String
+'\n'          Text.Whitespace
+
+'URIs'        Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'http://archive.ubuntu.com/ubuntu/' Literal.String
+'\n'          Text.Whitespace
+
+'Suites'      Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'noble noble-updates' Literal.String
+'\n'          Text.Whitespace
+
+'Signed-By'   Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'/usr/share/keyrings/ubuntu-archive-keyring.gpg' Literal.String
+'\n'          Text.Whitespace
+
+'Components'  Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'main restricted' Literal.String
+'\n'          Text.Whitespace
