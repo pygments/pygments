@@ -752,6 +752,8 @@ Version 2.22.0
   * TOML: Keep up to two quotes before the closing delimiter of a multiline
     string inside the string, so that a following comment or key is no longer
     swallowed (#3633)
+  * TOML: Lex the whitespace and the newlines after a line-ending backslash
+    in a multiline string as whitespace (#3817)
   * T-SQL: Lex ``LEFT`` and ``RIGHT`` before ``JOIN`` or ``OUTER JOIN``,
     possibly with a join hint such as ``MERGE``, as keywords (#1540, #3444)
   * T-SQL: Support the ``N`` of a Unicode string such as ``N'text'`` (#3403)

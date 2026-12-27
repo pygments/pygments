@@ -248,13 +248,11 @@
 '"""'         Literal.String.Double
 '\nThe quick brown ' Literal.String.Double
 '\\'          Literal.String.Escape
-'\n'          Text.Whitespace
-
-'\n\n    fox jumps over ' Literal.String.Double
+'\n\n\n    '  Text.Whitespace
+'fox jumps over ' Literal.String.Double
 '\\'          Literal.String.Escape
-'\n'          Text.Whitespace
-
-'      the lazy dog.' Literal.String.Double
+'\n      '    Text.Whitespace
+'the lazy dog.' Literal.String.Double
 '"""'         Literal.String.Double
 '\n  '        Text.Whitespace
 'str3'        Name
@@ -263,21 +261,16 @@
 ' '           Text.Whitespace
 '"""'         Literal.String.Double
 '\\'          Literal.String.Escape
-'\n'          Text.Whitespace
-
-'         The quick brown ' Literal.String.Double
+'\n         ' Text.Whitespace
+'The quick brown ' Literal.String.Double
 '\\'          Literal.String.Escape
-'\n'          Text.Whitespace
-
-'         fox jumps over ' Literal.String.Double
+'\n         ' Text.Whitespace
+'fox jumps over ' Literal.String.Double
 '\\'          Literal.String.Escape
-'\n'          Text.Whitespace
-
-'         the lazy dog.' Literal.String.Double
+'\n         ' Text.Whitespace
+'the lazy dog.' Literal.String.Double
 '\\'          Literal.String.Escape
-'\n'          Text.Whitespace
-
-'         '   Literal.String.Double
+'\n         ' Text.Whitespace
 '"""'         Literal.String.Double
 '\n\n  '      Text.Whitespace
 '['           Keyword
