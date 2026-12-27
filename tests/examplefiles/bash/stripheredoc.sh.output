@@ -1,5 +1,7 @@
 'cat'         Text
 ' '           Text.Whitespace
-'<<-EOF'      Literal.String
-'\n\tHello world $PATH\n\tEOF' Literal.String
+'<<-'         Literal.String
+'EOF'         Literal.String.Delimiter
+'\n\tHello world $PATH\n\t' Literal.String
+'EOF'         Literal.String.Delimiter
 '\n'          Text.Whitespace

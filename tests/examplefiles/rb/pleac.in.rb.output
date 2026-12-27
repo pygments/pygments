@@ -1319,14 +1319,10 @@
 'gsub'        Name
 '('           Punctuation
 '/'           Literal.String.Regex
+'\\#'         Literal.String.Regex
+'{('          Literal.String.Regex
 '\\'          Literal.String.Regex
-'#{'          Literal.String.Interpol
-'('           Punctuation
-'\\'          Punctuation
-'w'           Name
-'+'           Operator
-')'           Punctuation
-'}'           Literal.String.Interpol
+'w+)}'        Literal.String.Regex
 '/'           Literal.String.Regex
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -1371,14 +1367,10 @@
 'gsub!'       Name
 '('           Punctuation
 '/'           Literal.String.Regex
+'\\#'         Literal.String.Regex
+'{('          Literal.String.Regex
 '\\'          Literal.String.Regex
-'#{'          Literal.String.Interpol
-'('           Punctuation
-'\\'          Punctuation
-'w'           Name
-'+'           Operator
-')'           Punctuation
-'}'           Literal.String.Interpol
+'w+)}'        Literal.String.Regex
 '/'           Literal.String.Regex
 ')'           Punctuation
 ' '           Text.Whitespace

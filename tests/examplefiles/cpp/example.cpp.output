@@ -6543,7 +6543,8 @@
 ')'           Punctuation
 '['           Punctuation
 'i'           Name
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ']'           Punctuation
 ' '           Text.Whitespace
 '!'           Operator
@@ -6617,7 +6618,8 @@
 ')'           Punctuation
 '['           Punctuation
 'i'           Name
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ']'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -6683,7 +6685,8 @@
 ')'           Punctuation
 '['           Punctuation
 'i'           Name
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ']'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -6779,7 +6782,8 @@
 ')'           Punctuation
 '['           Punctuation
 'i'           Name
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ']'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -6894,7 +6898,8 @@
 ')'           Punctuation
 '['           Punctuation
 'headerStackSize' Name
-'-2'          Literal.Number.Integer
+'-'           Operator
+'2'           Literal.Number.Integer
 ']'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -6914,7 +6919,8 @@
 ')'           Punctuation
 '['           Punctuation
 'headerStackSize' Name
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ']'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -6997,7 +7003,8 @@
 ')'           Punctuation
 '['           Punctuation
 'headerStackSize' Name
-'-2'          Literal.Number.Integer
+'-'           Operator
+'2'           Literal.Number.Integer
 ']'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -7017,7 +7024,8 @@
 ')'           Punctuation
 '['           Punctuation
 'headerStackSize' Name
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ']'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -9756,7 +9764,8 @@
 '!'           Operator
 '='           Operator
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -9956,7 +9965,8 @@
 '!'           Operator
 '='           Operator
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -10160,7 +10170,8 @@
 '='           Operator
 '='           Operator
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -10190,7 +10201,8 @@
 '!'           Operator
 '='           Operator
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -10840,7 +10852,8 @@
 '='           Operator
 '='           Operator
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -12592,7 +12605,8 @@
 '!'           Operator
 '='           Operator
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -13679,7 +13693,8 @@
 'size'        Name
 '('           Punctuation
 ')'           Punctuation
-'-2'          Literal.Number.Integer
+'-'           Operator
+'2'           Literal.Number.Integer
 ']'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -15548,7 +15563,8 @@
 'line'        Name
 '['           Punctuation
 'i'           Name
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ']'           Punctuation
 ';'           Punctuation
 '\n'          Text.Whitespace
@@ -15881,7 +15897,8 @@
 '      '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 

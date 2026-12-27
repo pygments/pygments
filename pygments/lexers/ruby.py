@@ -59,7 +59,8 @@ class RubyLexer(ExtendedRegexLexer):
 
         heredocstack = ctx.__dict__.setdefault('heredocstack', [])
         outermost = not bool(heredocstack)
-        heredocstack.append((match.group(1) in ('<<-', '<<~'), match.group(3)))
+        heredocstack.append((match.group(1) in ('<<-', '<<~'),
+                             match.group(2) != "'", match.group(3)))
 
         ctx.pos = match.start(5)
         ctx.end = match.end(5)
@@ -72,7 +73,8 @@ class RubyLexer(ExtendedRegexLexer):
 
         if outermost:
             # this is the outer heredoc again, now we can process them all
-            for tolerant, hdname in heredocstack:
+            depth = ctx.__dict__.get('heredocdepth', 0)
+            for tolerant, interpolated, hdname in heredocstack:
                 lines = []
                 for match in line_re.finditer(ctx.text, ctx.pos):
                     if tolerant:
@@ -80,8 +82,17 @@ class RubyLexer(ExtendedRegexLexer):
                     else:
                         check = match.group().rstrip()
                     if check == hdname:
-                        for amatch in lines:
-                            yield amatch.start(), String.Heredoc, amatch.group()
+                        if interpolated and depth < 10:
+                            # the interpolated code can contain heredocs, too
+                            start = ctx.pos
+                            nctx = LexerContext(ctx.text[start:match.start()], 0,
+                                                ['interpolated-heredoc'])
+                            nctx.heredocdepth = depth + 1
+                            for i, t, v in self.get_tokens_unprocessed(context=nctx):
+                                yield start+i, t, v
+                        else:
+                            for amatch in lines:
+                                yield amatch.start(), String.Heredoc, amatch.group()
                         yield match.start(), String.Delimiter, match.group()
                         ctx.pos = match.end()
                         break
@@ -177,7 +188,7 @@ class RubyLexer(ExtendedRegexLexer):
                 (r'\\[\\' + bracecc + ']', String.Regex),
                 (lbrace, String.Regex, '#push'),
                 (rbrace + '[mixounse]*', String.Regex, '#pop'),
-                include('string-intp'),
+                include('regex-intp'),
                 (r'[\\#' + bracecc + ']', String.Regex),
                 (r'[^\\#' + bracecc + ']+', String.Regex),
             ]
@@ -397,26 +408,35 @@ class RubyLexer(ExtendedRegexLexer):
         'string-intp': [
             (r'#\{', String.Interpol, 'in-intp'),
             (r'#@@?[a-zA-Z_]\w*', String.Interpol),
-            (r'#\$[a-zA-Z_]\w*', String.Interpol)
+            (r'#\$(?:[a-zA-Z_]\w*|\d+|-[a-zA-Z_]|[~*$?!@/\\;,.=:<>"&`\'+])',
+             String.Interpol)
         ],
         'string-intp-escaped': [
             include('string-intp'),
-            (r'\\([\\abefnrstv#"\']|x[a-fA-F0-9]{1,2}|[0-7]{1,3})',
-             String.Escape)
+            (r'\\([\\abefnrstv#"\'`]|x[a-fA-F0-9]{1,2}|[0-7]{1,3}|'
+             r'u[a-fA-F0-9]{4}|u\{[a-fA-F0-9\s]+\})', String.Escape)
+        ],
+        'regex-intp': [
+            (r'\\[\\#]', String.Regex),
+            include('string-intp'),
         ],
         'interpolated-regex': [
-            include('string-intp'),
+            include('regex-intp'),
             (r'[\\#]', String.Regex),
             (r'[^\\#]+', String.Regex),
         ],
         'interpolated-string': [
-            include('string-intp'),
+            include('string-intp-escaped'),
             (r'[\\#]', String.Other),
             (r'[^\\#]+', String.Other),
         ],
+        'interpolated-heredoc': [
+            (r'[^\\#\n]*\n|[^\\#\n]+', String.Heredoc),
+            include('string-intp-escaped'),
+            (r'[\\#]', String.Heredoc),
+        ],
         'multiline-regex': [
-            include('string-intp'),
-            (r'\\\\', String.Regex),
+            include('regex-intp'),
             (r'\\/', String.Regex),
             (r'[\\#]', String.Regex),
             (r'[^\\/#]+', String.Regex),

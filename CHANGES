@@ -19,7 +19,8 @@ Version 2.22.0
   #3236, reported by ksanjeev284, eGkritsis, kpatsakis, geostergiop, warsang,
   ZainabMehmut and WesR).
 
-- Almost all lexers now lex significantly faster, up to 5 times.  At each
+- **Significant optimization:**
+  Almost all lexers now lex significantly faster, up to 5 times.  At each
   position, they now try only the rules that can match the character there,
   instead of every rule of the state in turn.
 
@@ -191,6 +192,9 @@ Version 2.22.0
     operators ``!=`` and ``==`` of Mathematica, ``REASON_PROGRAM`` of MQL,
     ``LINEST_B`` of Qlik and five commands of Tera Term, such as ``setspeed``
     (#3534)
+  * ASP.NET: End a directive such as ``<%@ Page ... %>`` at its own ``%>``,
+    and not at one of a resource expression ``<%$ ... %>`` inside it (#329,
+    #3326)
   * Awk: Lex the two-way pipe ``|&`` of gawk as an operator (#1450)
   * Bash: End a comment inside backticks at the closing backtick (#983, #3518)
   * Bash: Highlight history expansion (``!!`` etc) as interpolation (#2721)
@@ -201,11 +205,14 @@ Version 2.22.0
   * Bash: Recognize ``coproc`` as a keyword (#3790)
   * Bash: Highlight the redirections and pipelines after the delimiter of a
     here-document, such as ``cat <<EOF >out.txt`` (#326, #3423)
-  * Bash, Fish, Tcsh: End a here-document at the line that contains only the
-    delimiter, and not at the first occurrence of the delimiter in its body;
-    a here-document without delimiter goes to the end of text (#3591, #3606)
+  * Bash, Fish, Pan, Perl, PHP, Tcsh: Make heredoc rules consistent, and a
+    here-document at the line that contains only the delimiter, and not at
+    the first occurrence of the delimiter in its body; use proper delimiter
+    token, and a here-document without delimiter goes to the end of text
+    (#3591, #3606)
   * Bash Session: Recognize BusyBox path prompts (``/var/log # ls``) and
     prompts that follow a ``[...]`` prefix without a space (#3194)
+  * BibTeX: Add a ``startinline`` option for field-only snippets (#1805, #3530)
   * Boa, HSAIL, Minecraft schema, Sieve, Slash, X++: Support block comments
     that span several lines
   * C, C++: A comment in a function parameter list, such as ``// )``, no longer
@@ -217,6 +224,10 @@ Version 2.22.0
     ``1.0f16`` and ``1.5bf16`` (#3751)
   * C, C++: Continue a comment or a preprocessor line at a backslash that is
     followed by blanks and a newline, as compilers do (#2258, #3130)
+  * C, C++: Recognize hexadecimal floats without digits after the point, such
+    as ``0x1.p3`` (#3368)
+  * C, C++: Lex the ``-`` before a number as an operator, so that ``1-2`` is
+    three tokens, as ``1 - 2`` (#2096, #3339)
   * C++: Highlight the first method after an access specifier such as
     ``public:`` as a function; it was a plain name (#791, #3632)
   * C++: Recognize the method after a constructor with a body, and the
@@ -231,12 +242,20 @@ Version 2.22.0
     the dots as an integer (#3777)
   * C#: Recognize hexadecimal and Unicode escapes in character literals, such
     as ``'\x41'``, ``'\u0041'`` and ``'\U00000041'`` (#3448)
+  * C#: Recognize the ``file`` modifier of a ``struct``, ``interface`` or
+    ``delegate``, and highlight the name of a ``file class`` (#3363)
+  * C#: End an attribute at the ``]`` after its arguments, and not at one
+    inside a string argument, such as ``[Route("api/[controller]")]``
+    (#1993, #3375)
+  * C#: Recognize the ``required`` modifier of a member, such as
+    ``public required string Name`` (#3804)
   * Clojure: Recognize all number literals, such as ``0x1F``, ``42N``, ``1.5M``,
     ``1e-3``, ``2r1010``, ``017`` and ``+5`` (#3758)
   * CMake: Do not end a quoted argument at an escaped quote, such as
     ``"say \"hello\""`` (#3437)
   * COBOL: Lex a name that starts with digits, such as ``800-CURRENT-DATE`` or
     ``88-Switch-Is-Good``, as a name, in fixed and free format (#1926, #3513)
+  * Common Lisp: Recognize the form after ``#+nil`` as a comment (#3808)
   * Crystal, Terraform: Don't duplicate the body of an unterminated heredoc;
     Terraform: Keep the whitespace between ``<<`` and the heredoc delimiter
     (#3316)
@@ -257,6 +276,9 @@ Version 2.22.0
   * CSS: Refresh the list of known properties (#3294)
   * CSS: Support nested parentheses inside functions such as ``calc()``
     (#3267)
+  * CSS: Recognize the values ``max-content``, ``min-content``,
+    ``fit-content``, ``grab``, ``grabbing`` and ``inline-size`` (#3801)
+  * CSS, Less: Recognize the ``revert-layer`` keyword value (#3366)
   * CSS, Sass, SCSS, Less: Lex eight-digit hex colors with an alpha channel as
     one token, and only hexadecimal digits after ``#`` as a hex color (#3609)
   * CSS, Sass, SCSS, Less: Recognize backslash escapes in identifiers, such as
@@ -278,6 +300,8 @@ Version 2.22.0
     ``[trusted=yes]`` like other URIs (#2695, #3431)
   * Delphi: Fix a ``EndOfText`` error when the text ends after the name of a
     function (#3794)
+  * Delphi: Highlight compiler directives such as ``{$IFDEF DEBUG}`` and
+    ``(*$R+*)`` as preprocessor comments (#982, #3374)
   * Devicetree: Support macros and comments in byte strings, such as
     ``[FOO_BYTE 0F /* LUT0 */]`` (#3541)
   * Docker: Recognize the ``--platform`` option of ``FROM`` before the base
@@ -292,6 +316,7 @@ Version 2.22.0
   * Elm: Recognize character literals such as ``'a'`` and ``'\u{1F600}'``,
     strings with three quotes that have a quote inside, hexadecimal numbers,
     and floats such as ``1.5`` and ``1e-3`` (#3774)
+  * E-mail: Lex a word in the value of a header as one token
   * Erlang: Lex sigils on strings (``~"text"``, ``~b[text]``, ``~S/text/``)
     and triple-quoted strings (#3722)
   * Erlang: Recognize quoted atoms with escaped quotes, such as ``'don\'t'``,
@@ -302,6 +327,13 @@ Version 2.22.0
     (#3699)
   * F#: Recognize Unicode escapes in character literals, such as ``'\u0041'``
     (#3745)
+  * Fish: Recognize the braces of a brace expansion, such as ``{a,b}``, as
+    operators (#3798)
+  * Fortran: Lex a backslash in a string as an ordinary character, as GNU
+    Fortran does by default, and add the ``backslash_escapes`` option for code
+    compiled with ``-fbackslash`` (#1508, #3370)
+  * GAP session: Keep a prompt without code at the end of the text, and give
+    the positions of the tokens in the whole text (#3807)
   * GAP: Recognize integers, floats such as ``1.5``, ``2e3`` and ``1_000.5``,
     ranges such as ``[1..5]``, and the operators ``->``, ``<>``, ``<=`` and
     ``>=``; lex ``,`` and ``;`` as punctuation (#2896)
@@ -317,6 +349,10 @@ Version 2.22.0
     (#2477, #3382)
   * Gherkin: Lex a column name in the header of an ``Examples`` table as one
     variable, with the blanks around it as whitespace
+  * Gherkin: Recognize tags before the first step of a scenario and in the
+    description of a feature (#704, #3367)
+  * Gherkin: End a table whose rows have no blank before the closing ``|``,
+    such as ``|a|b|`` (#565, #3371)
   * GLSL, HLSL: Recognize an exponent without a decimal point, such as
     ``1e3``, and the suffixes of numbers, such as ``10u``, ``1.5f`` and
     ``2.0lf``, as part of the number; in HLSL, also numbers such as ``.5``
@@ -330,6 +366,8 @@ Version 2.22.0
   * Go: Highlight the escape sequences of rune and string literals, and lex
     raw strings as backtick strings (#3218)
   * GraphQL: Lex type system definitions and block strings, and fix floats
+  * GraphQL: Recognize directives on an operation and on a variable, and a
+    directive without arguments (#3332)
   * Groovy: Fix recognition of division operator (#538, #3659)
   * Groovy: Recognize numbers with ``_``, binary and octal numbers, the
     suffixes ``G``, ``L``, ``I``, ``F`` and ``D``, and exponents, such as
@@ -356,6 +394,10 @@ Version 2.22.0
     (#3585)
   * HTTP: Lex a text that starts with headers, without a request or response
     line, as headers and a body (#938, #3512)
+  * HTTP: Lex the parts of a ``multipart`` body, with the boundary from the
+    ``Content-Type`` header (#1292, #3342)
+  * HTTP: Recognize the pseudo-header names of HTTP/2, such as ``:authority``
+    (#1523, #3351)
   * IDL: Highlight comments that follow code (#1173, #3388)
   * INI: End a quoted value at the quote that started it, so that
     ``a = "It's"`` and ``a = 'Say "yes"'`` are one string (#3504)
@@ -369,12 +411,16 @@ Version 2.22.0
     Unicode escapes with more than one ``u`` (``'\uuuu0041'``) (#3713)
   * Java: Lex ``module`` as a name unless it starts an actual module
     declaration (#3625)
+  * Java: Recognize the ``when`` keyword of a guard in a ``switch``, such as
+    ``case String s when s.isEmpty() ->`` (#3347)
   * JavaScript, TypeScript, JSX: Highlight escape sequences in strings and
     template literals as ``String.Escape`` (#1781, #3607)
   * JavaScript, TypeScript, JSX: End the expression ``${...}`` of a template
     literal at its own ``}`` (#3584)
   * JavaScript, TypeScript, JSX: Lex private names with a ``$`` or with
     non-ASCII letters, such as ``#$count``, ``#π`` and ``#total$`` (#3610)
+  * JavaScript, TypeScript, JSX: Recognize numbers with separators, such as
+    ``1_000_000`` and ``0xFF_FF`` (#3335)
   * JavaScript, TypeScript, JSX: Lex regular expression literals with the ``v``
     flag, such as ``/[\p{L}--[a-z]]/v`` (#3380)
   * JavaScript, TypeScript, JSX, QML, Objective-J, Awk: Lex a ``/`` after ``++``
@@ -402,6 +448,8 @@ Version 2.22.0
     ``'\u0041'`` (#3452)
   * Kotlin: Support nested type arguments in the bounds of the type parameters
     of a function, such as ``fun <T : Comparable<T>> maximum()`` (#1155, #3522)
+  * Kotlin: Recognize ``!!`` and ``in`` in ``a!!in b`` as an operator and a
+    keyword (#3808)
   * Kuin: Don't accept a colon before the exponent of a float literal
     (``1.5:e+3``)
   * Kusto: Lex ``$left`` and ``$right``, ``in~`` and ``!in~`` and more string
@@ -436,6 +484,8 @@ Version 2.22.0
   * Mako: Add ``*.mako`` as a file name pattern (#1047, #3400)
   * Markdown: Support fenced code blocks with four or more backticks, and with
     languages such as ``c++``, ``vb.net`` or ``{note}`` (#3749, #3743)
+  * Markdown: Recognize a link definition on every line, also when its name
+    starts with markup, such as ``[`name`]: https://example.com`` (#3808)
   * Mathematica: Recognize numbers with a base, a precision or an exponent,
     such as ``16^^FF``, ``1.5`20`` and ``1.5*^3``, strings with escaped quotes
     or on more than one line, and nested comments (#3784)
@@ -444,11 +494,28 @@ Version 2.22.0
   * MATLAB, Octave: Recognize hexadecimal and binary numbers such as ``0xFF``
     and ``0b101``, imaginary numbers such as ``2i`` and ``1.5j``, and in
     Octave, double-quoted strings with an escaped quote (#3772)
+  * Meson: Recognize the integer ``0`` and binary integers such as ``0b1010``
+    (#3795)
+  * MIME: Do not fail on an empty ``boundary`` parameter (#3343)
+  * MIME: Stop at 50 levels of nested parts by default, as more exceed the
+    recursion limit; the option ``MIME-max-level`` sets another limit, and a
+    negative one none (#3342)
+  * MIME: Recognize the ``Content-Disposition`` header and the multipart types
+    ``form-data``, ``byteranges``, ``signed``, ``encrypted``, ``report`` and
+    ``parallel``, also in the body of an HTTP message
+  * Nginx: Lex an address or a name that starts with digits, such as
+    ``192.0.0.1`` or ``10.0.0.0/8``, as one token (#1118, #3372)
   * Nim: Support triple-quoted strings after an identifier (``fmt"""..."""``),
     strings and a plain ``}`` in pragmas, and the number suffixes of the
     manual and user-defined ones, such as ``255'u8`` and ``12'big`` (#2875)
   * Nit: Lex strings with lexer states; lex the operators ``&``, ``|``,
     ``^`` and ``~``
+  * Node.js REPL console: Give the tokens their positions in the whole
+    session, so that ``escapeinside`` of the LaTeX formatter works (#2666,
+    #3337)
+  * NSIS: Recognize all compile-time commands of the manual, such as
+    ``!tempfile``, ``!delfile``, ``!assert``, ``!finalize`` and ``!pragma``
+    (#3796)
   * OCaml: Lex quoted strings (``{|...|}``, ``{id|...|id}``, ``{%ext|...|}``),
     and the escape sequences ``\o101``, ``\u{1F600}`` (#3691)
   * OCaml, ReasonML: Recognize floats without an exponent and hexadecimal
@@ -461,6 +528,7 @@ Version 2.22.0
   * Org Mode: Lex a target such as ``<<target>>`` as a target
   * Org Mode: End a link at the first closing brackets, and not at those of a
     later link
+  * Org Mode: Recognize radio targets such as ``<<<target>>>`` (#3808)
   * PDDL: Support the keywords of axioms (``:axiom``, ``:vars``,
     ``:context``, ``:implies``) and of older versions of PDDL, such as
     ``:action-expansions`` and ``:ucpop``, and the requirement
@@ -469,6 +537,8 @@ Version 2.22.0
     of the class
   * Perl: Lex the modulus operators ``%`` and ``%=`` as operators and not as the
     sigil of a hash, and recognize all special variables such as ``$^V``
+  * Perl: Recognize octal numbers with the ``0o`` prefix and hexadecimal
+    floating point numbers such as ``0x1.8p3`` (#3805)
   * Perl: Support escaped delimiters in quote-like operators, such as
     ``q(a \) b)`` and ``q/a\/b/``, and indented here-documents (``<<~EOT``)
     (#3764)
@@ -476,11 +546,15 @@ Version 2.22.0
     (``$a=<<<EOT``), end a single-line comment at ``?>``
   * PHP: Lex binary numbers such as ``0b101``, octal numbers with the ``0o``
     prefix, and numbers with ``_`` separators such as ``1_000`` and ``0x1F_FF``
+  * PHP: Recognize the reserved words ``callable``, ``enum``, ``fn``,
+    ``goto``, ``instanceof`` and ``insteadof`` as keywords (#3333)
   * PHP: Support the escapes ``\u{...}``, ``\e``, ``\v`` and ``\f`` in strings,
     and floats that start with a dot, such as ``.5`` (#3778)
   * Pony: Highlight annotations, such as ``\nodoc\`` and ``\inline(500),
     nodoc\``, the ``@`` of a FFI call, and ``#alias``, and lex a name with a
     prime, such as ``if'``, as a name (#3519)
+  * PostgreSQL EXPLAIN: Recognize the ``fpi`` count of the WAL line and the
+    ``Memory  Maximum Storage`` line of newer versions (#3327)
   * PostgreSQL, psql, PL/pgSQL: Lex backslash escapes in ``E'...'`` strings
     (#3706)
   * PostgreSQL, psql, PL/pgSQL: Fix the token positions in function and ``DO``
@@ -495,6 +569,8 @@ Version 2.22.0
   * PostgreSQL, psql, PL/pgSQL: Lex integers as ``Number.Integer``, recognize
     hexadecimal, octal and binary integers such as ``0xFF``, ``0o17`` and
     ``0b101``, and lex the range ``1..10`` as two integers (#3786)
+  * PostgreSQL, psql, PL/pgSQL: Lex a quoted identifier as ``Name.Quoted``, as
+    in MySQL (#2780, #3350)
   * PostScript: Recognize immediately evaluated names such as ``//name``
     (#1487, #3264)
   * PowerShell: Support the membership operators ``-in``, ``-notin`` and their
@@ -581,11 +657,16 @@ Version 2.22.0
   * Ruby: Recognize hash keys and keyword arguments such as ``if:`` and
     ``name:``, ``%i[...]`` and ``%I[...]``, ``defined?``, and method names with
     a leading underscore (#3792)
+  * Ruby: Highlight ``#{...}`` and escape sequences in heredocs, special
+    variables such as ``#$1`` and escapes such as ``\u3042`` in strings, and
+    ``\#{`` in a regular expression as no interpolation (#3797)
   * Ruby console: Recognize the prompts of RVM, which start with the version,
     such as ``3.3.0 :001 >``, and its continuation prompts (#448, #3511)
   * Rust: Highlight C string literals (``c"..."``) and raw C strings
     (``cr#"..."#``) (#3447)
   * Rust: Recognize a character literal after ``:`` or ``->``  (#3273)
+  * Rust: Recognize raw identifiers such as ``r#type``, also as the name of a
+    function, type or module (#3803)
   * Rust: Support non-ASCII identifiers, lifetimes and labels (#3278)
   * SAS: Highlight ``data``, ``run``, ``quit`` and ``proc`` at the start of the
     text and right after a ``;`` (#2680, #3439)
@@ -594,6 +675,12 @@ Version 2.22.0
   * Sass, SCSS: Lex interpolation (``#{...}``) after a selector part or in a
     property name as interpolation (#957, #3630)
   * Sass, SCSS: Recognize a decimal number such as ``1.5rem`` (#3718)
+  * Sass, SCSS: Recognize the attribute selector operator ``$=``, as in
+    ``a[href$=".pdf"]`` (#3800)
+  * SCSS: Recognize ``//`` comments in a selector, and ``url(...)`` there as a
+    string (#2852, #3336)
+  * Scala: Lex a semicolon after an ``import``, ``export`` or ``package``
+    clause, and the comma between several imports, as punctuation (#3806)
   * Scala: Recognize numbers with underscores (``1_000``), binary literals
     (``0b1010``) and the ``L`` suffix of hexadecimal ones (#3761)
   * scdoc: Guess scdoc only for a text that starts with the mandatory header of
@@ -613,8 +700,11 @@ Version 2.22.0
     that starts on its own line (#911, #3495)
   * SPARQL, Turtle, ShExC: End a triple-quoted string at its closing quotes,
     and not at the end of the text (#1108, #3481)
+  * SPARQL: Recognize the property path operators ``?`` and ``|`` (#1903, #3340)
   * SQL: Recognize the MIME type ``application/sql`` (#3603)
   * SQL: Recognize floats such as ``1.5``, ``.5`` and ``1e-3`` (#3775)
+  * SQLite console: Yield the offsets of the tokens of a command from the
+    start of the text (#3649)
   * Stan: Highlight the names of user-defined functions, and lex a number
     without a decimal point or an exponent, such as ``3`` as int (#3469)
   * Swift: Lex the backslash of a key path, such as ``\.name`` or
@@ -645,6 +735,7 @@ Version 2.22.0
   * Terraform: Fixup list of builtin functions (#3589)
   * Terraform: Recognize bare words, such as ``aws`` in ``provider = aws``, as
     names, and ``-`` as an operator (#3568)
+  * Terraform: Recognize the ``dynamic`` and ``check`` blocks (#3331)
   * ThingsDB: Support ThingsDB 1.14.2: the constants ``WPO``, ``HID`` and
     ``IDX`` and new functions such as ``uuid()`` and ``render()`` (#3554)
   * TNT: Keep the rule of the last line of a text, such as ``premise`` in
@@ -798,6 +889,27 @@ Version 2.22.0
     a comma, and ends at the next one
   * Perl: Fix quadratic running time on many ``<<`` here-documents without
     a delimiter line; such a here-document runs to the end of the text
+  * Delphi, Portugol: Fix quadratic running time on many ``{`` or ``(*``
+    without a closing ``}`` or ``*)``; such a comment runs to the end of the
+    text
+  * Django/Jinja, Twig, Lasso, Modula-2, Component Pascal and the lexers that
+    embed them: Fix quadratic running time on many unclosed ``{#``, ``<!--``
+    or ``(*``; such a comment runs to the end of the text
+  * Haml, Scaml, Pug, Slim: Fix quadratic running time on many ``#{`` without
+    a ``}``; such an interpolation runs to the end of the line
+  * Boogie, Silver, YARA, Handlebars, Org Mode, Red, REBOL, tiddler, Wikitext:
+    Fix quadratic running time on many unclosed ``{``, ``{{`` or ``{{{``, on a
+    long word without ``=`` or ``@``, and in Org Mode on many unclosed ``=``,
+    ``*`` and other markup; the text of Org Mode markup without its end is
+    limited to 1000 characters
+  * ASP.NET: Fix quadratic running time on many ``<%`` without a ``%>``; such
+    a directive runs to the end of the text
+  * AMDGPU, Arturo, Augeas, Bdd, CEL, Common Lisp, DTD, Easytrieve, Gherkin,
+    Ioke, Koka, Kotlin, MAQL, Org Mode, Smali, tiddler, VGL, WebGPU Shading
+    Language, Zeek: Fix quadratic running time on many repetitions of one
+    character, such as ``0``, ``_``, ``<``, ``&`` or a capital letter (#3808)
+  * Mako, Markdown, scdoc: Fix quadratic running time on many blank lines
+    (#3808)
 
 - Other fixed bugs:
 

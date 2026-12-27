@@ -111,11 +111,12 @@ class NSISLexer(RegexLexer):
              r'true|try|user|zlib)\b', Name.Constant),
         ],
         'macro': [
-            (r'!(addincludedir(?:dir)?|addplugindir|appendfile|cd|define|'
-             r'delfilefile|echo(?:message)?|else|endif|error|execute|'
-             r'if(?:macro)?n?(?:def)?|include|insertmacro|macro(?:end)?|packhdr|'
-             r'search(?:parse|replace)|system|tempfilesymbol|undef|verbose|'
-             r'warning)\b', Comment.Preproc),
+            (r'!(addincludedir|addplugindir|appendfile|assert|cd|define|delfile|'
+             r'echo|else|endif|error|execute|finalize|get(?:dll|tlb)version|'
+             r'if(?:macro)?n?(?:def)?|include|insertmacro|'
+             r'macro(?:end|undef)?|makensis|packhdr|pragma|'
+             r'search(?:parse|replace)|system|tempfile|undef|uninstfinalize|'
+             r'verbose|warning)\b', Comment.Preproc),
         ],
         'interpol': [
             (r'\$(R?[0-9])', Name.Builtin.Pseudo),    # registers

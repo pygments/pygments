@@ -1,0 +1,32 @@
+---input---
+HTTP/1.1 200 OK
+Content-Type: application/vnd.example+json; charset=utf-8
+
+{"answer": false}
+
+---tokens---
+'HTTP'        Keyword.Reserved
+'/'           Operator
+'1.1'         Literal.Number
+' '           Text
+'200'         Literal.Number
+' '           Text
+'OK'          Name.Exception
+'\n'          Text
+
+'Content-Type' Name.Attribute
+''            Text
+':'           Operator
+' '           Text
+'application/vnd.example+json; charset=utf-8' Literal
+'\n'          Text
+
+'\n'          Text
+
+'{'           Punctuation
+'"answer"'    Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'false'       Keyword.Constant
+'}'           Punctuation
+'\n'          Text.Whitespace

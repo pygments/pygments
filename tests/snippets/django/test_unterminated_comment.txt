@@ -1,0 +1,13 @@
+---input---
+{# a comment #} {{ x }} {# never closed
+
+---tokens---
+'{# a comment #}' Comment
+' '           Other
+'{{'          Comment.Preproc
+' '           Text
+'x'           Name.Variable
+' '           Text
+'}}'          Comment.Preproc
+' '           Other
+'{# never closed\n' Comment

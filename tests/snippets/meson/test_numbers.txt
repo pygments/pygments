@@ -1,0 +1,55 @@
+---input---
+zero = 0
+decimal = 42
+hex = 0xFF
+octal = 0o755
+binary = 0b1101
+first = files.get(0)
+
+---tokens---
+'zero'        Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'decimal'     Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'42'          Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'hex'         Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0xFF'        Literal.Number.Hex
+'\n'          Text.Whitespace
+
+'octal'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0o755'       Literal.Number.Oct
+'\n'          Text.Whitespace
+
+'binary'      Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0b1101'      Literal.Number.Bin
+'\n'          Text.Whitespace
+
+'first'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'files'       Name.Builtin
+'.'           Punctuation
+'get'         Name
+'('           Punctuation
+'0'           Literal.Number.Integer
+')'           Punctuation
+'\n'          Text.Whitespace

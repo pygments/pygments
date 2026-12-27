@@ -1,0 +1,83 @@
+---input---
+<?php
+enum Suit: string {}
+$f = fn(callable $c) => $c;
+if ($a instanceof B) { goto end; }
+class A { use T { T::run insteadof U; } }
+
+---tokens---
+'<?php'       Comment.Preproc
+'\n'          Text
+
+'enum'        Keyword
+' '           Text
+'Suit'        Name.Other
+':'           Operator
+' '           Text
+'string'      Name.Other
+' '           Text
+'{}'          Punctuation
+'\n'          Text
+
+'$f'          Name.Variable
+' '           Text
+'='           Operator
+' '           Text
+'fn'          Keyword
+'('           Punctuation
+'callable'    Keyword
+' '           Text
+'$c'          Name.Variable
+')'           Punctuation
+' '           Text
+'=>'          Operator
+' '           Text
+'$c'          Name.Variable
+';'           Punctuation
+'\n'          Text
+
+'if'          Keyword
+' '           Text
+'('           Punctuation
+'$a'          Name.Variable
+' '           Text
+'instanceof'  Keyword
+' '           Text
+'B'           Name.Other
+')'           Punctuation
+' '           Text
+'{'           Punctuation
+' '           Text
+'goto'        Keyword
+' '           Text
+'end'         Name.Builtin
+';'           Punctuation
+' '           Text
+'}'           Punctuation
+'\n'          Text
+
+'class'       Keyword
+' '           Text
+'A'           Name.Class
+' '           Text
+'{'           Punctuation
+' '           Text
+'use'         Keyword
+' '           Text
+'T'           Name.Other
+' '           Text
+'{'           Punctuation
+' '           Text
+'T'           Name.Other
+'::'          Operator
+'run'         Name.Attribute
+' '           Text
+'insteadof'   Keyword
+' '           Text
+'U'           Name.Other
+';'           Punctuation
+' '           Text
+'}'           Punctuation
+' '           Text
+'}'           Punctuation
+'\n'          Text

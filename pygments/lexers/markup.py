@@ -612,6 +612,11 @@ class MarkdownLexer(RegexLexer):
             include('inline'),
         ],
         'inline': [
+            # definition of a reference-style link, e.g.:
+            #   [id]: http://example.com/
+            # comes first, because the id can start with markup
+            (r'^([^\S\n]*\[)([^]]*)(\]:\s*)(.+)',
+             bygroups(Text, Name.Label, Text, Name.Attribute)),
             # escape
             (r'\\.', Text),
             # inline code
@@ -639,11 +644,8 @@ class MarkdownLexer(RegexLexer):
              bygroups(Text, Name.Tag, Text, Text, Name.Attribute, Text)),
             # reference-style links, e.g.:
             #   [an example][id]
-            #   [id]: http://example.com/
             (r'(\[)([^]]+)(\])(\[)([^]]*)(\])',
              bygroups(Text, Name.Tag, Text, Text, Name.Label, Text)),
-            (r'^(\s*\[)([^]]*)(\]:\s*)(.+)',
-             bygroups(Text, Name.Label, Text, Name.Attribute)),
 
             # general text, must come last!
             (r'[^\\\s]+', Text),
@@ -667,7 +669,9 @@ class OrgLexer(RegexLexer):
     version_added = '2.18'
 
     def _inline(start, end):
-        return rf'(?<!\w){start}(.|\n(?!\n))+?{end}(?!\w)'
+        # the length is bounded, as a start without its end is not scanned
+        # to the end of the paragraph from each of many starts
+        return rf'(?<!\w){start}(.|\n(?!\n)){{1,1000}}?{end}(?!\w)'
 
     tokens = {
         'root': [
@@ -752,7 +756,7 @@ class OrgLexer(RegexLexer):
             # Dates
             (r'<[^<>\n]+>', Literal.Date),
             # Macros
-            (r'\{\{\{.+?\}\}\}', Comment.Preproc),
+            (r'\{\{\{.+?(?:\}\}\}|$)', Comment.Preproc),
             # Footnotes
             (r'(?<!\[)\[fn:.+?\]', Name.Tag),
             # Links
@@ -763,7 +767,8 @@ class OrgLexer(RegexLexer):
              bygroups(Punctuation, Name.Attribute, Punctuation, Name.Tag, Punctuation)),
             (r'(\[\[)((?:[^\[]|\[(?!\[))+?)(\]\])',
              bygroups(Punctuation, Name.Attribute, Punctuation)),
-            (r'(<<)(.+?)(>>)', bygroups(Punctuation, Name.Attribute, Punctuation)),
+            (r'(<<<?)([^<>\n]+)(>>>?)',
+             bygroups(Punctuation, Name.Attribute, Punctuation)),
 
             # Tables
             (r'^( *)(\|[ -].*?[ -]\|)$', bygroups(Whitespace, String)),
@@ -912,13 +917,13 @@ class TiddlyWiki5Lexer(RegexLexer):
             (r'(\s)(~~[^~]+~~)((?=\W))',
              bygroups(Text, Generic.Deleted, Text)),
             # TiddlyWiki variables
-            (r'<<[^>]+>>', Name.Tag),
+            (r'<<(?:[^<>]|<(?!<))+>>', Name.Tag),
             (r'\$\$[^$]+\$\$', Name.Tag),
             (r'\$\([^)]+\)\$', Name.Tag),
             # TiddlyWiki style or class
             (r'^@@.*$', Name.Tag),
             # HTML tags
-            (r'</?[^>]+>', Name.Tag),
+            (r'</?[^<>]+>', Name.Tag),
             # inline code
             (r'`[^`]+`', String.Backtick),
             # HTML escaped symbols
@@ -929,7 +934,7 @@ class TiddlyWiki5Lexer(RegexLexer):
             (r'(\[{2})([^\]\|]{1,256})(\|)([^\]\|]{1,256})(\]{2})',
             bygroups(Text, Name.Tag, Text, Name.Attribute, Text)),
             # Transclusion
-            (r'(\{{2})([^}]+)(\}{2})', bygroups(Text, Name.Tag, Text)),
+            (r'(\{{2})([^{}]+)(\}{2})', bygroups(Text, Name.Tag, Text)),
             # URLs
             (r'(\b.?.?tps?://[^\s"]+)', bygroups(Name.Attribute)),
 
@@ -1488,7 +1493,7 @@ class WikitextLexer(RegexLexer):
                 r"""(?x)
                 (\{{3})
                     ([^|]*?)
-                    (?=\}{3}|\|)
+                    (?=\}{3}|\||\Z)
                 """,
                 bygroups(Punctuation, Name.Variable),
                 'parameter-inner',

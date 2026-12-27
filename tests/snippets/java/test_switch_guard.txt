@@ -1,0 +1,54 @@
+---input---
+switch (o) {
+  case String s when s.length() > 10 -> 1;
+  default -> 0;
+}
+
+---tokens---
+'switch'      Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'o'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'case'        Keyword
+' '           Text.Whitespace
+'String'      Name
+' '           Text.Whitespace
+'s'           Name
+' '           Text.Whitespace
+'when'        Keyword.Declaration
+' '           Text.Whitespace
+'s'           Name
+'.'           Punctuation
+'length'      Name.Function.Call
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'>'           Operator
+' '           Text.Whitespace
+'10'          Literal.Number.Integer
+' '           Text.Whitespace
+'-'           Operator
+'>'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'default'     Keyword
+' '           Text.Whitespace
+'-'           Operator
+'>'           Operator
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

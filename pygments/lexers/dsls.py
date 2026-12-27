@@ -14,6 +14,7 @@ from pygments.lexer import ExtendedRegexLexer, RegexLexer, bygroups, words, \
     include, default, this, using, combined
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Whitespace, Error
+from pygments.util import heredoc_rule
 
 __all__ = ['ProtoBufLexer', 'ZeekLexer', 'PuppetLexer', 'RslLexer',
            'MscgenLexer', 'VGLLexer', 'AlloyLexer', 'PanLexer',
@@ -292,7 +293,7 @@ class ZeekLexer(RegexLexer):
             # Not the greatest match for patterns, but generally helps
             # disambiguate between start of a pattern and just a division
             # operator.
-            (r'/(?=.*/)', String.Regex, 'regex'),
+            (r'/(?=[^/\n]*/)', String.Regex, 'regex'),
 
             (r'[TF]\b', Keyword.Constant),
 
@@ -579,7 +580,8 @@ class VGLLexer(RegexLexer):
 
     tokens = {
         'root': [
-            (r'\{[^}]*\}', Comment.Multiline),
+            # a comment without its end goes to the end of the text
+            (r'\{[^}]*\}?', Comment.Multiline),
             (r'declare', Keyword.Constant),
             (r'(if|then|else|endif|while|do|endwhile|and|or|prompt|object'
              r'|create|on|line|with|global|routine|value|endroutine|constant'
@@ -709,7 +711,7 @@ class PanLexer(RegexLexer):
             (r'\\[\w\W]', String.Escape),
             (r'(\b\w+)(\s*)(=)', bygroups(Name.Variable, Whitespace, Operator)),
             (r'[\[\]{}()=]+', Operator),
-            (r'<<\s*(\'?)\\?(\w+)\b[\w\W]+?\2', String),
+            heredoc_rule('<<'),
             (r';', Punctuation),
         ],
         'data': [

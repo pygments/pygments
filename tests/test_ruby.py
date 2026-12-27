@@ -7,7 +7,7 @@
 """
 
 import pytest
-from pygments.token import Error, Name
+from pygments.token import Error, Name, String
 from pygments.lexers.ruby import RubyLexer
 
 
@@ -78,3 +78,18 @@ def test_unterminated_heredoc_not_duplicated(lexer):
     # The unterminated body is reported as Error, not silently re-lexed.
     error_values = [value for token, value in tokens if token is Error]
     assert error_values == ['  SELECT a.attname\n', '  FROM pg_attribute a\n']
+
+
+def test_deeply_nested_heredocs(lexer):
+    """Heredocs in the interpolated code of other heredocs.
+
+    They are lexed recursively, so this must not end in a RecursionError.
+    """
+    names = [f'A{i}' for i in range(1000)]
+    text = (''.join(f'<<{name}\n#{{\n' for name in names) +
+            ''.join(f'}}\n{name}\n' for name in reversed(names)))
+    tokens = list(lexer.get_tokens_unprocessed(text))
+    assert ''.join(value for _, _, value in tokens) == text
+    assert all(text.startswith(value, start) for start, _, value in tokens)
+    assert [value for _, token, value in tokens
+            if token is String.Interpol].count('#{') > 1

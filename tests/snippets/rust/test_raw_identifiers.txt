@@ -1,0 +1,47 @@
+---input---
+mod r#async;
+fn r#match(r#type: u8) -> u8 { let r#fn = r#type; r#fn }
+struct r#Struct;
+
+---tokens---
+'mod'         Keyword
+' '           Text.Whitespace
+'r#async'     Name.Namespace
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'fn'          Keyword
+' '           Text.Whitespace
+'r#match'     Name.Function
+'('           Punctuation
+'r#type'      Name
+':'           Punctuation
+' '           Text.Whitespace
+'u8'          Keyword.Type
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Punctuation
+' '           Text.Whitespace
+'u8'          Keyword.Type
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'r#fn'        Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'r#type'      Name
+';'           Punctuation
+' '           Text.Whitespace
+'r#fn'        Name
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'struct'      Keyword
+' '           Text.Whitespace
+'r#Struct'    Name.Class
+';'           Punctuation
+'\n'          Text.Whitespace

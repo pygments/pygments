@@ -477,23 +477,19 @@
 ' '           Text
 '/'           Literal.String.Regex
 ' "  [^"'     Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 '\\\\'        Literal.String.Regex
 ']*  (?: (?: ' Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 '\\'          Literal.String.Regex
 '{.*?'        Literal.String.Regex
 '\\'          Literal.String.Regex
 '} | '        Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 '(?:$")?  | ' Literal.String.Regex
 '\\\\'        Literal.String.Regex
 '. ) [^"'     Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 '\\\\'        Literal.String.Regex
 ']*  )* "?  ' Literal.String.Regex
 '/ox'         Literal.String.Regex
@@ -534,23 +530,19 @@
 ' '           Text
 '/'           Literal.String.Regex
 ' `  [^`'     Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 '\\\\'        Literal.String.Regex
 ']*  (?: (?: ' Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 '\\'          Literal.String.Regex
 '{.*?'        Literal.String.Regex
 '\\'          Literal.String.Regex
 '} | '        Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 '(?:$`)?  | ' Literal.String.Regex
 '\\\\'        Literal.String.Regex
 '. ) [^`'     Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 '\\\\'        Literal.String.Regex
 ']*  )* `?  ' Literal.String.Regex
 '/ox'         Literal.String.Regex
@@ -564,26 +556,22 @@
 '\\/'         Literal.String.Regex
 ' [^'         Literal.String.Regex
 '\\/'         Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 '\\\\'        Literal.String.Regex
 ']* (?: (?: ' Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 '\\'          Literal.String.Regex
 '{.*?'        Literal.String.Regex
 '\\'          Literal.String.Regex
 '} | '        Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 '(?:$'        Literal.String.Regex
 '\\/'         Literal.String.Regex
 ')? | '       Literal.String.Regex
 '\\\\'        Literal.String.Regex
 '. ) [^'      Literal.String.Regex
 '\\/'         Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 '\\\\'        Literal.String.Regex
 ']* )* '      Literal.String.Regex
 '\\/'         Literal.String.Regex
@@ -966,14 +954,11 @@
 ' __END__'    Literal.String.Regex
 '\\'          Literal.String.Regex
 'n ( (?!'     Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 'CODE'        Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 ') .* )? | '  Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 '[^'          Literal.String.Regex
 '\\'          Literal.String.Regex
 'n]* | =begin(?=' Literal.String.Regex

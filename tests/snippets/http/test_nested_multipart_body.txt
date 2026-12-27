@@ -1,0 +1,76 @@
+---input---
+HTTP/1.1 200 OK
+Content-Type: multipart/mixed; boundary=outer
+
+--outer
+Content-Type: multipart/alternative;
+ boundary=inner
+
+--inner
+Content-Type: application/json
+
+{"answer": false}
+--inner--
+--outer--
+
+---tokens---
+'HTTP'        Keyword.Reserved
+'/'           Operator
+'1.1'         Literal.Number
+' '           Text
+'200'         Literal.Number
+' '           Text
+'OK'          Name.Exception
+'\n'          Text
+
+'Content-Type' Name.Attribute
+''            Text
+':'           Operator
+' '           Text
+'multipart/mixed; boundary=outer' Literal
+'\n'          Text
+
+'\n'          Text
+
+''            Text
+'--outer\n'   Literal.String.Delimiter
+
+'Content-Type:' Name.Tag
+' '           Text.Whitespace
+''            Text.Whitespace
+'multipart'   Name.Label
+'/'           Literal.String.Delimiter
+'alternative' Name.Label
+';'           Text
+'\n '         Text.Whitespace
+'boundary'    Name.Attribute
+'='           Operator
+'inner'       Literal.String
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+''            Text
+'--inner\n'   Literal.String.Delimiter
+
+'Content-Type:' Name.Tag
+' '           Text.Whitespace
+''            Text.Whitespace
+'application' Name.Label
+'/'           Literal.String.Delimiter
+'json'        Name.Label
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'{'           Punctuation
+'"answer"'    Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'false'       Keyword.Constant
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'--inner--\n' Literal.String.Delimiter
+
+'--outer--\n' Literal.String.Delimiter

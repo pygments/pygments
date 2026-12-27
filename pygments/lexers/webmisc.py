@@ -998,7 +998,8 @@ class SlimLexer(ExtendedRegexLexer):
 
         'plain': [
             (r'([^#\n]|#[^{\n]|(\\\\)*\\#\{)+', Text),
-            (r'(#\{)(.*?)(\})',
+            # an interpolation without its end runs to the end of the line
+            (r'(#\{)([^}\n]*)(\})?',
              bygroups(String.Interpol, using(RubyLexer), String.Interpol)),
             (r'\n', Text, 'root'),
         ],

@@ -38,9 +38,10 @@ class MesonLexer(RegexLexer):
         'root': [
             (r'#[^\n]*$', Comment),
             (r"'''.*'''", String.Single),
-            (r'[1-9][0-9]*', Number.Integer),
             (r'0o[0-7]+', Number.Oct),
             (r'0x[a-fA-F0-9]+', Number.Hex),
+            (r'0b[01]+', Number.Bin),
+            (r'0|[1-9][0-9]*', Number.Integer),
             include('string'),
             include('keywords'),
             include('expr'),

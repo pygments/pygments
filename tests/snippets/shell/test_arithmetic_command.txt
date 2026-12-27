@@ -169,8 +169,11 @@ echo 1 # after
 ' '           Text.Whitespace
 'cat'         Text
 ' '           Text.Whitespace
-'<<EOF'       Literal.String
-'\ntext\nEOF' Literal.String
+'<<'          Literal.String
+'EOF'         Literal.String.Delimiter
+'\ntext\n'    Literal.String
+
+'EOF'         Literal.String.Delimiter
 '\n'          Text.Whitespace
 
 ')'           Operator
@@ -181,8 +184,11 @@ echo 1 # after
 '('           Operator
 'cat'         Text
 ' '           Text.Whitespace
-'<<EOF'       Literal.String
-'\ntext\nEOF' Literal.String
+'<<'          Literal.String
+'EOF'         Literal.String.Delimiter
+'\ntext\n'    Literal.String
+
+'EOF'         Literal.String.Delimiter
 '\n'          Text.Whitespace
 
 ')'           Operator
@@ -197,8 +203,11 @@ echo 1 # after
 '('           Operator
 'cat'         Text
 ' '           Text.Whitespace
-'<<EOF'       Literal.String
-'\ntext\nEOF' Literal.String
+'<<'          Literal.String
+'EOF'         Literal.String.Delimiter
+'\ntext\n'    Literal.String
+
+'EOF'         Literal.String.Delimiter
 '\n'          Text.Whitespace
 
 ')'           Operator

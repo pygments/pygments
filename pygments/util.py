@@ -13,6 +13,8 @@ import functools
 from io import TextIOWrapper
 import html
 
+from pygments.token import String
+
 
 split_path_re = re.compile(r'[/\\ ]')
 doctype_lookup_re = re.compile(r'''
@@ -267,9 +269,9 @@ def duplicates_removed(it, already_seen=()):
     Order is preserved.
     """
     lst = []
-    seen = set()
+    seen = set(already_seen)
     for i in it:
-        if i in seen or i in already_seen:
+        if i in seen:
             continue
         lst.append(i)
         seen.add(i)
@@ -456,3 +458,45 @@ def escape_option(string, raw=False) -> str:
     if raw:
         return '' if string is None else string
     return html_escape(string)
+
+
+
+def heredoc_rule(start=r'<<', indent='', suffix=r'[^\n]*', suffix_action=String,
+                 name=r'\w+', end=r'$', space=r'[^\S\n]*'):
+    r"""
+    Return the rule, a regex and its action, for a here-document, from its
+    delimiter to the line that ends it, or to the end of the text if there is
+    no such line.
+
+    `start` is the operator, `indent` the blanks that may come before the
+    terminating line, as ``\t*`` for ``<<-``, `suffix` the part of the first
+    line after the delimiter up to its end, which is lexed by `suffix_action`,
+    `name` the name of the delimiter, `end` what must follow the name on the
+    terminating line, and `space` what may be between the operator and the
+    delimiter.
+
+    The name of the delimiter and the name on the terminating line are
+    `String.Delimiter`, and the rest is `String`.  The regex has the groups
+
+    1. the operator and the space,
+    2. the quote of the delimiter,
+    3. the delimiter, with a backslash in front of it as in ``<<\EOF``,
+    4. the name in it,
+    5. the quote after the delimiter,
+    6. the suffix,
+    7. the body, from the end of the first line to the name on the
+       terminating line, and
+    8. the name on the terminating line,
+
+    where 8 is missing if the here-document is not terminated.
+
+    The lookahead in the regex rejects a delimiter whose line has no end in
+    one scan, and not by trying the groups for each `start` in a text.
+    """
+    from pygments.lexer import bygroups  # not at the top, as it imports util
+    regex = (rf'(?={start}{space}[\'"]?\\?{name}\b[^\n]*\n)'
+             rf'({start}{space})([\'"]?)(\\?({name}))\b(\2)({suffix})(?=\n)'
+             rf'((?:\n(?!{indent}\4{end})[^\n]*)*(?:\n{indent}(?=\4{end}))?)'
+             rf'(?:(\4){end})?')
+    return (regex, bygroups(String, String, String.Delimiter, None, String,
+                            suffix_action, String, String.Delimiter))

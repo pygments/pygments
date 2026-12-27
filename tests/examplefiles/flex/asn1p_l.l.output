@@ -985,7 +985,8 @@
 '\t\t\t'      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1094,7 +1095,8 @@
 ','           Punctuation
 ' '           Text.Whitespace
 'yyleng'      Name.Builtin
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
 ';'           Punctuation
 '\n'          Text.Whitespace
@@ -1129,7 +1131,8 @@
 ','           Punctuation
 ' '           Text.Whitespace
 'yyleng'      Name.Builtin
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
 ';'           Punctuation
 ' '           Text.Whitespace
@@ -1250,7 +1253,8 @@
 '\t\t\t\t'    Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1578,7 +1582,8 @@
 '\t\t\t'      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1635,7 +1640,8 @@
 '\t\t\t'      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1688,7 +1694,8 @@
 '\t\t\t'      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1764,7 +1771,8 @@
 '\t\t\t'      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -3429,14 +3437,16 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text.Whitespace
 'v2'          Name
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -3665,7 +3675,8 @@
 '\t\t\t'      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -3726,7 +3737,8 @@
 '\t\t\t'      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -3856,28 +3868,32 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text.Whitespace
 'v2'          Name
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text.Whitespace
 'v3'          Name
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text.Whitespace
 'v4'          Name
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -4292,7 +4308,8 @@
 '\t\t\t'      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -4353,7 +4370,8 @@
 '\t\t\t'      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -4414,7 +4432,8 @@
 '\t\t\t'      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -4475,7 +4494,8 @@
 '\t\t\t'      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -4673,7 +4693,8 @@
 '\t\t\t'      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -4772,7 +4793,8 @@
 '\t\t'        Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 

@@ -78,17 +78,21 @@ _keyword_values = (
     'disc', 'distribute', 'dot', 'dotted', 'double', 'double-circle', 'e-resize',
     'each-line', 'ease', 'ease-in', 'ease-in-out', 'ease-out', 'edges',
     'ellipsis', 'end', 'ew-resize', 'exclusion', 'expanded', 'extra-condensed',
-    'extra-expanded', 'fantasy', 'fill', 'fill-box', 'filled', 'first', 'fixed',
+    'extra-expanded', 'fantasy', 'fill', 'fill-box', 'filled', 'first',
+    'fit-content', 'fixed',
     'flat', 'flex', 'flex-end', 'flex-start', 'flip', 'flow-root', 'force-end',
-    'forwards', 'from-image', 'full-width', 'geometricPrecision', 'georgian', 'groove',
+    'forwards', 'from-image', 'full-width', 'geometricPrecision', 'georgian',
+    'grab', 'grabbing', 'groove',
     'hanging', 'hard-light', 'help', 'hidden', 'hide', 'horizontal', 'hue',
     'icon', 'infinite', 'inherit', 'initial', 'ink', 'inline', 'inline-block',
-    'inline-flex', 'inline-grid', 'inline-table', 'inset', 'inside', 'inter-word',
+    'inline-flex', 'inline-grid', 'inline-size', 'inline-table', 'inset',
+    'inside', 'inter-word',
     'invert', 'isolate', 'italic', 'justify', 'large', 'larger', 'last', 'left',
     'lighten', 'lighter', 'line-through', 'linear', 'list-item', 'local',
     'loose', 'lower-alpha', 'lower-greek', 'lower-latin', 'lower-roman',
     'lowercase', 'ltr', 'luminance', 'luminosity', 'mandatory', 'manipulation',
-    'manual', 'margin-box', 'match-parent', 'medium', 'mixed', 'monospace',
+    'manual', 'margin-box', 'match-parent', 'max-content', 'medium',
+    'min-content', 'mixed', 'monospace',
     'move', 'multiply', 'n-resize', 'ne-resize', 'nesw-resize',
     'no-close-quote', 'no-drop', 'no-open-quote', 'no-repeat', 'none', 'normal',
     'not-allowed', 'nowrap', 'ns-resize', 'nw-resize', 'nwse-resize', 'objects',
@@ -97,13 +101,14 @@ _keyword_values = (
     'padding-box', 'page', 'pan-down', 'pan-left', 'pan-right', 'pan-up',
     'pan-x', 'pan-y', 'paused', 'petite-caps', 'pixelated', 'pointer',
     'preserve-3d', 'progress', 'proximity', 'relative', 'repeat',
-    'repeat no-repeat', 'repeat-x', 'repeat-y', 'reverse', 'revert', 'ridge', 'right',
-    'round', 'row', 'row-resize', 'row-reverse', 'rtl', 'ruby', 'ruby-base',
-    'ruby-base-container', 'ruby-text', 'ruby-text-container', 'run-in',
-    'running', 's-resize', 'sans-serif', 'saturation', 'scale-down', 'screen',
-    'scroll', 'se-resize', 'semi-condensed', 'semi-expanded', 'separate',
-    'serif', 'sesame', 'show', 'sideways', 'sideways-left', 'sideways-right',
-    'slice', 'small', 'small-caps', 'smaller', 'smooth', 'snap', 'soft-light',
+    'repeat no-repeat', 'repeat-x', 'repeat-y', 'reverse', 'revert',
+    'revert-layer', 'ridge', 'right', 'round', 'row', 'row-resize',
+    'row-reverse', 'rtl', 'ruby', 'ruby-base', 'ruby-base-container',
+    'ruby-text', 'ruby-text-container', 'run-in', 'running', 's-resize',
+    'sans-serif', 'saturation', 'scale-down', 'screen', 'scroll',
+    'se-resize', 'semi-condensed', 'semi-expanded', 'separate', 'serif',
+    'sesame', 'show', 'sideways', 'sideways-left', 'sideways-right', 'slice',
+    'small', 'small-caps', 'smaller', 'smooth', 'snap', 'soft-light',
     'solid', 'space', 'space-around', 'space-between', 'spaces', 'square',
     'start', 'static', 'step-end', 'step-start', 'sticky', 'stretch', 'strict',
     'stroke-box', 'style', 'sw-resize', 'table', 'table-caption', 'table-cell',
@@ -418,7 +423,7 @@ common_sass_tokens = {
         (rf'{_ident_char_i}+', Name.Tag),
         (r'\$[\w-]+', Name.Variable),
         (r'&', Keyword),
-        (r'[~^*!&\[\]()<>|+=@:;,./?-]', Operator),
+        (r'[~^*!&$\[\]()<>|+=@:;,./?-]', Operator),
         (r'"', String.Double, 'string-double'),
         (r"'", String.Single, 'string-single'),
     ],
@@ -627,9 +632,26 @@ class ScssLexer(RegexLexer):
             (r'#\{', String.Interpol, 'interpolation'),
             (r"\*/", Comment, '#pop'),
         ],
+
+        'selector-url': [
+            (r'\s+', Whitespace),
+            (r'"', String.Double, 'string-double'),
+            (r"'", String.Single, 'string-single'),
+            (r'(\\[^\n]|#(?=[^\n{])|[^\n#)\\\'\"])+', String.Other),
+            (r'#\{', String.Interpol, 'interpolation'),
+            (r'\)', String.Other, '#pop'),
+        ],
     }
     for group, common in common_sass_tokens.items():
         tokens[group] = copy.copy(common)
+    # Declarations also use this state; keep URL contents opaque to comments.
+    tokens['pseudo-class'].insert(0, (
+        r'url\(', String.Other, ('#pop', 'selector-url')))
+    tokens['selector'] = [
+        (r'url\(', String.Other, 'selector-url'),
+        (r'/\*', Comment.Multiline, 'inline-comment'),
+        (r'//[^\n]*', Comment.Single),
+    ] + tokens['selector']
     tokens['value'].extend([(r'\n', Whitespace), (r'[;{}]', Punctuation, '#pop')])
     tokens['selector'].extend([(r'\n', Whitespace), (r'[;{}]', Punctuation, '#pop')])
 

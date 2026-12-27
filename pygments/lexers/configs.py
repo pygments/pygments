@@ -662,7 +662,7 @@ class NginxConfLexer(RegexLexer):
              bygroups(Name, Punctuation, Number.Integer)),
             (r'[a-z-]+/[a-z-+]+', String),  # mimetype
             # (r'[a-zA-Z._-]+', Keyword),
-            (r'[0-9]+[km]?\b', Number.Integer),
+            (r'[0-9]+[km]?(?=[\s;#{}]|$)', Number.Integer),
             (r'(~)(\s*)([^\s{]+)', bygroups(Punctuation, Whitespace, String.Regex)),
             (r'[:=~]', Punctuation),
             (r'[^\s;#{}$]+', String),  # catch all
@@ -753,8 +753,8 @@ class TerraformLexer(ExtendedRegexLexer):
     mimetypes = ['application/x-tf', 'application/x-terraform']
     version_added = '2.1'
 
-    classes = ('backend', 'data', 'module', 'output', 'provider',
-               'provisioner', 'resource', 'variable')
+    classes = ('backend', 'check', 'data', 'dynamic', 'module', 'output',
+               'provider', 'provisioner', 'resource', 'variable')
     classes_re = "({})".format(('|').join(classes))
 
     types = ('string', 'number', 'bool', 'list', 'tuple', 'map', 'set', 'object', 'null')
@@ -1163,7 +1163,7 @@ class AugeasLexer(RegexLexer):
             (r'[()\[\]{}]', Operator),
             (r'"', String.Double, 'string'),
             (r'/', String.Regex, 'regex'),
-            (r'([A-Z]\w*)(\.)(\w+)', bygroups(Name.Namespace, Punctuation, Name.Variable)),
+            (r'\b([A-Z]\w*)(\.)(\w+)', bygroups(Name.Namespace, Punctuation, Name.Variable)),
             (r'.', Name.Variable),
             (r'\s+', Whitespace),
         ],

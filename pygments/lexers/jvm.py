@@ -61,7 +61,8 @@ class JavaLexer(RegexLexer):
             (r'@[^\W\d][\w.]*', Name.Decorator),
             (r'(abstract|const|enum|exports|extends|final|implements|native|non-sealed|'
              r'open|opens|permits|private|protected|provides|public|requires|sealed|static|strictfp|'
-             r'super|synchronized|throws|to|transient|transitive|uses|volatile|with|yield)\b', Keyword.Declaration),
+             r'super|synchronized|throws|to|transient|transitive|uses|volatile|with|when|'
+             r'yield)\b', Keyword.Declaration),
             (r'(boolean|byte|char|double|float|int|long|short|void)\b',
              Keyword.Type),
             (r'(package)(\s+)', bygroups(Keyword.Namespace, Whitespace), 'import'),
@@ -382,6 +383,8 @@ class ScalaLexer(RegexLexer):
         ],
         'import-path': [
             (r'(?<=[\n;:])', Text, '#pop'),
+            (r';', Punctuation, '#pop'),
+            (r',', Punctuation),
             include('comments'),
             (r'\b(given)\b', Keyword),
             include('qualified-name'),
@@ -399,6 +402,8 @@ class ScalaLexer(RegexLexer):
         ],
         'export-path': [
             (r'(?<=[\n;:])', Text, '#pop'),
+            (r';', Punctuation, '#pop'),
+            (r',', Punctuation),
             include('comments'),
             include('qualified-name'),
             (r'\{', Punctuation, 'export-path-curly-brace'),
@@ -413,7 +418,7 @@ class ScalaLexer(RegexLexer):
         ],
         'package': [
             (r'(?<=[\n;])', Text, '#pop'),
-            (r':', Punctuation, '#pop'),
+            (r'[:;]', Punctuation, '#pop'),
             include('comments'),
             include('qualified-name'),
         ],
@@ -752,7 +757,7 @@ class IokeLexer(RegexLexer):
 
             # Symbols
             (r':[\w!:?]+', String.Symbol),
-            (r'[\w!:?]+:(?![\w!?])', String.Other),
+            (r'(?<![\w!:?])[\w!:?]+:(?![\w!?])', String.Other),
             (r':"(\\\\|\\[^\\]|[^"\\])*"', String.Symbol),
 
             # Documentation
@@ -1206,7 +1211,7 @@ class KotlinLexer(RegexLexer):
             # Keywords
             (r'as\?', Keyword),
             (r'(as|break|by|catch|constructor|continue|do|dynamic|else|finally|'
-             r'get|for|if|init|[!]*in|[!]*is|out|reified|return|set|super|this|'
+             r'get|for|if|init|!?in|!?is|out|reified|return|set|super|this|'
              r'throw|try|typealias|typeof|vararg|when|where|while)\b', Keyword),
             (r'it\b', Name.Builtin),
             # Built-in types

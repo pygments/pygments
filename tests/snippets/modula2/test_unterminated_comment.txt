@@ -1,0 +1,9 @@
+---input---
+(* a comment *) x (* never closed
+
+---tokens---
+'(* a comment *)' Comment.Multiline
+' '           Text
+'x'           Name
+' '           Text
+'(* never closed\n' Comment.Multiline

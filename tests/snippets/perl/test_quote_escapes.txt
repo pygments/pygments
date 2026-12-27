@@ -84,11 +84,8 @@ foo();
 ' '           Text.Whitespace
 '<<~'         Literal.String
 'EOT'         Literal.String.Delimiter
-';\n'         Literal.String
-
-'    EOT is not here\n      hi there\n' Literal.String
-
-'    '        Text.Whitespace
+';'           Punctuation
+'\n    EOT is not here\n      hi there\n    ' Literal.String
 'EOT'         Literal.String.Delimiter
 '\n'          Text.Whitespace
 
@@ -97,9 +94,9 @@ foo();
 '<<~'         Literal.String
 '"'           Literal.String
 'END'         Literal.String.Delimiter
-'";\n'        Literal.String
-
-'hi\n'        Literal.String
+'"'           Literal.String
+';'           Punctuation
+'\nhi\n'      Literal.String
 
 'END'         Literal.String.Delimiter
 '\n'          Text.Whitespace
@@ -115,4 +112,5 @@ foo();
 ' '           Text.Whitespace
 '<<~'         Literal.String
 'EOT'         Literal.String.Delimiter
-';\nthe delimiter is missing\nfoo();\n' Literal.String
+';'           Punctuation
+'\nthe delimiter is missing\nfoo();\n' Literal.String

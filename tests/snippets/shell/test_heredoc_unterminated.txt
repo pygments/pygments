@@ -6,7 +6,8 @@ echo still in the here-document
 ---tokens---
 'cat'         Text
 ' '           Text.Whitespace
-'<<EOF'       Literal.String
+'<<'          Literal.String
+'EOF'         Literal.String.Delimiter
 ' '           Text.Whitespace
 '|'           Punctuation
 ' '           Text.Whitespace

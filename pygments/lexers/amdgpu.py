@@ -33,7 +33,9 @@ class AMDGPULexer(RegexLexer):
         'root': [
             (r'\s+', Whitespace),
             (r'[\r\n]+', Text),
-            (r'([a-z_0-9])*:([a-z_0-9])*', Name.Attribute),
+            # a word is only searched for a colon from its start, and not
+            # again after each `s` or `v` in it, which are registers
+            (r'(?:(?<![a-z_0-9])[a-z_0-9]+)?:[a-z_0-9]*', Name.Attribute),
             (r'[\[\](),:&]', Text),
             (r'([;#]|//)[^\n]*\n', Comment.Single),
             (r'(s_)?(scratch|ds|buffer|flat|image)_[a-z0-9_]+', Keyword.Reserved),

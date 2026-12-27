@@ -18,24 +18,39 @@ QUOTED
 ---tokens---
 'cat'         Text
 ' '           Text.Whitespace
-'<<EOF'       Literal.String
-'\nnot EOFX the end\nreal\nEOF' Literal.String
+'<<'          Literal.String
+'EOF'         Literal.String.Delimiter
+'\nnot EOFX the end\nreal\n' Literal.String
+
+'EOF'         Literal.String.Delimiter
 '\n'          Text.Whitespace
 
 'cat'         Text
 ' '           Text.Whitespace
-"<<'END'"     Literal.String
-'\nbody $END more\nEND' Literal.String
+'<<'          Literal.String
+"'"           Literal.String
+'END'         Literal.String.Delimiter
+"'"           Literal.String
+'\nbody $END more\n' Literal.String
+
+'END'         Literal.String.Delimiter
 '\n'          Text.Whitespace
 
 'cat'         Text
 ' '           Text.Whitespace
-'<<-STRIP'    Literal.String
-'\n\tindented\n spaces\n STRIP\n\tSTRIP' Literal.String
+'<<-'         Literal.String
+'STRIP'       Literal.String.Delimiter
+'\n\tindented\n spaces\n STRIP\n\t' Literal.String
+'STRIP'       Literal.String.Delimiter
 '\n'          Text.Whitespace
 
 'cat'         Text
 ' '           Text.Whitespace
-'<<"QUOTED"'  Literal.String
-'\nbody QUOTEDx\nQUOTED' Literal.String
+'<<'          Literal.String
+'"'           Literal.String
+'QUOTED'      Literal.String.Delimiter
+'"'           Literal.String
+'\nbody QUOTEDx\n' Literal.String
+
+'QUOTED'      Literal.String.Delimiter
 '\n'          Text.Whitespace

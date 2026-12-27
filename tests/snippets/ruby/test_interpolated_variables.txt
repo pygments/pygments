@@ -1,0 +1,29 @@
+---input---
+"#a #$stdout #@b #@@c #$1.00 #$~ #$-w #$$ #$-1 #$( #$%"
+
+---tokens---
+'"'           Literal.String.Double
+'#'           Literal.String.Double
+'a '          Literal.String.Double
+'#$stdout'    Literal.String.Interpol
+' '           Literal.String.Double
+'#@b'         Literal.String.Interpol
+' '           Literal.String.Double
+'#@@c'        Literal.String.Interpol
+' '           Literal.String.Double
+'#$1'         Literal.String.Interpol
+'.00 '        Literal.String.Double
+'#$~'         Literal.String.Interpol
+' '           Literal.String.Double
+'#$-w'        Literal.String.Interpol
+' '           Literal.String.Double
+'#$$'         Literal.String.Interpol
+' '           Literal.String.Double
+'#'           Literal.String.Double
+'$-1 '        Literal.String.Double
+'#'           Literal.String.Double
+'$( '         Literal.String.Double
+'#'           Literal.String.Double
+'$%'          Literal.String.Double
+'"'           Literal.String.Double
+'\n'          Text.Whitespace

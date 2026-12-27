@@ -14,7 +14,7 @@ from pygments.lexer import Lexer, RegexLexer, do_insertions, bygroups, \
     include, default, this, using, words, all_lines_re
 from pygments.token import Punctuation, Whitespace, \
     Text, Comment, Operator, Keyword, Name, String, Number, Generic
-from pygments.util import shebang_matches
+from pygments.util import shebang_matches, heredoc_rule
 
 __all__ = ['BashLexer', 'BashSessionLexer', 'TcshLexer', 'BatchLexer',
            'SlurmBashLexer', 'MSDOSSessionLexer', 'PowerShellLexer',
@@ -23,6 +23,9 @@ __all__ = ['BashLexer', 'BashSessionLexer', 'TcshLexer', 'BatchLexer',
 
 # Text in which parentheses are balanced, nested at most two deep.
 _balanced = r'[^()]*(?:\([^()]*(?:\([^()]*\)[^()]*)*\)[^()]*)*'
+
+# The line of a here-document after the delimiter, up to a second `<<`.
+_heredoc_command = r'(?:(?!<<)[^\n\\]|\\[\w\W])*'
 
 
 class BashLexer(RegexLexer):
@@ -80,24 +83,13 @@ class BashLexer(RegexLexer):
              rf'\(\((?={_balanced}\)\))', Keyword, 'arithmetic'),
             (r'[\[\]{}()=]', Operator),
             (r'<<<', Operator),  # here-string
-            # A here-document without its delimiter line extends to the end.
-            # The rest of the line after the delimiter is a command line,
-            # unless it has another `<<`, which would be lexed recursively
-            # and again for each line that continues it. The lookahead
-            # rejects a delimiter without a line end in one cheap scan,
-            # instead of trying the groups for each `<<`.
-            (r'(?=<<-\s*[\'"]?\\?\w+\b[^\n]*\n)'
-             r'(<<-\s*([\'"]?)\\?(\w+)\b\2)((?:(?!<<)[^\n\\]|\\[\w\W])*)'
-             r'(\n(?:[\w\W]*?^\t*\3$|[\w\W]*))',
-             bygroups(String, None, None, using(this), String)),
-            (r'(?=<<\s*[\'"]?\\?\w+\b[^\n]*\n)'
-             r'(<<\s*([\'"]?)\\?(\w+)\b\2)((?:(?!<<)[^\n\\]|\\[\w\W])*)'
-             r'(\n(?:[\w\W]*?^\3$|[\w\W]*))',
-             bygroups(String, None, None, using(this), String)),
-            (r'<<-\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
-             r'(?:[\w\W]*?^\t*\2$|[\w\W]*)', String),
-            (r'<<\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
-             r'(?:[\w\W]*?^\2$|[\w\W]*)', String),
+            # The rest of the line after the delimiter of a here-document is
+            # a command line, unless it has another `<<`, which would be
+            # lexed recursively, and again for each line that continues it.
+            heredoc_rule('<<-', r'\t*', _heredoc_command, using(this)),
+            heredoc_rule('<<', suffix=_heredoc_command, suffix_action=using(this)),
+            heredoc_rule('<<-', r'\t*'),
+            heredoc_rule('<<'),
             (r'&&|\|\|', Operator),
         ],
         'data': [
@@ -684,8 +676,7 @@ class TcshLexer(RegexLexer):
             (r'\\[\w\W]', String.Escape),
             (r'(\b\w+)(\s*)(=)', bygroups(Name.Variable, Text, Operator)),
             (r'[\[\]{}()=]+', Operator),
-            (r'<<\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
-             r'(?:[\w\W]*?^\2$|[\w\W]*)', String),
+            heredoc_rule('<<'),
             (r';', Punctuation),
         ],
         'data': [
@@ -918,11 +909,9 @@ class FishShellLexer(RegexLexer):
             (r'#.*\n', Comment),
             (r'\\[\w\W]', String.Escape),
             (r'(\b\w+)(\s*)(=)', bygroups(Name.Variable, Whitespace, Operator)),
-            (r'[\[\]()=]', Operator),
-            (r'<<-\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
-             r'(?:[\w\W]*?^\t*\2$|[\w\W]*)', String),
-            (r'<<\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
-             r'(?:[\w\W]*?^\2$|[\w\W]*)', String),
+            (r'[\[\]{}()=]', Operator),
+            heredoc_rule('<<-', r'\t*'),
+            heredoc_rule('<<'),
         ],
         'data': [
             (r'(?s)\$?"(\\.|[^"\\$])*"', String.Double),
