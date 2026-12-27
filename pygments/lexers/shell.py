@@ -221,13 +221,10 @@ class ShellSessionBaseLexer(Lexer):
                     pos = match.start()
 
                 if venv_match:
-                    venv = venv_match.group(1)
-                    venv_whitespace = venv_match.group(2)
+                    # the blanks after the name are a part of the prompt
                     insertions.append((len(curcode),
-                                       [(0, Generic.Prompt.VirtualEnv, venv)]))
-                    if venv_whitespace:
-                        insertions.append((len(curcode),
-                                           [(0, Text, venv_whitespace)]))
+                                       [(0, Generic.Prompt.VirtualEnv,
+                                         venv_match.group())]))
 
                 insertions.append((len(curcode),
                                    [(0, Generic.Prompt, m.group(1))]))

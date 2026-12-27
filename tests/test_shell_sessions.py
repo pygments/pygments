@@ -29,7 +29,7 @@ def test_virtualenv_prompt_keeps_its_position(lexer_cls, prompt, previous_output
     text = previous_output + '(my env) ' + prompt + 'echo result\n'
     tokens = list(lexer_cls().get_tokens_unprocessed(text))
     assert [value for _, token, value in tokens
-            if token is Generic.Prompt.VirtualEnv] == ['(my env)']
+            if token is Generic.Prompt.VirtualEnv] == ['(my env) ']
     position = 0
     for index, _, value in tokens:
         assert index == position
