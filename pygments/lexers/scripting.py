@@ -94,7 +94,8 @@ class LuaLexer(RegexLexer):
             (r'::', Punctuation, 'label'),
             (r'\.{3}', Punctuation),
             (r'[+\-*%^&|#]|//?|>>|<<|\.\.|[=~<>]=?', Operator),
-            (r'[\[\]{}().,:;]+', Punctuation),
+            # an opening bracket that starts a long string is not punctuation
+            (r'(?:[\]{}().,:;]|\[(?!=*\[))+', Punctuation),
             (r'(and|or|not)\b', Operator.Word),
 
             (words([
@@ -110,7 +111,8 @@ class LuaLexer(RegexLexer):
             (words(all_lua_builtins(), suffix=r'\b'), Name.Builtin),
             (fr'[A-Za-z_]\w*(?={_s_la}*\()', Name.Function.Call),
             (fr'[A-Za-z_]\w*(?={_s_la}*[.:])', Name.Variable, 'varname'),
-            (fr'[A-Za-z_]\w*(?={_s_la}*<[^<>\n]+>)', Name.Variable, 'varname'),
+            (fr'[A-Za-z_]\w*(?={_s_la}*<{_s_la}*{_name}{_s_la}*>)',
+             Name.Variable, 'varname'),
             (r'[A-Za-z_]\w*', Name.Variable),
 
             ("'", String.Single, combined('stringescape', 'sqs')),

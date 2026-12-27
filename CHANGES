@@ -487,6 +487,9 @@ Version 2.22.0
     in Bird style as Haskell (#614, #3528)
   * LLVM: Add the byte type ``bN`` and the ``bitinsert``, ``bitextract`` and
     ``ptrtoaddr`` instructions (#3458)
+  * Lua: Recognize a long string right after ``(``, ``{`` or ``,``, such as
+    ``f([[text]])``, and a comparison such as ``a < 0 and b > -10`` (#3830,
+    #3831)
   * Macaulay2: Update the functions, data types and other symbols to Macaulay2
     1.26.11 (#3503)
   * Magik: Lex a ``/`` after an operand as a division and not as the start
