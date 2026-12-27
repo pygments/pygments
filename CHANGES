@@ -814,6 +814,8 @@ Version 2.22.0
   * Swift: Recognize hexadecimal floats such as ``0x1.8p3`` and the escape
     ``\u{...}``, and lex the integers of the ranges ``0...5`` and ``0..<n`` as
     integers (#3773)
+  * Swift: Recognize identifiers with Unicode characters, such as emoji and
+    accented letters (#2690, #3125)
   * SystemVerilog: Fix lexing of DPI imports such as ``import "DPI-C"`` (#2765)
   * SystemVerilog: Recognize time literals such as ``1ns``, ``2.5us`` and
     ``1fs`` as one number (#3841)
