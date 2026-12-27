@@ -218,7 +218,7 @@ def test_get_style_defs_contains_default_line_numbers_styles():
     )
     assert style_defs[2] == (
         'span.linenos '
-        '{ color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }'
+        '{ color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; margin-right: 3px; }'
     )
 
 
@@ -237,7 +237,7 @@ def test_get_style_defs_contains_style_specific_line_numbers_styles():
     )
     assert style_defs[2] == (
         'span.linenos '
-        '{ color: #F00; background-color: #00F; padding-left: 5px; padding-right: 5px; }'
+        '{ color: #F00; background-color: #00F; padding-left: 5px; padding-right: 5px; margin-right: 3px; }'
     )
     assert style_defs[3] == (
         'td.linenos .special '
@@ -245,7 +245,7 @@ def test_get_style_defs_contains_style_specific_line_numbers_styles():
     )
     assert style_defs[4] == (
         'span.linenos.special '
-        '{ color: #0F0; background-color: #FFF; padding-left: 5px; padding-right: 5px; }'
+        '{ color: #0F0; background-color: #FFF; padding-left: 5px; padding-right: 5px; margin-right: 3px; }'
     )
 
 

@@ -597,11 +597,11 @@ class HtmlFormatter(Formatter):
         lines = [
             f'{selector("pre")} {{ {self._pre_style} }}',
             f'{selector(f"td.{linenos} .{normal}")} {{ {self._linenos_style} }}',
-            f'{selector(f"span.{linenos}")} {{ {self._linenos_style} }}',
+            f'{selector(f"span.{linenos}")} {{ {self._inline_linenos_style} }}',
             f'{selector(f"td.{linenos} .{special}")} '
             f'{{ {self._linenos_special_style} }}',
             f'{selector(f"span.{linenos}.{special}")} '
-            f'{{ {self._linenos_special_style} }}',
+            f'{{ {self._inline_linenos_special_style} }}',
         ]
 
         return lines
@@ -639,10 +639,25 @@ class HtmlFormatter(Formatter):
         background_color = self._global_colors.line_number_special_background_color
         return f'color: {color}; background-color: {background_color}; padding-left: 5px; padding-right: 5px;'
 
-    def _linenos_style_attrs(self):
+    # The inline line numbers are in the line, so they have a gap to the code.
+    @property
+    def _inline_linenos_style(self):
+        return self._linenos_style + ' margin-right: 3px;'
+
+    @property
+    def _inline_linenos_special_style(self):
+        return self._linenos_special_style + ' margin-right: 3px;'
+
+    def _linenos_style_attrs(self, inline=False):
         # the ``style`` attributes of the normal and special line numbers
-        return (f' style="{html_escape(self._linenos_style)}"',
-                f' style="{html_escape(self._linenos_special_style)}"')
+        if inline:
+            normal = self._inline_linenos_style
+            special = self._inline_linenos_special_style
+        else:
+            normal = self._linenos_style
+            special = self._linenos_special_style
+        return (f' style="{html_escape(normal)}"',
+                f' style="{html_escape(special)}"')
 
     def _escape_option(self, value):
         return escape_option(value, self.raw_options)
@@ -775,7 +790,7 @@ class HtmlFormatter(Formatter):
         anchor_name = self.lineanchors or self.linespans
         aln = self.anchorlinenos
         nocls = self.noclasses
-        linenos_attr, linenos_special_attr = self._linenos_style_attrs()
+        linenos_attr, linenos_special_attr = self._linenos_style_attrs(inline=True)
 
         for _, inner_line in inner_lines:
             print_line = num % st == 0

@@ -135,6 +135,8 @@ Version 2.22.0
   * HTML: Prepend the ``classprefix`` to the classes of the line numbers
     (``linenos``, ``normal`` and ``special``) and of the highlighted lines
     (``hll``) (#2735)
+  * HTML: Add a margin of 3 pixels after the line numbers of
+    ``linenos=inline``, to separate them from the code (#1774, #1784)
   * HTML: Write ``font-weight: normal`` and ``font-style: normal`` for a token
     that a style gives ``nobold`` or ``noitalic``, so that it is not bold or
     italic inside an element that is (#968, #3507)
