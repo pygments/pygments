@@ -125,7 +125,7 @@ class RustLexer(RegexLexer):
 
             # Character literals
             (r"""'(\\['"\\nrt]|\\x[0-7][0-9a-fA-F]|\\0"""
-             r"""|\\u\{[0-9a-fA-F]{1,6}\}|.)'""",
+             r"""|\\u\{(?:[0-9a-fA-F]_*){1,6}\}|.)'""",
              String.Char),
             (r"""b'(\\['"\\nrt]|\\x[0-9a-fA-F]{2}|\\0"""
              r"""|\\u\{[0-9a-fA-F]{1,6}\}|.)'""",
@@ -144,7 +144,8 @@ class RustLexer(RegexLexer):
             (r'[0-9][0-9_]*', Number.Integer, 'number_lit'),
 
             # String literals (C strings allow both byte and Unicode escapes)
-            (r'[bc]"', String, 'bytestring'),
+            (r'b"', String, 'bytestring'),
+            (r'c"', String, 'cstring'),
             (r'"', String, 'string'),
             # a raw string without an end runs to the end of the text
             (r'(?s)[bc]?r(#*)".*?(?:"\1|\Z)', String),
@@ -216,7 +217,7 @@ class RustLexer(RegexLexer):
             (r'&', Keyword.Pseudo),
             # a character literal, e.g. in `Foo { c: '\'' }` or `f(c: 'a')`
             (r"""'(\\['"\\nrt]|\\x[0-7][0-9a-fA-F]|\\0"""
-             r"""|\\u\{[0-9a-fA-F]{1,6}\}|.)'""",
+             r"""|\\u\{(?:[0-9a-fA-F]_*){1,6}\}|.)'""",
              String.Char, '#pop'),
             (r"'", Operator, 'lifetime'),
             builtin_funcs_types,
@@ -243,13 +244,22 @@ class RustLexer(RegexLexer):
             default('#pop'),
         ],
         'string': [
+            (r'\\u\{(?:[0-9a-fA-F]_*){1,6}\}', String.Escape),
+            include('string-content'),
+        ],
+        'string-content': [
             (r'"', String, '#pop'),
-            (r"""\\['"\\nrt]|\\x[0-7][0-9a-fA-F]|\\0"""
-             r"""|\\u\{[0-9a-fA-F]{1,6}\}""", String.Escape),
+            (r"""\\['"\\nrt]|\\x[0-7][0-9a-fA-F]|\\0""", String.Escape),
             (r'[^\\"]+', String),
             (r'\\', String),
         ],
         'bytestring': [
+            (r"""\\x[89a-fA-F][0-9a-fA-F]""", String.Escape),
+            # Preserve the existing permissive handling of Unicode escapes in bytes.
+            (r'\\u\{[0-9a-fA-F]{1,6}\}', String.Escape),
+            include('string-content'),
+        ],
+        'cstring': [
             (r"""\\x[89a-fA-F][0-9a-fA-F]""", String.Escape),
             include('string'),
         ],
