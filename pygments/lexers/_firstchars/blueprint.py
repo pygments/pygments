@@ -20,9 +20,10 @@ DATA = {
     '3d23827d1d05855b': '""',
     '3e0d2d04c1a3f9f7': None,
     '4008d97f661e8ff5': '09__',
-    '48ba8ce3b0b5c943': '00',
     '4999ddb81d0808e0': 'AZ__az\U0010ffff\U0010ffff',
     '59c4707b89aa209e': 'IIii\U0010ffff\U0010ffff',
+    '5f6ec533f5178205': '00',
+    '67e33b1c8dc78ee0': '--',
     '6b424d993399292d': 'CCIIMMcciimm\U0010ffff\U0010ffff',
     '6da1908cc2dabce2': 'IIii\U0010ffff\U0010ffff',
     '6ea0998af9610408': '}}',
@@ -41,5 +42,6 @@ DATA = {
     'd5302665fcfa018b': '\t\r\x1c \U0010ffff\U0010ffff',
     'f3f01bf06c5086b2': 'UUuu',
     'fa545244087b9977': '$$AZ__az\U0010ffff\U0010ffff',
+    'fdd24f9af27de0ba': '..09__',
     'feb2b387808a3083': 'AAaa',
 }
