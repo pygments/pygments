@@ -1,5 +1,5 @@
 ---input---
-// Test text that should **not** be tokenized as binary literals.
+// Test invalid binary literals: only a valid prefix is a binary literal.
 0b0N
 0b
 0bb
@@ -7,7 +7,7 @@
 
 ---tokens---
 ''            Text
-'// Test text that should **not** be tokenized as binary literals.' Comment.Single
+'// Test invalid binary literals: only a valid prefix is a binary literal.' Comment.Single
 '\n'          Text.Whitespace
 
 '0b0'         Literal.Number.Bin
