@@ -177,6 +177,8 @@ class SystemVerilogLexer(RegexLexer):
             (r'L?"', String, 'string'),
             (r"L?'(\\.|\\[0-7]{1,3}|\\x[a-fA-F0-9]{1,2}|[^\\\'\n])'", String.Char),
 
+            # Match the unit before the float rule can consume the f in 1fs.
+            (r'(?<![\w$])[0-9][0-9_]*(?:\.[0-9][0-9_]*)?[munpf]?s(?![\w$])', Number),
             (r'(\d+\.\d*|\.\d+|\d+)[eE][+-]?\d+[lL]?', Number.Float),
             (r'(\d+\.\d*|\.\d+|\d+[fF])[fF]?', Number.Float),
 

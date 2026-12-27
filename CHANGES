@@ -746,6 +746,8 @@ Version 2.22.0
     ``\u{...}``, and lex the integers of the ranges ``0...5`` and ``0..<n`` as
     integers (#3773)
   * SystemVerilog: Fix lexing of DPI imports such as ``import "DPI-C"`` (#2765)
+  * SystemVerilog: Recognize time literals such as ``1ns``, ``2.5us`` and
+    ``1fs`` as one number (#3841)
   * TAP: Highlight nested subtests, which are indented by four spaces per
     level (#1085, #3492)
   * Tcl: Allow any character except ``}`` in ``${name}`` variables (#965,
