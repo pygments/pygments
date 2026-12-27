@@ -1,0 +1,25 @@
+---input---
+a#b: 1
+what? [now]: 2
+it's: 3 # c
+
+---tokens---
+'a#b'         Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'1'           Literal.String
+'\n'          Text.Whitespace
+
+'what? [now]' Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'2'           Literal.String
+'\n'          Text.Whitespace
+
+"it's"        Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'3'           Literal.String
+' '           Text.Whitespace
+'# c'         Comment.Single
+'\n'          Text.Whitespace

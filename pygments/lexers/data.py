@@ -233,6 +233,12 @@ class YamlLexer(ExtendedRegexLexer):
             # key with colon (YAML limits implicit keys to 1024 characters)
             (r'''([^#,?\[\]{}"'\n]{1,1024})(:)(?=[ ]|$)''',
              bygroups(Name.Tag, set_indent(Punctuation, implicit=True))),
+            # key with colon that contains characters the rule above rejects:
+            # past its first character, a plain scalar may hold quotes and
+            # flow indicators, and a '#' that does not follow white space
+            (r'''(?=[^\s?:,\[\]{}#&*!|>'"%@`-]|[?:-]\S)'''
+             r'''((?:[^#:\n]|:(?![ \t\n])|(?<![ \t])#){1,1024})(:)(?=[ ]|$)''',
+             bygroups(Name.Tag, set_indent(Punctuation, implicit=True))),
             # tags, anchors and aliases,
             include('descriptors'),
             # block collections and scalars
