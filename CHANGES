@@ -463,6 +463,8 @@ Version 2.22.0
     keyword (#3808)
   * Kotlin: Recognize any character in a name in backticks, such as
     ``4xx is not retried`` and ``Builder$`` (#3822)
+  * Kotlin: Recognize class literals such as ``Foo::class`` and the supertype
+    of a companion object, as in ``companion object : Base {`` (#3834, #3835)
   * Kuin: Don't accept a colon before the exponent of a float literal
     (``1.5:e+3``)
   * Kusto: Lex ``$left`` and ``$right``, ``in~`` and ``!in~`` and more string

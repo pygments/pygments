@@ -1,0 +1,18 @@
+---input---
+companion object : Base {
+}
+
+---tokens---
+'companion'   Keyword.Declaration
+' '           Text.Whitespace
+'object'      Keyword.Declaration
+' '           Text.Whitespace
+':'           Punctuation
+' '           Text.Whitespace
+'Base'        Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
