@@ -912,6 +912,8 @@ Version 2.22.0
     ``D``, such as ``1.5E3``, ``1E5`` and ``2D``, numbers such as ``.5``, and
     date literals such as ``#1/2/2020 10:30:00 AM#`` (#3771)
   * VB.NET: Add the alias ``vba`` for Visual Basic for Applications (#2657)
+  * VB.NET: Recognize ``Exit Sub``, ``Exit Function`` and an anonymous
+    ``Function(x) ...`` without a function name
   * Verilog: Recognize sized and based numbers such as ``8'shFF`` and
     ``4'b10xz`` (#3738)
   * VHDL: Add the VHDL-2019 keywords ``view`` and ``private`` (#3104, #3235)

@@ -540,8 +540,11 @@ class VbNetLexer(RegexLexer):
                    prefix=r'(?<!\.)', suffix=r'\b'), Keyword),
             (r'(?<!\.)End\b', Keyword, 'end'),
             (r'(?<!\.)(Dim|Const)\b', Keyword, 'dim'),
-            (r'(?<!\.)(Function|Sub|Property)(\s+)',
+            # A name follows on the same line; ``Exit Sub`` and an anonymous
+            # ``Function(x)`` have none.
+            (r'(?<!\.)(Function|Sub|Property)([ \t]+)(?=[^\W\d])',
              bygroups(Keyword, Whitespace), 'funcname'),
+            (r'(?<!\.)(Function|Sub|Property)\b', Keyword),
             (r'(?<!\.)(Class|Structure|Enum)(\s+)',
              bygroups(Keyword, Whitespace), 'classname'),
             (r'(?<!\.)(Module|Namespace|Imports)(\s+)',
@@ -596,6 +599,7 @@ class VbNetLexer(RegexLexer):
         ],
         'funcname': [
             (uni_name, Name.Function, '#pop'),
+            default('#pop'),
         ],
         'classname': [
             (uni_name, Name.Class, '#pop'),
