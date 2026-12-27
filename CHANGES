@@ -19,9 +19,11 @@ Version 2.22.0
   #3236, reported by ksanjeev284, eGkritsis, kpatsakis, geostergiop, warsang,
   ZainabMehmut and WesR).
 
-  HtmlFormatter: With a ``cssclass`` or an argument, ``get_style_defs()``
-  scopes the rules for ``pre`` and for the line numbers like all the others.
-  A style sheet that was written by hand for these elements needs the scope
+  HtmlFormatter: With a ``classprefix``, the classes ``linenos``, ``normal``
+  and ``special`` of the line numbers have the prefix too, and with a
+  ``cssclass`` or an argument, ``get_style_defs()`` scopes the rules for
+  ``pre`` and for the line numbers like all the others.  A style sheet that
+  was written by hand for these elements needs the prefix and the scope
   (#2735, #3820).
 
 - **Significant optimization:**
@@ -127,6 +129,8 @@ Version 2.22.0
     (#2735, #3480)
   * HTML: Scope the style of ``pre`` and of the line numbers to the selector
     given to ``get_style_defs()``, or to the ``cssclass`` (#2735, #3820)
+  * HTML: Prepend the ``classprefix`` to the classes of the line numbers
+    (``linenos``, ``normal`` and ``special``) (#2735)
   * HTML: Write ``font-weight: normal`` and ``font-style: normal`` for a token
     that a style gives ``nobold`` or ``noitalic``, so that it is not bold or
     italic inside an element that is (#968, #3507)

@@ -193,8 +193,12 @@ class HtmlFormatter(Formatter):
         Since the token types use relatively short class names, they may clash
         with some of your own class names. In this case you can use the
         `classprefix` option to give a string to prepend to all Pygments-generated
-        CSS class names for token types.
+        CSS class names for token types and for the line numbers (``linenos``,
+        ``normal`` and ``special``).
         Note that this option also affects the output of `get_style_defs()`.
+
+        .. versionchanged:: 2.22
+           The classes of the line numbers have the prefix.
 
     `cssclass`
         CSS class for the wrapping ``<div>`` tag (default: ``'highlight'``).
@@ -584,12 +588,17 @@ class HtmlFormatter(Formatter):
 
     def get_linenos_style_defs(self, arg=None):
         selector = self._get_css_selector(arg)
+        linenos = self.classprefix + 'linenos'
+        normal = self.classprefix + 'normal'
+        special = self.classprefix + 'special'
         lines = [
             f'{selector("pre")} {{ {self._pre_style} }}',
-            f'{selector("td.linenos .normal")} {{ {self._linenos_style} }}',
-            f'{selector("span.linenos")} {{ {self._linenos_style} }}',
-            f'{selector("td.linenos .special")} {{ {self._linenos_special_style} }}',
-            f'{selector("span.linenos.special")} {{ {self._linenos_special_style} }}',
+            f'{selector(f"td.{linenos} .{normal}")} {{ {self._linenos_style} }}',
+            f'{selector(f"span.{linenos}")} {{ {self._linenos_style} }}',
+            f'{selector(f"td.{linenos} .{special}")} '
+            f'{{ {self._linenos_special_style} }}',
+            f'{selector(f"span.{linenos}.{special}")} '
+            f'{{ {self._linenos_special_style} }}',
         ]
 
         return lines
@@ -720,9 +729,9 @@ class HtmlFormatter(Formatter):
                     style = linenos_attr
             else:
                 if special_line:
-                    style = ' class="special"'
+                    style = f' class="{self.classprefix}special"'
                 else:
-                    style = ' class="normal"'
+                    style = f' class="{self.classprefix}normal"'
 
             if style:
                 line = f'<span{style}>{line}</span>'
@@ -744,7 +753,8 @@ class HtmlFormatter(Formatter):
         # content in the other cell also is wrapped in a div, some browsers in
         # some configurations seem to mess up the formatting...
         yield 0, (f'<table class="{self.cssclass}table">' + filename_tr +
-            '<tr><td class="linenos"><div class="linenodiv"><pre><span></span>' +
+            f'<tr><td class="{self.classprefix}linenos">'
+            '<div class="linenodiv"><pre><span></span>' +
             ls + '</pre></div></td><td class="code">')
         yield 0, '<div>'
         yield 0, dummyoutfile.getvalue()
@@ -780,9 +790,10 @@ class HtmlFormatter(Formatter):
                     style = linenos_attr
             else:
                 if special_line:
-                    style = ' class="linenos special"'
+                    style = (f' class="{self.classprefix}linenos '
+                             f'{self.classprefix}special"')
                 else:
-                    style = ' class="linenos"'
+                    style = f' class="{self.classprefix}linenos"'
 
             if style:
                 linenos = f'<span{style}>{line}</span>'

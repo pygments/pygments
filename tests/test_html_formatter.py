@@ -15,6 +15,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from pygments import highlight
 from pygments.formatters import HtmlFormatter, NullFormatter, html as html_formatter
 from pygments.lexers import PythonLexer
 from pygments.style import Style
@@ -294,7 +295,7 @@ def test_get_background_style_defs_uses_multiple_css_prefixes():
 
 
 def test_get_style_defs_scopes_pre_and_line_numbers():
-    formatter = HtmlFormatter(cssclass='code', classprefix='tok_')
+    formatter = HtmlFormatter(cssclass='code')
     styles = formatter.get_style_defs().splitlines()
     assert styles[0] == '.code pre { line-height: 125%; }'
     assert styles[1].startswith('.code td.linenos .normal {')
@@ -305,6 +306,26 @@ def test_get_style_defs_scopes_pre_and_line_numbers():
     styles = formatter.get_style_defs(['.one', '.two']).splitlines()
     assert styles[0] == '.one pre, .two pre { line-height: 125%; }'
     assert styles[2].startswith('.one span.linenos, .two span.linenos {')
+
+
+def test_classprefix_for_line_numbers():
+    code = 'a = 1\nb = 2\nc = 3\n'
+    table = highlight(code, PythonLexer(), HtmlFormatter(
+        linenos='table', linenospecial=2, classprefix='tok_'))
+    assert '<td class="tok_linenos">' in table
+    assert '<span class="tok_normal">' in table
+    assert '<span class="tok_special">' in table
+
+    inline = highlight(code, PythonLexer(), HtmlFormatter(
+        linenos='inline', linenospecial=2, classprefix='tok_'))
+    assert '<span class="tok_linenos">' in inline
+    assert '<span class="tok_linenos tok_special">' in inline
+
+    styles = HtmlFormatter(classprefix='tok_').get_style_defs('.code')
+    assert '.code td.tok_linenos .tok_normal {' in styles
+    assert '.code span.tok_linenos {' in styles
+    assert '.code td.tok_linenos .tok_special {' in styles
+    assert '.code span.tok_linenos.tok_special {' in styles
 
 
 def test_get_style_defs_scopes_background_to_cssclass():
