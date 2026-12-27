@@ -476,6 +476,8 @@ Version 2.22.0
     Unicode escapes with more than one ``u`` (``'\uuuu0041'``) (#3713)
   * Java: Lex ``module`` as a name unless it starts an actual module
     declaration (#3625)
+  * Java: Allow whitespace after the opening delimiter of a text block
+    (#1858, #3248)
   * Java: Recognize the ``when`` keyword of a guard in a ``switch``, such as
     ``case String s when s.isEmpty() ->`` (#3347)
   * JavaScript, TypeScript, JSX: Highlight escape sequences in strings and
