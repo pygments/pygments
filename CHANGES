@@ -429,6 +429,9 @@ Version 2.22.0
   * Haskell: Recognize character literals with longer escapes, such as
     ``'\DEL'``, ``'\^A'`` and ``'\x1F'`` (#3742)
   * Haskell: Support the ``\^\`` escape in strings (#3763)
+  * Haskell: Recognize a variable that is alone in a text, or starts an
+    arithmetic expression such as ``n*2``, as a name and not as a function
+    (#1164, #3818)
   * HLSL: Guess the lexer for a compute shader, which has a
     ``[numthreads(...)]`` entry point with system-value semantics (#2881,
     #3532)
