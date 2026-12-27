@@ -390,6 +390,7 @@ class VhdlLexer(RegexLexer):
     flags = re.MULTILINE | re.IGNORECASE
 
     _digits = r'\d+(?:_\d+)*'
+    _based_digits = r'[0-9a-f]+(?:_[0-9a-f]+)*'
 
     tokens = {
         'root': [
@@ -471,7 +472,8 @@ class VhdlLexer(RegexLexer):
              Keyword),
         ],
         'numbers': [
-            (r'\d{1,2}#[0-9a-f_]+#?', Number.Integer),
+            (rf'{_digits}#{_based_digits}\.{_based_digits}#(?:e[+-]?{_digits})?', Number.Float),
+            (rf'{_digits}#{_based_digits}(?:#(?:e\+?{_digits})?)?', Number.Integer),
             (rf'{_digits}\.{_digits}(?:e[+-]?{_digits})?', Number.Float),
             (rf'{_digits}(?:e\+?{_digits})?', Number.Integer),
             (r'X"[0-9a-f_]+"', Number.Hex),

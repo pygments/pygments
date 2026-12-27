@@ -341,7 +341,7 @@ class PhixLexer(RegexLexer):
             (r'(?://|--|#!).*$', Comment.Single),
 #Alt:
 #           (r'//.*$|--.*$|#!.*$', Comment.Single),
-            (r'"([^"\\]|\\.)*"', String.Other),
+            (r'(?<!\\)"([^"\\]|\\.)*"', String.Other),
             (r'\'[^\']*\'', String.Other),
             (r'`[^`]*`', String.Other),
 

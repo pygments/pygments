@@ -46,7 +46,7 @@ class MaximaLexer(RegexLexer):
     tokens = {
         'root': [
             (r'/\*', Comment.Multiline, 'comment'),
-            (r'"(?:[^"\\]|\\.)*"', String),
+            (r'(?<!\\)"(?:[^"\\]|\\.)*"', String),
             (r'[()\[\]{}]', Punctuation),
             (r'[,;$]', Punctuation),
             (words (constants), Name.Constant),

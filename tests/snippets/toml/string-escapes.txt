@@ -63,9 +63,8 @@ Escapes like \this have no effect on me. Neither does this: \
 '\\u0055'     Literal.String.Escape
 'nicode escapes. Line continuations ' Literal.String.Double
 '\\'          Literal.String.Escape
-'\n'          Text.Whitespace
-
-'   work too.\n' Literal.String.Double
+'\n   '       Text.Whitespace
+'work too.\n' Literal.String.Double
 
 '"""'         Literal.String.Double
 '\n'          Text.Whitespace

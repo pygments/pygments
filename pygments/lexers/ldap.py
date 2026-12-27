@@ -81,11 +81,13 @@ class LdifLexer(RegexLexer):
             (r'[-a-zA-Z0-9]+', Error),
         ],
         'value': [
-            # the value starts and ends with a non-blank, so that the leading
-            # blanks cannot also be taken as part of the value
-            (r'(\s*)(\S(?:[^\n]*\S)?)(\n )',
+            # an empty value, unless it goes on in the next line
+            (r'[^\S\n]*\n(?! )', Whitespace, "#pop"),
+            # the value starts and ends with a non-blank, so that the blanks
+            # around it cannot also be taken as part of the value
+            (r'(\s*)(\S(?:[^\n]*\S)?)([^\S\n]*\n )',
              bygroups(Whitespace, String, Whitespace)),
-            (r'(\s*)(\S(?:[^\n]*\S)?)(\n)',
+            (r'(\s*)(\S(?:[^\n]*\S)?)([^\S\n]*\n)',
              bygroups(Whitespace, String, Whitespace), "#pop"),
             # blanks up to the end of the text: take all of them at once,
             # since the rules above scan the whole run each time they fail

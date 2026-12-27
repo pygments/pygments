@@ -33,7 +33,7 @@ class ModelicaLexer(RegexLexer):
 
     flags = re.DOTALL | re.MULTILINE
 
-    _name = r"(?:'(?:[^\\']|\\.)+'|[a-zA-Z_]\w*)"
+    _name = r"(?:(?<!\\)'(?:[^\\']|\\.)+'|[a-zA-Z_]\w*)"
 
     tokens = {
         'whitespace': [

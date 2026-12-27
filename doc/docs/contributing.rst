@@ -2,8 +2,7 @@
 Contributing to Pygments
 ========================
 
-Thanks for your interest in contributing! Please read the following
-guidelines.
+Thanks for your interest in contributing! Please read the following guidelines.
 
 
 Licensing
@@ -25,12 +24,16 @@ General contribution checklist
   If adding a lexer, please make sure you have
   read :ref:`lexer-pitfalls`.
 
-* Run the test suite with ``tox``, and ensure it passes.
-
-* Make sure to add a test for your new functionality, and where applicable,
-  write documentation.
-
 * Use the standard importing convention: ``from pygments.token import Punctuation``
+
+* Make sure to add a test for your new functionality (preferably as a
+  snippet or example file), and where applicable, write documentation.
+
+* Run the automatic file regeneration, the test suite and additional
+  checks with ``tox -m all``, and ensure it passes.
+
+* Do not open a GitHub issue and immediately a PR fixing the issue.
+
 
 Goals & non-goals of Pygments
 =============================
@@ -45,7 +48,6 @@ are supported, even if they're officially EOL. Supporting other
 end-of-life versions is a non-goal of Pygments.
 
 .. _Python Developer's Guide: https://devguide.python.org/versions/
-
 
 Validation
 ----------

@@ -1,0 +1,66 @@
+---input---
+constant gain : real := 16#F.FF#E+2;
+constant step : real := 2#1.01_1#e-3;
+constant mask : integer := 016#0ff#;
+constant size : integer := 2#1_0#E+3;
+
+---tokens---
+'constant'    Keyword
+' '           Text.Whitespace
+'gain'        Name
+' '           Text.Whitespace
+':'           Operator
+' '           Text.Whitespace
+'real'        Name
+' '           Text.Whitespace
+':'           Operator
+'='           Operator
+' '           Text.Whitespace
+'16#F.FF#E+2' Literal.Number.Float
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'constant'    Keyword
+' '           Text.Whitespace
+'step'        Name
+' '           Text.Whitespace
+':'           Operator
+' '           Text.Whitespace
+'real'        Name
+' '           Text.Whitespace
+':'           Operator
+'='           Operator
+' '           Text.Whitespace
+'2#1.01_1#e-3' Literal.Number.Float
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'constant'    Keyword
+' '           Text.Whitespace
+'mask'        Name
+' '           Text.Whitespace
+':'           Operator
+' '           Text.Whitespace
+'integer'     Keyword.Type
+' '           Text.Whitespace
+':'           Operator
+'='           Operator
+' '           Text.Whitespace
+'016#0ff#'    Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'constant'    Keyword
+' '           Text.Whitespace
+'size'        Name
+' '           Text.Whitespace
+':'           Operator
+' '           Text.Whitespace
+'integer'     Keyword.Type
+' '           Text.Whitespace
+':'           Operator
+'='           Operator
+' '           Text.Whitespace
+'2#1_0#E+3'   Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace

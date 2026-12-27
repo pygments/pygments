@@ -530,7 +530,7 @@ class FancyLexer(RegexLexer):
             (r's<(\\\\|\\[^\\]|[^>\\])*>\s*', String.Regex, 'balanced-regex'),
             (r's\[(\\\\|\\[^\\]|[^\]\\])*\]\s*', String.Regex, 'balanced-regex'),
             (r's\((\\\\|\\[^\\]|[^)\\])*\)\s*', String.Regex, 'balanced-regex'),
-            (r'm?/(\\\\|\\[^\\]|[^/\\\n])*/[gcimosx]*', String.Regex),
+            (r'(?<!\\)m?/(\\\\|\\[^\\]|[^/\\\n])*/[gcimosx]*', String.Regex),
             (r'm(?=[/!\\{<\[(@%$])', String.Regex, 'balanced-regex'),
 
             # Comments
@@ -540,7 +540,7 @@ class FancyLexer(RegexLexer):
             # Multi-line DoubleQuotedString
             (r'"""(\\\\|\\[^\\]|[^\\])*?"""', String),
             # DoubleQuotedString
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String),
             # keywords
             (r'(def)(\s+)([a-zA-Z](?:\w|[-+?!=*/^><%]){0,99}:)',
              bygroups(Keyword, Whitespace, Name.Function), 'fancy-signature'),

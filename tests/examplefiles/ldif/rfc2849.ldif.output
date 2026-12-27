@@ -327,7 +327,10 @@
 '\n '         Text.Whitespace
 '\n'          Text.Whitespace
 
-'version: 1'  Literal.String
+'version'     Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
 '\n'          Text.Whitespace
 
 'dn'          Keyword

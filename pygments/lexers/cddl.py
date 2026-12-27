@@ -148,7 +148,7 @@ class CddlLexer(RegexLexer):
              Number.Float),
             # Int
             (_re_int, Number.Integer),
-            (r'"(?:\\[\s\S]|[^"\\])*"', String.Double),
+            (r'(?<!\\)"(?:\\[\s\S]|[^"\\])*"', String.Double),
         ],
         "bstrb64url": [
             (r"'", String.Single, "#pop"),

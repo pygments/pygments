@@ -492,7 +492,7 @@ class ApacheConfLexer(RegexLexer):
              r'os|productonly|full|emerg|alert|crit|error|warn|'
              r'notice|info|debug|registry|script|inetd|standalone|'
              r'user|group)\b', Keyword),
-            (r'"([^"\\]*(?:\\([\s\S])[^"\\]*)*)"', String.Double),
+            (r'(?<!\\)"([^"\\]*(?:\\([\s\S])[^"\\]*)*)"', String.Double),
             (r'[^\s"\\]+', Text)
         ],
     }
@@ -694,7 +694,7 @@ class LighttpdConfLexer(RegexLexer):
             (r'=>|=~|\+=|==|=|\+', Operator),
             (r'\$[A-Z]+', Name.Builtin),
             (r'[(){}\[\],]', Punctuation),
-            (r'"([^"\\]*(?:\\.[^"\\]*)*)"', String.Double),
+            (r'(?<!\\)"([^"\\]*(?:\\.[^"\\]*)*)"', String.Double),
             (r'\s+', Whitespace),
         ],
 
@@ -1340,7 +1340,8 @@ class TOMLLexer(RegexLexer):
         ],
         'multiline-basic-string': [
             (r'"{3,5}', String.Double, '#pop'),
-            (r'(\\)(\n)', bygroups(String.Escape, Whitespace)),
+            # A line-ending backslash trims whitespace through the next indentation.
+            (r'(\\)([ \t]*\n[ \t\n]*)', bygroups(String.Escape, Whitespace)),
             include('escapes'),
             (r'[^"\\]+', String.Double),
             (r'"', String.Double),

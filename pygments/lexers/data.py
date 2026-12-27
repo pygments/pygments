@@ -239,6 +239,10 @@ class YamlLexer(ExtendedRegexLexer):
             include('block-nodes'),
             # flow collections and quoted scalars
             include('flow-nodes'),
+            # key that has an indicator character after the first character
+            (r'''((?=[^\s?:,\[\]{}#&*!|>'"%@`-]|[?:-]\S)'''
+             r'''(?:[^#:\n]|(?<!\s)#|:(?![ ]|$)){1,1024})(:)(?=[ ]|$)''',
+             bygroups(Name.Tag, set_indent(Punctuation, implicit=True))),
             # a plain scalar
             (r'(?=[^\s?:,\[\]{}#&*!|>\'"%@`-]|[?:-]\S)',
              something(Name.Variable),

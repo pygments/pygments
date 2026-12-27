@@ -1,0 +1,38 @@
+The operators \ and \\ can stand directly before a string.
+
+---input---
+val name = (xml \"person" \"name").text
+val ids = xml \\"@id"
+
+---tokens---
+'val'         Keyword.Declaration
+' '           Text.Whitespace
+'name'        Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'('           Punctuation
+'xml'         Name
+' '           Text.Whitespace
+'\\'          Operator
+'"person"'    Literal.String
+' '           Text.Whitespace
+'\\'          Operator
+'"name"'      Literal.String
+')'           Punctuation
+'.'           Punctuation
+'text'        Name
+'\n'          Text.Whitespace
+
+'val'         Keyword.Declaration
+' '           Text.Whitespace
+'ids'         Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'xml'         Name
+' '           Text.Whitespace
+'\\'          Operator
+'\\'          Operator
+'"@id"'       Literal.String
+'\n'          Text.Whitespace

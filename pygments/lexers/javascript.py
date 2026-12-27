@@ -137,8 +137,8 @@ class JavascriptLexer(RegexLexer):
             (JS_IDENT, Name.Other),
             # only if the string is closed, so that a stray quote (like an
             # apostrophe in JSX text) does not start one
-            (r'"(?=(?:[^"\\\n]|\\.)*")', String.Double, 'string-double'),
-            (r"'(?=(?:[^'\\\n]|\\.)*')", String.Single, 'string-single'),
+            (r'(?<!\\)"(?=(?:[^"\\\n]|\\.)*")', String.Double, 'string-double'),
+            (r"(?<!\\)'(?=(?:[^'\\\n]|\\.)*')", String.Single, 'string-single'),
             (r'`', String.Backtick, 'interp'),
             # private identifier
             (r'#' + JS_IDENT_LOOSE, Name),
@@ -299,7 +299,7 @@ class KalLexer(RegexLexer):
         ],
         'root': [
             include('commentsandwhitespace'),
-            (r'/(?! )(\\.|[^[/\\\n]|\[(\\.|[^\]\\\n])*])+/'
+            (r'(?<!\\)/(?! )(\\.|[^[/\\\n]|\[(\\.|[^\]\\\n])*])+/'
              r'([gimuysd]+\b|\B)', String.Regex),
             (r'\?|:|_(?=\n)|==?|!=|-(?!>)|[<>+*/-]=?',
              Operator),
@@ -980,7 +980,7 @@ class ObjectiveJLexer(RegexLexer):
             (r"[L@]?'(\\.|\\[0-7]{1,3}|\\x[a-fA-F0-9]{1,2}|[^\\\'\n])'",
              String.Char),
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
-            (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
+            (r"(?<!\\)'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
             (r'(\d+\.\d*|\.\d+|\d+)[eE][+-]?\d+[lL]?', Number.Float),
             (r'(\d+\.\d*|\.\d+|\d+[fF])[fF]?', Number.Float),
             (r'0x[0-9a-fA-F]+[Ll]?', Number.Hex),
@@ -1651,8 +1651,8 @@ class JuttleLexer(RegexLexer):
             (JS_IDENT, Name.Other),
             (r'[0-9][0-9]*\.[0-9]+([eE][0-9]+)?[fd]?', Number.Float),
             (r'[0-9]+', Number.Integer),
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
-            (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
+            (r"(?<!\\)'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
         ]
 
     }
