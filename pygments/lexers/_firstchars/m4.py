@@ -1,0 +1,15 @@
+DATA = {
+    '1ef4dca30f168b2f': "''",
+    '21f7e9036505eeed': '$$',
+    '2476fcb45f94fab7': None,
+    '27638d59530d4fea': None,
+    '3e27dc81337c12bc': '09\U0010ffff\U0010ffff',
+    '5c4660eb8da5be6a': 'dd',
+    '7e12624d8279394b': '\t\r\x1c \U0010ffff\U0010ffff',
+    '893656cb1290d49a': '``',
+    '9112c2702c553f41': '(),,',
+    'a7b7e5132d90c409': '__bfiilmppru',
+    'b27b7c07bf916646': None,
+    'b318774e99148f77': None,
+    'ffcdff88dc17e1c2': '##',
+}
