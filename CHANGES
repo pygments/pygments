@@ -584,6 +584,8 @@ Version 2.22.0
     variables, such as ``$using:name`` (#3572)
   * PowerShell: Highlight numbers, with type suffixes and multipliers, such as
     ``1.5``, ``0xFF``, ``0b101``, ``100l`` and ``10MB`` (#3760)
+  * Procfile: Recognize comments, ``${...}`` and any character in a command,
+    and digits, ``_`` and ``-`` in the name of a process (#3824)
   * Prolog: Lex the dot after an integer as the end of the clause and not as
     part of the number, and lex escaped quotes in quoted atoms, escapes in
     character codes such as ``0'\n``, backquoted strings and digit groups;
