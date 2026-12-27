@@ -41,7 +41,8 @@ Version 2.22.0
   change to the patterns of a lexer, run ``tox -e firstchars`` (#3262, #3240,
   implemented by jvoisin)
 
-- Add standard token types ``Name.Function.Call``, ``Name.Class.Ref`` and
+- **Style change:**
+  Add standard token types ``Name.Function.Call``, ``Name.Class.Ref`` and
   ``Name.Namespace.Ref`` for function calls and references to classes and
   namespaces (as opposed to the definition site).  The lexers now use them
   where appropriate, and add subdued styling for them in existing styles.
@@ -50,7 +51,7 @@ Version 2.22.0
   Patches for existing lexers that add the new subdued token types instead
   of plain `Name` are welcome.
 
-- New lexers:
+- **New lexers:**
 
   * Asciidoc (#3421)
   * Bicep (#2884)
@@ -72,7 +73,7 @@ Version 2.22.0
   * Umple (#1888)
   * Verse (#3422)
 
-- New/updated styles:
+- **New/updated styles:**
 
   * Emacs dark (#2922, by Štěpán Němec)
   * Everforest dark and light (#2797)
@@ -86,7 +87,7 @@ Version 2.22.0
     no-clown-fiesta, staroffice, stata-dark, xcode: Style ``Generic.Heading``
     and ``Generic.Subheading``, which were shown like plain text
 
-- Optimizations:
+- **More optimizations:**
 
   * Python: Lex about 25% faster by trying the rules for whitespace, numbers,
     operators and punctuation before those for string prefixes (#3614)
@@ -104,7 +105,7 @@ Version 2.22.0
     ``pygmentize``, by testing only the patterns that can match the end of the
     name, about 14 and not all of the 947 (#2787, #3501)
 
-- Updated formatters:
+- **Updated formatters:**
 
   * The Terminal, Terminal256, TerminalTrueColor and IRC formatters now escape
     the C0 and C1 control characters and ``DEL`` in token text using caret
@@ -160,7 +161,7 @@ Version 2.22.0
     numbers starting at 1 and without the text of the previous call
     (#3714, #3715, #3391, #3369, #3392, #3578)
 
-- Updated filters:
+- **Updated filters:**
 
   * whitespace: The new option ``trailing`` shows only the spaces and tabs at
     the end of a line, as in ``-F whitespace:spaces=True,trailing=True``
@@ -170,7 +171,7 @@ Version 2.22.0
     nothing (#3565)
   * gobble: Reject a negative ``n`` with an ``OptionError`` (#3840)
 
-- Styles: The new methods ``token_style()``, ``iter_styles()`` and
+- **Style API:** The new methods ``token_style()``, ``iter_styles()`` and
   ``global_colors()`` return the style of a token, of all tokens and the colors
   of the style as a whole as named tuples, with RGB colors as ``#rrggbb``. A
   color that is not RGB is ``None``, unless ``css_colors=True`` is passed,
@@ -178,36 +179,38 @@ Version 2.22.0
   the shortest form. ``style_for_token()``, ``list_styles()`` and iterating
   over a style object directly are deprecated.
 
-- ``get_lexer_for_mimetype`` now ignores the case of the requested MIME type,
-  so that for example the body of an HTTP response with
-  ``Content-Type: Application/JSON`` is highlighted (#3555)
+- **Python API changes:**
 
-- ``get_lexer_for_filename`` and ``find_lexer_class_for_filename`` now take the
-  ``priority`` of the lexers into account when the code is given and the
-  ``analyse_text()`` of the lexers rate it the same, as
-  ``guess_lexer_for_filename`` does. The result for such a file is a lexer of a
-  higher priority and not the one that is last in the alphabet: ``*.sql`` is
-  SQL and not Transact-SQL, ``*.h`` is C and not Objective-C, ``*.hh`` is C++,
-  and ``*.asm`` is NASM and not TASM (#2405, #3621)
+  * ``get_lexer_for_mimetype`` now ignores the case of the requested MIME type,
+    so that for example the body of an HTTP response with
+    ``Content-Type: Application/JSON`` is highlighted (#3555)
 
-- A UTF-8 byte order mark at the start of byte string input is now removed
-  with the default ``encoding='guess'``, instead of being lexed as an error
-  token, and ``guess_lexer`` ignores it, so that it does not hide a shebang
-  line or XML declaration (#3429)
+  * ``get_lexer_for_filename`` and ``find_lexer_class_for_filename`` now take the
+    ``priority`` of the lexers into account when the code is given and the
+    ``analyse_text()`` of the lexers rate it the same, as
+    ``guess_lexer_for_filename`` does. The result for such a file is a lexer of a
+    higher priority and not the one that is last in the alphabet: ``*.sql`` is
+    SQL and not Transact-SQL, ``*.h`` is C and not Objective-C, ``*.hh`` is C++,
+    and ``*.asm`` is NASM and not TASM (#2405, #3621)
 
-- Use a module-level ``__getattr__`` for the lazy lexer and formatter modules,
-  so that static type checkers understand them (#2962, #3260, reported by
-  adamchainz)
+  * A UTF-8 byte order mark at the start of byte string input is now removed
+    with the default ``encoding='guess'``, instead of being lexed as an error
+    token, and ``guess_lexer`` ignores it, so that it does not hide a shebang
+    line or XML declaration (#3429)
 
-- Fixed and updated lexers:
+  * Use a module-level ``__getattr__`` for the lazy lexer and formatter modules,
+    so that static type checkers understand them (#2962, #3260, reported by
+    adamchainz)
+
+- **Fixed and updated lexers:**
 
   * ABAP: Fix lexing field symbols (#3587)
   * ABAP: Highlight the keywords ``FINAL`` and ``NO-GAPS?`` (#2604, #3389)
   * ABAP: Recognize escaped delimiters in string templates, such as ``|A\|B|``
     and ``|\{x\}|`` (#3546)
-  * Ada: Recognize the exponents of numbers, such as ``1E6`` and
-    ``2#1010#E3``, the characters ``'a'`` as character literals, and lex the
-    ranges as in ``1..10`` as two integers (#3770)
+  * Ada: Recognize the exponents of numbers, such as ``1E6``, the characters
+    ``'a'`` as character literals, and lex the ranges as in ``1..10`` as two
+    integers (#3770)
   * Ada: Recognize Ada 2022 (``parallel``, ``@``, ``Big_Integer`` and the other
     new types), the aliases ``ada2012`` and ``ada2022``, the marks of aspects
     such as ``with Pre => X``, and the unit names of context clauses as
@@ -919,7 +922,7 @@ Version 2.22.0
     after its first character, such as ``/pets/{petId}:`` (#3816, #3825)
   * YARA: Support escaped quotes in strings, such as ``"a \"b\""`` (#2877)
 
-- Fixed superlinear regex blowup bugs and infinite loops:
+- **Fixed superlinear regex blowup bugs and infinite loops:**
 
   * AmbientTalk, Smalltalk and Terraform: Avoid quadratic lexing time on
     unterminated annotations, long message names and long runs of whitespace
@@ -1050,7 +1053,7 @@ Version 2.22.0
   * Mako, Markdown, scdoc: Fix quadratic running time on many blank lines
     (#3808)
 
-- Other fixed bugs:
+- **Other fixed bugs:**
 
   * ASN.1, Boa, Clean, ColdFusion, Haxe, Janet, Luau, PostgreSQL EXPLAIN, Teal
     and USD: Fix misspelled token types, such as ``Comment.Prepoc`` and
