@@ -820,6 +820,7 @@ Version 2.22.0
   * SPARQL: Recognize the property path operators ``?`` and ``|`` (#1903, #3340)
   * SQL: Recognize the MIME type ``application/sql`` (#3603)
   * SQL: Recognize floats such as ``1.5``, ``.5`` and ``1e-3`` (#3775)
+  * SQL: Recognize curly braces as punctuation (#1818)
   * SQLite console: Yield the offsets of the tokens of a command from the
     start of the text (#3649)
   * Stan: Highlight the names of user-defined functions, and lex a number
