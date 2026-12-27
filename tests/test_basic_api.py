@@ -650,3 +650,11 @@ class TestFilters:
         assert 'lemma' == tokens[0][1]
         assert 'A ' == tokens[3][1]
         assert '\U000027f9' == tokens[4][1]
+
+
+def test_gobble_filter_rejects_negative_n():
+    from pygments.filters import GobbleFilter
+    from pygments.util import OptionError
+
+    with pytest.raises(OptionError):
+        GobbleFilter(n=-1)
