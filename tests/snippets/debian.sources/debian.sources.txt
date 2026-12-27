@@ -36,8 +36,9 @@ Signed-By:
 
 'Signed-By'   Keyword
 ':'           Punctuation
-'\n '         Text.Whitespace
-'-----BEGIN PGP PUBLIC KEY BLOCK-----\n' Text
+'\n'          Text.Whitespace
+
+' -----BEGIN PGP PUBLIC KEY BLOCK-----\n' Text
 
 ' mDMEYCQjIxYJKwYBBAHaRw8BAQdAD/P5Nvvnvk66SxBBHDbhRml9ORg1WV5CvzKY\n' Text
 

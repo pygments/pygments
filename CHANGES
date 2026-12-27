@@ -332,6 +332,8 @@ Version 2.22.0
     ``export`` directives (#3739)
   * Debian Sourcelist: Lex the URI after an options block such as
     ``[trusted=yes]`` like other URIs (#2695, #3431)
+  * Debian Sources: Recognize comments, and the fields after a ``Signed-By``
+    with its value on the same line (#3842)
   * Delphi: Fix a ``EndOfText`` error when the text ends after the name of a
     function (#3794)
   * Delphi: Highlight compiler directives such as ``{$IFDEF DEBUG}`` and
