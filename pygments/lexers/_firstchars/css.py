@@ -102,7 +102,6 @@ DATA = {
     '87fe4ed2ba6e1e6f': '&&',
     '8c57f2716609f9e9': '@@',
     '8cda76ad62780074': '\n\n',
-    '8dff653e7e7368ba': '@@',
     '8f99ee5e46267d5b': '--ajlwzz',
     '919da3a2c7a85554': None,
     '94590b93ef299aed': None,
