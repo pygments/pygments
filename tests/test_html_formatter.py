@@ -293,6 +293,20 @@ def test_get_background_style_defs_uses_multiple_css_prefixes():
     assert lines[1].startswith(".foo , .bar {")
 
 
+def test_get_style_defs_scopes_pre_and_line_numbers():
+    formatter = HtmlFormatter(cssclass='code', classprefix='tok_')
+    styles = formatter.get_style_defs().splitlines()
+    assert styles[0] == '.code pre { line-height: 125%; }'
+    assert styles[1].startswith('.code td.linenos .normal {')
+    assert styles[2].startswith('.code span.linenos {')
+    assert styles[3].startswith('.code td.linenos .special {')
+    assert styles[4].startswith('.code span.linenos.special {')
+
+    styles = formatter.get_style_defs(['.one', '.two']).splitlines()
+    assert styles[0] == '.one pre, .two pre { line-height: 125%; }'
+    assert styles[2].startswith('.one span.linenos, .two span.linenos {')
+
+
 def test_get_style_defs_scopes_background_to_cssclass():
     formatter = HtmlFormatter(cssclass="foo")
 

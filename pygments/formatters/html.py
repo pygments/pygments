@@ -534,7 +534,7 @@ class HtmlFormatter(Formatter):
         """
         style_lines = []
 
-        style_lines.extend(self.get_linenos_style_defs())
+        style_lines.extend(self.get_linenos_style_defs(arg))
         style_lines.extend(self.get_background_style_defs(arg))
         style_lines.extend(self.get_token_style_defs(arg))
 
@@ -582,18 +582,23 @@ class HtmlFormatter(Formatter):
 
         return lines
 
-    def get_linenos_style_defs(self):
+    def get_linenos_style_defs(self, arg=None):
+        selector = self._get_css_selector(arg)
         lines = [
-            f'pre {{ {self._pre_style} }}',
-            f'td.linenos .normal {{ {self._linenos_style} }}',
-            f'span.linenos {{ {self._linenos_style} }}',
-            f'td.linenos .special {{ {self._linenos_special_style} }}',
-            f'span.linenos.special {{ {self._linenos_special_style} }}',
+            f'{selector("pre")} {{ {self._pre_style} }}',
+            f'{selector("td.linenos .normal")} {{ {self._linenos_style} }}',
+            f'{selector("span.linenos")} {{ {self._linenos_style} }}',
+            f'{selector("td.linenos .special")} {{ {self._linenos_special_style} }}',
+            f'{selector("span.linenos.special")} {{ {self._linenos_special_style} }}',
         ]
 
         return lines
 
     def get_css_prefix(self, arg):
+        selector = self._get_css_selector(arg)
+        return lambda cls: selector('.' + cls if cls else '')
+
+    def _get_css_selector(self, arg):
         if arg is None:
             arg = ('cssclass' in self.options and '.'+self.cssclass or '')
         if isinstance(arg, str):
@@ -601,15 +606,10 @@ class HtmlFormatter(Formatter):
         else:
             args = list(arg)
 
-        def prefix(cls):
-            if cls:
-                cls = '.' + cls
-            tmp = []
-            for arg in args:
-                tmp.append((arg and arg + ' ' or '') + cls)
-            return ', '.join(tmp)
+        def selector(target):
+            return ', '.join((arg + ' ' if arg else '') + target for arg in args)
 
-        return prefix
+        return selector
 
     @property
     def _pre_style(self):
