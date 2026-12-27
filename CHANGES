@@ -453,6 +453,8 @@ Version 2.22.0
     of a function, such as ``fun <T : Comparable<T>> maximum()`` (#1155, #3522)
   * Kotlin: Recognize ``!!`` and ``in`` in ``a!!in b`` as an operator and a
     keyword (#3808)
+  * Kotlin: Recognize any character in a name in backticks, such as
+    ``4xx is not retried`` and ``Builder$`` (#3822)
   * Kuin: Don't accept a colon before the exponent of a float literal
     (``1.5:e+3``)
   * Kusto: Lex ``$left`` and ``$right``, ``in~`` and ``!in~`` and more string

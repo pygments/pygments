@@ -1185,10 +1185,9 @@ class KotlinLexer(RegexLexer):
                '[' + uni.combine('Lu', 'Ll', 'Lt', 'Lm', 'Nl', 'Nd', 'Pc', 'Cf',
                                  'Mn', 'Mc') + ']*')
 
-    kt_space_name = ('@?[_' + uni.combine('Lu', 'Ll', 'Lt', 'Lm', 'Nl') + ']' +
-               '[' + uni.combine('Lu', 'Ll', 'Lt', 'Lm', 'Nl', 'Nd', 'Pc', 'Cf',
-                                 'Mn', 'Mc', 'Zs')
-                + r'\'~!%^&*()+=|\[\]:;,.<>/\?-]*')
+    # A backquoted name may hold any character but a backtick or a line break,
+    # such as the test name `4xx is not retried` or `returns "$value"`.
+    kt_space_name = r'[^`\r\n]+'
 
     kt_id = '(' + kt_name + '|`' + kt_space_name + '`)'
 
