@@ -668,6 +668,10 @@ class OrgLexer(RegexLexer):
     mimetypes = ["text/org"]
     version_added = '2.18'
 
+    # the types of links that Org recognizes without brackets; each of them
+    # starts with one of the letters ``hfmnid``, which the text rule relies on
+    _link_types = r'(?:https?|ftp|file|mailto|news|irc|doi|info)'
+
     def _inline(start, end):
         # the length is bounded, as a start without its end is not scanned
         # to the end of the paragraph from each of many starts
@@ -740,6 +744,12 @@ class OrgLexer(RegexLexer):
             (r'^[^\S\n]*CLOSED:\s+', Generic.Deleted, 'dateline'),
             (r'^[^\S\n]*(?:DEADLINE:|SCHEDULED:)\s+', Generic.Error, 'dateline'),
 
+            # Links without brackets, before the inline markup so that the
+            # ``/`` and ``_`` in a URL do not start any; the end of a sentence
+            # is not part of the link
+            (rf'(?<!\w){_link_types}:(?:[^\s<>\[\]()]*[^\s<>\[\]().,;:!?\'"])?',
+             Name.Attribute),
+
             # Bold
             (_inline(r'\*', r'\*+'), Generic.Strong),
             # Italic
@@ -773,8 +783,9 @@ class OrgLexer(RegexLexer):
             # Tables
             (r'^( *)(\|[ -].*?[ -]\|)$', bygroups(Whitespace, String)),
 
-            # Any other text
-            (r'[^#*+\-0-9:\\/=~_<{\[|\n]+', Text),
+            # Any other text; it ends before a link without brackets
+            (rf'(?:[^#*+\-0-9:\\/=~_<{{\[|\nhfmnid]'
+             rf'|(?!(?<!\w){_link_types}:)[hfmnid])+', Text),
             (r'[#*+\-0-9:\\/=~_<{\[|\n]', Text),
         ],
         'dateline': [

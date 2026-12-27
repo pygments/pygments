@@ -542,6 +542,8 @@ Version 2.22.0
   * Org Mode: End a link at the first closing brackets, and not at those of a
     later link
   * Org Mode: Recognize radio targets such as ``<<<target>>>`` (#3808)
+  * Org Mode: Recognize links without brackets, such as
+    ``https://example.org/a_b`` (#2898)
   * PDDL: Support the keywords of axioms (``:axiom``, ``:vars``,
     ``:context``, ``:implies``) and of older versions of PDDL, such as
     ``:action-expansions`` and ``:ucpop``, and the requirement

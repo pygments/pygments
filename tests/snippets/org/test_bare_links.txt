@@ -1,0 +1,37 @@
+---input---
+See https://example.org/a_b/c_d. Mail mailto:me@example.org, or (ftp://host/f).
+A hand and a find: a/b/c is no link, but *bold https://y.org* is.
+Only https: or https://. [[https://x.org][named]]
+
+---tokens---
+'See '        Text
+'https://example.org/a_b/c_d' Name.Attribute
+'. Mail '     Text
+'mailto:me@example.org' Name.Attribute
+', or ('      Text
+'ftp://host/f' Name.Attribute
+').'          Text
+'\n'          Text
+
+'A hand and a find' Text
+':'           Text
+' a'          Text
+'/'           Text
+'b'           Text
+'/'           Text
+'c is no link, but ' Text
+'*bold https://y.org*' Generic.Strong
+' is.'        Text
+'\n'          Text
+
+'Only '       Text
+'https:'      Name.Attribute
+' or '        Text
+'https://'    Name.Attribute
+'. '          Text
+'[['          Punctuation
+'https://x.org' Name.Attribute
+']['          Punctuation
+'named'       Name.Tag
+']]'          Punctuation
+'\n'          Text
