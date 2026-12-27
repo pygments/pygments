@@ -208,7 +208,9 @@ def _luau_make_expression(should_pop, _s, _s_la):
             'true', 'false', 'nil'
         ), suffix=r'\b'), Keyword.Constant, '#pop'),
 
-        (r'\[(=*)\[[.\n]*?\]\1\]', String, '#pop'),
+        (r'(?s)\[(=*)\[.*?\]\1\]', String, '#pop'),
+        # a long string without its end goes to the end of the text
+        (r'(?s)\[=*\[.*', String, '#pop'),
 
         (r'(\.)([a-zA-Z_]\w*)(?=%s*[({"\'])', bygroups(Punctuation, Name.Function.Call), '#pop'),
         (r'(\.)([a-zA-Z_]\w*)', bygroups(Punctuation, Name.Variable), '#pop'),
@@ -288,11 +290,14 @@ class LuauLexer(RegexLexer):
             *_luau_make_expression_special(False),
             (r'\.\.\.', Punctuation),
 
+            (r'@[a-zA-Z_]\w*', Name.Decorator),
+
+            (rf'type\b(?={_s}+function\b)', Keyword.Reserved),
             (rf'type\b(?={_s}+[a-zA-Z_])', Keyword.Reserved, 'type_declaration'),
             (rf'export\b(?={_s}+[a-zA-Z_])', Keyword.Reserved),
 
             (r'(?:\.\.|//|[+\-*/%^<>=])=?', Operator, 'expression'),
-            (r'~=', Operator, 'expression'),
+            (r'~=|#', Operator, 'expression'),
 
             (words((
                 'and', 'or', 'not'
@@ -378,8 +383,8 @@ class LuauLexer(RegexLexer):
 
         'string_escape': [
             (r'\\z\s*', String.Escape),
-            (r'\\(?:[abfnrtvz\\"\'`\{\n])|[\r\n]{1,2}|x[\da-fA-F]{2}|\d{1,3}|'
-             r'u\{\}[\da-fA-F]*\}', String.Escape),
+            (r'\\(?:[abfnrtv\\"\'`\{\n]|\r\n?|x[\da-fA-F]{2}|\d{1,3}|'
+             r'u\{[\da-fA-F]+\})', String.Escape),
         ],
         'string_single': [
             include('string_escape'),
@@ -424,7 +429,7 @@ class LuauLexer(RegexLexer):
             (r"'", String.Single, 'string_single'),
             (r'"', String.Double, 'string_double'),
 
-            (r'[|&\.,\[\]:=]+', Punctuation),
+            (r'[|&\.,\[\]:=?]+', Punctuation),
             (r'->', Punctuation),
 
             (r'typeof\(', Name.Builtin, ('closing_parenthesis_base',
@@ -433,6 +438,9 @@ class LuauLexer(RegexLexer):
         ],
         'type_start': [
             include('ws'),
+
+            # a variadic type (...T) or a leading | or &
+            (r'\.\.\.|[|&]', Punctuation),
 
             (r'\(', Punctuation, ('#pop', 'closing_parenthesis_type')),
             (r'\{', Punctuation, ('#pop', 'closing_brace_type')),
@@ -448,7 +456,10 @@ class LuauLexer(RegexLexer):
         'type_end': [
             include('ws'),
 
-            (r'[|&\.]', Punctuation, 'type_start'),
+            # an optional type (T?) or a type pack (T...)
+            (r'\?|\.\.\.', Punctuation),
+            # but `..` concatenates the value before the type
+            (r'[|&]|\.(?!\.)', Punctuation, 'type_start'),
             (r'->', Punctuation, 'type_start'),
 
             (r'<', Punctuation, 'closing_gt_type'),

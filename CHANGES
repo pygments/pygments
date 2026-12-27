@@ -522,6 +522,9 @@ Version 2.22.0
   * Lua: Recognize a long string right after ``(``, ``{`` or ``,``, such as
     ``f([[text]])``, and a comparison such as ``a < 0 and b > -10`` (#3830,
     #3831)
+  * Luau: Recognize long strings, escapes such as ``\x41`` and ``\u{48}``, the
+    length operator ``#``, optional, pack and variadic types such as ``T?``,
+    ``type function`` and attributes such as ``@native`` (#3832, #3833)
   * Macaulay2: Update the functions, data types and other symbols to Macaulay2
     1.26.11 (#3503)
   * Magik: Lex a ``/`` after an operand as a division and not as the start

@@ -1,0 +1,35 @@
+---input---
+@native
+local function f() end
+type function g(t) return t end
+
+---tokens---
+'@native'     Name.Decorator
+'\n'          Text.Whitespace
+
+'local'       Keyword.Declaration
+' '           Text.Whitespace
+'function'    Keyword.Reserved
+' '           Text.Whitespace
+'f'           Name.Function
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'end'         Keyword.Reserved
+'\n'          Text.Whitespace
+
+'type'        Keyword.Reserved
+' '           Text.Whitespace
+'function'    Keyword.Reserved
+' '           Text.Whitespace
+'g'           Name.Function
+'('           Punctuation
+'t'           Name.Variable
+')'           Punctuation
+' '           Text.Whitespace
+'return'      Keyword.Reserved
+' '           Text.Whitespace
+'t'           Name.Variable
+' '           Text.Whitespace
+'end'         Keyword.Reserved
+'\n'          Text.Whitespace

@@ -1,0 +1,19 @@
+---input---
+t[#t + 1] = #s
+
+---tokens---
+'t'           Name.Variable
+'['           Punctuation
+'#'           Operator
+'t'           Name.Variable
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Float
+']'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'#'           Operator
+'s'           Name.Variable
+'\n'          Text.Whitespace
