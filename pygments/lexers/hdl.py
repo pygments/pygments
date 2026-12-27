@@ -399,6 +399,7 @@ class VhdlLexer(RegexLexer):
             (r'`[^\n]*', Comment.Preproc),
             (r'\s+', Whitespace),
             (r'(\\)(\n)', bygroups(String.Escape, Whitespace)),  # line continuation
+            (r'\\(?:[^\\\n]|\\\\)+\\', Name),  # extended identifier (VHDL-93)
             (r'--[^\n]*$', Comment.Single),
             (r'/(\\\n)?[*][\s\S]*?(?:[*](\\\n)?/|\Z)', Comment.Multiline),
             # the qualification mark of character'('A') is not the start of

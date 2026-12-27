@@ -902,6 +902,7 @@ Version 2.22.0
     separators, such as ``3.14159``, ``1.0E-3`` and ``10_000e+3`` (#3533)
   * VHDL: Recognize based literals with a fraction or an exponent, such as
     ``16#F.FF#E+2`` and ``2#1_0#E+3`` (#3828)
+  * VHDL: Recognize extended identifiers, such as ``\Buffer\`` (#1049, #3256)
   * VimL: Add the aliases ``vimscript`` and ``viml`` (#3193)
   * Vyper: Recognize the operators ``^`` and ``~`` (#3821)
   * WebAssembly: Recognize version 3 and the component model: all
