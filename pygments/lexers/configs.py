@@ -115,7 +115,9 @@ class DesktopLexer(RegexLexer):
             (r'^[ \t]*\n', Whitespace),
             (r'^(#.*)(\n)', bygroups(Comment.Single, Whitespace)),
             (r'(\[[^\[\]\n]+\])(\n)', bygroups(Keyword, Whitespace)),
-            (r'([-A-Za-z0-9]+)(\[[^\] \t=]+\])?([ \t]*)(=)([ \t]*)([^\n]*)([ \t\n]*\n)',
+            # the locale has no ``[``, so that a ``[`` without its ``]`` is not
+            # scanned to the end of the line from each of many ``[``
+            (r'([-A-Za-z0-9]+)(\[[^\[\] \t=]+\])?([ \t]*)(=)([ \t]*)([^\n]*)([ \t\n]*\n)',
              bygroups(Name.Attribute, Name.Namespace, Whitespace, Operator, Whitespace, String, Whitespace)),
             # A key that the rule above did not accept: take all of it at once,
             # since that rule scans the whole run each time it fails.
@@ -912,7 +914,11 @@ class TerraformLexer(ExtendedRegexLexer):
         ],
         'identifier': [
             (r'\b(var\.[0-9a-zA-Z-_\.\[\]]+)\b', bygroups(Name.Variable)),
-            (r'\b([0-9a-zA-Z-_\[\]]+\.[0-9a-zA-Z-_\.\[\]]+)\b',
+            # an index has no brackets in it, so that a ``[`` without its ``]``
+            # does not make the first part run to the end of the word from
+            # each of many starts
+            (r'\b([0-9a-zA-Z_-]+(?:\[[0-9a-zA-Z_.-]*\])*'
+             r'\.[0-9a-zA-Z-_\.\[\]]+)\b',
              bygroups(Name.Variable)),
         ],
         'punctuation': [

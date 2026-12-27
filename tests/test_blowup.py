@@ -45,6 +45,7 @@ PAYLOADS = {
     'colons': lambda n: 'a:' * (n // 2),
     'angle brackets': lambda n: '<a' * (n // 2),
     'square brackets': lambda n: 'a[]' * (n // 3),
+    'unclosed square brackets': lambda n: 'a[' * (n // 2),
     'letters and dollar signs': lambda n: 'a$' * (n // 2),
     'dollar signs': lambda n: '$' * n,
     'opening brackets': lambda n: '[' * n * 2,

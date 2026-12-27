@@ -859,9 +859,9 @@ Version 2.22.0
   * MoinWiki, Org Mode: Fix quadratic running time on many ``[``
   * Handlebars: Lex multiline comments better; a comment without an end runs
     to the end of the text and no longer takes quadratic time
-  * Angular2, Desktop file, Systemd, NewLisp, PEG, PowerShell, tiddler,
-    Transact-SQL: Fix quadratic running time on many ``[`` without a closing
-    ``]``
+  * Angular2, Desktop file, Systemd, NewLisp, PEG, PowerShell, Terraform,
+    tiddler, Transact-SQL: Fix quadratic running time on many ``[`` without a
+    closing ``]``
   * Lua, MoonScript: Fix quadratic running time on many ``[[`` without a
     closing ``]]``; the rest of the text after the last one is a string
   * C#: Fix quadratic running time on many ``$`` and TOML on a ``'`` without a
