@@ -195,10 +195,27 @@ class ShellSessionBaseLexer(Lexer):
 
     _bare_continuation = False
     _venv = re.compile(r'^(\([^)]*\))(\s*)')
+    # The start of a here-document in a command, with the group of the ``-``
+    # and one of the groups of the delimiter; None for a shell without them.
+    _heredoc_start = None
 
     def __init__(self, **options):
         super().__init__(**options)
         self.single_prompt = get_bool_opt(options, 'single_prompt', False)
+
+    def _open_heredoc(self, command):
+        """
+        Return the ``(strip_tabs, delimiter)`` of the here-document that the
+        end of *command* starts, or None.
+        """
+        if self._heredoc_start is None:
+            return None
+        start = None
+        for start in self._heredoc_start.finditer(command):
+            pass
+        if start is None:
+            return None
+        return bool(start.group(1)), start.group(start.lastindex)
 
     def get_tokens_unprocessed(self, text):
         innerlexer = self._innerLexerCls(**self.options)
@@ -208,6 +225,8 @@ class ShellSessionBaseLexer(Lexer):
         insertions = []
         prompt_found = False
         backslash_continuation = False
+        # the delimiter of the here-document that the body lines are of
+        heredoc = None
 
         for match in all_lines_re.finditer(text):
             line = match.group()
@@ -240,15 +259,30 @@ class ShellSessionBaseLexer(Lexer):
                                    [(0, Generic.Prompt, m.group(1))]))
                 curcode += m.group(2)
                 backslash_continuation = curcode.endswith('\\\n')
+                heredoc = self._open_heredoc(m.group(2))
+            elif heredoc and line.startswith(self._ps2):
+                # a line of the body of a here-document, up to its delimiter
+                insertions.append((len(curcode),
+                                   [(0, Generic.Prompt,
+                                     line[:len(self._ps2)])]))
+                body_line = line[len(self._ps2):]
+                curcode += body_line
+                body_line = body_line.rstrip('\n')
+                if heredoc[0]:
+                    body_line = body_line.lstrip('\t')
+                if body_line == heredoc[1]:
+                    heredoc = None
             elif backslash_continuation:
                 if line.startswith(self._ps2):
                     insertions.append((len(curcode),
                                        [(0, Generic.Prompt,
                                          line[:len(self._ps2)])]))
-                    curcode += line[len(self._ps2):]
+                    command = line[len(self._ps2):]
                 else:
-                    curcode += line
+                    command = line
+                curcode += command
                 backslash_continuation = curcode.endswith('\\\n')
+                heredoc = self._open_heredoc(command)
             elif self._bare_continuation and line.startswith(self._ps2):
                 insertions.append((len(curcode),
                                    [(0, Generic.Prompt,
@@ -262,6 +296,7 @@ class ShellSessionBaseLexer(Lexer):
                 yield match.start(), Generic.Output, line
                 insertions = []
                 curcode = ''
+                heredoc = None
         if insertions:
             for i, t, v in do_insertions(insertions,
                                          innerlexer.get_tokens_unprocessed(curcode)):
@@ -322,6 +357,10 @@ class BashSessionLexer(ShellSessionBaseLexer):
         (.*\n?)
     ''', re.VERBOSE)
     _ps2 = '> '
+    # ``<<EOF``, ``<<-EOF``, ``<< 'EOF'``, ``<<"EOF"`` and ``<<\EOF``, but not
+    # the here-string ``<<<``.
+    _heredoc_start = re.compile(
+        r'''(?<!<)<<(?!<)(-?)[ \t]*(?:'([^'\n]*)'|"([^"\n]*)"|\\?([\w.-]+))''')
 
 
 class BatchLexer(RegexLexer):

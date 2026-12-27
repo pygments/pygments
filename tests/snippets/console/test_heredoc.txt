@@ -1,0 +1,95 @@
+---input---
+$ cat <<EOF
+> line1
+> line2
+> EOF
+line1
+line2
+$ cat <<'END' > file
+> $HOME
+> END
+$ cat <<-EOF
+> 	indented
+> 	EOF
+indented
+$ python - <<EOF
+> print(1)
+> EOF
+1
+
+---tokens---
+'$ '          Generic.Prompt
+'cat'         Text
+' '           Text.Whitespace
+'<<'          Literal.String
+'EOF'         Literal.String.Delimiter
+'\n'          Literal.String
+
+'> '          Generic.Prompt
+'line1\n'     Literal.String
+
+'> '          Generic.Prompt
+'line2\n'     Literal.String
+
+'> '          Generic.Prompt
+'EOF'         Literal.String.Delimiter
+'\n'          Text.Whitespace
+
+'line1\n'     Generic.Output
+
+'line2\n'     Generic.Output
+
+'$ '          Generic.Prompt
+'cat'         Text
+' '           Text.Whitespace
+'<<'          Literal.String
+"'"           Literal.String
+'END'         Literal.String.Delimiter
+"'"           Literal.String
+' '           Text.Whitespace
+'>'           Text
+' '           Text.Whitespace
+'file'        Text
+'\n'          Literal.String
+
+'> '          Generic.Prompt
+'$HOME\n'     Literal.String
+
+'> '          Generic.Prompt
+'END'         Literal.String.Delimiter
+'\n'          Text.Whitespace
+
+'$ '          Generic.Prompt
+'cat'         Text
+' '           Text.Whitespace
+'<<-'         Literal.String
+'EOF'         Literal.String.Delimiter
+'\n'          Literal.String
+
+'> '          Generic.Prompt
+'\tindented\n' Literal.String
+
+'> '          Generic.Prompt
+'\t'          Literal.String
+'EOF'         Literal.String.Delimiter
+'\n'          Text.Whitespace
+
+'indented\n'  Generic.Output
+
+'$ '          Generic.Prompt
+'python'      Text
+' '           Text.Whitespace
+'-'           Text
+' '           Text.Whitespace
+'<<'          Literal.String
+'EOF'         Literal.String.Delimiter
+'\n'          Literal.String
+
+'> '          Generic.Prompt
+'print(1)\n'  Literal.String
+
+'> '          Generic.Prompt
+'EOF'         Literal.String.Delimiter
+'\n'          Text.Whitespace
+
+'1\n'         Generic.Output

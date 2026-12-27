@@ -241,6 +241,8 @@ Version 2.22.0
     (#3591, #3606)
   * Bash Session: Recognize BusyBox path prompts (``/var/log # ls``) and
     prompts that follow a ``[...]`` prefix without a space (#3194)
+  * Bash Session: Recognize here-documents in a command, with the lines of the
+    body after ``>`` prompts, up to the delimiter (#2498, #2500)
   * Bash Session, MSDOS Session, PowerShell Session, Tcsh Session: Include the
     space after a virtualenv name in the prompt token (#2496, #2500)
   * Bash Session, MSDOS Session, PowerShell Session, Tcsh Session: Add the
