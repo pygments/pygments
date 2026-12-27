@@ -110,6 +110,8 @@ class HaskellLexer(RegexLexer):
         'import': [
             # Import statements
             (r'\s+', Whitespace),
+            # a pragma such as {-# SOURCE #-} before the module name
+            (r'\{-', Comment.Multiline, 'comment'),
             (r'"', String, 'string'),
             # after "funclist" state
             (r'\)', Punctuation, '#pop'),
