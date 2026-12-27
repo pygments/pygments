@@ -574,6 +574,8 @@ Version 2.22.0
     starts with markup, such as ``[`name`]: https://example.com`` (#3808)
   * Markdown: Recognize HTML comments, which can span lines and end a heading
     line (#2273, #2316)
+  * Markdown: Recognize mentions with a tag, such as ``@dependabot[bot]``
+    (#3252, #3255)
   * Mathematica: Recognize numbers with a base, a precision or an exponent,
     such as ``16^^FF``, ``1.5`20`` and ``1.5*^3``, strings with escaped quotes
     or on more than one line, and nested comments (#3784)

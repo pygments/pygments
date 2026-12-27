@@ -647,7 +647,9 @@ class MarkdownLexer(RegexLexer):
             # strikethrough
             (r'([^~]?)(~~[^~ \n][^~\n]*~~)', bygroups(Text, Generic.Deleted)),
             # mentions and topics (twitter and github stuff)
-            (r'[@#][\w/:-]+', Name.Entity),
+            # The name of a GitHub app or bot account has a tag, such as
+            # `@dependabot[bot]`, unless it starts a link.
+            (r'@[\w/:-]+(?:\[[\w-]+\](?![(\[]))?|#[\w/:-]+', Name.Entity),
             # (image?) links eg: ![Image of Yaktocat](https://octodex.github.com/images/yaktocat.png)
             (r'(!?\[)([^]]+)(\])(\()([^)]+)(\))',
              bygroups(Text, Name.Tag, Text, Text, Name.Attribute, Text)),
