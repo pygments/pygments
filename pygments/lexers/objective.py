@@ -452,8 +452,8 @@ class SwiftLexer(RegexLexer):
                 'withVaList'), suffix=r'\b'),
              Name.Builtin.Pseudo),
 
-            # Implicit Block Variables
-            (r'\$\d+', Name.Variable),
+            # Implicit block variables and projected values of property wrappers
+            (r'\$\w+', Name.Variable),
 
             # Binary Literal
             (r'0b[01_]+', Number.Bin),
@@ -511,7 +511,7 @@ class SwiftLexer(RegexLexer):
             (r'(class)(\s+)(func)(\s+)(' + _ident_simple + r')',
              bygroups(Keyword.Declaration, Whitespace, Keyword.Declaration,
                       Whitespace, Name.Function)),
-            (r'(class)(\s+)(var)(\s+)(' + _ident_simple + r')',
+            (r'(class)(\s+)(var)(\s+)(\$?' + _ident_simple + r')',
              bygroups(Keyword.Declaration, Whitespace, Keyword.Declaration,
                       Whitespace, Name.Variable)),
             (r'(extension)(\s+)(' + _ident_simple + r')',
@@ -520,7 +520,7 @@ class SwiftLexer(RegexLexer):
              bygroups(Keyword.Declaration, Whitespace, Name.Class)),
             (r'(func)(\s+)(' + _ident_simple + r')',
              bygroups(Keyword.Declaration, Whitespace, Name.Function)),
-            (r'(var|let)(\s+)(' + _ident_simple + r')',
+            (r'(var|let)(\s+)(\$?' + _ident_simple + r')',
              bygroups(Keyword.Declaration, Whitespace, Name.Variable)),
             (words((
                 'actor', 'associatedtype', 'class', 'deinit', 'enum', 'extension', 'func', 'import',
