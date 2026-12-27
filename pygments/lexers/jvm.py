@@ -53,6 +53,10 @@ class JavaLexer(RegexLexer):
             (r'(assert|break|case|catch|continue|default|do|else|finally|for|'
              r'if|goto|instanceof|new|return|switch|this|throw|try|while)\b',
              Keyword),
+            # A declarator distinguishes a qualified type from member access.
+            (r'(?<!\.)([a-z_$][\w$]*(?:\.[a-z_$][\w$]*){0,31})(\.)'
+             r'([A-Z][\w$]*)(?=(?:\[\])*\s+(?:[^\W\d]|\$)[\w$]*\s*[,;=)])',
+             bygroups(Name.Namespace.Ref, Punctuation, Name.Class.Ref)),
             # method names
             (r'((?:(?:[^\W\d]|\$)[\w.\[\]$<>?]{0,128}\s+){1,32}?)'  # return arguments
              r'((?:[^\W\d]|\$)[\w$]*)'                  # method name
