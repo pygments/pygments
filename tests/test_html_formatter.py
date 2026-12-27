@@ -328,6 +328,14 @@ def test_classprefix_for_line_numbers():
     assert '.code span.tok_linenos.tok_special {' in styles
 
 
+def test_classprefix_for_highlighted_lines():
+    code = 'a = 1\nb = 2\nc = 3\n'
+    formatter = HtmlFormatter(hl_lines=[2], classprefix='tok_')
+    assert '<span class="tok_hll"><span class="tok_n">b</span>' in highlight(
+        code, PythonLexer(), formatter)
+    assert '.code .tok_hll {' in formatter.get_style_defs('.code')
+
+
 def test_get_style_defs_scopes_background_to_cssclass():
     formatter = HtmlFormatter(cssclass="foo")
 

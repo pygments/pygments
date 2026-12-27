@@ -193,12 +193,13 @@ class HtmlFormatter(Formatter):
         Since the token types use relatively short class names, they may clash
         with some of your own class names. In this case you can use the
         `classprefix` option to give a string to prepend to all Pygments-generated
-        CSS class names for token types and for the line numbers (``linenos``,
-        ``normal`` and ``special``).
+        CSS class names for token types, for the line numbers (``linenos``,
+        ``normal`` and ``special``) and for the highlighted lines (``hll``).
         Note that this option also affects the output of `get_style_defs()`.
 
         .. versionchanged:: 2.22
-           The classes of the line numbers have the prefix.
+           The classes of the line numbers and of the highlighted lines have
+           the prefix.
 
     `cssclass`
         CSS class for the wrapping ``<div>`` tag (default: ``'highlight'``).
@@ -581,7 +582,9 @@ class HtmlFormatter(Formatter):
             )
         if hl_color is not None:
             lines.insert(
-                0, '{} {{ background-color: {} }}'.format(prefix('hll'), hl_color)
+                0, '{} {{ background-color: {} }}'.format(
+                    prefix(self.classprefix + 'hll'), hl_color
+                )
             )
 
         return lines
@@ -996,7 +999,7 @@ class HtmlFormatter(Formatter):
                         style = f' style="background-color: {color}"'
                     yield 1, f'<span{style}>{value}</span>'
                 else:
-                    yield 1, f'<span class="hll">{value}</span>'
+                    yield 1, f'<span class="{self.classprefix}hll">{value}</span>'
             else:
                 yield 1, value
 
