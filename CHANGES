@@ -148,6 +148,8 @@ Version 2.22.0
     quote in a style color cannot end the attribute (#3548)
   * HTML: Hide the empty anchors of ``lineanchors`` from assistive technology
     with ``aria-hidden`` (#2848)
+  * HTML: Size the column of the line numbers by the largest number that
+    ``linenostep`` prints (#2341, #3253)
   * RTF: Look up the style of each token type only once
   * SVG: Write adjacent tokens with the same style as one ``<tspan>``, for
     smaller output
