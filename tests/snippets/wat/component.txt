@@ -1,0 +1,56 @@
+---input---
+(component (core module $m)
+  (func (export "run") (result string)
+    (canon lift (core func $m "run") string-encoding=utf8)))
+
+---tokens---
+'('           Punctuation
+'component'   Keyword
+' '           Text
+'('           Punctuation
+'core'        Keyword
+' '           Text
+'module'      Keyword
+' '           Text
+'$m'          Name.Variable
+')'           Punctuation
+'\n  '        Text
+'('           Punctuation
+'func'        Keyword
+' '           Text
+'('           Punctuation
+'export'      Keyword
+' '           Text
+'"'           Literal.String.Double
+'run'         Literal.String.Double
+'"'           Literal.String.Double
+')'           Punctuation
+' '           Text
+'('           Punctuation
+'result'      Keyword
+' '           Text
+'string'      Keyword
+')'           Punctuation
+'\n    '      Text
+'('           Punctuation
+'canon'       Keyword
+' '           Text
+'lift'        Keyword
+' '           Text
+'('           Punctuation
+'core'        Keyword
+' '           Text
+'func'        Keyword
+' '           Text
+'$m'          Name.Variable
+' '           Text
+'"'           Literal.String.Double
+'run'         Literal.String.Double
+'"'           Literal.String.Double
+')'           Punctuation
+' '           Text
+'string-encoding=utf8' Keyword
+')'           Punctuation
+')'           Punctuation
+')'           Punctuation
+'\n'          Text

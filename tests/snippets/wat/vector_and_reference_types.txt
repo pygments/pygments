@@ -1,0 +1,121 @@
+---input---
+(func (param v128 externref (ref null $t)) (result i32)
+  (i8x16.shuffle 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+    (v128.const i32x4 1 2 3 4) (v128.load32_splat $mem offset=4 align=4))
+  (i32.atomic.rmw8.add_u offset=0x10)
+  (ref.cast (ref $t))
+  return_call_ref $t)
+
+---tokens---
+'('           Punctuation
+'func'        Keyword
+' '           Text
+'('           Punctuation
+'param'       Keyword
+' '           Text
+'v128'        Keyword.Type
+' '           Text
+'externref'   Keyword.Type
+' '           Text
+'('           Punctuation
+'ref'         Keyword
+' '           Text
+'null'        Keyword
+' '           Text
+'$t'          Name.Variable
+')'           Punctuation
+')'           Punctuation
+' '           Text
+'('           Punctuation
+'result'      Keyword
+' '           Text
+'i32'         Keyword.Type
+')'           Punctuation
+'\n  '        Text
+'('           Punctuation
+'i8x16.shuffle' Name.Builtin
+' '           Text
+'0'           Literal.Number.Integer
+' '           Text
+'1'           Literal.Number.Integer
+' '           Text
+'2'           Literal.Number.Integer
+' '           Text
+'3'           Literal.Number.Integer
+' '           Text
+'4'           Literal.Number.Integer
+' '           Text
+'5'           Literal.Number.Integer
+' '           Text
+'6'           Literal.Number.Integer
+' '           Text
+'7'           Literal.Number.Integer
+' '           Text
+'8'           Literal.Number.Integer
+' '           Text
+'9'           Literal.Number.Integer
+' '           Text
+'10'          Literal.Number.Integer
+' '           Text
+'11'          Literal.Number.Integer
+' '           Text
+'12'          Literal.Number.Integer
+' '           Text
+'13'          Literal.Number.Integer
+' '           Text
+'14'          Literal.Number.Integer
+' '           Text
+'15'          Literal.Number.Integer
+'\n    '      Text
+'('           Punctuation
+'v128.const'  Name.Builtin
+' '           Text
+'i32x4'       Keyword.Type
+' '           Text
+'1'           Literal.Number.Integer
+' '           Text
+'2'           Literal.Number.Integer
+' '           Text
+'3'           Literal.Number.Integer
+' '           Text
+'4'           Literal.Number.Integer
+')'           Punctuation
+' '           Text
+'('           Punctuation
+'v128.load32_splat' Name.Builtin
+' '           Text
+'$mem'        Name.Variable
+' '           Text
+'offset'      Keyword
+'='           Operator
+'4'           Literal.Number.Integer
+' '           Text
+'align'       Keyword
+'='           Operator
+'4'           Literal.Number.Integer
+')'           Punctuation
+')'           Punctuation
+'\n  '        Text
+'('           Punctuation
+'i32.atomic.rmw8.add_u' Name.Builtin
+' '           Text
+'offset'      Keyword
+'='           Operator
+'0x10'        Literal.Number.Hex
+')'           Punctuation
+'\n  '        Text
+'('           Punctuation
+'ref.cast'    Name.Builtin
+' '           Text
+'('           Punctuation
+'ref'         Keyword
+' '           Text
+'$t'          Name.Variable
+')'           Punctuation
+')'           Punctuation
+'\n  '        Text
+'return_call_ref' Name.Builtin
+' '           Text
+'$t'          Name.Variable
+')'           Punctuation
+'\n'          Text
