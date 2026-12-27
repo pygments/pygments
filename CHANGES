@@ -407,6 +407,7 @@ Version 2.22.0
     operator (#1149, #3412)
   * Java: Recognize floats with more than one digit before the exponent or
     the suffix, such as ``12e3`` and ``1_000F`` (#3450)
+  * Java: Recognize the ``L`` suffix of the literal ``0L`` (#3829)
   * Java: Lex octal escapes such as ``'\123'`` in character literals, and
     Unicode escapes with more than one ``u`` (``'\uuuu0041'``) (#3713)
   * Java: Lex ``module`` as a name unless it starts an actual module
