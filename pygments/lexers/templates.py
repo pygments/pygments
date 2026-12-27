@@ -1047,7 +1047,7 @@ class RhtmlLexer(DelegatingLexer):
 
     name = 'RHTML'
     aliases = ['rhtml', 'html+erb', 'html+ruby']
-    filenames = ['*.rhtml']
+    filenames = ['*.rhtml', '*.html.erb']
     version_added = ''
     alias_filenames = ['*.html', '*.htm', '*.xhtml']
     mimetypes = ['text/html+ruby']
@@ -1073,6 +1073,7 @@ class XmlErbLexer(DelegatingLexer):
 
     name = 'XML+Ruby'
     aliases = ['xml+ruby', 'xml+erb']
+    filenames = ['*.xml.erb']
     version_added = ''
     alias_filenames = ['*.xml']
     mimetypes = ['application/xml+ruby']
@@ -1095,6 +1096,7 @@ class CssErbLexer(DelegatingLexer):
 
     name = 'CSS+Ruby'
     aliases = ['css+ruby', 'css+erb']
+    filenames = ['*.css.erb']
     version_added = ''
     alias_filenames = ['*.css']
     mimetypes = ['text/css+ruby']
@@ -1115,6 +1117,7 @@ class JavascriptErbLexer(DelegatingLexer):
 
     name = 'JavaScript+Ruby'
     aliases = ['javascript+ruby', 'js+ruby', 'javascript+erb', 'js+erb']
+    filenames = ['*.js.erb']
     version_added = ''
     alias_filenames = ['*.js']
     mimetypes = ['application/x-javascript+ruby',

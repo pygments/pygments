@@ -342,6 +342,9 @@ Version 2.22.0
     strings with three quotes that have a quote inside, hexadecimal numbers,
     and floats such as ``1.5`` and ``1e-3`` (#3774)
   * E-mail: Lex a word in the value of a header as one token
+  * ERB templates (RHTML, XML+Ruby, CSS+Ruby, JavaScript+Ruby): Recognize the
+    file names ``*.html.erb``, ``*.xml.erb``, ``*.css.erb`` and ``*.js.erb``
+    (#1907)
   * Erlang: Lex sigils on strings (``~"text"``, ``~b[text]``, ``~S/text/``)
     and triple-quoted strings (#3722)
   * Erlang: Recognize quoted atoms with escaped quotes, such as ``'don\'t'``,
