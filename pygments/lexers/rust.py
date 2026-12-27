@@ -127,8 +127,7 @@ class RustLexer(RegexLexer):
             (r"""'(\\['"\\nrt]|\\x[0-7][0-9a-fA-F]|\\0"""
              r"""|\\u\{(?:[0-9a-fA-F]_*){1,6}\}|.)'""",
              String.Char),
-            (r"""b'(\\['"\\nrt]|\\x[0-9a-fA-F]{2}|\\0"""
-             r"""|\\u\{[0-9a-fA-F]{1,6}\}|.)'""",
+            (r"""b'(\\['"\\nrt]|\\x[0-9a-fA-F]{2}|\\0|.)'""",
              String.Char),
 
             # Binary literals
@@ -254,9 +253,8 @@ class RustLexer(RegexLexer):
             (r'\\', String),
         ],
         'bytestring': [
+            # a byte string has no Unicode escapes
             (r"""\\x[89a-fA-F][0-9a-fA-F]""", String.Escape),
-            # Preserve the existing permissive handling of Unicode escapes in bytes.
-            (r'\\u\{[0-9a-fA-F]{1,6}\}', String.Escape),
             include('string-content'),
         ],
         'cstring': [

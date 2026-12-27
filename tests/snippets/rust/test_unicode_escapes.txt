@@ -69,7 +69,8 @@ b"\u{41}" b"\u{4_1}" b"\xFF" cr"\u{4_1}"
 '\n'          Text.Whitespace
 
 'b"'          Literal.String
-'\\u{41}'     Literal.String.Escape
+'\\'          Literal.String
+'u{41}'       Literal.String
 '"'           Literal.String
 ' '           Text.Whitespace
 'b"'          Literal.String

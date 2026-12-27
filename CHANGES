@@ -677,6 +677,8 @@ Version 2.22.0
   * Rust: Support non-ASCII identifiers, lifetimes and labels (#3278)
   * Rust: Recognize underscores in Unicode escapes, such as ``'\u{1F_600}'``
     (#3827)
+  * Rust: Recognize Unicode escapes in strings, characters and C strings, and
+    not in byte strings and byte characters (#3827)
   * SAS: Highlight ``data``, ``run``, ``quit`` and ``proc`` at the start of the
     text and right after a ``;`` (#2680, #3439)
   * Sass: Lex a variable declaration whose name contains a hyphen, such as
