@@ -715,6 +715,8 @@ Version 2.22.0
     as ``0x1.8p3`` and ``0x1p-3`` (#3776)
   * R: Recognize hexadecimal floats without a digit before the point, such as
     ``0x.8p1`` (#3791)
+  * Raku: Move the lexer to ``pygments.lexers.raku``, and recognize
+    interpolation, regexes, operators, Pod and user-defined types (#3345)
   * RawTokenLexer: Reject token names that are not identifiers, since the
     formatters copy them unescaped into their output (HTML class attributes,
     the LaTeX ``\PY{...}`` argument) (#3590)
