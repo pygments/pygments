@@ -529,6 +529,8 @@ Version 2.22.0
     or on more than one line, and nested comments (#3784)
   * MATLAB: Recognize an indented ``function`` or ``properties`` after a blank
     line, and lex ``properties(obj)`` as a call (#3656)
+  * MATLAB: Recognize a name that is alone on its line as a name, and not as
+    a command whose arguments are on the next line (#1706, #1713)
   * MATLAB, Octave: Recognize hexadecimal and binary numbers such as ``0xFF``
     and ``0b101``, imaginary numbers such as ``2i`` and ``1.5j``, and in
     Octave, double-quoted strings with an escaped quote (#3772)
