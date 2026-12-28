@@ -238,7 +238,7 @@ class SMLLexer(RegexLexer):
         'vname': [
             include('whitespace'),
             (r'\'[\w\']*', Name.Decorator),
-            (r'\(', Punctuation, 'tyvarseq'),
+            (r'\((?=\s*\')', Punctuation, 'tyvarseq'),
 
             (rf'({alphanumid_re})(\s*)(=(?!{symbolicid_re}))',
              bygroups(Name.Variable, Text, Punctuation), '#pop'),
