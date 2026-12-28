@@ -1916,7 +1916,18 @@ class HandlebarsLexer(RegexLexer):
             (r'(>)(\s*)(\()', bygroups(Keyword, Text, Punctuation),
              'dynamic-partial'),
 
+            # block parameters {{#each items as |item index|}}
+            # https://handlebarsjs.com/guide/block-helpers.html#block-parameters
+            (r'(as)(\s+)(\|)', bygroups(Keyword, Text, Punctuation),
+             'block-params'),
+
             include('generic'),
+        ],
+        'block-params': [
+            (r'\s+', Text),
+            (r'[^\s|}]+', Name.Variable),
+            (r'\|', Punctuation, '#pop'),
+            default('#pop'),
         ],
         'dynamic-partial': [
             (r'\s+', Text),
