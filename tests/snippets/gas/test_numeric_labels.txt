@@ -1,0 +1,57 @@
+---input---
+1:	decl %ecx
+	jnz 1b
+2: jmp 3f
+	.long 2b - 1b
+3:	mov 0x1b, %eax
+	mov 1, %eax
+
+---tokens---
+'1:'          Name.Label
+'\t'          Text.Whitespace
+'decl'        Name.Builtin
+' '           Text.Whitespace
+'%ecx'        Name.Variable
+'\n'          Text.Whitespace
+
+'\t'          Text.Whitespace
+'jnz'         Name.Builtin
+' '           Text.Whitespace
+'1b'          Name.Label
+'\n'          Text.Whitespace
+
+'2:'          Name.Label
+' '           Text.Whitespace
+'jmp'         Name.Builtin
+' '           Text.Whitespace
+'3f'          Name.Label
+'\n'          Text.Whitespace
+
+'\t'          Text.Whitespace
+'.long'       Name.Attribute
+' '           Text.Whitespace
+'2b'          Name.Label
+' '           Text.Whitespace
+'-'           Punctuation
+' '           Text.Whitespace
+'1b'          Name.Label
+'\n'          Text.Whitespace
+
+'3:'          Name.Label
+'\t'          Text.Whitespace
+'mov'         Name.Builtin
+' '           Text.Whitespace
+'0x1b'        Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'%eax'        Name.Variable
+'\n'          Text.Whitespace
+
+'\t'          Text.Whitespace
+'mov'         Name.Builtin
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'%eax'        Name.Variable
+'\n'          Text.Whitespace
