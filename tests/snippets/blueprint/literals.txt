@@ -1,0 +1,54 @@
+---input---
+using Gtk 4.0;
+
+Label {
+  tooltip-text: _("Game name");
+  lower: -1.0;
+  value: 0.5;
+  flags: 0xff;
+}
+
+---tokens---
+'using'       Keyword
+' '           Text.Whitespace
+'Gtk'         Name.Namespace
+' '           Text.Whitespace
+'4.0'         Name.Namespace
+';'           Punctuation
+'\n\n'        Text.Whitespace
+
+'Label'       Name.Class.Ref
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'tooltip-text' Name.Property
+':'           Punctuation
+' '           Text.Whitespace
+'_'           Name.Builtin
+'('           Punctuation
+'"Game name"' Literal.String.Double
+')'           Punctuation
+';'           Punctuation
+'\n  '        Text.Whitespace
+'lower'       Name.Property
+':'           Punctuation
+' '           Text.Whitespace
+'-'           Operator
+'1.0'         Literal.Number.Float
+';'           Punctuation
+'\n  '        Text.Whitespace
+'value'       Name.Property
+':'           Punctuation
+' '           Text.Whitespace
+'0.5'         Literal.Number.Float
+';'           Punctuation
+'\n  '        Text.Whitespace
+'flags'       Name.Property
+':'           Punctuation
+' '           Text.Whitespace
+'0xff'        Literal.Number.Hex
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

@@ -64,9 +64,12 @@ class BlueprintLexer(RegexLexer):
             (r"\|", Operator),
             (r'".*?"', String.Double),
             (r"\'.*?\'", String.Single),
-            (r"0x[\d_]*", Number.Hex),
+            (r"0x[0-9a-f_]+", Number.Hex),
+            (r"[0-9_]+\.[0-9_]+|\.[0-9_]+", Number.Float),
             (r"[0-9_]+", Number.Integer),
             (r"\d[\d\.a-z_]*", Number),
+            # the sign of a negative number, as in "lower: -1.0;"
+            (r"-", Operator),
         ],
         "typeof": [
             include("whitespace"),
