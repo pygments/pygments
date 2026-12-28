@@ -1,0 +1,107 @@
+---input---
+D $1,000.00
+Y2026
+apply account home
+end apply account
+!include other files/*.journal ; comment
+apply tag hastag
+end apply tag
+apply  account home
+end  apply	account
+end  aliases
+check x == 1
+--strict
+account assets
+  note some text
+
+python
+    def f(x):
+        return x
+
+    y = 1
+2026-01-24 after
+
+---tokens---
+'D'           Keyword
+' '           Text.Whitespace
+'$'           Keyword.Type
+'1,000.00'    Literal.Number
+'\n'          Text.Whitespace
+
+'Y'           Keyword
+'2026'        Literal.Date
+'\n'          Text.Whitespace
+
+'apply account' Keyword
+' '           Text.Whitespace
+'home'        Name.Variable
+'\n'          Text.Whitespace
+
+'end apply account' Keyword
+'\n'          Text.Whitespace
+
+'!'           Keyword
+'include'     Keyword
+' '           Text.Whitespace
+'other files/*.journal' Literal.String
+' '           Text.Whitespace
+'; comment'   Comment.Single
+'\n'          Text.Whitespace
+
+'apply tag'   Keyword
+' '           Text.Whitespace
+'hastag'      Literal.String
+'\n'          Text.Whitespace
+
+'end apply tag' Keyword
+'\n'          Text.Whitespace
+
+'apply  account' Keyword
+' '           Text.Whitespace
+'home'        Name.Variable
+'\n'          Text.Whitespace
+
+'end  apply\taccount' Keyword
+'\n'          Text.Whitespace
+
+'end  aliases' Keyword
+'\n'          Text.Whitespace
+
+'check'       Keyword
+' '           Text.Whitespace
+'x == 1'      Literal.String
+'\n'          Text.Whitespace
+
+'--'          Keyword
+'strict'      Literal.String
+'\n'          Text.Whitespace
+
+'account'     Keyword
+' '           Text.Whitespace
+'assets'      Name.Variable
+'\n  '        Text.Whitespace
+'note'        Keyword
+' '           Text.Whitespace
+'some text'   Literal.String
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'python'      Keyword
+'\n'          Text.Whitespace
+
+'    def f(x):' Text
+'\n'          Text.Whitespace
+
+'        return x' Text
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'    y = 1'   Text
+'\n'          Text.Whitespace
+
+'2026-01-24'  Literal.Date
+' '           Text.Whitespace
+'after'       Literal.String
+'\n'          Text.Whitespace

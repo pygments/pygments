@@ -1,0 +1,183 @@
+---input---
+2026-01-24
+    a  $1
+    a  $ 1
+    a  -$1
+    a  $-      1
+    a  EUR 1E3
+    a  INR 9,99,99,999.00
+    a  CHF 1'000'000.00
+    a  1 000 000.00
+    a  1 00 000.00 INR
+    a  3 "green apples"
+    a  $10+5-$2*3/4
+    a  10 A/B / 4
+    a  -(($92.00 + $15.00) * 2)
+    a  1 GBP @ (1 / 1.14 EUR) = 1 GBP
+    a  = $5
+
+---tokens---
+'2026-01-24'  Literal.Date
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'a'           Name.Variable
+'  '          Text.Whitespace
+'$'           Keyword.Type
+'1'           Literal.Number
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'a'           Name.Variable
+'  '          Text.Whitespace
+'$'           Keyword.Type
+' '           Text.Whitespace
+'1'           Literal.Number
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'a'           Name.Variable
+'  '          Text.Whitespace
+'-'           Operator
+'$'           Keyword.Type
+'1'           Literal.Number
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'a'           Name.Variable
+'  '          Text.Whitespace
+'$'           Keyword.Type
+'-'           Operator
+'      '      Text.Whitespace
+'1'           Literal.Number
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'a'           Name.Variable
+'  '          Text.Whitespace
+'EUR'         Keyword.Type
+' '           Text.Whitespace
+'1E3'         Literal.Number
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'a'           Name.Variable
+'  '          Text.Whitespace
+'INR'         Keyword.Type
+' '           Text.Whitespace
+'9,99,99,999.00' Literal.Number
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'a'           Name.Variable
+'  '          Text.Whitespace
+'CHF'         Keyword.Type
+' '           Text.Whitespace
+"1'000'000.00" Literal.Number
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'a'           Name.Variable
+'  '          Text.Whitespace
+'1 000 000.00' Literal.Number
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'a'           Name.Variable
+'  '          Text.Whitespace
+'1 00 000.00' Literal.Number
+' '           Text.Whitespace
+'INR'         Keyword.Type
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'a'           Name.Variable
+'  '          Text.Whitespace
+'3'           Literal.Number
+' '           Text.Whitespace
+'"green apples"' Keyword.Type
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'a'           Name.Variable
+'  '          Text.Whitespace
+'$'           Keyword.Type
+'10'          Literal.Number
+'+'           Operator
+'5'           Literal.Number
+'-'           Operator
+'$'           Keyword.Type
+'2'           Literal.Number
+'*'           Operator
+'3'           Literal.Number
+'/'           Operator
+'4'           Literal.Number
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'a'           Name.Variable
+'  '          Text.Whitespace
+'10'          Literal.Number
+' '           Text.Whitespace
+'A/B'         Keyword.Type
+' '           Text.Whitespace
+'/'           Operator
+' '           Text.Whitespace
+'4'           Literal.Number
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'a'           Name.Variable
+'  '          Text.Whitespace
+'-'           Operator
+'('           Punctuation
+'('           Punctuation
+'$'           Keyword.Type
+'92.00'       Literal.Number
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'$'           Keyword.Type
+'15.00'       Literal.Number
+')'           Punctuation
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'2'           Literal.Number
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'a'           Name.Variable
+'  '          Text.Whitespace
+'1'           Literal.Number
+' '           Text.Whitespace
+'GBP'         Keyword.Type
+' '           Text.Whitespace
+'@'           Operator
+' '           Text.Whitespace
+'('           Punctuation
+'1'           Literal.Number
+' '           Text.Whitespace
+'/'           Operator
+' '           Text.Whitespace
+'1.14'        Literal.Number
+' '           Text.Whitespace
+'EUR'         Keyword.Type
+')'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number
+' '           Text.Whitespace
+'GBP'         Keyword.Type
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'a'           Name.Variable
+'  '          Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$'           Keyword.Type
+'5'           Literal.Number
+'\n'          Text.Whitespace

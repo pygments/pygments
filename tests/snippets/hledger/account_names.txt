@@ -1,0 +1,53 @@
+---input---
+2026-01-24
+    assets:accounts receivable ; not a comment
+    assets:accounts receivable  ; comment
+    expenses:café #1 (old)  $1
+    stocks:{2026-01-15, "a", $50}  10 AAPL
+    (budget:food)  $-50
+    [budget:food]
+
+---tokens---
+'2026-01-24'  Literal.Date
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'assets:accounts receivable ; not a comment' Name.Variable
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'assets:accounts receivable' Name.Variable
+'  '          Text.Whitespace
+'; comment'   Comment.Single
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'expenses:café #1 (old)' Name.Variable
+'  '          Text.Whitespace
+'$'           Keyword.Type
+'1'           Literal.Number
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'stocks:{2026-01-15, "a", $50}' Name.Variable
+'  '          Text.Whitespace
+'10'          Literal.Number
+' '           Text.Whitespace
+'AAPL'        Keyword.Type
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'('           Punctuation
+'budget:food' Name.Variable
+')'           Punctuation
+'  '          Text.Whitespace
+'$'           Keyword.Type
+'-'           Operator
+'50'          Literal.Number
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'budget:food' Name.Variable
+']'           Punctuation
+'\n'          Text.Whitespace
