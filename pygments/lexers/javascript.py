@@ -513,14 +513,14 @@ class DartLexer(RegexLexer):
             (r'\b(library|source|part of|part)\b', Keyword),
             (r'[^\S\n]+', Whitespace),
             (r'(//.*?)(\n)', bygroups(Comment.Single, Whitespace)),
-            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
+            (r'/\*', Comment.Multiline, 'comment'),
             (r'\b(mixin)(\s+)(class)\b(\s+)',
              bygroups(Keyword.Declaration, Whitespace, Keyword.Declaration,
                       Whitespace), 'class'),
             (r'\b(extension)(\s+)(type)\b(\s+)(?:(const)\b(\s+))?',
              bygroups(Keyword.Declaration, Whitespace, Keyword.Declaration,
                       Whitespace, Keyword, Whitespace), 'class'),
-            (r'\b(class|extension|mixin)\b(\s+)',
+            (r'\b(class|enum|extension|mixin)\b(\s+)',
              bygroups(Keyword.Declaration, Whitespace), 'class'),
             # class modifiers (Dart 3), only before a class or mixin
             (r'\b(?:base|interface|sealed)\b(?=\s+(?:class|mixin)\b)',
@@ -552,6 +552,12 @@ class DartLexer(RegexLexer):
             (r'\n', Whitespace)
             # pseudo-keyword negate intentionally left out
         ],
+        'comment': [
+            (r'[^*/]+', Comment.Multiline),
+            (r'/\*', Comment.Multiline, '#push'),
+            (r'\*/', Comment.Multiline, '#pop'),
+            (r'[*/]', Comment.Multiline)
+        ],
         'class': [
             # unnamed extension: "extension on Type"
             (r'on(?=\s+[a-zA-Z_$])', Keyword.Declaration, '#pop'),
@@ -561,7 +567,7 @@ class DartLexer(RegexLexer):
             include('string_literal'),
             (r'\s+', Whitespace),
             (r'(//.*?)(\n)', bygroups(Comment.Single, Whitespace)),
-            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
+            (r'/\*', Comment.Multiline, 'comment'),
             (r'\b(as|deferred|if|show|hide)\b', Keyword),
             (r'[a-zA-Z_$]\w*', Name),
             (r'==', Operator),

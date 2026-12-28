@@ -1,0 +1,48 @@
+---input---
+/* outer /* inner */ still a comment */
+import /* a /* b */ c */ 'x.dart';
+/** doc **/
+var x = 1;
+
+---tokens---
+'/*'          Comment.Multiline
+' outer '     Comment.Multiline
+'/*'          Comment.Multiline
+' inner '     Comment.Multiline
+'*/'          Comment.Multiline
+' still a comment ' Comment.Multiline
+'*/'          Comment.Multiline
+'\n'          Text.Whitespace
+
+'import'      Keyword
+' '           Text.Whitespace
+'/*'          Comment.Multiline
+' a '         Comment.Multiline
+'/*'          Comment.Multiline
+' b '         Comment.Multiline
+'*/'          Comment.Multiline
+' c '         Comment.Multiline
+'*/'          Comment.Multiline
+' '           Text.Whitespace
+"'"           Literal.String.Single
+'x.dart'      Literal.String.Single
+"'"           Literal.String.Single
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'/*'          Comment.Multiline
+'*'           Comment.Multiline
+' doc '       Comment.Multiline
+'*'           Comment.Multiline
+'*/'          Comment.Multiline
+'\n'          Text.Whitespace
+
+'var'         Keyword.Declaration
+' '           Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number
+';'           Punctuation
+'\n'          Text.Whitespace

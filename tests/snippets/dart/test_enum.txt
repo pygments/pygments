@@ -1,0 +1,65 @@
+---input---
+enum Color { red, green }
+enum Planet with Orbit implements Body {
+  earth(mass: 5.97e24);
+  const Planet({required this.mass});
+}
+
+---tokens---
+'enum'        Keyword.Declaration
+' '           Text.Whitespace
+'Color'       Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'red'         Name
+','           Punctuation
+' '           Text.Whitespace
+'green'       Name
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'enum'        Keyword.Declaration
+' '           Text.Whitespace
+'Planet'      Name.Class
+' '           Text.Whitespace
+'with'        Keyword.Declaration
+' '           Text.Whitespace
+'Orbit'       Name
+' '           Text.Whitespace
+'implements'  Keyword.Declaration
+' '           Text.Whitespace
+'Body'        Name
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'earth'       Name
+'('           Punctuation
+'mass:'       Name.Label
+' '           Text.Whitespace
+'5.97e24'     Literal.Number
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'const'       Keyword
+' '           Text.Whitespace
+'Planet'      Name
+'('           Punctuation
+'{'           Punctuation
+'required'    Keyword.Declaration
+' '           Text.Whitespace
+'this'        Keyword
+'.'           Punctuation
+'mass'        Name
+'}'           Punctuation
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

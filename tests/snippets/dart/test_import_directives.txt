@@ -73,7 +73,9 @@ final ready = big.ready;
 'a.dart'      Literal.String.Single
 "'"           Literal.String.Single
 ' '           Text.Whitespace
-'/* public API */' Comment.Multiline
+'/*'          Comment.Multiline
+' public API ' Comment.Multiline
+'*/'          Comment.Multiline
 ' '           Text.Whitespace
 'show'        Keyword
 ' '           Text.Whitespace
