@@ -119,6 +119,9 @@ class PerlLexer(RegexLexer):
             heredoc_rule('<<~', r'[ \t]*', suffix=';?', suffix_action=Punctuation,
                          name=r'[a-zA-Z_]\w*', end=r'(?=\n)', space=''),
             (r'__END__', Comment.Preproc, 'end-part'),
+            # postfix dereference, $x->@* or the slice $x->@[0, 1]
+            # https://perldoc.perl.org/perlref#Postfix-Dereference-Syntax
+            (r'(?<=->)(?:\$#\*|[$@%&]\*|[@%](?=[\[{]))', Operator),
             (r'[$@%](\^[A-Z\[\\\]^_?]|\{\^[A-Z]\w*\})', Name.Variable.Global),
             (r'(@[-+]|%[-+!])(?=\s*[;,)}\]])', Name.Variable.Global),
             (r"\$[\\\"\[\]'&`+*.,;=%~?@$!<>(^|/-](?!\w)", Name.Variable.Global),
