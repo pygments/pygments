@@ -1,0 +1,87 @@
+---input---
+let a = 0x1F_u32;
+let b = 0b1010_0101;
+let c = 0o755;
+let d = 1.5e-2f64;
+let s = "hi\n\u{21}";
+let ch = '\'';
+for i in 1..=5 {}
+
+---tokens---
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0x1F_u32'    Literal.Number.Hex
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0b1010_0101' Literal.Number.Bin
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'c'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0o755'       Literal.Number.Oct
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'d'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1.5e-2f64'   Literal.Number.Float
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'s'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"'           Literal.String
+'hi'          Literal.String
+'\\n'         Literal.String.Escape
+'\\u{21}'     Literal.String.Escape
+'"'           Literal.String
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'ch'          Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'\\''"       Literal.String.Char
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'for'         Keyword
+' '           Text.Whitespace
+'i'           Name
+' '           Text.Whitespace
+'in'          Keyword
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'..='         Operator
+'5'           Literal.Number.Integer
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace

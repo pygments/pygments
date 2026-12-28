@@ -1,0 +1,51 @@
+#!/usr/bin/env blyx
+//! Blyx sample program for Pygments lexer tests.
+
+const SCALE: i64 = 2;
+const THRESHOLD: f64 = 1.5e1;
+
+/// Computes the weighted sum of squares from 1 to `limit`.
+/* Outer block comment
+   /* Nested block comment */
+   Still inside outer block comment
+*/
+fn weighted_sum(limit: i64) -> i64 {
+    let mut total: i64 = 0;
+    for i in 1..=limit {
+        if i % 2 == 0 {
+            total += i * SCALE;
+        } else {
+            total += i;
+        }
+    }
+    total
+}
+
+fn classify(value: i64) -> str {
+    match value {
+        0 => "zero",
+        n if n > 20 => "high",
+        _ => "normal",
+    }
+}
+
+fn main() {
+    let hex_val = 0x1F;
+    let bin_val = 0b1010_0101;
+    let oct_val = 0o755;
+    let score = weighted_sum(5);
+    let label = classify(score);
+    let flag: bool = score > 15 && true || false;
+    let above: bool = 20.5 > THRESHOLD;
+    let ch: char = '\n';
+    let msg: str = "Blyx\tOK\u{21}";
+    let readings = [1.0, 2.5, 3.5];
+
+    assert!(flag && above);
+    assert_eq!(score, 21);
+    assert_eq!(hex_val + oct_val + bin_val, 689);
+    println!(msg);
+    println!(label);
+    println!(len(readings));
+    println!(ch);
+}
