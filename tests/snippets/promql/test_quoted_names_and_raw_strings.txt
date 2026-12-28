@@ -1,0 +1,89 @@
+---input---
+{"http.requests", "service.name"="api", 'k8s.pod' !~ `web-\d+`, job="a"}
+sum by ("service.name") (rate({`http.requests`}[5m]))
+up{ # the scrape target
+  path=`C:\tmp\`, "a\"b"=~'c'}
+
+---tokens---
+'{'           Punctuation
+'"'           Punctuation
+'http.requests' Name.Variable
+'"'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'"'           Punctuation
+'service.name' Name.Label
+'"'           Punctuation
+'='           Operator
+'"'           Punctuation
+'api'         Literal.String
+'"'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+"'"           Punctuation
+'k8s.pod'     Name.Label
+"'"           Punctuation
+' '           Text.Whitespace
+'!~'          Operator
+' '           Text.Whitespace
+'`'           Punctuation
+'web-\\d+'    Literal.String
+'`'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'job'         Name.Label
+'='           Operator
+'"'           Punctuation
+'a'           Literal.String
+'"'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'sum'         Keyword
+' '           Text.Whitespace
+'by'          Keyword
+' '           Text.Whitespace
+'('           Operator
+'"'           Punctuation
+'service.name' Literal.String
+'"'           Punctuation
+')'           Operator
+' '           Text.Whitespace
+'('           Operator
+'rate'        Keyword.Reserved
+'('           Operator
+'{'           Punctuation
+'`'           Punctuation
+'http.requests' Name.Variable
+'`'           Punctuation
+'}'           Punctuation
+'['           Punctuation
+'5m'          Literal.String
+']'           Punctuation
+')'           Operator
+')'           Operator
+'\n'          Text.Whitespace
+
+'up'          Name.Variable
+'{'           Punctuation
+' '           Text.Whitespace
+'# the scrape target' Comment.Single
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'path'        Name.Label
+'='           Operator
+'`'           Punctuation
+'C:\\tmp\\'   Literal.String
+'`'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'"'           Punctuation
+'a\\"b'       Name.Label
+'"'           Punctuation
+'=~'          Operator
+"'"           Punctuation
+'c'           Literal.String
+"'"           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace
