@@ -36,7 +36,8 @@ class HaxeLexer(ExtendedRegexLexer):
                r'switch|case|default|public|private|try|untyped|'
                r'catch|new|this|throw|extern|enum|in|interface|'
                r'cast|override|dynamic|typedef|package|'
-               r'inline|using|null|true|false|abstract)\b')
+               r'inline|using|null|true|false|abstract|final|macro|'
+               r'operator|overload)\b')
 
     # idtype in lexer.mll
     typeid = r'_*[A-Z]\w*'
@@ -46,10 +47,13 @@ class HaxeLexer(ExtendedRegexLexer):
 
     binop = (r'(?:%=|&=|\|=|\^=|\+=|\-=|\*=|/=|<<=|>\s*>\s*=|>\s*>\s*>\s*=|==|'
              r'!=|<=|>\s*=|&&|\|\||<<|>>>|>\s*>|\.\.\.|<|>|%|&|\||\^|\+|\*|'
-             r'/|\-|=>|=)')
+             r'/|\->|\-|=>|=|\?\?=?)')
 
     # ident except keywords
     ident_no_keyword = r'(?!' + keyword + ')' + ident
+
+    digits = r'[0-9](?:_?[0-9])*'
+    int_suffix = r'(?:_?(?:i32|i64|u32)\b)?'
 
     flags = re.DOTALL | re.MULTILINE
 
@@ -88,7 +92,7 @@ class HaxeLexer(ExtendedRegexLexer):
             (r'(?:package)\b', Keyword.Namespace, ('semicolon', 'package')),
             (r'(?:import)\b', Keyword.Namespace, ('semicolon', 'import')),
             (r'(?:using)\b', Keyword.Namespace, ('semicolon', 'using')),
-            (r'(?:extern|private)\b', Keyword.Declaration),
+            include('type-modifier'),
             (r'(?:abstract)\b', Keyword.Declaration, 'abstract'),
             (r'(?:class|interface)\b', Keyword.Declaration, 'class'),
             (r'(?:enum)\b', Keyword.Declaration, 'enum'),
@@ -99,6 +103,13 @@ class HaxeLexer(ExtendedRegexLexer):
             # expression in web pages the positive lookahead here is to prevent
             # an infinite loop at the EOF
             (r'(?=.)', Text, 'expr-statement'),
+        ],
+
+        'type-modifier': [
+            (r'(?:extern|private)\b', Keyword.Declaration),
+            (r'enum(?=\s+abstract\b)', Keyword.Declaration),
+            (r'(?:abstract|final)(?=\s+(?:abstract|class|extern|final|'
+             r'interface|private)\b)', Keyword.Declaration),
         ],
 
         # space/tab/comment/preproc
@@ -171,12 +182,17 @@ class HaxeLexer(ExtendedRegexLexer):
             default('#pop'),
         ],
 
-        'preproc-expr': [
+        'preproc-spaces': [
             (r'\s+', Whitespace),
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
+        ],
+
+        'preproc-expr': [
+            include('preproc-spaces'),
             (r'!', Comment.Preproc),
             (r'\(', Comment.Preproc, ('#pop', 'preproc-parenthesis')),
 
-            (ident, Comment.Preproc, '#pop'),
+            (ident + r'(?:\.' + ident + ')*', Comment.Preproc, '#pop'),
 
             # Float
             (r'\.[0-9]+', Number.Float),
@@ -195,25 +211,26 @@ class HaxeLexer(ExtendedRegexLexer):
         ],
 
         'preproc-parenthesis': [
-            (r'\s+', Whitespace),
+            include('preproc-spaces'),
             (r'\)', Comment.Preproc, '#pop'),
             default('preproc-expr-in-parenthesis'),
         ],
 
         'preproc-expr-chain': [
-            (r'\s+', Whitespace),
+            include('preproc-spaces'),
             (binop, Comment.Preproc, ('#pop', 'preproc-expr-in-parenthesis')),
             default('#pop'),
         ],
 
         # same as 'preproc-expr' but able to chain 'preproc-expr-chain'
         'preproc-expr-in-parenthesis': [
-            (r'\s+', Whitespace),
+            include('preproc-spaces'),
             (r'!', Comment.Preproc),
             (r'\(', Comment.Preproc,
              ('#pop', 'preproc-expr-chain', 'preproc-parenthesis')),
 
-            (ident, Comment.Preproc, ('#pop', 'preproc-expr-chain')),
+            (ident + r'(?:\.' + ident + ')*', Comment.Preproc,
+             ('#pop', 'preproc-expr-chain')),
 
             # Float
             (r'\.[0-9]+', Number.Float, ('#pop', 'preproc-expr-chain')),
@@ -259,7 +276,8 @@ class HaxeLexer(ExtendedRegexLexer):
 
         'meta': [
             include('spaces'),
-            (r'@', Name.Decorator, ('meta-body', 'meta-ident', 'meta-colon')),
+            (r'@', Name.Decorator, ('meta-body', 'meta-name', 'meta-ident',
+                                    'meta-colon')),
         ],
 
         # optional colon
@@ -275,8 +293,13 @@ class HaxeLexer(ExtendedRegexLexer):
             (ident, Name.Decorator, '#pop'),
         ],
 
+        # the parts after a dot, as in @:flash.property
+        'meta-name': [
+            (r'\.', Name.Decorator, 'meta-ident'),
+            default('#pop'),
+        ],
+
         'meta-body': [
-            include('spaces'),
             (r'\(', Name.Decorator, ('#pop', 'meta-call')),
             default('#pop'),
         ],
@@ -352,14 +375,22 @@ class HaxeLexer(ExtendedRegexLexer):
             include('spaces'),
             include('meta'),
             (r'\}', Punctuation, '#pop'),
-            (r'(?:static|public|private|override|dynamic|inline|macro)\b',
-             Keyword.Declaration),
+            include('member-modifier'),
+            (r'(?:abstract|macro)\b', Keyword.Declaration),
             default('class-member'),
+        ],
+
+        'member-modifier': [
+            (r'(?:static|public|private|override|dynamic|inline|extern|'
+             r'overload)\b', Keyword.Declaration),
+            (r'final(?=\s+(?:static|public|private|override|dynamic|inline|'
+             r'macro|extern|overload|abstract|function|var)\b)',
+             Keyword.Declaration),
         ],
 
         'class-member': [
             include('spaces'),
-            (r'(var)\b', Keyword.Declaration,
+            (r'(var|final)\b', Keyword.Declaration,
              ('#pop', 'optional-semicolon', 'var')),
             (r'(function)\b', Keyword.Declaration,
              ('#pop', 'optional-semicolon', 'class-method')),
@@ -391,8 +422,9 @@ class HaxeLexer(ExtendedRegexLexer):
         # function arguments
         'function-param': [
             include('spaces'),
+            include('meta'),
             (r'\)', Punctuation, '#pop'),
-            (r'\?', Punctuation),
+            (r'\?|\.\.\.', Punctuation),
             (ident_no_keyword, Name,
              ('#pop', 'function-param-sep', 'assign', 'flag')),
         ],
@@ -412,6 +444,7 @@ class HaxeLexer(ExtendedRegexLexer):
 
         'prop-get-set-opt': [
             include('spaces'),
+            (r'private\b', Keyword),
             (r'(?:default|null|never|dynamic|get|set)\b', Keyword, '#pop'),
             (ident_no_keyword, Text, '#pop'),  # custom getter/setter
         ],
@@ -426,19 +459,18 @@ class HaxeLexer(ExtendedRegexLexer):
         'expr': [
             include('spaces'),
             (r'@', Name.Decorator, ('#pop', 'optional-expr', 'meta-body',
-                                    'meta-ident', 'meta-colon')),
-            (r'\+\+|\-\-|~(?!/)|!|\-', Operator),
-            (r'\(', Punctuation, ('#pop', 'expr-chain', 'parenthesis')),
-            (r'(?:static|public|private|override|dynamic|inline)\b',
-             Keyword.Declaration),
+                                    'meta-name', 'meta-ident', 'meta-colon')),
+            (r'\+\+|\-\-|~(?!/)|!|\-|\.\.\.', Operator),
+            (r'\(', Punctuation, ('#pop', 'expr-chain', 'expr-parenthesis')),
+            include('member-modifier'),
             (r'(?:function)\b', Keyword.Declaration, ('#pop', 'expr-chain',
                                                       'function-local')),
             (r'\{', Punctuation, ('#pop', 'expr-chain', 'bracket')),
             (r'(?:true|false|null)\b', Keyword.Constant, ('#pop', 'expr-chain')),
-            (r'(?:this)\b', Keyword, ('#pop', 'expr-chain')),
+            (r'(?:abstract|this)\b', Keyword, ('#pop', 'expr-chain')),
             (r'(?:cast)\b', Keyword, ('#pop', 'expr-chain', 'cast')),
             (r'(?:try)\b', Keyword, ('#pop', 'catch', 'expr')),
-            (r'(?:var)\b', Keyword.Declaration, ('#pop', 'var')),
+            (r'(?:var|final)\b', Keyword.Declaration, ('#pop', 'var')),
             (r'(?:new)\b', Keyword, ('#pop', 'expr-chain', 'new')),
             (r'(?:switch)\b', Keyword, ('#pop', 'switch')),
             (r'(?:if)\b', Keyword, ('#pop', 'if')),
@@ -453,15 +485,17 @@ class HaxeLexer(ExtendedRegexLexer):
             (ident_no_keyword, Name, ('#pop', 'expr-chain')),
 
             # Float
-            (r'\.[0-9]+', Number.Float, ('#pop', 'expr-chain')),
-            (r'[0-9]+[eE][+\-]?[0-9]+', Number.Float, ('#pop', 'expr-chain')),
-            (r'[0-9]+\.[0-9]*[eE][+\-]?[0-9]+', Number.Float, ('#pop', 'expr-chain')),
-            (r'[0-9]+\.[0-9]+', Number.Float, ('#pop', 'expr-chain')),
-            (r'[0-9]+\.(?!' + ident + r'|\.\.)', Number.Float, ('#pop', 'expr-chain')),
+            (r'(?:' + digits + r')?\.' + digits + r'(?:[eE][+\-]?' + digits +
+             r')?(?:_?f64)?', Number.Float, ('#pop', 'expr-chain')),
+            (digits + r'(?:\.?[eE][+\-]?' + digits + r'(?:_?f64)?|_?f64\b)',
+             Number.Float, ('#pop', 'expr-chain')),
+            (digits + r'\.(?!' + ident + r'|\.\.)', Number.Float,
+             ('#pop', 'expr-chain')),
 
             # Int
-            (r'0x[0-9a-fA-F]+', Number.Hex, ('#pop', 'expr-chain')),
-            (r'[0-9]+', Number.Integer, ('#pop', 'expr-chain')),
+            (r'0x[0-9a-fA-F_]+' + int_suffix, Number.Hex, ('#pop', 'expr-chain')),
+            (r'0b[01_]+' + int_suffix, Number.Bin, ('#pop', 'expr-chain')),
+            (digits + int_suffix, Number.Integer, ('#pop', 'expr-chain')),
 
             # String
             (r"'", String.Single, ('#pop', 'expr-chain', 'string-single-interpol')),
@@ -478,9 +512,10 @@ class HaxeLexer(ExtendedRegexLexer):
             include('spaces'),
             (r'\+\+|\-\-', Operator),
             (binop, Operator, ('#pop', 'expr')),
-            (r'(?:in)\b', Keyword, ('#pop', 'expr')),
+            (r'(?:in|is)\b', Keyword, ('#pop', 'expr')),
+            (r'(\?\.)(' + ident + ')', bygroups(Punctuation, Name)),
             (r'\?', Operator, ('#pop', 'expr', 'ternary', 'expr')),
-            (r'(\.)(' + ident_no_keyword + ')', bygroups(Punctuation, Name)),
+            (r'(\.)(' + ident + ')', bygroups(Punctuation, Name)),
             (r'\[', Punctuation, 'array-access'),
             (r'\(', Punctuation, 'call'),
             default('#pop'),
@@ -492,7 +527,7 @@ class HaxeLexer(ExtendedRegexLexer):
             include('meta'),
             (r':', Punctuation, ('#pop', 'type')),
 
-            (r'(?:extern|private)\b', Keyword.Declaration),
+            include('type-modifier'),
             (r'(?:abstract)\b', Keyword.Declaration, ('#pop', 'optional-semicolon', 'abstract')),
             (r'(?:class|interface)\b', Keyword.Declaration, ('#pop', 'optional-semicolon', 'macro-class')),
             (r'(?:enum)\b', Keyword.Declaration, ('#pop', 'optional-semicolon', 'enum')),
@@ -517,7 +552,7 @@ class HaxeLexer(ExtendedRegexLexer):
         # optionally give a type as the 2nd argument of cast()
         'cast-type': [
             include('spaces'),
-            (r',', Punctuation, ('#pop', 'type')),
+            (r'[,:]', Punctuation, ('#pop', 'type')),
             default('#pop'),
         ],
 
@@ -577,6 +612,9 @@ class HaxeLexer(ExtendedRegexLexer):
         'case': [
             include('spaces'),
             (r':', Punctuation, '#pop'),
+            (r'(var|final)(\s+)(' + ident_no_keyword + ')',
+             bygroups(Keyword.Declaration, Whitespace, Name),
+             ('#pop', 'case-sep', 'case-guard', 'expr-chain')),
             default(('#pop', 'case-sep', 'case-guard', 'expr')),
         ],
 
@@ -661,6 +699,7 @@ class HaxeLexer(ExtendedRegexLexer):
 
         'type-name': [
             include('spaces'),
+            include('meta'),
             (typeid, Name, '#pop'),
         ],
 
@@ -672,20 +711,33 @@ class HaxeLexer(ExtendedRegexLexer):
 
         'type': [
             include('spaces'),
-            (r'\?', Punctuation),
+            (r'\?|\.\.\.', Punctuation),
             (ident, Name, ('#pop', 'type-check', 'type-full-name')),
             (r'\{', Punctuation, ('#pop', 'type-check', 'type-struct')),
             (r'\(', Punctuation, ('#pop', 'type-check', 'type-parenthesis')),
         ],
 
+        # a type in parentheses, or the parameters of a function type
         'type-parenthesis': [
             include('spaces'),
-            default(('#pop', 'parenthesis-close', 'type')),
+            (r'\)', Punctuation, '#pop'),
+            (r'\?|\.\.\.', Punctuation),
+            (r'(' + ident_no_keyword + r')(\s*)(:)',
+             bygroups(Name, Whitespace, Punctuation),
+             ('#pop', 'type-parenthesis-sep', 'type')),
+            default(('#pop', 'type-parenthesis-sep', 'type')),
+        ],
+
+        'type-parenthesis-sep': [
+            include('spaces'),
+            (r'\)', Punctuation, '#pop'),
+            (r',', Punctuation, ('#pop', 'type-parenthesis')),
         ],
 
         'type-check': [
             include('spaces'),
             (r'->', Punctuation, ('#pop', 'type')),
+            (r'&(?!&)', Punctuation, ('#pop', 'type')),
             (r'<(?!=)', Punctuation, 'type-param'),
             default('#pop'),
         ],
@@ -755,6 +807,7 @@ class HaxeLexer(ExtendedRegexLexer):
 
         'type-param-constraint-sep': [
             include('spaces'),
+            (r'=', Operator, 'type-param-type'),
             (r'>', Punctuation, '#pop'),
             (r',', Punctuation, ('#pop', 'type-param-constraint-sep',
                                  'type-param-constraint-flag', 'type-name')),
@@ -776,8 +829,22 @@ class HaxeLexer(ExtendedRegexLexer):
 
         'type-param-constraint-flag-type-sep': [
             include('spaces'),
-            (r'\)', Punctuation, '#pop'),
+            (r'\)', Punctuation, ('#pop', 'type-check')),
             (r',', Punctuation, 'type'),
+        ],
+
+        # an expr in parentheses, or the parameters of an arrow function
+        'expr-parenthesis': [
+            include('spaces'),
+            (r'\)', Punctuation, '#pop'),
+            (r'\?', Punctuation),
+            default(('#pop', 'expr-parenthesis-sep', 'assign', 'flag', 'expr')),
+        ],
+
+        'expr-parenthesis-sep': [
+            include('spaces'),
+            (r'\)', Punctuation, '#pop'),
+            (r',', Punctuation, ('#pop', 'expr-parenthesis')),
         ],
 
         # a parenthesis expr that contain exactly one expr
@@ -798,6 +865,7 @@ class HaxeLexer(ExtendedRegexLexer):
 
         'var': [
             include('spaces'),
+            (r'\?', Punctuation),
             (ident_no_keyword, Text, ('#pop', 'var-sep', 'assign', 'flag', 'prop-get-set')),
         ],
 

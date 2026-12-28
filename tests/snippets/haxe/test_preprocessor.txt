@@ -1,0 +1,27 @@
+---input---
+#if target.threaded
+#elseif (/* or */ !haxe.version && js)
+#end
+
+---tokens---
+'#if'         Comment.Preproc
+' '           Text.Whitespace
+'target.threaded' Comment.Preproc
+'\n'          Text.Whitespace
+
+'#elseif'     Comment.Preproc
+' '           Text.Whitespace
+'('           Comment.Preproc
+'/* or */'    Comment.Multiline
+' '           Text.Whitespace
+'!'           Comment.Preproc
+'haxe.version' Comment.Preproc
+' '           Text.Whitespace
+'&&'          Comment.Preproc
+' '           Text.Whitespace
+'js'          Comment.Preproc
+')'           Comment.Preproc
+'\n'          Text.Whitespace
+
+'#end'        Comment.Preproc
+'\n'          Text.Whitespace

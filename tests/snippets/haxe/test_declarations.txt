@@ -1,0 +1,202 @@
+---input---
+enum abstract Color(Int) {
+	var Red = 0xff_0000;
+	final Blue;
+}
+
+abstract class Shape<T = String, @:const N:Int> {
+	public static final SIDES:Int = 4;
+	final name:String;
+	@:flash.property public var area(get, never):Float;
+	abstract function draw(...points:Int):Void;
+	public final function id() return this;
+}
+
+final class Square extends Shape<String, 4> {}
+
+typedef Options = Base & {
+	var ?size:Int;
+	final title:String;
+}
+
+---tokens---
+'enum'        Keyword.Declaration
+' '           Text.Whitespace
+'abstract'    Keyword.Declaration
+' '           Text.Whitespace
+'Color'       Name
+'('           Punctuation
+'Int'         Name
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n\t'        Text.Whitespace
+'var'         Keyword.Declaration
+' '           Text.Whitespace
+'Red'         Text
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0xff_0000'   Literal.Number.Hex
+';'           Punctuation
+'\n\t'        Text.Whitespace
+'final'       Keyword.Declaration
+' '           Text.Whitespace
+'Blue'        Text
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'abstract'    Keyword.Declaration
+' '           Text.Whitespace
+'class'       Keyword.Declaration
+' '           Text.Whitespace
+'Shape'       Name
+'<'           Punctuation
+'T'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'String'      Name
+','           Punctuation
+' '           Text.Whitespace
+'@'           Name.Decorator
+':'           Name.Decorator
+'const'       Name.Decorator
+' '           Text.Whitespace
+'N'           Name
+':'           Punctuation
+'Int'         Name
+'>'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n\t'        Text.Whitespace
+'public'      Keyword.Declaration
+' '           Text.Whitespace
+'static'      Keyword.Declaration
+' '           Text.Whitespace
+'final'       Keyword.Declaration
+' '           Text.Whitespace
+'SIDES'       Text
+':'           Punctuation
+'Int'         Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'4'           Literal.Number.Integer
+';'           Punctuation
+'\n\t'        Text.Whitespace
+'final'       Keyword.Declaration
+' '           Text.Whitespace
+'name'        Text
+':'           Punctuation
+'String'      Name
+';'           Punctuation
+'\n\t'        Text.Whitespace
+'@'           Name.Decorator
+':'           Name.Decorator
+'flash'       Name.Decorator
+'.'           Name.Decorator
+'property'    Name.Decorator
+' '           Text.Whitespace
+'public'      Keyword.Declaration
+' '           Text.Whitespace
+'var'         Keyword.Declaration
+' '           Text.Whitespace
+'area'        Text
+'('           Punctuation
+'get'         Keyword
+','           Punctuation
+' '           Text.Whitespace
+'never'       Keyword
+')'           Punctuation
+':'           Punctuation
+'Float'       Name
+';'           Punctuation
+'\n\t'        Text.Whitespace
+'abstract'    Keyword.Declaration
+' '           Text.Whitespace
+'function'    Keyword.Declaration
+' '           Text.Whitespace
+'draw'        Name.Function
+'('           Punctuation
+'...'         Punctuation
+'points'      Name
+':'           Punctuation
+'Int'         Name
+')'           Punctuation
+':'           Punctuation
+'Void'        Name
+';'           Punctuation
+'\n\t'        Text.Whitespace
+'public'      Keyword.Declaration
+' '           Text.Whitespace
+'final'       Keyword.Declaration
+' '           Text.Whitespace
+'function'    Keyword.Declaration
+' '           Text.Whitespace
+'id'          Name.Function
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'return'      Keyword
+' '           Text.Whitespace
+'this'        Keyword
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'final'       Keyword.Declaration
+' '           Text.Whitespace
+'class'       Keyword.Declaration
+' '           Text.Whitespace
+'Square'      Name
+' '           Text.Whitespace
+'extends'     Keyword.Declaration
+' '           Text.Whitespace
+'Shape'       Name
+'<'           Punctuation
+'String'      Name
+','           Punctuation
+' '           Text.Whitespace
+'4'           Literal.Number.Integer
+'>'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'typedef'     Keyword.Declaration
+' '           Text.Whitespace
+'Options'     Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'Base'        Name
+' '           Text.Whitespace
+'&'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n\t'        Text.Whitespace
+'var'         Keyword.Declaration
+' '           Text.Whitespace
+'?'           Punctuation
+'size'        Text
+':'           Punctuation
+'Int'         Name
+';'           Punctuation
+'\n\t'        Text.Whitespace
+'final'       Keyword.Declaration
+' '           Text.Whitespace
+'title'       Text
+':'           Punctuation
+'String'      Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

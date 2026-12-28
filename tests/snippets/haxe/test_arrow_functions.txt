@@ -1,0 +1,144 @@
+---input---
+var a = x -> x + 1;
+var b = (x:Int, ?y:String, z:Int = 1) -> { return x; };
+var c = () -> trace("hi");
+var d:(name:String, age:Int) -> Void = null;
+var e:(Int, ?String) -> (() -> Void) = null;
+
+---tokens---
+''            Text
+'var'         Keyword.Declaration
+' '           Text.Whitespace
+'a'           Text
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace
+
+''            Text
+'var'         Keyword.Declaration
+' '           Text.Whitespace
+'b'           Text
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'('           Punctuation
+'x'           Name
+':'           Punctuation
+'Int'         Name
+','           Punctuation
+' '           Text.Whitespace
+'?'           Punctuation
+'y'           Name
+':'           Punctuation
+'String'      Name
+','           Punctuation
+' '           Text.Whitespace
+'z'           Name
+':'           Punctuation
+'Int'         Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'return'      Keyword
+' '           Text.Whitespace
+'x'           Name
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+''            Text
+'var'         Keyword.Declaration
+' '           Text.Whitespace
+'c'           Text
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'trace'       Name
+'('           Punctuation
+'"'           Literal.String.Double
+'hi'          Literal.String.Double
+'"'           Literal.String.Double
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+''            Text
+'var'         Keyword.Declaration
+' '           Text.Whitespace
+'d'           Text
+':'           Punctuation
+'('           Punctuation
+'name'        Name
+':'           Punctuation
+'String'      Name
+','           Punctuation
+' '           Text.Whitespace
+'age'         Name
+':'           Punctuation
+'Int'         Name
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Punctuation
+' '           Text.Whitespace
+'Void'        Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'null'        Keyword.Constant
+';'           Punctuation
+'\n'          Text.Whitespace
+
+''            Text
+'var'         Keyword.Declaration
+' '           Text.Whitespace
+'e'           Text
+':'           Punctuation
+'('           Punctuation
+'Int'         Name
+','           Punctuation
+' '           Text.Whitespace
+'?'           Punctuation
+'String'      Name
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Punctuation
+' '           Text.Whitespace
+'('           Punctuation
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Punctuation
+' '           Text.Whitespace
+'Void'        Name
+')'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'null'        Keyword.Constant
+';'           Punctuation
+'\n'          Text.Whitespace
