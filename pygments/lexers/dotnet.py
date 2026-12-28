@@ -78,6 +78,9 @@ class CSharpLexer(RegexLexer):
                 include('numbers'),
                 # method names
                 (r'^([ \t]*)((?:' + cs_ident + r'(?:\[\])?\s+){1,32}?)'  # return type
+                 # not a statement keyword, as in `else if (a)`
+                 r'(?!(?:catch|fixed|for|foreach|if|lock|return|switch|'
+                 r'using|while)\b)'
                  r'(' + cs_ident + ')'                            # method name
                  r'(\s*)(\()',                               # signature start
                  bygroups(Whitespace, using(this), Name.Function, Whitespace,
