@@ -433,11 +433,22 @@ class OcamlLexer(RegexLexer):
 
             (r'[~?][a-z][\w\']*:', Name.Variable),
         ],
+        # Comment delimiters don't count in the strings and characters of a comment.
         'comment': [
-            (r'[^(*)]+', Comment),
+            (r'[^(*)"\'{]+', Comment),
             (r'\(\*', Comment, '#push'),
             (r'\*\)', Comment, '#pop'),
-            (r'[(*)]', Comment),
+            (r'"', Comment, 'comment-string'),
+            (r"'(?:\\.|[^\\'\n])'", Comment),
+            (r'(?s)\{(?:%%?[\w.]+(?:\s+|(?=\|)))?([a-z_]*)\|.*?(?:\|\1\}|\Z)',
+             Comment),
+            (r'[(*)\'{]', Comment),
+        ],
+        'comment-string': [
+            (r'[^\\"]+', Comment),
+            (r'(?s)\\.', Comment),
+            (r'"', Comment, '#pop'),
+            (r'\\', Comment),
         ],
         'string': [
             (r'[^\\"]+', String.Double),

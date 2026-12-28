@@ -1778,7 +1778,14 @@
 '\n\n'        Text
 
 '(*'          Comment
-" Pp_infinity: large value for default tokens size.\n\n   Pp_infinity is documented as being greater than 1e10; to avoid\n   confusion about the word ``greater'', we choose pp_infinity greater\n   than 1e10 + 1; for correct handling of tests in the algorithm,\n   pp_infinity must be even one more than 1e10 + 1; let's stand on the\n   safe side by choosing 1.e10+10.\n\n   Pp_infinity could probably be 1073741823 that is 2^30 - 1, that is\n   the minimal upper bound for integers; now that max_int is defined,\n   this limit could also be defined as max_int - 1.\n\n   However, before setting pp_infinity to something around max_int, we\n   must carefully double-check all the integer arithmetic operations\n   that involve pp_infinity, since any overflow would wreck havoc the\n   pretty-printing algorithm's invariants. Given that this arithmetic\n   correctness check is difficult and error prone and given that 1e10\n   + 1 is in practice large enough, there is no need to attempt to set\n   pp_infinity to the theoretically maximum limit. Is it not worth the\n   burden ! " Comment
+' Pp_infinity: large value for default tokens size.\n\n   Pp_infinity is documented as being greater than 1e10; to avoid\n   confusion about the word ``greater' Comment
+"'"           Comment
+"'"           Comment
+', we choose pp_infinity greater\n   than 1e10 + 1; for correct handling of tests in the algorithm,\n   pp_infinity must be even one more than 1e10 + 1; let' Comment
+"'"           Comment
+'s stand on the\n   safe side by choosing 1.e10+10.\n\n   Pp_infinity could probably be 1073741823 that is 2^30 - 1, that is\n   the minimal upper bound for integers; now that max_int is defined,\n   this limit could also be defined as max_int - 1.\n\n   However, before setting pp_infinity to something around max_int, we\n   must carefully double-check all the integer arithmetic operations\n   that involve pp_infinity, since any overflow would wreck havoc the\n   pretty-printing algorithm' Comment
+"'"           Comment
+'s invariants. Given that this arithmetic\n   correctness check is difficult and error prone and given that 1e10\n   + 1 is in practice large enough, there is no need to attempt to set\n   pp_infinity to the theoretically maximum limit. Is it not worth the\n   burden ! ' Comment
 '*)'          Comment
 '\n\n'        Text
 
@@ -1910,7 +1917,9 @@
 'in'          Keyword
 '\n    '      Text
 '(*'          Comment
-" Don't indent more than pp_max_indent. " Comment
+' Don'        Comment
+"'"           Comment
+'t indent more than pp_max_indent. ' Comment
 '*)'          Comment
 '\n    '      Text
 'let'         Keyword
@@ -2429,7 +2438,9 @@
 'then'        Keyword
 '\n         ' Text
 '(*'          Comment
-" can't open a block right there. " Comment
+' can'        Comment
+"'"           Comment
+'t open a block right there. ' Comment
 '*)'          Comment
 '\n         ' Text
 'begin'       Keyword

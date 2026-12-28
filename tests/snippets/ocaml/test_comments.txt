@@ -1,0 +1,131 @@
+---input---
+(* "*)" *) let a = 1
+(* "(*" *) let b = 2
+(* "\"*)" *) let c = 3
+(* '"' *) let d = 4
+(* don't *) let e = 5
+(* {id|*) |} "|id} *) let f = 6
+(* a (* "b *)" *) {c} '\\' *) let g = 7
+
+---tokens---
+'(*'          Comment
+' '           Comment
+'"'           Comment
+'*)'          Comment
+'"'           Comment
+' '           Comment
+'*)'          Comment
+' '           Text
+'let'         Keyword
+' '           Text
+'a'           Name
+' '           Text
+'='           Operator
+' '           Text
+'1'           Literal.Number.Integer
+'\n'          Text
+
+'(*'          Comment
+' '           Comment
+'"'           Comment
+'(*'          Comment
+'"'           Comment
+' '           Comment
+'*)'          Comment
+' '           Text
+'let'         Keyword
+' '           Text
+'b'           Name
+' '           Text
+'='           Operator
+' '           Text
+'2'           Literal.Number.Integer
+'\n'          Text
+
+'(*'          Comment
+' '           Comment
+'"'           Comment
+'\\"'         Comment
+'*)'          Comment
+'"'           Comment
+' '           Comment
+'*)'          Comment
+' '           Text
+'let'         Keyword
+' '           Text
+'c'           Name
+' '           Text
+'='           Operator
+' '           Text
+'3'           Literal.Number.Integer
+'\n'          Text
+
+'(*'          Comment
+' '           Comment
+'\'"\''       Comment
+' '           Comment
+'*)'          Comment
+' '           Text
+'let'         Keyword
+' '           Text
+'d'           Name
+' '           Text
+'='           Operator
+' '           Text
+'4'           Literal.Number.Integer
+'\n'          Text
+
+'(*'          Comment
+' don'        Comment
+"'"           Comment
+'t '          Comment
+'*)'          Comment
+' '           Text
+'let'         Keyword
+' '           Text
+'e'           Name
+' '           Text
+'='           Operator
+' '           Text
+'5'           Literal.Number.Integer
+'\n'          Text
+
+'(*'          Comment
+' '           Comment
+'{id|*) |} "|id}' Comment
+' '           Comment
+'*)'          Comment
+' '           Text
+'let'         Keyword
+' '           Text
+'f'           Name
+' '           Text
+'='           Operator
+' '           Text
+'6'           Literal.Number.Integer
+'\n'          Text
+
+'(*'          Comment
+' a '         Comment
+'(*'          Comment
+' '           Comment
+'"'           Comment
+'b *)'        Comment
+'"'           Comment
+' '           Comment
+'*)'          Comment
+' '           Comment
+'{'           Comment
+'c} '         Comment
+"'\\\\'"      Comment
+' '           Comment
+'*)'          Comment
+' '           Text
+'let'         Keyword
+' '           Text
+'g'           Name
+' '           Text
+'='           Operator
+' '           Text
+'7'           Literal.Number.Integer
+'\n'          Text
