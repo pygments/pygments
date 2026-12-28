@@ -177,6 +177,7 @@ LEXERS = {
     'FastaLexer': ('pygments.lexers.bio', 'FASTA', ('fasta',), ('*.fa', '*.fasta', '*.fas', '*.faa', '*.fna', '*.ffn', '*.frn', '*.pep', '*.seq'), ()),
     'FelixLexer': ('pygments.lexers.felix', 'Felix', ('felix', 'flx'), ('*.flx', '*.flxh'), ('text/x-felix',)),
     'FennelLexer': ('pygments.lexers.lisp', 'Fennel', ('fennel', 'fnl'), ('*.fnl', '*.fnlm'), ('text/x-fennel',)),
+    'FidLexer': ('pygments.lexers.fid', 'Fid', ('fid', 'fides'), ('*.fd', '*.fides'), ('text/x-fid', 'text/x-fides')),
     'FiftLexer': ('pygments.lexers.fift', 'Fift', ('fift', 'fif'), ('*.fif',), ()),
     'FishShellLexer': ('pygments.lexers.shell', 'Fish', ('fish', 'fishshell'), ('*.fish', '*.load'), ('application/x-fish',)),
     'FlatlineLexer': ('pygments.lexers.dsls', 'Flatline', ('flatline',), (), ('text/x-flatline',)),
