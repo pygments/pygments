@@ -1,0 +1,164 @@
+---input---
+<script setup lang="ts">
+const count: number = 1;
+</script>
+
+<style lang="scss" scoped>
+$gap: 4px;
+.a { margin: $gap; }
+</style>
+
+<style lang="less">
+@gap: 4px;
+</style>
+
+<style lang="sass">
+$gap: 4px
+</style>
+
+<style>
+.a { color: red; }
+</style>
+
+---tokens---
+'<'           Punctuation
+'script'      Name.Tag
+' '           Text
+'setup'       Name.Attribute
+' '           Text
+'lang'        Name.Attribute
+'='           Operator
+'"ts"'        Literal.String
+'>'           Punctuation
+''            Text
+'\n'          Text.Whitespace
+
+'const'       Keyword.Declaration
+' '           Text.Whitespace
+'count'       Name.Other
+':'           Operator
+' '           Text.Whitespace
+'number'      Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Float
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'<'           Punctuation
+'/'           Punctuation
+'script'      Name.Tag
+'>'           Punctuation
+'\n\n'        Text
+
+'<'           Punctuation
+'style'       Name.Tag
+' '           Text
+'lang'        Name.Attribute
+'='           Operator
+'"scss"'      Literal.String
+' '           Text
+'scoped'      Name.Attribute
+'>'           Punctuation
+'\n'          Text.Whitespace
+
+'$gap'        Name.Variable
+':'           Operator
+' '           Text.Whitespace
+'4'           Literal.Number.Integer
+'px'          Keyword.Type
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'.'           Punctuation
+'a'           Name.Class.Ref
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'margin'      Name.Attribute
+':'           Operator
+' '           Text.Whitespace
+'$gap'        Name.Variable
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'<'           Punctuation
+'/'           Punctuation
+'style'       Name.Tag
+'>'           Punctuation
+'\n\n'        Text
+
+'<'           Punctuation
+'style'       Name.Tag
+' '           Text
+'lang'        Name.Attribute
+'='           Operator
+'"less"'      Literal.String
+'>'           Punctuation
+'\n'          Text.Whitespace
+
+'@gap'        Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'4'           Literal.Number.Integer
+'px'          Keyword.Type
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'<'           Punctuation
+'/'           Punctuation
+'style'       Name.Tag
+'>'           Punctuation
+'\n\n'        Text
+
+'<'           Punctuation
+'style'       Name.Tag
+' '           Text
+'lang'        Name.Attribute
+'='           Operator
+'"sass"'      Literal.String
+'>'           Punctuation
+'\n'          Text.Whitespace
+
+''            Text.Whitespace
+'$gap'        Name.Variable
+':'           Operator
+' '           Text.Whitespace
+'4'           Literal.Number.Integer
+'px'          Keyword.Type
+'\n'          Text.Whitespace
+
+''            Text.Whitespace
+'<'           Punctuation
+'/'           Punctuation
+'style'       Name.Tag
+'>'           Punctuation
+'\n\n'        Text
+
+'<'           Punctuation
+'style'       Name.Tag
+'>'           Punctuation
+'\n'          Text.Whitespace
+
+'.'           Punctuation
+'a'           Name.Class.Ref
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'color'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'red'         Keyword.Constant
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'<'           Punctuation
+'/'           Punctuation
+'style'       Name.Tag
+'>'           Punctuation
+'\n'          Text

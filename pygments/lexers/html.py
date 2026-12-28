@@ -16,9 +16,10 @@ from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Punctuation, Whitespace, Error
 from pygments.util import looks_like_xml, html_doctype_matches
 
-from pygments.lexers.javascript import JavascriptLexer
+from pygments.lexers.javascript import JavascriptLexer, TypeScriptLexer
 from pygments.lexers.jvm import ScalaLexer
-from pygments.lexers.css import CssLexer, _indentation, _starts_block
+from pygments.lexers.css import CssLexer, LessCssLexer, SassLexer, ScssLexer, \
+    _indentation, _starts_block
 from pygments.lexers.ruby import RubyLexer
 
 __all__ = ['HtmlLexer', 'DtdLexer', 'XmlLexer', 'XsltLexer', 'HamlLexer',
@@ -643,6 +644,26 @@ class UrlEncodedLexer(RegexLexer):
     }
     
 
+def _vue_block_start(tag, lang, state):
+    """Open a ``<script>`` or ``<style>`` block whose ``lang`` attribute is
+    `lang`, and lex its content in `state`."""
+    return (rf'(<)(\s*)({tag})(?=[^>]*?(?<![\w:-])lang\s*=\s*["\']?{lang}\b)(\s*)',
+            bygroups(Punctuation, Text, Name.Tag, Text), (state, 'tag'))
+
+
+def _vue_block_content(tag, lexer):
+    """The content of a ``<script>`` or ``<style>`` block lexed with `lexer`,
+    like the ``script-content`` and ``style-content`` states of HtmlLexer."""
+    return [
+        (rf'(<)(\s*)(/)(\s*)({tag})(\s*)(>)',
+         bygroups(Punctuation, Text, Punctuation, Text, Name.Tag, Text,
+                  Punctuation), '#pop'),
+        (rf'.+?(?=<\s*/\s*{tag}\s*>)', using(lexer)),
+        (r'.+?\n', using(lexer), '#pop'),
+        (r'.+', using(lexer), '#pop'),
+    ]
+
+
 class VueLexer(HtmlLexer):
     """
     For Vue Single-File Component.
@@ -661,6 +682,12 @@ class VueLexer(HtmlLexer):
             (r'(\{\{)(.*?)(\}\})', bygroups(Comment.Preproc,
              using(JavascriptLexer), Comment.Preproc)),
             ('[^<&{]+', Text),
+            # The lang attribute of a block names its language. Blocks without
+            # one, or in another language, are lexed as in HTML.
+            _vue_block_start('script', 'ts', 'script-content-ts'),
+            _vue_block_start('style', 'scss', 'style-content-scss'),
+            _vue_block_start('style', 'sass', 'style-content-sass'),
+            _vue_block_start('style', 'less', 'style-content-less'),
             inherit,
         ],
         'tag': [
@@ -688,4 +715,8 @@ class VueLexer(HtmlLexer):
              using(JavascriptLexer), String), '#pop'),
             (r'[^\s>]+', using(JavascriptLexer), '#pop'),
         ],
+        'script-content-ts': _vue_block_content('script', TypeScriptLexer),
+        'style-content-scss': _vue_block_content('style', ScssLexer),
+        'style-content-sass': _vue_block_content('style', SassLexer),
+        'style-content-less': _vue_block_content('style', LessCssLexer),
     }
