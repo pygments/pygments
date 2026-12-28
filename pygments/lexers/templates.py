@@ -2311,6 +2311,9 @@ class Angular2Lexer(RegexLexer):
              bygroups(Punctuation, Name.Attribute, Text, Operator, Text), 'attr'),
             (r'([*#])([\w:.-]+)(\s*)',
              bygroups(Punctuation, Name.Attribute, Text)),
+
+            # Text and control flow such as @if (...) { ... }
+            (r'[{(\[*#]', Other),
         ],
 
         'ngExpression': [
@@ -2325,12 +2328,15 @@ class Angular2Lexer(RegexLexer):
              r"[0-9]+(?:\.[0-9]*)?(?:[eE][+-]?[0-9]+)?[flFLdD]?", Number),
 
             # Variabletext
-            (r'[a-zA-Z][\w-]*(\(.*\))?', Name.Variable),
+            (r'[a-zA-Z_$][\w$-]*(\(.*\))?', Name.Variable),
             (r'\.[\w-]+(\(.*\))?', Name.Variable),
 
             # inline If
             (r'(\?)(\s*)([^}\s]+)(\s*)(:)(\s*)([^}\s]+)(\s*)',
              bygroups(Operator, Text, String, Text, Operator, Text, String, Text)),
+
+            (r'[=!]==?|[<>]=?|&&|\|\||\?\?|\*\*|[=!+\-*/%?:|]', Operator),
+            (r'[\[\](){},;]', Punctuation),
         ],
         'attr': [
             ('".*?"', String, '#pop'),
