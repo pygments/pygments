@@ -15,7 +15,7 @@ from pygments.token import Comment, Keyword, Name, Number, Operator, \
 __all__ = ['JsonnetLexer']
 
 jsonnet_token = r'[^\W\d]\w*'
-jsonnet_function_token = jsonnet_token + r'(?=\()'
+jsonnet_function_token = jsonnet_token + r'(?=\s*\()'
 
 
 def string_rules(quote_mark):
@@ -72,11 +72,18 @@ class JsonnetLexer(RegexLexer):
                 'super', 'true',
              ], suffix=r'\b'), Keyword),
             (r'\s+', Whitespace),
-            (r'function(?=\()', Keyword, 'function_params'),
-            (r'std\.' + jsonnet_function_token, Name.Builtin, 'function_args'),
-            (jsonnet_function_token, Name.Function.Call, 'function_args'),
+            (r'function\b', Keyword, 'function_params'),
+            (r'std\.' + jsonnet_function_token, Name.Builtin),
+            (jsonnet_function_token, Name.Function.Call),
             (jsonnet_token, Name.Variable),
-            (r'[\.()]', Punctuation),
+            (r'\(', Punctuation, 'parentheses'),
+            (r'[\.)]', Punctuation),
+        ],
+        # The arguments of a call, or an expression
+        'parentheses': [
+            (r',', Punctuation),
+            (r'\)', Punctuation, '#pop'),
+            include('root'),
         ],
         'singlestring': string_rules("'"),
         'doublestring': string_rules('"'),
@@ -90,9 +97,11 @@ class JsonnetLexer(RegexLexer):
             (jsonnet_token, Name.Variable),
             (r'\s+', Whitespace),
             ('(?==)', Whitespace, ('#pop', 'local_value')),
+            include('_comments'),
         ],
         'local_value': [
             (r'=', Operator),
+            (r',', Punctuation, ('#pop', 'local_name')),
             (r';', Punctuation, '#pop'),
             include('root'),
         ],
@@ -108,18 +117,13 @@ class JsonnetLexer(RegexLexer):
             (r',', Punctuation),
             (r'\s+', Whitespace),
             (r'=', Operator, 'function_param_default'),
-        ],
-        'function_args': [
-            (r'\(', Punctuation),
-            (r'\)', Punctuation, '#pop'),
-            (r',', Punctuation),
-            (r'\s+', Whitespace),
-            include('root'),
+            include('_comments'),
         ],
         'object': [
             (r'\s+', Whitespace),
             (r'local\b', Keyword, 'object_local_name'),
             (r'assert\b', Keyword, 'object_assert'),
+            (r'for\b', Keyword, 'object_comprehension'),
             (r'\[', Operator, 'field_name_expr'),
             (fr'(?={jsonnet_token})', Text, 'field_name'),
             (r'\}', Punctuation, '#pop'),
@@ -147,6 +151,7 @@ class JsonnetLexer(RegexLexer):
         ],
         'field_separator': [
             (r'\s+', Whitespace),
+            (r'(?=\()', Text, 'function_params'),
             (r'\+?::?:?', Punctuation, ('#pop', '#pop', 'field_value')),
             include('_comments'),
         ],
@@ -158,11 +163,19 @@ class JsonnetLexer(RegexLexer):
         'object_assert': [
             (r':', Punctuation),
             (r',', Punctuation, '#pop'),
+            (r'\}', Punctuation, '#pop:2'),
+            include('root'),
+        ],
+        'object_comprehension': [
+            (r'\}', Punctuation, '#pop:2'),
             include('root'),
         ],
         'object_local_name': [
+            (jsonnet_function_token, Name.Function,
+                ('#pop', 'object_local_value', 'function_params')),
             (jsonnet_token, Name.Variable, ('#pop', 'object_local_value')),
             (r'\s+', Whitespace),
+            include('_comments'),
         ],
         'object_local_value': [
             (r'=', Operator),
