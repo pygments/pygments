@@ -1,0 +1,118 @@
+---input---
+{{#each items as |item index|}}
+  {{index}} {{item.name}} {{_id}} {{.}} {{..}} {{../title}}
+{{^}}
+  {{#with ..}}{{&html}}{{/with}}
+{{/each}}
+{{^items}}none{{/items}}
+{{list.[0].[first name]}} {{link href=[my url]}} {{add $x -1.5}}
+{{> "my-partial"}}
+
+---tokens---
+'{{'          Comment.Preproc
+'#'           Literal.Number.Attribute
+'each'        Literal.Number.Attribute
+' '           Text
+'items'       Name.Variable
+' '           Text
+'as'          Keyword
+' '           Text
+'|'           Punctuation
+'item'        Name.Variable
+' '           Text
+'index'       Name.Variable
+'|'           Punctuation
+'}}'          Comment.Preproc
+'\n  '        Other
+'{{'          Comment.Preproc
+'index'       Name.Variable
+'}}'          Comment.Preproc
+' '           Other
+'{{'          Comment.Preproc
+'item'        Name.Variable
+'.name'       Name.Variable
+'}}'          Comment.Preproc
+' '           Other
+'{{'          Comment.Preproc
+'_id'         Name.Variable
+'}}'          Comment.Preproc
+' '           Other
+'{{'          Comment.Preproc
+'.'           Name.Variable
+'}}'          Comment.Preproc
+' '           Other
+'{{'          Comment.Preproc
+'..'          Name.Variable
+'}}'          Comment.Preproc
+' '           Other
+'{{'          Comment.Preproc
+'../title'    Name.Variable
+'}}'          Comment.Preproc
+'\n'          Other
+
+'{{'          Comment.Preproc
+'^'           Literal.Number.Attribute
+'}}'          Comment.Preproc
+'\n  '        Other
+'{{'          Comment.Preproc
+'#'           Literal.Number.Attribute
+'with'        Literal.Number.Attribute
+' '           Text
+'..'          Name.Variable
+'}}'          Comment.Preproc
+'{{'          Comment.Preproc
+'&'           Operator
+'html'        Name.Variable
+'}}'          Comment.Preproc
+'{{'          Comment.Preproc
+'/'           Literal.Number.Attribute
+'with'        Literal.Number.Attribute
+'}}'          Comment.Preproc
+'\n'          Other
+
+'{{'          Comment.Preproc
+'/'           Literal.Number.Attribute
+'each'        Literal.Number.Attribute
+'}}'          Comment.Preproc
+'\n'          Other
+
+'{{'          Comment.Preproc
+'^'           Literal.Number.Attribute
+'items'       Literal.Number.Attribute
+'}}'          Comment.Preproc
+'none'        Other
+'{{'          Comment.Preproc
+'/'           Literal.Number.Attribute
+'items'       Literal.Number.Attribute
+'}}'          Comment.Preproc
+'\n'          Other
+
+'{{'          Comment.Preproc
+'list'        Name.Variable
+'.[0]'        Name.Variable
+'.[first name]' Name.Variable
+'}}'          Comment.Preproc
+' '           Other
+'{{'          Comment.Preproc
+'link'        Name.Variable
+' '           Text
+'href'        Name.Attribute
+'='           Operator
+'[my url]'    Name.Variable
+'}}'          Comment.Preproc
+' '           Other
+'{{'          Comment.Preproc
+'add'         Name.Variable
+' '           Text
+'$x'          Name.Variable
+' '           Text
+'-1.5'        Literal.Number
+'}}'          Comment.Preproc
+'\n'          Other
+
+'{{'          Comment.Preproc
+'>'           Keyword
+' '           Text
+'"my-partial"' Literal.String.Double
+'}}'          Comment.Preproc
+'\n'          Other
