@@ -1882,8 +1882,11 @@ class HandlebarsLexer(RegexLexer):
             (r'(\{\{\{)(\s*)', bygroups(Comment.Special, Text), 'tag'),
 
             # {{blockOpen {{#blockOpen {{/blockClose with optional tilde ~
-            (r'(\{\{)([#~/]+)([^\s}]*)',
+            # and inverted sections {{^foo}}
+            (r'(\{\{)([#~/^]+)([^\s}]*)',
              bygroups(Comment.Preproc, Number.Attribute, Number.Attribute), 'tag'),
+            # unescaped {{&expression
+            (r'(\{\{)(&)', bygroups(Comment.Preproc, Operator), 'tag'),
             (r'(\{\{)(\s*)', bygroups(Comment.Preproc, Text), 'tag'),
         ],
 
@@ -1902,8 +1905,19 @@ class HandlebarsLexer(RegexLexer):
             (r'(#?>)(\s*)([\w-]+)', bygroups(Keyword, Text, Name.Variable)),
             (r'(>)(\s*)(\()', bygroups(Keyword, Text, Punctuation),
              'dynamic-partial'),
+            (r'>', Keyword),
+
+            # Block parameters {{#each ... as |item index|}}
+            (r'(as)(\s+)(\|)', bygroups(Keyword, Text, Punctuation),
+             'block-params'),
 
             include('generic'),
+        ],
+        'block-params': [
+            (r'\s+', Text),
+            (r'\|', Punctuation, '#pop'),
+            (r'[^\s|}]+', Name.Variable),
+            default('#pop'),
         ],
         'dynamic-partial': [
             (r'\s+', Text),
@@ -1918,9 +1932,12 @@ class HandlebarsLexer(RegexLexer):
             include('generic'),
         ],
         'variable': [
-            (r'[()/@a-zA-Z][\w-]*', Name.Variable),
-            (r'\.[\w-]+', Name.Variable),
-            (r'(this/|\./|(\.\./)+)[\w-]+', Name.Variable),
+            (r'[()/@a-zA-Z_$][\w$-]*', Name.Variable),
+            (r'\.[\w$-]+', Name.Variable),
+            (r'(this/|\./|(\.\./)+)[\w$-]+', Name.Variable),
+            # any text in brackets is a name: {{list.[0].[first name]}}
+            (r'\.?\[[^\[\]]*\]', Name.Variable),
+            (r'\.\.?', Name.Variable),
         ],
         'generic': [
             include('variable'),
@@ -1928,8 +1945,8 @@ class HandlebarsLexer(RegexLexer):
             # borrowed from DjangoLexer
             (r'(?<!\\):?"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
             (r"(?<!\\):?'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
-            (r"0[xX][0-9a-fA-F]+[Ll]?|"
-             r"[0-9]+(?:\.[0-9]*)?(?:[eE][+-]?[0-9]+)?[flFLdD]?", Number),
+            (r"-?0[xX][0-9a-fA-F]+[Ll]?|"
+             r"-?[0-9]+(?:\.[0-9]*)?(?:[eE][+-]?[0-9]+)?[flFLdD]?", Number),
         ]
     }
 
