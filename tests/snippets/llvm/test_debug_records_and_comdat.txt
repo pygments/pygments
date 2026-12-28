@@ -1,0 +1,146 @@
+---input---
+$f = comdat any
+$"a b" = comdat nodeduplicate
+define void @f(ptr captures(address) %p) comdat($f) {
+  #dbg_value(i32 0, !1, !DIExpression(), !2)
+  #dbg_declare(ptr %p, !1, !DIExpression(), !2)
+  %a = zext nneg i32 1 to i64
+  %b = icmp samesign ult i32 1, 2
+  ret void
+}
+declare void @g() memory(argmem: readwrite)
+
+---tokens---
+'$f'          Name.Variable.Global
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'comdat'      Keyword
+' '           Text.Whitespace
+'any'         Keyword
+'\n'          Text.Whitespace
+
+'$"a b"'      Name.Variable.Global
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'comdat'      Keyword
+' '           Text.Whitespace
+'nodeduplicate' Keyword
+'\n'          Text.Whitespace
+
+'define'      Keyword
+' '           Text.Whitespace
+'void'        Keyword
+' '           Text.Whitespace
+'@f'          Name.Variable.Global
+'('           Punctuation
+'ptr'         Keyword.Type
+' '           Text.Whitespace
+'captures'    Keyword
+'('           Punctuation
+'address'     Keyword
+')'           Punctuation
+' '           Text.Whitespace
+'%p'          Name.Variable
+')'           Punctuation
+' '           Text.Whitespace
+'comdat'      Keyword
+'('           Punctuation
+'$f'          Name.Variable.Global
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'#dbg_value'  Keyword
+'('           Punctuation
+'i32'         Keyword.Type
+' '           Text.Whitespace
+'0'           Literal.Number
+','           Punctuation
+' '           Text.Whitespace
+'!1'          Name.Variable.Anonymous
+','           Punctuation
+' '           Text.Whitespace
+'!DIExpression' Name.Variable
+'('           Punctuation
+')'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'!2'          Name.Variable.Anonymous
+')'           Punctuation
+'\n  '        Text.Whitespace
+'#dbg_declare' Keyword
+'('           Punctuation
+'ptr'         Keyword.Type
+' '           Text.Whitespace
+'%p'          Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'!1'          Name.Variable.Anonymous
+','           Punctuation
+' '           Text.Whitespace
+'!DIExpression' Name.Variable
+'('           Punctuation
+')'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'!2'          Name.Variable.Anonymous
+')'           Punctuation
+'\n  '        Text.Whitespace
+'%a'          Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'zext'        Keyword
+' '           Text.Whitespace
+'nneg'        Keyword
+' '           Text.Whitespace
+'i32'         Keyword.Type
+' '           Text.Whitespace
+'1'           Literal.Number
+' '           Text.Whitespace
+'to'          Keyword
+' '           Text.Whitespace
+'i64'         Keyword.Type
+'\n  '        Text.Whitespace
+'%b'          Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'icmp'        Keyword
+' '           Text.Whitespace
+'samesign'    Keyword
+' '           Text.Whitespace
+'ult'         Keyword
+' '           Text.Whitespace
+'i32'         Keyword.Type
+' '           Text.Whitespace
+'1'           Literal.Number
+','           Punctuation
+' '           Text.Whitespace
+'2'           Literal.Number
+'\n  '        Text.Whitespace
+'ret'         Keyword
+' '           Text.Whitespace
+'void'        Keyword
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'declare'     Keyword
+' '           Text.Whitespace
+'void'        Keyword
+' '           Text.Whitespace
+'@g'          Name.Variable.Global
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'memory'      Keyword
+'('           Punctuation
+'argmem:'     Name.Label
+' '           Text.Whitespace
+'readwrite'   Keyword
+')'           Punctuation
+'\n'          Text.Whitespace
