@@ -155,6 +155,43 @@ class BashLexer(RegexLexer):
         ],
     }
 
+    def get_tokens_unprocessed(self, text, stack=('root',)):
+        # Builtin names are ordinary words after the command name. Remember
+        # the surrounding command when entering a command substitution.
+        context = []
+        position = 'command'
+        for index, token, value in super().get_tokens_unprocessed(text, stack):
+            # A redirect target, like an assignment, can span several tokens.
+            if position == 'redirect' and token is not Whitespace:
+                position = 'prefix'
+            if token is Whitespace:
+                if position == 'prefix' or '\n' in value:
+                    position = 'command'
+            elif token is Name.Builtin and position != 'command':
+                token = Text
+            elif token is String.Backtick or (token is Keyword and value in ('$(', ')')):
+                if context and context[-1][0] == value:
+                    _, position = context.pop()
+                else:
+                    context.append((')' if value == '$(' else '`', position))
+                    position = 'command'
+            elif (token is Punctuation and value in (';', '&', '|') or
+                  token is Operator and value in ('&&', '||', '(', ')') or
+                  token in Comment and value.endswith('\n')):
+                position = 'command'
+            elif position == 'command':
+                if token is Name.Variable and not value.startswith('$'):
+                    position = 'prefix'
+                elif token is Text and value.startswith(('<', '>')):
+                    position = 'redirect' if value in ('<', '>', '>>') else 'prefix'
+                elif token is Text and value.startswith(('-', '@')):
+                    # Options to a precommand or a Make recipe prefix.
+                    pass
+                elif token in (Text, Name.Builtin) and value not in (
+                        '!', 'builtin', 'command', 'eval', 'exec', 'time', 'sudo', 'env'):
+                    position = 'arguments'
+            yield index, token, value
+
     def analyse_text(text):
         if shebang_matches(text, r'(ba|z|)sh'):
             return 1
