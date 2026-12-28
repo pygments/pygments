@@ -49,35 +49,34 @@
 '  '          Text.Whitespace
 'main'        Literal.String
 '  '          Text.Whitespace
-"'"           Literal.String
+"'"           Literal.String.Single
 '$remote_addr' Name.Variable
-' '           Text.Whitespace
-'-'           Literal.String
-' '           Text.Whitespace
+' - '         Literal.String.Single
 '$remote_user' Name.Variable
-' '           Text.Whitespace
-'['           Literal.String
-'$time_local]' Name.Variable
-' '           Text.Whitespace
+' ['          Literal.String.Single
+'$time_local' Name.Variable
+'] '          Literal.String.Single
 '$request'    Name.Variable
-' '           Text.Whitespace
-"'"           Literal.String
+' '           Literal.String.Single
+"'"           Literal.String.Single
 '\n                      ' Text.Whitespace
-'\'"'         Literal.String
-'$status"'    Name.Variable
-' '           Text.Whitespace
+"'"           Literal.String.Single
+'"'           Literal.String.Single
+'$status'     Name.Variable
+'" '          Literal.String.Single
 '$body_bytes_sent' Name.Variable
-' '           Text.Whitespace
-'"'           Literal.String
-'$http_referer"' Name.Variable
-' '           Text.Whitespace
-"'"           Literal.String
+' "'          Literal.String.Single
+'$http_referer' Name.Variable
+'" '          Literal.String.Single
+"'"           Literal.String.Single
 '\n                      ' Text.Whitespace
-'\'"'         Literal.String
-'$http_user_agent"' Name.Variable
-' '           Text.Whitespace
-'"'           Literal.String
-'$http_x_forwarded_for"\'' Name.Variable
+"'"           Literal.String.Single
+'"'           Literal.String.Single
+'$http_user_agent' Name.Variable
+'" "'         Literal.String.Single
+'$http_x_forwarded_for' Name.Variable
+'"'           Literal.String.Single
+"'"           Literal.String.Single
 ';'           Punctuation
 '\n\n    '    Text.Whitespace
 '#access_log  logs/access.log  main;\n' Comment.Single
