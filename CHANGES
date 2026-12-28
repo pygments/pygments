@@ -362,6 +362,7 @@ Version 2.22.0
     ``(*$R+*)`` as preprocessor comments (#982, #3374)
   * Devicetree: Support macros and comments in byte strings, such as
     ``[FOO_BYTE 0F /* LUT0 */]`` (#3541)
+  * Diff: Optionally highlight the language of code inside unified diff hunks.
   * Docker: Recognize the ``--platform`` option of ``FROM`` before the base
     image (#3622)
   * Dylan session, Elixir iex session, Erlang erl session, Literate Agda,
