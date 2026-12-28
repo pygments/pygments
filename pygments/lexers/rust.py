@@ -136,9 +136,13 @@ class RustLexer(RegexLexer):
             (r'0o[0-7_]+', Number.Oct, 'number_lit'),
             # Hexadecimal literals
             (r'0[xX][0-9a-fA-F_]+', Number.Hex, 'number_lit'),
-            # Decimal literals
-            (r'[0-9][0-9_]*(\.[0-9_]+[eE][+\-]?[0-9_]+|'
-             r'\.[0-9_]*(?!\.)|[eE][+\-]?[0-9_]+)', Number.Float,
+            # A tuple index, as in `t.0.1`, is not a float literal
+            (r'(?<=[\w)\]?]\.)[0-9]+', Number.Integer),
+            # Decimal literals; a trailing dot makes a float only when no
+            # `.`, `_` or letter follows it, as in `1.max(2)`
+            # (https://doc.rust-lang.org/reference/tokens.html#floating-point-literals)
+            (r'[0-9][0-9_]*(\.[0-9][0-9_]*(?:[eE][+\-]?[0-9_]+)?|'
+             r'\.(?![.\w])|[eE][+\-]?[0-9_]+)', Number.Float,
              'number_lit'),
             (r'[0-9][0-9_]*', Number.Integer, 'number_lit'),
 
