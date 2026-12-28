@@ -9,7 +9,7 @@ module Foo { }
 'modules'     Name.Other
 ':'           Operator
 ' '           Text.Whitespace
-'0'           Keyword.Type
+'0'           Literal.Number.Float
 ' '           Text.Whitespace
 '}'           Punctuation
 '\n'          Text.Whitespace

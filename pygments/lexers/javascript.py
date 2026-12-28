@@ -208,7 +208,9 @@ class TypeScriptLexer(JavascriptLexer):
              bygroups(Keyword.Declaration, Whitespace, Name.Other, Whitespace,
                       Operator, Whitespace, Punctuation), ('object', 'object-key')),
             # Match stuff like: (function: return type)
-            (r'([\w?.$]{1,100})(\s*)(:)(\s*)([\w?.$]+)',
+            # but a number or constant after the colon is a value
+            (r'([\w?.$]{1,100})(\s*)(:)(\s*)'
+             r'(?!\.?\d|(?:true|false|null|undefined)\b)([\w?.$]+)',
              bygroups(Name.Other, Whitespace, Operator, Whitespace, Keyword.Type)),
             # Match stuff like: Decorators
             (r'@' + JS_IDENT_LOOSE, Keyword.Declaration),
