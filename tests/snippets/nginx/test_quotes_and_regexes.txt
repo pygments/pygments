@@ -1,0 +1,183 @@
+---input---
+add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+log_format main '$remote_addr [$time_local] "$request" ${status}'
+                'it\'s';
+map $http_user_agent $old {
+    default 0;
+    "~*MSIE [1-6]" 1;
+    '' 1;
+}
+server {
+    server_name ~^(www\.)?(?<domain>.+)$;
+    index online.html;
+    if ($http_cookie ~* "id=([^;]+)(?:;|$)") { set $id $1; }
+    if ($request_method !~ 'GET|HEAD') { return 405; }
+    location ~* \.(jpg|png)$ { expires 30d; }
+    location ~ "^/[0-9]{4}/" { return 301 $scheme://$host$request_uri; }
+    gzip on;
+}
+
+---tokens---
+'add_header'  Keyword
+' '           Text.Whitespace
+'Strict-Transport-Security' Literal.String
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'max-age=31536000; includeSubDomains' Literal.String.Double
+'"'           Literal.String.Double
+' '           Text.Whitespace
+'always'      Literal.String
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'log_format'  Keyword
+' '           Text.Whitespace
+'main'        Literal.String
+' '           Text.Whitespace
+"'"           Literal.String.Single
+'$remote_addr' Name.Variable
+' ['          Literal.String.Single
+'$time_local' Name.Variable
+'] "'         Literal.String.Single
+'$request'    Name.Variable
+'" '          Literal.String.Single
+'${status}'   Name.Variable
+"'"           Literal.String.Single
+'\n                ' Text.Whitespace
+"'"           Literal.String.Single
+'it'          Literal.String.Single
+"\\'"         Literal.String.Escape
+'s'           Literal.String.Single
+"'"           Literal.String.Single
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'map'         Keyword
+' '           Text.Whitespace
+'$http_user_agent' Name.Variable
+' '           Text.Whitespace
+'$old'        Name.Variable
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'default'     Keyword.Namespace
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+';'           Punctuation
+'\n    '      Text.Whitespace
+'"'           Literal.String.Double
+'~*MSIE [1-6]' Literal.String.Double
+'"'           Literal.String.Double
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+';'           Punctuation
+'\n    '      Text.Whitespace
+"'"           Literal.String.Single
+"'"           Literal.String.Single
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'server'      Keyword
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'server_name' Keyword.Namespace
+' '           Text.Whitespace
+'~'           Punctuation
+'^(www\\.)?(?<domain>.+)$' Literal.String.Regex
+';'           Punctuation
+'\n    '      Text.Whitespace
+'index'       Keyword.Namespace
+' '           Text.Whitespace
+'online.html' Literal.String
+';'           Punctuation
+'\n    '      Text.Whitespace
+'if'          Keyword.Namespace
+' '           Text.Whitespace
+'('           Literal.String
+'$http_cookie' Name.Variable
+' '           Text.Whitespace
+'~*'          Punctuation
+' '           Text.Whitespace
+'"id=([^;]+)(?:;|$)"' Literal.String.Regex
+')'           Literal.String
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'set'         Keyword.Namespace
+' '           Text.Whitespace
+'$id'         Name.Variable
+' '           Text.Whitespace
+'$1'          Name.Variable
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n    '      Text.Whitespace
+'if'          Keyword.Namespace
+' '           Text.Whitespace
+'('           Literal.String
+'$request_method' Name.Variable
+' '           Text.Whitespace
+'!~'          Punctuation
+' '           Text.Whitespace
+"'GET|HEAD'"  Literal.String.Regex
+')'           Literal.String
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'return'      Keyword.Namespace
+' '           Text.Whitespace
+'405'         Literal.Number.Integer
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n    '      Text.Whitespace
+'location'    Keyword.Namespace
+' '           Text.Whitespace
+'~*'          Punctuation
+' '           Text.Whitespace
+'\\.(jpg|png)$' Literal.String.Regex
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'expires'     Keyword.Namespace
+' '           Text.Whitespace
+'30d'         Literal.String
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n    '      Text.Whitespace
+'location'    Keyword.Namespace
+' '           Text.Whitespace
+'~'           Punctuation
+' '           Text.Whitespace
+'"^/[0-9]{4}/"' Literal.String.Regex
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'return'      Keyword.Namespace
+' '           Text.Whitespace
+'301'         Literal.Number.Integer
+' '           Text.Whitespace
+'$scheme'     Name.Variable
+':'           Punctuation
+'//'          Literal.String
+'$host'       Name.Variable
+'$request_uri' Name.Variable
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n    '      Text.Whitespace
+'gzip'        Keyword.Namespace
+' '           Text.Whitespace
+'on'          Name.Constant
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

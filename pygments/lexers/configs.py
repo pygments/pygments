@@ -648,6 +648,9 @@ class NginxConfLexer(RegexLexer):
         ],
         'block': [
             (r'\}', Punctuation, '#pop:2'),
+            # the parameters of a map block can be quoted
+            (r'"', String.Double, ('stmt', 'double-quoted')),
+            (r"'", String.Single, ('stmt', 'single-quoted')),
             (r'[^\s;#]+', Keyword.Namespace, 'stmt'),
             include('base'),
         ],
@@ -658,19 +661,38 @@ class NginxConfLexer(RegexLexer):
         ],
         'base': [
             (r'#.*\n', Comment.Single),
-            (r'on|off', Name.Constant),
-            (r'\$[^\s;#()]+', Name.Variable),
+            (r'(on|off)(?=[\s;]|$)', Name.Constant),
+            (r'\$(\w+|\{\w+\})', Name.Variable),
+            (r'"', String.Double, 'double-quoted'),
+            (r"'", String.Single, 'single-quoted'),
             (r'([a-z0-9.-]+)(:)([0-9]+)',
              bygroups(Name, Punctuation, Number.Integer)),
             (r'[a-z-]+/[a-z-+]+', String),  # mimetype
             # (r'[a-zA-Z._-]+', Keyword),
             (r'[0-9]+[km]?(?=[\s;#{}]|$)', Number.Integer),
-            (r'(~)(\s*)([^\s{]+)', bygroups(Punctuation, Whitespace, String.Regex)),
+            (r'(!?~\*?)(\s*)("(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\'|'
+             r'(?:[^\s{;\\]|\\.)+)',
+             bygroups(Punctuation, Whitespace, String.Regex)),
             (r'[:=~]', Punctuation),
             (r'[^\s;#{}$]+', String),  # catch all
             (r'/[^\s;#]*', Name),  # pathname
             (r'\s+', Whitespace),
             (r'[$;]', Text),  # leftover characters
+        ],
+        'double-quoted': [
+            (r'"', String.Double, '#pop'),
+            (r'[^"\\$]+', String.Double),
+            include('quoted'),
+        ],
+        'single-quoted': [
+            (r"'", String.Single, '#pop'),
+            (r"[^'\\$]+", String.Single),
+            include('quoted'),
+        ],
+        'quoted': [
+            (r'\\.', String.Escape),
+            (r'\$(\w+|\{\w+\})', Name.Variable),
+            (r'[\\$]', String),
         ],
     }
 
