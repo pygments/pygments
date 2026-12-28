@@ -69,9 +69,13 @@ class HtmlLexer(RegexLexer):
         ],
         'tag': [
             (r'\s+', Text),
-            (r'([\w:-]+\s*)(=)(\s*)', bygroups(Name.Attribute, Operator, Text),
-             'attr'),
-            (r'[\w:-]+', Name.Attribute),
+            # As in the HTML parsing rules, an attribute name runs up to
+            # whitespace, a quote, '/', '=' or '>', so the attribute names of
+            # frameworks (@click, x-on:click.away, [value], (click), *ngIf,
+            # #ref) are names too.
+            (r'''([^\s"'<>/=]+\s*)(=)(\s*)''',
+             bygroups(Name.Attribute, Operator, Text), 'attr'),
+            (r'''[^\s"'<>/=]+''', Name.Attribute),
             (r'(/?)(\s*)(>)', bygroups(Punctuation, Text, Punctuation), '#pop'),
         ],
         'script-content': [
