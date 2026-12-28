@@ -1,0 +1,139 @@
+---input---
+class Buffer {
+public:
+    Buffer(int n) noexcept : size_(n) {}
+    ~Buffer() {}
+    Buffer(const Buffer &) = delete;
+    virtual ~Buffer();
+};
+Buffer::Buffer(int n) : size_(n) {}
+Buffer::~Buffer() {}
+[[using gnu: pure]] int hash(int x);
+call(a, b);
+
+---tokens---
+'class'       Keyword
+' '           Text.Whitespace
+'Buffer'      Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'public'      Keyword
+':'           Operator
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Buffer'      Name.Function
+'('           Punctuation
+'int'         Keyword.Type
+' '           Text.Whitespace
+'n'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'noexcept'    Keyword
+' '           Text.Whitespace
+':'           Operator
+' '           Text.Whitespace
+'size_'       Name
+'('           Punctuation
+'n'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'~Buffer'     Name.Function
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Buffer'      Name.Function
+'('           Punctuation
+'const'       Keyword
+' '           Text.Whitespace
+'Buffer'      Name
+' '           Text.Whitespace
+'&'           Operator
+')'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'delete'      Keyword
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'virtual'     Keyword
+' '           Text.Whitespace
+'~Buffer'     Name.Function
+'('           Punctuation
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'Buffer::Buffer' Name.Function
+'('           Punctuation
+'int'         Keyword.Type
+' '           Text.Whitespace
+'n'           Name
+')'           Punctuation
+' '           Text.Whitespace
+':'           Operator
+' '           Text.Whitespace
+'size_'       Name
+'('           Punctuation
+'n'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'Buffer::~Buffer' Name.Function
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'[['          Punctuation
+'using'       Keyword
+' '           Text.Whitespace
+'gnu'         Name.Attribute
+':'           Punctuation
+' '           Text.Whitespace
+'pure'        Name.Attribute
+']]'          Punctuation
+' '           Text.Whitespace
+'int'         Keyword.Type
+' '           Text.Whitespace
+'hash'        Name.Function
+'('           Punctuation
+'int'         Keyword.Type
+' '           Text.Whitespace
+'x'           Name
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'call'        Name
+'('           Punctuation
+'a'           Name
+','           Punctuation
+' '           Text.Whitespace
+'b'           Name
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace

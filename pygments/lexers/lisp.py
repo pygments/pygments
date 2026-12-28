@@ -588,7 +588,7 @@ class HyLexer(RegexLexer):
             (r'0[xX][a-fA-F0-9]+', Number.Hex),
 
             # strings, symbols and characters
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String),
             (r"'" + valid_name, String.Symbol),
             (r"\\(.|[a-z]+)", String.Char),
             (r'^(\s*)([rRuU]{,2}"""[\s\S]*?""")', bygroups(Text, String.Doc)),
@@ -1670,7 +1670,7 @@ class NewLispLexer(RegexLexer):
             (r'\s+', Whitespace),
 
             # strings, symbols and characters
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String),
 
             # braces
             (r'\{', String, "bracestring"),
@@ -2561,7 +2561,7 @@ class CPSALexer(RegexLexer):
             # (r'(#e|#i|#b|#o|#d|#x)[\d.]+', Number),
 
             # strings, symbols and characters
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String),
             (r"'" + valid_name, String.Symbol),
             (r"#\\([()/'\"._!§$%& ?=+-]|[a-zA-Z0-9]+)", String.Char),
 
@@ -2773,7 +2773,7 @@ class XtlangLexer(RegexLexer):
             (r'(#b|#o|#x)[\d.]+', Number),
 
             # strings
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String),
 
             # true/false constants
             (r'#t|#f', Name.Constant),
@@ -2852,7 +2852,7 @@ class FennelLexer(RegexLexer):
             (r'-?\d+\.\d+', Number.Float),
             (r'-?\d+', Number.Integer),
 
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String),
 
             (r'true|false|nil', Name.Constant),
 

@@ -2700,7 +2700,7 @@ class MatlabLexer(RegexLexer):
             # `cd ./ foo`.).  Here, the regex checks that the first word in the
             # line is not followed by <spaces> and then
             # (equal | open-parenthesis | <operator><space> | <space>).
-            (rf'(?:^|(?<=;))([^\S\n]*)(\w+)(\s+)(?!=|\(|{_operators}\s|\s)',
+            (rf'(?:^|(?<=;))([^\S\n]*)(\w+)([^\S\n]+)(?!=|\(|{_operators}\s|\s)',
              bygroups(Whitespace, Name, Whitespace), 'commandargs'),
 
             include('expressions')

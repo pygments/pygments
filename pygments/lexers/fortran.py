@@ -42,8 +42,7 @@ class FortranLexer(RegexLexer):
 
     def __init__(self, **options):
         escapes = get_bool_opt(options, 'backslash_escapes', False)
-        self._tokens = self.__class__.get_variant_tokens(
-            'escapes' if escapes else 'literal')
+        self._use_variant('escapes' if escapes else 'literal')
         RegexLexer.__init__(self, **options)
 
     # Data Types: INTEGER, REAL, COMPLEX, LOGICAL, CHARACTER and DOUBLE PRECISION
@@ -108,11 +107,10 @@ class FortranLexer(RegexLexer):
              Keyword.Type),
 
             # Operators
-            (r'\*\*|\*|\+|-|/|<|>|<=|>=|==|/=|=', Operator),
+            (r'\*\*|\*|\+|-|/=|/|=>|<=|>=|==|=|<|>', Operator),
 
             (r'::', Keyword.Declaration),
 
-            (r'[()\[\],:&%;.]', Punctuation),
             # Intrinsics
             (words((
                 'Abort', 'Abs', 'Access', 'AChar', 'ACos', 'ACosH', 'AdjustL',
@@ -171,6 +169,8 @@ class FortranLexer(RegexLexer):
             (r'\.(true|false)\.', Name.Builtin),
             # Comparing Operators
             (r'\.(eq|ne|lt|le|gt|ge|not|and|or|eqv|neqv)\.', Operator.Word),
+
+            (r'[()\[\],:&%;.]', Punctuation),
         ],
 
         'nums': [

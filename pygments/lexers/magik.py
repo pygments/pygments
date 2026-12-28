@@ -134,8 +134,8 @@ class MagikLexer(RegexLexer):
             (r"[\w?!]+(?=[ \t]*\()", Name.Function.Call, "operand"),
             (r"[\w?!]+", Name, "operand"),
             # Strings
-            (r'"([^"\\\n]|\\.)*"', String.Double, "operand"),
-            (r"'([^'\\\n]|\\.)*'", String.Single, "operand"),
+            (r'(?<!\\)"([^"\\\n]|\\.)*"', String.Double, "operand"),
+            (r"(?<!\\)'([^'\\\n]|\\.)*'", String.Single, "operand"),
             # Character literal
             (r"%([a-zA-Z][a-zA-Z0-9_?!]*|.| )", String.Char, "operand"),
             (r"\\", String.Regex),

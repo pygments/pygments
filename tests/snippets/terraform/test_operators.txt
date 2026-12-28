@@ -1,0 +1,203 @@
+---input---
+count   = var.enabled && !var.dry_run || var.force ? 1 : 0
+small   = var.size < 10 || var.size <= local.limit
+large   = var.size > 10 || var.size >= local.limit
+same    = var.size == 10
+other   = var.size != 10
+total   = (length(var.zones) + 1) * 2 / 3 % 4 - 1
+ids     = aws_instance.web[*].id
+names   = { for key, value in var.tags : key => upper(value) }
+ports   = { for rule in var.rules : "${rule.name}" => rule.port if rule.port == 80 }
+
+---tokens---
+'count'       Name.Attribute
+'   '         Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'var.enabled' Name.Variable
+' '           Text.Whitespace
+'&&'          Operator
+' '           Text.Whitespace
+'!'           Operator
+'var.dry_run' Name.Variable
+' '           Text.Whitespace
+'||'          Operator
+' '           Text.Whitespace
+'var.force'   Name.Variable
+' '           Text.Whitespace
+'?'           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number
+' '           Text.Whitespace
+':'           Punctuation
+' '           Text.Whitespace
+'0'           Literal.Number
+'\n'          Text.Whitespace
+
+'small'       Name.Attribute
+'   '         Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'var.size'    Name.Variable
+' '           Text.Whitespace
+'<'           Operator
+' '           Text.Whitespace
+'10'          Literal.Number
+' '           Text.Whitespace
+'||'          Operator
+' '           Text.Whitespace
+'var.size'    Name.Variable
+' '           Text.Whitespace
+'<='          Operator
+' '           Text.Whitespace
+'local.limit' Name.Variable
+'\n'          Text.Whitespace
+
+'large'       Name.Attribute
+'   '         Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'var.size'    Name.Variable
+' '           Text.Whitespace
+'>'           Operator
+' '           Text.Whitespace
+'10'          Literal.Number
+' '           Text.Whitespace
+'||'          Operator
+' '           Text.Whitespace
+'var.size'    Name.Variable
+' '           Text.Whitespace
+'>='          Operator
+' '           Text.Whitespace
+'local.limit' Name.Variable
+'\n'          Text.Whitespace
+
+'same'        Name.Attribute
+'    '        Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'var.size'    Name.Variable
+' '           Text.Whitespace
+'=='          Operator
+' '           Text.Whitespace
+'10'          Literal.Number
+'\n'          Text.Whitespace
+
+'other'       Name.Attribute
+'   '         Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'var.size'    Name.Variable
+' '           Text.Whitespace
+'!='          Operator
+' '           Text.Whitespace
+'10'          Literal.Number
+'\n'          Text.Whitespace
+
+'total'       Name.Attribute
+'   '         Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'('           Punctuation
+'length'      Name.Builtin
+'('           Punctuation
+'var.zones'   Name.Variable
+')'           Punctuation
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number
+')'           Punctuation
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'2'           Literal.Number
+' '           Text.Whitespace
+'/'           Operator
+' '           Text.Whitespace
+'3'           Literal.Number
+' '           Text.Whitespace
+'%'           Operator
+' '           Text.Whitespace
+'4'           Literal.Number
+' '           Text.Whitespace
+'-'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number
+'\n'          Text.Whitespace
+
+'ids'         Name.Attribute
+'     '       Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'aws_instance.web' Name.Variable
+'['           Punctuation
+'*'           Operator
+']'           Punctuation
+'.'           Punctuation
+'id'          Name
+'\n'          Text.Whitespace
+
+'names'       Name.Builtin
+'   '         Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'for'         Name
+' '           Text.Whitespace
+'key'         Name
+','           Punctuation
+' '           Text.Whitespace
+'value'       Name
+' '           Text.Whitespace
+'in'          Name
+' '           Text.Whitespace
+'var.tags'    Name.Variable
+' '           Text.Whitespace
+':'           Punctuation
+' '           Text.Whitespace
+'key'         Name
+' '           Text.Whitespace
+'=>'          Operator
+' '           Text.Whitespace
+'upper'       Name.Builtin
+'('           Punctuation
+'value'       Name
+')'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'ports'       Name.Builtin
+'   '         Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'for'         Name
+' '           Text.Whitespace
+'rule'        Name
+' '           Text.Whitespace
+'in'          Name
+' '           Text.Whitespace
+'var.rules'   Name.Variable
+' '           Text.Whitespace
+':'           Punctuation
+' '           Text.Whitespace
+'"${rule.name}"' Literal.String.Double
+' '           Text.Whitespace
+'=>'          Operator
+' '           Text.Whitespace
+'rule.port'   Name.Variable
+' '           Text.Whitespace
+'if'          Name
+' '           Text.Whitespace
+'rule.port'   Name.Variable
+' '           Text.Whitespace
+'=='          Operator
+' '           Text.Whitespace
+'80'          Literal.Number
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace

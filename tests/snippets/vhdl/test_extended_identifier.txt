@@ -1,0 +1,44 @@
+---input---
+signal \Buffer\ : bit; signal \1st value\ : bit;
+x <= \ab\\cd\; -- comment
+y <= \a--b\;
+
+---tokens---
+'signal'      Keyword
+' '           Text.Whitespace
+'\\Buffer\\'  Name
+' '           Text.Whitespace
+':'           Operator
+' '           Text.Whitespace
+'bit'         Keyword.Type
+';'           Punctuation
+' '           Text.Whitespace
+'signal'      Keyword
+' '           Text.Whitespace
+'\\1st value\\' Name
+' '           Text.Whitespace
+':'           Operator
+' '           Text.Whitespace
+'bit'         Keyword.Type
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'<'           Operator
+'='           Operator
+' '           Text.Whitespace
+'\\ab\\\\cd\\' Name
+';'           Punctuation
+' '           Text.Whitespace
+'-- comment'  Comment.Single
+'\n'          Text.Whitespace
+
+'y'           Name
+' '           Text.Whitespace
+'<'           Operator
+'='           Operator
+' '           Text.Whitespace
+'\\a--b\\'    Name
+';'           Punctuation
+'\n'          Text.Whitespace

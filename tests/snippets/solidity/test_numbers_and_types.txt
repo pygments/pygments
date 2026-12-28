@@ -1,0 +1,62 @@
+---input---
+uint x = 1_000_000 + 1e18 + 1.5e3 + 0xFF_ff + 2 ether;
+address payable to = payable(msg.sender);
+bytes32 h; bytes33 b; uint256 y;
+
+---tokens---
+'uint'        Keyword.Type
+' '           Text.Whitespace
+'x'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1_000_000'   Literal.Number.Decimal
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1e18'        Literal.Number.Decimal
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1.5e3'       Literal.Number.Decimal
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'0xFF_ff'     Literal.Number.Hex
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Decimal
+' '           Text.Whitespace
+'ether'       Keyword.Type
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'address payable' Keyword.Type
+' '           Text.Whitespace
+'to'          Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'payable'     Keyword.Type
+'('           Punctuation
+'msg.sender'  Keyword
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'bytes32'     Keyword.Type
+' '           Text.Whitespace
+'h'           Name.Variable
+';'           Punctuation
+' '           Text.Whitespace
+'bytes33'     Text
+' '           Text.Whitespace
+'b'           Text
+';'           Punctuation
+' '           Text.Whitespace
+'uint256'     Keyword.Type
+' '           Text.Whitespace
+'y'           Name.Variable
+';'           Punctuation
+'\n'          Text.Whitespace

@@ -117,8 +117,8 @@ class UrbiscriptLexer(ExtendedRegexLexer):
             (r'(?:[0-9]+(?:(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)?'
              r'((?:rad|deg|grad)|(?:ms|s|min|h|d))?)\b', Number.Float),
             # handle binary blob in strings
-            (r'"', String.Double, "string.double"),
-            (r"'", String.Single, "string.single"),
+            (r'(?<!\\)"', String.Double, "string.double"),
+            (r"(?<!\\)'", String.Single, "string.single"),
         ],
         'string.double': [
             (r'((?:[^"\\]|\\(?!B\(\d+\)\()[\s\S])*)(\\B\((\d+)\)\()', blob_callback),

@@ -883,7 +883,7 @@ class NCLLexer(RegexLexer):
         ],
 
         'strings': [
-            (r'(?s)"(\\.|[^"\\])*"', String.Double),
+            (r'(?s)(?<!\\)"(\\.|[^"\\])*"', String.Double),
         ],
 
         'nums': [

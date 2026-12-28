@@ -94,7 +94,8 @@ class LuaLexer(RegexLexer):
             (r'::', Punctuation, 'label'),
             (r'\.{3}', Punctuation),
             (r'[+\-*%^&|#]|//?|>>|<<|\.\.|[=~<>]=?', Operator),
-            (r'[\[\]{}().,:;]+', Punctuation),
+            # an opening bracket that starts a long string is not punctuation
+            (r'(?:[\]{}().,:;]|\[(?!=*\[))+', Punctuation),
             (r'(and|or|not)\b', Operator.Word),
 
             (words([
@@ -110,7 +111,8 @@ class LuaLexer(RegexLexer):
             (words(all_lua_builtins(), suffix=r'\b'), Name.Builtin),
             (fr'[A-Za-z_]\w*(?={_s_la}*\()', Name.Function.Call),
             (fr'[A-Za-z_]\w*(?={_s_la}*[.:])', Name.Variable, 'varname'),
-            (fr'[A-Za-z_]\w*(?={_s_la}*<[^<>\n]+>)', Name.Variable, 'varname'),
+            (fr'[A-Za-z_]\w*(?={_s_la}*<{_s_la}*{_name}{_s_la}*>)',
+             Name.Variable, 'varname'),
             (r'[A-Za-z_]\w*', Name.Variable),
 
             ("'", String.Single, combined('stringescape', 'sqs')),
@@ -206,7 +208,9 @@ def _luau_make_expression(should_pop, _s, _s_la):
             'true', 'false', 'nil'
         ), suffix=r'\b'), Keyword.Constant, '#pop'),
 
-        (r'\[(=*)\[[.\n]*?\]\1\]', String, '#pop'),
+        (r'(?s)\[(=*)\[.*?\]\1\]', String, '#pop'),
+        # a long string without its end goes to the end of the text
+        (r'(?s)\[=*\[.*', String, '#pop'),
 
         (r'(\.)([a-zA-Z_]\w*)(?=%s*[({"\'])', bygroups(Punctuation, Name.Function.Call), '#pop'),
         (r'(\.)([a-zA-Z_]\w*)', bygroups(Punctuation, Name.Variable), '#pop'),
@@ -286,11 +290,14 @@ class LuauLexer(RegexLexer):
             *_luau_make_expression_special(False),
             (r'\.\.\.', Punctuation),
 
+            (r'@[a-zA-Z_]\w*', Name.Decorator),
+
+            (rf'type\b(?={_s}+function\b)', Keyword.Reserved),
             (rf'type\b(?={_s}+[a-zA-Z_])', Keyword.Reserved, 'type_declaration'),
             (rf'export\b(?={_s}+[a-zA-Z_])', Keyword.Reserved),
 
             (r'(?:\.\.|//|[+\-*/%^<>=])=?', Operator, 'expression'),
-            (r'~=', Operator, 'expression'),
+            (r'~=|#', Operator, 'expression'),
 
             (words((
                 'and', 'or', 'not'
@@ -376,8 +383,8 @@ class LuauLexer(RegexLexer):
 
         'string_escape': [
             (r'\\z\s*', String.Escape),
-            (r'\\(?:[abfnrtvz\\"\'`\{\n])|[\r\n]{1,2}|x[\da-fA-F]{2}|\d{1,3}|'
-             r'u\{\}[\da-fA-F]*\}', String.Escape),
+            (r'\\(?:[abfnrtv\\"\'`\{\n]|\r\n?|x[\da-fA-F]{2}|\d{1,3}|'
+             r'u\{[\da-fA-F]+\})', String.Escape),
         ],
         'string_single': [
             include('string_escape'),
@@ -422,7 +429,7 @@ class LuauLexer(RegexLexer):
             (r"'", String.Single, 'string_single'),
             (r'"', String.Double, 'string_double'),
 
-            (r'[|&\.,\[\]:=]+', Punctuation),
+            (r'[|&\.,\[\]:=?]+', Punctuation),
             (r'->', Punctuation),
 
             (r'typeof\(', Name.Builtin, ('closing_parenthesis_base',
@@ -431,6 +438,9 @@ class LuauLexer(RegexLexer):
         ],
         'type_start': [
             include('ws'),
+
+            # a variadic type (...T) or a leading | or &
+            (r'\.\.\.|[|&]', Punctuation),
 
             (r'\(', Punctuation, ('#pop', 'closing_parenthesis_type')),
             (r'\{', Punctuation, ('#pop', 'closing_brace_type')),
@@ -446,7 +456,10 @@ class LuauLexer(RegexLexer):
         'type_end': [
             include('ws'),
 
-            (r'[|&\.]', Punctuation, 'type_start'),
+            # an optional type (T?) or a type pack (T...)
+            (r'\?|\.\.\.', Punctuation),
+            # but `..` concatenates the value before the type
+            (r'[|&]|\.(?!\.)', Punctuation, 'type_start'),
             (r'->', Punctuation, 'type_start'),
 
             (r'<', Punctuation, 'closing_gt_type'),
@@ -661,7 +674,7 @@ class ChaiscriptLexer(RegexLexer):
             (r'0x[0-9a-fA-F]+', Number.Hex),
             (r'[0-9]+', Number.Integer),
             (r'"', String.Double, 'dqstring'),
-            (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
+            (r"(?<!\\)'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
         ],
         'dqstring': [
             (r'\$\{[^"}]+?\}', String.Interpol),
@@ -1071,7 +1084,7 @@ class AppleScriptLexer(RegexLexer):
             (r'\b({})s?\b'.format('|'.join(StudioClasses)), Name.Builtin),
             (r'\b({})\b'.format('|'.join(StudioCommands)), Name.Builtin),
             (r'\b({})\b'.format('|'.join(References)), Name.Builtin),
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
             (rf'\b({Identifiers})\b', Name.Variable),
             (r'[-+]?(\d+\.\d*|\d*\.\d+)(E[-+][0-9]+)?', Number.Float),
             (r'[-+]?\d+', Number.Integer),
@@ -1220,7 +1233,7 @@ class MOOCodeLexer(RegexLexer):
             # Numbers
             (r'0|[1-9][0-9_]*', Number.Integer),
             # Strings
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String),
             # exceptions
             (r'E_PERM|E_DIV', Name.Exception),
             # db-refs
@@ -1311,7 +1324,7 @@ class HybrisLexer(RegexLexer):
                 'Runnable', 'CGI', 'ClientSocket', 'Socket', 'ServerSocket',
                 'File', 'Console', 'Directory', 'Exception'), suffix=r'\b'),
              Keyword.Type),
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String),
             (r"'\\.'|'[^\\]'|'\\u[0-9a-f]{4}'", String.Char),
             (r'(\.)([a-zA-Z_]\w*)',
              bygroups(Operator, Name.Attribute)),

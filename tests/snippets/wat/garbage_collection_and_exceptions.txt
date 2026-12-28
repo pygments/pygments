@@ -1,0 +1,68 @@
+---input---
+(rec (type $a (sub final (struct (field $x (mut i8))))))
+(tag $e (param i32))
+(try_table (catch_all 0) (throw $e))
+
+---tokens---
+'('           Punctuation
+'rec'         Keyword
+' '           Text
+'('           Punctuation
+'type'        Keyword
+' '           Text
+'$a'          Name.Variable
+' '           Text
+'('           Punctuation
+'sub'         Keyword
+' '           Text
+'final'       Keyword
+' '           Text
+'('           Punctuation
+'struct'      Keyword
+' '           Text
+'('           Punctuation
+'field'       Keyword
+' '           Text
+'$x'          Name.Variable
+' '           Text
+'('           Punctuation
+'mut'         Keyword
+' '           Text
+'i8'          Keyword.Type
+')'           Punctuation
+')'           Punctuation
+')'           Punctuation
+')'           Punctuation
+')'           Punctuation
+')'           Punctuation
+'\n'          Text
+
+'('           Punctuation
+'tag'         Keyword
+' '           Text
+'$e'          Name.Variable
+' '           Text
+'('           Punctuation
+'param'       Keyword
+' '           Text
+'i32'         Keyword.Type
+')'           Punctuation
+')'           Punctuation
+'\n'          Text
+
+'('           Punctuation
+'try_table'   Keyword
+' '           Text
+'('           Punctuation
+'catch_all'   Keyword
+' '           Text
+'0'           Literal.Number.Integer
+')'           Punctuation
+' '           Text
+'('           Punctuation
+'throw'       Name.Builtin
+' '           Text
+'$e'          Name.Variable
+')'           Punctuation
+')'           Punctuation
+'\n'          Text

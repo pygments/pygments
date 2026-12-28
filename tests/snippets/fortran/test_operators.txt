@@ -1,0 +1,77 @@
+The dotted operators and the logical constants are single tokens, and so are
+the relational operators and the pointer assignment.
+
+---input---
+x = a .eq. b .and. c <= d
+p => q
+y = .true.
+z = a >= b .or. a /= b
+w = a ** 2 / 3
+
+---tokens---
+'x'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'.eq.'        Operator.Word
+' '           Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'.and.'       Operator.Word
+' '           Text.Whitespace
+'c'           Name
+' '           Text.Whitespace
+'<='          Operator
+' '           Text.Whitespace
+'d'           Name
+'\n'          Text.Whitespace
+
+'p'           Name
+' '           Text.Whitespace
+'=>'          Operator
+' '           Text.Whitespace
+'q'           Name
+'\n'          Text.Whitespace
+
+'y'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'.true.'      Name.Builtin
+'\n'          Text.Whitespace
+
+'z'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'>='          Operator
+' '           Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'.or.'        Operator.Word
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'/='          Operator
+' '           Text.Whitespace
+'b'           Name
+'\n'          Text.Whitespace
+
+'w'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'**'          Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+' '           Text.Whitespace
+'/'           Operator
+' '           Text.Whitespace
+'3'           Literal.Number.Integer
+'\n'          Text.Whitespace

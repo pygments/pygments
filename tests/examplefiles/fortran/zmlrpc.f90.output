@@ -532,16 +532,12 @@
 ' '           Text.Whitespace
 'debug'       Name
 '='           Operator
-'.'           Punctuation
-'false'       Name
-'.'           Punctuation
+'.false.'     Name.Builtin
 ','           Punctuation
 ' '           Text.Whitespace
 'debugprt'    Name
 '='           Operator
-'.'           Punctuation
-'false'       Name
-'.'           Punctuation
+'.false.'     Name.Builtin
 '\n  '        Text.Whitespace
 'integer'     Keyword.Type
 '      '      Text.Whitespace
@@ -592,8 +588,7 @@
 '('           Punctuation
 ':'           Punctuation
 ')'           Punctuation
-'='           Operator
-'>'           Operator
+'=>'          Operator
 'null'        Name.Builtin
 '('           Punctuation
 ')'           Punctuation
@@ -602,8 +597,7 @@
 '('           Punctuation
 ':'           Punctuation
 ')'           Punctuation
-'='           Operator
-'>'           Operator
+'=>'          Operator
 'null'        Name.Builtin
 '('           Punctuation
 ')'           Punctuation
@@ -616,8 +610,7 @@
 '('           Punctuation
 ':'           Punctuation
 ')'           Punctuation
-'='           Operator
-'>'           Operator
+'=>'          Operator
 'null'        Name.Builtin
 '('           Punctuation
 ')'           Punctuation
@@ -626,8 +619,7 @@
 '('           Punctuation
 ':'           Punctuation
 ')'           Punctuation
-'='           Operator
-'>'           Operator
+'=>'          Operator
 'null'        Name.Builtin
 '('           Punctuation
 ')'           Punctuation
@@ -640,8 +632,7 @@
 '('           Punctuation
 ':'           Punctuation
 ')'           Punctuation
-'='           Operator
-'>'           Operator
+'=>'          Operator
 'null'        Name.Builtin
 '('           Punctuation
 ')'           Punctuation
@@ -650,8 +641,7 @@
 '('           Punctuation
 ':'           Punctuation
 ')'           Punctuation
-'='           Operator
-'>'           Operator
+'=>'          Operator
 'null'        Name.Builtin
 '('           Punctuation
 ')'           Punctuation
@@ -889,8 +879,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
 ')'           Punctuation
@@ -1033,8 +1022,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -1238,8 +1226,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
 ')'           Punctuation
@@ -1374,8 +1361,7 @@
 '('           Punctuation
 'ismth'       Name
 '  '          Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 ' '           Text.Whitespace
 'no_smth_'    Name
 ')'           Punctuation
@@ -1445,8 +1431,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -1527,8 +1512,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -1668,8 +1652,7 @@
 'coarse_mat_' Name
 ')'           Punctuation
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 ' '           Text.Whitespace
 'mat_distr_'  Name
 ')'           Punctuation
@@ -1845,8 +1828,7 @@
 '('           Punctuation
 'ismth'       Name
 '  '          Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 ' '           Text.Whitespace
 'no_smth_'    Name
 ')'           Punctuation
@@ -1896,8 +1878,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -2000,8 +1981,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -2406,8 +2386,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
 ')'           Punctuation
@@ -2479,8 +2458,7 @@
 '('           Punctuation
 'ismth'       Name
 '  '          Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 ' '           Text.Whitespace
 'no_smth_'    Name
 ')'           Punctuation
@@ -2550,8 +2528,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -2633,8 +2610,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -2774,8 +2750,7 @@
 'coarse_mat_' Name
 ')'           Punctuation
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 ' '           Text.Whitespace
 'mat_distr_'  Name
 ')'           Punctuation
@@ -2844,8 +2819,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -2905,8 +2879,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -2950,8 +2923,7 @@
 '('           Punctuation
 'ismth'       Name
 '  '          Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 ' '           Text.Whitespace
 'no_smth_'    Name
 ')'           Punctuation
@@ -3049,8 +3021,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -3202,8 +3173,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -3262,8 +3232,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -3303,8 +3272,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -3444,8 +3412,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
 ')'           Punctuation
@@ -3554,8 +3521,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -3631,8 +3597,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -3780,8 +3745,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
 ')'           Punctuation
@@ -3853,8 +3817,7 @@
 '('           Punctuation
 'ismth'       Name
 '  '          Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 ' '           Text.Whitespace
 'no_smth_'    Name
 ')'           Punctuation
@@ -3924,8 +3887,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -4006,8 +3968,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -4158,8 +4119,7 @@
 'coarse_mat_' Name
 ')'           Punctuation
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 ' '           Text.Whitespace
 'mat_distr_'  Name
 ')'           Punctuation
@@ -4238,8 +4198,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -4325,8 +4284,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -4372,8 +4330,7 @@
 '('           Punctuation
 'ismth'       Name
 '  '          Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 ' '           Text.Whitespace
 'no_smth_'    Name
 ')'           Punctuation
@@ -4471,8 +4428,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -4596,8 +4552,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -4807,8 +4762,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
 ')'           Punctuation
@@ -4949,8 +4903,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -5026,8 +4979,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -5229,8 +5181,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
 ')'           Punctuation
@@ -5260,8 +5211,7 @@
 '('           Punctuation
 'ismth'       Name
 '  '          Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 ' '           Text.Whitespace
 'no_smth_'    Name
 ')'           Punctuation
@@ -5331,8 +5281,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -5413,8 +5362,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -5565,8 +5513,7 @@
 'coarse_mat_' Name
 ')'           Punctuation
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 ' '           Text.Whitespace
 'mat_distr_'  Name
 ')'           Punctuation
@@ -5635,8 +5582,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -5694,8 +5640,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -5781,8 +5726,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -5826,8 +5770,7 @@
 '('           Punctuation
 'ismth'       Name
 '  '          Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 ' '           Text.Whitespace
 'no_smth_'    Name
 ')'           Punctuation
@@ -5925,8 +5868,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -6064,8 +6006,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -6124,8 +6065,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -6169,8 +6109,7 @@
 '('           Punctuation
 'info'        Name
 ' '           Text.Whitespace
-'/'           Operator
-'='           Operator
+'/='          Operator
 '0'           Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -6319,9 +6258,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 'err_act'     Name
-'.'           Punctuation
-'eq'          Name
-'.'           Punctuation
+'.eq.'        Operator.Word
 'act_abort'   Name
 ')'           Punctuation
 ' '           Text.Whitespace

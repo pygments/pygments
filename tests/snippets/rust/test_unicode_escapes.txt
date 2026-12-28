@@ -1,0 +1,86 @@
+---input---
+'\u{1F_600}';
+'\u{4__1_}';
+'\u{10_FF_FF}';
+'\u{41}';
+let x = Foo { c: '\u{4_1}' };
+"\u{1F_600}\u{4__1_}\u{41}" c"\u{00_E6}"
+r"\u{1F_600}" "\u{_41}" "\u{1234567}"
+b"\u{41}" b"\u{4_1}" b"\xFF" cr"\u{4_1}"
+
+---tokens---
+"'\\u{1F_600}'" Literal.String.Char
+';'           Punctuation
+'\n'          Text.Whitespace
+
+"'\\u{4__1_}'" Literal.String.Char
+';'           Punctuation
+'\n'          Text.Whitespace
+
+"'\\u{10_FF_FF}'" Literal.String.Char
+';'           Punctuation
+'\n'          Text.Whitespace
+
+"'\\u{41}'"   Literal.String.Char
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'Foo'         Name
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'c'           Name
+':'           Punctuation
+' '           Text.Whitespace
+"'\\u{4_1}'"  Literal.String.Char
+' '           Text.Whitespace
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'"'           Literal.String
+'\\u{1F_600}' Literal.String.Escape
+'\\u{4__1_}'  Literal.String.Escape
+'\\u{41}'     Literal.String.Escape
+'"'           Literal.String
+' '           Text.Whitespace
+'c"'          Literal.String
+'\\u{00_E6}'  Literal.String.Escape
+'"'           Literal.String
+'\n'          Text.Whitespace
+
+'r"\\u{1F_600}"' Literal.String
+' '           Text.Whitespace
+'"'           Literal.String
+'\\'          Literal.String
+'u{_41}'      Literal.String
+'"'           Literal.String
+' '           Text.Whitespace
+'"'           Literal.String
+'\\'          Literal.String
+'u{1234567}'  Literal.String
+'"'           Literal.String
+'\n'          Text.Whitespace
+
+'b"'          Literal.String
+'\\'          Literal.String
+'u{41}'       Literal.String
+'"'           Literal.String
+' '           Text.Whitespace
+'b"'          Literal.String
+'\\'          Literal.String
+'u{4_1}'      Literal.String
+'"'           Literal.String
+' '           Text.Whitespace
+'b"'          Literal.String
+'\\xFF'       Literal.String.Escape
+'"'           Literal.String
+' '           Text.Whitespace
+'cr"\\u{4_1}"' Literal.String
+'\n'          Text.Whitespace

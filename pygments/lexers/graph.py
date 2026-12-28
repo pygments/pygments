@@ -89,11 +89,15 @@ class CypherLexer(RegexLexer):
             (r'(-\[)(.{0,500}?)(\]-)', bygroups(Operator, using(this), Operator)),
             (r'-->|<--|\[|\]', Operator),
             (r'=~', Operator),
+            # After the relationship patterns, so that '-[', '-->' and '<--' keep
+            # their '-'.  A '/' is not the start of a '//' comment, and '*' stays
+            # punctuation, as in node(*) and count(*).
+            (r'\+=|/(?!/)|[+\-%^]', Operator),
             (r'<|>|<>|=|<=|=>|\(|\)|\||:|,|;', Punctuation),
             (r'[.*{}]', Punctuation),
         ],
         'strings': [
-            (r'([\'"])(?:\\[tbnrf\'"\\]|[^\\])*?\1', String),
+            (r'(?<!\\)([\'"])(?:\\[tbnrf\'"\\]|[^\\])*?\1', String),
             (r'`(?:``|[^`])+`', Name.Variable),
             # query parameters
             (r'\$(?:\w+|`(?:``|[^`])+`)', Name.Variable),

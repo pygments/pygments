@@ -1,0 +1,35 @@
+A quote after a backslash can start a string, too: this is a reference.
+
+---input---
+open(my $in, '<', \"a \"quoted\" line\n");
+print ${ \'text' };
+
+---tokens---
+'open'        Name.Builtin
+'('           Punctuation
+'my'          Keyword
+' '           Text.Whitespace
+'$'           Name.Variable
+'in'          Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+"'<'"         Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'\\'          Operator
+'"a \\"quoted\\" line\\n"' Literal.String
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'print'       Keyword
+' '           Text.Whitespace
+'$'           Name.Variable
+'{'           Punctuation
+' '           Text.Whitespace
+'\\'          Operator
+"'text'"      Literal.String
+' '           Text.Whitespace
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace

@@ -226,8 +226,8 @@ class CssLexer(RegexLexer):
             (rf'(@)({_ident_char}+)', bygroups(Punctuation, Keyword), 'atrule'),
             (rf'{_ident_char}+', Name.Tag),
             (r'[~^*!%&$\[\]()<>|+=@:;,./?-]', Operator),
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
-            (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
+            (r"(?<!\\)'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
         ],
         'atrule': [
             (r'\{', Punctuation, ('#pop', 'content')),
@@ -254,7 +254,6 @@ class CssLexer(RegexLexer):
             (r'\s+', Whitespace),
             (r'\}', Punctuation, '#pop'),
             (r';', Punctuation),
-            (r'^@.*?$', Comment.Preproc),
 
             (words(_vendor_prefixes,), Keyword.Pseudo),
             (r'('+r'|'.join(_css_properties)+r')(\s*)(:)',
@@ -294,8 +293,8 @@ class CssLexer(RegexLexer):
             (r'-{1,2}[a-zA-Z_][\w-]*', Name.Variable),
             (r'[~^*!%&<>|+=@:./?-]+', Operator),
             (r'[\[\](),]+', Punctuation),
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
-            (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
+            (r"(?<!\\)'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
             (r'[a-zA-Z_][\w-]*', Name),
             (r';', Punctuation, '#pop'),
             (r'\}', Punctuation, '#pop:2'),
@@ -319,8 +318,8 @@ class CssLexer(RegexLexer):
             include('numeric-values'),
             (r'[*+/<>-]', Operator),
             (r',', Punctuation),
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
-            (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
+            (r"(?<!\\)'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
             (r'[a-zA-Z_][\w-]*', Name),
             # a group, as in `calc((1px + 2px) * 3)`
             (r'\(', Punctuation, 'function-start'),
@@ -617,7 +616,18 @@ class ScssLexer(RegexLexer):
             # A declaration ends with ``;`` or ``}`` before any ``{`` opens a block.
             (r'([\w-]+)([ \t]*)(:)(?=(?:#\{[^}]*\}|[^;{}])*[;}])',
              bygroups(Name.Attribute, Whitespace, Operator), 'value'),
+            # The same for a property name with interpolation in it.
+            (r'([\w-]*)(?=(?:#\{[^}]*\}[\w-]*)+[ \t]*:'
+             r'(?:#\{[^}]*\}|[^;{}])*[;}])',
+             bygroups(Name.Attribute), 'interpolated-attr'),
             default('selector'),
+        ],
+
+        'interpolated-attr': [
+            (r'#\{', String.Interpol, 'interpolation'),
+            (r'[\w-]+', Name.Attribute),
+            (r'([ \t]*)(:)', bygroups(Whitespace, Operator), ('#pop', 'value')),
+            default('#pop'),
         ],
 
         'attr': [

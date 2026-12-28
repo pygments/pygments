@@ -1,0 +1,34 @@
+Blanks at the end of a line, and a value that is empty.
+
+---input---
+description: a long 
+  text, continued 
+seeAlso: 
+jpegPhoto:: abc= 
+mail: bob@example.com
+
+---tokens---
+'description' Name.Attribute
+':'           Punctuation
+' '           Text.Whitespace
+'a long'      Literal.String
+' \n '        Text.Whitespace
+' '           Text.Whitespace
+'text, continued' Literal.String
+' \n'         Text.Whitespace
+
+'seeAlso'     Name.Attribute
+':'           Punctuation
+' \n'         Text.Whitespace
+
+'jpegPhoto'   Name.Attribute
+'::'          Punctuation
+' '           Text.Whitespace
+'abc='        Literal.String
+' \n'         Text.Whitespace
+
+'mail'        Name.Attribute
+':'           Punctuation
+' '           Text.Whitespace
+'bob@example.com' Literal.String
+'\n'          Text.Whitespace

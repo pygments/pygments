@@ -29,8 +29,7 @@
 ' '           Text.Whitespace
 ':controller' Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 '/admin/proben' Literal.String.Single
@@ -65,8 +64,7 @@
 ' '           Text.Whitespace
 ':controller' Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 '/admin/proben' Literal.String.Single
@@ -115,8 +113,7 @@
 ' '           Text.Whitespace
 ':controller' Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 '/admin/user' Literal.String.Single
@@ -169,8 +166,7 @@
 ' '           Text.Whitespace
 ':partial'    Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'user_form'   Literal.String.Single
@@ -179,8 +175,7 @@
 ' '           Text.Whitespace
 ':object'     Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 '@user'       Name.Variable.Instance
 ' '           Text.Whitespace
@@ -206,8 +201,7 @@
 ' '           Text.Whitespace
 ':partial'    Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'user_form'   Literal.String.Single
@@ -216,8 +210,7 @@
 ' '           Text.Whitespace
 ':object'     Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 '@user'       Name.Variable.Instance
 ' '           Text.Whitespace
@@ -386,8 +379,7 @@
 ' '           Text.Whitespace
 ':partial'    Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'form'        Literal.String.Single
@@ -396,8 +388,7 @@
 ' '           Text.Whitespace
 ':object'     Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 '@user'       Name.Variable.Instance
 ' '           Text.Whitespace
@@ -569,8 +560,7 @@
 ' '           Text.Whitespace
 ':partial'    Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'head'        Literal.String.Single
@@ -584,8 +574,7 @@
 ' '           Text.Whitespace
 ':partial'    Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'day'         Literal.String.Single
@@ -594,8 +583,7 @@
 ' '           Text.Whitespace
 ':collection' Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 '@days'       Name.Variable.Instance
 ' '           Text.Whitespace
@@ -759,8 +747,7 @@
 ' '           Text.Whitespace
 ':controller' Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'admin/auftritte' Literal.String.Single
@@ -769,16 +756,14 @@
 ' '           Text.Whitespace
 ':action'     Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 ':edit'       Literal.String.Symbol
 ','           Punctuation
 ' '           Text.Whitespace
 ':id'         Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 'auftritt'    Name
 ' '           Text.Whitespace
@@ -1007,8 +992,7 @@
 ' '           Text.Whitespace
 ':partial'    Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'member'      Literal.String.Single
@@ -1017,8 +1001,7 @@
 ' '           Text.Whitespace
 ':collection' Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 '@members'    Name.Variable.Instance
 ' '           Text.Whitespace
@@ -1088,8 +1071,7 @@
 ' '           Text.Whitespace
 ':action'     Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 ':index'      Literal.String.Symbol
 ' '           Text.Whitespace
@@ -1121,8 +1103,7 @@
 ' '           Text.Whitespace
 ':page'       Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 '@member_pages' Name.Variable.Instance
 '.'           Operator
@@ -1143,8 +1124,7 @@
 ' '           Text.Whitespace
 ':action'     Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 ':all'        Literal.String.Symbol
 ' '           Text.Whitespace
@@ -1169,8 +1149,7 @@
 ' '           Text.Whitespace
 ':page'       Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 '@member_pages' Name.Variable.Instance
 '.'           Operator
@@ -1198,8 +1177,7 @@
 ' '           Text.Whitespace
 ':action'     Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 ':select_instrument' Literal.String.Symbol
 ' '           Text.Whitespace
@@ -1227,8 +1205,7 @@
 ' '           Text.Whitespace
 ':partial'    Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'member'      Literal.String.Single
@@ -1237,8 +1214,7 @@
 ' '           Text.Whitespace
 ':collection' Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 '@members'    Name.Variable.Instance
 ' '           Text.Whitespace
@@ -1300,16 +1276,14 @@
 ' '           Text.Whitespace
 ':action'     Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 ':instrument' Literal.String.Symbol
 ','           Punctuation
 ' '           Text.Whitespace
 ':id'         Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 'instr'       Name
 '.'           Operator
@@ -1543,8 +1517,7 @@
 ' '           Text.Whitespace
 ':encode'     Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'javascript'  Literal.String.Single
@@ -1585,16 +1558,14 @@
 ' '           Text.Whitespace
 ':action'     Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 ':show'       Literal.String.Symbol
 ','           Punctuation
 ' '           Text.Whitespace
 ':id'         Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 'member'      Name
 ' '           Text.Whitespace
@@ -2033,8 +2004,7 @@
 ' '           Text.Whitespace
 ':alt'        Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'Jobst Liebrecht' Literal.String.Single
@@ -2043,8 +2013,7 @@
 ' '           Text.Whitespace
 ':title'      Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'Jobst Liebrecht' Literal.String.Single
@@ -2053,8 +2022,7 @@
 ' '           Text.Whitespace
 ':class'      Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'pic_right'   Literal.String.Single
@@ -2201,8 +2169,7 @@
 ' '           Text.Whitespace
 ':action_suffix' Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 '('           Punctuation
 'action'      Name
@@ -2784,8 +2751,7 @@
 ' '           Text.Whitespace
 ':controller' Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 '/auftritte'  Literal.String.Single
@@ -2811,8 +2777,7 @@
 ' '           Text.Whitespace
 ':controller' Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 '/content'    Literal.String.Single
@@ -2821,8 +2786,7 @@
 ' '           Text.Whitespace
 ':action'     Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 ':schulferien' Literal.String.Symbol
 ' '           Text.Whitespace
@@ -2870,8 +2834,7 @@
 ' '           Text.Whitespace
 ":'http-equiv'" Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'content-language' Literal.String.Single
@@ -2880,8 +2843,7 @@
 ' '           Text.Whitespace
 ':content'    Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'de'          Literal.String.Single
@@ -2900,8 +2862,7 @@
 ' '           Text.Whitespace
 ":'http-equiv'" Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'content-type' Literal.String.Single
@@ -2910,8 +2871,7 @@
 ' '           Text.Whitespace
 ':content'    Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'text/html; charset=UTF-8' Literal.String.Single
@@ -3161,8 +3121,7 @@
 ' '           Text.Whitespace
 ':alt'        Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'JSO-Logo'    Literal.String.Single
@@ -3305,8 +3264,7 @@
 ' '           Text.Whitespace
 ':controller' Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 '/admin/admin' Literal.String.Single
@@ -3315,8 +3273,7 @@
 ' '           Text.Whitespace
 ':action'     Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 ':logout'     Literal.String.Symbol
 ' '           Text.Whitespace
@@ -3346,8 +3303,7 @@
 ' '           Text.Whitespace
 ':controller' Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'menu'        Literal.String.Single
@@ -3356,8 +3312,7 @@
 ' '           Text.Whitespace
 ':action'     Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'main_menu'   Literal.String.Single
@@ -3373,8 +3328,7 @@
 ' '           Text.Whitespace
 ':controller' Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'menu'        Literal.String.Single
@@ -3383,8 +3337,7 @@
 ' '           Text.Whitespace
 ':action'     Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'index'       Literal.String.Single
@@ -3619,8 +3572,7 @@
 ' '           Text.Whitespace
 ':alt'        Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'valid CSS'   Literal.String.Single
@@ -3629,8 +3581,7 @@
 ' '           Text.Whitespace
 ':title'      Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'valid Cascading Style Sheet' Literal.String.Single
@@ -3639,8 +3590,7 @@
 ' '           Text.Whitespace
 ':style'      Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'display: inline; vertical-align: middle' Literal.String.Single
@@ -3659,8 +3609,7 @@
 ' '           Text.Whitespace
 ':alt'        Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'valid XHTML 1.1' Literal.String.Single
@@ -3669,8 +3618,7 @@
 ' '           Text.Whitespace
 ':title'      Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'valid eXtensible Hypertext Markup Language 1.1' Literal.String.Single
@@ -3679,8 +3627,7 @@
 ' '           Text.Whitespace
 ':style'      Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'display: inline; vertical-align: middle' Literal.String.Single
@@ -3767,8 +3714,7 @@
 ' '           Text.Whitespace
 ':partial'    Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'proben/head' Literal.String.Single
@@ -3782,8 +3728,7 @@
 ' '           Text.Whitespace
 ':partial'    Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'proben/day'  Literal.String.Single
@@ -3792,8 +3737,7 @@
 ' '           Text.Whitespace
 ':object'     Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 '@next_probe' Name.Variable.Instance
 ' '           Text.Whitespace
@@ -3820,8 +3764,7 @@
 ' '           Text.Whitespace
 ':controller' Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'proben'      Literal.String.Single
@@ -3866,8 +3809,7 @@
 ' '           Text.Whitespace
 ':partial'    Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'auftritte/head' Literal.String.Single
@@ -3881,8 +3823,7 @@
 ' '           Text.Whitespace
 ':partial'    Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'auftritte/day' Literal.String.Single
@@ -3891,8 +3832,7 @@
 ' '           Text.Whitespace
 ':object'     Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 '@next_auftritt' Name.Variable.Instance
 ' '           Text.Whitespace
@@ -3919,8 +3859,7 @@
 ' '           Text.Whitespace
 ':controller' Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'auftritte'   Literal.String.Single
@@ -3986,8 +3925,7 @@
 '('           Punctuation
 ':controller' Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 '/besetzung'  Literal.String.Single
@@ -4029,8 +3967,7 @@
 '('           Punctuation
 ':controller' Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 '/auftritte'  Literal.String.Single
@@ -4039,8 +3976,7 @@
 ' '           Text.Whitespace
 ':action'     Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 ':plan'       Literal.String.Symbol
 ')'           Punctuation
@@ -4070,8 +4006,7 @@
 '('           Punctuation
 ':controller' Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 '/proben'     Literal.String.Single
@@ -4080,8 +4015,7 @@
 ' '           Text.Whitespace
 ':action'     Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 ':plan'       Literal.String.Symbol
 ')'           Punctuation
@@ -4264,8 +4198,7 @@
 ' '           Text.Whitespace
 ':partial'    Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'head'        Literal.String.Single
@@ -4279,8 +4212,7 @@
 ' '           Text.Whitespace
 ':partial'    Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'day'         Literal.String.Single
@@ -4289,8 +4221,7 @@
 ' '           Text.Whitespace
 ':collection' Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 '@days'       Name.Variable.Instance
 ' '           Text.Whitespace
@@ -4510,8 +4441,7 @@
 ' '           Text.Whitespace
 ':controller' Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'admin/proben' Literal.String.Single
@@ -4520,16 +4450,14 @@
 ' '           Text.Whitespace
 ':action'     Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 ':edit'       Literal.String.Symbol
 ','           Punctuation
 ' '           Text.Whitespace
 ':id'         Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 'probe'       Name
 ' '           Text.Whitespace

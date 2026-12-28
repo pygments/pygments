@@ -193,8 +193,13 @@ class HtmlFormatter(Formatter):
         Since the token types use relatively short class names, they may clash
         with some of your own class names. In this case you can use the
         `classprefix` option to give a string to prepend to all Pygments-generated
-        CSS class names for token types.
+        CSS class names for token types, for the line numbers (``linenos``,
+        ``normal`` and ``special``) and for the highlighted lines (``hll``).
         Note that this option also affects the output of `get_style_defs()`.
+
+        .. versionchanged:: 2.22
+           The classes of the line numbers and of the highlighted lines have
+           the prefix.
 
     `cssclass`
         CSS class for the wrapping ``<div>`` tag (default: ``'highlight'``).
@@ -534,7 +539,7 @@ class HtmlFormatter(Formatter):
         """
         style_lines = []
 
-        style_lines.extend(self.get_linenos_style_defs())
+        style_lines.extend(self.get_linenos_style_defs(arg))
         style_lines.extend(self.get_background_style_defs(arg))
         style_lines.extend(self.get_token_style_defs(arg))
 
@@ -577,23 +582,35 @@ class HtmlFormatter(Formatter):
             )
         if hl_color is not None:
             lines.insert(
-                0, '{} {{ background-color: {} }}'.format(prefix('hll'), hl_color)
+                0, '{} {{ background-color: {} }}'.format(
+                    prefix(self.classprefix + 'hll'), hl_color
+                )
             )
 
         return lines
 
-    def get_linenos_style_defs(self):
+    def get_linenos_style_defs(self, arg=None):
+        selector = self._get_css_selector(arg)
+        linenos = self.classprefix + 'linenos'
+        normal = self.classprefix + 'normal'
+        special = self.classprefix + 'special'
         lines = [
-            f'pre {{ {self._pre_style} }}',
-            f'td.linenos .normal {{ {self._linenos_style} }}',
-            f'span.linenos {{ {self._linenos_style} }}',
-            f'td.linenos .special {{ {self._linenos_special_style} }}',
-            f'span.linenos.special {{ {self._linenos_special_style} }}',
+            f'{selector("pre")} {{ {self._pre_style} }}',
+            f'{selector(f"td.{linenos} .{normal}")} {{ {self._linenos_style} }}',
+            f'{selector(f"span.{linenos}")} {{ {self._inline_linenos_style} }}',
+            f'{selector(f"td.{linenos} .{special}")} '
+            f'{{ {self._linenos_special_style} }}',
+            f'{selector(f"span.{linenos}.{special}")} '
+            f'{{ {self._inline_linenos_special_style} }}',
         ]
 
         return lines
 
     def get_css_prefix(self, arg):
+        selector = self._get_css_selector(arg)
+        return lambda cls: selector('.' + cls if cls else '')
+
+    def _get_css_selector(self, arg):
         if arg is None:
             arg = ('cssclass' in self.options and '.'+self.cssclass or '')
         if isinstance(arg, str):
@@ -601,15 +618,10 @@ class HtmlFormatter(Formatter):
         else:
             args = list(arg)
 
-        def prefix(cls):
-            if cls:
-                cls = '.' + cls
-            tmp = []
-            for arg in args:
-                tmp.append((arg and arg + ' ' or '') + cls)
-            return ', '.join(tmp)
+        def selector(target):
+            return ', '.join((arg + ' ' if arg else '') + target for arg in args)
 
-        return prefix
+        return selector
 
     @property
     def _pre_style(self):
@@ -627,10 +639,25 @@ class HtmlFormatter(Formatter):
         background_color = self._global_colors.line_number_special_background_color
         return f'color: {color}; background-color: {background_color}; padding-left: 5px; padding-right: 5px;'
 
-    def _linenos_style_attrs(self):
+    # The inline line numbers are in the line, so they have a gap to the code.
+    @property
+    def _inline_linenos_style(self):
+        return self._linenos_style + ' margin-right: 3px;'
+
+    @property
+    def _inline_linenos_special_style(self):
+        return self._linenos_special_style + ' margin-right: 3px;'
+
+    def _linenos_style_attrs(self, inline=False):
         # the ``style`` attributes of the normal and special line numbers
-        return (f' style="{html_escape(self._linenos_style)}"',
-                f' style="{html_escape(self._linenos_special_style)}"')
+        if inline:
+            normal = self._inline_linenos_style
+            special = self._inline_linenos_special_style
+        else:
+            normal = self._linenos_style
+            special = self._linenos_special_style
+        return (f' style="{html_escape(normal)}"',
+                f' style="{html_escape(special)}"')
 
     def _escape_option(self, value):
         return escape_option(value, self.raw_options)
@@ -683,6 +710,12 @@ class HtmlFormatter(Formatter):
         yield from inner
         yield 0, DOC_FOOTER
 
+    def _linenos_width(self, last_lineno):
+        """Width of the largest line number that linenostep will print."""
+        step = self.linenostep
+        last_shown = last_lineno - (last_lineno % step) if step > 1 else last_lineno
+        return len(str(last_shown)) if last_shown >= self.linenostart else 1
+
     def _wrap_tablelinenos(self, inner):
         dummyoutfile = StringIO()
         lncount = 0
@@ -692,7 +725,7 @@ class HtmlFormatter(Formatter):
             dummyoutfile.write(line)
 
         fl = self.linenostart
-        mw = len(str(lncount + fl - 1))
+        mw = self._linenos_width(lncount + fl - 1)
         sp = self.linenospecial
         st = self.linenostep
         anchor_name = self.lineanchors or self.linespans
@@ -720,9 +753,9 @@ class HtmlFormatter(Formatter):
                     style = linenos_attr
             else:
                 if special_line:
-                    style = ' class="special"'
+                    style = f' class="{self.classprefix}special"'
                 else:
-                    style = ' class="normal"'
+                    style = f' class="{self.classprefix}normal"'
 
             if style:
                 line = f'<span{style}>{line}</span>'
@@ -744,7 +777,8 @@ class HtmlFormatter(Formatter):
         # content in the other cell also is wrapped in a div, some browsers in
         # some configurations seem to mess up the formatting...
         yield 0, (f'<table class="{self.cssclass}table">' + filename_tr +
-            '<tr><td class="linenos"><div class="linenodiv"><pre><span></span>' +
+            f'<tr><td class="{self.classprefix}linenos">'
+            '<div class="linenodiv"><pre><span></span>' +
             ls + '</pre></div></td><td class="code">')
         yield 0, '<div>'
         yield 0, dummyoutfile.getvalue()
@@ -758,11 +792,11 @@ class HtmlFormatter(Formatter):
         sp = self.linenospecial
         st = self.linenostep
         num = self.linenostart
-        mw = len(str(len(inner_lines) + num - 1))
+        mw = self._linenos_width(len(inner_lines) + num - 1)
         anchor_name = self.lineanchors or self.linespans
         aln = self.anchorlinenos
         nocls = self.noclasses
-        linenos_attr, linenos_special_attr = self._linenos_style_attrs()
+        linenos_attr, linenos_special_attr = self._linenos_style_attrs(inline=True)
 
         for _, inner_line in inner_lines:
             print_line = num % st == 0
@@ -780,9 +814,10 @@ class HtmlFormatter(Formatter):
                     style = linenos_attr
             else:
                 if special_line:
-                    style = ' class="linenos special"'
+                    style = (f' class="{self.classprefix}linenos '
+                             f'{self.classprefix}special"')
                 else:
-                    style = ' class="linenos"'
+                    style = f' class="{self.classprefix}linenos"'
 
             if style:
                 linenos = f'<span{style}>{line}</span>'
@@ -985,7 +1020,7 @@ class HtmlFormatter(Formatter):
                         style = f' style="background-color: {color}"'
                     yield 1, f'<span{style}>{value}</span>'
                 else:
-                    yield 1, f'<span class="hll">{value}</span>'
+                    yield 1, f'<span class="{self.classprefix}hll">{value}</span>'
             else:
                 yield 1, value
 

@@ -49,7 +49,7 @@ def lex(code, lexer):
         raise
 
 
-def format(tokens, formatter, outfile=None):  # pylint: disable=redefined-builtin
+def format(tokens, formatter, outfile=None):
     """
     Format ``tokens`` (an iterable of tokens) with the formatter ``formatter``
     (a `Formatter` instance).

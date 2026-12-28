@@ -590,14 +590,23 @@ class MarkdownLexer(RegexLexer):
              r'(?:^[ \t]*(?P=fence)`*[ \t]*(?:\n|\Z)|\Z)',
              String.Backtick),
 
+            # The text of a heading stops at the first '<!--', so that a line
+            # with many of them is scanned once, and a comment can end the line.
             # heading with '#' prefix (atx-style)
-            (r'(^#[^#].+)(\n)', bygroups(Generic.Heading, Text)),
+            (r'(^#[^#](?=[^\n])(?:(?!<!--)[^\n])*)(<!--[^\n]*?-->)?'
+             r'([^\n]*)(\n|\Z)',
+             bygroups(Generic.Heading, Comment, Generic.Heading, Text)),
             # subheading with '#' prefix (atx-style)
-            (r'(^#{2,6}[^#].+)(\n)', bygroups(Generic.Subheading, Text)),
+            (r'(^#{2,6}[^#](?=[^\n])(?:(?!<!--)[^\n])*)(<!--[^\n]*?-->)?'
+             r'([^\n]*)(\n|\Z)',
+             bygroups(Generic.Subheading, Comment, Generic.Subheading, Text)),
             # heading with '=' underlines (Setext-style)
-            (r'^(.+)(\n)(=+)(\n)', bygroups(Generic.Heading, Text, Generic.Heading, Text)),
+            (r'^((?:(?!<!--)[^\n])+)(<!--[^\n]*?-->)?(\n)(=+)(\n)',
+             bygroups(Generic.Heading, Comment, Text, Generic.Heading, Text)),
             # subheading with '-' underlines (Setext-style)
-            (r'^(.+)(\n)(-+)(\n)', bygroups(Generic.Subheading, Text, Generic.Subheading, Text)),
+            (r'^((?:(?!<!--)[^\n])+)(<!--[^\n]*?-->)?(\n)(-+)(\n)',
+             bygroups(Generic.Subheading, Comment, Text, Generic.Subheading,
+                      Text)),
             # task list
             (r'^([^\S\n]*)([*-] )(\[[ xX]\])( .+\n)',
             bygroups(Whitespace, Keyword, Keyword, using(this, state='inline'))),
@@ -638,7 +647,9 @@ class MarkdownLexer(RegexLexer):
             # strikethrough
             (r'([^~]?)(~~[^~ \n][^~\n]*~~)', bygroups(Text, Generic.Deleted)),
             # mentions and topics (twitter and github stuff)
-            (r'[@#][\w/:-]+', Name.Entity),
+            # The name of a GitHub app or bot account has a tag, such as
+            # `@dependabot[bot]`, unless it starts a link.
+            (r'@[\w/:-]+(?:\[[\w-]+\](?![(\[]))?|#[\w/:-]+', Name.Entity),
             # (image?) links eg: ![Image of Yaktocat](https://octodex.github.com/images/yaktocat.png)
             (r'(!?\[)([^]]+)(\])(\()([^)]+)(\))',
              bygroups(Text, Name.Tag, Text, Text, Name.Attribute, Text)),
@@ -646,6 +657,9 @@ class MarkdownLexer(RegexLexer):
             #   [an example][id]
             (r'(\[)([^]]+)(\])(\[)([^]]*)(\])',
              bygroups(Text, Name.Tag, Text, Text, Name.Label, Text)),
+            # an HTML comment, which can span lines; an unterminated one ends
+            # at the end of the text
+            (r'<!--[\s\S]*?(?:-->|\Z)', Comment),
 
             # general text, must come last!
             (r'[^\\\s]+', Text),
@@ -667,6 +681,10 @@ class OrgLexer(RegexLexer):
     filenames = ['*.org']
     mimetypes = ["text/org"]
     version_added = '2.18'
+
+    # the types of links that Org recognizes without brackets; each of them
+    # starts with one of the letters ``hfmnid``, which the text rule relies on
+    _link_types = r'(?:https?|ftp|file|mailto|news|irc|doi|info)'
 
     def _inline(start, end):
         # the length is bounded, as a start without its end is not scanned
@@ -740,6 +758,12 @@ class OrgLexer(RegexLexer):
             (r'^[^\S\n]*CLOSED:\s+', Generic.Deleted, 'dateline'),
             (r'^[^\S\n]*(?:DEADLINE:|SCHEDULED:)\s+', Generic.Error, 'dateline'),
 
+            # Links without brackets, before the inline markup so that the
+            # ``/`` and ``_`` in a URL do not start any; the end of a sentence
+            # is not part of the link
+            (rf'(?<!\w){_link_types}:(?:[^\s<>\[\]()]*[^\s<>\[\]().,;:!?\'"])?',
+             Name.Attribute),
+
             # Bold
             (_inline(r'\*', r'\*+'), Generic.Strong),
             # Italic
@@ -773,8 +797,9 @@ class OrgLexer(RegexLexer):
             # Tables
             (r'^( *)(\|[ -].*?[ -]\|)$', bygroups(Whitespace, String)),
 
-            # Any other text
-            (r'[^#*+\-0-9:\\/=~_<{\[|\n]+', Text),
+            # Any other text; it ends before a link without brackets
+            (rf'(?:[^#*+\-0-9:\\/=~_<{{\[|\nhfmnid]'
+             rf'|(?!(?<!\w){_link_types}:)[hfmnid])+', Text),
             (r'[#*+\-0-9:\\/=~_<{\[|\n]', Text),
         ],
         'dateline': [

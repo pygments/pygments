@@ -1,0 +1,75 @@
+An association is an operator, and the brace after the keyword `association`
+and the value after `strictness` are lexed on their own.
+
+---input---
+class A {
+  isA B;
+  0..1 owns -- * C;
+  association { * A -- 1 B; }
+  strictness none;
+  depend a.b.*;
+}
+
+---tokens---
+'class'       Keyword.Declaration
+' '           Text
+'A'           Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'isA'         Keyword
+' '           Text.Whitespace
+'B'           Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'0..1'        Operator
+' '           Text.Whitespace
+'owns'        Name
+' '           Text.Whitespace
+'--'          Operator
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'C'           Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'association' Keyword.Declaration
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'A'           Name
+' '           Text.Whitespace
+'--'          Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'B'           Name
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'strictness'  Keyword.Reserved
+' '           Text.Whitespace
+'none'        Keyword
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'depend'      Keyword.Reserved
+' '           Text.Whitespace
+'a.b.*'       Keyword.Namespace
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

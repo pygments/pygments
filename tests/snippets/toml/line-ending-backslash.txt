@@ -1,0 +1,71 @@
+---input---
+a = """one\ 	
+  two"""
+b = """one\
+    two"""
+c = """one\  
+ 	
+
+  two"""
+d = """one\\  
+  two"""
+e = """one\ two"""
+
+---tokens---
+'a'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"""'         Literal.String.Double
+'one'         Literal.String.Double
+'\\'          Literal.String.Escape
+' \t\n  '     Text.Whitespace
+'two'         Literal.String.Double
+'"""'         Literal.String.Double
+'\n'          Text.Whitespace
+
+'b'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"""'         Literal.String.Double
+'one'         Literal.String.Double
+'\\'          Literal.String.Escape
+'\n    '      Text.Whitespace
+'two'         Literal.String.Double
+'"""'         Literal.String.Double
+'\n'          Text.Whitespace
+
+'c'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"""'         Literal.String.Double
+'one'         Literal.String.Double
+'\\'          Literal.String.Escape
+'  \n \t\n\n  ' Text.Whitespace
+'two'         Literal.String.Double
+'"""'         Literal.String.Double
+'\n'          Text.Whitespace
+
+'d'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"""'         Literal.String.Double
+'one'         Literal.String.Double
+'\\\\'        Literal.String.Escape
+'  \n  two'   Literal.String.Double
+'"""'         Literal.String.Double
+'\n'          Text.Whitespace
+
+'e'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"""'         Literal.String.Double
+'one'         Literal.String.Double
+'\\ '         Literal.String.Escape
+'two'         Literal.String.Double
+'"""'         Literal.String.Double
+'\n'          Text.Whitespace

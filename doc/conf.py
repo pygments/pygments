@@ -307,10 +307,18 @@ def source_read(app, docname, source):
         idx = changelog.find('\nVersion 2.4.2\n')
 
         def linkify(match):
-            url = 'https://github.com/pygments/pygments/issues/' + match[1]
+            if match[1]:
+                # inline literal, such as ``color: #000000``
+                return match[0]
+            # /issues/ will also link PRs correctly
+            url = 'https://github.com/pygments/pygments/issues/' + match[2]
             return f'`{match[0]} <{url}>`_'
 
-        linkified = re.sub(r'(?:PR)?#([0-9]+)\b', linkify, changelog[:idx])
+        # This is a somewhat crude attempt to not replace instances of
+        # `#digits` in literal markup.
+        linkified = re.sub(r'(``(?:(?!``|\n\s*(?:[-*]\s|\n)).)+``)|'
+                           r'(?:PR)?#([0-9]+)\b',
+                           linkify, changelog[:idx], flags=re.DOTALL)
         source[0] = linkified + changelog[idx:]
 
 

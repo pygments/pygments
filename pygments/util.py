@@ -491,11 +491,13 @@ def heredoc_rule(start=r'<<', indent='', suffix=r'[^\n]*', suffix_action=String,
     where 8 is missing if the here-document is not terminated.
 
     The lookahead in the regex rejects a delimiter whose line has no end in
-    one scan, and not by trying the groups for each `start` in a text.
+    one scan, and not by trying the groups for each `start` in a text.  The
+    end of the text is the end of the line, so that the here-document on the
+    last line of a text without a final newline has an empty body.
     """
     from pygments.lexer import bygroups  # not at the top, as it imports util
-    regex = (rf'(?={start}{space}[\'"]?\\?{name}\b[^\n]*\n)'
-             rf'({start}{space})([\'"]?)(\\?({name}))\b(\2)({suffix})(?=\n)'
+    regex = (rf'(?={start}{space}[\'"]?\\?{name}\b[\'"]?{suffix}(?:\n|\Z))'
+             rf'({start}{space})([\'"]?)(\\?({name}))\b(\2)({suffix})(?=\n|\Z)'
              rf'((?:\n(?!{indent}\4{end})[^\n]*)*(?:\n{indent}(?=\4{end}))?)'
              rf'(?:(\4){end})?')
     return (regex, bygroups(String, String, String.Delimiter, None, String,

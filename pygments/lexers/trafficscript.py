@@ -26,7 +26,7 @@ class RtsLexer(RegexLexer):
 
     tokens = {
         'root' : [
-            (r"'(\\\\|\\[^\\]|[^'\\])*'", String),
+            (r"(?<!\\)'(\\\\|\\[^\\]|[^'\\])*'", String),
             (r'"', String, 'escapable-string'),
             (r'0x[0-9a-fA-F]+|\d+', Number),
             (r'\d+\.\d+', Number.Float),

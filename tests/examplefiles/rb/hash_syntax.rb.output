@@ -2,8 +2,7 @@
 ' '           Text.Whitespace
 ':old_syntax' Literal.String.Symbol
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'ok'          Literal.String.Single
@@ -18,8 +17,7 @@
 'stings as key' Literal.String.Single
 "'"           Literal.String.Single
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 "'"           Literal.String.Single
 'should be ok' Literal.String.Single

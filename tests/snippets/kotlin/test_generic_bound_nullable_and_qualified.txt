@@ -1,0 +1,147 @@
+---input---
+inline fun <T : Closeable?, R> T.use(block: (T) -> R): R = block(this)
+fun <T : kotlin.Comparable<T>> max(a: T, b: T): T = a
+fun <T : List<*>> first(list: T) = list[0]
+fun <F : (Int) -> Unit> call(f: F) = f(1)
+
+---tokens---
+'inline'      Keyword.Declaration
+' '           Text.Whitespace
+'fun'         Keyword.Declaration
+' '           Text.Whitespace
+'<'           Operator
+'T'           Name
+' '           Text.Whitespace
+':'           Punctuation
+' '           Text.Whitespace
+'Closeable?'  Name
+','           Punctuation
+' '           Text.Whitespace
+'R'           Name
+'>'           Operator
+' '           Text.Whitespace
+'T'           Name
+'.'           Punctuation
+'use'         Name.Function
+'('           Punctuation
+'block'       Name
+':'           Punctuation
+' '           Text.Whitespace
+'('           Punctuation
+'T'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'-'           Operator
+'>'           Operator
+' '           Text.Whitespace
+'R'           Name
+')'           Punctuation
+':'           Punctuation
+' '           Text.Whitespace
+'R'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'block'       Name
+'('           Punctuation
+'this'        Keyword
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'fun'         Keyword.Declaration
+' '           Text.Whitespace
+'<'           Operator
+'T'           Name
+' '           Text.Whitespace
+':'           Punctuation
+' '           Text.Whitespace
+'kotlin'      Name
+'.'           Punctuation
+'Comparable'  Name
+'<'           Operator
+'T'           Name
+'>'           Operator
+'>'           Operator
+' '           Text.Whitespace
+'max'         Name.Function
+'('           Punctuation
+'a'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'T'           Name
+','           Punctuation
+' '           Text.Whitespace
+'b'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'T'           Name
+')'           Punctuation
+':'           Punctuation
+' '           Text.Whitespace
+'T'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'a'           Name
+'\n'          Text.Whitespace
+
+'fun'         Keyword.Declaration
+' '           Text.Whitespace
+'<'           Operator
+'T'           Name
+' '           Text.Whitespace
+':'           Punctuation
+' '           Text.Whitespace
+'List'        Name
+'<'           Operator
+'*'           Operator
+'>'           Operator
+'>'           Operator
+' '           Text.Whitespace
+'first'       Name.Function
+'('           Punctuation
+'list'        Name
+':'           Punctuation
+' '           Text.Whitespace
+'T'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'list'        Name
+'['           Operator
+'0'           Literal.Number.Integer
+']'           Operator
+'\n'          Text.Whitespace
+
+'fun'         Keyword.Declaration
+' '           Text.Whitespace
+'<'           Operator
+'F'           Name
+' '           Text.Whitespace
+':'           Punctuation
+' '           Text.Whitespace
+'('           Punctuation
+'Int'         Name
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'Unit'        Name
+'>'           Operator
+' '           Text.Whitespace
+'call'        Name.Function
+'('           Punctuation
+'f'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'F'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'f'           Name
+'('           Punctuation
+'1'           Literal.Number.Integer
+')'           Punctuation
+'\n'          Text.Whitespace

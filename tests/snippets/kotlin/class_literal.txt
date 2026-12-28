@@ -1,0 +1,72 @@
+---input---
+if (this::class != other::class) return false
+val t = x?.let { it::class }
+@Test(expected = Foo::class)
+fun a() = Foo::class.java
+
+---tokens---
+'if'          Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'this'        Keyword
+'::'          Operator
+'class'       Keyword
+' '           Text.Whitespace
+'!'           Operator
+'='           Operator
+' '           Text.Whitespace
+'other'       Name
+'::'          Operator
+'class'       Keyword
+')'           Punctuation
+' '           Text.Whitespace
+'return'      Keyword
+' '           Text.Whitespace
+'false'       Keyword.Constant
+'\n'          Text.Whitespace
+
+'val'         Keyword.Declaration
+' '           Text.Whitespace
+'t'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'x'           Name
+'?.'          Operator
+'let'         Name.Attribute
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'it'          Name.Builtin
+'::'          Operator
+'class'       Keyword
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'@Test'       Name.Decorator
+'('           Punctuation
+'expected'    Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'Foo'         Name
+'::'          Operator
+'class'       Keyword
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'fun'         Keyword.Declaration
+' '           Text.Whitespace
+'a'           Name.Function
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'Foo'         Name
+'::'          Operator
+'class'       Keyword
+'.'           Punctuation
+'java'        Name.Attribute
+'\n'          Text.Whitespace

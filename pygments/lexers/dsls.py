@@ -524,7 +524,7 @@ class MscgenLexer(RegexLexer):
     filenames = ['*.msc']
     version_added = '1.6'
 
-    _var = r'(\w+|"(?:\\"|[^"])*")'
+    _var = r'(\w+|(?<!\\)"(?:\\"|[^"])*")'
 
     tokens = {
         'root': [
@@ -615,7 +615,7 @@ class AlloyLexer(RegexLexer):
     flags = re.MULTILINE | re.DOTALL
 
     iden_rex = r'[a-zA-Z_][\w]*"*'
-    string_rex = r'"\b(\\\\|\\[^\\]|[^"\\])*"'
+    string_rex = r'(?<!\\)"\b(\\\\|\\[^\\]|[^"\\])*"'
     text_tuple = (r'[^\S\n]+', Whitespace)
 
     tokens = {
@@ -715,8 +715,8 @@ class PanLexer(RegexLexer):
             (r';', Punctuation),
         ],
         'data': [
-            (r'(?s)"(\\.|[^"\\])*"', String.Double),
-            (r"(?s)'(\\.|[^'\\])*'", String.Single),
+            (r'(?s)(?<!\\)"(\\.|[^"\\])*"', String.Double),
+            (r"(?s)(?<!\\)'(\\.|[^'\\])*'", String.Single),
             (r'\s+', Whitespace),
             (r'[^=\s\[\]{}()$"\'`\\;#]+', Text),
             (r'\d+(?= |\Z)', Number),

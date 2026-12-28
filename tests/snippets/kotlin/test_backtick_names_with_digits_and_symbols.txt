@@ -1,0 +1,37 @@
+---input---
+fun `4xx is not retried`() {}
+class `Builder$` : Base
+fun `returns "ok" for #1`() = `4xx is not retried`()
+
+---tokens---
+'fun'         Keyword.Declaration
+' '           Text.Whitespace
+'`4xx is not retried`' Name.Function
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'class'       Keyword.Declaration
+' '           Text.Whitespace
+'`Builder$`'  Name.Class
+' '           Text.Whitespace
+':'           Punctuation
+' '           Text.Whitespace
+'Base'        Name
+'\n'          Text.Whitespace
+
+'fun'         Keyword.Declaration
+' '           Text.Whitespace
+'`returns "ok" for #1`' Name.Function
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'`4xx is not retried`' Name
+'('           Punctuation
+')'           Punctuation
+'\n'          Text.Whitespace

@@ -91,9 +91,14 @@
 'MESSAGE'     Name.Builtin
 '('           Punctuation
 ' '           Text.Whitespace
-'\\\\\\"\\'   Literal.String
-' '           Text.Whitespace
-'\\(\\)\\#\\$\\^' Literal.String
+'\\\\'        Literal.String.Escape
+'\\"'         Literal.String.Escape
+'\\ '         Literal.String.Escape
+'\\('         Literal.String.Escape
+'\\)'         Literal.String.Escape
+'\\#'         Literal.String.Escape
+'\\$'         Literal.String.Escape
+'\\^'         Literal.String.Escape
 ' '           Text.Whitespace
 ')'           Punctuation
 ' '           Text.Whitespace

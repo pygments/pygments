@@ -105,7 +105,7 @@ class VerseLexer(RegexLexer):
             (r'[0-9]+', Number.Integer),
 
             (r'"', String.Double, 'string-double'),
-            (r"'(\\.|[^'\\\n])*'", String.Char),
+            (r"(?<!\\)'(\\.|[^'\\\n])*'", String.Char),
 
             (r':=|=>|->|\.\.|[+\-*/]?=|<>|<=|>=|[<>+\-*/?:]', Operator),
 

@@ -8,7 +8,7 @@
 ' '           Text.Whitespace
 'int'         Keyword.Type
 ' '           Text.Whitespace
-'compute'     Name
+'compute'     Name.Function
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -25,7 +25,7 @@
 ' '           Text.Whitespace
 'int'         Keyword.Type
 ' '           Text.Whitespace
-'computeOld'  Name
+'computeOld'  Name.Function
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -39,7 +39,7 @@
 ' '           Text.Whitespace
 'int'         Keyword.Type
 ' '           Text.Whitespace
-'helper'      Name
+'helper'      Name.Function
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -53,7 +53,7 @@
 ' '           Text.Whitespace
 'void'        Keyword.Type
 ' '           Text.Whitespace
-'fatalError'  Name
+'fatalError'  Name.Function
 '('           Punctuation
 'const'       Keyword
 ' '           Text.Whitespace
@@ -80,7 +80,7 @@
 ' '           Text.Whitespace
 'int'         Keyword.Type
 ' '           Text.Whitespace
-'fastAdd'     Name
+'fastAdd'     Name.Function
 '('           Punctuation
 'int'         Keyword.Type
 ' '           Text.Whitespace
@@ -120,7 +120,7 @@
 ' '           Text.Whitespace
 'void'        Keyword.Type
 ' '           Text.Whitespace
-'debugOnly'   Name
+'debugOnly'   Name.Function
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -144,7 +144,7 @@
 ' '           Text.Whitespace
 'int'         Keyword.Type
 ' '           Text.Whitespace
-'importantResult' Name
+'importantResult' Name.Function
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -168,7 +168,7 @@
 ' '           Text.Whitespace
 'void'        Keyword.Type
 ' '           Text.Whitespace
-'optimizedFunc' Name
+'optimizedFunc' Name.Function
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -375,7 +375,7 @@
 
 'int'         Keyword.Type
 ' '           Text.Whitespace
-'computeV2'   Name
+'computeV2'   Name.Function
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -395,7 +395,7 @@
 ' '           Text.Whitespace
 'int'         Keyword.Type
 ' '           Text.Whitespace
-'fastMul'     Name
+'fastMul'     Name.Function
 '('           Punctuation
 'int'         Keyword.Type
 ' '           Text.Whitespace
@@ -438,7 +438,7 @@
 
 'void'        Keyword.Type
 ' '           Text.Whitespace
-'legacyInit'  Name
+'legacyInit'  Name.Function
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -455,7 +455,7 @@
 ' '           Text.Whitespace
 'void'        Keyword.Type
 ' '           Text.Whitespace
-'draw'        Name
+'draw'        Name.Function
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -473,7 +473,7 @@
 ' '           Text.Whitespace
 'void'        Keyword.Type
 ' '           Text.Whitespace
-'drawOld'     Name
+'drawOld'     Name.Function
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -486,7 +486,7 @@
 ' '           Text.Whitespace
 'int'         Keyword.Type
 ' '           Text.Whitespace
-'safeDivide'  Name
+'safeDivide'  Name.Function
 '('           Punctuation
 'int'         Keyword.Type
 ' '           Text.Whitespace
@@ -601,7 +601,7 @@
 
 'void'        Keyword.Type
 ' '           Text.Whitespace
-'apiFunction' Name
+'apiFunction' Name.Function
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -619,7 +619,7 @@
 
 'int'         Keyword.Type
 ' '           Text.Whitespace
-'expensiveCompute' Name
+'expensiveCompute' Name.Function
 '('           Punctuation
 'int'         Keyword.Type
 ' '           Text.Whitespace

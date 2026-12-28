@@ -14,7 +14,7 @@ from pygments.lexer import Lexer, RegexLexer, do_insertions, bygroups, \
     include, default, this, using, words, all_lines_re
 from pygments.token import Punctuation, Whitespace, \
     Text, Comment, Operator, Keyword, Name, String, Number, Generic
-from pygments.util import shebang_matches, heredoc_rule
+from pygments.util import shebang_matches, heredoc_rule, get_bool_opt
 
 __all__ = ['BashLexer', 'BashSessionLexer', 'TcshLexer', 'BatchLexer',
            'SlurmBashLexer', 'MSDOSSessionLexer', 'PowerShellLexer',
@@ -195,6 +195,27 @@ class ShellSessionBaseLexer(Lexer):
 
     _bare_continuation = False
     _venv = re.compile(r'^(\([^)]*\))(\s*)')
+    # The start of a here-document in a command, with the group of the ``-``
+    # and one of the groups of the delimiter; None for a shell without them.
+    _heredoc_start = None
+
+    def __init__(self, **options):
+        super().__init__(**options)
+        self.single_prompt = get_bool_opt(options, 'single_prompt', False)
+
+    def _open_heredoc(self, command):
+        """
+        Return the ``(strip_tabs, delimiter)`` of the here-document that the
+        end of *command* starts, or None.
+        """
+        if self._heredoc_start is None:
+            return None
+        start = None
+        for start in self._heredoc_start.finditer(command):
+            pass
+        if start is None:
+            return None
+        return bool(start.group(1)), start.group(start.lastindex)
 
     def get_tokens_unprocessed(self, text):
         innerlexer = self._innerLexerCls(**self.options)
@@ -202,18 +223,26 @@ class ShellSessionBaseLexer(Lexer):
         pos = 0
         curcode = ''
         insertions = []
+        prompt_found = False
         backslash_continuation = False
+        # the delimiter of the here-document that the body lines are of
+        heredoc = None
 
         for match in all_lines_re.finditer(text):
             line = match.group()
 
-            venv_match = self._venv.match(line)
-            prompt_line = line[venv_match.end():] if venv_match else line
-            m = self._ps1rgx.match(prompt_line)
-            if venv_match and not m:
-                venv_match = None
-                m = self._ps1rgx.match(line)
+            # with ``single_prompt``, only the first prompt is one
+            if self.single_prompt and prompt_found:
+                venv_match = m = None
+            else:
+                venv_match = self._venv.match(line)
+                prompt_line = line[venv_match.end():] if venv_match else line
+                m = self._ps1rgx.match(prompt_line)
+                if venv_match and not m:
+                    venv_match = None
+                    m = self._ps1rgx.match(line)
             if m:
+                prompt_found = True
                 # To support output lexers (say diff output), the output
                 # needs to be broken by prompts whenever the output lexer
                 # changes.
@@ -221,27 +250,39 @@ class ShellSessionBaseLexer(Lexer):
                     pos = match.start()
 
                 if venv_match:
-                    venv = venv_match.group(1)
-                    venv_whitespace = venv_match.group(2)
+                    # the blanks after the name are a part of the prompt
                     insertions.append((len(curcode),
-                                       [(0, Generic.Prompt.VirtualEnv, venv)]))
-                    if venv_whitespace:
-                        insertions.append((len(curcode),
-                                           [(0, Text, venv_whitespace)]))
+                                       [(0, Generic.Prompt.VirtualEnv,
+                                         venv_match.group())]))
 
                 insertions.append((len(curcode),
                                    [(0, Generic.Prompt, m.group(1))]))
                 curcode += m.group(2)
                 backslash_continuation = curcode.endswith('\\\n')
+                heredoc = self._open_heredoc(m.group(2))
+            elif heredoc and line.startswith(self._ps2):
+                # a line of the body of a here-document, up to its delimiter
+                insertions.append((len(curcode),
+                                   [(0, Generic.Prompt,
+                                     line[:len(self._ps2)])]))
+                body_line = line[len(self._ps2):]
+                curcode += body_line
+                body_line = body_line.rstrip('\n')
+                if heredoc[0]:
+                    body_line = body_line.lstrip('\t')
+                if body_line == heredoc[1]:
+                    heredoc = None
             elif backslash_continuation:
                 if line.startswith(self._ps2):
                     insertions.append((len(curcode),
                                        [(0, Generic.Prompt,
                                          line[:len(self._ps2)])]))
-                    curcode += line[len(self._ps2):]
+                    command = line[len(self._ps2):]
                 else:
-                    curcode += line
+                    command = line
+                curcode += command
                 backslash_continuation = curcode.endswith('\\\n')
+                heredoc = self._open_heredoc(command)
             elif self._bare_continuation and line.startswith(self._ps2):
                 insertions.append((len(curcode),
                                    [(0, Generic.Prompt,
@@ -255,6 +296,7 @@ class ShellSessionBaseLexer(Lexer):
                 yield match.start(), Generic.Output, line
                 insertions = []
                 curcode = ''
+                heredoc = None
         if insertions:
             for i, t, v in do_insertions(insertions,
                                          innerlexer.get_tokens_unprocessed(curcode)):
@@ -265,6 +307,15 @@ class BashSessionLexer(ShellSessionBaseLexer):
     """
     Lexer for Bash shell sessions, i.e. command lines, including a
     prompt, interspersed with output.
+
+    Additional options accepted:
+
+    `single_prompt`
+        Recognize only the first prompt of the text, so that a line of the
+        output that looks like a prompt, such as ``# comment``, stays output.
+        (default: ``False``).
+
+        .. versionadded:: 2.22
     """
 
     name = 'Bash Session'
@@ -306,6 +357,10 @@ class BashSessionLexer(ShellSessionBaseLexer):
         (.*\n?)
     ''', re.VERBOSE)
     _ps2 = '> '
+    # ``<<EOF``, ``<<-EOF``, ``<< 'EOF'``, ``<<"EOF"`` and ``<<\EOF``, but not
+    # the here-string ``<<<``.
+    _heredoc_start = re.compile(
+        r'''(?<!<)<<(?!<)(-?)[ \t]*(?:'([^'\n]*)'|"([^"\n]*)"|\\?([\w.-]+))''')
 
 
 class BatchLexer(RegexLexer):
@@ -623,6 +678,15 @@ class MSDOSSessionLexer(ShellSessionBaseLexer):
     """
     Lexer for MS DOS shell sessions, i.e. command lines, including a
     prompt, interspersed with output.
+
+    Additional options accepted:
+
+    `single_prompt`
+        Recognize only the first prompt of the text, so that a line of the
+        output that looks like a prompt, such as ``# comment``, stays output.
+        (default: ``False``).
+
+        .. versionadded:: 2.22
     """
 
     name = 'MSDOS Session'
@@ -680,8 +744,8 @@ class TcshLexer(RegexLexer):
             (r';', Punctuation),
         ],
         'data': [
-            (r'(?s)"(\\.|[^"\\])*"', String.Double),
-            (r"(?s)'(\\.|[^'\\])*'", String.Single),
+            (r'(?s)(?<!\\)"(\\.|[^"\\])*"', String.Double),
+            (r"(?s)(?<!\\)'(\\.|[^'\\])*'", String.Single),
             (r'\s+', Text),
             (r'[^=\s\[\]{}()$"\'`\\;#]+', Text),
             (r'\d+(?= |\Z)', Number),
@@ -710,6 +774,15 @@ class TcshSessionLexer(ShellSessionBaseLexer):
     """
     Lexer for Tcsh sessions, i.e. command lines, including a
     prompt, interspersed with output.
+
+    Additional options accepted:
+
+    `single_prompt`
+        Recognize only the first prompt of the text, so that a line of the
+        output that looks like a prompt, such as ``# comment``, stays output.
+        (default: ``False``).
+
+        .. versionadded:: 2.22
     """
 
     name = 'Tcsh Session'
@@ -854,6 +927,15 @@ class PowerShellSessionLexer(ShellSessionBaseLexer):
     """
     Lexer for PowerShell sessions, i.e. command lines, including a
     prompt, interspersed with output.
+
+    Additional options accepted:
+
+    `single_prompt`
+        Recognize only the first prompt of the text, so that a line of the
+        output that looks like a prompt, such as ``# comment``, stays output.
+        (default: ``False``).
+
+        .. versionadded:: 2.22
     """
 
     name = 'PowerShell Session'

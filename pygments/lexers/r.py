@@ -83,7 +83,7 @@ class SLexer(RegexLexer):
     url = 'https://www.r-project.org'
     version_added = '0.10'
 
-    valid_name = r'`[^`\\]*(?:\\.[^`\\]*)*`|(?:[a-zA-Z]|\.[A-Za-z_.])[\w.]*|\.'
+    valid_name = r'(?<!\\)`[^`\\]*(?:\\.[^`\\]*)*`|(?:[a-zA-Z]|\.[A-Za-z_.])[\w.]*|\.'
     tokens = {
         'comments': [
             (r'#.*$', Comment.Single),

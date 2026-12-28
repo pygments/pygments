@@ -1,8 +1,12 @@
 ---input---
-0 5L 9__542_72l 0xbEEf 0X9_A 0_35 01 0b0___101_0 0. .7_17F 3e-1_3d 1f 6_01.9e+3 0x.1Fp3 0XEP8D
+0 0L 0l 5L 9__542_72l 0xbEEf 0X9_A 0_35 01 0b0___101_0 0. .7_17F 3e-1_3d 1f 6_01.9e+3 0x.1Fp3 0XEP8D
 
 ---tokens---
 '0'           Literal.Number.Integer
+' '           Text.Whitespace
+'0L'          Literal.Number.Integer
+' '           Text.Whitespace
+'0l'          Literal.Number.Integer
 ' '           Text.Whitespace
 '5L'          Literal.Number.Integer
 ' '           Text.Whitespace

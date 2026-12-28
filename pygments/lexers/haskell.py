@@ -69,7 +69,9 @@ class HaskellLexer(RegexLexer):
             # escape with several characters (e.g. '\DEL', '\^A', '\x1F')
             (r"'\\(?:\^[][A-Z@^_\\]|{}|o[0-7]+|x[\da-fA-F]+|\d+)'".format('|'.join(ascii)),
              String.Char),
-            (r'^[_' + uni.Ll + r'][\w\']*', Name.Function),
+            # A bare expression can also begin in column one.
+            (r'\A' + _varid + r'(?=[ \t]*(?:[+*/-][^=\n]*)?\n?\Z)', Name),
+            (r'^' + _varid, Name.Function),
             (r"'?[_" + uni.Ll + r"][\w']*", Name),
             (r"('')?[" + uni.Lu + r"][\w\']*", Keyword.Type),
             (r"(')[" + uni.Lu + r"][\w\']*", Keyword.Type),

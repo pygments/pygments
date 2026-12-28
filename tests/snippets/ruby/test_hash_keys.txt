@@ -70,8 +70,7 @@ f { |id:, name: nil| }
 
 'user'        Name
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 'name'        Literal.String.Symbol
 ':'           Punctuation

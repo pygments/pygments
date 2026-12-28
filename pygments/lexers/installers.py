@@ -243,14 +243,18 @@ class DebianSourcesLexer(RegexLexer):
 
     tokens = {
         'root': [
-            (r'^(Signed-By)(:)(\s*)', bygroups(Keyword, Punctuation, Whitespace), 'signed-by'),
+            (r'^#.*$', Comment.Single),
+            (r'^(Signed-By)(:)([ \t]*)(.*)(\n)',
+             bygroups(Keyword, Punctuation, Whitespace, String, Whitespace),
+             'signed-by'),
             (r'^([a-zA-Z\-0-9\.]*?)(:)(\s*)(.*?)$',
              bygroups(Keyword, Punctuation, Whitespace, String)),
         ],
         'signed-by': [
-            (r' -----END PGP PUBLIC KEY BLOCK-----\n', Text, '#pop'),
-            (r'.+\n', Text),
-        ],        
+            # continuation lines, e.g. an embedded public key
+            (r'[ \t].*\n', Text),
+            default('#pop'),
+        ],
     }
 
 

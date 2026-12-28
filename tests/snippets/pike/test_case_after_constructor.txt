@@ -2,7 +2,7 @@
 create() {} mixed cast(string to) { switch(to) { case "string": return 1; case STRING_TYPE: return 2; } }
 
 ---tokens---
-'create'      Name
+'create'      Name.Function
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
