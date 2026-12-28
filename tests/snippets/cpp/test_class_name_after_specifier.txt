@@ -1,0 +1,69 @@
+---input---
+struct alignas(16) Foo {};
+class __declspec(align(8)) Bar;
+enum class __attribute__((packed)) Baz {};
+union alignas(T{}.size()) Qux;
+
+---tokens---
+'struct'      Keyword
+' '           Text.Whitespace
+'alignas'     Keyword
+'('           Punctuation
+'16'          Literal.Number.Integer
+')'           Punctuation
+' '           Text.Whitespace
+'Foo'         Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'class'       Keyword
+' '           Text.Whitespace
+'__declspec'  Keyword.Reserved
+'('           Punctuation
+'align'       Name
+'('           Punctuation
+'8'           Literal.Number.Integer
+')'           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'Bar'         Name.Class
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'enum'        Keyword
+' '           Text.Whitespace
+'class'       Keyword
+' '           Text.Whitespace
+'__attribute__' Name
+'('           Punctuation
+'('           Punctuation
+'packed'      Name
+')'           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'Baz'         Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'union'       Keyword
+' '           Text.Whitespace
+'alignas'     Keyword
+'('           Punctuation
+'T'           Name
+'{'           Punctuation
+'}'           Punctuation
+'.'           Punctuation
+'size'        Name
+'('           Punctuation
+')'           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'Qux'         Name.Class
+';'           Punctuation
+'\n'          Text.Whitespace
