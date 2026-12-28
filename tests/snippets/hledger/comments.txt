@@ -1,0 +1,64 @@
+---input---
+* Org heading
+; top level, no:tag
+2026-01-24 Shop ; a comment, date:2026-01-25, last
+    ; not a tag : and [1], but [2026-01-25=01-26]
+    ; 100%: z
+    ; hello[1/5], x[1/5=1/6]:y
+    ; test: foo [1/5] bar, x:y
+    ; test:[=1/6]
+    ; test: foo [1]
+
+---tokens---
+'* Org heading' Comment.Single
+'\n'          Text.Whitespace
+
+'; top level, no:tag' Comment.Single
+'\n'          Text.Whitespace
+
+'2026-01-24'  Literal.Date
+' '           Text.Whitespace
+'Shop'        Literal.String
+' '           Text.Whitespace
+'; a comment, ' Comment.Single
+'date:2026-01-25' Name.Attribute
+', last'      Comment.Single
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'; not a tag : and [1], but ' Comment.Single
+'[2026-01-25=01-26]' Literal.Date
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'; '          Comment.Single
+'100%: z'     Name.Attribute
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'; hello'     Comment.Single
+'[1/5]'       Literal.Date
+', x'         Comment.Single
+'[1/5=1/6]'   Literal.Date
+':y'          Comment.Single
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'; '          Comment.Single
+'test: foo '  Name.Attribute
+'[1/5]'       Literal.Date
+' bar'        Name.Attribute
+', '          Comment.Single
+'x:y'         Name.Attribute
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'; '          Comment.Single
+'test:'       Name.Attribute
+'[=1/6]'      Literal.Date
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'; '          Comment.Single
+'test: foo [1]' Name.Attribute
+'\n'          Text.Whitespace

@@ -1,0 +1,48 @@
+---input---
+2026-01-24
+1/31 no year
+2026.1.24=1.25 *(code) Payee | note
+2026-01-24 =01-25 is a description
+2026-01-24 (a) (b) c
+2026-01-24 Shop #3; comment
+
+---tokens---
+'2026-01-24'  Literal.Date
+'\n'          Text.Whitespace
+
+'1/31'        Literal.Date
+' '           Text.Whitespace
+'no year'     Literal.String
+'\n'          Text.Whitespace
+
+'2026.1.24'   Literal.Date
+'='           Operator
+'1.25'        Literal.Date
+' '           Text.Whitespace
+'*'           Keyword
+'('           Punctuation
+'code'        Literal.String
+')'           Punctuation
+' '           Text.Whitespace
+'Payee | note' Literal.String
+'\n'          Text.Whitespace
+
+'2026-01-24'  Literal.Date
+' '           Text.Whitespace
+'=01-25 is a description' Literal.String
+'\n'          Text.Whitespace
+
+'2026-01-24'  Literal.Date
+' '           Text.Whitespace
+'('           Punctuation
+'a'           Literal.String
+')'           Punctuation
+' '           Text.Whitespace
+'(b) c'       Literal.String
+'\n'          Text.Whitespace
+
+'2026-01-24'  Literal.Date
+' '           Text.Whitespace
+'Shop #3'     Literal.String
+'; comment'   Comment.Single
+'\n'          Text.Whitespace

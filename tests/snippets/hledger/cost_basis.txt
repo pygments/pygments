@@ -1,0 +1,143 @@
+---input---
+2026-01-24
+    stocks  10 AAPL {$50} @ $60
+    stocks  10 AAPL{2026-01-15, "12:05", 1.50 EUR}
+    stocks  10 AAPL { "lot 1" , "green apples" 5 }
+    stocks  -5 AAPL {} @ $70 = 5 AAPL
+    stocks  10 AAPL {{$500}} [2026-01-15] (my note) (@@) $500
+    stocks  10 AAPL ((market))
+    stocks  10 AAPL (unclosed (note
+
+---tokens---
+'2026-01-24'  Literal.Date
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'stocks'      Name.Variable
+'  '          Text.Whitespace
+'10'          Literal.Number
+' '           Text.Whitespace
+'AAPL'        Keyword.Type
+' '           Text.Whitespace
+'{'           Punctuation
+'$'           Keyword.Type
+'50'          Literal.Number
+'}'           Punctuation
+' '           Text.Whitespace
+'@'           Operator
+' '           Text.Whitespace
+'$'           Keyword.Type
+'60'          Literal.Number
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'stocks'      Name.Variable
+'  '          Text.Whitespace
+'10'          Literal.Number
+' '           Text.Whitespace
+'AAPL'        Keyword.Type
+'{'           Punctuation
+'2026-01-15'  Literal.Date
+','           Punctuation
+' '           Text.Whitespace
+'"12:05"'     Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'1.50'        Literal.Number
+' '           Text.Whitespace
+'EUR'         Keyword.Type
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'stocks'      Name.Variable
+'  '          Text.Whitespace
+'10'          Literal.Number
+' '           Text.Whitespace
+'AAPL'        Keyword.Type
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'"lot 1"'     Literal.String
+' '           Text.Whitespace
+','           Punctuation
+' '           Text.Whitespace
+'"green apples"' Keyword.Type
+' '           Text.Whitespace
+'5'           Literal.Number
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'stocks'      Name.Variable
+'  '          Text.Whitespace
+'-'           Operator
+'5'           Literal.Number
+' '           Text.Whitespace
+'AAPL'        Keyword.Type
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+' '           Text.Whitespace
+'@'           Operator
+' '           Text.Whitespace
+'$'           Keyword.Type
+'70'          Literal.Number
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'5'           Literal.Number
+' '           Text.Whitespace
+'AAPL'        Keyword.Type
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'stocks'      Name.Variable
+'  '          Text.Whitespace
+'10'          Literal.Number
+' '           Text.Whitespace
+'AAPL'        Keyword.Type
+' '           Text.Whitespace
+'{{'          Punctuation
+'$'           Keyword.Type
+'500'         Literal.Number
+'}}'          Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'2026-01-15'  Literal.Date
+']'           Punctuation
+' '           Text.Whitespace
+'('           Punctuation
+'my note'     Literal.String
+')'           Punctuation
+' '           Text.Whitespace
+'(@@)'        Operator
+' '           Text.Whitespace
+'$'           Keyword.Type
+'500'         Literal.Number
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'stocks'      Name.Variable
+'  '          Text.Whitespace
+'10'          Literal.Number
+' '           Text.Whitespace
+'AAPL'        Keyword.Type
+' '           Text.Whitespace
+'((market))'  Literal.String.Other
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'stocks'      Name.Variable
+'  '          Text.Whitespace
+'10'          Literal.Number
+' '           Text.Whitespace
+'AAPL'        Keyword.Type
+' '           Text.Whitespace
+'('           Punctuation
+'unclosed'    Keyword.Type
+' '           Text.Whitespace
+'('           Punctuation
+'note'        Keyword.Type
+'\n'          Text.Whitespace

@@ -1,0 +1,27 @@
+---input---
+    assets:cash  $-5
+    expenses:food
+
+$ hledger balance
+some other text
+
+---tokens---
+'    '        Text.Whitespace
+'assets:cash' Name.Variable
+'  '          Text.Whitespace
+'$'           Keyword.Type
+'-'           Operator
+'5'           Literal.Number
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'expenses:food' Name.Variable
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'$ hledger balance' Text
+'\n'          Text.Whitespace
+
+'some other text' Text
+'\n'          Text.Whitespace

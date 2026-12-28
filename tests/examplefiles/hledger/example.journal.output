@@ -1,0 +1,451 @@
+'# Household journal' Comment.Single
+'\n'          Text.Whitespace
+
+'; Lines like this one are comments, too.' Comment.Single
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'comment'     Comment.Multiline
+'\n'          Comment.Multiline
+
+'Anything in here is ignored:' Comment.Multiline
+'\n'          Comment.Multiline
+
+'2026-01-01 not a transaction' Comment.Multiline
+'\n'          Comment.Multiline
+
+'end comment' Comment.Multiline
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'account'     Keyword
+' '           Text.Whitespace
+'assets:bank:checking' Name.Variable
+'     '       Text.Whitespace
+'; '          Comment.Single
+'type:A'      Name.Attribute
+'\n  '        Text.Whitespace
+'; the account number, ' Comment.Single
+'number:1234' Name.Attribute
+'\n'          Text.Whitespace
+
+'account'     Keyword
+' '           Text.Whitespace
+'expenses:food & drinks' Name.Variable
+'\n'          Text.Whitespace
+
+'account'     Keyword
+' '           Text.Whitespace
+'liabilities:credit card' Name.Variable
+'  '          Text.Whitespace
+'; '          Comment.Single
+'type:L'      Name.Attribute
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'commodity'   Keyword
+' '           Text.Whitespace
+'$'           Keyword.Type
+'1,000.00'    Literal.Number
+'\n'          Text.Whitespace
+
+'commodity'   Keyword
+' '           Text.Whitespace
+'1.000,00'    Literal.Number
+' '           Text.Whitespace
+'EUR'         Keyword.Type
+'           ' Text.Whitespace
+'; continental style' Comment.Single
+'\n'          Text.Whitespace
+
+'commodity'   Keyword
+' '           Text.Whitespace
+'INR'         Keyword.Type
+'\n  '        Text.Whitespace
+'format'      Keyword
+' '           Text.Whitespace
+'INR'         Keyword.Type
+' '           Text.Whitespace
+'1,00,00,000.00' Literal.Number
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'decimal-mark' Keyword
+' '           Text.Whitespace
+'.'           Punctuation
+'\n'          Text.Whitespace
+
+'payee'       Keyword
+' '           Text.Whitespace
+'Whole Foods' Literal.String
+'\n'          Text.Whitespace
+
+'tag'         Keyword
+' '           Text.Whitespace
+'trip'        Name.Attribute
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'alias'       Keyword
+' '           Text.Whitespace
+'checking'    Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'assets:bank:checking' Literal.String
+'\n'          Text.Whitespace
+
+'alias'       Keyword
+' '           Text.Whitespace
+'/^cc:([^:]+)/' Literal.String.Regex
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'liabilities:\\1' Literal.String
+'\n'          Text.Whitespace
+
+'end aliases' Keyword
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'P'           Keyword
+' '           Text.Whitespace
+'2026-01-01'  Literal.Date
+' '           Text.Whitespace
+'EUR'         Keyword.Type
+' '           Text.Whitespace
+'$'           Keyword.Type
+'1.10'        Literal.Number
+'\n'          Text.Whitespace
+
+'P'           Keyword
+' '           Text.Whitespace
+'2026/1/2'    Literal.Date
+' '           Text.Whitespace
+'"green apples"' Keyword.Type
+' '           Text.Whitespace
+'$'           Keyword.Type
+'0.50'        Literal.Number
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'~'           Keyword
+' '           Text.Whitespace
+'monthly from 2026-01 to 2027-01' Literal.String
+'  '          Text.Whitespace
+'rent budget' Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'('           Punctuation
+'expenses:rent' Name.Variable
+')'           Punctuation
+'              ' Text.Whitespace
+'$'           Keyword.Type
+'2,000.00'    Literal.Number
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'='           Keyword
+' '           Text.Whitespace
+'expenses:food' Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'('           Punctuation
+'budget:food' Name.Variable
+')'           Punctuation
+'                 ' Text.Whitespace
+'*'           Operator
+'-'           Operator
+'1'           Literal.Number
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'2026-01-01'  Literal.Date
+' '           Text.Whitespace
+'opening balances' Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'assets:bank:checking' Name.Variable
+'         '   Text.Whitespace
+'$'           Keyword.Type
+'10,000.00'   Literal.Number
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'assets:cash' Name.Variable
+'                     ' Text.Whitespace
+'1 000.00'    Literal.Number
+' '           Text.Whitespace
+'EUR'         Keyword.Type
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'liabilities:credit card' Name.Variable
+'        '    Text.Whitespace
+'$'           Keyword.Type
+'-'           Operator
+'500.00'      Literal.Number
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'equity:opening' Name.Variable
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'2026-01-03'  Literal.Date
+'='           Operator
+'2026-01-05'  Literal.Date
+' '           Text.Whitespace
+'*'           Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'INV-12'      Literal.String
+')'           Punctuation
+' '           Text.Whitespace
+'Whole Foods | groceries' Literal.String
+'  '          Text.Whitespace
+'; '          Comment.Single
+'trip:'       Name.Attribute
+', '          Comment.Single
+'receipt: lost' Name.Attribute
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'; paid by card, ' Comment.Single
+'mood:good'   Name.Attribute
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'expenses:food & drinks' Name.Variable
+'           ' Text.Whitespace
+'$'           Keyword.Type
+'42.50'       Literal.Number
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'!'           Keyword
+' '           Text.Whitespace
+'liabilities:credit card' Name.Variable
+'       '     Text.Whitespace
+'$'           Keyword.Type
+'-'           Operator
+'42.50'       Literal.Number
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$'           Keyword.Type
+'-'           Operator
+'542.50'      Literal.Number
+'  '          Text.Whitespace
+'; '          Comment.Single
+'date:2026-01-05' Name.Attribute
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'2026-01-04'  Literal.Date
+' '           Text.Whitespace
+'!'           Keyword
+' '           Text.Whitespace
+'exchange'    Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'assets:cash' Name.Variable
+'                    ' Text.Whitespace
+'-'           Operator
+'100'         Literal.Number
+' '           Text.Whitespace
+'EUR'         Keyword.Type
+' '           Text.Whitespace
+'@'           Operator
+' '           Text.Whitespace
+'$'           Keyword.Type
+'1.10'        Literal.Number
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'assets:bank:checking' Name.Variable
+'           ' Text.Whitespace
+'$'           Keyword.Type
+'110.00'      Literal.Number
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'2026-01-05'  Literal.Date
+' '           Text.Whitespace
+'three apples' Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'assets:pantry' Name.Variable
+'                  ' Text.Whitespace
+'3'           Literal.Number
+' '           Text.Whitespace
+'"green apples"' Keyword.Type
+' '           Text.Whitespace
+'@@'          Operator
+' '           Text.Whitespace
+'$'           Keyword.Type
+'1.50'        Literal.Number
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'assets:bank:budget' Name.Variable
+']'           Punctuation
+'           ' Text.Whitespace
+'$'           Keyword.Type
+'-'           Operator
+'1.50'        Literal.Number
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'assets:bank:available' Name.Variable
+']'           Punctuation
+'         '   Text.Whitespace
+'$'           Keyword.Type
+'1.50'        Literal.Number
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'assets:bank:checking' Name.Variable
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'2026-01-06'  Literal.Date
+' '           Text.Whitespace
+'split receipt' Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'expenses:food & drinks' Name.Variable
+'         '   Text.Whitespace
+'('           Punctuation
+'$'           Keyword.Type
+'50.20'       Literal.Number
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'$'           Keyword.Type
+'16.54'       Literal.Number
+')'           Punctuation
+' '           Text.Whitespace
+'/'           Operator
+' '           Text.Whitespace
+'2'           Literal.Number
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'expenses:misc' Name.Variable
+'                  ' Text.Whitespace
+'3'           Literal.Number
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'$'           Keyword.Type
+'4.99'        Literal.Number
+' '           Text.Whitespace
+'-'           Operator
+' '           Text.Whitespace
+'$'           Keyword.Type
+'2'           Literal.Number
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'assets:bank:checking' Name.Variable
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'2026-01-15'  Literal.Date
+' '           Text.Whitespace
+'buy a lot'   Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'assets:stocks' Name.Variable
+'                  ' Text.Whitespace
+'10'          Literal.Number
+' '           Text.Whitespace
+'AAPL'        Keyword.Type
+' '           Text.Whitespace
+'{'           Punctuation
+'2026-01-15'  Literal.Date
+','           Punctuation
+' '           Text.Whitespace
+'"first"'     Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'$'           Keyword.Type
+'50.00'       Literal.Number
+'}'           Punctuation
+' '           Text.Whitespace
+'@'           Operator
+' '           Text.Whitespace
+'$'           Keyword.Type
+'50.00'       Literal.Number
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'assets:bank:checking' Name.Variable
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'2026-01-31'  Literal.Date
+' '           Text.Whitespace
+'check balances' Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'assets:bank:checking' Name.Variable
+'           ' Text.Whitespace
+'$'           Keyword.Type
+'0'           Literal.Number
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'assets:stocks' Name.Variable
+'                   ' Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'10'          Literal.Number
+' '           Text.Whitespace
+'AAPL'        Keyword.Type
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'assert'      Keyword
+' '           Text.Whitespace
+'none'        Keyword
+' '           Text.Whitespace
+'daily'       Literal.String
+'  '          Text.Whitespace
+'checking balance:<0' Literal.String
+'  '          Text.Whitespace
+'; never overdrawn' Comment.Single
+'\n  '        Text.Whitespace
+'skip'        Keyword
+' '           Text.Whitespace
+'2026-01-04..2026-01-05' Literal.String
+'         '   Text.Whitespace
+'; bank holiday' Comment.Single
+'\n'          Text.Whitespace
