@@ -1,0 +1,167 @@
+---input---
+$x =~ s|a\|b|c|g;
+my $z = $x =~ s/a/b/r;
+$x =~ s#/usr#/opt#;
+$x =~ m|/usr/bin| or $x =~ m#^/tmp/#i;
+$x =~ tr/a-z/A-Z/;
+(my $y = $x) =~ y/a-c\\//d;
+$x =~ tr{a}{b}r;
+$x =~ tr|a|b|;
+my %h = (y => 1, s => 2); # comment
+$h{y} = $h{s} || $h{tr};
+
+---tokens---
+'$'           Name.Variable
+'x'           Name.Variable
+' '           Text.Whitespace
+'=~'          Operator
+' '           Text.Whitespace
+'s|a\\|b|c|g' Literal.String.Regex
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'my'          Keyword
+' '           Text.Whitespace
+'$'           Name.Variable
+'z'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$'           Name.Variable
+'x'           Name.Variable
+' '           Text.Whitespace
+'=~'          Operator
+' '           Text.Whitespace
+'s/a/b/r'     Literal.String.Regex
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'$'           Name.Variable
+'x'           Name.Variable
+' '           Text.Whitespace
+'=~'          Operator
+' '           Text.Whitespace
+'s#/usr#/opt#' Literal.String.Regex
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'$'           Name.Variable
+'x'           Name.Variable
+' '           Text.Whitespace
+'=~'          Operator
+' '           Text.Whitespace
+'m'           Literal.String.Regex
+'|/usr/bin|'  Literal.String.Regex
+' '           Text.Whitespace
+'or'          Operator.Word
+' '           Text.Whitespace
+'$'           Name.Variable
+'x'           Name.Variable
+' '           Text.Whitespace
+'=~'          Operator
+' '           Text.Whitespace
+'m'           Literal.String.Regex
+'#^/tmp/#i'   Literal.String.Regex
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'$'           Name.Variable
+'x'           Name.Variable
+' '           Text.Whitespace
+'=~'          Operator
+' '           Text.Whitespace
+'tr/a-z/A-Z/' Literal.String.Regex
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'('           Punctuation
+'my'          Keyword
+' '           Text.Whitespace
+'$'           Name.Variable
+'y'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$'           Name.Variable
+'x'           Name.Variable
+')'           Punctuation
+' '           Text.Whitespace
+'=~'          Operator
+' '           Text.Whitespace
+'y/a-c\\\\//d' Literal.String.Regex
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'$'           Name.Variable
+'x'           Name.Variable
+' '           Text.Whitespace
+'=~'          Operator
+' '           Text.Whitespace
+'tr{a}{b}r'   Literal.String.Regex
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'$'           Name.Variable
+'x'           Name.Variable
+' '           Text.Whitespace
+'=~'          Operator
+' '           Text.Whitespace
+'tr|a|b|'     Literal.String.Regex
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'my'          Keyword
+' '           Text.Whitespace
+'%'           Name.Variable
+'h'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'('           Punctuation
+''            Name
+'y'           Name
+' '           Text.Whitespace
+'='           Operator
+'>'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+''            Name
+'s'           Name
+' '           Text.Whitespace
+'='           Operator
+'>'           Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+')'           Punctuation
+';'           Punctuation
+' '           Text.Whitespace
+'# comment'   Comment.Single
+'\n'          Text.Whitespace
+
+'$'           Name.Variable
+'h'           Name.Variable
+'{'           Punctuation
+''            Name
+'y'           Name
+'}'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$'           Name.Variable
+'h'           Name.Variable
+'{'           Punctuation
+''            Name
+'s'           Name
+'}'           Punctuation
+' '           Text.Whitespace
+'||'          Operator
+' '           Text.Whitespace
+'$'           Name.Variable
+'h'           Name.Variable
+'{'           Punctuation
+'tr'          Name.Builtin
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
