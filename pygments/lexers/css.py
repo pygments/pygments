@@ -699,6 +699,10 @@ class LessCssLexer(CssLexer):
         #     (r'/\*(?:.|\n)*?\*/', Comment.Multiline),
         #     inherit,
         # ],
+        'less-comments': [
+            (r'//[^\n]*\n?', Comment.Single),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
+        ],
         'root': [
             (r'(@[\w-]+)(:)', bygroups(Name.Variable, Punctuation),
              'less-value'),
@@ -707,14 +711,12 @@ class LessCssLexer(CssLexer):
             (r'@(?!(?:' + _less_at_rules + r')(?![\w-]))[\w-]+',
              Name.Variable),
             (r'@\{[\w-]+\}', Name.Variable),
-            (r'//.*\n', Comment.Single),
-            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
+            include('less-comments'),
             inherit,
         ],
         'atrule': [
             (r'@\w+', Name.Variable),
-            (r'//.*\n', Comment.Single),
-            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
+            include('less-comments'),
             # like a rule, the block can hold declarations, nested rules and
             # mixin calls
             (r'\{', Punctuation, ('#pop', 'content')),
@@ -726,8 +728,7 @@ class LessCssLexer(CssLexer):
             (r'\{', Punctuation, '#push'),
             # the lookaheads below must start at a statement
             (r'\s+', Whitespace),
-            (r'//.*\n', Comment.Single),
-            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
+            include('less-comments'),
             (r'@\{[\w-]+\}', Name.Variable),
             (r'(@[\w-]+)(:)', bygroups(Name.Variable, Punctuation),
              'less-value'),
@@ -754,16 +755,14 @@ class LessCssLexer(CssLexer):
             (r'\{', Punctuation, ('#pop', 'content')),
             (r'@\{[\w-]+\}', Name.Variable),
             (r'@@?[\w-]+', Name.Variable),
-            (r'//.*\n', Comment.Single),
-            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
+            include('less-comments'),
             include('basics'),
         ],
         'less-mixin-call': [
             (r';', Punctuation, '#pop'),
             (r'(?=\})', Text, '#pop'),
             (r'\s+', Whitespace),
-            (r'//.*\n', Comment.Single),
-            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
+            include('less-comments'),
             (r'(\.)([\w-]+)', bygroups(Punctuation, Name.Class.Ref)),
             (r'(#)([\w-]+)', bygroups(Punctuation, Name.Attribute)),
             (r'\(', Punctuation, 'function-start'),
@@ -779,8 +778,7 @@ class LessCssLexer(CssLexer):
             include('value-start'),
         ],
         'value-start': [
-            (r'//.*\n', Comment.Single),
-            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
+            include('less-comments'),
             (r'@\{[\w-]+\}', Name.Variable),
             (r'\\[\\@]', String.Escape),
             (r'@@?[\w-]+', Name.Variable),
@@ -791,8 +789,7 @@ class LessCssLexer(CssLexer):
             inherit,
         ],
         'function-start': [
-            (r'//.*\n', Comment.Single),
-            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
+            include('less-comments'),
             (r'\\[\\@]', String.Escape),
             (r'@@?[\w-]+', Name.Variable),
             # `&:extend(.a all)`
