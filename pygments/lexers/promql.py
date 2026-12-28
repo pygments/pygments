@@ -8,7 +8,7 @@
     :license: BSD, see LICENSE for details.
 """
 
-from pygments.lexer import RegexLexer, bygroups, default, words
+from pygments.lexer import RegexLexer, bygroups, default, include, words
 from pygments.token import Comment, Keyword, Name, Number, Operator, \
     Punctuation, String, Whitespace
 
@@ -151,11 +151,8 @@ class PromQLLexer(RegexLexer):
             (r"(?:and|or|unless)\b(?!:)", Operator.Word),
             # Metrics; recording rules have colons in their names
             (r"[_a-zA-Z:][a-zA-Z0-9_:]*", Name.Variable),
-            # Params; a string without its closing quote ends with the line
-            (r'(")((?:[^"\\\n]|\\.?)*)("?)',
-             bygroups(Punctuation, String, Punctuation)),
-            (r"(')((?:[^'\\\n]|\\.?)*)('?)",
-             bygroups(Punctuation, String, Punctuation)),
+            # Params
+            include("strings"),
             # Other states
             (r"\(", Operator, "function"),
             (r"\)", Operator),
@@ -167,17 +164,39 @@ class PromQLLexer(RegexLexer):
             (r"\n", Whitespace),
             (r"\s+", Whitespace),
             (r",", Punctuation),
-            (r'([_a-zA-Z][a-zA-Z0-9_]*)(\s*)(=~|!=|=|!~)(\s*)'
-             r'(")((?:[^"\\\n]|\\.?)*)("?)',
-             bygroups(Name.Label, Whitespace, Operator, Whitespace,
-                      Punctuation, String, Punctuation)),
-            (r'([_a-zA-Z][a-zA-Z0-9_]*)(\s*)(=~|!=|=|!~)(\s*)'
-             r"(')((?:[^'\\\n]|\\.?)*)('?)",
-             bygroups(Name.Label, Whitespace, Operator, Whitespace,
-                      Punctuation, String, Punctuation)),
-            # a label without a matcher; taking the whole word keeps the rule
-            # above from scanning it again at each of its characters
-            (r'[_a-zA-Z][a-zA-Z0-9_]*', Name.Label),
+            (r"#[^\n]*$", Comment.Single),
+            (r"=~|!=|=|!~", Operator, "label-value"),
+            (r"[_a-zA-Z][a-zA-Z0-9_]*", Name.Label),
+            # Names with other characters are quoted: a label name before a
+            # matcher, else the metric name (see label_matcher in
+            # https://github.com/prometheus/prometheus/blob/main/promql/parser/generated_parser.y)
+            (r'(")((?:[^"\\\n]|\\.)*)(")(?=\s*[=!])',
+             bygroups(Punctuation, Name.Label, Punctuation)),
+            (r"(')((?:[^'\\\n]|\\.)*)(')(?=\s*[=!])",
+             bygroups(Punctuation, Name.Label, Punctuation)),
+            (r"(`)([^`]*)(`)(?=\s*[=!])",
+             bygroups(Punctuation, Name.Label, Punctuation)),
+            (r'(")((?:[^"\\\n]|\\.?)*)("?)',
+             bygroups(Punctuation, Name.Variable, Punctuation)),
+            (r"(')((?:[^'\\\n]|\\.?)*)('?)",
+             bygroups(Punctuation, Name.Variable, Punctuation)),
+            (r"(`)([^`]*)(`?)",
+             bygroups(Punctuation, Name.Variable, Punctuation)),
+        ],
+        "label-value": [
+            (r"\s+", Whitespace),
+            include("strings"),
+            default("#pop"),
+        ],
+        "strings": [
+            # a string without its closing quote ends with the line
+            (r'(")((?:[^"\\\n]|\\.?)*)("?)',
+             bygroups(Punctuation, String, Punctuation)),
+            (r"(')((?:[^'\\\n]|\\.?)*)('?)",
+             bygroups(Punctuation, String, Punctuation)),
+            # a raw string has no escapes and can span lines
+            (r"(`)([^`]*)(`?)",
+             bygroups(Punctuation, String, Punctuation)),
         ],
         "range": [
             (r"\]", Punctuation, "#pop"),
