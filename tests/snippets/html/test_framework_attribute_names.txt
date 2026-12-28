@@ -1,0 +1,67 @@
+---input---
+<button @click="open()" @keydown.escape.window="close()">Open</button>
+<div x-data x-on:click.away="open = false" :class="{ shown: open }"></div>
+<form [formGroup]="form" (ngSubmit)="save()" *ngIf="ready" #f="ngForm"></form>
+
+---tokens---
+'<'           Punctuation
+'button'      Name.Tag
+' '           Text
+'@click'      Name.Attribute
+'='           Operator
+'"open()"'    Literal.String
+' '           Text
+'@keydown.escape.window' Name.Attribute
+'='           Operator
+'"close()"'   Literal.String
+'>'           Punctuation
+'Open'        Text
+'<'           Punctuation
+'/'           Punctuation
+'button'      Name.Tag
+'>'           Punctuation
+'\n'          Text
+
+'<'           Punctuation
+'div'         Name.Tag
+' '           Text
+'x-data'      Name.Attribute
+' '           Text
+'x-on:click.away' Name.Attribute
+'='           Operator
+'"open = false"' Literal.String
+' '           Text
+':class'      Name.Attribute
+'='           Operator
+'"{ shown: open }"' Literal.String
+'>'           Punctuation
+'<'           Punctuation
+'/'           Punctuation
+'div'         Name.Tag
+'>'           Punctuation
+'\n'          Text
+
+'<'           Punctuation
+'form'        Name.Tag
+' '           Text
+'[formGroup]' Name.Attribute
+'='           Operator
+'"form"'      Literal.String
+' '           Text
+'(ngSubmit)'  Name.Attribute
+'='           Operator
+'"save()"'    Literal.String
+' '           Text
+'*ngIf'       Name.Attribute
+'='           Operator
+'"ready"'     Literal.String
+' '           Text
+'#f'          Name.Attribute
+'='           Operator
+'"ngForm"'    Literal.String
+'>'           Punctuation
+'<'           Punctuation
+'/'           Punctuation
+'form'        Name.Tag
+'>'           Punctuation
+'\n'          Text
