@@ -1,0 +1,42 @@
+---input---
+if a < b and b <= c
+elif c > d or d >= e
+endif
+
+---tokens---
+'if'          Keyword
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'<'           Operator
+' '           Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'and'         Operator.Word
+' '           Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'<='          Operator
+' '           Text.Whitespace
+'c'           Name
+'\n'          Text.Whitespace
+
+'elif'        Keyword
+' '           Text.Whitespace
+'c'           Name
+' '           Text.Whitespace
+'>'           Operator
+' '           Text.Whitespace
+'d'           Name
+' '           Text.Whitespace
+'or'          Operator.Word
+' '           Text.Whitespace
+'d'           Name
+' '           Text.Whitespace
+'>='          Operator
+' '           Text.Whitespace
+'e'           Name
+'\n'          Text.Whitespace
+
+'endif'       Keyword
+'\n'          Text.Whitespace
