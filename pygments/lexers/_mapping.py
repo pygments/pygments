@@ -124,6 +124,7 @@ LEXERS = {
     'CssSmartyLexer': ('pygments.lexers.templates', 'CSS+Smarty', ('css+smarty',), (), ('text/css+smarty',)),
     'CsvLexer': ('pygments.lexers.data', 'CSV', ('csv',), ('*.csv',), ('text/csv',)),
     'CudaLexer': ('pygments.lexers.c_like', 'CUDA', ('cuda', 'cu'), ('*.cu', '*.cuh'), ('text/x-cuda',)),
+    'CueLexer': ('pygments.lexers.cue', 'Cue', ('cue', 'cuelang', 'cue.mod'), ('*.cue',), ('text/x-cuesrc',)),
     'CypherLexer': ('pygments.lexers.graph', 'Cypher', ('cypher',), ('*.cyp', '*.cypher'), ()),
     'CythonLexer': ('pygments.lexers.python', 'Cython', ('cython', 'pyx', 'pyrex'), ('*.pyx', '*.pxd', '*.pxi'), ('text/x-cython', 'application/x-cython')),
     'D2Lexer': ('pygments.lexers.d2', 'D2', ('d2',), ('*.d2',), ()),
