@@ -1,0 +1,68 @@
+---input---
+# It's a comment
+FROM debian
+RUN apt-get update # don't cache this
+RUN apt-get update \
+    # Don't install more than we need
+    && apt-get install -y --no-install-recommends curl \
+    # It's safe to remove the lists
+    && rm -rf /var/lib/apt/lists/*
+
+---tokens---
+"# It's a comment" Comment
+'\n'          Text.Whitespace
+
+'FROM'        Keyword
+' '           Text.Whitespace
+'debian'      Literal.String
+'\n'          Text.Whitespace
+
+'RUN'         Keyword
+' '           Text.Whitespace
+'apt-get'     Text
+' '           Text.Whitespace
+'update'      Text
+' '           Text.Whitespace
+"# don't cache this" Comment.Single
+'\n'          Text.Whitespace
+
+'RUN'         Keyword
+' '           Text.Whitespace
+'apt-get'     Text
+' '           Text.Whitespace
+'update'      Text
+' '           Text.Whitespace
+'\\\n'        Literal.String.Escape
+
+'    '        Text.Whitespace
+"# Don't install more than we need" Comment.Single
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'&&'          Operator
+' '           Text.Whitespace
+'apt-get'     Text
+' '           Text.Whitespace
+'install'     Text
+' '           Text.Whitespace
+'-y'          Text
+' '           Text.Whitespace
+'--no-install-recommends' Text
+' '           Text.Whitespace
+'curl'        Text
+' '           Text.Whitespace
+'\\\n'        Literal.String.Escape
+
+'    '        Text.Whitespace
+"# It's safe to remove the lists" Comment.Single
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'&&'          Operator
+' '           Text.Whitespace
+'rm'          Text
+' '           Text.Whitespace
+'-rf'         Text
+' '           Text.Whitespace
+'/var/lib/apt/lists/*' Text
+'\n'          Text.Whitespace

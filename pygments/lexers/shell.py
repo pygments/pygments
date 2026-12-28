@@ -71,7 +71,8 @@ class BashLexer(RegexLexer):
              r'ulimit|umask|unalias|unset|wait)(?=[\s)`])',
              Name.Builtin),
             (r'\A#!.+\n', Comment.Hashbang),
-            (r'#.*\n', Comment.Single),
+            # Lexers such as the one for Dockerfiles pass text without the last newline.
+            (r'#.*\n?', Comment.Single),
             (r'\\[\w\W]', String.Escape),
             # history expansion; not ``[!0-9]``, which negates a glob class
             (r'(?<!\[)!(?:[!$*^%#]|-\d+|\d+|\?(?:[^?\\\n]|\\.)*\??)',
