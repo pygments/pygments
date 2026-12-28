@@ -1,0 +1,44 @@
+---input---
+import {-# SOURCE #-} Conjure.UI.MainHelper
+import {-# SOURCE #-} qualified Data.Map as M
+import {-# SOURCE #-} A.B ( f )
+
+---tokens---
+'import'      Keyword.Reserved
+' '           Text.Whitespace
+'{-'          Comment.Multiline
+'# SOURCE #'  Comment.Multiline
+'-}'          Comment.Multiline
+' '           Text.Whitespace
+'Conjure.UI.MainHelper' Name.Namespace
+'\n'          Text.Whitespace
+
+'import'      Keyword.Reserved
+' '           Text.Whitespace
+'{-'          Comment.Multiline
+'# SOURCE #'  Comment.Multiline
+'-}'          Comment.Multiline
+' '           Text.Whitespace
+'qualified'   Keyword
+' '           Text.Whitespace
+'Data.Map'    Name.Namespace
+' '           Text.Whitespace
+'as'          Keyword
+' '           Text.Whitespace
+'M'           Name
+'\n'          Text.Whitespace
+
+'import'      Keyword.Reserved
+' '           Text.Whitespace
+'{-'          Comment.Multiline
+'# SOURCE #'  Comment.Multiline
+'-}'          Comment.Multiline
+' '           Text.Whitespace
+'A.B'         Name.Namespace
+' '           Text.Whitespace
+'('           Punctuation
+' '           Text.Whitespace
+'f'           Name
+' '           Text.Whitespace
+')'           Punctuation
+'\n'          Text.Whitespace
