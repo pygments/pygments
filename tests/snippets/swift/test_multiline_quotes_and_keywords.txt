@@ -1,0 +1,76 @@
+---input---
+let json = """
+  {"name": "Ada"}
+  """
+fileprivate nonisolated var body: some View
+let err: any Error
+func zip<each T>(_ value: repeat each T) {}
+
+---tokens---
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'json'        Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'"""'         Literal.String
+'\n  {'       Literal.String
+'"'           Literal.String
+'name'        Literal.String
+'"'           Literal.String
+': '          Literal.String
+'"'           Literal.String
+'Ada'         Literal.String
+'"'           Literal.String
+'}\n  '       Literal.String
+'"""'         Literal.String
+'\n'          Text
+
+'fileprivate' Keyword.Declaration
+' '           Text.Whitespace
+'nonisolated' Keyword.Reserved
+' '           Text.Whitespace
+'var'         Keyword.Declaration
+' '           Text.Whitespace
+'body'        Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'some'        Keyword
+' '           Text.Whitespace
+'View'        Name
+'\n'          Text
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'err'         Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'any'         Keyword
+' '           Text.Whitespace
+'Error'       Name
+'\n'          Text
+
+'func'        Keyword.Declaration
+' '           Text.Whitespace
+'zip'         Name.Function
+'<'           Punctuation
+'each'        Keyword
+' '           Text.Whitespace
+'T'           Name
+'>'           Punctuation
+'('           Punctuation
+'_'           Keyword.Constant
+' '           Text.Whitespace
+'value'       Name
+':'           Punctuation
+' '           Text.Whitespace
+'repeat'      Keyword
+' '           Text.Whitespace
+'each'        Keyword
+' '           Text.Whitespace
+'T'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text
