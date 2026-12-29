@@ -1,0 +1,96 @@
+---input---
+let a = $"""{"a"}, "{ {X = 1}.X }" {x :> obj} {y :: ys}"""
+let b = $$"""{"x": {{x}}, "y": {{{y:N2}}}}"""
+let c = $$$"""{{{x}}}"""
+
+---tokens---
+'let'         Keyword
+' '           Text.Whitespace
+'a'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$'           Literal.String.Affix
+'"""'         Literal.String
+'{'           Literal.String.Interpol
+'"'           Literal.String
+'a'           Literal.String
+'"'           Literal.String
+'}'           Literal.String.Interpol
+', '          Literal.String
+'"'           Literal.String
+'{'           Literal.String.Interpol
+' '           Text.Whitespace
+'{'           Operator
+'X'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'}'           Operator
+'.'           Operator
+'X'           Name
+' '           Text.Whitespace
+'}'           Literal.String.Interpol
+'"'           Literal.String
+' '           Literal.String
+'{'           Literal.String.Interpol
+'x'           Name
+' '           Text.Whitespace
+':>'          Operator
+' '           Text.Whitespace
+'obj'         Keyword.Type
+'}'           Literal.String.Interpol
+' '           Literal.String
+'{'           Literal.String.Interpol
+'y'           Name
+' '           Text.Whitespace
+'::'          Operator
+' '           Text.Whitespace
+'ys'          Name
+'}'           Literal.String.Interpol
+'"""'         Literal.String
+'\n'          Text.Whitespace
+
+'let'         Keyword
+' '           Text.Whitespace
+'b'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$$'          Literal.String.Affix
+'"""'         Literal.String
+'{'           Literal.String
+'"'           Literal.String
+'x'           Literal.String
+'"'           Literal.String
+': '          Literal.String
+'{{'          Literal.String.Interpol
+'x'           Name
+'}}'          Literal.String.Interpol
+', '          Literal.String
+'"'           Literal.String
+'y'           Literal.String
+'"'           Literal.String
+': '          Literal.String
+'{'           Literal.String
+'{{'          Literal.String.Interpol
+'y'           Name
+':N2'         Literal.String.Interpol
+'}}'          Literal.String.Interpol
+'}'           Literal.String
+'}'           Literal.String
+'"""'         Literal.String
+'\n'          Text.Whitespace
+
+'let'         Keyword
+' '           Text.Whitespace
+'c'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$$$'         Literal.String.Affix
+'"""'         Literal.String
+'{{{x}}}'     Literal.String
+'"""'         Literal.String
+'\n'          Text.Whitespace

@@ -388,6 +388,8 @@ Version 2.22.0
     (#3699)
   * F#: Recognize Unicode escapes in character literals, such as ``'\u0041'``
     (#3745)
+  * F#: Lex the expressions in the holes of interpolated strings, such as
+    ``$"{x:N2}"``, ``$@"..."``, ``$"""..."""`` and ``$$"""..."""`` (#3882)
   * Fish: Recognize the braces of a brace expansion, such as ``{a,b}``, as
     operators (#3798)
   * Fortran: Lex a backslash in a string as an ordinary character, as GNU
