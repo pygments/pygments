@@ -49,6 +49,10 @@ class AwkLexer(RegexLexer):
         'root': [
             (r'^(?=[\s/])', Text, 'slashstartsregex'),
             include('commentsandwhitespace'),
+            # gawk: directives, strongly typed regexps and indirect calls
+            (r'@(include|load|namespace)\b', Keyword.Namespace),
+            (r'@(?=/)', String.Regex, 'slashstartsregex'),
+            (r'@', Operator),
             # after x++ or x--, a slash is a division
             (r'\+\+|--', Operator),
             (r'\|[|&]|&&|in\b|\$|!?~|\?|:|'

@@ -232,6 +232,8 @@ Version 2.22.0
     and not at one of a resource expression ``<%$ ... %>`` inside it (#329,
     #3326)
   * Awk: Lex the two-way pipe ``|&`` of gawk as an operator (#1450)
+  * Awk: Lex the directives (``@include``, ``@load``, ``@namespace``), strongly
+    typed regexps (``@/x/``) and indirect function calls (``@f()``) of gawk
   * Bash: End a comment inside backticks at the closing backtick (#983, #3518)
   * Bash: Highlight history expansion (``!!`` etc) as interpolation (#2721)
   * Bash: Guess the lexer for a zsh completion script, which starts with a

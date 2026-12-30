@@ -1,0 +1,65 @@
+# https://www.gnu.org/software/gawk/manual/html_node/Include-Files.html
+# https://www.gnu.org/software/gawk/manual/html_node/Loading-Shared-Libraries.html
+# https://www.gnu.org/software/gawk/manual/html_node/Changing-The-Namespace.html
+# https://www.gnu.org/software/gawk/manual/html_node/Strong-Regexp-Constants.html
+# https://www.gnu.org/software/gawk/manual/html_node/Indirect-Calls.html
+
+---input---
+@include "lib.awk"
+@load "ordchr"; @namespace "app"
+$1 ~ @/x/ {
+    re = @/a[/]b+/
+    n = @fn($1) / 2
+}
+
+---tokens---
+'@include'    Keyword.Namespace
+' '           Text
+'"lib.awk"'   Literal.String.Double
+'\n'          Text
+
+'@load'       Keyword.Namespace
+' '           Text
+'"ordchr"'    Literal.String.Double
+';'           Punctuation
+' '           Text
+'@namespace'  Keyword.Namespace
+' '           Text
+'"app"'       Literal.String.Double
+'\n'          Text
+
+'$'           Operator
+'1'           Literal.Number.Integer
+' '           Text
+'~'           Operator
+' '           Text
+'@'           Literal.String.Regex
+'/x/'         Literal.String.Regex
+' '           Text
+'{'           Punctuation
+'\n    '      Text
+'re'          Name.Other
+' '           Text
+'='           Operator
+' '           Text
+'@'           Literal.String.Regex
+'/a[/]b+/'    Literal.String.Regex
+'\n    '      Text
+'n'           Name.Other
+' '           Text
+'='           Operator
+' '           Text
+'@'           Operator
+'fn'          Name.Other
+'('           Punctuation
+'$'           Operator
+'1'           Literal.Number.Integer
+')'           Punctuation
+' '           Text
+'/'           Operator
+' '           Text
+'2'           Literal.Number.Integer
+'\n'          Text
+
+'}'           Punctuation
+'\n'          Text
