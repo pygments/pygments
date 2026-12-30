@@ -112,4 +112,10 @@ def regex_opt(strings, prefix='', suffix=''):
     *prefix* and *suffix* are pre- and appended to the final regex.
     """
     strings = sorted(set(strings))
+    if not strings:
+        # An empty list must match nothing.  Returning an empty pattern
+        # would match the empty string instead, which makes a RegexLexer
+        # using words([]) loop forever on empty tokens.  Keep the single
+        # capturing group that a non-empty list produces.
+        return prefix + '((?!))' + suffix
     return prefix + regex_opt_inner(strings, '(') + suffix
