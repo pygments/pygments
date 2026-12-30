@@ -24,7 +24,7 @@ class SMLLexer(RegexLexer):
 
     name = 'Standard ML'
     aliases = ['sml']
-    filenames = ['*.sml', '*.sig', '*.fun']
+    filenames = ['*.sml', '*.sig', '*.fun', '*.ML']
     mimetypes = ['text/x-standardml', 'application/x-standardml']
     url = 'https://en.wikipedia.org/wiki/Standard_ML'
     version_added = '1.5'
