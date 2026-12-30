@@ -186,7 +186,11 @@
 ' '           Text.Whitespace
 'RuntimeException' Name
 '('           Operator
-'"$activity activity doesn\'t exist"' Literal.String.Double
+'"'           Literal.String.Double
+'$'           Literal.String.Interpol
+'activity'    Name
+" activity doesn't exist" Literal.String.Double
+'"'           Literal.String.Double
 ')'           Operator
 '\n'          Text.Whitespace
 

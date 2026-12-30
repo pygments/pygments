@@ -64,7 +64,12 @@
 '    '        Text.Whitespace
 'println'     Name
 ' '           Text.Whitespace
-'"Hello ${x}"' Literal.String.Double
+'"'           Literal.String.Double
+'Hello '      Literal.String.Double
+'${'          Literal.String.Interpol
+'x'           Name
+'}'           Literal.String.Interpol
+'"'           Literal.String.Double
 '\n'          Text.Whitespace
 
 '}'           Operator
