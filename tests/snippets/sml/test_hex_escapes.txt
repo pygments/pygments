@@ -1,0 +1,24 @@
+---input---
+"\u0041\U00000041\U0001F600\U0001f600"
+#"\U00000041"
+"\U0001F60"
+
+---tokens---
+'"'           Literal.String.Double
+'\\u0041'     Literal.String.Escape
+'\\U00000041' Literal.String.Escape
+'\\U0001F600' Literal.String.Escape
+'\\U0001f600' Literal.String.Escape
+'"'           Literal.String.Double
+'\n'          Text
+
+'#"'          Literal.String.Char
+'\\U00000041' Literal.String.Escape
+'"'           Literal.String.Char
+'\n'          Text
+
+'"'           Literal.String.Double
+'\\'          Error
+'U0001F60'    Literal.String.Double
+'"'           Literal.String.Double
+'\n'          Text

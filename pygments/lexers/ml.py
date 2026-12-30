@@ -52,6 +52,10 @@ class SMLLexer(RegexLexer):
     alphanumid_re = r"[a-zA-Z][\w']*"
     symbolicid_re = r"[!%&$#+\-/:<=>?@\\~`^|*]+"
 
+    # Successor ML ("Special constants") allows runs of underscores between digits.
+    decimal_re = r'\d(?:_*\d)*'
+    exponent_re = rf'[eE]~?{decimal_re}'
+
     # A character constant is a sequence of the form #s, where s is a string
     # constant denoting a string of size one character. This setup just parses
     # the entire string as either a String.Double or a String.Char (depending
@@ -67,6 +71,8 @@ class SMLLexer(RegexLexer):
             # Docs say 'decimal digits'
             (r'\\[0-9]{3}', String.Escape),
             (r'\\u[0-9a-fA-F]{4}', String.Escape),
+            # Successor ML extends hexadecimal escapes to eight digits.
+            (r'\\U[0-9a-fA-F]{8}', String.Escape),
             (r'\\\s+\\', String.Interpol),
             (r'"', whatkind, '#pop'),
         ]
@@ -125,16 +131,15 @@ class SMLLexer(RegexLexer):
                                      for z in sorted(nonid_reserved))),
              Punctuation),
 
-            # Special constants: strings, floats, numbers in decimal and hex
+            # Special constants
             (r'#"', String.Char, 'char'),
             (r'"', String.Double, 'string'),
-            (r'~?0x[0-9a-fA-F]+', Number.Hex),
-            (r'0wx[0-9a-fA-F]+', Number.Hex),
-            (r'0w\d+', Number.Integer),
-            (r'~?\d+\.\d+[eE]~?\d+', Number.Float),
-            (r'~?\d+\.\d+', Number.Float),
-            (r'~?\d+[eE]~?\d+', Number.Float),
-            (r'~?\d+', Number.Integer),
+            (r'(?:~?0x|0wx)[0-9a-fA-F](?:_*[0-9a-fA-F])*', Number.Hex),
+            (r'(?:~?0b|0wb)[01](?:_*[01])*', Number.Bin),
+            (rf'0w{decimal_re}', Number.Integer),
+            (rf'~?{decimal_re}\.{decimal_re}(?:{exponent_re})?', Number.Float),
+            (rf'~?{decimal_re}{exponent_re}', Number.Float),
+            (rf'~?{decimal_re}', Number.Integer),
 
             # Labels
             (r'#\s*[1-9][0-9]*', Name.Label),

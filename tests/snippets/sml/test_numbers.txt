@@ -1,0 +1,39 @@
+---input---
+0b1010 ~0b10_01 0wb1100_0011
+~1_000_000 0w1__024 ~0xFF_ff 0wxAB_CD
+3.141_592 1_0e2_0 ~1_2.3_4E~5_6
+1_ 0b_10 0wb102
+
+---tokens---
+'0b1010'      Literal.Number.Bin
+' '           Text
+'~0b10_01'    Literal.Number.Bin
+' '           Text
+'0wb1100_0011' Literal.Number.Bin
+'\n'          Text
+
+'~1_000_000'  Literal.Number.Integer
+' '           Text
+'0w1__024'    Literal.Number.Integer
+' '           Text
+'~0xFF_ff'    Literal.Number.Hex
+' '           Text
+'0wxAB_CD'    Literal.Number.Hex
+'\n'          Text
+
+'3.141_592'   Literal.Number.Float
+' '           Text
+'1_0e2_0'     Literal.Number.Float
+' '           Text
+'~1_2.3_4E~5_6' Literal.Number.Float
+'\n'          Text
+
+'1'           Literal.Number.Integer
+'_'           Punctuation
+' '           Text
+'0'           Literal.Number.Integer
+'b_10'        Name
+' '           Text
+'0wb10'       Literal.Number.Bin
+'2'           Literal.Number.Integer
+'\n'          Text
