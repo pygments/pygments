@@ -126,3 +126,37 @@ def test_duplicate_single_chars():
     assert rex.match('b')
     assert not rex.match('c')
     assert rex.groups == 1
+
+
+def test_empty():
+    # An empty list of words must match nothing, not the empty string:
+    # an empty pattern would make a lexer using words([]) loop forever.
+    rex = re.compile(regex_opt([]))
+    assert rex.groups == 1
+    assert not rex.match('')
+    assert not rex.match('a')
+
+    rex = re.compile(regex_opt([], prefix=r'\b', suffix=r'\b'))
+    assert rex.groups == 1
+    assert not rex.match('')
+    assert not rex.match('a')
+
+
+def test_empty_words_lexer():
+    # A lexer rule built from an empty word list must not match, so that
+    # the following rules get to consume the input.
+    from pygments.lexer import RegexLexer, words
+    from pygments.token import Keyword, Text
+
+    class EmptyWordsLexer(RegexLexer):
+        tokens = {
+            'root': [
+                (words([], prefix=r'\b', suffix=r'\b'), Keyword),
+                (r'\w+', Text),
+                (r'\s+', Text),
+            ],
+        }
+
+    assert list(EmptyWordsLexer().get_tokens('hi there')) == [
+        (Text, 'hi'), (Text, ' '), (Text, 'there'), (Text, '\n'),
+    ]
