@@ -34,6 +34,36 @@ class PerlLexer(RegexLexer):
     version_added = ''
 
     flags = re.DOTALL | re.MULTILINE
+
+    # perldata: Scalar value constructors and Demarcated variable names using braces.
+    # Consume escapes in pairs so that only an odd backslash count quotes a sigil.
+    _interpolation = re.compile(
+        r'\\[\s\S]|([$@](\{)?)(\d+|[^\W\d]\w*(?:::\w+)*)(?(2)\})')
+
+    def _double_quoted(self, match):
+        text = match.group()
+        start = match.start()
+        pos = 0
+        for var in self._interpolation.finditer(text):
+            if not var[1]:
+                continue
+            if not pos:
+                yield start, String.Double, '"'
+                pos = 1
+            if pos < var.start():
+                yield start + pos, String.Double, text[pos:var.start()]
+            yield start + var.start(), String.Interpol, var[1]
+            yield start + var.start(3), Name.Variable, var[3]
+            if var[2]:
+                yield start + var.end() - 1, String.Interpol, '}'
+            pos = var.end()
+        if not pos:
+            yield start, String, text
+        else:
+            if pos < len(text) - 1:
+                yield start + pos, String.Double, text[pos:-1]
+            yield match.end() - 1, String.Double, '"'
+
     # TODO: give this to a perl guy who knows how to parse perl...
     tokens = {
         'balanced-regex': [
@@ -137,13 +167,13 @@ class PerlLexer(RegexLexer):
             (r'(?i)\d+(_\d*)*e[+-]?\d+(_\d*)*', Number.Float),
             (r'\d+(_\d+)*', Number.Integer),
             (r"(?<!\\)'(\\\\|\\[^\\]|[^'\\])*'", String),
-            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', _double_quoted),
             (r'(?<!\\)`(\\\\|\\[^\\]|[^`\\])*`', String.Backtick),
             # A reference to a string, such as \"text". The number of escapes
             # is limited, since each quote of a text with only escaped ones
             # would need a look at the rest of the text.
             (r"(?<=\\)'[^'\\]*(?:\\[\s\S][^'\\]*){0,100}'", String),
-            (r'(?<=\\)"[^"\\]*(?:\\[\s\S][^"\\]*){0,100}"', String),
+            (r'(?<=\\)"[^"\\]*(?:\\[\s\S][^"\\]*){0,100}"', _double_quoted),
             (r'<([^\s<>]+)>', String.Regex),
             (r'(q|qq|qw|qr|qx)\{', String.Other, 'cb-string'),
             (r'(q|qq|qw|qr|qx)\(', String.Other, 'rb-string'),

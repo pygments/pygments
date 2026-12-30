@@ -117,7 +117,14 @@
 ' '           Text.Whitespace
 'eval'        Name.Builtin
 ' '           Text.Whitespace
-'"$usercontext $evalarg;\\n"' Literal.String
+'"'           Literal.String.Double
+'$'           Literal.String.Interpol
+'usercontext' Name.Variable
+' '           Literal.String.Double
+'$'           Literal.String.Interpol
+'evalarg'     Name.Variable
+';\\n'        Literal.String.Double
+'"'           Literal.String.Double
 ';'           Punctuation
 '  '          Text.Whitespace
 "# '\\n' for nice recursive debug" Comment.Single
@@ -1897,7 +1904,12 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'"[$ENV{PERLDB_PIDS}]"' Literal.String
+'"'           Literal.String.Double
+'['           Literal.String.Double
+'$'           Literal.String.Interpol
+'ENV'         Name.Variable
+'{PERLDB_PIDS}]' Literal.String.Double
+'"'           Literal.String.Double
 ';'           Punctuation
 '\n    '      Text.Whitespace
 '$'           Name.Variable
@@ -2156,7 +2168,12 @@
 'CORE::'      Name.Namespace
 'warn'        Name.Builtin
 '('           Punctuation
-'"perldb: couldn\'t parse $file: $@"' Literal.String
+'"'           Literal.String.Double
+"perldb: couldn't parse " Literal.String.Double
+'$'           Literal.String.Interpol
+'file'        Name.Variable
+': $@'        Literal.String.Double
+'"'           Literal.String.Double
 ')'           Punctuation
 ' '           Text.Whitespace
 'if'          Keyword
@@ -2333,7 +2350,11 @@
 ''            Name
 'safe_do'     Name
 '('           Punctuation
-'"./$rcfile"' Literal.String
+'"'           Literal.String.Double
+'./'          Literal.String.Double
+'$'           Literal.String.Interpol
+'rcfile'      Name.Variable
+'"'           Literal.String.Double
 ')'           Punctuation
 ';'           Punctuation
 '\n'          Text.Whitespace
@@ -2363,7 +2384,13 @@
 ''            Name
 'f'           Name
 ' '           Text.Whitespace
-'"$ENV{HOME}/$rcfile"' Literal.String
+'"'           Literal.String.Double
+'$'           Literal.String.Interpol
+'ENV'         Name.Variable
+'{HOME}/'     Literal.String.Double
+'$'           Literal.String.Interpol
+'rcfile'      Name.Variable
+'"'           Literal.String.Double
 ' '           Text.Whitespace
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -2372,7 +2399,13 @@
 ''            Name
 'safe_do'     Name
 '('           Punctuation
-'"$ENV{HOME}/$rcfile"' Literal.String
+'"'           Literal.String.Double
+'$'           Literal.String.Interpol
+'ENV'         Name.Variable
+'{HOME}/'     Literal.String.Double
+'$'           Literal.String.Interpol
+'rcfile'      Name.Variable
+'"'           Literal.String.Double
 ')'           Punctuation
 ';'           Punctuation
 '\n'          Text.Whitespace
@@ -2402,7 +2435,13 @@
 ''            Name
 'f'           Name
 ' '           Text.Whitespace
-'"$ENV{LOGDIR}/$rcfile"' Literal.String
+'"'           Literal.String.Double
+'$'           Literal.String.Interpol
+'ENV'         Name.Variable
+'{LOGDIR}/'   Literal.String.Double
+'$'           Literal.String.Interpol
+'rcfile'      Name.Variable
+'"'           Literal.String.Double
 ' '           Text.Whitespace
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -2411,7 +2450,13 @@
 ''            Name
 'safe_do'     Name
 '('           Punctuation
-'"$ENV{LOGDIR}/$rcfile"' Literal.String
+'"'           Literal.String.Double
+'$'           Literal.String.Interpol
+'ENV'         Name.Variable
+'{LOGDIR}/'   Literal.String.Double
+'$'           Literal.String.Interpol
+'rcfile'      Name.Variable
+'"'           Literal.String.Double
 ')'           Punctuation
 ';'           Punctuation
 '\n'          Text.Whitespace
@@ -2760,7 +2805,11 @@
 ''            Name
 'get_list'    Name
 '('           Punctuation
-'"PERLDB_FILE_$_"' Literal.String
+'"'           Literal.String.Double
+'PERLDB_FILE_' Literal.String.Double
+'$'           Literal.String.Interpol
+'_'           Name.Variable
+'"'           Literal.String.Double
 ')'           Punctuation
 ';'           Punctuation
 '\n        '  Text.Whitespace
@@ -2858,7 +2907,14 @@
 ''            Name
 'parse_options' Name
 '('           Punctuation
-'"$opt\'$val\'"' Literal.String
+'"'           Literal.String.Double
+'$'           Literal.String.Interpol
+'opt'         Name.Variable
+"'"           Literal.String.Double
+'$'           Literal.String.Interpol
+'val'         Name.Variable
+"'"           Literal.String.Double
+'"'           Literal.String.Double
 ')'           Punctuation
 ';'           Punctuation
 '\n    '      Text.Whitespace
@@ -3506,7 +3562,12 @@
 ' '           Text.Whitespace
 'die'         Name.Builtin
 ' '           Text.Whitespace
-'"Unable to connect to remote host: $remoteport\\n"' Literal.String
+'"'           Literal.String.Double
+'Unable to connect to remote host: ' Literal.String.Double
+'$'           Literal.String.Interpol
+'remoteport'  Name.Variable
+'\\n'         Literal.String.Double
+'"'           Literal.String.Double
 ';'           Punctuation
 ' '           Text.Whitespace
 '}'           Punctuation
@@ -3619,7 +3680,11 @@
 'IN'          Name
 ','           Punctuation
 '      '      Text.Whitespace
-'"+<$i"'      Literal.String
+'"'           Literal.String.Double
+'+<'          Literal.String.Double
+'$'           Literal.String.Interpol
+'i'           Name.Variable
+'"'           Literal.String.Double
 ' '           Text.Whitespace
 ')'           Punctuation
 '\n              ' Text.Whitespace
@@ -3632,7 +3697,11 @@
 'IN'          Name
 ','           Punctuation
 ' '           Text.Whitespace
-'"<$i"'       Literal.String
+'"'           Literal.String.Double
+'<'           Literal.String.Double
+'$'           Literal.String.Interpol
+'i'           Name.Variable
+'"'           Literal.String.Double
 ' '           Text.Whitespace
 ')'           Punctuation
 '\n              ' Text.Whitespace
@@ -3661,7 +3730,11 @@
 'OUT'         Name
 ','           Punctuation
 ' '           Text.Whitespace
-'"+>$o"'      Literal.String
+'"'           Literal.String.Double
+'+>'          Literal.String.Double
+'$'           Literal.String.Interpol
+'o'           Name.Variable
+'"'           Literal.String.Double
 ' '           Text.Whitespace
 ')'           Punctuation
 '\n              ' Text.Whitespace
@@ -3674,7 +3747,11 @@
 'OUT'         Name
 ','           Punctuation
 ' '           Text.Whitespace
-'">$o"'       Literal.String
+'"'           Literal.String.Double
+'>'           Literal.String.Double
+'$'           Literal.String.Interpol
+'o'           Name.Variable
+'"'           Literal.String.Double
 ' '           Text.Whitespace
 ')'           Punctuation
 '\n              ' Text.Whitespace
@@ -3983,7 +4060,12 @@
 '$'           Name.Variable
 'OUT'         Name.Variable
 ' '           Text.Whitespace
-'"\\nLoading DB routines from $header\\n"' Literal.String
+'"'           Literal.String.Double
+'\\nLoading DB routines from ' Literal.String.Double
+'$'           Literal.String.Interpol
+'header'      Name.Variable
+'\\n'         Literal.String.Double
+'"'           Literal.String.Double
 ';'           Punctuation
 '\n            ' Text.Whitespace
 'print'       Keyword
@@ -4019,7 +4101,12 @@
 'OUT'         Name.Variable
 '\n'          Text.Whitespace
 
-'"\\nEnter h or `h h\' for help, or `$doccmd perldebug\' for more help.\\n\\n"' Literal.String
+'"'           Literal.String.Double
+"\\nEnter h or `h h' for help, or `" Literal.String.Double
+'$'           Literal.String.Interpol
+'doccmd'      Name.Variable
+" perldebug' for more help.\\n\\n" Literal.String.Double
+'"'           Literal.String.Double
 ';'           Punctuation
 '\n        '  Text.Whitespace
 '}'           Punctuation
