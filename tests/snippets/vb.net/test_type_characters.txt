@@ -1,0 +1,53 @@
+---input---
+Dim ints = {42%, 42&, &HFFFF&, &O17%}
+Dim floats = {1.5!, 1.5#, 1.5@, 2!, 2#, 2@, 1E3#}
+
+---tokens---
+'Dim'         Keyword
+' '           Text.Whitespace
+'ints'        Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+'42%'         Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'42&'         Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'&HFFFF&'     Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'&O17%'       Literal.Number.Integer
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'Dim'         Keyword
+' '           Text.Whitespace
+'floats'      Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+'1.5!'        Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1.5#'        Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1.5@'        Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'2!'          Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'2#'          Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'2@'          Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1E3#'        Literal.Number.Float
+'}'           Punctuation
+'\n'          Text.Whitespace

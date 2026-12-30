@@ -509,7 +509,7 @@ class VbNetLexer(RegexLexer):
              Comment.Preproc),
             (r'#[ \t]*\d[\d/: \t-]*(?:[AP]M[ \t]*)?#', Literal.Date),
             (rf'(?:(?:{digits})?\.{digits}(?:E[+-]?{digits})?|'
-             rf'{digits}E[+-]?{digits})[FRD]?', Number.Float),
+             rf'{digits}E[+-]?{digits})[FRD!#@]?', Number.Float),
             (r'[(){}!#,.:?]', Punctuation),
             (r'(Option)(\s+)(Strict|Explicit|Compare)(\s+)'
              r'(On|Off|Binary|Text)',
@@ -548,9 +548,9 @@ class VbNetLexer(RegexLexer):
              r'UShort)\b', Keyword.Type),
             (r'(?<!\.)(AddressOf|And|AndAlso|As|GetType|In|Is|IsNot|Like|Mod|'
              r'Or|OrElse|TypeOf|Xor)\b', Operator.Word),
-            (r'&H_*[0-9a-f](?:_*[0-9a-f])*([SILDFR]|US|UI|UL)?', Number.Integer),
-            (r'&O_*[0-7](?:_*[0-7])*([SILDFR]|US|UI|UL)?', Number.Integer),
-            (r'&B_*[01](?:_*[01])*([SILDFR]|US|UI|UL)?', Number.Integer),
+            (r'&H_*[0-9a-f](?:_*[0-9a-f])*([SILDFR%&]|US|UI|UL)?', Number.Integer),
+            (r'&O_*[0-7](?:_*[0-7])*([SILDFR%&]|US|UI|UL)?', Number.Integer),
+            (r'&B_*[01](?:_*[01])*([SILDFR%&]|US|UI|UL)?', Number.Integer),
             (r'&=|[*]=|/=|\\=|\^=|\+=|-=|<<=|>>=|<<|>>|:=|'
              r'<=|>=|<>|[-&*/\\^+=<>\[\]]',
              Operator),
@@ -560,8 +560,8 @@ class VbNetLexer(RegexLexer):
             (r'[^\W\d]\w*(?=[ \t]*\([ \t]*[^\W\d]\w*[ \t]*:=)',
              Name.Function.Call),
             (uni_name + '[%&@!#$]?', Name),
-            (rf'{digits}[FRD]\b', Number.Float),
-            (rf'{digits}([SIL]|US|UI|UL)?', Number.Integer),
+            (rf'{digits}([FRD]\b|[!#@])', Number.Float),
+            (rf'{digits}([SIL%&]|US|UI|UL)?', Number.Integer),
         ],
         'string': [
             (r'""', String),
