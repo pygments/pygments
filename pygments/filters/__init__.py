@@ -862,10 +862,10 @@ class VisibleWhitespaceFilter(Filter):
     Options accepted:
 
     `spaces` : string or bool
-      If this is a one-character string, spaces will be replaces by this string.
-      If it is another true value, spaces will be replaced by ``·`` (unicode
-      MIDDLE DOT).  If it is a false value, spaces will not be replaced.  The
-      default is ``False``.
+      A one-character string (including ``'0'``) replaces each space.
+      False values and the strings ``false``, ``no`` and ``off`` (case-insensitive)
+      leave spaces unchanged.  Other true values replace spaces with ``·``
+      (Unicode MIDDLE DOT).  The default is ``False``.
     `tabs` : string or bool
       The same as for `spaces`, but the default replacement character is ``»``
       (unicode RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK).  The default value
@@ -900,6 +900,8 @@ class VisibleWhitespaceFilter(Filter):
             opt = options.get(name, False)
             if isinstance(opt, str) and len(opt) == 1:
                 setattr(self, name, opt)
+            elif isinstance(opt, str) and opt.lower() in ('no', 'false', 'off'):
+                setattr(self, name, '')
             else:
                 setattr(self, name, (opt and default or ''))
         tabsize = get_int_opt(options, 'tabsize', 8)
