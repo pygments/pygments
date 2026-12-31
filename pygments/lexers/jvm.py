@@ -37,6 +37,15 @@ class JavaLexer(RegexLexer):
 
     flags = re.MULTILINE | re.DOTALL
 
+    # JLS 4.3, 4.5 and 6.1: use the usual package and class naming
+    # conventions to separate a package from its first type identifier.
+    _qualified_type = (r'(?<!\.)([a-z_$][\w$]*(?:\.[a-z_$][\w$]*){0,31})(\.)'
+                       r'([A-Z][\w$]*)')
+    _nested_types = r'(?:\.[A-Z][\w$]*)*'
+    # An argument (or a diamond), not a comparison such as obj.VALUE < limit.
+    _argument = r'(?=\s*(?:[?>]|(?:[^\W\d]|\$)[\w$.]*\s*[,<>\[]))'
+    _type_tokens = bygroups(Name.Namespace.Ref, Punctuation, Name.Class.Ref)
+
     tokens = {
         'root': [
             (r'(^[^\S\n]*)((?:(?:public|private|protected|static|strictfp)(?:\s+))*)(record)\b',
@@ -50,22 +59,31 @@ class JavaLexer(RegexLexer):
             (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
             # keywords: go before method names to avoid lexing "throw new XYZ"
             # as a method signature
+            # Keep the condition's opening parenthesis out of the cast rule.
+            (r'(if|while)([ \t]*)(\()', bygroups(Keyword, Whitespace, Punctuation)),
+            (r'(new|instanceof)\b', Keyword, 'type-reference'),
             (r'(assert|break|case|catch|continue|default|do|else|finally|for|'
-             r'if|goto|instanceof|new|return|switch|this|throw|try|while)\b',
-             Keyword),
-            # A declarator distinguishes a qualified type from member access.
-            (r'(?<!\.)([a-z_$][\w$]*(?:\.[a-z_$][\w$]*){0,31})(\.)'
-             r'([A-Z][\w$]*)(?=(?:\[\])*\s+(?:[^\W\d]|\$)[\w$]*\s*[,;=)])',
-             bygroups(Name.Namespace.Ref, Punctuation, Name.Class.Ref)),
+             r'if|goto|return|switch|this|throw|try|while)\b', Keyword),
             # method names
             (r'((?:(?:[^\W\d]|\$)[\w.\[\]$<>?]{0,128}\s+){1,32}?)'  # return arguments
              r'((?:[^\W\d]|\$)[\w$]*)'                  # method name
              r'(\s*)(\()',                              # signature start
-             bygroups(using(this), Name.Function, Whitespace, Punctuation)),
+             bygroups(using(this, state='method-prefix'), Name.Function,
+                      Whitespace, Punctuation)),
+            # A cast has an operand after the closing parenthesis (JLS 15.16).
+            (r'\((?=\s*' + _qualified_type + _nested_types +
+             r'\s*\)\s*(?!instanceof\b)[\w$(~!"\'])', Punctuation, 'type-reference'),
+            # Unmarked type positions need type arguments, empty array
+            # brackets or a declarator to distinguish them from member access.
+            (_qualified_type + r'(?=' + _nested_types + r'(?:\s*<' + _argument +
+             r'|\s*\[\s*\]|\s+(?:[^\W\d]|\$)[\w$]*\s*[,;=):]))',
+             _type_tokens, 'type-suffix'),
             (r'@[^\W\d][\w.]*', Name.Decorator),
-            (r'(abstract|const|enum|exports|extends|final|implements|native|non-sealed|'
-             r'open|opens|permits|private|protected|provides|public|requires|sealed|static|strictfp|'
-             r'super|synchronized|throws|to|transient|transitive|uses|volatile|with|when|'
+            (r'(extends|implements|permits|throws)\b', Keyword.Declaration,
+             ('type-list', 'type-reference')),
+            (r'(abstract|const|enum|exports|final|native|non-sealed|'
+             r'open|opens|private|protected|provides|public|requires|sealed|static|strictfp|'
+             r'super|synchronized|to|transient|transitive|uses|volatile|with|when|'
              r'yield)\b', Keyword.Declaration),
             (r'(boolean|byte|char|double|float|int|long|short|void)\b',
              Keyword.Type),
@@ -79,7 +97,7 @@ class JavaLexer(RegexLexer):
             (r'(var)(\s+)', bygroups(Keyword.Declaration, Whitespace), 'var'),
             (r'(import(?:\s+(?:static|module))?)(\s+)', bygroups(Keyword.Namespace, Whitespace),
              'import'),
-            (r'"""\n', String, 'multiline_string'),
+            (r'"""[ \t\f]*\n', String, 'multiline_string'),
             (r'"', String, 'string'),
             (r"'\\[0-7]{1,3}'|'\\.'|'[^\\]'|'\\u+[0-9a-fA-F]{4}'", String.Char),
             (r'(?<![=<>!])(=)(?!=)([ \t]*)((?:[^\W\d]|\$)[\w$]*)(?=[ \t]*\()',
@@ -88,6 +106,8 @@ class JavaLexer(RegexLexer):
              bygroups(Punctuation, Name.Function.Call)),
             (r'(\.)((?:[^\W\d]|\$)[\w$]*)', bygroups(Punctuation,
                                                      Name.Attribute)),
+            (r'([A-Z][\w$]*)(\s*)(<)' + _argument,
+             bygroups(Name, Whitespace, Operator), 'type-arguments'),
             (r'([^\W\d]|\$)[\w$]*', Name),
             (r'([0-9][0-9_]*\.([0-9][0-9_]*)?|'
              r'\.[0-9][0-9_]*)'
@@ -100,10 +120,42 @@ class JavaLexer(RegexLexer):
             (r'0[xX][0-9a-fA-F][0-9a-fA-F_]*[lL]?', Number.Hex),
             (r'0[bB][01][01_]*[lL]?', Number.Bin),
             (r'0[0-7_]+[lL]?', Number.Oct),
-            (r'0|[1-9][0-9_]*[lL]?', Number.Integer),
+            (r'(?:0|[1-9][0-9_]*)[lL]?', Number.Integer),
             (r'[~^*!%&\[\]<>|+=/?-]', Operator),
             (r'[{}();:.,]', Punctuation),
             (r'\n', Whitespace)
+        ],
+        # Method prefixes include the modifiers and result, but not the
+        # method name that would otherwise identify the result as a type.
+        'method-prefix': [
+            (_qualified_type, _type_tokens, 'type-suffix'),
+            include('root'),
+        ],
+        'type-reference': [
+            (r'\s+', Whitespace),
+            (_qualified_type, _type_tokens, ('#pop', 'type-suffix')),
+            (r'[A-Z][\w$]*', Name, ('#pop', 'type-suffix')),
+            default('#pop'),
+        ],
+        'type-list': [
+            (r'(\s*)(,)', bygroups(Whitespace, Punctuation), 'type-reference'),
+            default('#pop'),
+        ],
+        'type-suffix': [
+            (r'(\.)([A-Z][\w$]*)', bygroups(Punctuation, Name.Class.Ref)),
+            (r'(\s*)(<)(?![<=])', bygroups(Whitespace, Operator), 'type-arguments'),
+            default('#pop'),
+        ],
+        'type-arguments': [
+            (r'>', Operator, '#pop'),
+            (r'<', Operator, '#push'),
+            (r'[?\[\]]', Operator),
+            (r',', Punctuation),
+            (r'(extends|super)\b', Keyword.Declaration),
+            (r'\s+', Whitespace),
+            (_qualified_type, _type_tokens, 'type-suffix'),
+            (r'[\w$]+', Name),
+            default('#pop'),
         ],
         'class': [
             (r'\s+', Text),
@@ -162,8 +214,8 @@ class AspectJLexer(JavaLexer):
     aj_inter_type = {'parents:', 'warning:', 'error:', 'soft:', 'precedence:'}
     aj_inter_type_annotation = {'@type', '@method', '@constructor', '@field'}
 
-    def get_tokens_unprocessed(self, text):
-        for index, token, value in JavaLexer.get_tokens_unprocessed(self, text):
+    def get_tokens_unprocessed(self, text, stack=('root',)):
+        for index, token, value in JavaLexer.get_tokens_unprocessed(self, text, stack):
             if token is Name and value in self.aj_keywords:
                 yield index, Keyword, value
             elif token is Name.Label and value in self.aj_inter_type:
@@ -344,7 +396,11 @@ class ScalaLexer(RegexLexer):
             (r'[0-9][0-9_]*[lL]', Number.Integer.Long),
             (r'[0-9][0-9_]*', Number.Integer),
             (r'""".*?"""(?!")', String),
-            (r'"(?:\\[\s\S]|[^"\\])*"', String),
+            (r'(?<!\\)"(?:\\[\s\S]|[^"\\])*"', String),
+            # After the operator \ or \\, as in xml \"name". The number of
+            # escapes is limited, since each quote of a text with only escaped
+            # ones would need a look at the rest of the text.
+            (r'(?<=\\)"[^"\\]*(?:\\[\s\S][^"\\]*){0,100}"', String),
             (r"(')(\\.)(')", bygroups(String.Char, String.Escape, String.Char)),
             (r"'[^\\]'|'\\u[0-9a-fA-F]{4}'", String.Char),
         ],
@@ -589,7 +645,7 @@ class GroovyLexer(RegexLexer):
         # of the two positions the next token is in.
         'base': [
             (r'\$/((?!/\$).)*/\$', String, ('#pop', 'after-operand')),
-            (r'/(?![/*])(\\\\|\\[^\\]|[^/\\])*/', String,
+            (r'(?<!\\)/(?![/*])(\\\\|\\[^\\]|[^/\\])*/', String,
              ('#pop', 'after-operand')),
             include('common'),
         ],
@@ -655,8 +711,8 @@ class GroovyLexer(RegexLexer):
             (r'(import)(\s+)', bygroups(Keyword.Namespace, Whitespace), 'import'),
             (r'""".*?"""', String.Double, ('#pop', 'after-operand')),
             (r"'''.*?'''", String.Single, ('#pop', 'after-operand')),
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double, ('#pop', 'after-operand')),
-            (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single, ('#pop', 'after-operand')),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String.Double, ('#pop', 'after-operand')),
+            (r"(?<!\\)'(\\\\|\\[^\\]|[^'\\])*'", String.Single, ('#pop', 'after-operand')),
             (r"'\\.'|'[^\\]'|'\\u[0-9a-fA-F]{4}'", String.Char,
              ('#pop', 'after-operand')),
             (r'(\.)([a-zA-Z_]\w*)(?=[ \t]*\()',
@@ -1072,8 +1128,8 @@ class TeaLangLexer(RegexLexer):
             (r'(true|false|null)\b', Keyword.Constant),
             (r'(template)(\s+)', bygroups(Keyword.Declaration, Whitespace), 'template'),
             (r'(import)(\s+)', bygroups(Keyword.Namespace, Whitespace), 'import'),
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
-            (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
+            (r"(?<!\\)'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
             (r'(\.)([a-zA-Z_]\w*)', bygroups(Operator, Name.Attribute)),
             (r'[a-zA-Z_]\w*:', Name.Label),
             (r'[a-zA-Z_\$]\w*', Name),
@@ -1134,7 +1190,7 @@ class CeylonLexer(RegexLexer):
             (r'(class|interface|object|alias)(\s+)',
              bygroups(Keyword.Declaration, Whitespace), 'class'),
             (r'(import)(\s+)', bygroups(Keyword.Namespace, Whitespace), 'import'),
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String),
             (r"'\\.'|'[^\\]'|'\\\{#[0-9a-fA-F]{4}\}'", String.Char),
             (r'(\.)([a-z_]\w*)',
              bygroups(Operator, Name.Attribute)),
@@ -1189,10 +1245,9 @@ class KotlinLexer(RegexLexer):
                '[' + uni.combine('Lu', 'Ll', 'Lt', 'Lm', 'Nl', 'Nd', 'Pc', 'Cf',
                                  'Mn', 'Mc') + ']*')
 
-    kt_space_name = ('@?[_' + uni.combine('Lu', 'Ll', 'Lt', 'Lm', 'Nl') + ']' +
-               '[' + uni.combine('Lu', 'Ll', 'Lt', 'Lm', 'Nl', 'Nd', 'Pc', 'Cf',
-                                 'Mn', 'Mc', 'Zs')
-                + r'\'~!%^&*()+=|\[\]:;,.<>/\?-]*')
+    # A backquoted name may hold any character but a backtick or a line break,
+    # such as the test name `4xx is not retried` or `returns "$value"`.
+    kt_space_name = r'[^`\r\n]+'
 
     kt_id = '(' + kt_name + '|`' + kt_space_name + '`)'
 
@@ -1238,6 +1293,8 @@ class KotlinLexer(RegexLexer):
             (r'@[^\W\d][\w.]*', Name.Decorator),
             # Labels
             (r'[^\W\d][\w.]+@', Name.Decorator),
+            # Class literals (Foo::class)
+            (r'(::)(class)\b', bygroups(Operator, Keyword)),
             # Object expression
             (r'(object)(\s+)(:)(\s+)', bygroups(Keyword, Whitespace, Punctuation, Whitespace), 'class'),
             # Types
@@ -1290,6 +1347,8 @@ class KotlinLexer(RegexLexer):
         ],
         'class': [
             (r'\{', Punctuation, '#pop'),
+            # companion object : Base
+            (r'(:)(\s+)', bygroups(Punctuation, Whitespace)),
             (kt_id, Name.Class, '#pop')
         ],
         'variable': [
@@ -1310,12 +1369,17 @@ class KotlinLexer(RegexLexer):
         ],
         'generic': [
             (r'<', Operator, '#push'),
+            # The arrow of a function type, as in <T : (Int) -> Unit>
+            (r'->', Operator),
             (r'(>)(\s*)', bygroups(Operator, Whitespace), '#pop'),
             (r':', Punctuation),
             (r'(reified|out|in)\b', Keyword),
-            (r',', Punctuation),
+            (r'[,.()]', Punctuation),
+            # Star projections and nullable types, as in List<*> and (() -> Unit)?
+            (r'[*?]', Operator),
             (r'\s+', Whitespace),
-            (kt_id, Name)
+            # A trailing ``?`` marks a nullable type, as in <T : Closeable?>
+            (kt_id + r'\??', Name)
         ],
         'modifiers': [
             (r'\w+', Keyword.Declaration),
@@ -1450,8 +1514,8 @@ class XtendLexer(RegexLexer):
             (r'(import)(\s+)', bygroups(Keyword.Namespace, Whitespace), 'import'),
             (r"'''", String, 'template'),
             (r'\u00BB', String, 'template'),
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
-            (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
+            (r"(?<!\\)'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
             (r'[a-zA-Z_]\w*:', Name.Label),
             (r'[a-zA-Z_$]\w*', Name),
             (r'[~^*!%&\[\](){}<>\|+=:;,./?-]', Operator),
@@ -1496,7 +1560,7 @@ class PigLexer(RegexLexer):
             (r'/\*[\w\W]*?(?:\*/|\Z)', Comment.Multiline),
             (r'\\$', String.Escape),
             (r'\\', Text),
-            (r'\'(?:\\[ntbrf\\\']|\\u[0-9a-f]{4}|[^\'\\\n\r])*\'', String),
+            (r'(?<!\\)\'(?:\\[ntbrf\\\']|\\u[0-9a-f]{4}|[^\'\\\n\r])*\'', String),
             include('keywords'),
             include('types'),
             include('builtins'),
@@ -1969,8 +2033,8 @@ class SarlLexer(RegexLexer):
              r'interface|skill|space)(\s+)', bygroups(Keyword.Declaration, Whitespace),
              'class'),
             (r'(import)(\s+)', bygroups(Keyword.Namespace, Whitespace), 'import'),
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
-            (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
+            (r"(?<!\\)'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
             (r'[a-zA-Z_]\w*:', Name.Label),
             (r'[a-zA-Z_$]\w*', Name),
             (r'[~^*!%&\[\](){}<>\|+=:;,./?-]', Operator),

@@ -1,0 +1,69 @@
+---input---
+if a < 0 and b > -10 then end
+f(a < b, c > d)
+local x <const>, y < close > = 1, 2
+
+---tokens---
+'if'          Keyword.Reserved
+' '           Text.Whitespace
+'a'           Name.Variable
+' '           Text.Whitespace
+'<'           Operator
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+' '           Text.Whitespace
+'and'         Operator.Word
+' '           Text.Whitespace
+'b'           Name.Variable
+' '           Text.Whitespace
+'>'           Operator
+' '           Text.Whitespace
+'-'           Operator
+'10'          Literal.Number.Integer
+' '           Text.Whitespace
+'then'        Keyword.Reserved
+' '           Text.Whitespace
+'end'         Keyword.Reserved
+'\n'          Text.Whitespace
+
+'f'           Name.Function.Call
+'('           Punctuation
+'a'           Name.Variable
+' '           Text.Whitespace
+'<'           Operator
+' '           Text.Whitespace
+'b'           Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'c'           Name.Variable
+' '           Text.Whitespace
+'>'           Operator
+' '           Text.Whitespace
+'d'           Name.Variable
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'local'       Keyword.Declaration
+' '           Text.Whitespace
+'x'           Name.Variable
+' '           Text.Whitespace
+'<'           Punctuation
+'const'       Name.Attribute
+'>'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'y'           Name.Variable
+' '           Text.Whitespace
+'<'           Punctuation
+' '           Text.Whitespace
+'close'       Name.Attribute
+' '           Text.Whitespace
+'>'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+'\n'          Text.Whitespace

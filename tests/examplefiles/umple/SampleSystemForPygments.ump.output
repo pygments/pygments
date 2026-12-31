@@ -1,0 +1,562 @@
+'/** \nUmple parsing example for Pygments\nThis is a simplified version of the Access Control 2 example from UmpleOnline\nIt is intended to demonstrate key features of Umple syntax\n * References:\n * http://time.sintef9013.com/uml/mainuml.htm\n**/' Comment.Multiline
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'namespace'   Keyword.Namespace
+' '           Text.Whitespace
+'accessControlSystem' Name.Namespace
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'//User: a person with known identity and authorization "correct access right" to enter specific access zone' Comment.Single
+'\n'          Text.Whitespace
+
+'//User Name: a user name' Comment.Single
+'\n'          Text.Whitespace
+
+'class'       Keyword.Declaration
+' '           Text
+'User'        Name.Class
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'mayEnterThrough' Name
+' '           Text.Whitespace
+'--'          Operator
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'AccessPoint' Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'owns'        Name
+' '           Text.Whitespace
+'--'          Operator
+' '           Text.Whitespace
+'0..1'        Operator
+' '           Text.Whitespace
+'Card'        Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'name'        Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'public'      Keyword.Declaration
+' '           Text.Whitespace
+'void'        Keyword.Type
+' '           Text.Whitespace
+'insertCard'  Name.Function
+'('           Punctuation
+'String'      Keyword.Type
+' '           Text.Whitespace
+'cardId'      Name
+')'           Punctuation
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'System'      Name
+'.'           Punctuation
+'out'         Name.Attribute
+'.'           Punctuation
+'println'     Name.Function.Call
+'('           Punctuation
+'"'           Literal.String
+'User ['      Literal.String
+'"'           Literal.String
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'getName'     Name
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'"'           Literal.String
+'] is inserting his/her card' Literal.String
+'"'           Literal.String
+' '           Text.Whitespace
+'+'           Operator
+'getCard'     Name
+'('           Punctuation
+')'           Punctuation
+'.'           Punctuation
+'getCardId'   Name.Function.Call
+'('           Punctuation
+')'           Punctuation
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'public'      Keyword.Declaration
+' '           Text.Whitespace
+'List'        Name
+' '           Text.Whitespace
+'enterPIN'    Name.Function
+'('           Punctuation
+' '           Text.Whitespace
+'int'         Keyword.Type
+' '           Text.Whitespace
+'no1'         Name
+','           Punctuation
+' '           Text.Whitespace
+'int'         Keyword.Type
+' '           Text.Whitespace
+'no2'         Name
+','           Punctuation
+' '           Text.Whitespace
+'int'         Keyword.Type
+' '           Text.Whitespace
+'no3'         Name
+','           Punctuation
+' '           Text.Whitespace
+'int'         Keyword.Type
+' '           Text.Whitespace
+'no4'         Name
+')'           Punctuation
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'getCard'     Name
+'('           Punctuation
+')'           Punctuation
+'.'           Punctuation
+'addPin'      Name.Function.Call
+'('           Punctuation
+'no1'         Name
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'return'      Keyword
+' '           Text.Whitespace
+'Arrays'      Name
+'.'           Punctuation
+'asList'      Name.Function.Call
+'('           Punctuation
+'getCard'     Name
+'('           Punctuation
+')'           Punctuation
+'.'           Punctuation
+'getPin'      Name.Function.Call
+'('           Punctuation
+')'           Punctuation
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'//Access Point: each direction of passage through a door is considered as an access point. ' Comment.Single
+'\n'          Text.Whitespace
+
+'class'       Keyword.Declaration
+' '           Text
+'AccessPoint' Name.Class
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'controls'    Name
+' '           Text.Whitespace
+'--'          Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'Door'        Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'0..1'        Operator
+' '           Text.Whitespace
+'Autorizer'   Name
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'AccessPoint' Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'lazy'        Keyword.Declaration
+' '           Text.Whitespace
+'String'      Keyword.Type
+' '           Text.Whitespace
+'cardIdentification' Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'AccessPointSm' Name
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'waitingCardID' Name
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'      '      Text.Whitespace
+'cardId'      Name
+'('           Punctuation
+'String'      Keyword.Type
+' '           Text.Whitespace
+'cardID'      Name
+')'           Punctuation
+'  '          Text.Whitespace
+'/'           Operator
+'{'           Punctuation
+'setCardIdentification' Name
+'('           Punctuation
+'cardID'      Name
+')'           Punctuation
+';'           Punctuation
+' '           Text.Whitespace
+'if'          Keyword
+'('           Punctuation
+'hasMayEnterThrough' Name
+'('           Punctuation
+')'           Punctuation
+')'           Punctuation
+'{'           Punctuation
+' '           Text.Whitespace
+'for'         Keyword
+'('           Punctuation
+'User'        Name
+' '           Text.Whitespace
+'user'        Name
+':'           Punctuation
+' '           Text.Whitespace
+'getMayEnterThrough' Name
+'('           Punctuation
+')'           Punctuation
+')'           Punctuation
+'{'           Punctuation
+' '           Text.Whitespace
+'if'          Keyword
+'('           Punctuation
+'user'        Name
+'.'           Punctuation
+'getCard'     Name.Function.Call
+'('           Punctuation
+')'           Punctuation
+'.'           Punctuation
+'getCardId'   Name.Function.Call
+'('           Punctuation
+')'           Punctuation
+'.'           Punctuation
+'toString'    Name.Function.Call
+'('           Punctuation
+')'           Punctuation
+'='           Operator
+'='           Operator
+'getCardIdentification' Name
+'('           Punctuation
+')'           Punctuation
+')'           Punctuation
+'{'           Punctuation
+' '           Text.Whitespace
+'user'        Name
+'.'           Punctuation
+'insertCard'  Name.Function.Call
+'('           Punctuation
+'cardID'      Name
+')'           Punctuation
+';'           Punctuation
+'}'           Punctuation
+'}'           Punctuation
+'}'           Punctuation
+'}'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
+'waitingPIN'  Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'      '      Text.Whitespace
+'pin'         Name
+' '           Text.Whitespace
+'->'          Operator
+'waitingCardID' Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'waitingPIN'  Name
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'      '      Text.Whitespace
+'pin'         Name
+'('           Punctuation
+'int'         Keyword.Type
+' '           Text.Whitespace
+'no1'         Name
+','           Punctuation
+' '           Text.Whitespace
+'int'         Keyword.Type
+' '           Text.Whitespace
+'no2'         Name
+','           Punctuation
+' '           Text.Whitespace
+'int'         Keyword.Type
+' '           Text.Whitespace
+'no3'         Name
+','           Punctuation
+' '           Text.Whitespace
+'int'         Keyword.Type
+' '           Text.Whitespace
+'no4'         Name
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
+'waitingPIN'  Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'      '      Text.Whitespace
+'after'       Keyword
+'('           Punctuation
+'5'           Literal.Number.Integer
+')'           Punctuation
+' '           Text.Whitespace
+'->'          Operator
+'waitingCardID' Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'//Access Zone: a physical zone where a user is present, accessible through doors' Comment.Single
+'\n'          Text.Whitespace
+
+'class'       Keyword.Declaration
+' '           Text
+'AccessZone'  Name.Class
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'//1..2 boundedBy -- 1..* AccessPoint;' Comment.Single
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'accessedThrough' Name
+' '           Text.Whitespace
+'--'          Operator
+' '           Text.Whitespace
+'1..*'        Operator
+' '           Text.Whitespace
+'Door'        Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'//Door: controlled passage from one access zone to another ' Comment.Single
+'\n'          Text.Whitespace
+
+'class'       Keyword.Declaration
+' '           Text
+'Door'        Name.Class
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'boolean'     Keyword.Type
+' '           Text.Whitespace
+'lock'        Name
+'='           Operator
+'false'       Keyword.Constant
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'class'       Keyword.Declaration
+' '           Text
+'ACSystem'    Name.Class
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'Integer'     Keyword.Type
+' '           Text.Whitespace
+'doorTime'    Name
+'='           Operator
+'10'          Literal.Number.Integer
+';'           Punctuation
+' '           Text.Whitespace
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'//Magnetic stripe card holding a card code and a secrete personal identification number PIN entered by users' Comment.Single
+'\n'          Text.Whitespace
+
+'class'       Keyword.Declaration
+' '           Text
+'Card'        Name.Class
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'--'          Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'Code'        Name
+' '           Text.Whitespace
+'cardId'      Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'//PIN: a unique PIN belonging to only one user. A kind of password' Comment.Single
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'Integer'     Keyword.Type
+'['           Operator
+']'           Operator
+' '           Text.Whitespace
+'pin'         Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'//Card code: a unique identification of a card stored in a machine-readable form on the card' Comment.Single
+'\n'          Text.Whitespace
+
+'class'       Keyword.Declaration
+' '           Text
+'Code'        Name.Class
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'String'      Keyword.Type
+' '           Text.Whitespace
+'userID'      Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'association' Keyword.Declaration
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'   '         Text.Whitespace
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'ACSystem'    Name
+' '           Text.Whitespace
+'--'          Operator
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'Door'        Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

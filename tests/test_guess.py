@@ -328,6 +328,22 @@ def test_lexer_for_filename_bytes_code(filename, code, expected):
     assert find_lexer_class_for_filename(filename, code.encode()).__name__ == expected
 
 
+@pytest.mark.parametrize(
+    'filename, code, expected',
+    [
+        ('_form.html.erb', '<ul>\n<% @items.each do |i| %>\n<li><%= i %></li>\n<% end %>\n</ul>\n',
+         'RhtmlLexer'),
+        ('feed.xml.erb', '<feed><title><%= @t %></title></feed>\n', 'XmlErbLexer'),
+        ('style.css.erb', 'body { color: <%= @color %>; }\n', 'CssErbLexer'),
+        ('app.js.erb', 'var x = <%= @data.to_json %>;\n', 'JavascriptErbLexer'),
+    ],
+)
+def test_erb_file_names(filename, code, expected):
+    """The file name names the language around the ERB tags."""
+    assert get_lexer_for_filename(filename).__class__.__name__ == expected
+    assert get_lexer_for_filename(filename, code).__class__.__name__ == expected
+
+
 def test_cbmbasicv2_analyse_text():
     text = "10 PRINT \"PART 1\""
     res = CbmBasicV2Lexer.analyse_text(text)

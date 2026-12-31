@@ -674,9 +674,7 @@
 '('           Punctuation
 'EPS1'        Name
 ' '           Text.Whitespace
-'.'           Punctuation
-'NE'          Name
-'.'           Punctuation
+'.NE.'        Operator.Word
 ' '           Text.Whitespace
 '1.D0'        Literal.Number.Float
 ')'           Punctuation
@@ -796,9 +794,7 @@
 '('           Punctuation
 'COLNRM'      Name
 ' '           Text.Whitespace
-'.'           Punctuation
-'GT'          Name
-'.'           Punctuation
+'.GT.'        Operator.Word
 ' '           Text.Whitespace
 'ANORM'       Name
 ')'           Punctuation
@@ -910,9 +906,7 @@
 '('           Punctuation
 'COLNRM'      Name
 ' '           Text.Whitespace
-'.'           Punctuation
-'GT'          Name
-'.'           Punctuation
+'.GT.'        Operator.Word
 ' '           Text.Whitespace
 'BNORM'       Name
 ')'           Punctuation
@@ -1026,9 +1020,7 @@
 '('           Punctuation
 'ISEED'       Name
 ' '           Text.Whitespace
-'.'           Punctuation
-'EQ'          Name
-'.'           Punctuation
+'.EQ.'        Operator.Word
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
 ')'           Punctuation
@@ -1048,9 +1040,7 @@
 '('           Punctuation
 'ANORM'       Name
 ' '           Text.Whitespace
-'.'           Punctuation
-'EQ'          Name
-'.'           Punctuation
+'.EQ.'        Operator.Word
 ' '           Text.Whitespace
 '0.D0'        Literal.Number.Float
 ')'           Punctuation
@@ -1070,9 +1060,7 @@
 '('           Punctuation
 'BNORM'       Name
 ' '           Text.Whitespace
-'.'           Punctuation
-'GT'          Name
-'.'           Punctuation
+'.GT.'        Operator.Word
 ' '           Text.Whitespace
 '0.D0'        Literal.Number.Float
 ')'           Punctuation
@@ -1295,9 +1283,7 @@
 '('           Punctuation
 'IERR'        Name
 ' '           Text.Whitespace
-'.'           Punctuation
-'NE'          Name
-'.'           Punctuation
+'.NE.'        Operator.Word
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
 ')'           Punctuation
@@ -1418,9 +1404,7 @@
 '('           Punctuation
 'IERR'        Name
 ' '           Text.Whitespace
-'.'           Punctuation
-'NE'          Name
-'.'           Punctuation
+'.NE.'        Operator.Word
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
 ')'           Punctuation
@@ -1724,9 +1708,7 @@
 ')'           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
-'.'           Punctuation
-'LT'          Name
-'.'           Punctuation
+'.LT.'        Operator.Word
 ' '           Text.Whitespace
 'TEMP'        Name
 ')'           Punctuation
@@ -1972,9 +1954,7 @@
 '/'           Operator
 'ANORM'       Name
 ' '           Text.Whitespace
-'.'           Punctuation
-'LE'          Name
-'.'           Punctuation
+'.LE.'        Operator.Word
 ' '           Text.Whitespace
 'EPS1'        Name
 ')'           Punctuation
@@ -1992,9 +1972,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'.'           Punctuation
-'FALSE'       Name
-'.'           Punctuation
+'.FALSE.'     Name.Builtin
 '\n'          Text.Whitespace
 
 '     '       Name.Label
@@ -2013,9 +1991,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'.'           Punctuation
-'TRUE'        Name
-'.'           Punctuation
+'.TRUE.'      Name.Builtin
 '\n'          Text.Whitespace
 
 '     '       Name.Label

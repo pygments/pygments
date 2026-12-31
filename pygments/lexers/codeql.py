@@ -58,7 +58,7 @@ class CodeQLLexer(RegexLexer):
             ), suffix=r'\b'), Keyword.Type),
 
             # Literals
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String),
             (r'[0-9]+\.[0-9]+', Number.Float),
             (r'[0-9]+', Number.Integer),
             

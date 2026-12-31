@@ -8,8 +8,20 @@
 
 import pytest
 
-from pygments.lexers.shell import BashSessionLexer
-from pygments.token import Generic
+from pygments.lexers.shell import BashLexer, BashSessionLexer
+from pygments.token import Generic, String
+
+
+def test_heredoc_on_the_last_line_without_a_newline():
+    # The end of the text ends the line, as the newline that `ensurenl` adds
+    # does, so that the here-document has an empty body, and a long line of
+    # `<<` is not scanned to its end for each of them.
+    text = 'cat <<EOF a <<EOF b'
+    without = list(BashLexer(ensurenl=False).get_tokens(text))
+    with_newline = list(BashLexer().get_tokens(text))
+    assert with_newline[-1] == (String, '\n')
+    assert without == with_newline[:-1]
+    assert (String.Delimiter, 'EOF') in without
 
 
 @pytest.mark.parametrize('ending', ['', '\n'])

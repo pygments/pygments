@@ -1,0 +1,121 @@
+The marks of an aspect are attributes, but not the names in a call or in an
+extension aggregate, `@` is the target of an assignment, and `Wide_String` is a
+type.
+
+---input---
+procedure P (X : Integer) with Pre => F (A => 1), Post => True;
+procedure Q with Pre => G (X => 1, Y => 2), Post => True;
+V := (Parent with Field => 1);
+Sum := Sum + @;
+Y : Wide_String;
+
+---tokens---
+'procedure'   Keyword.Declaration
+' '           Text
+'P'           Name.Function
+' '           Text
+'('           Punctuation
+'X'           Name.Variable
+' '           Text
+': '          Punctuation
+'Integer'     Name.Variable
+')'           Punctuation
+' '           Text
+'with'        Keyword.Reserved
+' '           Text
+'Pre'         Name.Attribute
+' '           Text
+'=>'          Punctuation
+' '           Text
+'F'           Name
+' '           Text
+'('           Punctuation
+'A'           Name
+' '           Text
+'=>'          Punctuation
+' '           Text
+'1'           Literal.Number.Integer
+')'           Punctuation
+','           Punctuation
+' '           Text
+'Post'        Name.Attribute
+' '           Text
+'=>'          Punctuation
+' '           Text
+'True'        Keyword.Constant
+';'           Punctuation
+'\n'          Text
+
+'procedure'   Keyword.Declaration
+' '           Text
+'Q'           Name.Function
+' '           Text
+'with'        Keyword.Reserved
+' '           Text
+'Pre'         Name.Attribute
+' '           Text
+'=>'          Punctuation
+' '           Text
+'G'           Name
+' '           Text
+'('           Punctuation
+'X'           Name
+' '           Text
+'=>'          Punctuation
+' '           Text
+'1'           Literal.Number.Integer
+','           Punctuation
+' '           Text
+'Y'           Name
+' '           Text
+'=>'          Punctuation
+' '           Text
+'2'           Literal.Number.Integer
+')'           Punctuation
+','           Punctuation
+' '           Text
+'Post'        Name.Attribute
+' '           Text
+'=>'          Punctuation
+' '           Text
+'True'        Keyword.Constant
+';'           Punctuation
+'\n'          Text
+
+'V'           Name
+' '           Text
+':='          Punctuation
+' '           Text
+'('           Punctuation
+'Parent'      Name
+' '           Text
+'with'        Keyword.Reserved
+' '           Text
+'Field'       Name
+' '           Text
+'=>'          Punctuation
+' '           Text
+'1'           Literal.Number.Integer
+')'           Punctuation
+';'           Punctuation
+'\n'          Text
+
+'Sum'         Name
+' '           Text
+':='          Punctuation
+' '           Text
+'Sum'         Name
+' '           Text
+'+'           Operator
+' '           Text
+'@'           Name.Builtin.Pseudo
+';'           Punctuation
+'\n'          Text
+
+'Y'           Name
+' '           Text
+':'           Punctuation
+' '           Text
+'Wide_String' Keyword.Type
+';'           Punctuation
+'\n'          Text

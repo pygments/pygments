@@ -256,8 +256,8 @@ class PegLexer(RegexLexer):
              bygroups(Punctuation, String, Punctuation)),
 
             # Single and double quoted strings (with optional modifiers)
-            (r'[a-z]?"[^"\\]*(?:\\.[^"\\]*)*"[a-z]*', String.Double),
-            (r"[a-z]?'[^'\\]*(?:\\.[^'\\]*)*'[a-z]*", String.Single),
+            (r'(?<!\\)[a-z]?"[^"\\]*(?:\\.[^"\\]*)*"[a-z]*', String.Double),
+            (r"(?<!\\)[a-z]?'[^'\\]*(?:\\.[^'\\]*)*'[a-z]*", String.Single),
 
             # Nonterminals are not whitespace, operators, or punctuation
             (r'[^\s<←:=/|&!?*+\^↑~()\[\]"\'#]+(?=\s*(?:<-|←|:=|=))', Name.Class),

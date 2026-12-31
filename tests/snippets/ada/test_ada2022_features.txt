@@ -1,0 +1,124 @@
+---input---
+procedure P (X : in out Big_Integer) with
+   Pre  => X > 0,
+   Post => X'Old <= X
+is
+   S : Wide_Wide_String := "ok";
+begin
+   X := @ + 1;
+   parallel for I in 1 .. 10 loop
+      null;
+   end loop;
+end P;
+
+---tokens---
+'procedure'   Keyword.Declaration
+' '           Text
+'P'           Name.Function
+' '           Text
+'('           Punctuation
+'X'           Name.Variable
+' '           Text
+': '          Punctuation
+'in'          Name.Variable
+' '           Text
+'out'         Name.Variable
+' '           Text
+'Big_Integer' Name.Variable
+')'           Punctuation
+' '           Text
+'with'        Keyword.Reserved
+'\n   '       Text
+'Pre'         Name.Attribute
+'  '          Text
+'=>'          Punctuation
+' '           Text
+'X'           Name
+' '           Text
+'>'           Operator
+' '           Text
+'0'           Literal.Number.Integer
+','           Punctuation
+'\n   '       Text
+'Post'        Name.Attribute
+' '           Text
+'=>'          Punctuation
+' '           Text
+'X'           Name
+"'"           Punctuation
+'Old'         Name.Attribute
+' '           Text
+'<'           Operator
+'='           Operator
+' '           Text
+'X'           Name
+'\n'          Text
+
+'is'          Keyword.Reserved
+'\n'          Text
+
+'   '         Text
+'S'           Name
+' '           Text
+':'           Punctuation
+' '           Text
+'Wide_Wide_String' Keyword.Type
+' '           Text
+':='          Punctuation
+' '           Text
+'"ok"'        Literal.String
+';'           Punctuation
+'\n'          Text
+
+'begin'       Keyword.Reserved
+'\n'          Text
+
+'   '         Text
+'X'           Name
+' '           Text
+':='          Punctuation
+' '           Text
+'@'           Name.Builtin.Pseudo
+' '           Text
+'+'           Operator
+' '           Text
+'1'           Literal.Number.Integer
+';'           Punctuation
+'\n'          Text
+
+'   '         Text
+'parallel'    Keyword.Reserved
+' '           Text
+'for'         Keyword.Reserved
+' '           Text
+'I'           Name
+' '           Text
+'in'          Operator.Word
+' '           Text
+'1'           Literal.Number.Integer
+' '           Text
+'.'           Punctuation
+'.'           Punctuation
+' '           Text
+'10'          Literal.Number.Integer
+' '           Text
+'loop'        Keyword.Reserved
+'\n'          Text
+
+'      '      Text
+'null'        Keyword.Constant
+';'           Punctuation
+'\n'          Text
+
+'   '         Text
+'end'         Keyword.Reserved
+' '           Text
+'loop'        Keyword.Reserved
+';'           Punctuation
+'\n'          Text
+
+'end'         Keyword.Reserved
+' '           Text
+'P'           Name.Function
+';'           Punctuation
+'\n'          Text

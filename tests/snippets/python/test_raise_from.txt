@@ -1,0 +1,104 @@
+# Test that ``from`` in exception chaining (``raise X from Y``) is a plain
+# keyword and its cause a normal name, while a genuine ``from ... import ...``
+# statement is still tokenized as a namespace import.
+
+---input---
+raise Exception from e
+raise ValueError from None
+from os import path
+raise X from importlib
+raise X from e  # import
+raise X from e; import os
+if x:
+    from . import y
+from a.b\
+    import c
+
+---tokens---
+'raise'       Keyword
+' '           Text
+'Exception'   Name.Exception
+' '           Text
+'from'        Keyword
+' '           Text
+'e'           Name
+'\n'          Text.Whitespace
+
+'raise'       Keyword
+' '           Text
+'ValueError'  Name.Exception
+' '           Text
+'from'        Keyword
+' '           Text
+'None'        Keyword.Constant
+'\n'          Text.Whitespace
+
+'from'        Keyword.Namespace
+' '           Text.Whitespace
+'os'          Name.Namespace
+' '           Text.Whitespace
+'import'      Keyword.Namespace
+' '           Text
+'path'        Name
+'\n'          Text.Whitespace
+
+'raise'       Keyword
+' '           Text
+'X'           Name
+' '           Text
+'from'        Keyword
+' '           Text
+'importlib'   Name
+'\n'          Text.Whitespace
+
+'raise'       Keyword
+' '           Text
+'X'           Name
+' '           Text
+'from'        Keyword
+' '           Text
+'e'           Name
+'  '          Text
+'# import'    Comment.Single
+'\n'          Text.Whitespace
+
+'raise'       Keyword
+' '           Text
+'X'           Name
+' '           Text
+'from'        Keyword
+' '           Text
+'e'           Name
+';'           Punctuation
+' '           Text
+'import'      Keyword.Namespace
+' '           Text.Whitespace
+'os'          Name.Namespace
+'\n'          Text.Whitespace
+
+'if'          Keyword
+' '           Text
+'x'           Name
+':'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text
+'from'        Keyword.Namespace
+' '           Text.Whitespace
+'.'           Name.Namespace
+' '           Text.Whitespace
+'import'      Keyword.Namespace
+' '           Text
+'y'           Name
+'\n'          Text.Whitespace
+
+'from'        Keyword.Namespace
+' '           Text.Whitespace
+'a'           Name.Namespace
+'.'           Name.Namespace
+'b'           Name.Namespace
+'\\\n    '    Text.Whitespace
+'import'      Keyword.Namespace
+' '           Text
+'c'           Name
+'\n'          Text.Whitespace

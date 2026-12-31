@@ -78,6 +78,8 @@ class TypstLexer(RegexLexer):
             (r'<[a-zA-Z_][a-zA-Z0-9_-]*>', Name.Label),  # label
             (r'@[a-zA-Z_][a-zA-Z0-9_-]*', Name.Label),  # reference
             (r'\\#', Text), # escaped
+            # escaped character, e.g. \$ or \*, or a Unicode escape such as \u{1F600}
+            (r'\\(?:u\{[0-9a-fA-F]+\}|[^\s\[\]])', Text),
             include('into_code'),
             (r'```[\s\S]*?```', String.Backtick),  # code block
             (r'https?://[0-9a-zA-Z~/%#&=\',;.+?]*', Generic.Emph),  # links
@@ -118,7 +120,7 @@ class TypstLexer(RegexLexer):
             (r'"[^"]*"', String.Double),
             (r',|\.{1,2}', Punctuation),
             (words(('and', 'or', 'not'), suffix=r'\b'), Operator.Word),
-            (r'=>|<=|==?|!=|>|<|-=|\+=|\*=|/=|\+|-|\\|\*', Operator), # comparisons
+            (r'=>|<=|==?|!=|>|<|-=|\+=|\*=|/=|\+|-|\\|\*|/', Operator), # comparisons
             (r'([a-zA-Z_][a-zA-Z0-9_-]*)(:)', bygroups(Name.Variable, Punctuation)),
             (r'(let)(\s+)([a-zA-Z_][a-zA-Z0-9_-]*)(?=\s*\()',
              bygroups(Keyword.Declaration, Whitespace, Name.Function)),

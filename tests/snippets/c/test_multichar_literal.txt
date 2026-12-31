@@ -1,0 +1,113 @@
+---input---
+int foo = 'ABCD';
+int fourcc = 'avc1', wide = u8'YUY2';
+char c = 'a', nl = '\n', hex = '\x41', oct = '\101', many = '\1\1\1';
+char empty = '';
+char open = '\1\1
+
+---tokens---
+'int'         Keyword.Type
+' '           Text.Whitespace
+'foo'         Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'"           Literal.String.Char
+'ABCD'        Literal.String.Char
+"'"           Literal.String.Char
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'int'         Keyword.Type
+' '           Text.Whitespace
+'fourcc'      Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'"           Literal.String.Char
+'avc1'        Literal.String.Char
+"'"           Literal.String.Char
+','           Punctuation
+' '           Text.Whitespace
+'wide'        Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'u8'          Literal.String.Affix
+"'"           Literal.String.Char
+'YUY2'        Literal.String.Char
+"'"           Literal.String.Char
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'char'        Keyword.Type
+' '           Text.Whitespace
+'c'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'"           Literal.String.Char
+'a'           Literal.String.Char
+"'"           Literal.String.Char
+','           Punctuation
+' '           Text.Whitespace
+'nl'          Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'"           Literal.String.Char
+'\\n'         Literal.String.Char
+"'"           Literal.String.Char
+','           Punctuation
+' '           Text.Whitespace
+'hex'         Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'"           Literal.String.Char
+'\\x41'       Literal.String.Char
+"'"           Literal.String.Char
+','           Punctuation
+' '           Text.Whitespace
+'oct'         Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'"           Literal.String.Char
+'\\101'       Literal.String.Char
+"'"           Literal.String.Char
+','           Punctuation
+' '           Text.Whitespace
+'many'        Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'"           Literal.String.Char
+'\\1\\1\\1'   Literal.String.Char
+"'"           Literal.String.Char
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'char'        Keyword.Type
+' '           Text.Whitespace
+'empty'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'"           Error
+"'"           Error
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'char'        Keyword.Type
+' '           Text.Whitespace
+'open'        Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'"           Error
+'\\'          Error
+'1'           Literal.Number.Integer
+'\\'          Error
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace

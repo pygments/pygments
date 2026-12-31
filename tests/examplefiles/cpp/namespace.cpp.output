@@ -108,7 +108,7 @@
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'QualifiedName' Name
+'QualifiedName' Name.Function
 '('           Punctuation
 'const'       Keyword
 ' '           Text.Whitespace

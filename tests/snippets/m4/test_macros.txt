@@ -1,0 +1,73 @@
+Quotes nest, `dnl` and `#` start a comment that ends at the end of the line,
+and the arguments of a macro are variables.
+
+---input---
+define(`concat', `$1 `nested' $2')dnl discard this
+# a comment `with a quote
+concat(a, b) ifelse($#, 0, `none', $@)
+a quote that is not closed: `abc 'def
+
+---tokens---
+'define'      Name.Builtin
+'('           Punctuation
+'`'           Literal.String
+'concat'      Literal.String
+"'"           Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'`'           Literal.String
+'$1 '         Literal.String
+'`'           Literal.String
+'nested'      Literal.String
+"'"           Literal.String
+' $2'         Literal.String
+"'"           Literal.String
+')'           Punctuation
+'dnl discard this\n' Comment.Single
+
+'# a comment `with a quote' Comment.Single
+'\n'          Text.Whitespace
+
+'concat'      Name.Function.Call
+'('           Punctuation
+'a'           Text
+','           Punctuation
+' '           Text.Whitespace
+'b'           Text
+')'           Punctuation
+' '           Text.Whitespace
+'ifelse'      Name.Builtin
+'('           Punctuation
+'$#'          Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'`'           Literal.String
+'none'        Literal.String
+"'"           Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'$@'          Name.Variable
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'a'           Text
+' '           Text.Whitespace
+'quote'       Text
+' '           Text.Whitespace
+'that'        Text
+' '           Text.Whitespace
+'is'          Text
+' '           Text.Whitespace
+'not'         Text
+' '           Text.Whitespace
+'closed'      Text
+':'           Text
+' '           Text.Whitespace
+'`'           Literal.String
+'abc '        Literal.String
+"'"           Literal.String
+'def'         Text
+'\n'          Text.Whitespace

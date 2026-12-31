@@ -32,19 +32,18 @@ module (this step is required for the demo to work) ::
 
    python3 -m http.server --directory doc/_build/html
 
-
 Development
 -----------
 
 ... takes place on `GitHub <https://github.com/pygments/pygments>`_, where the
 Git repository, tickets and pull requests can be viewed.
 
+Please read our `Contributing instructions <https://pygments.org/docs/contributing>`_.
+
 Continuous testing runs on GitHub workflows:
 
 .. image:: https://github.com/pygments/pygments/workflows/Pygments/badge.svg
    :target: https://github.com/pygments/pygments/actions?query=workflow%3APygments
-
-Please read our `Contributing instructions <https://pygments.org/docs/contributing>`_.
 
 Security considerations
 -----------------------

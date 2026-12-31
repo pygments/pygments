@@ -25,7 +25,7 @@ class AdaLexer(RegexLexer):
     """
 
     name = 'Ada'
-    aliases = ['ada', 'ada95', 'ada2005']
+    aliases = ['ada', 'ada95', 'ada2005', 'ada2012', 'ada2022']
     filenames = ['*.adb', '*.ads', '*.ada']
     mimetypes = ['text/x-ada']
     url = 'https://www.adaic.org'
@@ -52,6 +52,10 @@ class AdaLexer(RegexLexer):
             (r'generic|private', Keyword.Declaration),
             (r'package', Keyword.Declaration, 'package'),
             (r'array\b', Keyword.Reserved, 'array_def'),
+            # An aspect specification (Ada 2012 and later): "with" followed
+            # by an aspect mark and "=>", as against a context clause.
+            (r"(with)(\s+)(?=\w+(?:'Class)?\s*=>)",
+             bygroups(Keyword.Reserved, Text), 'aspects'),
             (r'(with|use)(\s+)', bygroups(Keyword.Namespace, Text), 'import'),
             (r'(\w+)(\s*)(:)(\s*)(constant)',
              bygroups(Name.Constant, Text, Punctuation, Text,
@@ -69,7 +73,12 @@ class AdaLexer(RegexLexer):
             include('attribute'),
             include('numbers'),
             (r'(\w+)(\s*|[(,])', bygroups(Name, using(this))),
-            (r"<>|=>|:=|@|[\[\]]|[()|:;,.']", Punctuation),
+            # the target name symbol of an assignment (Ada 2022): Sum := @ + I;
+            (r'@', Name.Builtin.Pseudo),
+            # what is in parentheses is not an aspect specification, as in an
+            # extension aggregate: (Parent with Field => 1)
+            (r'\(', Punctuation, 'parens'),
+            (r"<>|=>|:=|[\[\]]|[)|:;,.']", Punctuation),
             (r'[*<>+=/&-]', Operator),
             (r'\n+', Text),
         ],
@@ -85,6 +94,8 @@ class AdaLexer(RegexLexer):
             (r'\(', Punctuation, ('#pop', 'formal_part')),
             (r';', Punctuation, '#pop'),
             (r'is\b', Keyword.Reserved, '#pop'),
+            (r"(with)(\s+)(?=\w+(?:'Class)?\s*=>)",
+             bygroups(Keyword.Reserved, Text), ('#pop', 'aspects')),
             (r'"[^"]+"|\w+', Name.Function),
             include('root'),
         ],
@@ -114,10 +125,28 @@ class AdaLexer(RegexLexer):
             include('root'),
         ],
         'import': [
-            # TODO: use Name.Namespace if appropriate.  This needs
-            # work to disinguish imports from aspects.
-            (r'[\w.]+', Name, '#pop'),
+            (r'[\w.]+', Name.Namespace, '#pop'),
             default('#pop'),
+        ],
+        'aspects': [
+            # An aspect specification runs to the "is" or the ";" that ends
+            # the declaration; each aspect mark before a "=>" is an
+            # attribute, and the aspect definitions are ordinary Ada, where
+            # what is in parentheses has no aspect marks.
+            (r'\s+', Text),
+            (r'\bis\b', Keyword.Reserved, '#pop'),
+            (r';', Punctuation, '#pop'),
+            (r"(\w+(?:'Class)?)(\s*)(=>)",
+             bygroups(Name.Attribute, Text, Punctuation)),
+            (r"(,)(\s*)(\w+(?:'Class)?)(\s*)(?==>)",
+             bygroups(Punctuation, Text, Name.Attribute, Text)),
+            include('root'),
+        ],
+        'parens': [
+            (r'\)', Punctuation, '#pop'),
+            (r'with\b', Keyword.Reserved),
+            (r'(\w+)(\s+)(range)', bygroups(Keyword.Type, Text, Keyword.Reserved)),
+            include('root'),
         ],
         'formal_part': [
             (r'\)', Punctuation, '#pop'),

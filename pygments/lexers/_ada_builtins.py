@@ -47,6 +47,7 @@ KEYWORD_LIST = (
     'others',
     'out',
     'overriding',
+    'parallel',
     'pragma',
     'protected',
     'raise',
@@ -74,6 +75,8 @@ KEYWORD_LIST = (
 
 BUILTIN_LIST = (
     'Address',
+    'Big_Integer',
+    'Big_Real',
     'Byte',
     'Boolean',
     'Character',
@@ -90,6 +93,7 @@ BUILTIN_LIST = (
     'Long_Integer',
     'Long_Long_Float',
     'Long_Long_Integer',
+    'Long_Long_Long_Integer',
     'Natural',
     'Positive',
     'Reference_Type',
@@ -99,5 +103,7 @@ BUILTIN_LIST = (
     'Short_Short_Integer',
     'String',
     'Wide_Character',
-    'Wide_String'
+    'Wide_String',
+    'Wide_Wide_Character',
+    'Wide_Wide_String',
 )

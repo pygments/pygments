@@ -1,0 +1,29 @@
+An unterminated string ends with its line, an unterminated comment with the
+text.
+
+---input---
+var s = 'open
+var t = 1 /* open
+var u = 2
+
+---tokens---
+'var'         Keyword
+' '           Text.Whitespace
+'s'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'"           Literal.String
+'open'        Literal.String
+'\n'          Text.Whitespace
+
+'var'         Keyword
+' '           Text.Whitespace
+'t'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'/*'          Comment.Multiline
+' open\nvar u = 2\n' Comment.Multiline

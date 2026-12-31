@@ -115,7 +115,9 @@ class DesktopLexer(RegexLexer):
             (r'^[ \t]*\n', Whitespace),
             (r'^(#.*)(\n)', bygroups(Comment.Single, Whitespace)),
             (r'(\[[^\[\]\n]+\])(\n)', bygroups(Keyword, Whitespace)),
-            (r'([-A-Za-z0-9]+)(\[[^\] \t=]+\])?([ \t]*)(=)([ \t]*)([^\n]*)([ \t\n]*\n)',
+            # the locale has no ``[``, so that a ``[`` without its ``]`` is not
+            # scanned to the end of the line from each of many ``[``
+            (r'([-A-Za-z0-9]+)(\[[^\[\] \t=]+\])?([ \t]*)(=)([ \t]*)([^\n]*)([ \t\n]*\n)',
              bygroups(Name.Attribute, Name.Namespace, Whitespace, Operator, Whitespace, String, Whitespace)),
             # A key that the rule above did not accept: take all of it at once,
             # since that rule scans the whole run each time it fails.
@@ -492,7 +494,7 @@ class ApacheConfLexer(RegexLexer):
              r'os|productonly|full|emerg|alert|crit|error|warn|'
              r'notice|info|debug|registry|script|inetd|standalone|'
              r'user|group)\b', Keyword),
-            (r'"([^"\\]*(?:\\([\s\S])[^"\\]*)*)"', String.Double),
+            (r'(?<!\\)"([^"\\]*(?:\\([\s\S])[^"\\]*)*)"', String.Double),
             (r'[^\s"\\]+', Text)
         ],
     }
@@ -694,7 +696,7 @@ class LighttpdConfLexer(RegexLexer):
             (r'=>|=~|\+=|==|=|\+', Operator),
             (r'\$[A-Z]+', Name.Builtin),
             (r'[(){}\[\],]', Punctuation),
-            (r'"([^"\\]*(?:\\.[^"\\]*)*)"', String.Double),
+            (r'(?<!\\)"([^"\\]*(?:\\.[^"\\]*)*)"', String.Double),
             (r'\s+', Whitespace),
         ],
 
@@ -857,6 +859,7 @@ class TerraformLexer(ExtendedRegexLexer):
             # before they fail on it, so matching a run of dashes keeps a
             # long run from being re-scanned at every position.
             (r'-+', Operator),
+            (r'&&|\|\||=>|[=!<>]=|[!<>+*/%]', Operator),
 
             # Strings
             (r'(".*")', bygroups(String.Double)),
@@ -888,12 +891,13 @@ class TerraformLexer(ExtendedRegexLexer):
              bygroups(Whitespace, Name.Builtin, Whitespace, Operator, Whitespace, Punctuation)),
 
             # Assignment with attributes, e.g. something = ...
-            (r'(\s*)([0-9a-zA-Z-_]+)(\s*)(=)(\s*)',
+            # (but not ``something == ...`` or ``something => ...``)
+            (r'(\s*)([0-9a-zA-Z-_]+)(\s*)(=)(?![=>])(\s*)',
              bygroups(Whitespace, Name.Attribute, Whitespace, Operator, Whitespace)),
 
             # Assignment with environment variables and similar, e.g. "something" = ...
             # or key value assignment, e.g. "SlotName" : ...
-            (r'(\s*)("\S+")(\s*)([=:])(\s*)',
+            (r'(\s*)("\S+")(\s*)([=:])(?![=>])(\s*)',
              bygroups(Whitespace, Literal.String.Double, Whitespace, Operator, Whitespace)),
 
             # Functions, e.g. jsonencode(element("value"))
@@ -912,7 +916,11 @@ class TerraformLexer(ExtendedRegexLexer):
         ],
         'identifier': [
             (r'\b(var\.[0-9a-zA-Z-_\.\[\]]+)\b', bygroups(Name.Variable)),
-            (r'\b([0-9a-zA-Z-_\[\]]+\.[0-9a-zA-Z-_\.\[\]]+)\b',
+            # an index has no brackets in it, so that a ``[`` without its ``]``
+            # does not make the first part run to the end of the word from
+            # each of many starts
+            (r'\b([0-9a-zA-Z_-]+(?:\[[0-9a-zA-Z_.-]*\])*'
+             r'\.[0-9a-zA-Z-_\.\[\]]+)\b',
              bygroups(Name.Variable)),
         ],
         'punctuation': [
@@ -1340,7 +1348,8 @@ class TOMLLexer(RegexLexer):
         ],
         'multiline-basic-string': [
             (r'"{3,5}', String.Double, '#pop'),
-            (r'(\\)(\n)', bygroups(String.Escape, Whitespace)),
+            # A line-ending backslash trims whitespace through the next indentation.
+            (r'(\\)([ \t]*\n[ \t\n]*)', bygroups(String.Escape, Whitespace)),
             include('escapes'),
             (r'[^"\\]+', String.Double),
             (r'"', String.Double),

@@ -59,7 +59,7 @@ class GherkinLexer(RegexLexer):
             (r"\s|.", Text),
         ],
         'feature_elements_on_stack': [
-            (step_keywords, bygroups(Text, Keyword), "#pop:2"),
+            (step_keywords, bygroups(Text, Keyword), "#pop"),
             include('scenario_sections_on_stack'),
             include('comments'),
             include('tags'),
@@ -83,9 +83,11 @@ class GherkinLexer(RegexLexer):
             (r'\n', Text),
         ],
         'scenario_sections_on_stack': [
+            # Replace the preceding description, even after a Rule or an empty
+            # scenario, so the first step always returns to the root state.
             (feature_element_keywords,
              bygroups(Text, Keyword, Keyword, Generic.Subheading),
-             "feature_elements_on_stack"),
+             ("#pop", "feature_elements_on_stack")),
             # A `Rule` groups scenarios, so an examples table may also
             # appear while a scenario section is still on the stack.
             (examples_keywords,

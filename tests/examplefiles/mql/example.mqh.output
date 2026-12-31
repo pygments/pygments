@@ -90,8 +90,7 @@
 '\n'          Text.Whitespace
 
 '                    ' Text.Whitespace
-'~'           Operator
-'CArray'      Name
+'~CArray'     Name.Function
 '('           Punctuation
 'void'        Keyword.Type
 ')'           Punctuation
@@ -373,10 +372,7 @@
 
 '//+------------------------------------------------------------------+\n' Comment.Single
 
-'CArray'      Name.Namespace.Ref
-':'           Operator
-':'           Operator
-'CArray'      Name
+'CArray::CArray' Name.Function
 '('           Punctuation
 'void'        Keyword.Type
 ')'           Punctuation
@@ -428,11 +424,7 @@
 
 '//+------------------------------------------------------------------+\n' Comment.Single
 
-'CArray'      Name.Namespace.Ref
-':'           Operator
-':'           Operator
-'~'           Operator
-'CArray'      Name
+'CArray::~CArray' Name.Function
 '('           Punctuation
 'void'        Keyword.Type
 ')'           Punctuation

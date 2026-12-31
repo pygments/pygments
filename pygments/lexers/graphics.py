@@ -431,7 +431,7 @@ class AsymptoteLexer(RegexLexer):
         ],
         'statements': [
             # simple string (TeX friendly)
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String),
             # C style string (with character escapes)
             (r"'", String, 'string'),
             (r'(\d+\.\d*|\.\d+|\d+)[eE][+-]?\d+[lL]?', Number.Float),
@@ -726,7 +726,7 @@ class PovrayLexer(RegexLexer):
         'root': [
             (r'/\*[\w\W]*?(?:\*/|\Z)', Comment.Multiline),
             (r'//.*$', Comment.Single),
-            (r'(?s)"(?:\\.|[^"\\])+"', String.Double),
+            (r'(?s)(?<!\\)"(?:\\.|[^"\\])+"', String.Double),
             (words((
                 'break', 'case', 'debug', 'declare', 'default', 'define', 'else',
                 'elseif', 'end', 'error', 'fclose', 'fopen', 'for', 'if', 'ifdef',
@@ -797,7 +797,7 @@ class PovrayLexer(RegexLexer):
             (r'[0-9]+', Number.Integer),
             (r'[\[\](){}<>;,]', Punctuation),
             (r'[-+*/=.|&]|<=|>=|!=', Operator),
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String),
             (r'\s+', Whitespace),
         ]
     }

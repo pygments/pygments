@@ -67,7 +67,7 @@ class OocLexer(RegexLexer):
             (r'[0-9_]\.[0-9_]*(?!\.)', Number.Float),
             (r'[0-9_]+', Number.Decimal),
 
-            (r'"(?:\\.|[^\\"])*"',
+            (r'(?<!\\)"(?:\\.|[^\\"])*"',
              String.Double),
             (r"'(?:\\.|\\[0-9]{1,3}|\\x[a-fA-F0-9]{1,2}|[^\\\'\n])'",
              String.Char),

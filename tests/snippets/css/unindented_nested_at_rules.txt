@@ -1,0 +1,63 @@
+---input---
+@layer base {
+@media (hover: hover) {
+a:hover { color: red; }
+}
+}
+p { color: blue; }
+
+---tokens---
+'@'           Punctuation
+'layer'       Keyword
+' '           Text.Whitespace
+'base'        Name.Tag
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'@'           Punctuation
+'media'       Keyword
+' '           Text.Whitespace
+'('           Operator
+'hover'       Name.Tag
+':'           Operator
+' '           Text.Whitespace
+'hover'       Name.Tag
+')'           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'a'           Name.Tag
+':'           Punctuation
+'hover'       Name.Decorator
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'color'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'red'         Keyword.Constant
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'p'           Name.Tag
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'color'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'blue'        Keyword.Constant
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace

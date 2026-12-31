@@ -1,0 +1,108 @@
+---input---
+paths:
+  /pets:
+    get: list
+  /pets/{petId}: # one pet
+    get: one
+  /pets/{petId}/toys/{toyId}:
+    delete: toy
+number (default, required): 1
+item[0]: 2
+what's new?: 3
+${{ matrix.os }}: 4
+- a{b}: 5
+text: a {b} [c], d
+url: http://x.org/{y}
+
+---tokens---
+'paths'       Name.Tag
+':'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'/pets'       Name.Tag
+':'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'get'         Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'list'        Literal.String
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'/pets/{petId}' Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'# one pet'   Comment.Single
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'get'         Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'one'         Literal.String
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'/pets/{petId}/toys/{toyId}' Name.Tag
+':'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'delete'      Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'toy'         Literal.String
+'\n'          Text.Whitespace
+
+'number (default, required)' Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'1'           Literal.String
+'\n'          Text.Whitespace
+
+'item[0]'     Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'2'           Literal.String
+'\n'          Text.Whitespace
+
+"what's new?" Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'3'           Literal.String
+'\n'          Text.Whitespace
+
+'${{ matrix.os }}' Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'4'           Literal.String
+'\n'          Text.Whitespace
+
+'-'           Punctuation.Indicator
+' '           Text.Whitespace
+'a{b}'        Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'5'           Literal.String
+'\n'          Text.Whitespace
+
+'text'        Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'a'           Literal.String
+' '           Literal.String
+'{b}'         Literal.String
+' '           Literal.String
+'[c],'        Literal.String
+' '           Literal.String
+'d'           Literal.String
+'\n'          Text.Whitespace
+
+'url'         Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'http://x.org/{y}' Literal.String
+'\n'          Text.Whitespace

@@ -1,0 +1,61 @@
+---input---
+$ cat <<< "text"
+text
+> not part of a command
+$ echo "<<EOF"
+<<EOF
+$ cat <<EOF
+> EOFX
+> body
+the output
+> output as well
+$ cat <<EOF
+> unterminated
+
+---tokens---
+'$ '          Generic.Prompt
+'cat'         Text
+' '           Text.Whitespace
+'<<<'         Operator
+' '           Text.Whitespace
+'"text"'      Literal.String.Double
+'\n'          Text.Whitespace
+
+'text\n'      Generic.Output
+
+'> not part of a command\n' Generic.Output
+
+'$ '          Generic.Prompt
+'echo'        Name.Builtin
+' '           Text.Whitespace
+'"<<EOF"'     Literal.String.Double
+'\n'          Text.Whitespace
+
+'<<EOF\n'     Generic.Output
+
+'$ '          Generic.Prompt
+'cat'         Text
+' '           Text.Whitespace
+'<<'          Literal.String
+'EOF'         Literal.String.Delimiter
+'\n'          Literal.String
+
+'> '          Generic.Prompt
+'EOFX\n'      Literal.String
+
+'> '          Generic.Prompt
+'body\n'      Literal.String
+
+'the output\n' Generic.Output
+
+'> output as well\n' Generic.Output
+
+'$ '          Generic.Prompt
+'cat'         Text
+' '           Text.Whitespace
+'<<'          Literal.String
+'EOF'         Literal.String.Delimiter
+'\n'          Literal.String
+
+'> '          Generic.Prompt
+'unterminated\n' Literal.String

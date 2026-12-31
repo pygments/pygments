@@ -1,0 +1,53 @@
+---input---
+print([[a\b "c]])
+t = {[[a]], [==[b]]c]==], x = [=[d]=]}
+t[1],t[ [[k]] ] = t[2],t[i]
+
+---tokens---
+'print'       Name.Builtin
+'('           Punctuation
+'[[a\\b "c]]' Literal.String
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'t'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+'[[a]]'       Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'[==[b]]c]==]' Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'x'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'[=[d]=]'     Literal.String
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'t'           Name.Variable
+'['           Punctuation
+'1'           Literal.Number.Integer
+'],'          Punctuation
+'t'           Name.Variable
+'['           Punctuation
+' '           Text.Whitespace
+'[[k]]'       Literal.String
+' '           Text.Whitespace
+']'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'t'           Name.Variable
+'['           Punctuation
+'2'           Literal.Number.Integer
+'],'          Punctuation
+'t'           Name.Variable
+'['           Punctuation
+'i'           Name.Variable
+']'           Punctuation
+'\n'          Text.Whitespace

@@ -1,0 +1,245 @@
+---input---
+targetScope = 'resourceGroup'
+
+@description('Name of the account')
+@minLength(3)
+param name string = 'stor${uniqueString(resourceGroup().id)}'
+param tags object = {
+  env: 'dev' // inline
+}
+
+/* a comment
+   over two lines */
+resource sa 'Microsoft.Storage/storageAccounts@2023-01-01' = if (!empty(name)) {
+  name: '${name}-${length(tags) >= 1 ? 'x' : 'y'}'
+  properties: {
+    note: '''raw
+text'''
+    esc: 'it\'s \u{41}'
+  }
+}
+
+module m './m.bicep' = [for i in range(0, 3): {
+  name: 'm${i}'
+}]
+
+output id string = sa.id ?? 'none'
+
+---tokens---
+'targetScope' Keyword
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'"           Literal.String
+'resourceGroup' Literal.String
+"'"           Literal.String
+'\n\n'        Text.Whitespace
+
+'@description' Name.Decorator
+'('           Punctuation
+"'"           Literal.String
+'Name of the account' Literal.String
+"'"           Literal.String
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'@minLength'  Name.Decorator
+'('           Punctuation
+'3'           Literal.Number.Integer
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'param'       Keyword
+' '           Text.Whitespace
+'name'        Name
+' '           Text.Whitespace
+'string'      Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'"           Literal.String
+'stor'        Literal.String
+'${'          Literal.String.Interpol
+'uniqueString' Name.Function
+'('           Punctuation
+'resourceGroup' Name.Function
+'('           Punctuation
+')'           Punctuation
+'.'           Punctuation
+'id'          Name
+')'           Punctuation
+'}'           Literal.String.Interpol
+"'"           Literal.String
+'\n'          Text.Whitespace
+
+'param'       Keyword
+' '           Text.Whitespace
+'tags'        Name
+' '           Text.Whitespace
+'object'      Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'env'         Name
+':'           Punctuation
+' '           Text.Whitespace
+"'"           Literal.String
+'dev'         Literal.String
+"'"           Literal.String
+' '           Text.Whitespace
+'// inline'   Comment.Single
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'/*'          Comment.Multiline
+' a comment\n   over two lines ' Comment.Multiline
+'*/'          Comment.Multiline
+'\n'          Text.Whitespace
+
+'resource'    Keyword
+' '           Text.Whitespace
+'sa'          Name
+' '           Text.Whitespace
+"'"           Literal.String
+'Microsoft.Storage/storageAccounts@2023-01-01' Literal.String
+"'"           Literal.String
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'if'          Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'!'           Operator
+'empty'       Name.Function
+'('           Punctuation
+'name'        Name
+')'           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'name'        Name
+':'           Punctuation
+' '           Text.Whitespace
+"'"           Literal.String
+'${'          Literal.String.Interpol
+'name'        Name
+'}'           Literal.String.Interpol
+'-'           Literal.String
+'${'          Literal.String.Interpol
+'length'      Name.Function
+'('           Punctuation
+'tags'        Name
+')'           Punctuation
+' '           Text.Whitespace
+'>='          Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'?'           Operator
+' '           Text.Whitespace
+"'"           Literal.String
+'x'           Literal.String
+"'"           Literal.String
+' '           Text.Whitespace
+':'           Punctuation
+' '           Text.Whitespace
+"'"           Literal.String
+'y'           Literal.String
+"'"           Literal.String
+'}'           Literal.String.Interpol
+"'"           Literal.String
+'\n  '        Text.Whitespace
+'properties'  Name
+':'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'note'        Name
+':'           Punctuation
+' '           Text.Whitespace
+"'''"         Literal.String
+'raw\ntext'   Literal.String
+"'''"         Literal.String
+'\n    '      Text.Whitespace
+'esc'         Name
+':'           Punctuation
+' '           Text.Whitespace
+"'"           Literal.String
+'it'          Literal.String
+"\\'"         Literal.String.Escape
+'s '          Literal.String
+'\\u{41}'     Literal.String.Escape
+"'"           Literal.String
+'\n  '        Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'module'      Keyword
+' '           Text.Whitespace
+'m'           Name
+' '           Text.Whitespace
+"'"           Literal.String
+'./m.bicep'   Literal.String
+"'"           Literal.String
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'['           Punctuation
+'for'         Keyword
+' '           Text.Whitespace
+'i'           Name
+' '           Text.Whitespace
+'in'          Keyword
+' '           Text.Whitespace
+'range'       Name.Function
+'('           Punctuation
+'0'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'3'           Literal.Number.Integer
+')'           Punctuation
+':'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'name'        Name
+':'           Punctuation
+' '           Text.Whitespace
+"'"           Literal.String
+'m'           Literal.String
+'${'          Literal.String.Interpol
+'i'           Name
+'}'           Literal.String.Interpol
+"'"           Literal.String
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+']'           Punctuation
+'\n\n'        Text.Whitespace
+
+'output'      Keyword
+' '           Text.Whitespace
+'id'          Name
+' '           Text.Whitespace
+'string'      Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'sa'          Name
+'.'           Punctuation
+'id'          Name
+' '           Text.Whitespace
+'??'          Operator
+' '           Text.Whitespace
+"'"           Literal.String
+'none'        Literal.String
+"'"           Literal.String
+'\n'          Text.Whitespace

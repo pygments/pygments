@@ -1,0 +1,68 @@
+An array ends with the text if it has no closing bracket, and a character that
+cannot be in an array is an error.
+
+---input---
+a = [1, 2]
+b = [ } ] [ : ] [ = ] [ += ]
+c = [1, 2
+d = [
+
+---tokens---
+'a'           Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'['           Punctuation
+'1'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+']'           Punctuation
+'\n'          Text.Whitespace
+
+'b'           Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'['           Punctuation
+' '           Text.Whitespace
+'}'           Error
+' '           Text.Whitespace
+']'           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+' '           Text.Whitespace
+':'           Error
+' '           Text.Whitespace
+']'           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+' '           Text.Whitespace
+'='           Error
+' '           Text.Whitespace
+']'           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+' '           Text.Whitespace
+'+='          Error
+' '           Text.Whitespace
+']'           Punctuation
+'\n'          Text.Whitespace
+
+'c'           Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'['           Punctuation
+'1'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'d'           Literal.String
+' '           Text.Whitespace
+'='           Error
+' '           Text.Whitespace
+'['           Punctuation
+'\n'          Text.Whitespace

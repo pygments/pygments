@@ -1,0 +1,52 @@
+---input---
+# Run with honcho start
+web: gunicorn app:app --bind 0.0.0.0:${PORT:-8000}
+rq_worker-2: rq worker high,low
+clock: run ${A:-$B} ${C ${D}
+
+---tokens---
+'# Run with honcho start' Comment.Single
+'\n'          Text.Whitespace
+
+'web'         Name.Label
+':'           Punctuation
+' '           Text.Whitespace
+'gunicorn'    Text
+' '           Text.Whitespace
+'app'         Text
+':'           Text
+'app'         Text
+' '           Text.Whitespace
+'--bind'      Text
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+'.0.0.0'      Text
+':'           Text
+'${PORT:-8000}' Name.Variable
+'\n'          Text.Whitespace
+
+'rq_worker-2' Name.Label
+':'           Punctuation
+' '           Text.Whitespace
+'rq'          Text
+' '           Text.Whitespace
+'worker'      Text
+' '           Text.Whitespace
+'high'        Text
+','           Text
+'low'         Text
+'\n'          Text.Whitespace
+
+'clock'       Name.Label
+':'           Punctuation
+' '           Text.Whitespace
+'run'         Text
+' '           Text.Whitespace
+'${A:-$B}'    Name.Variable
+' '           Text.Whitespace
+'$'           Text
+'{'           Text
+'C'           Text
+' '           Text.Whitespace
+'${D}'        Name.Variable
+'\n'          Text.Whitespace

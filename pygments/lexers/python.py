@@ -138,8 +138,12 @@ class PythonLexer(RegexLexer):
             (r'^(lazy)((?:\s|\\\s)+)(import)((?:\s|\\\s)+)',
              bygroups(Keyword.Namespace, Whitespace, Keyword.Namespace, Whitespace),
              'import'),
-            (r'(from)((?:\s|\\\s)+)', bygroups(Keyword.Namespace, Whitespace),
-             'fromimport'),
+            # ``from`` only starts an import when the name of a module, which
+            # can be empty or only dots, and ``import`` follow.  Otherwise it
+            # is a plain keyword, as in ``raise X from cause``.
+            (r'(from)((?:\s|\\\s)+)(?=(?:[\w.]+(?:\s|\\\s)+)?import\b)',
+             bygroups(Keyword.Namespace, Whitespace), 'fromimport'),
+            (r'from\b', Keyword),
             (r'(import)((?:\s|\\\s)+)', bygroups(Keyword.Namespace, Whitespace),
              'import'),
             include('expr'),
@@ -393,8 +397,7 @@ class PythonLexer(RegexLexer):
             (r'((?:\s|\\\s)+)(import)\b',
              bygroups(Whitespace, Keyword.Namespace), '#pop'),
             (r'\.', Name.Namespace),
-            # if None occurs here, it's "raise x from None", since None can
-            # never be a module name
+            # ``None`` can never be a module name.
             (r'None\b', Keyword.Constant, '#pop'),
             (uni_name, Name.Namespace),
             default('#pop'),
@@ -523,8 +526,12 @@ class Python2Lexer(RegexLexer):
             include('keywords'),
             (r'(def)((?:\s|\\\s)+)', bygroups(Keyword, Whitespace), 'funcname'),
             (r'(class)((?:\s|\\\s)+)', bygroups(Keyword, Whitespace), 'classname'),
-            (r'(from)((?:\s|\\\s)+)', bygroups(Keyword.Namespace, Whitespace),
-             'fromimport'),
+            # ``from`` only starts an import when the name of a module, which
+            # can be empty or only dots, and ``import`` follow.  Otherwise it
+            # is a plain keyword, as in ``raise X from cause``.
+            (r'(from)((?:\s|\\\s)+)(?=(?:[\w.]+(?:\s|\\\s)+)?import\b)',
+             bygroups(Keyword.Namespace, Whitespace), 'fromimport'),
+            (r'from\b', Keyword),
             (r'(import)((?:\s|\\\s)+)', bygroups(Keyword.Namespace, Whitespace),
              'import'),
             include('builtins'),
@@ -657,13 +664,9 @@ class Python2Lexer(RegexLexer):
         'fromimport': [
             (r'(?:[ \t]|\\\n)+', Text),
             (r'import\b', Keyword.Namespace, '#pop'),
-            # if None occurs here, it's "raise x from None", since None can
-            # never be a module name
+            # ``None`` can never be a module name.
             (r'None\b', Name.Builtin.Pseudo, '#pop'),
-            # sadly, in "raise x from y" y will be highlighted as namespace too
             (r'[a-zA-Z_.][\w.]*', Name.Namespace),
-            # anything else here also means "raise x from y" and is therefore
-            # not an error
             default('#pop'),
         ],
         'stringescape': [

@@ -129,8 +129,8 @@ class UniconLexer(RegexLexer):
             include('numbers'),
             (r'<@|<<@|>@|>>@|\.>|->|===|~===|\*\*|\+\+|--|\.|~==|~=|<=|>=|==|'
              r'=|<<=|<<|>>=|>>|:=:|:=|->|<->|\+:=|\|', Operator),
-            (r'"(?:[^\\"]|\\.)*"', String),
-            (r"'(?:[^\\']|\\.)*'", String.Character),
+            (r'(?<!\\)"(?:[^\\"]|\\.)*"', String),
+            (r"(?<!\\)'(?:[^\\']|\\.)*'", String.Character),
             (r'[*<>+=/&!?@~\\-]', Operator),
             (r'\^', Operator),
             (r'(\w+)(\s*|[(,])', bygroups(Name, using(this))),
@@ -270,8 +270,8 @@ class IconLexer(RegexLexer):
             include('numbers'),
             (r'===|~===|\*\*|\+\+|--|\.|==|~==|<=|>=|=|~=|<<=|<<|>>=|>>|'
              r':=:|:=|<->|<-|\+:=|\|\||\|', Operator),
-            (r'"(?:[^\\"]|\\.)*"', String),
-            (r"'(?:[^\\']|\\.)*'", String.Character),
+            (r'(?<!\\)"(?:[^\\"]|\\.)*"', String),
+            (r"(?<!\\)'(?:[^\\']|\\.)*'", String.Character),
             (r'[*<>+=/&!?@~\\-]', Operator),
             (r'(\w+)(\s*|[(,])', bygroups(Name, using(this))),
             (r"[\[\]]", Punctuation),

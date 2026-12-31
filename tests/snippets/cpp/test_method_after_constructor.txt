@@ -20,7 +20,7 @@ void f() { auto value = []() { return 1; }; value(); }
 'y'           Name
 ';'           Punctuation
 ' '           Text.Whitespace
-'point'       Name
+'point'       Name.Function
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -75,7 +75,7 @@ void f() { auto value = []() { return 1; }; value(); }
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
-'point'       Name
+'point'       Name.Function
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -129,7 +129,7 @@ void f() { auto value = []() { return 1; }; value(); }
 ' '           Text.Whitespace
 'explicit'    Keyword
 ' '           Text.Whitespace
-'point'       Name
+'point'       Name.Function
 '('           Punctuation
 'double'      Keyword.Type
 ' '           Text.Whitespace

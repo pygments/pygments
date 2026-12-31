@@ -57,7 +57,7 @@ class SpiceLexer(RegexLexer):
             (r'0[xXhH][0-9a-fA-F]+[slu]?', Number.Hex),
             (r'(0[dD])?[0-9]+[slu]?', Number.Integer),
             # string literal
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String),
             # char literal
             (r'\'(\\\\|\\[^\\]|[^\'\\])\'', String.Char),
             # tokens

@@ -4,11 +4,9 @@
 '('           Punctuation
 'new'         Keyword
 ' '           Text.Whitespace
-'java'        Name
+'java.util'   Name.Namespace.Ref
 '.'           Punctuation
-'util'        Name.Attribute
-'.'           Punctuation
-'Date'        Name.Function.Call
+'Date'        Name.Class.Ref
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation

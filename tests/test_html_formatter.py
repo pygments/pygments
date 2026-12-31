@@ -15,6 +15,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from pygments import highlight
 from pygments.formatters import HtmlFormatter, NullFormatter, html as html_formatter
 from pygments.lexers import PythonLexer
 from pygments.style import Style
@@ -217,7 +218,7 @@ def test_get_style_defs_contains_default_line_numbers_styles():
     )
     assert style_defs[2] == (
         'span.linenos '
-        '{ color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }'
+        '{ color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; margin-right: 3px; }'
     )
 
 
@@ -236,7 +237,7 @@ def test_get_style_defs_contains_style_specific_line_numbers_styles():
     )
     assert style_defs[2] == (
         'span.linenos '
-        '{ color: #F00; background-color: #00F; padding-left: 5px; padding-right: 5px; }'
+        '{ color: #F00; background-color: #00F; padding-left: 5px; padding-right: 5px; margin-right: 3px; }'
     )
     assert style_defs[3] == (
         'td.linenos .special '
@@ -244,7 +245,7 @@ def test_get_style_defs_contains_style_specific_line_numbers_styles():
     )
     assert style_defs[4] == (
         'span.linenos.special '
-        '{ color: #0F0; background-color: #FFF; padding-left: 5px; padding-right: 5px; }'
+        '{ color: #0F0; background-color: #FFF; padding-left: 5px; padding-right: 5px; margin-right: 3px; }'
     )
 
 
@@ -291,6 +292,48 @@ def test_get_background_style_defs_uses_multiple_css_prefixes():
     lines = formatter.get_background_style_defs([".foo", ".bar"])
     assert lines[0].startswith(".foo .hll, .bar .hll {")
     assert lines[1].startswith(".foo , .bar {")
+
+
+def test_get_style_defs_scopes_pre_and_line_numbers():
+    formatter = HtmlFormatter(cssclass='code')
+    styles = formatter.get_style_defs().splitlines()
+    assert styles[0] == '.code pre { line-height: 125%; }'
+    assert styles[1].startswith('.code td.linenos .normal {')
+    assert styles[2].startswith('.code span.linenos {')
+    assert styles[3].startswith('.code td.linenos .special {')
+    assert styles[4].startswith('.code span.linenos.special {')
+
+    styles = formatter.get_style_defs(['.one', '.two']).splitlines()
+    assert styles[0] == '.one pre, .two pre { line-height: 125%; }'
+    assert styles[2].startswith('.one span.linenos, .two span.linenos {')
+
+
+def test_classprefix_for_line_numbers():
+    code = 'a = 1\nb = 2\nc = 3\n'
+    table = highlight(code, PythonLexer(), HtmlFormatter(
+        linenos='table', linenospecial=2, classprefix='tok_'))
+    assert '<td class="tok_linenos">' in table
+    assert '<span class="tok_normal">' in table
+    assert '<span class="tok_special">' in table
+
+    inline = highlight(code, PythonLexer(), HtmlFormatter(
+        linenos='inline', linenospecial=2, classprefix='tok_'))
+    assert '<span class="tok_linenos">' in inline
+    assert '<span class="tok_linenos tok_special">' in inline
+
+    styles = HtmlFormatter(classprefix='tok_').get_style_defs('.code')
+    assert '.code td.tok_linenos .tok_normal {' in styles
+    assert '.code span.tok_linenos {' in styles
+    assert '.code td.tok_linenos .tok_special {' in styles
+    assert '.code span.tok_linenos.tok_special {' in styles
+
+
+def test_classprefix_for_highlighted_lines():
+    code = 'a = 1\nb = 2\nc = 3\n'
+    formatter = HtmlFormatter(hl_lines=[2], classprefix='tok_')
+    assert '<span class="tok_hll"><span class="tok_n">b</span>' in highlight(
+        code, PythonLexer(), formatter)
+    assert '.code .tok_hll {' in formatter.get_style_defs('.code')
 
 
 def test_get_style_defs_scopes_background_to_cssclass():
@@ -584,3 +627,23 @@ def test_explicit_font_resets_override_bold_parent(noclasses):
     styles = output.getvalue() if noclasses else formatter.class2style['nf'][0]
     assert 'font-weight: normal' in styles
     assert 'font-style: normal' in styles
+
+
+def test_linenostep_width_uses_visible_numbers():
+    """Hidden linenostep numbers must not pad the gutter (#2341)."""
+    tokens = list(PythonLexer().get_tokens("import foo\n" * 13))
+    for linenos in ("table", "inline"):
+        outfile = StringIO()
+        HtmlFormatter(linenos=linenos, linenostep=8).format(tokens, outfile)
+        html = outfile.getvalue()
+        assert "> 8<" not in html
+        assert ">8<" in html
+
+
+def test_linenos_width_still_pads_when_all_numbers_are_shown():
+    tokens = list(PythonLexer().get_tokens("import foo\n" * 13))
+    outfile = StringIO()
+    HtmlFormatter(linenos="table").format(tokens, outfile)
+    html = outfile.getvalue()
+    assert "> 1<" in html
+    assert ">13<" in html

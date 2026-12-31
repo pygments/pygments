@@ -177,6 +177,8 @@ class SystemVerilogLexer(RegexLexer):
             (r'L?"', String, 'string'),
             (r"L?'(\\.|\\[0-7]{1,3}|\\x[a-fA-F0-9]{1,2}|[^\\\'\n])'", String.Char),
 
+            # Match the unit before the float rule can consume the f in 1fs.
+            (r'(?<![\w$])[0-9][0-9_]*(?:\.[0-9][0-9_]*)?[munpf]?s(?![\w$])', Number),
             (r'(\d+\.\d*|\.\d+|\d+)[eE][+-]?\d+[lL]?', Number.Float),
             (r'(\d+\.\d*|\.\d+|\d+[fF])[fF]?', Number.Float),
 
@@ -390,12 +392,14 @@ class VhdlLexer(RegexLexer):
     flags = re.MULTILINE | re.IGNORECASE
 
     _digits = r'\d+(?:_\d+)*'
+    _based_digits = r'[0-9a-f]+(?:_[0-9a-f]+)*'
 
     tokens = {
         'root': [
             (r'`[^\n]*', Comment.Preproc),
             (r'\s+', Whitespace),
             (r'(\\)(\n)', bygroups(String.Escape, Whitespace)),  # line continuation
+            (r'\\(?:[^\\\n]|\\\\)+\\', Name),  # extended identifier (VHDL-93)
             (r'--[^\n]*$', Comment.Single),
             (r'/(\\\n)?[*][\s\S]*?(?:[*](\\\n)?/|\Z)', Comment.Multiline),
             # the qualification mark of character'('A') is not the start of
@@ -471,7 +475,8 @@ class VhdlLexer(RegexLexer):
              Keyword),
         ],
         'numbers': [
-            (r'\d{1,2}#[0-9a-f_]+#?', Number.Integer),
+            (rf'{_digits}#{_based_digits}\.{_based_digits}#(?:e[+-]?{_digits})?', Number.Float),
+            (rf'{_digits}#{_based_digits}(?:#(?:e\+?{_digits})?)?', Number.Integer),
             (rf'{_digits}\.{_digits}(?:e[+-]?{_digits})?', Number.Float),
             (rf'{_digits}(?:e\+?{_digits})?', Number.Integer),
             (r'X"[0-9a-f_]+"', Number.Hex),

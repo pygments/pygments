@@ -9,7 +9,6 @@ Release checklist
 * ``tox -e token-references`` (only a report: look through the listed tokens for typos in new lexers)
 * ``tox -e doc``
 * ``tox -e blowup`` (slow: checks that no lexer takes super-linear time on long inputs)
-* LATER when configured properly: ``tox -e pylint``
 * Update version in ``pygments/__init__.py`` (we use ``X.Y.Z``, so a new major release would be ``3.0.0``)
 * Check pyproject.toml metadata: long description, trove classifiers
 * Update the release date in ``CHANGES``
