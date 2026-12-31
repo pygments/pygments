@@ -1,0 +1,81 @@
+---input---
+echo "today is `date +%F`, $USER"
+echo foo "`#`" bar
+echo foo "`# "`" \
+  bar
+echo "a`echo \"x y\"`b" "`echo "p  q"`"
+echo "not \`a command\`"
+
+---tokens---
+'echo'        Name.Builtin
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'today is '   Literal.String.Double
+'`'           Literal.String.Backtick
+'date'        Text
+' '           Text.Whitespace
+'+%F'         Text
+'`'           Literal.String.Backtick
+', '          Literal.String.Double
+'$USER'       Name.Variable
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'echo'        Name.Builtin
+' '           Text.Whitespace
+'foo'         Text
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'`'           Literal.String.Backtick
+'#'           Comment.Single
+'`'           Literal.String.Backtick
+'"'           Literal.String.Double
+' '           Text.Whitespace
+'bar'         Text
+'\n'          Text.Whitespace
+
+'echo'        Name.Builtin
+' '           Text.Whitespace
+'foo'         Text
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'`'           Literal.String.Backtick
+'# "'         Comment.Single
+'`'           Literal.String.Backtick
+'"'           Literal.String.Double
+' '           Text.Whitespace
+'\\\n'        Literal.String.Escape
+
+'  '          Text.Whitespace
+'bar'         Text
+'\n'          Text.Whitespace
+
+'echo'        Name.Builtin
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'a'           Literal.String.Double
+'`'           Literal.String.Backtick
+'echo'        Name.Builtin
+' '           Text.Whitespace
+'\\"'         Literal.String.Escape
+'x'           Text
+' '           Text.Whitespace
+'y'           Text
+'\\"'         Literal.String.Escape
+'`'           Literal.String.Backtick
+'b'           Literal.String.Double
+'"'           Literal.String.Double
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'`'           Literal.String.Backtick
+'echo'        Name.Builtin
+' '           Text.Whitespace
+'"p  q"'      Literal.String.Double
+'`'           Literal.String.Backtick
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'echo'        Name.Builtin
+' '           Text.Whitespace
+'"not \\`a command\\`"' Literal.String.Double
+'\n'          Text.Whitespace

@@ -5013,7 +5013,10 @@
 'PATH'        Name.Variable
 '='           Operator
 '"'           Literal.String.Double
-'`pwd`:'      Literal.String.Double
+'`'           Literal.String.Backtick
+'pwd'         Name.Builtin
+'`'           Literal.String.Backtick
+':'           Literal.String.Double
 '$$'          Name.Variable
 'PATH'        Literal.String.Double
 '"'           Literal.String.Double
@@ -5029,7 +5032,12 @@
 ' '           Text.Whitespace
 'PYTHONPATH'  Name.Variable
 '='           Operator
-'"`pwd`/Lib"' Literal.String.Double
+'"'           Literal.String.Double
+'`'           Literal.String.Backtick
+'pwd'         Name.Builtin
+'`'           Literal.String.Backtick
+'/Lib'        Literal.String.Double
+'"'           Literal.String.Double
 ';'           Punctuation
 ' '           Text.Whitespace
 '\\\n'        Literal.String.Escape
@@ -5042,7 +5050,11 @@
 ' '           Text.Whitespace
 'DYLD_FRAMEWORK_PATH' Name.Variable
 '='           Operator
-'"`pwd`"'     Literal.String.Double
+'"'           Literal.String.Double
+'`'           Literal.String.Backtick
+'pwd'         Name.Builtin
+'`'           Literal.String.Backtick
+'"'           Literal.String.Double
 ';'           Punctuation
 ' '           Text.Whitespace
 '\\\n'        Literal.String.Escape
@@ -5515,11 +5527,19 @@
 
 '\t\t'        Text.Whitespace
 '"'           Literal.String.Double
-'`echo '      Literal.String.Double
+'`'           Literal.String.Backtick
+'echo'        Name.Builtin
+' '           Text.Whitespace
 '$('          Keyword
 'MACHDEP'     Text
 ')'           Keyword
-" | sed 's/^\\(...\\).*/\\1/'`" Literal.String.Double
+' '           Text.Whitespace
+'|'           Punctuation
+' '           Text.Whitespace
+'sed'         Text
+' '           Text.Whitespace
+"'s/^\\(...\\).*/\\1/'" Literal.String.Single
+'`'           Literal.String.Backtick
 '"'           Literal.String.Double
 ' '           Text.Whitespace
 '='           Operator
