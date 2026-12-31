@@ -884,6 +884,9 @@ class TiddlyWiki5Lexer(RegexLexer):
 
         yield match.start(4), String, match.group(4)
 
+    # In a nested span only doubled apostrophes or slashes end a style.
+    _emph_text = r"(?:[^'/\n]|'(?!')|/(?!/))+"
+
     tokens = {
         'root': [
             # title in metadata section
@@ -926,6 +929,10 @@ class TiddlyWiki5Lexer(RegexLexer):
             (r'\\.', Text),
             # created or modified date
             (r'\d{17}', Number.Integer),
+            # TiddlyWiki5's emphasis/{bold,italic}.js rules parse nested
+            # inline markup. Match both orders before either outer style.
+            (rf"(^|\s)(''//{_emph_text}//''|//''{_emph_text}''//)(?!\w)",
+             bygroups(Text, Generic.EmphStrong)),
             # italics
             (r'(\s)(//[^/]+//)((?=\W))',
              bygroups(Text, Generic.Emph, Text)),
