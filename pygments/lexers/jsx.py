@@ -95,6 +95,10 @@ class TsxLexer(TypeScriptLexer):
     # Use same tokens as `TypescriptLexer`, but with tags and attributes support
     tokens = {
         "root": [
+            # The type parameters of an arrow function, as in `<T,>(x: T) => x`.
+            # Like TypeScript, tell them from a tag by what follows the name.
+            (r"<(?=\s*(?:const\s+)?[\w$]+\s*(?:[,=]|extends\b(?!\s*[=>/])))",
+             Operator),
             include("jsx"),
             inherit,
             (r"'", Text),
