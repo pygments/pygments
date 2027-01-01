@@ -201,7 +201,7 @@ class TypeScriptLexer(JavascriptLexer):
             # Require whitespace after `module` so identifiers that merely
             # start with it (e.g. `modules`) or property access (`module.x`)
             # are not mis-tokenized as the contextual namespace keyword.
-            (r'\b(module)(\s+)([\w?.$]+)(\s*)',
+            (r'\b(module|namespace)(\s+)([\w?.$]+)(\s*)',
              bygroups(Keyword.Reserved, Whitespace, Name.Other, Whitespace), 'slashstartsregex'),
             # A variable initializer introduces a value, unlike "type T = {...}".
             (r'(const|let|var)(\s+)(' + JS_IDENT_LOOSE + r')(\s*)(=)(\s*)(\{)',
@@ -210,6 +210,24 @@ class TypeScriptLexer(JavascriptLexer):
             # Match stuff like: (function: return type)
             (r'([\w?.$]{1,100})(\s*)(:)(\s*)([\w?.$]+)',
              bygroups(Name.Other, Whitespace, Operator, Whitespace, Keyword.Type)),
+            # Match type predicates: "x is T" or "asserts x is T" as the return
+            # type of a function.
+            (r'(?:(:)|(=>))(\s*)(?:(asserts)(\s+))?(' + JS_IDENT_LOOSE + r')(\s+)(is)\b',
+             bygroups(Operator, Punctuation, Whitespace, Keyword, Whitespace,
+                      Name.Other, Whitespace, Keyword)),
+            (r'(?:(:)|(=>))(\s*)(asserts)(?=\s+[\w$])',
+             bygroups(Operator, Punctuation, Whitespace, Keyword)),
+            (r'(keyof|infer|satisfies)\b(?=\s+[\w${(\["\'`])|unique\b(?=\s+symbol\b)',
+             Keyword),
+            # The names of these types can also be the names of variables and
+            # members, so only match them if what follows can follow a type.
+            (r'(?<!\.)(any|unknown|never|bigint)\b'
+             r'(?=\s*(?:[\[\]>)}|&,;={]|\?(?!\.)|(?:as|extends)\b)|[ \t]*$)', Keyword.Type),
+            # "object" and "symbol" are common names of variables, so they also
+            # need an operator of types next to them.
+            (r'(?:(?<=[^|&][|&]\s)|(?<=<)|(?<=\b[ai]s\s)|(?<=\bextends\s)|(?<=\bunique\s)|'
+             r'(?<=\):\s))(object|symbol)\b(?!\s*[.(])', Keyword.Type),
+            (r'(?<!\.)(object|symbol)\b(?=>|\[\]|\s*[|&](?![|&=]))', Keyword.Type),
             # Match stuff like: Decorators
             (r'@' + JS_IDENT_LOOSE, Keyword.Declaration),
             inherit,
