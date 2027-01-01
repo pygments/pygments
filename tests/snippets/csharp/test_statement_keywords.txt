@@ -1,0 +1,34 @@
+---input---
+await foreach (var x in xs) {}
+else if (a) {}
+
+---tokens---
+'await'       Keyword
+' '           Text.Whitespace
+'foreach'     Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'var'         Keyword.Type
+' '           Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+'in'          Keyword
+' '           Text.Whitespace
+'xs'          Name
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'else'        Keyword
+' '           Text.Whitespace
+'if'          Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'a'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace
