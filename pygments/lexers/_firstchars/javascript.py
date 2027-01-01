@@ -246,6 +246,7 @@ DATA = {
     '92920e1703abdd7c': '09\U0010ffff\U0010ffff',
     '92e35cac6ecf782b': '//',
     '93de583e343b836d': '==',
+    '944412022469c17a': '@@',
     '94cccfcb6688376b': 'cc',
     '95c523dddeeaefd9': '((,,;;[[{{',
     '97c2e91e410af2ee': 'ABDFMORSdeggiippttww',

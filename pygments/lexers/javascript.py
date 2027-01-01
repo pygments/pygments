@@ -78,6 +78,9 @@ class JavascriptLexer(RegexLexer):
             (r'^(?=\s|/|<!--)', Text, 'slashstartsregex'),
             include('commentsandwhitespace'),
 
+            # Decorators: @name, @name.member() and @(expression)
+            (r'@(?:' + JS_IDENT_LOOSE + r'|(?=\())', Name.Decorator),
+
             # Numeric literals
             (r'0[bB]' + JS_BIN + r'n?', Number.Bin),
             (r'0[oO]' + JS_OCT + r'n?', Number.Oct),

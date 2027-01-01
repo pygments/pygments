@@ -35,6 +35,7 @@ DATA = {
     '8f1b0f70b1cdc149': '09',
     '8f41a81db022fdee': 'ABDDFFIJMPRSUUWWaadeggiippww',
     '8fba4650ea28c477': '``',
+    '944412022469c17a': '@@',
     '96fad7d05ed74625': '..09AZ__az\U0010ffff\U0010ffff',
     '97f0be144cd9f5d3': 'eeiioo',
     'a0d2416485a1fda8': '\n\n',
