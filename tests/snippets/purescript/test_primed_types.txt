@@ -1,0 +1,15 @@
+---input---
+import Data.Example (Row', map')
+
+---tokens---
+'import'      Keyword.Reserved
+' '           Text.Whitespace
+'Data.Example' Name.Namespace
+' '           Text.Whitespace
+'('           Punctuation
+"Row'"        Keyword.Type
+','           Punctuation
+' '           Text.Whitespace
+"map'"        Name
+')'           Punctuation
+'\n'          Text.Whitespace
