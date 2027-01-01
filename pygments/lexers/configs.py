@@ -42,9 +42,7 @@ class IniLexer(RegexLexer):
 
     # A key does not end in whitespace: a run of blanks is part of it only if
     # something else follows, so every character can be matched in one way
-    # only.  The first form stops before the next delimiter that may follow,
-    # the second one ends at the first '=' or ':' of the line.
-    _key = r'((?:[^ \t\n]|[ \t]+(?=[^ \t\n]))*?)'
+    # only.  The key ends at the first '=' or ':' of the line.
     _first_key = r'((?:[^ \t\n=:]|[ \t]+(?=[^ \t\n=:]))*)'
 
     tokens = {
@@ -59,7 +57,7 @@ class IniLexer(RegexLexer):
             (r'''("[^"\n]*"|'[^'\n]*')([ \t]*)([=:])([ \t]*)(["'])''',
              bygroups(Name.Attribute, Whitespace, Operator, Whitespace, String),
              "quoted_value"),
-            (rf'''(?!["']){_key}([ \t]*)([=:])([ \t]*)(["'])''',
+            (rf'''(?!["']){_first_key}([ \t]*)([=:])([ \t]*)(["'])''',
              bygroups(Name.Attribute, Whitespace, Operator, Whitespace, String),
              "quoted_value"),
             (rf'{_first_key}([ \t]*)([=:])([ \t]*)((?:[^;#\n \t][^;#\n]*)?)(\\)(\s+)',

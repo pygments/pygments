@@ -482,6 +482,8 @@ Version 2.22.0
     ``a = "It's"`` and ``a = 'Say "yes"'`` are one string (#3504)
   * INI: Lex a quoted string on a line of its own, such as an item of a
     multi-line list, as a string (#2844, #3579)
+  * INI: Take the key of an entry up to its first delimiter, also when the
+    value is quoted
   * J: Lex primitives that are an operator followed by ``.`` or ``:`` as one
     operator (#1149, #3412)
   * Java: Recognize floats with more than one digit before the exponent or
