@@ -9,6 +9,7 @@
 """
 
 import re
+from copy import copy
 
 from pygments.lexers import guess_lexer, get_lexer_by_name
 from pygments.lexer import RegexLexer, bygroups, default, include
@@ -126,10 +127,12 @@ class HttpLexer(RegexLexer):
     flags = re.DOTALL
 
     def get_tokens_unprocessed(self, text, stack=('root',)):
-        """Reset the content-type state."""
-        self._content_type = None
-        self._content_type_header = False
-        return RegexLexer.get_tokens_unprocessed(self, text, stack)
+        # Two token streams from the same lexer can be consumed interleaved.
+        # Give each stream its own header state for the callbacks.
+        lexer = copy(self)
+        lexer._content_type = None
+        lexer._content_type_header = False
+        return RegexLexer.get_tokens_unprocessed(lexer, text, stack)
 
     def header_callback(self, match):
         self._content_type_header = match.group(1).lower() == 'content-type'

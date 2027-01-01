@@ -10,7 +10,7 @@ import pytest
 
 from pygments.lexers.mime import MIMELexer
 from pygments.lexers.textfmts import HttpLexer
-from pygments.token import Text
+from pygments.token import Name, Text
 
 
 @pytest.mark.parametrize('boundary', ['', ' \t', '""'])
@@ -44,6 +44,19 @@ def test_http_boundary_is_not_kept_for_the_next_text():
         '--part\nContent-Type: application/json\n\n{"a": 1}\n--part--\n'))
     tokens = list(lexer.get_tokens('HTTP/1.1 200 OK\nX-Other: a\n\n--part\n'))
     assert tokens[-1] == (Text, '--part\n')
+
+
+@pytest.mark.parametrize('separator', [' ', '\n '])
+def test_http_interleaved_responses(separator):
+    lexer = HttpLexer()
+    tokens = lexer.get_tokens(
+        f'Content-Type:{separator}application/json\n\n{{"a": 1}}\n')
+    assert next(tokens) == (Name.Attribute, 'Content-Type')
+
+    # Finish another response before resuming the JSON response.
+    other = list(lexer.get_tokens('X-Other: a\n\nplain text\n'))
+    assert other[-1] == (Text, 'plain text\n')
+    assert (Name.Tag, '"a"') in tokens
 
 
 def nested_parts(depth):
