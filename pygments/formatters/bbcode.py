@@ -30,6 +30,19 @@ class BBCodeFormatter(Formatter):
     formatter can do with the ``monofont`` option) and no spaces (which you
     need for indentation) are removed.
 
+    .. warning::
+
+       The text of the source code is written as it is, and square brackets
+       are **not escaped**: BBCode has no standard way to do that, and every
+       board has its own rules.  Source code that contains BBCode, such as
+       ``[/code]`` or ``[url=...]``, can end a ``[code]`` block or add tags to
+       the post, and ``a[i]`` can be read as a tag.  If the code is not
+       trusted, sanitize the output for the board it is posted to.  A
+       :doc:`filter <filterdevelopment>` that is added to the lexer with
+       ``add_filter()`` can change the text of the tokens before the
+       formatter adds its tags; it has to deal with every ``[``, as a tag
+       such as ``[/code]`` can be split into several tokens.
+
     Additional options accepted:
 
     `style`

@@ -124,6 +124,8 @@ Version 2.22.0
     color name or a three-digit color in a border, the background, the
     highlight or the line numbers. The color is ignored, or in the case of the
     ANSI name converted to its RGB value (#3639, #3640, #3646, #3665)
+  * BBCode: Document that the text is not escaped (reported by stilwel and
+    winterbearid)
   * LaTeX: With ``texcomments``, escape LaTeX special characters in
     preprocessor directives, file names and shebang lines (#1209, #3731)
   * LaTeX: Use the monospaced font, ``\texttt``, for the ``mono`` style
