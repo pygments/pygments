@@ -1,0 +1,61 @@
+---input---
+first \
+  = value
+second \
+  \
+  :other
+third \
+  literal=value
+fourth= \
+  :literal
+fifth \
+  \=literal
+
+---tokens---
+'first'       Name.Attribute
+' '           Text.Whitespace
+'\\\n'        Literal.String.Escape
+
+'  '          Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'value'       Literal.String
+'\n'          Text.Whitespace
+
+'second'      Name.Attribute
+' '           Text.Whitespace
+'\\\n'        Literal.String.Escape
+
+'  '          Text.Whitespace
+'\\\n'        Literal.String.Escape
+
+'  '          Text.Whitespace
+':'           Operator
+'other'       Literal.String
+'\n'          Text.Whitespace
+
+'third'       Name.Attribute
+' '           Text.Whitespace
+'\\\n'        Literal.String.Escape
+
+'  '          Text.Whitespace
+'literal=value' Literal.String
+'\n'          Text.Whitespace
+
+'fourth'      Name.Attribute
+'='           Operator
+' '           Text.Whitespace
+'\\\n'        Literal.String.Escape
+
+'  '          Text.Whitespace
+':literal'    Literal.String
+'\n'          Text.Whitespace
+
+'fifth'       Name.Attribute
+' '           Text.Whitespace
+'\\\n'        Literal.String.Escape
+
+'  '          Text.Whitespace
+'\\='         Literal.String.Escape
+'literal'     Literal.String
+'\n'          Text.Whitespace
