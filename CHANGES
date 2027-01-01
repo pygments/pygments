@@ -1052,6 +1052,10 @@ Version 2.22.0
     character, such as ``0``, ``_``, ``<``, ``&`` or a capital letter (#3808)
   * Mako, Markdown, scdoc: Fix quadratic running time on many blank lines
     (#3808)
+  * Cheetah, Evoque, Genshi, Mako: Fix quadratic running time on many ``${``
+    without a ``}``; such an expression runs to the end of the line, in
+    Cheetah, Evoque and Genshi markup to the end of the text (reported
+    by stilwel)
 
 - **Other fixed bugs:**
 

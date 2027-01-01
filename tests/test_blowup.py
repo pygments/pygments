@@ -107,6 +107,9 @@ PAYLOADS = {
     'unterminated here-documents': lambda n: 'cat <<EOF\n' * (n // 10),
     'word after a here-document operator': lambda n: '<<' + 'a' * n,
     'block comments after a keyword': lambda n: 'type ' + '--[[ ]] ' * (n // 8),
+    'template expression openers': lambda n: '${' * (n // 2),
+    'template tag openers': lambda n: '{%' * (n // 2),
+    'opening parentheses': lambda n: '(' * n,
 }
 
 

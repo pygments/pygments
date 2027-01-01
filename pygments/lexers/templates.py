@@ -628,7 +628,8 @@ class MakoLexer(RegexLexer):
             (r'<%(?=([\w.:]+))', Comment.Preproc, 'ondeftags'),
             (r'(?s)(<%(?:!?))(.*?)(%>)',
              bygroups(Comment.Preproc, using(PythonLexer), Comment.Preproc)),
-            (r'(\$\{)(.*?)(\})',
+            # an expression that is not closed ends at the end of the line
+            (r'(\$\{)([^}\n]*)(\}|$)',
              bygroups(Comment.Preproc, using(PythonLexer), Comment.Preproc)),
             (r'''(?sx)
                 (.+?)                # anything, followed by:
@@ -775,7 +776,8 @@ class CheetahLexer(RegexLexer):
             # TODO support other Python syntax like $foo['bar']
             (r'(\$)([a-zA-Z_][\w.]*\w)',
              bygroups(Comment.Preproc, using(CheetahPythonLexer))),
-            (r'(?s)(\$\{!?)(.*?)(\})',
+            # an expression that is not closed ends at the end of the text
+            (r'(\$\{!?)([^}]*)(\}|\Z)',
              bygroups(Comment.Preproc, using(CheetahPythonLexer),
                       Comment.Preproc)),
             (r'''(?sx)
@@ -873,7 +875,8 @@ class GenshiTextLexer(RegexLexer):
             (r'(end\w*)([^\S\n]*)(.*)', bygroups(Keyword, Text, Comment), '#pop'),
         ],
         'variable': [
-            (r'(?<!\$)(\$\{)(.+?)(\})',
+            # an expression that is not closed ends at the end of the line
+            (r'(?<!\$)(\$\{)([^}\n]+)(\}|$)',
              bygroups(Comment.Preproc, using(PythonLexer), Comment.Preproc)),
             (r'(?<!\$)(\$)([a-zA-Z_][\w.]*)',
              Name.Variable),
@@ -937,7 +940,8 @@ class GenshiMarkupLexer(RegexLexer):
             include('variable')
         ],
         'variable': [
-            (r'(?<!\$)(\$\{)(.+?)(\})',
+            # an expression that is not closed ends at the end of the text
+            (r'(?<!\$)(\$\{)([^}]+)(\}|\Z)',
              bygroups(Comment.Preproc, using(PythonLexer), Comment.Preproc)),
             (r'(?<!\$)(\$)([a-zA-Z_][\w\.]*)',
              Name.Variable),
@@ -1473,6 +1477,13 @@ class EvoqueLexer(RegexLexer):
 
     flags = re.DOTALL
 
+    # The text of a directive or expression ends at `}`, or at `%}` when it
+    # was opened by `{%` (group 4 of the directives, group 2 of the
+    # expressions), and an unclosed one ends at the end of the text, so that
+    # each opener is scanned only once.
+    _body = r'((?(4)[^%]*(?:%(?!\})[^%]*)*|[^}]*))'
+    _end = r'((?(4)%\}|\})|\Z)'
+
     tokens = {
         'root': [
             (r'[^#$]+', Other),
@@ -1481,25 +1492,27 @@ class EvoqueLexer(RegexLexer):
             # svn keywords
             (r'\$\w+:[^$\n]*\$', Comment.Multiline),
             # directives: begin, end
-            (r'(\$)(begin|end)(\{(%)?)(.*?)((?(4)%)\})',
+            (rf'(\$)(begin|end)(\{{(%)?){_body}{_end}',
              bygroups(Punctuation, Name.Builtin, Punctuation, None,
                       String, Punctuation)),
             # directives: evoque, overlay
             # see doc for handling first name arg: /directives/evoque/
             # + minor inconsistency: the "name" in e.g. $overlay{name=site_base}
             # should be using(PythonLexer), not passed out as String
-            (r'(\$)(evoque|overlay)(\{(%)?)(\s*[#\w\-"\'.]+)?'
-             r'(.*?)((?(4)%)\})',
+            (rf'(\$)(evoque|overlay)(\{{(%)?)(\s*[#\w\-"\'.]+)?{_body}{_end}',
              bygroups(Punctuation, Name.Builtin, Punctuation, None,
                       String, using(PythonLexer), Punctuation)),
             # directives: if, for, prefer, test
-            (r'(\$)(\w+)(\{(%)?)(.*?)((?(4)%)\})',
+            (rf'(\$)(\w+)(\{{(%)?){_body}{_end}',
              bygroups(Punctuation, Name.Builtin, Punctuation, None,
                       using(PythonLexer), Punctuation)),
             # directive clauses (no {} expression)
             (r'(\$)(else|rof|fi)', bygroups(Punctuation, Name.Builtin)),
-            # expressions
-            (r'(\$\{(%)?)(.*?)((!)(.*?))?((?(2)%)\})',
+            # expressions: the text ends at the first `!`, which starts the
+            # clause that follows it
+            (r'(\$\{(%)?)((?(2)[^!%]*(?:%(?!\})[^!%]*)*|[^!}]*))'
+             r'((!)((?(2)[^%]*(?:%(?!\})[^%]*)*|[^}]*)))?'
+             r'((?(2)%\}|\})|\Z)',
              bygroups(Punctuation, None, using(PythonLexer),
                       Name.Builtin, None, None, Punctuation)),
             (r'#', Other),
