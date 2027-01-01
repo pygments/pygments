@@ -1,0 +1,31 @@
+---input---
+foo({a: 1, b: true});
+let x: number;
+
+---tokens---
+'foo'         Name.Other
+'('           Punctuation
+'{'           Punctuation
+'a'           Name.Other
+':'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'b'           Name.Other
+':'           Operator
+' '           Text.Whitespace
+'true'        Keyword.Constant
+'}'           Punctuation
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'x'           Name.Other
+':'           Operator
+' '           Text.Whitespace
+'number'      Keyword.Type
+';'           Punctuation
+'\n'          Text.Whitespace
