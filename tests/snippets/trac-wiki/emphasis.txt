@@ -1,0 +1,70 @@
+---input---
+'''''don't blink'''''
+''one'' '''two'''
+'''''open
+{{{'''''raw'''''}}}
+'''''one''''' and '''''two'''''
+'''''[https://example.org label]'''''
+'''''[[PageOutline]]'''''
+'''''__left__||right'''''
+
+---tokens---
+"'''''"       Comment
+"don't blink" Generic.EmphStrong
+"'''''"       Comment
+'\n'          Text
+
+"''"          Comment
+'one'         Text
+"''"          Comment
+' '           Text
+"'''"         Comment
+'two'         Text
+"'''"         Comment
+'\n'          Text
+
+"'''"         Comment
+"''"          Comment
+'open'        Text
+'\n'          Text
+
+'{{{'         Name.Builtin
+"'''''raw'''''" Comment.Preproc
+'}}}'         Name.Builtin
+'\n'          Text
+
+"'''''"       Comment
+'one'         Generic.EmphStrong
+"'''''"       Comment
+' and '       Text
+"'''''"       Comment
+'two'         Generic.EmphStrong
+"'''''"       Comment
+'\n'          Text
+
+"'''"         Comment
+"''"          Comment
+'[https://example.org' Keyword
+' label'      Literal.String
+']'           Keyword
+"'''"         Comment
+"''"          Comment
+'\n'          Text
+
+"'''"         Comment
+"''"          Comment
+'[[PageOutline]]' Keyword
+"'''"         Comment
+"''"          Comment
+'\n'          Text
+
+"'''"         Comment
+"''"          Comment
+'__'          Comment
+'left'        Text
+'__'          Comment
+'||'          Comment
+'right'       Text
+"'''"         Comment
+"''"          Comment
+'\n'          Text
