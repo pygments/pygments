@@ -1,0 +1,55 @@
+---input---
+[ 1 2 3 ] |> map (x: x * 2) |> toString
+
+toString <| 1 + 2
+
+a || b
+
+---tokens---
+'['           Punctuation
+' '           Text
+'1'           Literal.Number.Integer
+' '           Text
+'2'           Literal.Number.Integer
+' '           Text
+'3'           Literal.Number.Integer
+' '           Text
+']'           Punctuation
+' '           Text
+'|>'          Operator
+' '           Text
+'map'         Name.Builtin
+' '           Text
+'('           Punctuation
+'x'           Text
+':'           Punctuation
+' '           Text
+'x'           Text
+' '           Text
+'*'           Operator
+' '           Text
+'2'           Literal.Number.Integer
+')'           Punctuation
+' '           Text
+'|>'          Operator
+' '           Text
+'toString'    Name.Builtin
+'\n\n'        Text
+
+'toString'    Name.Builtin
+' '           Text
+'<|'          Operator
+' '           Text
+'1'           Literal.Number.Integer
+' '           Text
+'+'           Operator
+' '           Text
+'2'           Literal.Number.Integer
+'\n\n'        Text
+
+'a'           Text
+' '           Text
+'||'          Operator
+' '           Text
+'b'           Text
+'\n'          Text
