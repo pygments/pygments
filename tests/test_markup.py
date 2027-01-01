@@ -53,6 +53,17 @@ def test_tiddlywiki_code_block_offsets():
     assert_token_offsets(TiddlyWiki5Lexer(), TIDDLYWIKI_CODE)
 
 
+@pytest.mark.parametrize('text, handlecodeblocks', [
+    ('```unknown_language\nx = 1\n```\n', True),
+    (TIDDLYWIKI_CODE, False),
+    ('<style>\np { color: red; }\n</style>\n', False),
+])
+def test_tiddlywiki_preserves_block_delimiters(text, handlecodeblocks):
+    lexer = TiddlyWiki5Lexer(handlecodeblocks=handlecodeblocks)
+    tokens = lexer.get_tokens_unprocessed(text)
+    assert ''.join(value for _, _, value in tokens) == text
+
+
 @pytest.mark.parametrize('environment', [
     'math', 'displaymath', 'equation', 'equation*', 'align', 'align*',
 ])

@@ -847,11 +847,10 @@ class TiddlyWiki5Lexer(RegexLexer):
         # no lexer for this language. handle it like it was a code block
         if lexer is None:
             yield match.start(4), String, code
-            return
-
-        yield from _shift_indices(
-            do_insertions([], lexer.get_tokens_unprocessed(code)),
-            match.start(4))
+        else:
+            yield from _shift_indices(
+                do_insertions([], lexer.get_tokens_unprocessed(code)),
+                match.start(4))
 
         yield match.start(5), String, match.group(5)
 
@@ -876,11 +875,10 @@ class TiddlyWiki5Lexer(RegexLexer):
         # no lexer for this language. handle it like it was a code block
         if lexer is None:
             yield match.start(3), String, code
-            return
-
-        yield from _shift_indices(
-            do_insertions([], lexer.get_tokens_unprocessed(code)),
-            match.start(3))
+        else:
+            yield from _shift_indices(
+                do_insertions([], lexer.get_tokens_unprocessed(code)),
+                match.start(3))
 
         yield match.start(4), String, match.group(4)
 
