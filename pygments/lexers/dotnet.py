@@ -495,6 +495,9 @@ class VbNetLexer(RegexLexer):
     uni_name = '[_' + uni.combine('Ll', 'Lt', 'Lm', 'Nl') + ']' + \
                '[' + uni.combine('Ll', 'Lt', 'Lm', 'Nl', 'Nd', 'Pc',
                                  'Cf', 'Mn', 'Mc') + ']*'
+    # Visual Basic lexical grammar, EscapedIdentifier: '[' IdentifierName ']'.
+    escaped_name = rf'\[{uni_name}\]'
+    identifier = rf'(?:{uni_name}|{escaped_name})'
 
     digits = r'\d(?:_*\d)*'
 
@@ -542,7 +545,7 @@ class VbNetLexer(RegexLexer):
             (r'(?<!\.)(Dim|Const)\b', Keyword, 'dim'),
             # A name follows on the same line; ``Exit Sub`` and an anonymous
             # ``Function(x)`` have none.
-            (r'(?<!\.)(Function|Sub|Property)([ \t]+)(?=[^\W\d])',
+            (r'(?<!\.)(Function|Sub|Property)([ \t]+)(?=[^\W\d]|\[)',
              bygroups(Keyword, Whitespace), 'funcname'),
             (r'(?<!\.)(Function|Sub|Property)\b', Keyword),
             (r'(?<!\.)(Class|Structure|Enum)(\s+)',
@@ -557,6 +560,7 @@ class VbNetLexer(RegexLexer):
             (r'&H_*[0-9a-f](?:_*[0-9a-f])*([SILDFR]|US|UI|UL)?', Number.Integer),
             (r'&O_*[0-7](?:_*[0-7])*([SILDFR]|US|UI|UL)?', Number.Integer),
             (r'&B_*[01](?:_*[01])*([SILDFR]|US|UI|UL)?', Number.Integer),
+            (escaped_name, Name),
             (r'&=|[*]=|/=|\\=|\^=|\+=|-=|<<=|>>=|<<|>>|:=|'
              r'<=|>=|<>|[-&*/\\^+=<>\[\]]',
              Operator),
@@ -594,18 +598,18 @@ class VbNetLexer(RegexLexer):
             include('root'),
         ],
         'dim': [
-            (uni_name, Name.Variable, '#pop'),
+            (identifier, Name.Variable, '#pop'),
             default('#pop'),  # any other syntax
         ],
         'funcname': [
-            (uni_name, Name.Function, '#pop'),
+            (identifier, Name.Function, '#pop'),
             default('#pop'),
         ],
         'classname': [
-            (uni_name, Name.Class, '#pop'),
+            (identifier, Name.Class, '#pop'),
         ],
         'namespace': [
-            (uni_name, Name.Namespace),
+            (identifier, Name.Namespace),
             (r'\.', Name.Namespace),
             default('#pop'),
         ],
