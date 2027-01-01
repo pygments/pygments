@@ -1,0 +1,60 @@
+---input---
+let a = 1.max(2);
+let b = 2.0.max(1.0);
+let c = t.0.1;
+let d = 1.;
+
+---tokens---
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'.'           Punctuation
+'max'         Name
+'('           Punctuation
+'2'           Literal.Number.Integer
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'2.0'         Literal.Number.Float
+'.'           Punctuation
+'max'         Name
+'('           Punctuation
+'1.0'         Literal.Number.Float
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'c'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'t'           Name
+'.'           Punctuation
+'0'           Literal.Number.Integer
+'.'           Punctuation
+'1'           Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'d'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1.'          Literal.Number.Float
+';'           Punctuation
+'\n'          Text.Whitespace
