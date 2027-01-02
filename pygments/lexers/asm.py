@@ -45,12 +45,21 @@ class GasLexer(RegexLexer):
         'root': [
             include('whitespace'),
             (identifier + ':', Name.Label),
+            # local labels, which can be defined more than once
+            # https://sourceware.org/binutils/docs/as/Symbol-Names.html
+            # (bounded, since the rule is tried again from each digit of a long number)
+            (r'\d{1,20}:', Name.Label),
             (r'\.' + identifier, Name.Attribute, 'directive-args'),
             (r'lock|rep(n?z)?|data\d+', Name.Attribute),
             (identifier, Name.Builtin, 'instruction-args'),
             (r'[\r\n]+', Text)
         ],
+        'local-label': [
+            # the next (forward) or the last (backward) local label
+            (r'\d{1,20}[fb]\b', Name.Label),
+        ],
         'directive-args': [
+            include('local-label'),
             (identifier, Name.Constant),
             (string, String),
             ('@' + identifier, Name.Attribute),
@@ -76,6 +85,7 @@ class GasLexer(RegexLexer):
 
             # Address constants
             (identifier, Name.Constant),
+            include('local-label'),
             (number, Number.Integer),
             # Registers
             (register, Name.Variable),
