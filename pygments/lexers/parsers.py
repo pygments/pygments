@@ -435,8 +435,10 @@ class AntlrLexer(RegexLexer):
             include('whitespace'),
             include('comments'),
             (r'\{', Punctuation),
-            (r'(' + _TOKEN_REF + r')(\s*)(=)?(\s*)(' + _STRING_LITERAL
-             + r')?(\s*)(;)',
+            # Whitespace follows only a token, an '=' or a string, so that each
+            # blank belongs to one group and a missing ';' is found at once.
+            (r'(' + _TOKEN_REF + r')(\s*)(?:(=)(\s*))?(?:(' + _STRING_LITERAL
+             + r')(\s*))?(;)',
              bygroups(Name.Label, Whitespace, Punctuation, Whitespace,
                       String, Whitespace, Punctuation)),
             (r'\}', Punctuation, '#pop'),

@@ -390,6 +390,8 @@ Version 2.22.0
     (#3699)
   * F#: Recognize Unicode escapes in character literals, such as ``'\u0041'``
     (#3745)
+  * Factor: Recognize a slot specification with nested braces, or with a
+    closing brace without a space before it, such as ``{ x { 1 2 } }``
   * Fish: Recognize the braces of a brace expansion, such as ``{a,b}``, as
     operators (#3798)
   * Fortran: Lex a backslash in a string as an ordinary character, as GNU
@@ -1058,6 +1060,12 @@ Version 2.22.0
     without a ``}``; such an expression runs to the end of the line, in
     Cheetah, Evoque and Genshi markup to the end of the text (reported
     by stilwel)
+  * ANTLR: Fix cubic running time on a token declaration without ``;`` that
+    is followed by many spaces (reported by AgamSandhu-cysec)
+  * Factor: Fix cubic running time on a slot specification without ``}`` that
+    is followed by many spaces, and quadratic running time on many of them;
+    such a slot specification runs to the end of the text (reported by
+    AgamSandhu-cysec)
 
 - **Other fixed bugs:**
 

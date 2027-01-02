@@ -346,10 +346,18 @@ class FactorLexer(RegexLexer):
         'slots': [
             (r'\s+', Whitespace),
             (r'(;)(\s+)', bygroups(Keyword, Whitespace), '#pop'),
-            (r'(\{)(\s+)(\S+)(\s+)([^}]+)(\s+)(\})(\s+)',
-             bygroups(Text, Whitespace, Name.Variable, Whitespace,
-                 Text, Whitespace, Text, Whitespace)),
+            # A slot specification is lexed in a state that ends at its closing
+            # brace, so that the text is read only once; one that is not
+            # closed runs to the end of the text.
+            (r'(\{)(\s+)([^\s}]+)(\s+)',
+             bygroups(Text, Whitespace, Name.Variable, Whitespace), 'slot'),
             (r'\S+', Name.Variable),
+        ],
+        'slot': [
+            (r'\s+', Whitespace),
+            (r'\{', Text, '#push'),
+            (r'\}', Text, '#pop'),
+            (r'[^\s{}]+', Text),
         ],
         'vocabs': [
             (r'\s+', Whitespace),
