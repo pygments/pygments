@@ -741,6 +741,8 @@ class FSharpLexer(RegexLexer):
 
     # See http://msdn.microsoft.com/en-us/library/dd233181.aspx and/or
     # http://fsharp.org/about/files/spec.pdf for reference.  Good luck.
+    # Interpolated strings are described at
+    # https://learn.microsoft.com/dotnet/fsharp/language-reference/interpolated-strings
 
     tokens = {
         'escape-sequence': [
@@ -773,6 +775,15 @@ class FSharpLexer(RegexLexer):
              bygroups(Keyword, Whitespace, Name, Punctuation, Name.Function)),
             (r'\b({})\b'.format('|'.join(keywords)), Keyword),
             (r'``([^`\n\r\t]|`[^`\n\r\t])+``', Name),
+            # before the operators, which include `$` and `@`
+            (r'(\$)(""")', bygroups(String.Affix, String), 'interpolated-tqs'),
+            (r'(\$\$)(""")', bygroups(String.Affix, String),
+             'interpolated-tqs2'),
+            # more than two `$` are rare: the holes are not lexed
+            (r'(?<!\$)(\${3,})(""")', bygroups(String.Affix, String), 'tqs'),
+            (r'(\$@|@\$)(")', bygroups(String.Affix, String),
+             'interpolated-lstring'),
+            (r'(\$)(")', bygroups(String.Affix, String), 'interpolated-string'),
             (r'({})'.format('|'.join(keyopts)), Operator),
             (rf'({infix_syms}|{prefix_syms})?{operators}', Operator),
             (r'\b({})\b'.format('|'.join(word_operators)), Operator.Word),
@@ -838,6 +849,57 @@ class FSharpLexer(RegexLexer):
             (r'\n', String),
             (r'"""B?', String, '#pop'),
             (r'"', String),
+        ],
+        'interpolated-string': [
+            (r'[^\\"{}]+', String),
+            include('escape-sequence'),
+            (r'\\', String),
+            (r'"', String, '#pop'),
+            include('holes'),
+        ],
+        'interpolated-lstring': [
+            (r'[^"{}]+', String),
+            (r'""', String),
+            (r'"', String, '#pop'),
+            include('holes'),
+        ],
+        'interpolated-tqs': [
+            (r'[^"{}]+', String),
+            (r'"""', String, '#pop'),
+            (r'"', String),
+            include('holes'),
+        ],
+        # in $$"""...""", two braces start a hole and one is just text
+        'interpolated-tqs2': [
+            (r'[^"{}]+', String),
+            (r'"""', String, '#pop'),
+            (r'(\{?)(\{\{)(?!\{)', bygroups(String, String.Interpol), 'hole2'),
+            (r'["{}]', String),
+        ],
+        'holes': [
+            (r'\{\{|\}\}', String.Escape),
+            (r'\{', String.Interpol, 'hole'),
+            (r'\}', String),
+        ],
+        'hole': [
+            (r'\}', String.Interpol, '#pop'),
+            include('hole-content'),
+        ],
+        'hole2': [
+            (r'\}\}', String.Interpol, '#pop'),
+            include('hole-content'),
+        ],
+        'hole-content': [
+            # format specifier, but not `::`, `:>`, `:?` or `:=`
+            (r':(?![:>?=])(?:``[^`\n]*``|[^\s:`"{}]*)(?=\})', String.Interpol),
+            (r'\{', Operator, 'hole-braces'),
+            include('root'),
+        ],
+        # braces of a record or sequence expression inside a hole
+        'hole-braces': [
+            (r'\{', Operator, '#push'),
+            (r'\}', Operator, '#pop'),
+            include('root'),
         ],
     }
 

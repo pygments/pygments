@@ -1,0 +1,86 @@
+---input---
+let a = $"Hi, {name}!\n{{x}} %d{age + 1} {System.Math.PI,10:N4}"
+let b = $@"c:\{dir}\""{f}""" + @$"{t:``yyyy-MM-dd``}"
+let c = "{x}"
+
+---tokens---
+'let'         Keyword
+' '           Text.Whitespace
+'a'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$'           Literal.String.Affix
+'"'           Literal.String
+'Hi, '        Literal.String
+'{'           Literal.String.Interpol
+'name'        Name
+'}'           Literal.String.Interpol
+'!'           Literal.String
+'\\n'         Literal.String.Escape
+'{{'          Literal.String.Escape
+'x'           Literal.String
+'}}'          Literal.String.Escape
+' %d'         Literal.String
+'{'           Literal.String.Interpol
+'age'         Name
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'}'           Literal.String.Interpol
+' '           Literal.String
+'{'           Literal.String.Interpol
+'System'      Name.Namespace
+'.'           Punctuation
+'Math'        Name.Namespace
+'.'           Punctuation
+'PI'          Name
+','           Operator
+'10'          Literal.Number.Integer
+':N4'         Literal.String.Interpol
+'}'           Literal.String.Interpol
+'"'           Literal.String
+'\n'          Text.Whitespace
+
+'let'         Keyword
+' '           Text.Whitespace
+'b'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$@'          Literal.String.Affix
+'"'           Literal.String
+'c:\\'        Literal.String
+'{'           Literal.String.Interpol
+'dir'         Name
+'}'           Literal.String.Interpol
+'\\'          Literal.String
+'""'          Literal.String
+'{'           Literal.String.Interpol
+'f'           Name
+'}'           Literal.String.Interpol
+'""'          Literal.String
+'"'           Literal.String
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'@$'          Literal.String.Affix
+'"'           Literal.String
+'{'           Literal.String.Interpol
+'t'           Name
+':``yyyy-MM-dd``' Literal.String.Interpol
+'}'           Literal.String.Interpol
+'"'           Literal.String
+'\n'          Text.Whitespace
+
+'let'         Keyword
+' '           Text.Whitespace
+'c'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"'           Literal.String
+'{x}'         Literal.String
+'"'           Literal.String
+'\n'          Text.Whitespace
