@@ -266,7 +266,7 @@ def _iter_lexerclasses(plugins=True):
         yield from find_plugin_lexers()
 
 
-def guess_lexer_for_filename(_fn, _text, **options):
+def guess_lexer_for_filename(filename, text, **options):
     """
     Guess a lexer instance from a filename and its text.
 
@@ -280,16 +280,16 @@ def guess_lexer_for_filename(_fn, _text, **options):
     filename. Text analysis ranks matching lexers; it does not validate the
     text or require a positive analysis score.
     """
-    fn = basename(_fn)
+    fn = basename(filename)
     primary = {}
     matching_lexers = set()
     for lexer in _iter_lexerclasses():
-        for filename in lexer.filenames:
-            if _fn_matches(fn, filename):
+        for pattern in lexer.filenames:
+            if _fn_matches(fn, pattern):
                 matching_lexers.add(lexer)
                 primary[lexer] = True
-        for filename in lexer.alias_filenames:
-            if _fn_matches(fn, filename):
+        for pattern in lexer.alias_filenames:
+            if _fn_matches(fn, pattern):
                 matching_lexers.add(lexer)
                 primary[lexer] = False
     if not matching_lexers:
@@ -298,7 +298,7 @@ def guess_lexer_for_filename(_fn, _text, **options):
         return matching_lexers.pop()(**options)
     result = []
     for lexer in matching_lexers:
-        rv = lexer.analyse_text(_text)
+        rv = lexer.analyse_text(text)
         if rv == 1.0:
             return lexer(**options)
         result.append((rv, lexer))
