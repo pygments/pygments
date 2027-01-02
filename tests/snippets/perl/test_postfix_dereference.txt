@@ -1,0 +1,107 @@
+---input---
+my @a = $r->@*;
+my %h = $r->%*;
+my $n = $r->$#*; # last index
+$s = $r->$*;
+my @s = $r->@[1, 2];
+my %k = $r->%{'a'};
+
+---tokens---
+'my'          Keyword
+' '           Text.Whitespace
+'@'           Name.Variable
+'a'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$'           Name.Variable
+'r'           Name.Variable
+'-'           Operator
+'>'           Operator
+'@*'          Name.Variable
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'my'          Keyword
+' '           Text.Whitespace
+'%'           Name.Variable
+'h'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$'           Name.Variable
+'r'           Name.Variable
+'-'           Operator
+'>'           Operator
+'%*'          Name.Variable
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'my'          Keyword
+' '           Text.Whitespace
+'$'           Name.Variable
+'n'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$'           Name.Variable
+'r'           Name.Variable
+'-'           Operator
+'>'           Operator
+'$#*'         Name.Variable
+';'           Punctuation
+' '           Text.Whitespace
+'# last index' Comment.Single
+'\n'          Text.Whitespace
+
+'$'           Name.Variable
+'s'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$'           Name.Variable
+'r'           Name.Variable
+'-'           Operator
+'>'           Operator
+'$*'          Name.Variable
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'my'          Keyword
+' '           Text.Whitespace
+'@'           Name.Variable
+'s'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$'           Name.Variable
+'r'           Name.Variable
+'-'           Operator
+'>'           Operator
+'@'           Name.Variable
+'['           Punctuation
+'1'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+']'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'my'          Keyword
+' '           Text.Whitespace
+'%'           Name.Variable
+'k'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$'           Name.Variable
+'r'           Name.Variable
+'-'           Operator
+'>'           Operator
+'%'           Name.Variable
+'{'           Punctuation
+"'a'"         Literal.String
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
