@@ -238,7 +238,7 @@ class TurtleLexer(RegexLexer):
                 PN_CHARS_GRP + ':]|' + PLX + '))?')
 
     patterns = {
-        'PNAME_NS': r'((?:[a-zA-Z][\w-]*)?:)',  # Simplified character range
+        'PNAME_NS': '((?:' + PN_PREFIX + ')?:)',
         'IRIREF': r'(<[^<>"{}|^`\\\x00-\x20]*>)'
     }
 
