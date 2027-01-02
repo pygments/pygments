@@ -581,6 +581,7 @@ class GroovyLexer(RegexLexer):
         'root': [
             # Groovy allows a file to start with a shebang
             (r'#!(.*?)$', Comment.Preproc, 'base'),
+            (r'\}', Operator, 'after-operand'),
             default('base'),
         ],
         # A slash starts a slashy string only where an expression can
@@ -655,7 +656,9 @@ class GroovyLexer(RegexLexer):
             (r'(import)(\s+)', bygroups(Keyword.Namespace, Whitespace), 'import'),
             (r'""".*?"""', String.Double, ('#pop', 'after-operand')),
             (r"'''.*?'''", String.Single, ('#pop', 'after-operand')),
-            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String.Double, ('#pop', 'after-operand')),
+            # Keep a plain quoted string as one token.
+            (r'(?<!\\)"(?:[^"\\$]|\\.)*"', String.Double, ('#pop', 'after-operand')),
+            (r'(?<!\\)"', String.Double, ('#pop', 'after-operand', 'gstring')),
             (r"(?<!\\)'(\\\\|\\[^\\]|[^'\\])*'", String.Single, ('#pop', 'after-operand')),
             (r"'\\.'|'[^\\]'|'\\u[0-9a-fA-F]{4}'", String.Char,
              ('#pop', 'after-operand')),
@@ -666,8 +669,11 @@ class GroovyLexer(RegexLexer):
             (r'[a-zA-Z_]\w*:', Name.Label, ('#pop', 'base')),
             (r'[a-zA-Z_$]\w*', Name, ('#pop', 'after-operand')),
             (r'\+\+|--', Operator, ('#pop', 'after-operand')),
-            (r'[)\]}]', Operator, ('#pop', 'after-operand')),
-            (r'[;{]', Operator, ('#pop', 'statement')),
+            (r'[)\]]', Operator, ('#pop', 'after-operand')),
+            (r';', Operator, ('#pop', 'statement')),
+            # Leave the closing brace to the enclosing block or interpolation.
+            (r'\{', Operator, ('#pop', 'after-operand', 'block', 'statement')),
+            (r'(?=\})', bygroups(), '#pop'),
             (r'[~^*!%&[(<>|+=:,./?-]', Operator, ('#pop', 'base')),
             (r'0[xX][\da-fA-F](?:_*[\da-fA-F])*[gGlLiI]?', Number.Hex,
              ('#pop', 'after-operand')),
@@ -679,6 +685,23 @@ class GroovyLexer(RegexLexer):
             (r'0(?:_*[0-7])+[gGlLiI]?', Number.Oct, ('#pop', 'after-operand')),
             (r'\d(?:_*\d)*[gGlLiI]?', Number.Integer, ('#pop', 'after-operand')),
             (r'\n', Whitespace)
+        ],
+        'block': [
+            (r'\}', Operator, '#pop'),
+        ],
+        'interpolation': [
+            (r'\}', String.Interpol, '#pop'),
+        ],
+        'gstring': [
+            (r'"', String.Double, '#pop'),
+            (r'\\.', String.Double),
+            (r'\$\{', String.Interpol, ('interpolation', 'base')),
+            (r'(\$)([a-zA-Z_]\w*)', bygroups(String.Interpol, Name), 'gstring-path'),
+            (r'[^"\\$\n]+|\$', String.Double),
+        ],
+        'gstring-path': [
+            (r'(\.)([a-zA-Z_]\w*)', bygroups(Operator, Name.Attribute)),
+            default('#pop'),
         ],
         'class': [
             (r'[a-zA-Z_]\w*', Name.Class, '#pop')

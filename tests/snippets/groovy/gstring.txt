@@ -1,0 +1,88 @@
+---input---
+"Hi, ${name}! Next year: ${age + 1}"
+"$user.name and $other"
+"\$name"
+'$name'
+"${name ?: "guest"}"
+"${items.collect { it / 2 }}" / 2
+"${"inner $name"}"
+
+---tokens---
+'"'           Literal.String.Double
+'Hi, '        Literal.String.Double
+'${'          Literal.String.Interpol
+'name'        Name
+'}'           Literal.String.Interpol
+'! Next year: ' Literal.String.Double
+'${'          Literal.String.Interpol
+'age'         Name
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'}'           Literal.String.Interpol
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'"'           Literal.String.Double
+'$'           Literal.String.Interpol
+'user'        Name
+'.'           Operator
+'name'        Name.Attribute
+' and '       Literal.String.Double
+'$'           Literal.String.Interpol
+'other'       Name
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'"\\$name"'   Literal.String.Double
+'\n'          Text.Whitespace
+
+"'$name'"     Literal.String.Single
+'\n'          Text.Whitespace
+
+'"'           Literal.String.Double
+'${'          Literal.String.Interpol
+'name'        Name
+' '           Text.Whitespace
+'?'           Operator
+':'           Operator
+' '           Text.Whitespace
+'"guest"'     Literal.String.Double
+'}'           Literal.String.Interpol
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'"'           Literal.String.Double
+'${'          Literal.String.Interpol
+'items'       Name
+'.'           Operator
+'collect'     Name.Attribute
+' '           Text.Whitespace
+'{'           Operator
+' '           Text.Whitespace
+'it'          Name
+' '           Text.Whitespace
+'/'           Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+' '           Text.Whitespace
+'}'           Operator
+'}'           Literal.String.Interpol
+'"'           Literal.String.Double
+' '           Text.Whitespace
+'/'           Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'"'           Literal.String.Double
+'${'          Literal.String.Interpol
+'"'           Literal.String.Double
+'inner '      Literal.String.Double
+'$'           Literal.String.Interpol
+'name'        Name
+'"'           Literal.String.Double
+'}'           Literal.String.Interpol
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
