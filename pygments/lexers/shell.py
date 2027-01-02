@@ -93,7 +93,7 @@ class BashLexer(RegexLexer):
             (r'&&|\|\|', Operator),
         ],
         'data': [
-            (r'(?s)\$?"(\\.|[^"\\$])*"', String.Double),
+            (r'(?s)\$?"(\\.|[^"\\$`])*"', String.Double),
             (r'"', String.Double, 'string'),
             (r"(?s)\$'(\\.|[^'\\])*'", String.Single),
             (r"(?s)'.*?'", String.Single),
@@ -107,7 +107,8 @@ class BashLexer(RegexLexer):
         ],
         'string': [
             (r'"', String.Double, '#pop'),
-            (r'(?s)(\\.|[^"\\$])+', String.Double),
+            (r'(?s)(\\.|[^"\\$`])+', String.Double),
+            (r'`', String.Backtick, 'backticks'),
             include('interp'),
         ],
         'curly': [

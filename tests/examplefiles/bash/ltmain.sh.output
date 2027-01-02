@@ -283,9 +283,17 @@
 'test'        Name.Builtin
 ' '           Text.Whitespace
 '"'           Literal.String.Double
-'X`('         Literal.String.Double
+'X'           Literal.String.Double
+'`'           Literal.String.Backtick
+'('           Operator
 '$echo'       Name.Variable
-" '\\t') 2>/dev/null`" Literal.String.Double
+' '           Text.Whitespace
+"'\\t'"       Literal.String.Single
+')'           Operator
+' '           Text.Whitespace
+'2'           Literal.Number
+'>/dev/null'  Text
+'`'           Literal.String.Backtick
 '"'           Literal.String.Double
 ' '           Text.Whitespace
 '='           Operator
@@ -1440,22 +1448,25 @@
 '|'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String.Double
-' `'          Literal.String.Double
-'$echo'       Name.Variable
 ' '           Literal.String.Double
+'`'           Literal.String.Backtick
+'$echo'       Name.Variable
+' '           Text.Whitespace
 '$CC'         Name.Variable
-'` '          Literal.String.Double
+'`'           Literal.String.Backtick
+' '           Literal.String.Double
 '"'           Literal.String.Double
 '*'           Text
 ' '           Text.Whitespace
 '|'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String.Double
-'`'           Literal.String.Double
+'`'           Literal.String.Backtick
 '$echo'       Name.Variable
-' '           Literal.String.Double
+' '           Text.Whitespace
 '$CC'         Name.Variable
-'` '          Literal.String.Double
+'`'           Literal.String.Backtick
+' '           Literal.String.Double
 '"'           Literal.String.Double
 '*'           Text
 ' '           Text.Whitespace
@@ -1478,22 +1489,25 @@
 '|'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String.Double
-' `'          Literal.String.Double
+' '           Literal.String.Double
+'`'           Literal.String.Backtick
 '$echo'       Name.Variable
-' '           Literal.String.Double
+' '           Text.Whitespace
 '$CC_quoted'  Name.Variable
-'` '          Literal.String.Double
+'`'           Literal.String.Backtick
+' '           Literal.String.Double
 '"'           Literal.String.Double
 '*'           Text
 ' '           Text.Whitespace
 '|'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String.Double
-'`'           Literal.String.Double
+'`'           Literal.String.Backtick
 '$echo'       Name.Variable
-' '           Literal.String.Double
+' '           Text.Whitespace
 '$CC_quoted'  Name.Variable
-'` '          Literal.String.Double
+'`'           Literal.String.Backtick
+' '           Literal.String.Double
 '"'           Literal.String.Double
 '*'           Text
 ')'           Operator
@@ -1550,21 +1564,25 @@
 'eval'        Name.Builtin
 ' '           Text.Whitespace
 '"'           Literal.String.Double
-'`'           Literal.String.Double
+'`'           Literal.String.Backtick
 '${'          Literal.String.Interpol
 'SED'         Name.Variable
 '}'           Literal.String.Interpol
-" -n -e '/^# ### BEGIN LIBTOOL TAG CONFIG: '" Literal.String.Double
+' '           Text.Whitespace
+'-n'          Text
+' '           Text.Whitespace
+'-e'          Text
+' '           Text.Whitespace
+"'/^# ### BEGIN LIBTOOL TAG CONFIG: '" Literal.String.Single
 '$z'          Name.Variable
-"'"           Literal.String.Double
-'$'           Text
-"/,/^# ### END LIBTOOL TAG CONFIG: '" Literal.String.Double
+"'$/,/^# ### END LIBTOOL TAG CONFIG: '" Literal.String.Single
 '$z'          Name.Variable
-"'"           Literal.String.Double
-'$'           Text
-"/p' < "      Literal.String.Double
+"'$/p'"       Literal.String.Single
+' '           Text.Whitespace
+'<'           Text
+' '           Text.Whitespace
 '$progpath'   Name.Variable
-'`'           Literal.String.Double
+'`'           Literal.String.Backtick
 '"'           Literal.String.Double
 '\n\t    '    Text.Whitespace
 'CC_quoted'   Name.Variable
@@ -1801,22 +1819,25 @@
 '|'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String.Double
-'`'           Literal.String.Double
+'`'           Literal.String.Backtick
 '$echo'       Name.Variable
-' '           Literal.String.Double
+' '           Text.Whitespace
 '$trimedcc'   Name.Variable
-'` '          Literal.String.Double
+'`'           Literal.String.Backtick
+' '           Literal.String.Double
 '"'           Literal.String.Double
 '*'           Text
 ' '           Text.Whitespace
 '|'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String.Double
-' `'          Literal.String.Double
-'$echo'       Name.Variable
 ' '           Literal.String.Double
+'`'           Literal.String.Backtick
+'$echo'       Name.Variable
+' '           Text.Whitespace
 '$trimedcc'   Name.Variable
-'` '          Literal.String.Double
+'`'           Literal.String.Backtick
+' '           Literal.String.Double
 '"'           Literal.String.Double
 '*'           Text
 '|'           Punctuation
@@ -1841,22 +1862,25 @@
 '|'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String.Double
-'`'           Literal.String.Double
+'`'           Literal.String.Backtick
 '$echo'       Name.Variable
-' '           Literal.String.Double
+' '           Text.Whitespace
 '$extendcc'   Name.Variable
-'` '          Literal.String.Double
+'`'           Literal.String.Backtick
+' '           Literal.String.Double
 '"'           Literal.String.Double
 '*'           Text
 ' '           Text.Whitespace
 '|'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String.Double
-' `'          Literal.String.Double
-'$echo'       Name.Variable
 ' '           Literal.String.Double
+'`'           Literal.String.Backtick
+'$echo'       Name.Variable
+' '           Text.Whitespace
 '$extendcc'   Name.Variable
-'` '          Literal.String.Double
+'`'           Literal.String.Backtick
+' '           Literal.String.Double
 '"'           Literal.String.Double
 '*'           Text
 '|'           Punctuation
@@ -1881,22 +1905,25 @@
 '|'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String.Double
-'`'           Literal.String.Double
+'`'           Literal.String.Backtick
 '$echo'       Name.Variable
-' '           Literal.String.Double
+' '           Text.Whitespace
 '$mungedcc'   Name.Variable
-'` '          Literal.String.Double
+'`'           Literal.String.Backtick
+' '           Literal.String.Double
 '"'           Literal.String.Double
 '*'           Text
 ' '           Text.Whitespace
 '|'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String.Double
-' `'          Literal.String.Double
-'$echo'       Name.Variable
 ' '           Literal.String.Double
+'`'           Literal.String.Backtick
+'$echo'       Name.Variable
+' '           Text.Whitespace
 '$mungedcc'   Name.Variable
-'` '          Literal.String.Double
+'`'           Literal.String.Backtick
+' '           Literal.String.Double
 '"'           Literal.String.Double
 '*'           Text
 '|'           Punctuation
@@ -1921,22 +1948,25 @@
 '|'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String.Double
-' `'          Literal.String.Double
-'$echo'       Name.Variable
 ' '           Literal.String.Double
+'`'           Literal.String.Backtick
+'$echo'       Name.Variable
+' '           Text.Whitespace
 '$CC'         Name.Variable
-'` '          Literal.String.Double
+'`'           Literal.String.Backtick
+' '           Literal.String.Double
 '"'           Literal.String.Double
 '*'           Text
 ' '           Text.Whitespace
 '|'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String.Double
-'`'           Literal.String.Double
+'`'           Literal.String.Backtick
 '$echo'       Name.Variable
-' '           Literal.String.Double
+' '           Text.Whitespace
 '$CC'         Name.Variable
-'` '          Literal.String.Double
+'`'           Literal.String.Backtick
+' '           Literal.String.Double
 '"'           Literal.String.Double
 '*'           Text
 ' '           Text.Whitespace
@@ -1959,22 +1989,25 @@
 '|'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String.Double
-' `'          Literal.String.Double
+' '           Literal.String.Double
+'`'           Literal.String.Backtick
 '$echo'       Name.Variable
-' '           Literal.String.Double
+' '           Text.Whitespace
 '$CC_quoted'  Name.Variable
-'` '          Literal.String.Double
+'`'           Literal.String.Backtick
+' '           Literal.String.Double
 '"'           Literal.String.Double
 '*'           Text
 ' '           Text.Whitespace
 '|'           Punctuation
 ' '           Text.Whitespace
 '"'           Literal.String.Double
-'`'           Literal.String.Double
+'`'           Literal.String.Backtick
 '$echo'       Name.Variable
-' '           Literal.String.Double
+' '           Text.Whitespace
 '$CC_quoted'  Name.Variable
-'` '          Literal.String.Double
+'`'           Literal.String.Backtick
+' '           Literal.String.Double
 '"'           Literal.String.Double
 '*'           Text
 ')'           Operator
@@ -2691,7 +2724,11 @@
 '\n\t      '  Text.Whitespace
 'func_extract_an_archive' Text
 ' '           Text.Whitespace
-'"`pwd`"'     Literal.String.Double
+'"'           Literal.String.Double
+'`'           Literal.String.Backtick
+'pwd'         Name.Builtin
+'`'           Literal.String.Backtick
+'"'           Literal.String.Double
 ' '           Text.Whitespace
 '"'           Literal.String.Double
 '${'          Literal.String.Interpol
@@ -3179,21 +3216,25 @@
 'eval'        Name.Builtin
 ' '           Text.Whitespace
 '"'           Literal.String.Double
-'`'           Literal.String.Double
+'`'           Literal.String.Backtick
 '${'          Literal.String.Interpol
 'SED'         Name.Variable
 '}'           Literal.String.Interpol
-" -n -e '/^# ### BEGIN LIBTOOL TAG CONFIG: '" Literal.String.Double
+' '           Text.Whitespace
+'-n'          Text
+' '           Text.Whitespace
+'-e'          Text
+' '           Text.Whitespace
+"'/^# ### BEGIN LIBTOOL TAG CONFIG: '" Literal.String.Single
 '$tagname'    Name.Variable
-"'"           Literal.String.Double
-'$'           Text
-"/,/^# ### END LIBTOOL TAG CONFIG: '" Literal.String.Double
+"'$/,/^# ### END LIBTOOL TAG CONFIG: '" Literal.String.Single
 '$tagname'    Name.Variable
-"'"           Literal.String.Double
-'$'           Text
-"/p' < "      Literal.String.Double
+"'$/p'"       Literal.String.Single
+' '           Text.Whitespace
+'<'           Text
+' '           Text.Whitespace
 '$progpath'   Name.Variable
-'`'           Literal.String.Double
+'`'           Literal.String.Backtick
 '"'           Literal.String.Double
 '\n\t'        Text.Whitespace
 'else'        Keyword
@@ -5595,9 +5636,17 @@
 '"'           Literal.String.Double
 '\\\n*** ERROR, ' Literal.String.Double
 '$lockfile'   Name.Variable
-' exists and contains:\n`cat ' Literal.String.Double
+' exists and contains:\n' Literal.String.Double
+
+'`'           Literal.String.Backtick
+'cat'         Text
+' '           Text.Whitespace
 '$lockfile'   Name.Variable
-" 2>/dev/null`\n\nThis indicates that another process is trying to use the same\ntemporary object file, and libtool could not work around it because\nyour compiler does not support \\`-c' and \\`-o' together.  If you\nrepeat this compilation, it may succeed, by chance, but you had better\navoid parallel builds (make -j) in this platform, or get a better\ncompiler." Literal.String.Double
+' '           Text.Whitespace
+'2'           Literal.Number
+'>/dev/null'  Text
+'`'           Literal.String.Backtick
+"\n\nThis indicates that another process is trying to use the same\ntemporary object file, and libtool could not work around it because\nyour compiler does not support \\`-c' and \\`-o' together.  If you\nrepeat this compilation, it may succeed, by chance, but you had better\navoid parallel builds (make -j) in this platform, or get a better\ncompiler." Literal.String.Double
 '"'           Literal.String.Double
 '\n\n\t'      Text.Whitespace
 '$run'        Name.Variable
@@ -6011,9 +6060,15 @@
 'test'        Name.Builtin
 ' '           Text.Whitespace
 '"'           Literal.String.Double
-'X`cat '      Literal.String.Double
+'X'           Literal.String.Double
+'`'           Literal.String.Backtick
+'cat'         Text
+' '           Text.Whitespace
 '$lockfile'   Name.Variable
-' 2>/dev/null`' Literal.String.Double
+' '           Text.Whitespace
+'2'           Literal.Number
+'>/dev/null'  Text
+'`'           Literal.String.Backtick
 '"'           Literal.String.Double
 ' '           Text.Whitespace
 '!'           Text
@@ -6032,9 +6087,17 @@
 '"'           Literal.String.Double
 '\\\n*** ERROR, ' Literal.String.Double
 '$lockfile'   Name.Variable
-' contains:\n`cat ' Literal.String.Double
+' contains:\n' Literal.String.Double
+
+'`'           Literal.String.Backtick
+'cat'         Text
+' '           Text.Whitespace
 '$lockfile'   Name.Variable
-' 2>/dev/null`\n\nbut it should contain:\n' Literal.String.Double
+' '           Text.Whitespace
+'2'           Literal.Number
+'>/dev/null'  Text
+'`'           Literal.String.Backtick
+'\n\nbut it should contain:\n' Literal.String.Double
 
 '$srcfile'    Name.Variable
 "\n\nThis indicates that another process is trying to use the same\ntemporary object file, and libtool could not work around it because\nyour compiler does not support \\`-c' and \\`-o' together.  If you\nrepeat this compilation, it may succeed, by chance, but you had better\navoid parallel builds (make -j) in this platform, or get a better\ncompiler." Literal.String.Double
@@ -6375,9 +6438,15 @@
 'test'        Name.Builtin
 ' '           Text.Whitespace
 '"'           Literal.String.Double
-'X`cat '      Literal.String.Double
+'X'           Literal.String.Double
+'`'           Literal.String.Backtick
+'cat'         Text
+' '           Text.Whitespace
 '$lockfile'   Name.Variable
-' 2>/dev/null`' Literal.String.Double
+' '           Text.Whitespace
+'2'           Literal.Number
+'>/dev/null'  Text
+'`'           Literal.String.Backtick
 '"'           Literal.String.Double
 ' '           Text.Whitespace
 '!'           Text
@@ -6396,9 +6465,17 @@
 '"'           Literal.String.Double
 '\\\n*** ERROR, ' Literal.String.Double
 '$lockfile'   Name.Variable
-' contains:\n`cat ' Literal.String.Double
+' contains:\n' Literal.String.Double
+
+'`'           Literal.String.Backtick
+'cat'         Text
+' '           Text.Whitespace
 '$lockfile'   Name.Variable
-' 2>/dev/null`\n\nbut it should contain:\n' Literal.String.Double
+' '           Text.Whitespace
+'2'           Literal.Number
+'>/dev/null'  Text
+'`'           Literal.String.Backtick
+'\n\nbut it should contain:\n' Literal.String.Double
 
 '$srcfile'    Name.Variable
 "\n\nThis indicates that another process is trying to use the same\ntemporary object file, and libtool could not work around it because\nyour compiler does not support \\`-c' and \\`-o' together.  If you\nrepeat this compilation, it may succeed, by chance, but you had better\navoid parallel builds (make -j) in this platform, or get a better\ncompiler." Literal.String.Double
@@ -16312,17 +16389,21 @@
 'newlib'      Name.Variable
 '='           Operator
 '"'           Literal.String.Double
-'libimp-`'    Literal.String.Double
+'libimp-'     Literal.String.Double
+'`'           Literal.String.Backtick
 '$echo'       Name.Variable
-' '           Literal.String.Double
+' '           Text.Whitespace
 '$soname'     Name.Variable
-' | '         Literal.String.Double
+' '           Text.Whitespace
+'|'           Punctuation
+' '           Text.Whitespace
 '${'          Literal.String.Interpol
 'SED'         Name.Variable
 '}'           Literal.String.Interpol
-" 's/^lib//;s/\\.dll" Literal.String.Double
-'$'           Text
-"//'`.a"      Literal.String.Double
+' '           Text.Whitespace
+"'s/^lib//;s/\\.dll$//'" Literal.String.Single
+'`'           Literal.String.Backtick
+'.a'          Literal.String.Double
 '"'           Literal.String.Double
 '\n\n\t    '  Text.Whitespace
 '# If the library has no export list, then create one now\n' Comment.Single
