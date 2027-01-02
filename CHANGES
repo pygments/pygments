@@ -241,6 +241,8 @@ Version 2.22.0
   * Bash: Support the arithmetic command ``(( ... ))``, also in
     ``for ((;;))`` (#1068, #3733)
   * Bash: Recognize ``coproc`` as a keyword (#3790)
+  * Bash: Recognize decimal numbers such as ``1.5`` (#1094)
+  * Bash: Recognize the file name ``bash.bashrc`` (#804)
   * Bash: Highlight the redirections and pipelines after the delimiter of a
     here-document, such as ``cat <<EOF >out.txt`` (#326, #3423)
   * Bash, Fish, Pan, Perl, PHP, Tcsh: Make heredoc rules consistent, and a
@@ -302,6 +304,8 @@ Version 2.22.0
     (#1993, #3375)
   * C#: Recognize the ``required`` modifier of a member, such as
     ``public required string Name`` (#3804)
+  * C#: Recognize an index initializer such as ``["key"] = value`` at the start
+    of a line (#845)
   * Clojure: Recognize all number literals, such as ``0x1F``, ``42N``, ``1.5M``,
     ``1e-3``, ``2r1010``, ``017`` and ``+5`` (#3758)
   * CMake: Do not end a quoted argument at an escaped quote, such as
@@ -820,6 +824,7 @@ Version 2.22.0
   * SPARQL: Recognize the property path operators ``?`` and ``|`` (#1903, #3340)
   * SQL: Recognize the MIME type ``application/sql`` (#3603)
   * SQL: Recognize floats such as ``1.5``, ``.5`` and ``1e-3`` (#3775)
+  * SQL: Recognize curly braces as punctuation (#1818)
   * SQLite console: Yield the offsets of the tokens of a command from the
     start of the text (#3649)
   * Stan: Highlight the names of user-defined functions, and lex a number
@@ -1093,6 +1098,8 @@ Version 2.22.0
   * pygmentize: Report an invalid option of a filter, as in
     ``-F keywordcase:case=bad``, as an error with the message of the filter
     (#3576)
+  * pygmentize: Print no message at exit when the output pipe is closed, for
+    example by quitting a pager (#1420)
   * RTF formatter: Fix a ``KeyError`` for token types that the style does not
     know, such as ``Token.Pitch`` in the LilyPond lexer (#3662, #3663)
   * RTF formatter: Close the highlighted last line of a text without a final

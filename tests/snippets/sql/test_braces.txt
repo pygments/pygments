@@ -1,0 +1,48 @@
+---input---
+INSERT INTO "foo"."bar" (
+   "id", "hardware_specs"
+) VALUES (
+   'myID', {"memory_per_node"='7Gi', "memory_per_node_bytes"=7516192768}
+);
+
+---tokens---
+'INSERT'      Keyword
+' '           Text.Whitespace
+'INTO'        Keyword
+' '           Text.Whitespace
+'"foo"'       Literal.String.Symbol
+'.'           Punctuation
+'"bar"'       Literal.String.Symbol
+' '           Text.Whitespace
+'('           Punctuation
+'\n   '       Text.Whitespace
+'"id"'        Literal.String.Symbol
+','           Punctuation
+' '           Text.Whitespace
+'"hardware_specs"' Literal.String.Symbol
+'\n'          Text.Whitespace
+
+')'           Punctuation
+' '           Text.Whitespace
+'VALUES'      Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'\n   '       Text.Whitespace
+"'myID'"      Literal.String.Single
+','           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'"memory_per_node"' Literal.String.Symbol
+'='           Operator
+"'7Gi'"       Literal.String.Single
+','           Punctuation
+' '           Text.Whitespace
+'"memory_per_node_bytes"' Literal.String.Symbol
+'='           Operator
+'7516192768'  Literal.Number.Integer
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace

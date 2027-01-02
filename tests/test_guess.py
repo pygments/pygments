@@ -75,6 +75,9 @@ def get_input(lexer, filename):
     ('demo.xbm', 'c'),                    # character class in the suffix
     ('Kconfig.board', 'kconfig'),         # wildcard spanning a dot
     ('py', None),                         # '*.py' needs a literal dot
+    ('/etc/bash.bashrc', 'bash'),         # Debian's system-wide bashrc
+    ('.bash_profile', 'bash'),
+    ('.bash_logout', 'bash'),
 ])
 def test_find_lexer_by_filename_pattern(filename, alias):
     expected = find_lexer_class_by_name(alias) if alias else None

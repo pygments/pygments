@@ -37,7 +37,8 @@ class BashLexer(RegexLexer):
     aliases = ['bash', 'sh', 'ksh', 'zsh', 'shell', 'openrc']
     filenames = ['*.sh', '*.ksh', '*.bash', '*.ebuild', '*.eclass',
                  '*.exheres-0', '*.exlib', '*.zsh',
-                 '.bashrc', 'bashrc', '.bash_*', 'bash_*', 'zshrc', '.zshrc',
+                 '.bashrc', 'bashrc', 'bash.bashrc', '.bash_*', 'bash_*',
+                 'zshrc', '.zshrc',
                  '.kshrc', 'kshrc',
                  'PKGBUILD']
     mimetypes = ['application/x-sh', 'application/x-shellscript', 'text/x-shellscript']
@@ -101,6 +102,7 @@ class BashLexer(RegexLexer):
             (r'&', Punctuation),
             (r'\|', Punctuation),
             (r'\s+', Whitespace),
+            (r'\d+\.\d+\b(?!\.)', Number.Float),
             (r'\d+\b', Number),
             (r'[^=\s\[\]{}()$"\'`\\<&|;]+', Text),
             (r'<', Text),

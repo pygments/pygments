@@ -516,6 +516,27 @@ def test_exception():
         cmdline.highlight = highlight
 
 
+@pytest.mark.parametrize('lines', [1, 50000])
+def test_closed_stdout_is_silent(tmp_path, lines):
+    # a closed pipe (a pager that was quit) must not print an error, neither
+    # for a long output nor for a short one, which is written only when
+    # Python flushes stdout
+    import subprocess
+    src = tmp_path / 'source.py'
+    src.write_text('x = 1\n' * lines)
+    root = path.dirname(path.dirname(path.abspath(cmdline.__file__)))
+    proc = subprocess.Popen(
+        [sys.executable, '-m', 'pygments', '-lpython', '-fterminal', str(src)],
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, cwd=root)
+    if lines > 1:
+        proc.stdout.readline()
+    proc.stdout.close()
+    err = proc.stderr.read()
+    proc.stderr.close()
+    assert proc.wait() == 0
+    assert err == b''
+
+
 def test_parse_opts():
     assert cmdline._parse_options(['  ', 'keyonly,key = value ']) == \
         {'keyonly': True, 'key': 'value'}

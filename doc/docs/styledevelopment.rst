@@ -97,3 +97,33 @@ Also, using named colors is not allowed since the supported color names
 vary for different formatters.
 
 Furthermore, not all lexers might support every style.
+
+
+Style attributes
+================
+
+Besides ``styles``, a style class can set these attributes (colors are
+given as ``#rrggbb`` strings); formatters that support them, such as the HTML
+formatter, use them for the parts of the output that are not tokens:
+
+``background_color``
+    overall background color
+``highlight_color``
+    background color of highlighted lines (``hl_lines``)
+``line_number_color``
+    font color of line numbers
+``line_number_background_color``
+    background color of line numbers
+``line_number_special_color``
+    font color of the "special" line numbers (see the ``linenospecial``
+    option of the HTML formatter)
+``line_number_special_background_color``
+    background color of the "special" line numbers
+
+For example::
+
+    class YourStyle(Style):
+        background_color = '#202020'
+        line_number_color = '#aaaaaa'
+        line_number_background_color = 'transparent'
+        styles = {...}
