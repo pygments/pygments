@@ -1,0 +1,129 @@
+Operators and brackets in expressions, and control flow blocks, are not errors.
+
+---input---
+<p>{{ price * (100 - discount) / 100 }} {{ items[0]?.name ?? 'none' }}</p>
+<p>{{ count !== 0 && !hidden || $index >= 10 }} {{ day | date: 'short' }}</p>
+@if (user.age > 18) {
+  <b>{{ { a: [1, 2] } | json }}</b>
+} @else {
+  <a (click)="open()" [title]="name">2 * 3 (six) #1</a>
+}
+
+---tokens---
+'<p>'         Other
+'{{'          Comment.Preproc
+' '           Text
+'price'       Name.Variable
+' '           Text
+'*'           Operator
+' '           Text
+'('           Punctuation
+'100'         Literal.Number
+' '           Text
+'-'           Operator
+' '           Text
+'discount'    Name.Variable
+')'           Punctuation
+' '           Text
+'/'           Operator
+' '           Text
+'100'         Literal.Number
+' '           Text
+'}}'          Comment.Preproc
+' '           Other
+'{{'          Comment.Preproc
+' '           Text
+'items'       Name.Variable
+'['           Punctuation
+'0'           Literal.Number
+']'           Punctuation
+'?'           Operator
+'.name'       Name.Variable
+' '           Text
+'??'          Operator
+' '           Text
+"'none'"      Literal.String.Single
+' '           Text
+'}}'          Comment.Preproc
+'</p>\n<p>'   Other
+'{{'          Comment.Preproc
+' '           Text
+'count'       Name.Variable
+' '           Text
+'!=='         Operator
+' '           Text
+'0'           Literal.Number
+' '           Text
+'&&'          Operator
+' '           Text
+'!'           Operator
+'hidden'      Name.Variable
+' '           Text
+'||'          Operator
+' '           Text
+'$index'      Name.Variable
+' '           Text
+'>='          Operator
+' '           Text
+'10'          Literal.Number
+' '           Text
+'}}'          Comment.Preproc
+' '           Other
+'{{'          Comment.Preproc
+' '           Text
+'day'         Name.Variable
+' | '         Text
+'date'        Name.Variable
+':'           Operator
+' '           Text
+"'short'"     Literal.String.Single
+' '           Text
+'}}'          Comment.Preproc
+'</p>\n@if '  Other
+'('           Other
+'user.age > 18) ' Other
+'{'           Other
+'\n  <b>'     Other
+'{{'          Comment.Preproc
+' '           Text
+'{'           Punctuation
+' '           Text
+'a'           Name.Variable
+':'           Operator
+' '           Text
+'['           Punctuation
+'1'           Literal.Number
+','           Punctuation
+' '           Text
+'2'           Literal.Number
+']'           Punctuation
+' '           Text
+'}'           Punctuation
+' | '         Text
+'json'        Name.Variable
+' '           Text
+'}}'          Comment.Preproc
+'</b>\n} @else ' Other
+'{'           Other
+'\n  <a '     Other
+'('           Punctuation
+'click'       Name.Attribute
+')'           Punctuation
+'='           Operator
+'"open()"'    Literal.String
+' '           Other
+'['           Punctuation
+'title'       Name.Attribute
+']'           Punctuation
+'='           Operator
+'"name"'      Literal.String
+'>2 '         Other
+'*'           Other
+' 3 '         Other
+'('           Punctuation
+'six'         Name.Attribute
+')'           Punctuation
+' '           Text
+'#'           Punctuation
+'1'           Name.Attribute
+'</a>\n}\n'   Other
