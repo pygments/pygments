@@ -6,7 +6,7 @@
 'new'         Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'size_t'      Keyword.Type
@@ -24,7 +24,7 @@
 'new'         Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'size_t'      Keyword.Type
@@ -34,7 +34,7 @@
 ' '           Text.Whitespace
 'const'       Keyword
 ' '           Text.Whitespace
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'nothrow_t'   Name
@@ -55,7 +55,7 @@
 'new'         Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'size_t'      Keyword.Type
@@ -65,7 +65,7 @@
 ' '           Text.Whitespace
 'const'       Keyword
 ' '           Text.Whitespace
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'nothrow_t'   Name
@@ -85,7 +85,7 @@
 'new'         Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'size_t'      Keyword.Type
@@ -95,7 +95,7 @@
 ' '           Text.Whitespace
 'const'       Keyword
 ' '           Text.Whitespace
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'nothrow_t'   Name
@@ -114,7 +114,7 @@
 'new'         Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'size_t'      Keyword.Type
@@ -132,7 +132,7 @@
 'new'         Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'size_t'      Keyword.Type
@@ -152,7 +152,7 @@
 'new'         Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'size_t'      Keyword.Type

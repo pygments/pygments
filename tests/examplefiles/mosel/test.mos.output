@@ -181,7 +181,7 @@
 '\n'          Text
 
 '        '    Text.Whitespace
-'maximize'    Name.Function
+'maximize'    Name.Builtin
 '('           Punctuation
 'sum'         Keyword.Builtin
 '('           Punctuation
@@ -235,7 +235,7 @@
 '\n'          Text
 
 '            ' Text.Whitespace
-'writeln'     Name.Function
+'writeln'     Name.Builtin
 '('           Punctuation
 '"'           Literal.String.Double
 'Vars('       Literal.String.Double

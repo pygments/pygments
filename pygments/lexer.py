@@ -8,6 +8,7 @@
     :license: BSD, see LICENSE for details.
 """
 
+import copyreg
 import re
 import sys
 import threading
@@ -17,20 +18,18 @@ from pygments.filter import apply_filters, Filter
 from pygments.filters import get_filter_by_name
 from pygments.token import Error, Text, Other, Whitespace, _TokenType
 from pygments.util import get_bool_opt, get_int_opt, get_list_opt, \
-    make_analysator, Future, guess_decode
+    make_analysator, Future, decode_text
 from pygments.regexopt import regex_opt
+from pygments._firstchar import TokenDefs, state_dispatch
 
 __all__ = ['Lexer', 'RegexLexer', 'ExtendedRegexLexer', 'DelegatingLexer',
            'LexerContext', 'include', 'inherit', 'bygroups', 'using', 'this',
-           'default', 'words', 'line_re']
+           'default', 'words', 'line_re', 'all_lines_re']
 
 line_re = re.compile('.*?\n')
-
-_encoding_map = [(b'\xef\xbb\xbf', 'utf-8'),
-                 (b'\xff\xfe\0\0', 'utf-32'),
-                 (b'\0\0\xfe\xff', 'utf-32be'),
-                 (b'\xff\xfe', 'utf-16'),
-                 (b'\xfe\xff', 'utf-16be')]
+# The lines of a text, including a last line that does not end with a newline,
+# which `line_re` does not match.
+all_lines_re = re.compile(r'.*\n|.+\Z')
 
 _default_analyse = staticmethod(lambda x: 0.0)
 
@@ -131,7 +130,8 @@ class Lexer(metaclass=LexerMeta):
     #: requested MIME type.
     mimetypes = []
 
-    #: Priority, should multiple lexers match and no content is provided
+    #: Priority, should multiple lexers match and no content is provided, or
+    #: the content is rated the same by all of them
     priority = 0
 
     #: URL of the language specification/definition. Used in the Pygments
@@ -210,29 +210,7 @@ class Lexer(metaclass=LexerMeta):
         """Apply preprocessing such as decoding the input, removing BOM and normalizing newlines."""
 
         if not isinstance(text, str):
-            if self.encoding == 'guess':
-                text, _ = guess_decode(text)
-            elif self.encoding == 'chardet':
-                try:
-                    import chardet
-                except ImportError as e:
-                    raise ImportError('To enable chardet encoding guessing, '
-                                      'please install the chardet library '
-                                      'from http://chardet.feedparser.org/') from e
-                # check for BOM first
-                decoded = None
-                for bom, encoding in _encoding_map:
-                    if text.startswith(bom):
-                        decoded = text[len(bom):].decode(encoding, 'replace')
-                        break
-                # no BOM found, so use chardet
-                if decoded is None:
-                    enc = chardet.detect(text[:1024])  # Guess using first 1KB
-                    decoded = text.decode(enc.get('encoding') or 'utf-8',
-                                          'replace')
-                text = decoded
-            else:
-                text = text.decode(self.encoding)
+            text = decode_text(text, self.encoding)
 
         # A byte order mark is part of the encoding, not of the source code,
         # so it is dropped for all input types and encodings.
@@ -328,7 +306,7 @@ class DelegatingLexer(Lexer):
 #
 
 
-class include(str):  # pylint: disable=invalid-name
+class include(str):
     """
     Indicates that a state should include rules from another state.
     """
@@ -342,10 +320,10 @@ class _inherit:
     def __repr__(self):
         return 'inherit'
 
-inherit = _inherit()  # pylint: disable=invalid-name
+inherit = _inherit()
 
 
-class combined(tuple):  # pylint: disable=invalid-name
+class combined(tuple):
     """
     Indicates a state combined from multiple states.
     """
@@ -605,7 +583,11 @@ class RegexLexerMeta(LexerMeta):
     def process_tokendef(cls, name, tokendefs=None):
         """Preprocess a dictionary of token definitions."""
         with _tokendefs_lock:
-            processed = {}
+            # The pre-built first characters of a built-in lexer also work for the
+            # patterns that a lexer outside of Pygments inherits from it.
+            module = next((c.__module__ for c in cls.__mro__
+                           if c.__module__.startswith('pygments.lexers.')), None)
+            processed = TokenDefs(module=module)
             tokendefs = tokendefs or cls.tokens[name]
             for state in list(tokendefs):
                 cls._process_state(tokendefs, processed, state)
@@ -674,20 +656,24 @@ class RegexLexerMeta(LexerMeta):
 
         return tokens
 
-    def __call__(cls, *args, **kwds):
-        """Instantiate cls after preprocessing its token definitions."""
-        if '_tokens' not in cls.__dict__:
+    def _prepare_tokens(cls):
+        """Lazily preprocess the token definitions of this class."""
+        variants = getattr(cls, 'token_variants', None)
+        # a lexer with variants has no table of its own, but the variants
+        # that were processed so far are kept in ``_all_tokens``
+        done = '_all_tokens' if variants else '_tokens'
+        if done not in cls.__dict__:
             with _tokendefs_lock:
-                if '_tokens' not in cls.__dict__:
+                if done not in cls.__dict__:
                     cls._all_tokens = {}
                     cls._tmpname = 0
-                    if hasattr(cls, 'token_variants') and cls.token_variants:
-                        # don't process yet
-                        pass
-                    else:
+                    if not variants:
                         cls._tokens = cls.process_tokendef(
                             '', cls.get_tokendefs())
 
+    def __call__(cls, *args, **kwds):
+        """Instantiate cls after preprocessing its token definitions."""
+        cls._prepare_tokens()
         return type.__call__(cls, *args, **kwds)
 
 
@@ -726,6 +712,44 @@ class RegexLexer(Lexer, metaclass=RegexLexerMeta):
     #: current one.
     tokens = {}
 
+    def _use_variant(self, name):
+        """
+        Use the token definitions of the variant *name*, for a lexer with
+        ``token_variants``.  Meant to be called from ``__init__``.
+        """
+        self._variant = name
+        self._tokens = type(self).get_variant_tokens(name)
+
+    def __getstate__(self):
+        state = self.__dict__.copy()
+        if '_variant' in state:
+            # the table of a variant has callbacks that cannot be pickled,
+            # and ``__setstate__`` gets it again from the name of the variant
+            del state['_tokens']
+        # Before Python 3.11, there is no ``object.__getstate__`` that gives
+        # the slots too.  When 3.11 is the minimum, use ``super().__getstate__()``
+        # (a dict, or a tuple of the dict and the slots) instead of the slots
+        # here, and remove ``_tokens`` from its dict.
+        slots = {name: getattr(self, name)
+                 for name in copyreg._slotnames(type(self))
+                 if hasattr(self, name)}
+        return (state, slots) if slots else state
+
+    def __setstate__(self, state):
+        # Unpickling bypasses the metaclass's __call__, so a fresh process
+        # needs to prepare the class without repeating instance initialization.
+        type(self)._prepare_tokens()
+        if isinstance(state, tuple):
+            state, slots = state
+        else:
+            slots = {}
+        if state is not None:
+            self.__dict__.update(state)
+        for name, value in slots.items():
+            setattr(self, name, value)
+        if '_variant' in self.__dict__:
+            self._tokens = type(self).get_variant_tokens(self._variant)
+
     def get_tokens_unprocessed(self, text, stack=('root',)):
         """
         Split ``text`` into (tokentype, text) pairs.
@@ -734,10 +758,16 @@ class RegexLexer(Lexer, metaclass=RegexLexerMeta):
         """
         pos = 0
         tokendefs = self._tokens
+        dispatch = state_dispatch(tokendefs)
         statestack = list(stack)
-        statetokens = tokendefs[statestack[-1]]
+        buckets, statetokens = dispatch[statestack[-1]]
+        tlen = len(text)
         while 1:
-            for rexmatch, action, new_state in statetokens:
+            if buckets is not None and pos < tlen:
+                rules = buckets.get(text[pos], statetokens)
+            else:
+                rules = statetokens
+            for rexmatch, action, new_state in rules:
                 m = rexmatch(text, pos)
                 if m:
                     if action is not None:
@@ -769,7 +799,7 @@ class RegexLexer(Lexer, metaclass=RegexLexerMeta):
                             statestack.append(statestack[-1])
                         else:
                             assert False, f"wrong state def: {new_state!r}"
-                        statetokens = tokendefs[statestack[-1]]
+                        buckets, statetokens = dispatch[statestack[-1]]
                     break
             else:
                 # We are here only if all state tokens have been considered
@@ -778,7 +808,7 @@ class RegexLexer(Lexer, metaclass=RegexLexerMeta):
                     if text[pos] == '\n':
                         # at EOL, reset state to "root"
                         statestack = ['root']
-                        statetokens = tokendefs['root']
+                        buckets, statetokens = dispatch['root']
                         yield pos, Whitespace, '\n'
                         pos += 1
                         continue
@@ -814,15 +844,20 @@ class ExtendedRegexLexer(RegexLexer):
         If ``context`` is given, use this lexer context instead.
         """
         tokendefs = self._tokens
+        dispatch = state_dispatch(tokendefs)
         if not context:
             ctx = LexerContext(text, 0)
-            statetokens = tokendefs['root']
+            buckets, statetokens = dispatch['root']
         else:
             ctx = context
-            statetokens = tokendefs[ctx.stack[-1]]
+            buckets, statetokens = dispatch[ctx.stack[-1]]
             text = ctx.text
         while 1:
-            for rexmatch, action, new_state in statetokens:
+            if buckets is not None and ctx.pos < ctx.end:
+                rules = buckets.get(text[ctx.pos], statetokens)
+            else:
+                rules = statetokens
+            for rexmatch, action, new_state in rules:
                 m = rexmatch(text, ctx.pos, ctx.end)
                 if m:
                     if action is not None:
@@ -833,7 +868,7 @@ class ExtendedRegexLexer(RegexLexer):
                             yield from action(self, m, ctx)
                             if not new_state:
                                 # altered the state stack?
-                                statetokens = tokendefs[ctx.stack[-1]]
+                                buckets, statetokens = dispatch[ctx.stack[-1]]
                     # CAUTION: callback must set ctx.pos!
                     if new_state is not None:
                         # state transition
@@ -856,7 +891,7 @@ class ExtendedRegexLexer(RegexLexer):
                             ctx.stack.append(ctx.stack[-1])
                         else:
                             assert False, f"wrong state def: {new_state!r}"
-                        statetokens = tokendefs[ctx.stack[-1]]
+                        buckets, statetokens = dispatch[ctx.stack[-1]]
                     break
             else:
                 try:
@@ -865,7 +900,7 @@ class ExtendedRegexLexer(RegexLexer):
                     if text[ctx.pos] == '\n':
                         # at EOL, reset state to "root"
                         ctx.stack = ['root']
-                        statetokens = tokendefs['root']
+                        buckets, statetokens = dispatch['root']
                         yield ctx.pos, Text, '\n'
                         ctx.pos += 1
                         continue

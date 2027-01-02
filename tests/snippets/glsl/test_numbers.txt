@@ -1,0 +1,84 @@
+---input---
+float a = 1.0 + .5 + 2. + 1.5f + 1e3 + 1.5e-3F;
+double b = 2.0lf + 1e-3LF;
+uint c = 10u + 0xFFu + 017u + 0U;
+vec2 d = e.xy;
+
+---tokens---
+'float'       Keyword.Type
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1.0'         Literal.Number.Float
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'.5'          Literal.Number.Float
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'2.'          Literal.Number.Float
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1.5f'        Literal.Number.Float
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1e3'         Literal.Number.Float
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1.5e-3F'     Literal.Number.Float
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'double'      Keyword.Type
+' '           Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'2.0lf'       Literal.Number.Float
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1e-3LF'      Literal.Number.Float
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'uint'        Keyword.Type
+' '           Text.Whitespace
+'c'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'10u'         Literal.Number.Integer
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'0xFFu'       Literal.Number.Hex
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'017u'        Literal.Number.Oct
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'0U'          Literal.Number.Oct
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'vec2'        Keyword.Type
+' '           Text.Whitespace
+'d'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'e'           Name
+'.'           Punctuation
+'xy'          Name
+';'           Punctuation
+'\n'          Text.Whitespace

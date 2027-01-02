@@ -13,7 +13,7 @@
 
 'Test Setup'  Keyword.Namespace
 '       '     Punctuation
-'Keyword'     Name.Function
+'Keyword'     Name.Function.Call
 '    '        Punctuation
 'argument'    Literal.String
 '   '         Punctuation
@@ -64,15 +64,15 @@
 '\n'          Punctuation
 
 '    '        Punctuation
-'Initialize System' Name.Function
+'Initialize System' Name.Function.Call
 '\n'          Punctuation
 
 '    '        Punctuation
-'Do Something' Name.Function
+'Do Something' Name.Function.Call
 '\n'          Punctuation
 
 '    '        Punctuation
-'Result Should Be' Name.Function
+'Result Should Be' Name.Function.Call
 '    '        Punctuation
 '42'          Literal.String
 '\n'          Punctuation
@@ -82,7 +82,7 @@
 'Teardown'    Keyword.Namespace
 ']'           Punctuation
 '    '        Punctuation
-'Cleanup System' Name.Function
+'Cleanup System' Name.Function.Call
 '\n'          Punctuation
 
 '\n'          Punctuation
@@ -95,7 +95,7 @@
 'Template'    Keyword.Namespace
 ']'           Punctuation
 '    '        Punctuation
-'Keyword'     Name.Function
+'Keyword'     Name.Function.Call
 '\n'          Punctuation
 
 '    '        Punctuation
@@ -125,17 +125,17 @@
 
 '    '        Punctuation
 'Given '      Generic.Emph
-'system is initialized' Name.Function
+'system is initialized' Name.Function.Call
 '\n'          Punctuation
 
 '    '        Punctuation
 'When '       Generic.Emph
-'something is done' Name.Function
+'something is done' Name.Function.Call
 '\n'          Punctuation
 
 '    '        Punctuation
 'Then '       Generic.Emph
-'result should be "42"' Name.Function
+'result should be "42"' Name.Function.Call
 '\n'          Punctuation
 
 '\n'          Punctuation
@@ -157,7 +157,7 @@
 
 '|  '         Punctuation
 '| '          Punctuation
-'Log'         Name.Function
+'Log'         Name.Function.Call
 ' | '         Punctuation
 'As this example demonstrates.' Literal.String
 ' |'          Punctuation
@@ -187,11 +187,11 @@
 '}'           Punctuation
 ' ='          Punctuation
 '    '        Punctuation
-'Get Value'   Name.Function
+'Get Value'   Name.Function.Call
 '\n'          Punctuation
 
 '    '        Punctuation
-'Should be Equal' Name.Function
+'Should be Equal' Name.Function.Call
 '    '        Punctuation
 '${'          Punctuation
 'actual'      Name.Variable
@@ -213,7 +213,7 @@
 '\n'          Punctuation
 
 '    '        Punctuation
-'Result Should Be' Name.Function
+'Result Should Be' Name.Function.Call
 '    '        Punctuation
 '${'          Punctuation
 'expected'    Name.Variable

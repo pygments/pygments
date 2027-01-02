@@ -24,14 +24,14 @@ void lexer_must_be_in_a_proper_state_to_emit_this_as_a_Function_token(char a, in
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<plain_include.h>' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"with_spaces_before_new_line.h"' Comment.PreprocFile
 '     '       Text.Whitespace
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
@@ -39,7 +39,7 @@ void lexer_must_be_in_a_proper_state_to_emit_this_as_a_Function_token(char a, in
 '<file1.h>'   Comment.PreprocFile
 '  '          Text.Whitespace
 'compiler-ignored text' Comment.Single
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
@@ -47,7 +47,7 @@ void lexer_must_be_in_a_proper_state_to_emit_this_as_a_Function_token(char a, in
 '<file2.h>'   Comment.PreprocFile
 '  '          Text.Whitespace
 '// single-line comment' Comment.Single
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
@@ -55,7 +55,7 @@ void lexer_must_be_in_a_proper_state_to_emit_this_as_a_Function_token(char a, in
 '<file2.h>'   Comment.PreprocFile
 '   '         Text.Whitespace
 '/* multi-line comment on single line */' Comment.Multiline
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
@@ -63,7 +63,7 @@ void lexer_must_be_in_a_proper_state_to_emit_this_as_a_Function_token(char a, in
 '<file3.h>'   Comment.PreprocFile
 '   '         Text.Whitespace
 '/* multi-line comment on\n                        multiple lines */' Comment.Multiline
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
@@ -71,7 +71,7 @@ void lexer_must_be_in_a_proper_state_to_emit_this_as_a_Function_token(char a, in
 '<file4.h>'   Comment.PreprocFile
 '  '          Text.Whitespace
 'compiler-ignored text // with single-line comment' Comment.Single
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
@@ -79,13 +79,13 @@ void lexer_must_be_in_a_proper_state_to_emit_this_as_a_Function_token(char a, in
 '<file5.h>'   Comment.PreprocFile
 '  '          Text.Whitespace
 'compiler-ignored text  /* with multi-line comment on\n                                             multiple lines */' Comment.Multiline
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<other_plain_include.h>' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 

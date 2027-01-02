@@ -15,10 +15,10 @@
 'Data.Array'  Name.Namespace
 ' '           Text.Whitespace
 '('           Punctuation
-'head'        Name.Function
+'head'        Name
 ','           Punctuation
 ' '           Text.Whitespace
-'tail'        Name.Function
+'tail'        Name
 ','           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
@@ -26,7 +26,7 @@
 ')'           Punctuation
 ','           Punctuation
 ' '           Text.Whitespace
-'length'      Name.Function
+'length'      Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -41,7 +41,7 @@
 ')'           Punctuation
 ','           Punctuation
 ' '           Text.Whitespace
-'fromMaybe'   Name.Function
+'fromMaybe'   Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -71,10 +71,10 @@
 'Data.Foldable' Name.Namespace
 ' '           Text.Whitespace
 '('           Punctuation
-'foldl'       Name.Function
+'foldl'       Name
 ','           Punctuation
 ' '           Text.Whitespace
-'foldr'       Name.Function
+'foldr'       Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -92,10 +92,10 @@
 'Effect.Console' Name.Namespace
 ' '           Text.Whitespace
 '('           Punctuation
-'log'         Name.Function
+'log'         Name
 ','           Punctuation
 ' '           Text.Whitespace
-'logShow'     Name.Function
+'logShow'     Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -503,7 +503,7 @@
 ' '           Text.Whitespace
 'shapes'      Name
 ' '           Text.Whitespace
-'\\'          Name.Function
+'\\'          Operator
 'shape'       Name
 ' '           Text.Whitespace
 '->'          Operator.Word

@@ -27,12 +27,12 @@
 'query'       Keyword
 ':'           Punctuation
 ' '           Text.Whitespace
-'Query'       Name.Class
+'Query'       Name.Class.Ref
 '\n  '        Text.Whitespace
 'mutation'    Keyword
 ':'           Punctuation
 ' '           Text.Whitespace
-'Mutation'    Name.Class
+'Mutation'    Name.Class.Ref
 '\n'          Text.Whitespace
 
 '}'           Punctuation
@@ -75,7 +75,7 @@
 'role'        Name
 ':'           Punctuation
 ' '           Text.Whitespace
-'Role'        Name.Class
+'Role'        Name.Class.Ref
 '!'           Punctuation
 ' '           Text.Whitespace
 '='           Punctuation
@@ -133,11 +133,11 @@
 ' '           Text.Whitespace
 'implements'  Keyword
 ' '           Text.Whitespace
-'Node'        Name.Class
+'Node'        Name.Class.Ref
 ' '           Text.Whitespace
 '&'           Punctuation
 ' '           Text.Whitespace
-'Entity'      Name.Class
+'Entity'      Name.Class.Ref
 ' '           Text.Whitespace
 '@auth'       Name.Decorator
 '('           Punctuation
@@ -201,7 +201,7 @@
 ':'           Punctuation
 ' '           Text.Whitespace
 '['           Punctuation
-'Character'   Name.Class
+'Character'   Name.Class.Ref
 '!'           Punctuation
 ']'           Punctuation
 '!'           Punctuation
@@ -211,7 +211,7 @@
 'unit'        Name
 ':'           Punctuation
 ' '           Text.Whitespace
-'Unit'        Name.Class
+'Unit'        Name.Class.Ref
 ' '           Text.Whitespace
 '='           Punctuation
 ' '           Text.Whitespace
@@ -255,7 +255,7 @@
 ' '           Text.Whitespace
 '&'           Punctuation
 ' '           Text.Whitespace
-'Node'        Name.Class
+'Node'        Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
@@ -274,11 +274,11 @@
 ' '           Text.Whitespace
 '='           Punctuation
 ' '           Text.Whitespace
-'Character'   Name.Class
+'Character'   Name.Class.Ref
 ' '           Text.Whitespace
 '|'           Punctuation
 ' '           Text.Whitespace
-'Droid'       Name.Class
+'Droid'       Name.Class.Ref
 '\n'          Text.Whitespace
 
 'union'       Keyword
@@ -291,11 +291,11 @@
 '\n  '        Text.Whitespace
 '|'           Punctuation
 ' '           Text.Whitespace
-'Character'   Name.Class
+'Character'   Name.Class.Ref
 '\n  '        Text.Whitespace
 '|'           Punctuation
 ' '           Text.Whitespace
-'Droid'       Name.Class
+'Droid'       Name.Class.Ref
 '\n\n'        Text.Whitespace
 
 'enum'        Keyword
@@ -337,7 +337,7 @@
 'range'       Name
 ':'           Punctuation
 ' '           Text.Whitespace
-'Range'       Name.Class
+'Range'       Name.Class.Ref
 ' '           Text.Whitespace
 '='           Punctuation
 ' '           Text.Whitespace
@@ -382,12 +382,12 @@
 'episode'     Name
 ':'           Punctuation
 ' '           Text.Whitespace
-'Episode'     Name.Class
+'Episode'     Name.Class.Ref
 ')'           Punctuation
 ':'           Punctuation
 ' '           Text.Whitespace
 '['           Punctuation
-'Review'      Name.Class
+'Review'      Name.Class.Ref
 ']'           Punctuation
 '\n'          Text.Whitespace
 

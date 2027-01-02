@@ -2,13 +2,13 @@
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<metal_stdlib>' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<metal_tensor>' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 'using'       Keyword
 ' '           Text.Whitespace
@@ -163,7 +163,7 @@
 'half'        Keyword.Type
 ','           Punctuation
 ' '           Text.Whitespace
-'access'      Name
+'access'      Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'sample'      Name

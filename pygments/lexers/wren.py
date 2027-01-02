@@ -10,7 +10,7 @@
 
 import re
 
-from pygments.lexer import include, RegexLexer, words
+from pygments.lexer import bygroups, include, RegexLexer, words
 from pygments.token import Whitespace, Punctuation, Keyword, Name, Comment, \
     Operator, Number, String
 
@@ -41,6 +41,8 @@ class WrenLexer(RegexLexer):
             (r'\)', Punctuation, '#pop'),
 
             # Keywords.
+            (r'(?<!\.)(class)(\s+)([A-Z][a-zA-Z_0-9]*)',
+             bygroups(Keyword, Whitespace, Name.Class)),
             (words((
                 'as', 'break', 'class', 'construct', 'continue', 'else',
                 'for', 'foreign', 'if', 'import', 'return', 'static', 'super',
@@ -63,7 +65,7 @@ class WrenLexer(RegexLexer):
             # Names and operators.
             (r'[!%&*+\-./:<=>?\\^|~]+', Operator),
             (r'[a-z][a-zA-Z_0-9]*', Name),
-            (r'[A-Z][a-zA-Z_0-9]*', Name.Class),
+            (r'[A-Z][a-zA-Z_0-9]*', Name.Class.Ref),
             (r'__[a-zA-Z_0-9]*', Name.Variable.Class),
             (r'_[a-zA-Z_0-9]*', Name.Variable.Instance),
 

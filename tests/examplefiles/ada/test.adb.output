@@ -4,55 +4,55 @@
 
 'with'        Keyword.Namespace
 ' '           Text
-'Ada.Text_IO' Name
+'Ada.Text_IO' Name.Namespace
 ';'           Punctuation
 '\n\n'        Text
 
 'with'        Keyword.Namespace
 ' '           Text
-'Ada.Characters.Latin_1' Name
+'Ada.Characters.Latin_1' Name.Namespace
 ';'           Punctuation
 '\n'          Text
 
 'use'         Keyword.Namespace
 '  '          Text
-'Ada.Characters.Latin_1' Name
+'Ada.Characters.Latin_1' Name.Namespace
 ';'           Punctuation
 '\n\n'        Text
 
 'with'        Keyword.Namespace
 ' '           Text
-'Ada.Strings.Fixed' Name
+'Ada.Strings.Fixed' Name.Namespace
 ';'           Punctuation
 '\n'          Text
 
 'use'         Keyword.Namespace
 '  '          Text
-'Ada.Strings.Fixed' Name
+'Ada.Strings.Fixed' Name.Namespace
 ';'           Punctuation
 '\n\n'        Text
 
 'with'        Keyword.Namespace
 ' '           Text
-'Ada.Strings' Name
+'Ada.Strings' Name.Namespace
 ';'           Punctuation
 '\n'          Text
 
 'with'        Keyword.Namespace
 ' '           Text
-'Ada.Strings.Bounded' Name
+'Ada.Strings.Bounded' Name.Namespace
 ';'           Punctuation
 '\n\n'        Text
 
 'with'        Keyword.Namespace
 ' '           Text
-'Binary_Search' Name
+'Binary_Search' Name.Namespace
 ';'           Punctuation
 '\n\n'        Text
 
 'with'        Keyword.Namespace
 ' '           Text
-'Ada.Containers.Generic_Array_Sort' Name
+'Ada.Containers.Generic_Array_Sort' Name.Namespace
 ';'           Punctuation
 '\n\n'        Text
 
@@ -582,16 +582,12 @@
 ' '           Text
 'range'       Keyword.Reserved
 ' '           Text
-"'"           Punctuation
-'0'           Name.Attribute
-"'"           Punctuation
+"'0'"         Literal.String.Character
 ' '           Text
 '.'           Punctuation
 '.'           Punctuation
 ' '           Text
-"'"           Punctuation
-'9'           Name.Attribute
-"'"           Punctuation
+"'9'"         Literal.String.Character
 ';'           Punctuation
 '\n'          Text
 
@@ -724,7 +720,7 @@
 ' '           Text
 'use'         Keyword.Namespace
 ' '           Text
-'8'           Name
+'8'           Name.Namespace
 ';'           Punctuation
 '\n'          Text
 

@@ -33,8 +33,8 @@ OUTPUT = r"""<tt><span fgcolor="#"><b>function</b></span><span fgcolor="#"> </sp
    </span><span fgcolor="#"><b>if</b></span><span fgcolor="#"> </span>(a<span fgcolor="#"> </span><span fgcolor="#">&lt;</span><span fgcolor="#"> </span>b)<span fgcolor="#"> </span>{<span fgcolor="#">
       </span><span fgcolor="#"><b>return</b></span><span fgcolor="#"> </span><span fgcolor="#"><b>true</b></span>;<span fgcolor="#">
    </span>}<span fgcolor="#">
-   </span>console.log(<span fgcolor="#">"single quote ' and double quote </span><span fgcolor="#"><b>\"</b></span><span fgcolor="#">"</span>)<span fgcolor="#">
-   </span>console.log(<span fgcolor="#">'single quote </span><span fgcolor="#"><b>\'</b></span><span fgcolor="#"> and double quote "'</span>)<span fgcolor="#">
+   </span>console.<span fgcolor="#">log</span>(<span fgcolor="#">"single quote ' and double quote </span><span fgcolor="#"><b>\"</b></span><span fgcolor="#">"</span>)<span fgcolor="#">
+   </span>console.<span fgcolor="#">log</span>(<span fgcolor="#">'single quote </span><span fgcolor="#"><b>\'</b></span><span fgcolor="#"> and double quote "'</span>)<span fgcolor="#">
    </span><span fgcolor="#"><i>// comment with äöü ç</i></span><span fgcolor="#">
 </span>}<span fgcolor="#">
 </span></tt>"""

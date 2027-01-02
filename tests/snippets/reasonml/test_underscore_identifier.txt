@@ -1,0 +1,41 @@
+---input---
+let here = __FUNCTION__;
+let _x = switch (y) { | _ => 1 };
+
+---tokens---
+'let'         Keyword
+' '           Text
+'here'        Name
+' '           Text
+'='           Operator.Word
+' '           Text
+'__FUNCTION__' Name
+';'           Operator.Word
+'\n'          Text
+
+'let'         Keyword
+' '           Text
+'_x'          Name
+' '           Text
+'='           Operator.Word
+' '           Text
+'switch'      Keyword
+' '           Text
+'('           Operator.Word
+'y'           Name
+')'           Operator.Word
+' '           Text
+'{'           Operator.Word
+' '           Text
+'|'           Operator.Word
+' '           Text
+'_'           Operator.Word
+' '           Text
+'='           Operator.Word
+'>'           Operator.Word
+' '           Text
+'1'           Literal.Number.Integer
+' '           Text
+'}'           Operator.Word
+';'           Operator.Word
+'\n'          Text

@@ -84,8 +84,10 @@ class NoClownFiestaStyle(Style):
         Name.Decorator: CYAN,
         Name.Exception: RED,
         Name.Function: CYAN,
+        Name.Function.Call: 'noinherit #E1E1E1',
         Name.Tag: BLUE,
         Name.Class: CYAN,
+        Name.Class.Ref: 'noinherit #E1E1E1',
         Name.Attribute: CYAN,
 
         Literal: WHITE,
@@ -102,6 +104,7 @@ class NoClownFiestaStyle(Style):
         Generic.Deleted: ERROR,
         Generic.Inserted: CYAN,
         Generic.Error: f"bold {ERROR}",
+        Generic.Heading: f"bold {BLUE}",
         Generic.Output: LIGHT_GRAY,
         Generic.Prompt: BLUE,
         Generic.Subheading: BLUE,

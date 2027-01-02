@@ -203,14 +203,14 @@
 '2'           Literal.Number
 '\n'          Text.Whitespace
 
-'diag'        Name.Function
+'diag'        Name.Function.Call
 '('           Punctuation
 '2'           Literal.Number
 ')'           Punctuation
 ' '           Text.Whitespace
 '%*%'         Operator
 ' '           Text.Whitespace
-'diag'        Name.Function
+'diag'        Name.Function.Call
 '('           Punctuation
 '2'           Literal.Number
 ')'           Punctuation
@@ -232,27 +232,27 @@
 '10'          Literal.Number
 '\n'          Text.Whitespace
 
-'diag'        Name.Function
+'diag'        Name.Function.Call
 '('           Punctuation
 '2'           Literal.Number
 ')'           Punctuation
 ' '           Text.Whitespace
 '%o%'         Operator
 ' '           Text.Whitespace
-'diag'        Name.Function
+'diag'        Name.Function.Call
 '('           Punctuation
 '2'           Literal.Number
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'diag'        Name.Function
+'diag'        Name.Function.Call
 '('           Punctuation
 '2'           Literal.Number
 ')'           Punctuation
 ' '           Text.Whitespace
 '%x%'         Operator
 ' '           Text.Whitespace
-'diag'        Name.Function
+'diag'        Name.Function.Call
 '('           Punctuation
 '2'           Literal.Number
 ')'           Punctuation
@@ -296,7 +296,7 @@
 'TRUE'        Keyword.Constant
 ')'           Punctuation
 ' '           Text.Whitespace
-'print'       Name.Function
+'print'       Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'foo"'        Literal.String
@@ -304,7 +304,7 @@
 ' '           Text.Whitespace
 'else'        Keyword.Reserved
 ' '           Text.Whitespace
-'print'       Name.Function
+'print'       Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'bar"'        Literal.String
@@ -327,7 +327,7 @@
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n    '      Text.Whitespace
-'print'       Name.Function
+'print'       Name.Function.Call
 '('           Punctuation
 'i'           Name
 ')'           Punctuation
@@ -410,7 +410,7 @@
 '+2'          Literal.Number
 ','           Punctuation
 ' '           Text.Whitespace
-'mean'        Name.Function
+'mean'        Name.Function.Call
 '('           Punctuation
 '1'           Literal.Number
 ':'           Operator
@@ -418,7 +418,7 @@
 ')'           Punctuation
 ','           Punctuation
 ' '           Text.Whitespace
-'rnorm'       Name.Function
+'rnorm'       Name.Function.Call
 '('           Punctuation
 '5'           Literal.Number
 ')'           Punctuation
@@ -441,7 +441,7 @@
 '\n    '      Text.Whitespace
 'return'      Keyword.Reserved
 '('           Punctuation
-'sum'         Name.Function
+'sum'         Name.Function.Call
 '('           Punctuation
 '...'         Keyword.Constant
 ')'           Punctuation
@@ -558,7 +558,7 @@
 ' '           Text.Whitespace
 '<-'          Operator
 ' '           Text.Whitespace
-'list'        Name.Function
+'list'        Name.Function.Call
 '('           Punctuation
 'a'           Name
 '='           Operator
@@ -797,7 +797,7 @@
 ' '           Text.Whitespace
 '|>'          Operator
 ' '           Text.Whitespace
-'head'        Name.Function
+'head'        Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n\n'        Text.Whitespace
@@ -886,72 +886,72 @@
 '## Builtin functions' Comment.Single
 '\n'          Text.Whitespace
 
-'file.create' Name.Function
+'file.create' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'gamma'       Name.Function
+'gamma'       Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'grep'        Name.Function
+'grep'        Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'paste'       Name.Function
+'paste'       Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'rbind'       Name.Function
+'rbind'       Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'rownames'    Name.Function
+'rownames'    Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'R.Version'   Name.Function
+'R.Version'   Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'R.version.string' Name.Function
+'R.version.string' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'sample'      Name.Function
+'sample'      Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'sapply'      Name.Function
+'sapply'      Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'save.image'  Name.Function
+'save.image'  Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'seq'         Name.Function
+'seq'         Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'setwd'       Name.Function
+'setwd'       Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'sin'         Name.Function
+'sin'         Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n\n'        Text.Whitespace
@@ -963,7 +963,7 @@
 ' '           Text.Whitespace
 '<-'          Operator
 ' '           Text.Whitespace
-'matrix'      Name.Function
+'matrix'      Name.Function.Call
 '('           Punctuation
 '1'           Literal.Number
 ':'           Operator
@@ -978,18 +978,18 @@
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'numeric'     Name.Function
+'numeric'     Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'vector'      Name.Function
+'vector'      Name.Function.Call
 '('           Punctuation
 'servo'       Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'data.frame'  Name.Function
+'data.frame'  Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -998,7 +998,7 @@
 ' '           Text.Whitespace
 '<-'          Operator
 ' '           Text.Whitespace
-'list'        Name.Function
+'list'        Name.Function.Call
 '('           Punctuation
 'time'        Name
 ' '           Text.Whitespace
@@ -1013,13 +1013,13 @@
 '# multidimensional array ' Comment.Single
 '\n'          Text.Whitespace
 
-'array'       Name.Function
+'array'       Name.Function.Call
 '('           Punctuation
-'c'           Name.Function
+'c'           Name.Function.Call
 '('           Punctuation
-'c'           Name.Function
+'c'           Name.Function.Call
 '('           Punctuation
-'c'           Name.Function
+'c'           Name.Function.Call
 '('           Punctuation
 '2'           Literal.Number
 ','           Punctuation
@@ -1028,7 +1028,7 @@
 '4'           Literal.Number
 ')'           Punctuation
 ','           Punctuation
-'c'           Name.Function
+'c'           Name.Function.Call
 '('           Punctuation
 '8'           Literal.Number
 ','           Punctuation
@@ -1038,9 +1038,9 @@
 ')'           Punctuation
 ')'           Punctuation
 ','           Punctuation
-'c'           Name.Function
+'c'           Name.Function.Call
 '('           Punctuation
-'c'           Name.Function
+'c'           Name.Function.Call
 '('           Punctuation
 '5'           Literal.Number
 ','           Punctuation
@@ -1049,7 +1049,7 @@
 '0'           Literal.Number
 ')'           Punctuation
 ','           Punctuation
-'c'           Name.Function
+'c'           Name.Function.Call
 '('           Punctuation
 '66'          Literal.Number
 ','           Punctuation
@@ -1063,7 +1063,7 @@
 ' '           Text.Whitespace
 'dim'         Name
 '='           Operator
-'c'           Name.Function
+'c'           Name.Function.Call
 '('           Punctuation
 '3'           Literal.Number
 ','           Punctuation
@@ -1077,25 +1077,25 @@
 '## Namespace' Comment.Single
 '\n'          Text.Whitespace
 
-'library'     Name.Function
+'library'     Name.Function.Call
 '('           Punctuation
 'ggplot2'     Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'require'     Name.Function
+'require'     Name.Function.Call
 '('           Punctuation
 'plyr'        Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'attach'      Name.Function
+'attach'      Name.Function.Call
 '('           Punctuation
 'cars'        Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
-'source'      Name.Function
+'source'      Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'test.R"'     Literal.String

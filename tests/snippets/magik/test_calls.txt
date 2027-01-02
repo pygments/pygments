@@ -1,0 +1,46 @@
+---input---
+_method widget.render(value)
+  _self.do_it(value)
+  _super.render(value)
+  _clone.init()
+  foo(1)
+_endmethod
+
+---tokens---
+'_method'     Keyword
+' '           Text.Whitespace
+'widget'      Name
+'.'           Punctuation
+'render'      Name.Function
+'('           Punctuation
+'value'       Name
+')'           Punctuation
+'\n  '        Text.Whitespace
+'_self'       Name.Builtin.Pseudo
+'.'           Punctuation
+'do_it'       Name.Function.Call
+'('           Punctuation
+'value'       Name
+')'           Punctuation
+'\n  '        Text.Whitespace
+'_super'      Name.Builtin.Pseudo
+'.'           Punctuation
+'render'      Name.Function.Call
+'('           Punctuation
+'value'       Name
+')'           Punctuation
+'\n  '        Text.Whitespace
+'_clone'      Name.Builtin.Pseudo
+'.'           Punctuation
+'init'        Name.Function.Call
+'('           Punctuation
+')'           Punctuation
+'\n  '        Text.Whitespace
+'foo'         Name.Function.Call
+'('           Punctuation
+'1'           Literal.Number.Integer
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'_endmethod'  Keyword
+'\n'          Text.Whitespace

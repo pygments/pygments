@@ -1,0 +1,48 @@
+---input---
+'\u0041'
+'\U0001F600'
+'\u0041'B
+'\a' '\f' '\v'
+'a' '\n' '\065' '\x41'
+type 'a t = 'a list
+
+---tokens---
+"'\\u0041'"   Literal.String.Char
+'\n'          Text.Whitespace
+
+"'\\U0001F600'" Literal.String.Char
+'\n'          Text.Whitespace
+
+"'\\u0041'B"  Literal.String.Char
+'\n'          Text.Whitespace
+
+"'\\a'"       Literal.String.Char
+' '           Text.Whitespace
+"'\\f'"       Literal.String.Char
+' '           Text.Whitespace
+"'\\v'"       Literal.String.Char
+'\n'          Text.Whitespace
+
+"'a'"         Literal.String.Char
+' '           Text.Whitespace
+"'\\n'"       Literal.String.Char
+' '           Text.Whitespace
+"'\\065'"     Literal.String.Char
+' '           Text.Whitespace
+"'\\x41'"     Literal.String.Char
+'\n'          Text.Whitespace
+
+'type'        Keyword
+' '           Text.Whitespace
+"'"           Keyword
+'a'           Name
+' '           Text.Whitespace
+'t'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'"           Keyword
+'a'           Name
+' '           Text.Whitespace
+'list'        Keyword.Type
+'\n'          Text.Whitespace

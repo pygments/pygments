@@ -7,17 +7,17 @@
 '// In this case 10,000 microalgos' Comment.Single
 '\n'          Text.Whitespace
 
-'txn'         Name.Function
+'txn'         Name.Builtin
 ' '           Text.Whitespace
 'Fee'         Keyword
 '\n'          Text
 
-'int'         Name.Function
+'int'         Name.Builtin
 ' '           Text.Whitespace
 '10000'       Literal.Number.Integer
 '\n'          Text
 
-'<='          Name.Function
+'<='          Name.Builtin
 '\n'          Text
 
 '\n'          Text.Whitespace
@@ -25,24 +25,24 @@
 '// Check the length of the passphrase is correct ' Comment.Single
 '\n'          Text.Whitespace
 
-'arg'         Name.Function
+'arg'         Name.Builtin
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
 '\n'          Text
 
-'len'         Name.Function
+'len'         Name.Builtin
 ' '           Text.Whitespace
 '\n'          Text
 
-'int'         Name.Function
+'int'         Name.Builtin
 ' '           Text.Whitespace
 '73'          Literal.Number.Integer
 '\n'          Text
 
-'=='          Name.Function
+'=='          Name.Builtin
 '\n'          Text
 
-'&&'          Name.Function
+'&&'          Name.Builtin
 '\n'          Text
 
 '\n'          Text.Whitespace
@@ -50,24 +50,24 @@
 '// The sha256 value of the passphrase' Comment.Single
 '\n'          Text.Whitespace
 
-'arg'         Name.Function
+'arg'         Name.Builtin
 ' '           Text.Whitespace
 '0'           Literal.Number.Integer
 '\n'          Text
 
-'sha256'      Name.Function
+'sha256'      Name.Builtin
 '\n'          Text
 
-'byte'        Name.Function
+'byte'        Name.Builtin
 ' '           Text.Whitespace
 'base64 '     Literal.String.Affix
 '30AT2gOReDBdJmLBO/DgvjC6hIXgACecTpFDcP1bJHU=' Literal.String.Other
 '\n'          Text
 
-'=='          Name.Function
+'=='          Name.Builtin
 '\n'          Text
 
-'&&'          Name.Function
+'&&'          Name.Builtin
 '\n'          Text
 
 '\n'          Text.Whitespace
@@ -75,19 +75,19 @@
 '// Make sure the CloseRemainderTo is not set' Comment.Single
 '\n'          Text.Whitespace
 
-'txn'         Name.Function
+'txn'         Name.Builtin
 ' '           Text.Whitespace
 'CloseRemainderTo' Keyword
 '\n'          Text
 
-'txn'         Name.Function
+'txn'         Name.Builtin
 ' '           Text.Whitespace
 'Receiver'    Keyword
 ' '           Text.Whitespace
 '\n'          Text
 
-'=='          Name.Function
+'=='          Name.Builtin
 '\n'          Text
 
-'&&'          Name.Function
+'&&'          Name.Builtin
 '\n'          Text

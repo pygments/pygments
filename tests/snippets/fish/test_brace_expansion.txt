@@ -1,0 +1,29 @@
+---input---
+echo {a,b}
+mv file.{txt,md} archive/
+awk {'print $1'}
+
+---tokens---
+'echo'        Keyword
+' '           Text
+'{'           Operator
+'a,b'         Text
+'}'           Operator
+'\n'          Text
+
+'mv'          Text
+' '           Text
+'file.'       Text
+'{'           Operator
+'txt,md'      Text
+'}'           Operator
+' '           Text
+'archive/'    Text
+'\n'          Text
+
+'awk'         Text
+' '           Text
+'{'           Operator
+"'print $1'"  Literal.String.Single
+'}'           Operator
+'\n'          Text

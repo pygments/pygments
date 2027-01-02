@@ -8,6 +8,8 @@
     :license: BSD, see LICENSE for details.
 """
 
+import re
+
 from pygments.lexer import RegexLexer, words, include, bygroups, using, \
     this, default
 from pygments.token import Text, Comment, Operator, Keyword, Name, \
@@ -32,18 +34,17 @@ class GLShaderLexer(RegexLexer):
         'root': [
             (r'#(?:.*\\\n)*.*$', Comment.Preproc),
             (r'//.*$', Comment.Single),
-            (r'/(\\\n)?[*][\s\S]*?[*](\\\n)?/', Comment.Multiline),
+            (r'/(\\\n)?[*][\s\S]*?(?:[*](\\\n)?/|\Z)', Comment.Multiline),
             (r'\+|-|~|!=?|\*|/|%|<<|>>|<=?|>=?|==?|&&?|\^|\|\|?',
              Operator),
             (r'[?:]', Operator),  # quick hack for ternary
             (r'\bdefined\b', Operator),
             (r'[;{}(),\[\]]', Punctuation),
-            # FIXME when e is present, no decimal point needed
-            (r'[+-]?\d*\.\d+([eE][-+]?\d+)?', Number.Float),
-            (r'[+-]?\d+\.\d*([eE][-+]?\d+)?', Number.Float),
-            (r'0[xX][0-9a-fA-F]*', Number.Hex),
-            (r'0[0-7]*', Number.Oct),
-            (r'[1-9][0-9]*', Number.Integer),
+            (r'(?:(?:\d+\.\d*|\.\d+)(?:[eE][-+]?\d+)?|\d+[eE][-+]?\d+)'
+             r'(?:lf|LF|[fF])?', Number.Float),
+            (r'0[xX][0-9a-fA-F]*[uU]?', Number.Hex),
+            (r'0[0-7]*[uU]?', Number.Oct),
+            (r'[1-9][0-9]*[uU]?', Number.Integer),
             (words((
                 # Storage qualifiers
                 'attribute', 'const', 'uniform', 'varying',
@@ -159,22 +160,32 @@ class HLSLShaderLexer(RegexLexer):
     url = 'https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl'
     version_added = '2.3'
 
+    def analyse_text(text):
+        # Match the attribute and system-value semantic on one compute entry point.
+        if re.search(
+            r'^[ \t]*\[\s*(?i:numthreads)\s*\([^\[\]]*\)\s*\]\s*'
+            r'void\s+[A-Za-z_]\w*\s*\([^(){};/"]*:\s*'
+            r'(?i:SV_(?:DispatchThreadID|GroupID|GroupIndex|GroupThreadID))\s*[,)]',
+            text, re.MULTILINE,
+        ):
+            return 0.9
+        return 0
+
     tokens = {
         'root': [
             (r'#(?:.*\\\n)*.*$', Comment.Preproc),
             (r'//.*$', Comment.Single),
-            (r'/(\\\n)?[*][\s\S]*?[*](\\\n)?/', Comment.Multiline),
+            (r'/(\\\n)?[*][\s\S]*?(?:[*](\\\n)?/|\Z)', Comment.Multiline),
             (r'\+|-|~|!=?|\*|/|%|<<|>>|<=?|>=?|==?|&&?|\^|\|\|?',
              Operator),
             (r'[?:]', Operator),  # quick hack for ternary
             (r'\bdefined\b', Operator),
-            (r'[;{}(),.\[\]]', Punctuation),
-            # FIXME when e is present, no decimal point needed
-            (r'[+-]?\d*\.\d+([eE][-+]?\d+)?f?', Number.Float),
-            (r'[+-]?\d+\.\d*([eE][-+]?\d+)?f?', Number.Float),
-            (r'0[xX][0-9a-fA-F]*', Number.Hex),
-            (r'0[0-7]*', Number.Oct),
-            (r'[1-9][0-9]*', Number.Integer),
+            (r'[;{}(),\[\]]|\.(?!\d)', Punctuation),
+            (r'(?:(?:\d+\.\d*|\.\d+)(?:[eE][-+]?\d+)?|\d+[eE][-+]?\d+)'
+             r'[hHfFlL]?', Number.Float),
+            (r'0[xX][0-9a-fA-F]*[uUlL]*', Number.Hex),
+            (r'0[0-7]*[uUlL]*', Number.Oct),
+            (r'[1-9][0-9]*[uUlL]*', Number.Integer),
             (r'"', String, 'string'),
             (words((
                 'asm','asm_fragment','break','case','cbuffer','centroid','class',
@@ -345,7 +356,7 @@ class PostScriptLexer(RegexLexer):
             (rf'//?{valid_name}', Name.Variable),
 
             # Names
-            (valid_name, Name.Function),      # Anything else is executed
+            (valid_name, Name.Function.Call),  # Anything else is executed
 
             # These keywords taken from
             # <http://www.math.ubc.ca/~cass/graphics/manual/pdf/a1.pdf>
@@ -416,11 +427,11 @@ class AsymptoteLexer(RegexLexer):
             (r'\s+', Whitespace),
             (r'(\\)(\n)', bygroups(Text, Whitespace)),  # line continuation
             (r'//(\n|[\s\S]*?[^\\]\n)', Comment),
-            (r'/(\\\n)?\*[\s\S]*?\*(\\\n)?/', Comment),
+            (r'/(\\\n)?\*[\s\S]*?(?:\*(\\\n)?/|\Z)', Comment),
         ],
         'statements': [
             # simple string (TeX friendly)
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String),
             # C style string (with character escapes)
             (r"'", String, 'string'),
             (r'(\d+\.\d*|\.\d+|\d+)[eE][+-]?\d+[lL]?', Number.Float),
@@ -614,7 +625,7 @@ class GnuplotLexer(RegexLexer):
             (r'[()\[\]]', Punctuation),
             (r'(eq|ne)\b', Operator.Word),
             (r'([a-zA-Z_]\w*)(\s*)(\()',
-             bygroups(Name.Function, Text, Punctuation)),
+             bygroups(Name.Function.Call, Text, Punctuation)),
             (r'[a-zA-Z_]\w*', Name),
             (r'@[a-zA-Z_]\w*', Name.Constant),  # macros
             (r'(\\)(\n)', bygroups(Text, Whitespace)),
@@ -668,7 +679,7 @@ class GnuplotLexer(RegexLexer):
             (r'\)', Punctuation, '#pop'),
             (r'\(', Punctuation, 'parens'),
             (r'([a-zA-Z_]\w*)(\s*)(\()',
-             bygroups(Name.Function, Text, Punctuation), 'parens'),
+             bygroups(Name.Function.Call, Text, Punctuation), 'parens'),
             include('genericargs'),
         ],
         'parens': [
@@ -713,9 +724,9 @@ class PovrayLexer(RegexLexer):
 
     tokens = {
         'root': [
-            (r'/\*[\w\W]*?\*/', Comment.Multiline),
+            (r'/\*[\w\W]*?(?:\*/|\Z)', Comment.Multiline),
             (r'//.*$', Comment.Single),
-            (r'(?s)"(?:\\.|[^"\\])+"', String.Double),
+            (r'(?s)(?<!\\)"(?:\\.|[^"\\])+"', String.Double),
             (words((
                 'break', 'case', 'debug', 'declare', 'default', 'define', 'else',
                 'elseif', 'end', 'error', 'fclose', 'fopen', 'for', 'if', 'ifdef',
@@ -786,7 +797,7 @@ class PovrayLexer(RegexLexer):
             (r'[0-9]+', Number.Integer),
             (r'[\[\](){}<>;,]', Punctuation),
             (r'[-+*/=.|&]|<=|>=|!=', Operator),
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String),
             (r'\s+', Whitespace),
         ]
     }

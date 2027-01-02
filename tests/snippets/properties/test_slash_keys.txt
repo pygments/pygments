@@ -1,0 +1,36 @@
+---input---
+//server/path=value
+ ///=value
+	//=value
+# // comment
+! // comment
+key=//server/path
+
+---tokens---
+'//server/path' Name.Attribute
+'='           Operator
+'value'       Literal.String
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'///'         Name.Attribute
+'='           Operator
+'value'       Literal.String
+'\n'          Text.Whitespace
+
+'\t'          Text.Whitespace
+'//'          Name.Attribute
+'='           Operator
+'value'       Literal.String
+'\n'          Text.Whitespace
+
+'# // comment' Comment.Single
+'\n'          Text.Whitespace
+
+'! // comment' Comment.Single
+'\n'          Text.Whitespace
+
+'key'         Name.Attribute
+'='           Operator
+'//server/path' Literal.String
+'\n'          Text.Whitespace

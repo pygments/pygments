@@ -1,0 +1,69 @@
+---input---
+%prep
+%autosetup -N
+%autopatch -p1
+%patch 2
+%patch7
+%patches
+%documentation
+%ghosts
+
+---tokens---
+'%prep'       Name.Decorator
+'\n'          Text.Whitespace
+
+'%autosetup'  Keyword
+' '           Text.Whitespace
+'-'           Text
+'N'           Text
+'\n'          Text.Whitespace
+
+'%autopatch'  Keyword
+' '           Text.Whitespace
+'-'           Text
+'p'           Text
+'1'           Text
+'\n'          Text.Whitespace
+
+'%patch'      Keyword
+' '           Text.Whitespace
+'2'           Text
+'\n'          Text.Whitespace
+
+'%patch7'     Keyword
+'\n'          Text.Whitespace
+
+'%'           Text
+'p'           Text
+'a'           Text
+'t'           Text
+'c'           Text
+'h'           Text
+'e'           Text
+'s'           Text
+'\n'          Text.Whitespace
+
+'%'           Text
+'d'           Text
+'o'           Text
+'c'           Text
+'u'           Text
+'m'           Text
+'e'           Text
+'n'           Text
+'t'           Text
+'a'           Text
+'t'           Text
+'i'           Text
+'o'           Text
+'n'           Text
+'\n'          Text.Whitespace
+
+'%'           Text
+'g'           Text
+'h'           Text
+'o'           Text
+'s'           Text
+'t'           Text
+'s'           Text
+'\n'          Text.Whitespace

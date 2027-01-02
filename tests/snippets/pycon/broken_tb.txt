@@ -17,7 +17,7 @@ SyntaxError: EOL while scanning string literal
 
 ---tokens---
 '>>> '        Generic.Prompt
-'exec'        Name
+'exec'        Name.Builtin
 '('           Punctuation
 "'"           Literal.String.Single
 '"'           Literal.String.Single
@@ -58,7 +58,7 @@ SyntaxError: EOL while scanning string literal
 
 ''            Text
 '>>> '        Generic.Prompt
-'exec'        Name
+'exec'        Name.Builtin
 '('           Punctuation
 "'"           Literal.String.Single
 '"'           Literal.String.Single

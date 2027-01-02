@@ -1,0 +1,56 @@
+A text block ends at its own closing delimiter and not at the last one of the
+file.  A `|||` that is indented like the text is a part of it.
+
+---input---
+local first = |||
+  one ||| "two"
+    |||
+
+  three
+|||;
+{
+  first: first,
+  second: |||-
+      four
+    |||,
+  number: 5,
+}
+
+---tokens---
+'local'       Keyword
+' '           Text.Whitespace
+'first'       Name.Variable
+' '           Text.Whitespace
+''            Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'|||\n  one ||| "two"\n    |||\n\n  three\n|||' Literal.String
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'{'           Punctuation
+'\n  '        Text.Whitespace
+''            Text
+'first'       Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'first'       Name.Variable
+','           Punctuation
+'\n  '        Text.Whitespace
+''            Text
+'second'      Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'|||-\n      four\n    |||' Literal.String
+','           Punctuation
+'\n  '        Text.Whitespace
+''            Text
+'number'      Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'5'           Literal.Number.Float
+','           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

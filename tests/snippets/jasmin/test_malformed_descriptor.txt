@@ -17,9 +17,9 @@ invokevirtual a/b/c(I[Lx)V
 
 'invokevirtual' Keyword.Reserved
 ' '           Text.Whitespace
-'a/'          Name.Namespace
-'b/'          Name.Class
-'c'           Name.Function
+'a/'          Name.Namespace.Ref
+'b/'          Name.Class.Ref
+'c'           Name.Function.Call
 '('           Punctuation
 'I'           Keyword.Type
 ''            Text

@@ -27,7 +27,7 @@
 ' '           Text.Whitespace
 'L'           Keyword.Type
 'java/lang/'  Text
-'Object'      Name.Class
+'Object'      Name.Class.Ref
 ';'           Text
 '\n'          Text.Whitespace
 
@@ -80,10 +80,10 @@
 ' '           Text.Whitespace
 'L'           Keyword.Type
 'java/lang/'  Text
-'Object'      Name.Class
+'Object'      Name.Class.Ref
 ';'           Text
 '->'          Punctuation
-'<init>'      Name.Function
+'<init>'      Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 'V'           Keyword.Type
@@ -113,7 +113,7 @@
 '['           Keyword.Type
 'L'           Keyword.Type
 'java/lang/'  Text
-'String'      Name.Class
+'String'      Name.Class.Ref
 ';'           Text
 ')'           Punctuation
 'V'           Keyword.Type
@@ -149,14 +149,14 @@
 ' '           Text.Whitespace
 'L'           Keyword.Type
 'java/lang/'  Text
-'System'      Name.Class
+'System'      Name.Class.Ref
 ';'           Text
 '->'          Punctuation
 'out'         Name.Variable
 ':'           Punctuation
 'L'           Keyword.Type
 'java/io/'    Text
-'PrintStream' Name.Class
+'PrintStream' Name.Class.Ref
 ';'           Text
 '\n'          Text.Whitespace
 
@@ -186,14 +186,14 @@
 ' '           Text.Whitespace
 'L'           Keyword.Type
 'java/io/'    Text
-'PrintStream' Name.Class
+'PrintStream' Name.Class.Ref
 ';'           Text
 '->'          Punctuation
-'println'     Name.Function
+'println'     Name.Function.Call
 '('           Punctuation
 'L'           Keyword.Type
 'java/lang/'  Text
-'String'      Name.Class
+'String'      Name.Class.Ref
 ';'           Text
 ')'           Punctuation
 'V'           Keyword.Type

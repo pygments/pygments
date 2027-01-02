@@ -1,0 +1,47 @@
+---input---
+local a = [[long "string"
+ \n]]
+print([==[a]]b]==], {[[x]], t[1]})
+local b = "\x41\u{1F600}\065\n\z
+  123 x41"
+
+---tokens---
+'local'       Keyword.Declaration
+' '           Text.Whitespace
+'a'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'[[long "string"\n \\n]]' Literal.String
+'\n'          Text.Whitespace
+
+'print'       Name.Function.Call
+'('           Punctuation
+'[==[a]]b]==]' Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'[[x]]'       Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'t'           Name.Variable
+'['           Punctuation
+'1'           Literal.Number.Float
+']})'         Punctuation
+'\n'          Text.Whitespace
+
+'local'       Keyword.Declaration
+' '           Text.Whitespace
+'b'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'\\x41'       Literal.String.Escape
+'\\u{1F600}'  Literal.String.Escape
+'\\065'       Literal.String.Escape
+'\\n'         Literal.String.Escape
+'\\z\n  '     Literal.String.Escape
+'123 x41'     Literal.String.Double
+'"'           Literal.String.Double
+'\n'          Text.Whitespace

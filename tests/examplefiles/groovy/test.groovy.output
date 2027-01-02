@@ -134,7 +134,7 @@
 '('           Operator
 ')'           Operator
 '.'           Operator
-'parse'       Name.Attribute
+'parse'       Name.Function.Call
 '('           Operator
 'workflow'    Name
 ')'           Operator
@@ -328,7 +328,7 @@
 ' '           Text.Whitespace
 'activityValue' Name
 '.'           Operator
-'newInstance' Name.Attribute
+'newInstance' Name.Function.Call
 '('           Operator
 ')'           Operator
 '('           Operator
@@ -489,7 +489,7 @@
 '('           Operator
 'args'        Name
 '.'           Operator
-'size'        Name.Attribute
+'size'        Name.Function.Call
 '('           Operator
 ')'           Operator
 ' '           Text.Whitespace
@@ -519,7 +519,7 @@
 '        '    Text.Whitespace
 'SimpleWorkflowEngine' Name
 '.'           Operator
-'newInstance' Name.Attribute
+'newInstance' Name.Function.Call
 '('           Operator
 'new'         Keyword
 ' '           Text.Whitespace
@@ -759,7 +759,7 @@
 '        '    Text.Whitespace
 'shell'       Name
 '.'           Operator
-'evaluate'    Name.Attribute
+'evaluate'    Name.Function.Call
 '('           Operator
 'workflowDef' Name
 ')'           Operator

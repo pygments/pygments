@@ -1,0 +1,115 @@
+---input---
+import 'stub.dart'
+    if (dart.library.io) 'io.dart'
+    if (dart.library.js_interop == 'true') 'web.dart';
+import 'big.dart' deferred as big; // loaded on demand
+export 'a.dart' /* public API */ show A, B; // C stays private
+export 'b.dart' // everything but B
+    hide B;
+final ready = big.ready;
+
+---tokens---
+'import'      Keyword
+' '           Text.Whitespace
+"'"           Literal.String.Single
+'stub.dart'   Literal.String.Single
+"'"           Literal.String.Single
+'\n    '      Text.Whitespace
+'if'          Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'dart'        Name
+'.'           Punctuation
+'library'     Name
+'.'           Punctuation
+'io'          Name
+')'           Punctuation
+' '           Text.Whitespace
+"'"           Literal.String.Single
+'io.dart'     Literal.String.Single
+"'"           Literal.String.Single
+'\n    '      Text.Whitespace
+'if'          Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'dart'        Name
+'.'           Punctuation
+'library'     Name
+'.'           Punctuation
+'js_interop'  Name
+' '           Text.Whitespace
+'=='          Operator
+' '           Text.Whitespace
+"'"           Literal.String.Single
+'true'        Literal.String.Single
+"'"           Literal.String.Single
+')'           Punctuation
+' '           Text.Whitespace
+"'"           Literal.String.Single
+'web.dart'    Literal.String.Single
+"'"           Literal.String.Single
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'import'      Keyword
+' '           Text.Whitespace
+"'"           Literal.String.Single
+'big.dart'    Literal.String.Single
+"'"           Literal.String.Single
+' '           Text.Whitespace
+'deferred'    Keyword
+' '           Text.Whitespace
+'as'          Keyword
+' '           Text.Whitespace
+'big'         Name
+';'           Punctuation
+' '           Text.Whitespace
+'// loaded on demand' Comment.Single
+'\n'          Text.Whitespace
+
+'export'      Keyword
+' '           Text.Whitespace
+"'"           Literal.String.Single
+'a.dart'      Literal.String.Single
+"'"           Literal.String.Single
+' '           Text.Whitespace
+'/* public API */' Comment.Multiline
+' '           Text.Whitespace
+'show'        Keyword
+' '           Text.Whitespace
+'A'           Name
+','           Punctuation
+' '           Text.Whitespace
+'B'           Name
+';'           Punctuation
+' '           Text.Whitespace
+'// C stays private' Comment.Single
+'\n'          Text.Whitespace
+
+'export'      Keyword
+' '           Text.Whitespace
+"'"           Literal.String.Single
+'b.dart'      Literal.String.Single
+"'"           Literal.String.Single
+' '           Text.Whitespace
+'// everything but B' Comment.Single
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'hide'        Keyword
+' '           Text.Whitespace
+'B'           Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'final'       Keyword.Declaration
+' '           Text.Whitespace
+'ready'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'big'         Name
+'.'           Punctuation
+'ready'       Name
+';'           Punctuation
+'\n'          Text.Whitespace

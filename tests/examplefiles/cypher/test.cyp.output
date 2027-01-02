@@ -109,7 +109,7 @@
 ' '           Text.Whitespace
 '>'           Punctuation
 ' '           Text.Whitespace
-'4'           Literal.Number
+'4'           Literal.Number.Integer
 '\n'          Text.Whitespace
 
 'RETURN'      Keyword
@@ -411,7 +411,7 @@
 
 'LIMIT'       Keyword
 ' '           Text.Whitespace
-'5'           Literal.Number
+'5'           Literal.Number.Integer
 ';'           Punctuation
 '\n\n'        Text.Whitespace
 
@@ -939,7 +939,7 @@
 
 'LIMIT'       Keyword
 ' '           Text.Whitespace
-'3'           Literal.Number
+'3'           Literal.Number.Integer
 ';'           Punctuation
 '\n\n'        Text.Whitespace
 
@@ -1007,7 +1007,7 @@
 '\n       '   Text.Whitespace
 'released'    Name
 ':'           Punctuation
-'1993'        Literal.Number
+'1993'        Literal.Number.Integer
 ','           Punctuation
 '\n       '   Text.Whitespace
 'tagline'     Name
@@ -1046,7 +1046,7 @@
 ' '           Text.Whitespace
 '='           Punctuation
 ' '           Text.Whitespace
-'2003'        Literal.Number
+'2003'        Literal.Number.Integer
 '\n'          Text.Whitespace
 
 'RETURN'      Keyword
@@ -1157,7 +1157,7 @@
 ':'           Punctuation
 'KNOWS'       Name
 '*'           Punctuation
-'2'           Literal.Number
+'2'           Literal.Number.Integer
 ']->'         Operator
 '('           Punctuation
 'fof'         Name
@@ -1250,7 +1250,7 @@
 'name'        Name
 ')'           Punctuation
 '['           Operator
-'1'           Literal.Number
+'1'           Literal.Number.Integer
 ']'           Operator
 ';'           Punctuation
 '\n\n'        Text.Whitespace

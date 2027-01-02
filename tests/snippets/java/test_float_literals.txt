@@ -1,0 +1,18 @@
+---input---
+12e3 123E-4 12e+3F 1_000e2 12f 123D 1_000F
+
+---tokens---
+'12e3'        Literal.Number.Float
+' '           Text.Whitespace
+'123E-4'      Literal.Number.Float
+' '           Text.Whitespace
+'12e+3F'      Literal.Number.Float
+' '           Text.Whitespace
+'1_000e2'     Literal.Number.Float
+' '           Text.Whitespace
+'12f'         Literal.Number.Float
+' '           Text.Whitespace
+'123D'        Literal.Number.Float
+' '           Text.Whitespace
+'1_000F'      Literal.Number.Float
+'\n'          Text.Whitespace

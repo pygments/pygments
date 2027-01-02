@@ -1,0 +1,37 @@
+---input---
+@größe
+@größe.höhe(1)
+def länge(maß): pass
+type Größe = int
+
+---tokens---
+'@größe'      Name.Decorator
+'\n'          Text.Whitespace
+
+'@größe'      Name.Decorator
+'.'           Operator
+'höhe'        Name
+'('           Punctuation
+'1'           Literal.Number.Integer
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'def'         Keyword
+' '           Text.Whitespace
+'länge'       Name.Function
+'('           Punctuation
+'maß'         Name
+')'           Punctuation
+':'           Punctuation
+' '           Text
+'pass'        Keyword
+'\n'          Text.Whitespace
+
+'type'        Keyword
+' '           Text
+'Größe'       Name.Class
+' '           Text
+'='           Operator
+' '           Text
+'int'         Name.Builtin
+'\n'          Text.Whitespace

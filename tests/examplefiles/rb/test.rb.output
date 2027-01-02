@@ -62,8 +62,7 @@
 'x'           Name
 '-'           Operator
 '102'         Literal.Number.Integer
-'>'           Operator
-'='           Operator
+'>='          Operator
 '0'           Literal.Number.Integer
 '?'           Operator
 ' '           Text.Whitespace
@@ -87,8 +86,7 @@
 'x'           Name
 '-'           Operator
 '101'         Literal.Number.Integer
-'>'           Operator
-'='           Operator
+'>='          Operator
 '0'           Literal.Number.Integer
 '?'           Operator
 'n'           Name
@@ -120,8 +118,7 @@
 'x'           Name
 '-'           Operator
 '99'          Literal.Number.Integer
-'>'           Operator
-'='           Operator
+'>='          Operator
 '0'           Literal.Number.Integer
 '?'           Operator
 ' '           Text.Whitespace
@@ -145,8 +142,7 @@
 'x'           Name
 '-'           Operator
 '98'          Literal.Number.Integer
-'>'           Operator
-'='           Operator
+'>='          Operator
 '0'           Literal.Number.Integer
 '?'           Operator
 ' '           Text.Whitespace
@@ -375,14 +371,7 @@
 '\n'          Text.Whitespace
 
 "'"           Literal.String.Single
-'instance variables can be ' Literal.String.Single
-'#@included'  Literal.String.Interpol
-', '          Literal.String.Single
-'#@@class_variables' Literal.String.Interpol
-'\\n'         Literal.String.Escape
-' and '       Literal.String.Single
-'#$globals'   Literal.String.Interpol
-' as well.'   Literal.String.Single
+'instance variables can be #@included, #@@class_variables\\n and #$globals as well.' Literal.String.Single
 "'"           Literal.String.Single
 '\n'          Text.Whitespace
 
@@ -418,8 +407,8 @@
 '#@included'  Literal.String.Interpol
 ', '          Literal.String.Other
 '#@@class_variables' Literal.String.Interpol
-'\\'          Literal.String.Other
-'n and '      Literal.String.Other
+'\\n'         Literal.String.Escape
+' and '       Literal.String.Other
 '#$globals'   Literal.String.Interpol
 ' as well.'   Literal.String.Other
 "'"           Literal.String.Other
@@ -433,8 +422,8 @@
 '#@included'  Literal.String.Interpol
 ', '          Literal.String.Other
 '#@@class_variables' Literal.String.Interpol
-'\\'          Literal.String.Other
-'n and '      Literal.String.Other
+'\\n'         Literal.String.Escape
+' and '       Literal.String.Other
 '#$globals'   Literal.String.Interpol
 ' as well.'   Literal.String.Other
 "'"           Literal.String.Other
@@ -448,8 +437,8 @@
 '#@included'  Literal.String.Interpol
 ', '          Literal.String.Other
 '#@@class_variables' Literal.String.Interpol
-'\\'          Literal.String.Other
-'n and '      Literal.String.Other
+'\\n'         Literal.String.Escape
+' and '       Literal.String.Other
 '#$globals'   Literal.String.Interpol
 ' as well.'   Literal.String.Other
 "'"           Literal.String.Other
@@ -475,8 +464,8 @@
 '#@included'  Literal.String.Interpol
 ', '          Literal.String.Other
 '#@@class_variables' Literal.String.Interpol
-'\\'          Literal.String.Other
-'n and '      Literal.String.Other
+'\\n'         Literal.String.Escape
+' and '       Literal.String.Other
 '#$globals'   Literal.String.Interpol
 ' as well.'   Literal.String.Other
 "'"           Literal.String.Other
@@ -540,7 +529,9 @@
 '"'           Literal.String.Heredoc
 '\n'          Text.Whitespace
 
-'This is a multiline #$here document\n' Literal.String.Heredoc
+'This is a multiline ' Literal.String.Heredoc
+'#$here'      Literal.String.Interpol
+' document\n' Literal.String.Heredoc
 
 'terminated by EOF on a line by itself\n' Literal.String.Heredoc
 
@@ -597,13 +588,19 @@
 '"'           Literal.String.Heredoc
 '\n'          Text.Whitespace
 
-'#{test}\n'   Literal.String.Heredoc
+'#{'          Literal.String.Interpol
+'test'        Name.Builtin
+'}'           Literal.String.Interpol
+'\n'          Literal.String.Heredoc
 
-'#@bla\n'     Literal.String.Heredoc
+'#@bla'       Literal.String.Interpol
+'\n'          Literal.String.Heredoc
 
-'#die suppe!!!\n' Literal.String.Heredoc
+'#'           Literal.String.Heredoc
+'die suppe!!!\n' Literal.String.Heredoc
 
-'\\xfffff\n'  Literal.String.Heredoc
+'\\xff'       Literal.String.Escape
+'fff\n'       Literal.String.Heredoc
 
 '\n'          Literal.String.Delimiter
 

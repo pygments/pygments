@@ -53,7 +53,7 @@ class QVToLexer(RegexLexer):
             # Uncomment the following if you want to distinguish between
             # '/*' and '/**', à la javadoc
             # (r'/[*]{2}(.|\n)*?[*]/', Comment.Multiline),
-            (r'/[*][\s\S]*?[*]/', Comment.Multiline),
+            (r'/[*][\s\S]*?(?:[*]/|\Z)', Comment.Multiline),
             (r'\\\n', Text),
             (r'(and|not|or|xor|##?)\b', Operator.Word),
             (r'(:{1,2}=|[-+]=)\b', Operator.Word),
@@ -69,7 +69,7 @@ class QVToLexer(RegexLexer):
              bygroups(Keyword.Word, Text, Name.Class)),
             (r'(exception)(\s+)(\w+)',
              bygroups(Keyword.Word, Text, Name.Exception)),
-            (r'(main)\b', Name.Function),
+            (r'(main)\b', Keyword),
             (r'(mapping|helper|query)(\s+)',
              bygroups(Keyword.Declaration, Text), 'operation'),
             (r'(assert)(\s+)\b', bygroups(Keyword, Text), 'assert'),

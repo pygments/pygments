@@ -1,0 +1,44 @@
+---input---
+ruby-1.9.2-p180 :001 > puts "hello"
+hello
+ => nil 
+jruby-9.4.0.0@gems :002 > "a
+jruby-9.4.0.0@gems :003"> b"
+ => "a\nb" 
+3.3.0 :004?> 1 +
+ruby-3.3.0 release notes
+3.3.0 :005 >missing space
+
+---tokens---
+'ruby-1.9.2-p180 :001 > ' Generic.Prompt
+'puts'        Name.Builtin
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'hello'       Literal.String.Double
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'hello\n'     Generic.Output
+
+' => nil \n'  Generic.Output
+
+'jruby-9.4.0.0@gems :002 > ' Generic.Prompt
+'"'           Literal.String.Double
+'a\n'         Literal.String.Double
+
+'jruby-9.4.0.0@gems :003"> ' Generic.Prompt
+'b'           Literal.String.Double
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+' => "a\\nb" \n' Generic.Output
+
+'3.3.0 :004?> ' Generic.Prompt
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'+'           Operator
+'\n'          Text.Whitespace
+
+'ruby-3.3.0 release notes\n' Generic.Output
+
+'3.3.0 :005 >missing space\n' Generic.Output

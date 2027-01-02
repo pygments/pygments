@@ -1,0 +1,80 @@
+---input---
+%x STR
+%%
+<STR>{
+"end" { if (x) { puts("}"); /* } */ } }
+}
+<STR><<EOF>> return 0;
+next return 2;
+%%
+int end;
+
+---tokens---
+'%x'          Keyword
+' '           Text.Whitespace
+'STR'         Name.Attribute
+'\n'          Text.Whitespace
+
+'%%\n'        Comment.Preproc
+
+'<STR>'       Name.Label
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'"'           Literal.String
+'end'         Literal.String
+'"'           Literal.String
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'if'          Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'x'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'puts'        Name
+'('           Punctuation
+'"'           Literal.String.Double
+'}'           Literal.String.Double
+'"'           Literal.String.Double
+')'           Punctuation
+';'           Punctuation
+' '           Text.Whitespace
+'/*'          Comment.Multiline
+' } '         Comment.Multiline
+'*/'          Comment.Multiline
+' '           Text.Whitespace
+'}'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'}\n'         Punctuation
+
+'<STR>'       Name.Label
+'<<EOF>>'     Keyword
+' '           Text.Whitespace
+'return'      Keyword
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'next'        Literal.String.Regex
+' '           Text.Whitespace
+'return'      Keyword
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'%%\n'        Comment.Preproc
+
+'int'         Keyword.Type
+' '           Text.Whitespace
+'end'         Name
+';'           Punctuation
+'\n'          Text.Whitespace

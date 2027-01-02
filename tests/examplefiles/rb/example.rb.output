@@ -477,23 +477,19 @@
 ' '           Text
 '/'           Literal.String.Regex
 ' "  [^"'     Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 '\\\\'        Literal.String.Regex
 ']*  (?: (?: ' Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 '\\'          Literal.String.Regex
 '{.*?'        Literal.String.Regex
 '\\'          Literal.String.Regex
 '} | '        Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 '(?:$")?  | ' Literal.String.Regex
 '\\\\'        Literal.String.Regex
 '. ) [^"'     Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 '\\\\'        Literal.String.Regex
 ']*  )* "?  ' Literal.String.Regex
 '/ox'         Literal.String.Regex
@@ -534,23 +530,19 @@
 ' '           Text
 '/'           Literal.String.Regex
 ' `  [^`'     Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 '\\\\'        Literal.String.Regex
 ']*  (?: (?: ' Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 '\\'          Literal.String.Regex
 '{.*?'        Literal.String.Regex
 '\\'          Literal.String.Regex
 '} | '        Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 '(?:$`)?  | ' Literal.String.Regex
 '\\\\'        Literal.String.Regex
 '. ) [^`'     Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 '\\\\'        Literal.String.Regex
 ']*  )* `?  ' Literal.String.Regex
 '/ox'         Literal.String.Regex
@@ -564,26 +556,22 @@
 '\\/'         Literal.String.Regex
 ' [^'         Literal.String.Regex
 '\\/'         Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 '\\\\'        Literal.String.Regex
 ']* (?: (?: ' Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 '\\'          Literal.String.Regex
 '{.*?'        Literal.String.Regex
 '\\'          Literal.String.Regex
 '} | '        Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 '(?:$'        Literal.String.Regex
 '\\/'         Literal.String.Regex
 ')? | '       Literal.String.Regex
 '\\\\'        Literal.String.Regex
 '. ) [^'      Literal.String.Regex
 '\\/'         Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 '\\\\'        Literal.String.Regex
 ']* )* '      Literal.String.Regex
 '\\/'         Literal.String.Regex
@@ -966,14 +954,11 @@
 ' __END__'    Literal.String.Regex
 '\\'          Literal.String.Regex
 'n ( (?!'     Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 'CODE'        Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 ') .* )? | '  Literal.String.Regex
-'\\'          Literal.String.Regex
-'#'           Literal.String.Regex
+'\\#'         Literal.String.Regex
 '[^'          Literal.String.Regex
 '\\'          Literal.String.Regex
 'n]* | =begin(?=' Literal.String.Regex
@@ -2250,8 +2235,7 @@
 ' '           Text.Whitespace
 'size'        Name
 ' '           Text.Whitespace
-'<'           Operator
-'='           Operator
+'<='          Operator
 ' '           Text.Whitespace
 'set'         Name
 '.'           Operator
@@ -2374,8 +2358,7 @@
 '.'           Operator
 'size'        Name
 ' '           Text.Whitespace
-'<'           Operator
-'='           Operator
+'<='          Operator
 ' '           Text.Whitespace
 'size'        Name
 '\n    '      Text.Whitespace
@@ -3521,8 +3504,7 @@
 'sprintf'     Name.Builtin
 '('           Punctuation
 "'"           Literal.String.Single
-'#'           Literal.String.Single
-'<%s: {...}>' Literal.String.Single
+'#<%s: {...}>' Literal.String.Single
 "'"           Literal.String.Single
 ','           Punctuation
 ' '           Text.Whitespace
@@ -3548,8 +3530,7 @@
 'sprintf'     Name.Builtin
 '('           Punctuation
 "'"           Literal.String.Single
-'#'           Literal.String.Single
-'<%s: {%s}>'  Literal.String.Single
+'#<%s: {%s}>' Literal.String.Single
 "'"           Literal.String.Single
 ','           Punctuation
 ' '           Text.Whitespace
@@ -3595,8 +3576,7 @@
 'sprintf'     Name.Builtin
 '('           Punctuation
 "'"           Literal.String.Single
-'#'           Literal.String.Single
-'<%s: {'      Literal.String.Single
+'#<%s: {'     Literal.String.Single
 "'"           Literal.String.Single
 ','           Punctuation
 ' '           Text.Whitespace
@@ -3665,8 +3645,7 @@
 'sprintf'     Name.Builtin
 '('           Punctuation
 "'"           Literal.String.Single
-'#'           Literal.String.Single
-'<%s: {%s}>'  Literal.String.Single
+'#<%s: {%s}>' Literal.String.Single
 "'"           Literal.String.Single
 ','           Punctuation
 ' '           Text.Whitespace
@@ -4661,7 +4640,7 @@
 '\n\n        ' Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
-'defined?'    Name
+'defined?'    Keyword
 '('           Punctuation
 'MOD_RUBY'    Name.Constant
 ')'           Punctuation
@@ -5795,7 +5774,7 @@
 '\n\n        ' Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
-'defined?'    Name
+'defined?'    Keyword
 '('           Punctuation
 '@env'        Name.Variable.Instance
 '['           Operator
@@ -5829,7 +5808,7 @@
 '\n\n        ' Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
-'defined?'    Name
+'defined?'    Keyword
 '('           Punctuation
 '@env'        Name.Variable.Instance
 '['           Operator
@@ -6662,8 +6641,7 @@
 ' '           Text.Whitespace
 'Exception'   Name.Constant
 ' '           Text.Whitespace
-'='           Operator
-'>'           Operator
+'=>'          Operator
 ' '           Text.Whitespace
 'exception'   Name
 '\n            ' Text.Whitespace
@@ -7097,7 +7075,7 @@
 '\n        '  Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
-'defined?'    Name
+'defined?'    Keyword
 ' '           Text.Whitespace
 'str'         Name
 ' '           Text.Whitespace
@@ -8288,7 +8266,7 @@
 '\n\t\t'      Text.Whitespace
 'unless'      Keyword
 ' '           Text.Whitespace
-'defined?'    Name
+'defined?'    Keyword
 '('           Punctuation
 '@@allowed'   Name.Variable.Class
 ')'           Punctuation
@@ -8315,7 +8293,7 @@
 '\n\n\t\t'    Text.Whitespace
 'unless'      Keyword
 ' '           Text.Whitespace
-'defined?'    Name
+'defined?'    Keyword
 '('           Punctuation
 '@@list'      Name.Variable.Class
 ')'           Punctuation
@@ -8339,7 +8317,7 @@
 '\n\n\t\t'    Text.Whitespace
 'unless'      Keyword
 ' '           Text.Whitespace
-'defined?'    Name
+'defined?'    Keyword
 '('           Punctuation
 '@@type'      Name.Variable.Class
 ')'           Punctuation
@@ -9169,7 +9147,7 @@
 '\n\t\t'      Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
-'defined?'    Name
+'defined?'    Keyword
 '('           Punctuation
 '@@list'      Name.Variable.Class
 ')'           Punctuation
@@ -10146,9 +10124,7 @@
 'debug'       Name
 ' '           Text.Whitespace
 "'"           Literal.String.Single
-'Attribute'   Literal.String.Single
-'#'           Literal.String.Single
-'new(%p)'     Literal.String.Single
+'Attribute#new(%p)' Literal.String.Single
 "'"           Literal.String.Single
 ' '           Text.Whitespace
 '%'           Operator

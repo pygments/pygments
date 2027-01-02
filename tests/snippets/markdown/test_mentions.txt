@@ -1,0 +1,47 @@
+---input---
+Bump by @dependabot[bot] and @github-actions[bot], @octocat and @app[tag], #open-source
+@user[foo](https://example.com) @user[a][b] @user[x y]
+
+---tokens---
+'Bump'        Text
+' '           Text
+'by'          Text
+' '           Text
+'@dependabot[bot]' Name.Entity
+' '           Text
+'and'         Text
+' '           Text
+'@github-actions[bot]' Name.Entity
+','           Text
+' '           Text
+'@octocat'    Name.Entity
+' '           Text
+'and'         Text
+' '           Text
+'@app[tag]'   Name.Entity
+','           Text
+' '           Text
+'#open-source' Name.Entity
+'\n'          Text.Whitespace
+
+'@user'       Name.Entity
+'['           Text
+'foo'         Name.Tag
+']'           Text
+'('           Text
+'https://example.com' Name.Attribute
+')'           Text
+' '           Text
+'@user'       Name.Entity
+'['           Text
+'a'           Name.Tag
+']'           Text
+'['           Text
+'b'           Name.Label
+']'           Text
+' '           Text
+'@user'       Name.Entity
+'[x'          Text
+' '           Text
+'y]'          Text
+'\n'          Text.Whitespace

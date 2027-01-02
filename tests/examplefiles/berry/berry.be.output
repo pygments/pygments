@@ -64,9 +64,9 @@
 '.1e-3'       Literal.Number.Float
 '\n\n'        Text.Whitespace
 
-'import'      Keyword.Reserved
+'import'      Keyword.Namespace
 ' '           Text.Whitespace
-'string'      Name
+'string'      Name.Namespace
 ' '           Text.Whitespace
 'as'          Keyword.Reserved
 ' '           Text.Whitespace
@@ -131,7 +131,7 @@
 '('           Punctuation
 'mystring'    Name
 '.'           Punctuation
-'format'      Name.Function
+'format'      Name.Function.Call
 '('           Punctuation
 '"hello %s"'  Literal.String.Double
 ','           Punctuation
@@ -210,7 +210,7 @@
 'self'        Keyword.Reserved
 ')'           Punctuation
 '.'           Punctuation
-'init'        Name.Function
+'init'        Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n        '  Text.Whitespace
@@ -336,7 +336,7 @@
 '\n        '  Text.Whitespace
 'arr'         Name
 '.'           Punctuation
-'push'        Name.Function
+'push'        Name.Function.Call
 '('           Punctuation
 '\n            ' Text.Whitespace
 'def'         Keyword.Declaration
@@ -401,7 +401,7 @@
 
 'print'       Name.Builtin
 '('           Punctuation
-'definitive'  Name.Function
+'definitive'  Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
 "'test'"      Literal.String.Single
@@ -415,14 +415,14 @@
 ' '           Text.Whitespace
 ':'           Operator
 ' '           Text.Whitespace
-'count'       Name.Function
+'count'       Name.Function.Call
 '('           Punctuation
 '6'           Literal.Number.Integer
 ')'           Punctuation
 '\n    '      Text.Whitespace
 'print'       Name.Builtin
 '('           Punctuation
-'xx'          Name.Function
+'xx'          Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -438,9 +438,9 @@
 'count'       Name
 '\n\n\n'      Text.Whitespace
 
-'import'      Keyword.Reserved
+'import'      Keyword.Namespace
 ' '           Text.Whitespace
-'time'        Name
+'time'        Name.Namespace
 '\n\n'        Text.Whitespace
 
 'c'           Name
@@ -449,7 +449,7 @@
 ' '           Text.Whitespace
 'time'        Name
 '.'           Punctuation
-'clock'       Name.Function
+'clock'       Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -490,7 +490,7 @@
 ' '           Text.Whitespace
 'time'        Name
 '.'           Punctuation
-'clock'       Name.Function
+'clock'       Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -509,7 +509,7 @@
 ' '           Text.Whitespace
 'time'        Name
 '.'           Punctuation
-'clock'       Name.Function
+'clock'       Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -537,7 +537,7 @@
 ' '           Text.Whitespace
 'time'        Name
 '.'           Punctuation
-'clock'       Name.Function
+'clock'       Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -630,7 +630,7 @@
 '.'           Punctuation
 'l'           Name.Attribute
 '.'           Punctuation
-'insert'      Name.Function
+'insert'      Name.Function.Call
 '('           Punctuation
 'v'           Name
 ')'           Punctuation
@@ -643,7 +643,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'node'        Name.Function
+'node'        Name.Function.Call
 '('           Punctuation
 'v'           Name
 ')'           Punctuation
@@ -662,7 +662,7 @@
 '.'           Punctuation
 'r'           Name.Attribute
 '.'           Punctuation
-'insert'      Name.Function
+'insert'      Name.Function.Call
 '('           Punctuation
 'v'           Name
 ')'           Punctuation
@@ -675,7 +675,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'node'        Name.Function
+'node'        Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
 'v'           Name
@@ -706,7 +706,7 @@
 '.'           Punctuation
 'l'           Name.Attribute
 '.'           Punctuation
-'sort'        Name.Function
+'sort'        Name.Function.Call
 '('           Punctuation
 'l'           Name
 ')'           Punctuation
@@ -715,7 +715,7 @@
 '\n        '  Text.Whitespace
 'l'           Name
 '.'           Punctuation
-'push'        Name.Function
+'push'        Name.Function.Call
 '('           Punctuation
 'self'        Keyword.Reserved
 '.'           Punctuation
@@ -734,7 +734,7 @@
 '.'           Punctuation
 'r'           Name.Attribute
 '.'           Punctuation
-'sort'        Name.Function
+'sort'        Name.Function.Call
 '('           Punctuation
 'l'           Name
 ')'           Punctuation
@@ -772,7 +772,7 @@
 '.'           Punctuation
 'root'        Name.Attribute
 '.'           Punctuation
-'insert'      Name.Function
+'insert'      Name.Function.Call
 '('           Punctuation
 'v'           Name
 ')'           Punctuation
@@ -785,7 +785,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'node'        Name.Function
+'node'        Name.Function.Call
 '('           Punctuation
 'v'           Name
 ')'           Punctuation
@@ -819,7 +819,7 @@
 '.'           Punctuation
 'root'        Name.Attribute
 '.'           Punctuation
-'sort'        Name.Function
+'sort'        Name.Function.Call
 '('           Punctuation
 'l'           Name
 ')'           Punctuation
@@ -842,14 +842,14 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'btree'       Name.Function
+'btree'       Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
 
 'tree'        Name
 '.'           Punctuation
-'insert'      Name.Function
+'insert'      Name.Function.Call
 '('           Punctuation
 '-100'        Literal.Number.Integer
 ')'           Punctuation
@@ -857,7 +857,7 @@
 
 'tree'        Name
 '.'           Punctuation
-'insert'      Name.Function
+'insert'      Name.Function.Call
 '('           Punctuation
 '5'           Literal.Number.Integer
 ')'           Punctuation
@@ -866,7 +866,7 @@
 
 'tree'        Name
 '.'           Punctuation
-'insert'      Name.Function
+'insert'      Name.Function.Call
 '('           Punctuation
 '3'           Literal.Number.Integer
 ')'           Punctuation
@@ -875,7 +875,7 @@
 
 'tree'        Name
 '.'           Punctuation
-'insert'      Name.Function
+'insert'      Name.Function.Call
 '('           Punctuation
 '9'           Literal.Number.Integer
 ')'           Punctuation
@@ -884,7 +884,7 @@
 
 'tree'        Name
 '.'           Punctuation
-'insert'      Name.Function
+'insert'      Name.Function.Call
 '('           Punctuation
 '10'          Literal.Number.Integer
 ')'           Punctuation
@@ -893,7 +893,7 @@
 
 'tree'        Name
 '.'           Punctuation
-'insert'      Name.Function
+'insert'      Name.Function.Call
 '('           Punctuation
 '10000000'    Literal.Number.Integer
 ')'           Punctuation
@@ -902,7 +902,7 @@
 
 'tree'        Name
 '.'           Punctuation
-'insert'      Name.Function
+'insert'      Name.Function.Call
 '('           Punctuation
 '1'           Literal.Number.Integer
 ')'           Punctuation
@@ -911,7 +911,7 @@
 
 'tree'        Name
 '.'           Punctuation
-'insert'      Name.Function
+'insert'      Name.Function.Call
 '('           Punctuation
 '-1'          Literal.Number.Integer
 ')'           Punctuation
@@ -920,7 +920,7 @@
 
 'tree'        Name
 '.'           Punctuation
-'insert'      Name.Function
+'insert'      Name.Function.Call
 '('           Punctuation
 '-10'         Literal.Number.Integer
 ')'           Punctuation
@@ -931,7 +931,7 @@
 '('           Punctuation
 'tree'        Name
 '.'           Punctuation
-'sort'        Name.Function
+'sort'        Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -1056,16 +1056,16 @@
 '"pi ="'      Literal.String.Double
 ','           Punctuation
 ' '           Text.Whitespace
-'cpi'         Name.Function
+'cpi'         Name.Function.Call
 '('           Punctuation
 '100'         Literal.Number.Integer
 ')'           Punctuation
 ')'           Punctuation
 '\n\n'        Text.Whitespace
 
-'import'      Keyword.Reserved
+'import'      Keyword.Namespace
 ' '           Text.Whitespace
-'debug'       Name
+'debug'       Name.Namespace
 '\n\n'        Text.Whitespace
 
 'def'         Keyword.Declaration
@@ -1118,7 +1118,7 @@
 '\n        '  Text.Whitespace
 'debug'       Name
 '.'           Punctuation
-'traceback'   Name.Function
+'traceback'   Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n    '      Text.Whitespace
@@ -1128,14 +1128,14 @@
 'end'         Keyword
 '\n\n'        Text.Whitespace
 
-'test_func'   Name.Function
+'test_func'   Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n\n'        Text.Whitespace
 
-'import'      Keyword.Reserved
+'import'      Keyword.Namespace
 ' '           Text.Whitespace
-'time'        Name
+'time'        Name.Namespace
 '\n\n'        Text.Whitespace
 
 'def'         Keyword.Declaration
@@ -1162,7 +1162,7 @@
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'fib'         Name.Function
+'fib'         Name.Function.Call
 '('           Punctuation
 'x'           Name
 ' '           Text.Whitespace
@@ -1173,7 +1173,7 @@
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
-'fib'         Name.Function
+'fib'         Name.Function.Call
 '('           Punctuation
 'x'           Name
 ' '           Text.Whitespace
@@ -1192,7 +1192,7 @@
 ' '           Text.Whitespace
 'time'        Name
 '.'           Punctuation
-'clock'       Name.Function
+'clock'       Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -1202,7 +1202,7 @@
 '"fib:"'      Literal.String.Double
 ','           Punctuation
 ' '           Text.Whitespace
-'fib'         Name.Function
+'fib'         Name.Function.Call
 '('           Punctuation
 '38'          Literal.Number.Integer
 ')'           Punctuation
@@ -1218,7 +1218,7 @@
 ' '           Text.Whitespace
 'time'        Name
 '.'           Punctuation
-'clock'       Name.Function
+'clock'       Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -1231,23 +1231,23 @@
 ')'           Punctuation
 '\n\n'        Text.Whitespace
 
-'import'      Keyword.Reserved
+'import'      Keyword.Namespace
 ' '           Text.Whitespace
-'time'        Name
+'time'        Name.Namespace
 '\n'          Text.Whitespace
 
-'import'      Keyword.Reserved
+'import'      Keyword.Namespace
 ' '           Text.Whitespace
-'math'        Name
+'math'        Name.Namespace
 '\n\n'        Text.Whitespace
 
 'math'        Name
 '.'           Punctuation
-'srand'       Name.Function
+'srand'       Name.Function.Call
 '('           Punctuation
 'time'        Name
 '.'           Punctuation
-'time'        Name.Function
+'time'        Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -1259,7 +1259,7 @@
 ' '           Text.Whitespace
 'math'        Name
 '.'           Punctuation
-'rand'        Name.Function
+'rand'        Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -1429,16 +1429,16 @@
 'end'         Keyword
 '\n\n'        Text.Whitespace
 
-'import'      Keyword.Reserved
+'import'      Keyword.Namespace
 ' '           Text.Whitespace
-'json'        Name
+'json'        Name.Namespace
 '\n'          Text.Whitespace
 
 'print'       Name.Builtin
 '('           Punctuation
 'json'        Name
 '.'           Punctuation
-'load'        Name.Function
+'load'        Name.Function.Call
 '('           Punctuation
 '\'{"key": "value"}\'' Literal.String.Single
 ')'           Punctuation
@@ -1449,7 +1449,7 @@
 '('           Punctuation
 'json'        Name
 '.'           Punctuation
-'dump'        Name.Function
+'dump'        Name.Function.Call
 '('           Punctuation
 '{'           Punctuation
 "'test key'"  Literal.String.Single
@@ -1465,7 +1465,7 @@
 '('           Punctuation
 'json'        Name
 '.'           Punctuation
-'dump'        Name.Function
+'dump'        Name.Function.Call
 '('           Punctuation
 '{'           Punctuation
 "'key1'"      Literal.String.Single
@@ -1541,14 +1541,14 @@
 '-'           Operator
 '>'           Operator
 ' '           Text.Whitespace
-'f'           Name.Function
+'f'           Name.Function.Call
 '('           Punctuation
 '/'           Operator
 'n'           Name
 '-'           Operator
 '>'           Operator
 ' '           Text.Whitespace
-'x'           Name.Function
+'x'           Name.Function.Call
 '('           Punctuation
 'x'           Name
 ')'           Punctuation
@@ -1563,14 +1563,14 @@
 '-'           Operator
 '>'           Operator
 ' '           Text.Whitespace
-'f'           Name.Function
+'f'           Name.Function.Call
 '('           Punctuation
 '/'           Operator
 'n'           Name
 '-'           Operator
 '>'           Operator
 ' '           Text.Whitespace
-'x'           Name.Function
+'x'           Name.Function.Call
 '('           Punctuation
 'x'           Name
 ')'           Punctuation
@@ -1599,7 +1599,7 @@
 ' '           Text.Whitespace
 '?'           Operator
 ' '           Text.Whitespace
-'f'           Name.Function
+'f'           Name.Function.Call
 '('           Punctuation
 'x'           Name
 ' '           Text.Whitespace
@@ -1621,7 +1621,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'Y'           Name.Function
+'Y'           Name.Function.Call
 '('           Punctuation
 'F'           Name
 ')'           Punctuation
@@ -1633,16 +1633,16 @@
 ' '           Text.Whitespace
 '..'          Operator
 ' '           Text.Whitespace
-'fact'        Name.Function
+'fact'        Name.Function.Call
 '('           Punctuation
 '10'          Literal.Number.Integer
 ')'           Punctuation
 ')'           Punctuation
 '\n\n'        Text.Whitespace
 
-'import'      Keyword.Reserved
+'import'      Keyword.Namespace
 ' '           Text.Whitespace
-'os'          Name
+'os'          Name.Namespace
 '\n\n'        Text.Whitespace
 
 'def'         Keyword.Declaration
@@ -1669,7 +1669,7 @@
 ' '           Text.Whitespace
 'os'          Name
 '.'           Punctuation
-'listdir'     Name.Function
+'listdir'     Name.Function.Call
 '('           Punctuation
 'path'        Name
 ')'           Punctuation
@@ -1684,7 +1684,7 @@
 '.'           Punctuation
 'path'        Name.Attribute
 '.'           Punctuation
-'join'        Name.Function
+'join'        Name.Function.Call
 '('           Punctuation
 'path'        Name
 ','           Punctuation
@@ -1698,7 +1698,7 @@
 '.'           Punctuation
 'path'        Name.Attribute
 '.'           Punctuation
-'isfile'      Name.Function
+'isfile'      Name.Function.Call
 '('           Punctuation
 'fullname'    Name
 ')'           Punctuation
@@ -1723,7 +1723,7 @@
 'fullname'    Name
 ')'           Punctuation
 '\n            ' Text.Whitespace
-'scandir'     Name.Function
+'scandir'     Name.Function.Call
 '('           Punctuation
 'fullname'    Name
 ')'           Punctuation
@@ -1736,7 +1736,7 @@
 'end'         Keyword
 '\n\n'        Text.Whitespace
 
-'scandir'     Name.Function
+'scandir'     Name.Function.Call
 '('           Punctuation
 "'.'"         Literal.String.Single
 ')'           Punctuation
@@ -1925,7 +1925,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'once'        Name.Function
+'once'        Name.Function.Call
 '('           Punctuation
 'left'        Name
 ','           Punctuation
@@ -1935,7 +1935,7 @@
 ' '           Text.Whitespace
 '# get index of pivot for divide and conquer' Comment.Single
 '\n            ' Text.Whitespace
-'_sort'       Name.Function
+'_sort'       Name.Function.Call
 '('           Punctuation
 'left'        Name
 ','           Punctuation
@@ -1949,7 +1949,7 @@
 ' '           Text.Whitespace
 '# sort the data on the left' Comment.Single
 '\n            ' Text.Whitespace
-'_sort'       Name.Function
+'_sort'       Name.Function.Call
 '('           Punctuation
 'index'       Name
 ' '           Text.Whitespace
@@ -1969,7 +1969,7 @@
 '\n    '      Text.Whitespace
 '# start quick sort' Comment.Single
 '\n    '      Text.Whitespace
-'_sort'       Name.Function
+'_sort'       Name.Function.Call
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -1993,9 +1993,9 @@
 'end'         Keyword
 '\n\n'        Text.Whitespace
 
-'import'      Keyword.Reserved
+'import'      Keyword.Namespace
 ' '           Text.Whitespace
-'time'        Name
+'time'        Name.Namespace
 ','           Punctuation
 ' '           Text.Whitespace
 'math'        Name
@@ -2003,11 +2003,11 @@
 
 'math'        Name
 '.'           Punctuation
-'srand'       Name.Function
+'srand'       Name.Function.Call
 '('           Punctuation
 'time'        Name
 '.'           Punctuation
-'time'        Name.Function
+'time'        Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -2040,11 +2040,11 @@
 '\n    '      Text.Whitespace
 'data'        Name
 '.'           Punctuation
-'push'        Name.Function
+'push'        Name.Function.Call
 '('           Punctuation
 'math'        Name
 '.'           Punctuation
-'rand'        Name.Function
+'rand'        Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -2062,7 +2062,7 @@
 
 'print'       Name.Builtin
 '('           Punctuation
-'qsort'       Name.Function
+'qsort'       Name.Function.Call
 '('           Punctuation
 'data'        Name
 ')'           Punctuation
@@ -2078,15 +2078,15 @@
 'msg'         Name
 ')'           Punctuation
 '\n        '  Text.Whitespace
-'import'      Keyword.Reserved
+'import'      Keyword.Namespace
 ' '           Text.Whitespace
-'string'      Name
+'string'      Name.Namespace
 '\n        '  Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
 'string'      Name
 '.'           Punctuation
-'split'       Name.Function
+'split'       Name.Function.Call
 '('           Punctuation
 'msg'         Name
 ','           Punctuation
@@ -2117,7 +2117,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '!'           Operator
-'ismult'      Name.Function
+'ismult'      Name.Function.Call
 '('           Punctuation
 'msg'         Name
 ')'           Punctuation
@@ -2176,7 +2176,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '!'           Operator
-'ismult'      Name.Function
+'ismult'      Name.Function.Call
 '('           Punctuation
 'm'           Name
 ')'           Punctuation
@@ -2276,7 +2276,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'multline'    Name.Function
+'multline'    Name.Function.Call
 '('           Punctuation
 'src'         Name
 ','           Punctuation
@@ -2309,7 +2309,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'fun'         Name.Function
+'fun'         Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n            ' Text.Whitespace
@@ -2335,9 +2335,9 @@
 ' '           Text.Whitespace
 'm'           Name
 '\n            ' Text.Whitespace
-'import'      Keyword.Reserved
+'import'      Keyword.Namespace
 ' '           Text.Whitespace
-'debug'       Name
+'debug'       Name.Namespace
 '\n            ' Text.Whitespace
 'print'       Name.Builtin
 '('           Punctuation
@@ -2354,7 +2354,7 @@
 '\n            ' Text.Whitespace
 'debug'       Name
 '.'           Punctuation
-'traceback'   Name.Function
+'traceback'   Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n        '  Text.Whitespace
@@ -2378,7 +2378,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'parse'       Name.Function
+'parse'       Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n            ' Text.Whitespace
@@ -2391,7 +2391,7 @@
 ' '           Text.Whitespace
 'nil'         Keyword.Constant
 '\n                ' Text.Whitespace
-'run'         Name.Function
+'run'         Name.Function.Call
 '('           Punctuation
 'fun'         Name
 ')'           Punctuation
@@ -2407,7 +2407,7 @@
 '"Berry Berry REPL!"' Literal.String.Double
 ')'           Punctuation
 '\n    '      Text.Whitespace
-'repl'        Name.Function
+'repl'        Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -2441,9 +2441,9 @@
 ')'           Punctuation
 '\n\n'        Text.Whitespace
 
-'import'      Keyword.Reserved
+'import'      Keyword.Namespace
 ' '           Text.Whitespace
-'string'      Name
+'string'      Name.Namespace
 ' '           Text.Whitespace
 'as'          Keyword.Reserved
 ' '           Text.Whitespace
@@ -2454,7 +2454,7 @@
 '('           Punctuation
 's'           Name
 '.'           Punctuation
-'hex'         Name.Function
+'hex'         Name.Function.Call
 '('           Punctuation
 '0x45678ABCD' Literal.Number.Hex
 ','           Punctuation
@@ -2669,23 +2669,23 @@
 
 'print'       Name.Builtin
 '('           Punctuation
-'bin'         Name.Function
+'bin'         Name.Function.Call
 '('           Punctuation
 '33'          Literal.Number.Integer
 ')'           Punctuation
 ')'           Punctuation
 '\n\n'        Text.Whitespace
 
-'import'      Keyword.Reserved
+'import'      Keyword.Namespace
 ' '           Text.Whitespace
-'string'      Name
+'string'      Name.Namespace
 '\n\n'        Text.Whitespace
 
 'print'       Name.Builtin
 '('           Punctuation
 'string'      Name
 '.'           Punctuation
-'format'      Name.Function
+'format'      Name.Function.Call
 '('           Punctuation
 "'%.3d'"      Literal.String.Single
 ','           Punctuation
@@ -2699,7 +2699,7 @@
 '('           Punctuation
 'string'      Name
 '.'           Punctuation
-'format'      Name.Function
+'format'      Name.Function.Call
 '('           Punctuation
 "'%.3f'"      Literal.String.Single
 ','           Punctuation
@@ -2713,7 +2713,7 @@
 '('           Punctuation
 'string'      Name
 '.'           Punctuation
-'format'      Name.Function
+'format'      Name.Function.Call
 '('           Punctuation
 "'%20.7f'"    Literal.String.Single
 ','           Punctuation
@@ -2728,7 +2728,7 @@
 '('           Punctuation
 'string'      Name
 '.'           Punctuation
-'format'      Name.Function
+'format'      Name.Function.Call
 '('           Punctuation
 "'-- %-40s ---'" Literal.String.Single
 ','           Punctuation
@@ -2742,7 +2742,7 @@
 '('           Punctuation
 'string'      Name
 '.'           Punctuation
-'format'      Name.Function
+'format'      Name.Function.Call
 '('           Punctuation
 "'-- %40s ---'" Literal.String.Single
 ','           Punctuation

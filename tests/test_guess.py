@@ -14,6 +14,7 @@ import pytest
 from pygments.lexers import (
     _fn_matches,
     find_lexer_class_by_name,
+    find_lexer_class_for_filename,
     get_lexer_by_name,
     get_lexer_for_filename,
     guess_lexer,
@@ -21,6 +22,9 @@ from pygments.lexers import (
 )
 from pygments.lexers.basic import CbmBasicV2Lexer
 from pygments.lexers.ecl import ECLLexer
+from pygments.lexers.idl import IDLLexer
+from pygments.lexers.redis import RedisLexer
+from pygments.lexers.scdoc import ScdocLexer
 
 TESTDIR = Path(__file__).resolve().parent
 
@@ -64,6 +68,32 @@ def get_input(lexer, filename):
     return Path(TESTDIR, 'examplefiles', lexer, filename).read_text(encoding='utf-8')
 
 
+@pytest.mark.parametrize(('filename', 'alias'), [
+    ('src/.py', 'python'),                # '*' can match an empty stem
+    ('templates/page.html.j2', 'html+django'),
+    ('Dockerfile', 'docker'),             # exact basename
+    ('not.Dockerfile', None),             # same suffix as an exact basename
+    ('demo.xbm', 'c'),                    # character class in the suffix
+    ('Kconfig.board', 'kconfig'),         # wildcard spanning a dot
+    ('py', None),                         # '*.py' needs a literal dot
+    ('/etc/bash.bashrc', 'bash'),         # Debian's system-wide bashrc
+    ('.bash_profile', 'bash'),
+    ('.bash_logout', 'bash'),
+])
+def test_find_lexer_by_filename_pattern(filename, alias):
+    expected = find_lexer_class_by_name(alias) if alias else None
+    assert find_lexer_class_for_filename(filename) is expected
+
+
+@pytest.mark.parametrize(('code', 'alias'), [
+    ('#!/usr/bin/python3\n', 'python'),
+    ('all: $(OBJECTS)\n', 'make'),
+])
+def test_find_lexer_by_filename_with_competing_patterns(code, alias):
+    # Makefile.* and *.py must both participate in content-based ranking.
+    assert find_lexer_class_for_filename('Makefile.py', code) is find_lexer_class_by_name(alias)
+
+
 @pytest.mark.skip(reason="This is identified as T-SQL")
 def test_guess_lexer_fsharp():
     lx = guess_lexer(get_input('fsharp', 'Deflate.fs'))
@@ -73,6 +103,35 @@ def test_guess_lexer_fsharp():
 def test_guess_lexer_brainfuck():
     lx = guess_lexer('>>[-]<<[->>+<<]')
     assert lx.__class__.__name__ == 'BrainfuckLexer'
+
+
+@pytest.mark.parametrize('header', ['#compdef xcodebuild', '#compdef\t-k complete-word ^X'])
+def test_guess_zsh_completion(header):
+    lexer = guess_lexer(f'{header}\n_arguments "*:file:_files"\n')
+    assert type(lexer) is find_lexer_class_by_name('zsh')
+
+
+@pytest.mark.parametrize('text', ['#compdefinition xcodebuild', '# comment\n#compdef xcodebuild'])
+def test_zsh_completion_requires_initial_directive(text):
+    assert not get_lexer_by_name('zsh').analyse_text(text)
+
+
+def test_guess_lexer_hlsl():
+    assert guess_lexer(get_input('hlsl', 'example.hlsl')).name == 'HLSL'
+    assert guess_lexer(
+        '[NUMTHREADS(GROUP_SIZE, 1, 1)]\nvoid run(uint3 id : sv_groupid) {}'
+    ).name == 'HLSL'
+
+
+@pytest.mark.parametrize('text', [
+    '[numthreads(8, 1, 1)]\nsemantic: SV_DispatchThreadID',
+    "SELECT '[numthreads(8, 1, 1)]' AS attribute, ': SV_GroupIndex' AS semantic;",
+    '-- [numthreads(8, 1, 1)]\n-- semantic: SV_GroupID\nSELECT 42;',
+    '[numthreads(8, 1, 1)]\nvoid run() {}\n// semantic: SV_GroupIndex',
+    'class T {\n [NumThreads(8,1,1)]\n void Run(uint id /* semantic: SV_GroupID */) {}\n}',
+])
+def test_hlsl_does_not_guess_from_unrelated_names(text):
+    assert get_lexer_by_name('hlsl').analyse_text(text) == 0
 
 
 def test_guess_lexer_singularity():
@@ -244,6 +303,51 @@ def test_guess_carbon_lexer():
     lexer = guess_lexer(code)
     assert lexer.__class__.__name__ == 'CarbonLexer'
 
+
+def test_fasta_analyse_text():
+    analyse = get_lexer_by_name('fasta').analyse_text
+    assert analyse('>seq description\nACGTNN--\n>other\nMELK*\n') == 0.1
+    assert analyse('> quoted text\nordinary prose\n') == 0.0
+    assert analyse('>seq\nnot a sequence!\n') == 0.0
+    assert analyse('>seq\n') == 0.0
+
+
+@pytest.mark.parametrize(
+    'filename, code, expected',
+    [
+        # Both lexers claim "*.pl", so only analyse_text() can tell them apart.
+        ('example.pl', "#!/usr/bin/perl\nprint 'Hello';\n", 'PerlLexer'),
+        # Likewise for "*.bas".
+        ('example.bas', '10 PRINT "HELLO"\n20 GOTO 10\n', 'CbmBasicV2Lexer'),
+    ],
+)
+def test_lexer_for_filename_bytes_code(filename, code, expected):
+    """The *code* argument of the filename based lexer APIs may be given as
+    bytes.  It must be decoded before it reaches ``analyse_text()``, which
+    always expects a string, otherwise content based disambiguation silently
+    stops working.
+    """
+    assert get_lexer_for_filename(filename, code).__class__.__name__ == expected
+    assert get_lexer_for_filename(filename, code.encode()).__class__.__name__ == expected
+    assert find_lexer_class_for_filename(filename, code.encode()).__name__ == expected
+
+
+@pytest.mark.parametrize(
+    'filename, code, expected',
+    [
+        ('_form.html.erb', '<ul>\n<% @items.each do |i| %>\n<li><%= i %></li>\n<% end %>\n</ul>\n',
+         'RhtmlLexer'),
+        ('feed.xml.erb', '<feed><title><%= @t %></title></feed>\n', 'XmlErbLexer'),
+        ('style.css.erb', 'body { color: <%= @color %>; }\n', 'CssErbLexer'),
+        ('app.js.erb', 'var x = <%= @data.to_json %>;\n', 'JavascriptErbLexer'),
+    ],
+)
+def test_erb_file_names(filename, code, expected):
+    """The file name names the language around the ERB tags."""
+    assert get_lexer_for_filename(filename).__class__.__name__ == expected
+    assert get_lexer_for_filename(filename, code).__class__.__name__ == expected
+
+
 def test_cbmbasicv2_analyse_text():
     text = "10 PRINT \"PART 1\""
     res = CbmBasicV2Lexer.analyse_text(text)
@@ -330,6 +434,14 @@ def test_filename_matching(example_file):
     assert matches, f"No {klass.filenames} patterns matches {example_file.name!r}"
 
 
+def test_guess_lexer_redis():
+    session = '127.0.0.1:6379> SET k v\nOK\n'
+    assert RedisLexer.analyse_text(session) > 0
+    chat = '12:30> good morning\n12:31> how are you\n'
+    assert RedisLexer.analyse_text(chat) == 0
+    assert guess_lexer(chat).name != 'Redis'
+
+
 def test_objc_file():
     lx = guess_lexer(get_input('objective-c', 'objc_example.m'))
     assert lx.__class__.__name__ == 'ObjectiveCLexer'
@@ -338,3 +450,67 @@ def test_objc_file():
 def test_mumps_file():
     lx = guess_lexer(get_input('mumps', 'EXAMPLE.m'))
     assert lx.__class__.__name__ == 'MumpsLexer'
+
+
+@pytest.mark.parametrize('text', [
+    '',
+    'some_underlined_text',
+    '*bold* _underlined_',
+    'tool(0)\n_underlined_',
+    'tool(8)\n*bold*',
+    'tool(1) trailing text\n_underlined_',
+    '\ntool(1)\n_underlined_',
+])
+def test_scdoc_needs_a_preamble(text):
+    assert ScdocLexer.analyse_text(text) == 0
+
+
+@pytest.mark.parametrize('text, score', [
+    ('tool(1)', 0.5),
+    ('tool(7) "left footer"\n*bold*', 0.51),
+    ('tool(1) "left footer" "center header"\n_underlined_', 0.51),
+    ('tool(1)\n*bold* _underlined_', 0.52),
+])
+def test_scdoc_preamble_confidence(text, score):
+    assert ScdocLexer.analyse_text(text) == pytest.approx(score)
+    assert isinstance(guess_lexer(text), ScdocLexer)
+
+
+def test_python_underscore_is_not_scdoc():
+    text = 'def my_func(param1, param2):\n  print(f"{param1} {param2}")'
+    assert not isinstance(guess_lexer(text), ScdocLexer)
+
+
+def test_guess_python_function_header():
+    text = 'def my_func(param1, param2):\n  print(f"{param1} {param2}")'
+    assert guess_lexer(text).name == 'Python'
+
+
+def test_pro_file_of_idl_is_not_prolog():
+    text = ('pro hello, x\n'
+            '  compile_opt idl2\n'
+            '  print, x\n'
+            'end\n')
+    assert isinstance(get_lexer_for_filename('hello.pro', text), IDLLexer)
+    assert isinstance(guess_lexer_for_filename('hello.pro', text), IDLLexer)
+
+
+def test_pro_file_of_prolog_is_not_idl():
+    text = 'parent(X, Y) :- father(X, Y).\nprofile(a).\n'
+    assert not isinstance(get_lexer_for_filename('family.pro', text), IDLLexer)
+    assert IDLLexer.analyse_text('program foo\nfunction foo(x)\n  pro = 1\n') == 0
+
+
+@pytest.mark.parametrize('shebang, name', [
+    ('#!/usr/bin/env lua', 'Lua'),
+    ('#!/usr/bin/lua5.4', 'Lua'),
+    ('#!/usr/bin/env luajit', 'Lua'),
+    ('#!/usr/bin/env moon', 'MoonScript'),
+])
+def test_guess_lua_shebang(shebang, name):
+    assert guess_lexer(f'{shebang}\nprint(1)\n').name == name
+
+
+def test_guess_lua_vim_modeline():
+    text = "local foo = 'bar'\n-- vim: set syntax=lua:\n"
+    assert guess_lexer(text).name == 'Lua'

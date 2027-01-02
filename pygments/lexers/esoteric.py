@@ -121,7 +121,7 @@ class CAmkESLexer(RegexLexer):
 
             # Whitespace, comments
             (r'\s+', Whitespace),
-            (r'/\*[\s\S]*?\*/', Comment),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment),
             (r'//.*$', Comment),
 
             (r'[\[(){},.;\]]', Punctuation),
@@ -195,7 +195,7 @@ class CapDLLexer(RegexLexer):
 
             # Whitespace, comments
             (r'\s+', Whitespace),
-            (r'/\*[\s\S]*?\*/', Comment),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment),
             (r'(//|--).*$', Comment),
 
             (r'[<>\[(){},:;=\]]', Punctuation),
@@ -252,7 +252,7 @@ class RedcodeLexer(RegexLexer):
             (r';.*$', Comment.Single),
             # Lexemes:
             #  Identifiers
-            (r'\b({})\b'.format('|'.join(opcodes)), Name.Function),
+            (r'\b({})\b'.format('|'.join(opcodes)), Name.Builtin),
             (r'\b({})\b'.format('|'.join(modifiers)), Name.Decorator),
             (r'[A-Za-z_]\w+', Name),
             #  Operators

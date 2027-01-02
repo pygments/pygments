@@ -532,7 +532,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'SimpleRecord' Name.Function
+'SimpleRecord' Name.Function.Call
 '('           Punctuation
 '$'           Operator
 'field1'      Name
@@ -741,7 +741,7 @@
 '       '     Text.Whitespace
 'print'       Keyword
 ' '           Text.Whitespace
-'fmt'         Name.Function
+'fmt'         Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'error '      Literal.String
@@ -1015,7 +1015,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'myfunction'  Name.Function
+'myfunction'  Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
 '"'           Literal.String
@@ -1056,7 +1056,7 @@
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
-'myevent'     Name.Function
+'myevent'     Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'hello scheduled event' Literal.String

@@ -1,0 +1,87 @@
+---input---
+var a = $"{amount:#,##0.00} {x,10:F2}";
+var b = $@"{t:hh\:mm} {(c ? 1 : 2)} {{lit}}";
+var d = $"unterminated
+int e = 1;
+
+---tokens---
+'var'         Keyword.Type
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$'           Literal.String.Affix
+'"'           Literal.String.Double
+'{'           Literal.String.Interpol
+'amount'      Name
+':'           Literal.String.Interpol
+'#,##0.00'    Literal.String.Double
+'}'           Literal.String.Interpol
+' '           Literal.String.Double
+'{'           Literal.String.Interpol
+'x'           Name
+','           Punctuation
+'10'          Literal.Number.Integer
+':'           Literal.String.Interpol
+'F2'          Literal.String.Double
+'}'           Literal.String.Interpol
+'"'           Literal.String.Double
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'var'         Keyword.Type
+' '           Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$@'          Literal.String.Affix
+'"'           Literal.String.Double
+'{'           Literal.String.Interpol
+'t'           Name
+':'           Literal.String.Interpol
+'hh\\:mm'     Literal.String.Double
+'}'           Literal.String.Interpol
+' '           Literal.String.Double
+'{'           Literal.String.Interpol
+'('           Punctuation
+'c'           Name
+' '           Text.Whitespace
+'?'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+':'           Punctuation
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+')'           Punctuation
+'}'           Literal.String.Interpol
+' '           Literal.String.Double
+'{{'          Literal.String.Double
+'lit'         Literal.String.Double
+'}}'          Literal.String.Double
+'"'           Literal.String.Double
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'var'         Keyword.Type
+' '           Text.Whitespace
+'d'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$'           Literal.String.Affix
+'"'           Literal.String.Double
+'unterminated' Literal.String.Double
+'\n'          Literal.String.Double
+
+'int'         Keyword.Type
+' '           Text.Whitespace
+'e'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace

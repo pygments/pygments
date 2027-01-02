@@ -1,0 +1,68 @@
+---input---
+SELECT 42, 1.5, .5, 1., 1.5e3, 1e-3, .5E+2
+FROM t1.c1 WHERE x>.5 AND t."a".b = 1;
+FOR i IN 1..10 LOOP
+
+---tokens---
+'SELECT'      Keyword
+' '           Text.Whitespace
+'42'          Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'1.5'         Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'.5'          Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1.'          Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1.5e3'       Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1e-3'        Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'.5E+2'       Literal.Number.Float
+'\n'          Text.Whitespace
+
+'FROM'        Keyword
+' '           Text.Whitespace
+'t1'          Name
+'.'           Punctuation
+'c1'          Name
+' '           Text.Whitespace
+'WHERE'       Keyword
+' '           Text.Whitespace
+'x'           Name
+'>'           Operator
+'.5'          Literal.Number.Float
+' '           Text.Whitespace
+'AND'         Keyword
+' '           Text.Whitespace
+'t'           Name
+'.'           Punctuation
+'"a"'         Literal.String.Symbol
+'.'           Punctuation
+'b'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'FOR'         Keyword
+' '           Text.Whitespace
+'i'           Name
+' '           Text.Whitespace
+'IN'          Keyword
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'.'           Punctuation
+'.'           Punctuation
+'10'          Literal.Number.Integer
+' '           Text.Whitespace
+'LOOP'        Name
+'\n'          Text.Whitespace

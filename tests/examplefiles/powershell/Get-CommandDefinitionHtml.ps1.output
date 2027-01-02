@@ -127,7 +127,7 @@
 ' '           Text
 '='           Punctuation
 ' '           Text
-'0'           Name
+'0'           Literal.Number.Integer
 '\n        '  Text
 '$_'          Name.Variable
 '.'           Punctuation
@@ -142,7 +142,7 @@
 'if'          Keyword
 ' '           Text
 '('           Punctuation
-'0'           Name
+'0'           Literal.Number.Integer
 ' '           Text
 '-eq'         Operator
 ' '           Text
@@ -151,14 +151,20 @@
 ' '           Text
 '%'           Punctuation
 ' '           Text
-'8'           Name
+'8'           Literal.Number.Integer
 ')'           Punctuation
 ')'           Punctuation
 ' '           Text
 '{'           Punctuation
 '\n'          Text
 
-"@'\n                        </tr>\n                        <tr>\n'@" Literal.String.Heredoc
+"@'\n"        Literal.String.Heredoc
+
+'                        </tr>\n' Literal.String.Heredoc
+
+'                        <tr>\n' Literal.String.Heredoc
+
+"'@"          Literal.String.Heredoc
 '\n            ' Text
 '}'           Punctuation
 '\n'          Text
@@ -172,7 +178,9 @@
 'name'        Name
 ')'           Punctuation
 '</td>'       Literal.String.Heredoc
-'\n"@'        Literal.String.Heredoc
+'\n'          Literal.String.Heredoc
+
+'"@'          Literal.String.Heredoc
 '\n            ' Text
 '$count'      Name.Variable
 '+'           Punctuation
@@ -194,7 +202,9 @@
 '\n'          Literal.String.Heredoc
 
 '            </tr>' Literal.String.Heredoc
-'\n"@'        Literal.String.Heredoc
+'\n'          Literal.String.Heredoc
+
+'"@'          Literal.String.Heredoc
 '\n    '      Text
 '}'           Punctuation
 '\n'          Text
@@ -209,7 +219,9 @@
 '\n'          Literal.String.Heredoc
 
 '    </html>' Literal.String.Heredoc
-'\n"@'        Literal.String.Heredoc
+'\n'          Literal.String.Heredoc
+
+'"@'          Literal.String.Heredoc
 '\n'          Text
 
 '}'           Punctuation

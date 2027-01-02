@@ -6,7 +6,7 @@
 
 'struct'      Keyword
 ' '           Text.Whitespace
-'Pet'         Name
+'Pet'         Name.Class
 ' '           Text.Whitespace
 '{'           Text
 '\n\t'        Text.Whitespace
@@ -14,32 +14,32 @@
 ' '           Text.Whitespace
 '@0'          Name.Decorator
 ' '           Text.Whitespace
-':'           Name.Class
-'Text'        Name.Class
+':'           Punctuation
+'Text'        Name.Class.Ref
 ';'           Text
 '\n\t'        Text.Whitespace
 'owner'       Name
 ' '           Text.Whitespace
 '@1'          Name.Decorator
 ' '           Text.Whitespace
-':'           Name.Class
-'List'        Name.Class
-'('           Name.Class
-'Owner'       Name.Class
-')'           Name.Class
+':'           Punctuation
+'List'        Name.Class.Ref
+'('           Punctuation
+'Owner'       Name.Class.Ref
+')'           Punctuation
 ';'           Text
 '\n\t'        Text.Whitespace
 'birthdate'   Name
 ' '           Text.Whitespace
 '@2'          Name.Decorator
 ' '           Text.Whitespace
-':'           Name.Class
-'Date'        Name.Class
+':'           Punctuation
+'Date'        Name.Class.Ref
 ';'           Text
 '\n\n\t'      Text.Whitespace
 'struct'      Keyword
 ' '           Text.Whitespace
-'Owner'       Name
+'Owner'       Name.Class
 ' '           Text.Whitespace
 '{'           Text
 '\n\t\t'      Text.Whitespace
@@ -47,24 +47,24 @@
 ' '           Text.Whitespace
 '@0'          Name.Decorator
 ' '           Text.Whitespace
-':'           Name.Class
-'Text'        Name.Class
+':'           Punctuation
+'Text'        Name.Class.Ref
 ';'           Text
 '\n\t\t'      Text.Whitespace
 'contact'     Name
 ' '           Text.Whitespace
 '@1'          Name.Decorator
 ' '           Text.Whitespace
-':'           Name.Class
-'List'        Name.Class
-'('           Name.Class
-'Contact'     Name.Class
-')'           Name.Class
+':'           Punctuation
+'List'        Name.Class.Ref
+'('           Punctuation
+'Contact'     Name.Class.Ref
+')'           Punctuation
 ';'           Text
 '\n\t\t\n\t\t' Text.Whitespace
 'struct'      Keyword
 ' '           Text.Whitespace
-'Contact'     Name
+'Contact'     Name.Class
 ' '           Text.Whitespace
 '{'           Text
 '\n\t\t\t'    Text.Whitespace
@@ -72,21 +72,21 @@
 ' '           Text.Whitespace
 '@0'          Name.Decorator
 ' '           Text.Whitespace
-':'           Name.Class
-'Text'        Name.Class
+':'           Punctuation
+'Text'        Name.Class.Ref
 ';'           Text
 '\n\t\t\t'    Text.Whitespace
 'type'        Name
 ' '           Text.Whitespace
 '@1'          Name.Decorator
 ' '           Text.Whitespace
-':'           Name.Class
-'Type'        Name.Class
+':'           Punctuation
+'Type'        Name.Class.Ref
 ';'           Text
 '\n\n\t\t\t'  Text.Whitespace
 'enum'        Keyword
 ' '           Text.Whitespace
-'Type'        Name
+'Type'        Name.Class
 ' '           Text.Whitespace
 '{'           Text
 '\n\t\t\t\t'  Text.Whitespace
@@ -120,7 +120,7 @@
 
 'struct'      Keyword
 ' '           Text.Whitespace
-'Date'        Name
+'Date'        Name.Class
 ' '           Text.Whitespace
 '{'           Text
 '\n\t'        Text.Whitespace
@@ -128,24 +128,24 @@
 ' '           Text.Whitespace
 '@0'          Name.Decorator
 ' '           Text.Whitespace
-':'           Name.Class
-'Int16'       Name.Class
+':'           Punctuation
+'Int16'       Name.Class.Ref
 ';'           Text
 '\n\t'        Text.Whitespace
 'month'       Name
 ' '           Text.Whitespace
 '@1'          Name.Decorator
 ' '           Text.Whitespace
-':'           Name.Class
-'UInt8'       Name.Class
+':'           Punctuation
+'UInt8'       Name.Class.Ref
 ';'           Text
 '\n\t'        Text.Whitespace
 'day'         Name
 ' '           Text.Whitespace
 '@2'          Name.Decorator
 ' '           Text.Whitespace
-':'           Name.Class
-'UInt8'       Name.Class
+':'           Punctuation
+'UInt8'       Name.Class.Ref
 ';'           Text
 '\n'          Text.Whitespace
 

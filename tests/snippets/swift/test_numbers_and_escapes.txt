@@ -1,0 +1,116 @@
+---input---
+let a = [42, 1_000, 0xFF, 0b101, 0o17]
+let b = [1.5, 1_000.5, 1.5e3, 1e-3, 0x1.8p3, 0xAp-2]
+for i in 0...5 { }
+for i in 0..<n { }
+let c = 5.description
+let d = "caf\u{e9} \u{1F600}"
+
+---tokens---
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'a'           Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'42'          Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'1_000'       Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'0xFF'        Literal.Number.Hex
+','           Punctuation
+' '           Text.Whitespace
+'0b101'       Literal.Number.Bin
+','           Punctuation
+' '           Text.Whitespace
+'0o17'        Literal.Number.Oct
+']'           Punctuation
+'\n'          Text
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'b'           Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'1.5'         Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1_000.5'     Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1.5e3'       Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1e-3'        Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'0x1.8p3'     Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'0xAp-2'      Literal.Number.Float
+']'           Punctuation
+'\n'          Text
+
+'for'         Keyword
+' '           Text.Whitespace
+'i'           Name
+' '           Text.Whitespace
+'in'          Keyword
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+'.'           Punctuation
+'.'           Punctuation
+'.'           Punctuation
+'5'           Literal.Number.Integer
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text
+
+'for'         Keyword
+' '           Text.Whitespace
+'i'           Name
+' '           Text.Whitespace
+'in'          Keyword
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+'.'           Punctuation
+'.'           Punctuation
+'<'           Punctuation
+'n'           Name
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'c'           Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'5'           Literal.Number.Integer
+'.'           Punctuation
+'description' Name
+'\n'          Text
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'d'           Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String
+'caf'         Literal.String
+'\\u{e9}'     Literal.String.Escape
+' '           Literal.String
+'\\u{1F600}'  Literal.String.Escape
+'"'           Literal.String
+'\n'          Text

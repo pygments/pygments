@@ -227,8 +227,8 @@ class Modula2Lexer(RegexLexer):
             (r'[0-9A-F]+H', Number.Hex),
         ],
         'string_literals': [
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
-            (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
+            (r"(?<!\\)'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
         ],
         'digraph_operators': [
             # Dot Product Operator
@@ -299,9 +299,9 @@ class Modula2Lexer(RegexLexer):
             # Single Line Comment
             (r'^//.*?\n', Comment.Single),  # M2R10 + ObjM2
             # Block Comment
-            (r'\(\*([^$].*?)\*\)', Comment.Multiline),
+            (r'\(\*([^$].*?)(?:\*\)|\Z)', Comment.Multiline),
             # Template Block Comment
-            (r'/\*(.*?)\*/', Comment.Multiline),  # M2R10 + ObjM2
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),  # M2R10 + ObjM2
         ],
         'pragmas': [
             # ISO Style Pragmas
@@ -603,7 +603,7 @@ class Modula2Lexer(RegexLexer):
         # 22 additional builtins (SYSTEM)
         'PROCESS', 'NEWPROCESS', 'BOOL8', 'BOOL16', 'BOOL32', 'CARD8',
         'CARD16', 'CARD32', 'INT8', 'INT16', 'INT32', 'REF', 'MOVE',
-        'FILL', 'GET', 'PUT', 'CC', 'int', 'unsigned', 'size_t', 'void'
+        'FILL', 'GET', 'PUT', 'CC', 'int', 'unsigned', 'size_t', 'void',
         # 3 additional builtins (COMPILER)
         'COMPILER', 'OPTION', 'EQUATION'
     )

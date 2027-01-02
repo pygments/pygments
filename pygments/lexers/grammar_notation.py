@@ -50,8 +50,10 @@ class BnfLexer(RegexLexer):
 
     tokens = {
         'root': [
-            (r'(<)([ -;=?-~]+)(>)',
+            (r'(<)([ -;=?-~]+)(>)(?=\s*::=)',
              bygroups(Punctuation, Name.Class, Punctuation)),
+            (r'(<)([ -;=?-~]+)(>)',
+             bygroups(Punctuation, Name.Class.Ref, Punctuation)),
 
             # an only operator
             (r'::=', Operator),
@@ -114,7 +116,8 @@ class AbnfLexer(RegexLexer):
             (words(_core_rules, suffix=r'\b'), Keyword),
 
             # nonterminals (ALPHA *(ALPHA / DIGIT / "-"))
-            (r'[a-zA-Z][a-zA-Z0-9-]*\b', Name.Class),
+            (r'[a-zA-Z][a-zA-Z0-9-]*\b(?=\s*=)', Name.Class),
+            (r'[a-zA-Z][a-zA-Z0-9-]*\b', Name.Class.Ref),
             # a name followed by an underscore: take all of it at once, since
             # the rule above scans the whole name each time it fails
             (r'[a-zA-Z][a-zA-Z0-9-]*_', Text),
@@ -150,7 +153,7 @@ class JsgfLexer(RegexLexer):
         ],
         'comments': [
             (r'/\*\*(?!/)', Comment.Multiline, 'documentation comment'),
-            (r'/\*[\w\W]*?\*/', Comment.Multiline),
+            (r'/\*[\w\W]*?(?:\*/|\Z)', Comment.Multiline),
             (r'//.*$', Comment.Single),
         ],
         'non-comments': [
@@ -253,11 +256,12 @@ class PegLexer(RegexLexer):
              bygroups(Punctuation, String, Punctuation)),
 
             # Single and double quoted strings (with optional modifiers)
-            (r'[a-z]?"[^"\\]*(?:\\.[^"\\]*)*"[a-z]*', String.Double),
-            (r"[a-z]?'[^'\\]*(?:\\.[^'\\]*)*'[a-z]*", String.Single),
+            (r'(?<!\\)[a-z]?"[^"\\]*(?:\\.[^"\\]*)*"[a-z]*', String.Double),
+            (r"(?<!\\)[a-z]?'[^'\\]*(?:\\.[^'\\]*)*'[a-z]*", String.Single),
 
             # Nonterminals are not whitespace, operators, or punctuation
-            (r'[^\s<←:=/|&!?*+\^↑~()\[\]"\'#]+', Name.Class),
+            (r'[^\s<←:=/|&!?*+\^↑~()\[\]"\'#]+(?=\s*(?:<-|←|:=|=))', Name.Class),
+            (r'[^\s<←:=/|&!?*+\^↑~()\[\]"\'#]+', Name.Class.Ref),
 
             # Fallback
             (r'.', Text),

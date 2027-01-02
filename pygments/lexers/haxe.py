@@ -105,7 +105,7 @@ class HaxeLexer(ExtendedRegexLexer):
         'spaces': [
             (r'\s+', Whitespace),
             (r'//[^\n\r]*', Comment.Single),
-            (r'/\*.*?\*/', Comment.Multiline),
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
             (r'(#)(if|elseif|else|end|error)\b', preproc_callback),
         ],
 

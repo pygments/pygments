@@ -254,7 +254,7 @@ _endloop
 ' '           Text.Whitespace
 'simple_vector' Name
 '.'           Punctuation
-'fast_elements' Name
+'fast_elements' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -273,7 +273,7 @@ _endloop
 ' '           Text.Whitespace
 'simple_vector' Name
 '.'           Punctuation
-'fast_elements' Name
+'fast_elements' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -292,7 +292,7 @@ _endloop
 ' '           Text.Whitespace
 'simple_vector' Name
 '.'           Punctuation
-'fast_elements' Name
+'fast_elements' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -313,7 +313,7 @@ _endloop
 ' '           Text.Whitespace
 'simple_vector' Name
 '.'           Punctuation
-'fast_elements' Name
+'fast_elements' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace

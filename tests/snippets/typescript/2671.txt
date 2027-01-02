@@ -1,6 +1,7 @@
 ---input---
 class test1 {
     #testprop: string
+    #$state: string
 }
 
 ---tokens---
@@ -11,6 +12,11 @@ class test1 {
 '{'           Punctuation
 '\n    '      Text.Whitespace
 '#testprop'   Name
+':'           Operator
+' '           Text.Whitespace
+'string'      Keyword.Type
+'\n    '      Text.Whitespace
+'#$state'     Name
 ':'           Operator
 ' '           Text.Whitespace
 'string'      Keyword.Type

@@ -1,0 +1,421 @@
+'# Sessions, counters and a leaderboard' Comment.Single
+'\n'          Text.Whitespace
+
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'PING'        Keyword
+'\n'          Text.Whitespace
+
+'PONG'        Keyword.Constant
+'\n'          Text.Whitespace
+
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'SET'         Keyword
+' '           Text.Whitespace
+'user:1000:name' Name.Variable
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'Ada Lovelace' Literal.String.Double
+'"'           Literal.String.Double
+' '           Text.Whitespace
+'EX'          Keyword.Pseudo
+' '           Text.Whitespace
+'3600'        Literal.Number
+' '           Text.Whitespace
+'NX'          Keyword.Pseudo
+'\n'          Text.Whitespace
+
+'OK'          Keyword.Constant
+'\n'          Text.Whitespace
+
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'get'         Keyword
+' '           Text.Whitespace
+'user:1000:name' Name.Variable
+'\n'          Text.Whitespace
+
+'"'           Literal.String.Double
+'Ada Lovelace' Literal.String.Double
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'SET'         Keyword
+' '           Text.Whitespace
+'greeting'    Name.Variable
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'say '        Literal.String.Double
+'\\"'         Literal.String.Escape
+'hi'          Literal.String.Double
+'\\"'         Literal.String.Escape
+'\\t'         Literal.String.Escape
+'to '         Literal.String.Double
+'\\x41'       Literal.String.Escape
+'da'          Literal.String.Double
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'OK'          Keyword.Constant
+'\n'          Text.Whitespace
+
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'INCRBY'      Keyword
+' '           Text.Whitespace
+'page:views'  Name.Variable
+' '           Text.Whitespace
+'10'          Literal.Number
+'\n'          Text.Whitespace
+
+'('           Punctuation
+'integer'     Keyword.Type
+')'           Punctuation
+' '           Text.Whitespace
+'10'          Literal.Number
+'\n'          Text.Whitespace
+
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'INCRBYFLOAT' Keyword
+' '           Text.Whitespace
+'price:eur'   Name.Variable
+' '           Text.Whitespace
+'1.5e-2'      Literal.Number
+'\n'          Text.Whitespace
+
+'"'           Literal.String.Double
+'0.015'       Literal.String.Double
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'GET'         Keyword
+' '           Text.Whitespace
+'missing'     Name.Variable
+'\n'          Text.Whitespace
+
+'('           Punctuation
+'nil'         Keyword.Constant
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'HSET'        Keyword
+' '           Text.Whitespace
+'user:1000'   Name.Variable
+' '           Text.Whitespace
+'name'        Text
+' '           Text.Whitespace
+"'"           Literal.String.Single
+'Ada'         Literal.String.Single
+"'"           Literal.String.Single
+' '           Text.Whitespace
+'born'        Text
+' '           Text.Whitespace
+'1815'        Literal.Number
+' '           Text.Whitespace
+'field:with:colons' Text
+' '           Text.Whitespace
+'ok'          Text
+'\n'          Text.Whitespace
+
+'('           Punctuation
+'integer'     Keyword.Type
+')'           Punctuation
+' '           Text.Whitespace
+'3'           Literal.Number
+'\n'          Text.Whitespace
+
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'HGETALL'     Keyword
+' '           Text.Whitespace
+'user:1000'   Name.Variable
+'\n'          Text.Whitespace
+
+'1'           Literal.Number.Integer
+')'           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'name'        Literal.String.Double
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'2'           Literal.Number.Integer
+')'           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'Ada'         Literal.String.Double
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'3'           Literal.Number.Integer
+')'           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'born'        Literal.String.Double
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'4'           Literal.Number.Integer
+')'           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'1815'        Literal.String.Double
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'LPUSH'       Keyword
+' '           Text.Whitespace
+'queue:jobs'  Name.Variable
+' '           Text.Whitespace
+'job1'        Text
+' '           Text.Whitespace
+'job2'        Text
+' '           Text.Whitespace
+'job3'        Text
+'\n'          Text.Whitespace
+
+'('           Punctuation
+'integer'     Keyword.Type
+')'           Punctuation
+' '           Text.Whitespace
+'3'           Literal.Number
+'\n'          Text.Whitespace
+
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'LRANGE'      Keyword
+' '           Text.Whitespace
+'queue:jobs'  Name.Variable
+' '           Text.Whitespace
+'0'           Literal.Number
+' '           Text.Whitespace
+'-1'          Literal.Number
+'\n'          Text.Whitespace
+
+'1'           Literal.Number.Integer
+')'           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'job3'        Literal.String.Double
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'2'           Literal.Number.Integer
+')'           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'job2'        Literal.String.Double
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'3'           Literal.Number.Integer
+')'           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'job1'        Literal.String.Double
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'ZADD'        Keyword
+' '           Text.Whitespace
+'scores'      Name.Variable
+' '           Text.Whitespace
+'GT'          Keyword.Pseudo
+' '           Text.Whitespace
+'CH'          Keyword.Pseudo
+' '           Text.Whitespace
+'100'         Literal.Number
+' '           Text.Whitespace
+'alice'       Text
+' '           Text.Whitespace
+'250.5'       Literal.Number
+' '           Text.Whitespace
+'bob'         Text
+'\n'          Text.Whitespace
+
+'('           Punctuation
+'integer'     Keyword.Type
+')'           Punctuation
+' '           Text.Whitespace
+'2'           Literal.Number
+'\n'          Text.Whitespace
+
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'ZRANGEBYSCORE' Keyword
+' '           Text.Whitespace
+'scores'      Name.Variable
+' '           Text.Whitespace
+'('           Punctuation
+'100'         Literal.Number
+' '           Text.Whitespace
+'+inf'        Literal.Number.Float
+' '           Text.Whitespace
+'WITHSCORES'  Keyword.Pseudo
+' '           Text.Whitespace
+'LIMIT'       Keyword.Pseudo
+' '           Text.Whitespace
+'0'           Literal.Number
+' '           Text.Whitespace
+'10'          Literal.Number
+'\n'          Text.Whitespace
+
+'1'           Literal.Number.Integer
+')'           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'bob'         Literal.String.Double
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'2'           Literal.Number.Integer
+')'           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'250.5'       Literal.String.Double
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'ZRANGEBYLEX' Keyword
+' '           Text.Whitespace
+'names'       Name.Variable
+' '           Text.Whitespace
+'['           Punctuation
+'a'           Literal.String
+' '           Text.Whitespace
+'('           Punctuation
+'z'           Literal.String
+'\n'          Text.Whitespace
+
+'('           Punctuation
+'empty array' Keyword.Constant
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'XADD'        Keyword
+' '           Text.Whitespace
+'events'      Name.Variable
+' '           Text.Whitespace
+'*'           Punctuation
+' '           Text.Whitespace
+'type'        Keyword.Pseudo
+' '           Text.Whitespace
+'login'       Text
+' '           Text.Whitespace
+'user'        Text
+' '           Text.Whitespace
+'1000'        Literal.Number
+'\n'          Text.Whitespace
+
+'"'           Literal.String.Double
+'1526985054069-0' Literal.String.Double
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'XREAD'       Keyword
+' '           Text.Whitespace
+'COUNT'       Keyword.Pseudo
+' '           Text.Whitespace
+'2'           Literal.Number
+' '           Text.Whitespace
+'STREAMS'     Keyword.Pseudo
+' '           Text.Whitespace
+'events'      Text
+' '           Text.Whitespace
+'0-0'         Literal.Number
+'\n'          Text.Whitespace
+
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'CONFIG'      Keyword
+' '           Text.Whitespace
+'GET'         Keyword
+' '           Text.Whitespace
+'maxmemory'   Text
+'\n'          Text.Whitespace
+
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'OBJECT'      Keyword
+' '           Text.Whitespace
+'ENCODING'    Keyword
+' '           Text.Whitespace
+'queue:jobs'  Name.Variable
+'\n'          Text.Whitespace
+
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'MULTI'       Keyword
+'\n'          Text.Whitespace
+
+'OK'          Keyword.Constant
+'\n'          Text.Whitespace
+
+'127.0.0.1:6379(TX)>' Generic.Prompt
+' '           Text.Whitespace
+'EXPIRE'      Keyword
+' '           Text.Whitespace
+'user:1000:name' Name.Variable
+' '           Text.Whitespace
+'60'          Literal.Number
+'\n'          Text.Whitespace
+
+'QUEUED'      Keyword.Constant
+'\n'          Text.Whitespace
+
+'127.0.0.1:6379[2]>' Generic.Prompt
+' '           Text.Whitespace
+'EXEC'        Keyword
+'\n'          Text.Whitespace
+
+'1'           Literal.Number.Integer
+')'           Punctuation
+' '           Text.Whitespace
+'('           Punctuation
+'integer'     Keyword.Type
+')'           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number
+'\n'          Text.Whitespace
+
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'NOSUCHCOMMAND' Text
+'\n'          Text.Whitespace
+
+'('           Punctuation
+'error'       Generic.Error
+')'           Punctuation
+" ERR unknown command 'NOSUCHCOMMAND'" Generic.Error
+'\n'          Text.Whitespace
+
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'EVAL'        Keyword
+' '           Text.Whitespace
+'"'           Literal.String.Double
+"return redis.call('GET', KEYS[1])" Literal.String.Double
+'"'           Literal.String.Double
+' '           Text.Whitespace
+'1'           Literal.Number
+' '           Text.Whitespace
+'user:1000:name' Text
+'\n'          Text.Whitespace

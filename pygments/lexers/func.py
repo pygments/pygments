@@ -105,6 +105,6 @@ class FuncLexer(RegexLexer):
         ],
         'functions': [
             # identifier followed by (
-            (identifier + r'(?=[\(])', Name.Function),
+            (identifier + r'(?=[\(])', Name),
         ]
     }

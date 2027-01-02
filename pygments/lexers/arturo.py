@@ -86,7 +86,9 @@ class ArturoLexer(RegexLexer):
             (r'#\w+', Name.Constant),               # color
             (r'\b[0-9]+\.[0-9]+', Number.Float),    # float
             (r'\b[0-9]+', Number.Integer),          # integer
-            (r'\w+\b\??:', Name.Label),             # label
+            # label (a run of `_` that starts no label consists of operators,
+            # and is only looked at from its start)
+            (r'(?<!_)\w+\b\??:', Name.Label),
             # Note: Literals can be labeled too
             (r'\'(?:\w+\b\??:?)', Keyword.Declaration),  # literal
             (r':\w+', Keyword.Type),               # type
@@ -194,16 +196,16 @@ class ArturoLexer(RegexLexer):
         'builtin-functions': [
             (words((
                 'all', 'and', 'any', 'ascii', 'attr', 'attribute',
-                'attributeLabel', 'binary', 'block' 'char', 'contains',
+                'attributeLabel', 'binary', 'block', 'char', 'contains',
                 'database', 'date', 'dictionary', 'empty', 'equal', 'even',
-                'every', 'exists', 'false', 'floatin', 'function', 'greater',
+                'every', 'exists', 'false', 'floating', 'function', 'greater',
                 'greaterOrEqual', 'if', 'in', 'inline', 'integer', 'is',
                 'key', 'label', 'leap', 'less', 'lessOrEqual', 'literal',
                 'logical', 'lower', 'nand', 'negative', 'nor', 'not',
                 'notEqual', 'null', 'numeric', 'odd', 'or', 'path',
                 'pathLabel', 'positive', 'prefix', 'prime', 'set', 'some',
                 'sorted', 'standalone', 'string', 'subset', 'suffix',
-                'superset', 'ymbol', 'true', 'try', 'type', 'unless', 'upper',
+                'superset', 'symbol', 'true', 'try', 'type', 'unless', 'upper',
                 'when', 'whitespace', 'word', 'xnor', 'xor', 'zero',
             ), prefix=r'\b', suffix=r'\b\?'), Name.Builtin),
             (words((

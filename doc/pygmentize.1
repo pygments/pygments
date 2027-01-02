@@ -87,10 +87,11 @@ constructs, and is intended for streaming input such as you get from
 `tail -f`.
 .TP
 .B \-x
-Allow custom lexers and formatters to be loaded from a .py file relative to
-the current working directory.  By default, this option expects a file with a
-class named CustomLexer or CustomFormatter; you can also specify your own
-class name with a colon (`-l ./lexer.py:MyLexer`).
+Allow custom lexers, formatters, styles and filters to be loaded from a .py file
+relative to the current working directory.  By default, this option expects a
+file with a class named CustomLexer, CustomFormatter, CustomStyle or
+CustomFilter; you can also specify your own class name with a colon
+(`-l ./lexer.py:MyLexer`).
 Users should be very careful not to use this option with untrusted files,
 because it will import and run them.
 .TP

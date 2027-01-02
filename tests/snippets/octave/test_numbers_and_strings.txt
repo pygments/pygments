@@ -1,0 +1,79 @@
+---input---
+x = [42, 1.5, 1e3, 0xFF, 0xFFs16, 0b101, 0b11u8];
+z = 3 + 2i + 1.5j + 1e3i;
+s = "a \"b\" c";
+t = "a ""b"" c";
+p = "C:\\";
+
+---tokens---
+'x'           Name
+' '           Text
+'='           Punctuation
+' '           Text
+'['           Punctuation
+'42'          Literal.Number.Integer
+','           Punctuation
+' '           Text
+'1.5'         Literal.Number.Float
+','           Punctuation
+' '           Text
+'1e3'         Literal.Number.Float
+','           Punctuation
+' '           Text
+'0xFF'        Literal.Number.Hex
+','           Punctuation
+' '           Text
+'0xFFs16'     Literal.Number.Hex
+','           Punctuation
+' '           Text
+'0b101'       Literal.Number.Bin
+','           Punctuation
+' '           Text
+'0b11u8'      Literal.Number.Bin
+']'           Punctuation
+';'           Punctuation
+'\n'          Text
+
+'z'           Name
+' '           Text
+'='           Punctuation
+' '           Text
+'3'           Literal.Number.Integer
+' '           Text
+'+'           Operator
+' '           Text
+'2i'          Literal.Number.Integer
+' '           Text
+'+'           Operator
+' '           Text
+'1.5j'        Literal.Number.Float
+' '           Text
+'+'           Operator
+' '           Text
+'1e3i'        Literal.Number.Float
+';'           Punctuation
+'\n'          Text
+
+'s'           Name
+' '           Text
+'='           Punctuation
+' '           Text
+'"a \\"b\\" c"' Literal.String
+';'           Punctuation
+'\n'          Text
+
+'t'           Name
+' '           Text
+'='           Punctuation
+' '           Text
+'"a ""b"" c"' Literal.String
+';'           Punctuation
+'\n'          Text
+
+'p'           Name
+' '           Text
+'='           Punctuation
+' '           Text
+'"C:\\\\"'    Literal.String
+';'           Punctuation
+'\n'          Text

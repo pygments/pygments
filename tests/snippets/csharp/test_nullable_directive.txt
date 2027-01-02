@@ -1,0 +1,31 @@
+---input---
+#nullable enable
+#nullable disable warnings
+string? s = null;
+#nullable restore
+
+---tokens---
+'#'           Comment.Preproc
+'nullable'    Comment.Preproc
+' enable'     Comment.Preproc
+'\n'          Text.Whitespace
+
+'#'           Comment.Preproc
+'nullable'    Comment.Preproc
+' disable warnings' Comment.Preproc
+'\n'          Text.Whitespace
+
+'string?'     Keyword.Type
+' '           Text.Whitespace
+'s'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'null'        Keyword
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'#'           Comment.Preproc
+'nullable'    Comment.Preproc
+' restore'    Comment.Preproc
+'\n'          Text.Whitespace

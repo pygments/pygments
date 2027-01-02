@@ -1,0 +1,13 @@
+---input---
+int r = REASON_PROGRAM;
+
+---tokens---
+'int'         Keyword.Type
+' '           Text.Whitespace
+'r'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'REASON_PROGRAM' Name.Constant
+';'           Punctuation
+'\n'          Text.Whitespace

@@ -29,7 +29,7 @@
 'import '     Name.Builtin
 "'"           Operator
 '('           Punctuation
-'java.lang.reflect' Name.Function
+'java.lang.reflect' Name.Variable
 ' '           Text.Whitespace
 'Modifier'    Name.Variable
 ' '           Text.Whitespace
@@ -38,7 +38,7 @@
 '\n        '  Text.Whitespace
 "'"           Operator
 '('           Punctuation
-'clojure.asm' Name.Function
+'clojure.asm' Name.Variable
 ' '           Text.Whitespace
 'ClassWriter' Name.Variable
 ' '           Text.Whitespace
@@ -51,7 +51,7 @@
 '\n        '  Text.Whitespace
 "'"           Operator
 '('           Punctuation
-'clojure.asm.commons' Name.Function
+'clojure.asm.commons' Name.Variable
 ' '           Text.Whitespace
 'Method'      Name.Variable
 ' '           Text.Whitespace
@@ -60,7 +60,7 @@
 '\n        '  Text.Whitespace
 "'"           Operator
 '('           Punctuation
-'clojure.lang' Name.Function
+'clojure.lang' Name.Variable
 ' '           Text.Whitespace
 'IPersistentMap' Name.Variable
 ')'           Punctuation
@@ -74,8 +74,9 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn- '      Keyword.Declaration
-'non-private-methods' Name.Variable
+'defn-'       Keyword.Declaration
+' '           Text.Whitespace
+'non-private-methods' Name.Function
 ' '           Text.Whitespace
 '['           Punctuation
 '#'           Operator
@@ -131,7 +132,7 @@
 'meths'       Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'concat'      Name.Function
+'concat'      Name.Function.Call
 '\n                          ' Text.Whitespace
 '('           Punctuation
 'seq '        Name.Builtin
@@ -140,7 +141,7 @@
 'c'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'getDeclaredMethods' Name.Function
+'getDeclaredMethods' Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -152,7 +153,7 @@
 'c'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'getMethods'  Name.Function
+'getMethods'  Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -184,14 +185,14 @@
 'meth'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'getModifiers' Name.Function
+'getModifiers' Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n                      ' Text.Whitespace
 'mk'          Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'method-sig'  Name.Function
+'method-sig'  Name.Function.Call
 ' '           Text.Whitespace
 'meth'        Name.Variable
 ')'           Punctuation
@@ -202,7 +203,7 @@
 '('           Punctuation
 'or '         Name.Builtin
 '('           Punctuation
-'considered'  Name.Function
+'considered'  Name.Function.Call
 ' '           Text.Whitespace
 'mk'          Name.Variable
 ')'           Punctuation
@@ -212,7 +213,7 @@
 'Modifier'    Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'isPrivate'   Name.Function
+'isPrivate'   Name.Function.Call
 ' '           Text.Whitespace
 'mods'        Name.Variable
 ')'           Punctuation
@@ -223,7 +224,7 @@
 'Modifier'    Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'isStatic'    Name.Function
+'isStatic'    Name.Function.Call
 ' '           Text.Whitespace
 'mods'        Name.Variable
 ')'           Punctuation
@@ -234,7 +235,7 @@
 'Modifier'    Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'isFinal'     Name.Function
+'isFinal'     Name.Function.Call
 ' '           Text.Whitespace
 'mods'        Name.Variable
 ')'           Punctuation
@@ -242,7 +243,7 @@
 ')'           Punctuation
 '\n                    ' Text.Whitespace
 '('           Punctuation
-'recur'       Name.Function
+'recur'       Name.Function.Call
 ' '           Text.Whitespace
 'mm'          Name.Variable
 ' '           Text.Whitespace
@@ -260,7 +261,7 @@
 ')'           Punctuation
 '\n                    ' Text.Whitespace
 '('           Punctuation
-'recur'       Name.Function
+'recur'       Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
 'assoc '      Name.Builtin
@@ -296,7 +297,7 @@
 ']'           Punctuation
 '\n        '  Text.Whitespace
 '('           Punctuation
-'recur'       Name.Function
+'recur'       Name.Function.Call
 ' '           Text.Whitespace
 'mm'          Name.Variable
 ' '           Text.Whitespace
@@ -307,7 +308,7 @@
 'c'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'getSuperclass' Name.Function
+'getSuperclass' Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -320,8 +321,9 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn- '      Keyword.Declaration
-'ctor-sigs'   Name.Variable
+'defn-'       Keyword.Declaration
+' '           Text.Whitespace
+'ctor-sigs'   Name.Function
 ' '           Text.Whitespace
 '['           Punctuation
 'super'       Name.Variable
@@ -341,7 +343,7 @@
 'super'       Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'getDeclaredConstructors' Name.Function
+'getDeclaredConstructors' Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n        '  Text.Whitespace
@@ -354,14 +356,14 @@
 'Modifier'    Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'isPrivate'   Name.Function
+'isPrivate'   Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
 '. '          Keyword
 'ctor'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'getModifiers' Name.Function
+'getModifiers' Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -377,7 +379,7 @@
 'ctor'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'getParameterTypes' Name.Function
+'getParameterTypes' Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -386,8 +388,9 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn- '      Keyword.Declaration
-'escape-class-name' Name.Variable
+'defn-'       Keyword.Declaration
+' '           Text.Whitespace
+'escape-class-name' Name.Function
 ' '           Text.Whitespace
 '['           Punctuation
 'c'           Name.Variable
@@ -396,7 +399,7 @@
 '('           Punctuation
 '.. '         Name.Builtin
 '('           Punctuation
-'.getSimpleName' Name.Function
+'.getSimpleName' Name.Function.Call
 ' '           Text.Whitespace
 'c'           Name.Variable
 ')'           Punctuation
@@ -412,8 +415,9 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn- '      Keyword.Declaration
-'overload-name' Name.Variable
+'defn-'       Keyword.Declaration
+' '           Text.Whitespace
+'overload-name' Name.Function
 ' '           Text.Whitespace
 '['           Punctuation
 'mname'       Name.Variable
@@ -463,8 +467,9 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'gen-class'   Name.Variable
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'gen-class'   Name.Function
 ' \n  '       Text.Whitespace
 '"Generates compiled bytecode for a class with the given\n  package-qualified cname (which, as all names in these parameters, can\n  be a string or symbol). The gen-class construct contains no\n  implementation, as the implementation will be dynamically sought by\n  the generated class in functions in a corresponding Clojure\n  namespace. Given a generated class org.mydomain.MyClass, methods\n  will be implemented that look for same-named functions in a Clojure\n  namespace called org.domain.MyClass. The init and main\n  functions (see below) will be found similarly. The static\n  initializer for the generated class will attempt to load the Clojure\n  support code for the class as a resource from the claspath, e.g. in\n  the example case, org/mydomain/MyClass.clj\n\n  Returns a map containing :name and :bytecode. Most uses will be\n  satisfied by the higher-level gen-and-load-class and\n  gen-and-store-class functions, which generate and immediately load,\n  or generate and store to disk, respectively.\n\n  Options should be a set of key/value pairs, all of which are optional:\n\n  :extends aclass\n\n  Specifies the superclass, the non-private methods of which will be\n  overridden by the class. If not provided, defaults to Object.\n\n  :implements [interface ...]\n\n  One or more interfaces, the methods of which will be implemented by the class.\n\n  :init name\n\n  If supplied, names a function that will be called with the arguments\n  to the constructor. Must return [[superclass-constructor-args] state] \n  If not supplied, the constructor args are passed directly to\n  the superclass constructor and the state will be nil\n\n  :constructors {[param-types] [super-param-types], ...}\n\n  By default, constructors are created for the generated class which\n  match the signature(s) of the constructors for the superclass. This\n  parameter may be used to explicitly specify constructors, each entry\n  providing a mapping from a constructor signature to a superclass\n  constructor signature. When you supply this, you must supply an :init\n  specifier.\n\n  :methods [[name [param-types] return-type], ...]\n\n  The generated class automatically defines all of the non-private\n  methods of its superclasses/interfaces. This parameter can be used\n  to specify the signatures of additional methods of the generated\n  class. Do not repeat superclass/interface signatures here.\n\n  :main boolean\n\n  If supplied and true, a static public main function will be\n  generated. It will pass each string of the String[] argument as a\n  separate argument to a function called \'main.\n\n  :factory name\n\n  If supplied, a (set of) public static factory function(s) will be\n  created with the given name, and the same signature(s) as the\n  constructor(s).\n  \n  :state name\n\n  If supplied, a public final instance field with the given name will be\n  created. You must supply an :init function in order to provide a\n  value for the state. Note that, though final, the state can be a ref\n  or agent, supporting the creation of Java objects with transactional\n  or asynchronous mutation semantics.\n\n  :exposes {protected-field-name {:get name :set name}, ...}\n\n  Since the implementations of the methods of the generated class\n  occur in Clojure functions, they have no access to the inherited\n  protected fields of the superclass. This parameter can be used to\n  generate public getter/setter methods exposing the protected field(s)\n  for use in the implementation."' Literal.String
 '\n\n  '      Text.Whitespace
@@ -549,13 +554,13 @@
 '('           Punctuation
 'zipmap '     Name.Builtin
 '('           Punctuation
-'ctor-sigs'   Name.Function
+'ctor-sigs'   Name.Function.Call
 ' '           Text.Whitespace
 'super'       Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'ctor-sigs'   Name.Function
+'ctor-sigs'   Name.Function.Call
 ' '           Text.Whitespace
 'super'       Name.Variable
 ')'           Punctuation
@@ -596,7 +601,7 @@
 'Type'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'getObjectType' Name.Function
+'getObjectType' Name.Function.Call
 ' '           Text.Whitespace
 'cname'       Name.Variable
 ')'           Punctuation
@@ -615,13 +620,13 @@
 'Type'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'getType'     Name.Function
+'getType'     Name.Function.Call
 ' '           Text.Whitespace
 'c'           Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'getInternalName' Name.Function
+'getInternalName' Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -639,7 +644,7 @@
 'Type'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'getType'     Name.Function
+'getType'     Name.Function.Call
 ' '           Text.Whitespace
 'c'           Name.Variable
 ')'           Punctuation
@@ -686,7 +691,7 @@
 'obj-type'    Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'totype'      Name.Function
+'totype'      Name.Function.Call
 ' '           Text.Whitespace
 'Object'      Name.Variable
 ')'           Punctuation
@@ -728,7 +733,7 @@
 'super-type'  Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'totype'      Name.Function
+'totype'      Name.Function.Call
 ' '           Text.Whitespace
 'super'       Name.Variable
 ')'           Punctuation
@@ -777,7 +782,7 @@
 'rt-type'     Name.Variable
 '  '          Text.Whitespace
 '('           Punctuation
-'totype'      Name.Function
+'totype'      Name.Function.Call
 ' '           Text.Whitespace
 'clojure.lang.RT' Name.Variable
 ')'           Punctuation
@@ -785,7 +790,7 @@
 'var-type'    Name.Variable
 '  '          Text.Whitespace
 '('           Punctuation
-'totype'      Name.Function
+'totype'      Name.Function.Call
 ' '           Text.Whitespace
 'clojure.lang.Var' Name.Variable
 ')'           Punctuation
@@ -793,7 +798,7 @@
 'ifn-type'    Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'totype'      Name.Function
+'totype'      Name.Function.Call
 ' '           Text.Whitespace
 'clojure.lang.IFn' Name.Variable
 ')'           Punctuation
@@ -801,7 +806,7 @@
 'iseq-type'   Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'totype'      Name.Function
+'totype'      Name.Function.Call
 ' '           Text.Whitespace
 'clojure.lang.ISeq' Name.Variable
 ')'           Punctuation
@@ -809,7 +814,7 @@
 'ex-type'     Name.Variable
 '  '          Text.Whitespace
 '('           Punctuation
-'totype'      Name.Function
+'totype'      Name.Function.Call
 ' '           Text.Whitespace
 'java.lang.UnsupportedOperationException' Name.Variable
 ')'           Punctuation
@@ -824,7 +829,7 @@
 'map '        Name.Builtin
 '#'           Operator
 '('           Punctuation
-'let'         Name.Function
+'let'         Name.Function.Call
 '['           Punctuation
 '['           Punctuation
 'm'           Name.Variable
@@ -972,7 +977,7 @@
 'map '        Name.Builtin
 '#'           Operator
 '('           Punctuation
-'overload-name' Name.Function
+'overload-name' Name.Function.Call
 ' '           Text.Whitespace
 'm'           Name.Variable
 ' '           Text.Whitespace
@@ -1047,7 +1052,7 @@
 'ctype'       Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'var-name'    Name.Function
+'var-name'    Name.Function.Call
 ' '           Text.Whitespace
 'v'           Name.Variable
 ')'           Punctuation
@@ -1075,7 +1080,7 @@
 'Method'      Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'getMethod'   Name.Function
+'getMethod'   Name.Function.Call
 ' '           Text.Whitespace
 '"boolean isBound()"' Literal.String
 ')'           Punctuation
@@ -1111,7 +1116,7 @@
 'Method'      Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'getMethod'   Name.Function
+'getMethod'   Name.Function.Call
 ' '           Text.Whitespace
 '"Object get()"' Literal.String
 ')'           Punctuation
@@ -1188,7 +1193,7 @@
 'ptypes'      Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'to-types'    Name.Function
+'to-types'    Name.Function.Call
 ' '           Text.Whitespace
 'pclasses'    Name.Variable
 ')'           Punctuation
@@ -1196,7 +1201,7 @@
 'rtype'       Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'totype'      Name.Function
+'totype'      Name.Function.Call
 ' '           Text.Whitespace
 'rclass'      Name.Variable
 ')'           Punctuation
@@ -1217,7 +1222,7 @@
 'is-overload' Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'overloads'   Name.Function
+'overloads'   Name.Function.Call
 ' '           Text.Whitespace
 'mname'       Name.Variable
 ')'           Punctuation
@@ -1251,7 +1256,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'newLabel'    Name.Function
+'newLabel'    Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n                ' Text.Whitespace
@@ -1262,7 +1267,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'newLabel'    Name.Function
+'newLabel'    Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n                ' Text.Whitespace
@@ -1273,7 +1278,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'newLabel'    Name.Function
+'newLabel'    Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 ']'           Punctuation
@@ -1283,7 +1288,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'visitCode'   Name.Function
+'visitCode'   Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n            ' Text.Whitespace
@@ -1292,12 +1297,12 @@
 'is-overload' Name.Variable
 '\n              ' Text.Whitespace
 '('           Punctuation
-'emit-get-var' Name.Function
+'emit-get-var' Name.Function.Call
 ' '           Text.Whitespace
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'overload-name' Name.Function
+'overload-name' Name.Function.Call
 ' '           Text.Whitespace
 'mname'       Name.Variable
 ' '           Text.Whitespace
@@ -1310,7 +1315,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'dup'         Name.Function
+'dup'         Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n              ' Text.Whitespace
@@ -1319,7 +1324,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'ifNonNull'   Name.Function
+'ifNonNull'   Name.Function.Call
 ' '           Text.Whitespace
 'found-label' Name.Variable
 ')'           Punctuation
@@ -1330,13 +1335,13 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'pop'         Name.Function
+'pop'         Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 ')'           Punctuation
 '\n            ' Text.Whitespace
 '('           Punctuation
-'emit-get-var' Name.Function
+'emit-get-var' Name.Function.Call
 ' '           Text.Whitespace
 'gen'         Name.Variable
 ' '           Text.Whitespace
@@ -1348,7 +1353,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'dup'         Name.Function
+'dup'         Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n            ' Text.Whitespace
@@ -1357,7 +1362,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'ifNull'      Name.Function
+'ifNull'      Name.Function.Call
 ' '           Text.Whitespace
 'else-label'  Name.Variable
 ')'           Punctuation
@@ -1372,7 +1377,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'mark'        Name.Function
+'mark'        Name.Function.Call
 ' '           Text.Whitespace
 'found-label' Name.Variable
 ')'           Punctuation
@@ -1386,7 +1391,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'loadThis'    Name.Function
+'loadThis'    Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n                                        ' Text.Whitespace
@@ -1406,7 +1411,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'loadArg'     Name.Function
+'loadArg'     Name.Function.Call
 ' '           Text.Whitespace
 'i'           Name.Variable
 ')'           Punctuation
@@ -1417,7 +1422,7 @@
 'clojure.lang.Compiler$HostExpr' Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'emitBoxReturn' Name.Function
+'emitBoxReturn' Name.Function.Call
 ' '           Text.Whitespace
 'nil'         Name.Variable
 ' '           Text.Whitespace
@@ -1440,7 +1445,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'invokeInterface' Name.Function
+'invokeInterface' Name.Function.Call
 ' '           Text.Whitespace
 'ifn-type'    Name.Variable
 ' '           Text.Whitespace
@@ -1480,7 +1485,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'unbox'       Name.Function
+'unbox'       Name.Function.Call
 ' '           Text.Whitespace
 'rtype'       Name.Variable
 ')'           Punctuation
@@ -1495,7 +1500,7 @@
 'rtype'       Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'getSort'     Name.Function
+'getSort'     Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -1512,7 +1517,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'pop'         Name.Function
+'pop'         Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -1522,7 +1527,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'goTo'        Name.Function
+'goTo'        Name.Function.Call
 ' '           Text.Whitespace
 'end-label'   Name.Variable
 ')'           Punctuation
@@ -1535,7 +1540,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'mark'        Name.Function
+'mark'        Name.Function.Call
 ' '           Text.Whitespace
 'else-label'  Name.Variable
 ')'           Punctuation
@@ -1546,12 +1551,12 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'pop'         Name.Function
+'pop'         Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n            \n            ' Text.Whitespace
 '('           Punctuation
-'else-gen'    Name.Function
+'else-gen'    Name.Function.Call
 ' '           Text.Whitespace
 'gen'         Name.Variable
 ' '           Text.Whitespace
@@ -1563,7 +1568,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'mark'        Name.Function
+'mark'        Name.Function.Call
 ' '           Text.Whitespace
 'end-label'   Name.Variable
 ')'           Punctuation
@@ -1574,7 +1579,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'returnValue' Name.Function
+'returnValue' Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n            ' Text.Whitespace
@@ -1583,7 +1588,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'endMethod'   Name.Function
+'endMethod'   Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -1598,7 +1603,7 @@
 'cv'          Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'visit'       Name.Function
+'visit'       Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
 '. '          Keyword
@@ -1619,7 +1624,7 @@
 'nil'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'iname'       Name.Function
+'iname'       Name.Function.Call
 ' '           Text.Whitespace
 'super'       Name.Variable
 ')'           Punctuation
@@ -1654,7 +1659,7 @@
 'cv'          Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'visitField'  Name.Function
+'visitField'  Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
 '+ '          Name.Builtin
@@ -1681,7 +1686,7 @@
 ')'           Punctuation
 '\n                        ' Text.Whitespace
 '('           Punctuation
-'var-name'    Name.Function
+'var-name'    Name.Function.Call
 ' '           Text.Whitespace
 'v'           Name.Variable
 ')'           Punctuation
@@ -1711,7 +1716,7 @@
 'cv'          Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'visitField'  Name.Function
+'visitField'  Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
 '+ '          Name.Builtin
@@ -1796,7 +1801,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'visitCode'   Name.Function
+'visitCode'   Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n      '    Text.Whitespace
@@ -1829,7 +1834,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'invokeStatic' Name.Function
+'invokeStatic' Name.Function.Call
 ' '           Text.Whitespace
 'rt-type'     Name.Variable
 ' '           Text.Whitespace
@@ -1838,7 +1843,7 @@
 'Method'      Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'getMethod'   Name.Function
+'getMethod'   Name.Function.Call
 ' '           Text.Whitespace
 '"clojure.lang.Var var(String,String)"' Literal.String
 ')'           Punctuation
@@ -1855,7 +1860,7 @@
 'ctype'       Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'var-name'    Name.Function
+'var-name'    Name.Function.Call
 ' '           Text.Whitespace
 'v'           Name.Variable
 ')'           Punctuation
@@ -1904,7 +1909,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'invokeStatic' Name.Function
+'invokeStatic' Name.Function.Call
 ' '           Text.Whitespace
 'rt-type'     Name.Variable
 ' '           Text.Whitespace
@@ -1913,7 +1918,7 @@
 'Method'      Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'getMethod'   Name.Function
+'getMethod'   Name.Function.Call
 ' '           Text.Whitespace
 '"void loadResourceScript(Class,String)"' Literal.String
 ')'           Punctuation
@@ -1926,7 +1931,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'returnValue' Name.Function
+'returnValue' Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n      '    Text.Whitespace
@@ -1935,7 +1940,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'endMethod'   Name.Function
+'endMethod'   Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -1958,7 +1963,7 @@
 'ptypes'      Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'to-types'    Name.Function
+'to-types'    Name.Function.Call
 ' '           Text.Whitespace
 'pclasses'    Name.Variable
 ')'           Punctuation
@@ -1966,7 +1971,7 @@
 'super-ptypes' Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'to-types'    Name.Function
+'to-types'    Name.Function.Call
 ' '           Text.Whitespace
 'super-pclasses' Name.Variable
 ')'           Punctuation
@@ -2054,7 +2059,7 @@
 'Method'      Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'getMethod'   Name.Function
+'getMethod'   Name.Function.Call
 ' '           Text.Whitespace
 '"Object nth(Object,int)"' Literal.String
 ')'           Punctuation
@@ -2077,7 +2082,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'visitCode'   Name.Function
+'visitCode'   Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n        \n        ' Text.Whitespace
@@ -2086,10 +2091,10 @@
 'init'        Name.Variable
 '\n          ' Text.Whitespace
 '('           Punctuation
-'do'          Name.Function
+'do'          Name.Function.Call
 '\n            ' Text.Whitespace
 '('           Punctuation
-'emit-get-var' Name.Function
+'emit-get-var' Name.Function.Call
 ' '           Text.Whitespace
 'gen'         Name.Variable
 ' '           Text.Whitespace
@@ -2128,7 +2133,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'loadArg'     Name.Function
+'loadArg'     Name.Function.Call
 ' '           Text.Whitespace
 'i'           Name.Variable
 ')'           Punctuation
@@ -2139,7 +2144,7 @@
 'clojure.lang.Compiler$HostExpr' Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'emitBoxReturn' Name.Function
+'emitBoxReturn' Name.Function.Call
 ' '           Text.Whitespace
 'nil'         Name.Variable
 ' '           Text.Whitespace
@@ -2162,7 +2167,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'invokeInterface' Name.Function
+'invokeInterface' Name.Function.Call
 ' '           Text.Whitespace
 'ifn-type'    Name.Variable
 ' '           Text.Whitespace
@@ -2175,7 +2180,7 @@
 'obj-type'    Name.Variable
 ' \n                                                  ' Text.Whitespace
 '('           Punctuation
-'arg-types'   Name.Function
+'arg-types'   Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
 'count '      Name.Builtin
@@ -2209,7 +2214,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'invokeStatic' Name.Function
+'invokeStatic' Name.Function.Call
 ' '           Text.Whitespace
 'rt-type'     Name.Variable
 ' '           Text.Whitespace
@@ -2231,7 +2236,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'loadThis'    Name.Function
+'loadThis'    Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n            ' Text.Whitespace
@@ -2274,7 +2279,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'invokeStatic' Name.Function
+'invokeStatic' Name.Function.Call
 ' '           Text.Whitespace
 'rt-type'     Name.Variable
 ' '           Text.Whitespace
@@ -2287,7 +2292,7 @@
 'clojure.lang.Compiler$HostExpr' Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'emitUnboxArg' Name.Function
+'emitUnboxArg' Name.Function.Call
 ' '           Text.Whitespace
 'nil'         Name.Variable
 ' '           Text.Whitespace
@@ -2308,7 +2313,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'invokeConstructor' Name.Function
+'invokeConstructor' Name.Function.Call
 ' '           Text.Whitespace
 'super-type'  Name.Variable
 ' '           Text.Whitespace
@@ -2321,7 +2326,7 @@
 'state'       Name.Variable
 '\n              ' Text.Whitespace
 '('           Punctuation
-'do'          Name.Function
+'do'          Name.Function.Call
 '\n                ' Text.Whitespace
 '('           Punctuation
 '. '          Keyword
@@ -2337,7 +2342,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'invokeStatic' Name.Function
+'invokeStatic' Name.Function.Call
 ' '           Text.Whitespace
 'rt-type'     Name.Variable
 ' '           Text.Whitespace
@@ -2350,7 +2355,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'putField'    Name.Function
+'putField'    Name.Function.Call
 ' '           Text.Whitespace
 'ctype'       Name.Variable
 ' '           Text.Whitespace
@@ -2394,7 +2399,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'throwException' Name.Function
+'throwException' Name.Function.Call
 ' '           Text.Whitespace
 'ex-type'     Name.Variable
 ' '           Text.Whitespace
@@ -2427,23 +2432,14 @@
 ')'           Punctuation
 '\n            ' Text.Whitespace
 '('           Punctuation
-'do'          Name.Function
+'do'          Name.Function.Call
 '\n              ' Text.Whitespace
 '('           Punctuation
 '. '          Keyword
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'loadThis'    Name.Function
-')'           Punctuation
-')'           Punctuation
-'\n              ' Text.Whitespace
-'('           Punctuation
-'. '          Keyword
-'gen'         Name.Variable
-' '           Text.Whitespace
-'('           Punctuation
-'loadArgs'    Name.Function
+'loadThis'    Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n              ' Text.Whitespace
@@ -2452,7 +2448,16 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'invokeConstructor' Name.Function
+'loadArgs'    Name.Function.Call
+')'           Punctuation
+')'           Punctuation
+'\n              ' Text.Whitespace
+'('           Punctuation
+'. '          Keyword
+'gen'         Name.Variable
+' '           Text.Whitespace
+'('           Punctuation
+'invokeConstructor' Name.Function.Call
 ' '           Text.Whitespace
 'super-type'  Name.Variable
 ' '           Text.Whitespace
@@ -2462,7 +2467,7 @@
 ')'           Punctuation
 '\n            ' Text.Whitespace
 '('           Punctuation
-'throw'       Name.Function
+'throw'       Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
 'new '        Keyword
@@ -2479,7 +2484,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'returnValue' Name.Function
+'returnValue' Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n        '  Text.Whitespace
@@ -2488,7 +2493,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'endMethod'   Name.Function
+'endMethod'   Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n                                        ' Text.Whitespace
@@ -2552,7 +2557,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'visitCode'   Name.Function
+'visitCode'   Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n            ' Text.Whitespace
@@ -2577,7 +2582,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'loadArgs'    Name.Function
+'loadArgs'    Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n            ' Text.Whitespace
@@ -2586,7 +2591,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'invokeConstructor' Name.Function
+'invokeConstructor' Name.Function.Call
 ' '           Text.Whitespace
 'ctype'       Name.Variable
 ' '           Text.Whitespace
@@ -2599,7 +2604,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'returnValue' Name.Function
+'returnValue' Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n            ' Text.Whitespace
@@ -2608,7 +2613,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'endMethod'   Name.Function
+'endMethod'   Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -2624,7 +2629,7 @@
 'mm'          Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'non-private-methods' Name.Function
+'non-private-methods' Name.Function.Call
 ' '           Text.Whitespace
 'super'       Name.Variable
 ')'           Punctuation
@@ -2644,22 +2649,22 @@
 ')'           Punctuation
 '\n             ' Text.Whitespace
 '('           Punctuation
-'emit-forwarding-method' Name.Function
+'emit-forwarding-method' Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
-'.getName'    Name.Function
+'.getName'    Name.Function.Call
 ' '           Text.Whitespace
 'meth'        Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'.getParameterTypes' Name.Function
+'.getParameterTypes' Name.Function.Call
 ' '           Text.Whitespace
 'meth'        Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'.getReturnType' Name.Function
+'.getReturnType' Name.Function.Call
 ' '           Text.Whitespace
 'meth'        Name.Variable
 ')'           Punctuation
@@ -2677,7 +2682,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'loadThis'    Name.Function
+'loadThis'    Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n                                        ' Text.Whitespace
@@ -2688,7 +2693,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'loadArgs'    Name.Function
+'loadArgs'    Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n                                        ' Text.Whitespace
@@ -2699,7 +2704,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'visitMethodInsn' Name.Function
+'visitMethodInsn' Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
 '. '          Keyword
@@ -2713,7 +2718,7 @@
 'super-type'  Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'getInternalName' Name.Function
+'getInternalName' Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n                                                               ' Text.Whitespace
@@ -2722,7 +2727,7 @@
 'm'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'getName'     Name.Function
+'getName'     Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n                                                               ' Text.Whitespace
@@ -2731,7 +2736,7 @@
 'm'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'getDescriptor' Name.Function
+'getDescriptor' Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -2765,7 +2770,7 @@
 'iface'       Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'getMethods'  Name.Function
+'getMethods'  Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n                     ' Text.Whitespace
@@ -2776,29 +2781,29 @@
 'mm'          Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'method-sig'  Name.Function
+'method-sig'  Name.Function.Call
 ' '           Text.Whitespace
 'meth'        Name.Variable
 ')'           Punctuation
 ')'           Punctuation
 '\n                       ' Text.Whitespace
 '('           Punctuation
-'emit-forwarding-method' Name.Function
+'emit-forwarding-method' Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
-'.getName'    Name.Function
+'.getName'    Name.Function.Call
 ' '           Text.Whitespace
 'meth'        Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'.getParameterTypes' Name.Function
+'.getParameterTypes' Name.Function.Call
 ' '           Text.Whitespace
 'meth'        Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'.getReturnType' Name.Function
+'.getReturnType' Name.Function.Call
 ' '           Text.Whitespace
 'meth'        Name.Variable
 ')'           Punctuation
@@ -2816,7 +2821,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'throwException' Name.Function
+'throwException' Name.Function.Call
 ' '           Text.Whitespace
 'ex-type'     Name.Variable
 ' '           Text.Whitespace
@@ -2825,7 +2830,7 @@
 'm'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'getName'     Name.Function
+'getName'     Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -2855,7 +2860,7 @@
 'methods'     Name.Variable
 '\n         ' Text.Whitespace
 '('           Punctuation
-'emit-forwarding-method' Name.Function
+'emit-forwarding-method' Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
 'str '        Name.Builtin
@@ -2879,7 +2884,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'throwException' Name.Function
+'throwException' Name.Function.Call
 ' '           Text.Whitespace
 'ex-type'     Name.Variable
 ' '           Text.Whitespace
@@ -2888,7 +2893,7 @@
 'm'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'getName'     Name.Function
+'getName'     Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -2974,12 +2979,12 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'visitCode'   Name.Function
+'visitCode'   Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n\n        ' Text.Whitespace
 '('           Punctuation
-'emit-get-var' Name.Function
+'emit-get-var' Name.Function.Call
 ' '           Text.Whitespace
 'gen'         Name.Variable
 ' '           Text.Whitespace
@@ -3014,7 +3019,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'invokeStatic' Name.Function
+'invokeStatic' Name.Function.Call
 ' '           Text.Whitespace
 'rt-type'     Name.Variable
 ' '           Text.Whitespace
@@ -3023,7 +3028,7 @@
 'Method'      Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'getMethod'   Name.Function
+'getMethod'   Name.Function.Call
 ' '           Text.Whitespace
 '"clojure.lang.ISeq seq(Object)"' Literal.String
 ')'           Punctuation
@@ -3036,7 +3041,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'invokeInterface' Name.Function
+'invokeInterface' Name.Function.Call
 ' '           Text.Whitespace
 'ifn-type'    Name.Variable
 ' '           Text.Whitespace
@@ -3090,7 +3095,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'throwException' Name.Function
+'throwException' Name.Function.Call
 ' '           Text.Whitespace
 'ex-type'     Name.Variable
 ' '           Text.Whitespace
@@ -3117,7 +3122,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'returnValue' Name.Function
+'returnValue' Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n        '  Text.Whitespace
@@ -3126,7 +3131,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'endMethod'   Name.Function
+'endMethod'   Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -3158,7 +3163,7 @@
 'fld'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'.getField'   Name.Function
+'.getField'   Name.Function.Call
 ' '           Text.Whitespace
 'super'       Name.Variable
 ' '           Text.Whitespace
@@ -3171,10 +3176,10 @@
 'ftype'       Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'totype'      Name.Function
+'totype'      Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
-'.getType'    Name.Function
+'.getType'    Name.Function.Call
 ' '           Text.Whitespace
 'fld'         Name.Variable
 ')'           Punctuation
@@ -3202,7 +3207,7 @@
 'ftype'       Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'to-types'    Name.Function
+'to-types'    Name.Function.Call
 ' '           Text.Whitespace
 '['           Punctuation
 ']'           Punctuation
@@ -3237,7 +3242,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'visitCode'   Name.Function
+'visitCode'   Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n            ' Text.Whitespace
@@ -3269,7 +3274,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'returnValue' Name.Function
+'returnValue' Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n            ' Text.Whitespace
@@ -3278,7 +3283,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'endMethod'   Name.Function
+'endMethod'   Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -3345,7 +3350,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'visitCode'   Name.Function
+'visitCode'   Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n            ' Text.Whitespace
@@ -3384,7 +3389,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'returnValue' Name.Function
+'returnValue' Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n            ' Text.Whitespace
@@ -3393,7 +3398,7 @@
 'gen'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'endMethod'   Name.Function
+'endMethod'   Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -3408,7 +3413,7 @@
 'cv'          Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'visitEnd'    Name.Function
+'visitEnd'    Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n    '      Text.Whitespace
@@ -3423,7 +3428,7 @@
 'cv'          Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'toByteArray' Name.Function
+'toByteArray' Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '}'           Punctuation
@@ -3432,8 +3437,9 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'gen-and-load-class' Name.Variable
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'gen-and-load-class' Name.Function
 ' \n  '       Text.Whitespace
 '"Generates and immediately loads the bytecode for the specified\n  class. Note that a class generated this way can be loaded only once\n  - the JVM supports only one class with a given name per\n  classloader. Subsequent to generation you can import it into any\n  desired namespaces just like any other class. See gen-class for a\n  description of the options."' Literal.String
 '\n\n  '      Text.Whitespace
@@ -3476,7 +3482,7 @@
 'ROOT_CLASSLOADER' Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'defineClass' Name.Function
+'defineClass' Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
 'str '        Name.Builtin
@@ -3491,8 +3497,9 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'gen-and-save-class' Name.Variable
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'gen-and-save-class' Name.Function
 ' \n  '       Text.Whitespace
 '"Generates the bytecode for the named class and stores in a .class\n  file in a subpath of the supplied path, the directories for which\n  must already exist. See gen-class for a description of the options"' Literal.String
 '\n\n  '      Text.Whitespace
@@ -3531,7 +3538,7 @@
 'file'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'java.io.File.' Name.Function
+'java.io.File.' Name.Function.Call
 ' '           Text.Whitespace
 'path '       Name.Builtin
 '('           Punctuation
@@ -3556,7 +3563,7 @@
 ']'           Punctuation
 '\n    '      Text.Whitespace
 '('           Punctuation
-'.createNewFile' Name.Function
+'.createNewFile' Name.Function.Call
 ' '           Text.Whitespace
 'file'        Name.Variable
 ')'           Punctuation
@@ -3566,13 +3573,13 @@
 'f'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'java.io.FileOutputStream.' Name.Function
+'java.io.FileOutputStream.' Name.Function.Call
 ' '           Text.Whitespace
 'file'        Name.Variable
 ')'           Punctuation
 '\n      '    Text.Whitespace
 '('           Punctuation
-'.write'      Name.Function
+'.write'      Name.Function.Call
 ' '           Text.Whitespace
 'f'           Name.Variable
 ' '           Text.Whitespace
@@ -3584,14 +3591,14 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'comment'     Name.Function
+'comment'     Name.Function.Call
 '\n'          Text.Whitespace
 
 ';usage'      Comment.Single
 '\n'          Text.Whitespace
 
 '('           Punctuation
-'gen-class'   Name.Function
+'gen-class'   Name.Function.Call
 ' \n '        Text.Whitespace
 'package-qualified-name' Name.Variable
 '\n  '        Text.Whitespace
@@ -3677,7 +3684,7 @@
 '\n'          Text.Whitespace
 
 '('           Punctuation
-'clojure/gen-and-save-class' Name.Function
+'clojure/gen-and-save-class' Name.Function.Call
 ' \n '        Text.Whitespace
 '"/Users/rich/Downloads"' Literal.String
 '\n '         Text.Whitespace
@@ -3759,7 +3766,7 @@
 '\n'          Text.Whitespace
 
 '('           Punctuation
-'clojure/refer' Name.Function
+'clojure/refer' Name.Function.Call
 ' '           Text.Whitespace
 "'clojure"    Literal.String.Symbol
 ' '           Text.Whitespace
@@ -3776,8 +3783,9 @@
 '\n'          Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'init'        Name.Variable
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'init'        Name.Function
 ' '           Text.Whitespace
 '['           Punctuation
 'n'           Name.Variable
@@ -3793,8 +3801,9 @@
 '\n'          Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'foo'         Name.Variable
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'foo'         Name.Function
 ' \n  '       Text.Whitespace
 '('           Punctuation
 '['           Punctuation
@@ -3817,8 +3826,9 @@
 '\n'          Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'main'        Name.Variable
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'main'        Name.Function
 ' '           Text.Whitespace
 '['           Punctuation
 'x'           Name.Variable
@@ -3859,7 +3869,7 @@
 'ethel'       Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'fred.lucy.Ethel__2276.create' Name.Function
+'fred.lucy.Ethel__2276.create' Name.Function.Call
 ' '           Text.Whitespace
 '21'          Literal.Number.Integer
 ')'           Punctuation
@@ -3867,7 +3877,7 @@
 '\n'          Text.Whitespace
 
 '('           Punctuation
-'fred.lucy.Ethel__2276.main' Name.Function
+'fred.lucy.Ethel__2276.main' Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
 'into-array ' Name.Builtin
@@ -3881,14 +3891,14 @@
 '\n'          Text.Whitespace
 
 '('           Punctuation
-'.state'      Name.Function
+'.state'      Name.Function.Call
 ' '           Text.Whitespace
 'ethel'       Name.Variable
 ')'           Punctuation
 '\n'          Text.Whitespace
 
 '('           Punctuation
-'.foo'        Name.Function
+'.foo'        Name.Function.Call
 ' '           Text.Whitespace
 'ethel'       Name.Variable
 ' '           Text.Whitespace
@@ -3897,21 +3907,21 @@
 '\n'          Text.Whitespace
 
 '('           Punctuation
-'.foo'        Name.Function
+'.foo'        Name.Function.Call
 ' '           Text.Whitespace
 'ethel'       Name.Variable
 ')'           Punctuation
 '\n'          Text.Whitespace
 
 '('           Punctuation
-'.getVal'     Name.Function
+'.getVal'     Name.Function.Call
 ' '           Text.Whitespace
 'ethel'       Name.Variable
 ')'           Punctuation
 '\n'          Text.Whitespace
 
 '('           Punctuation
-'.setVal'     Name.Function
+'.setVal'     Name.Function.Call
 ' '           Text.Whitespace
 'ethel'       Name.Variable
 ' '           Text.Whitespace
@@ -3920,7 +3930,7 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'gen-class'   Name.Function
+'gen-class'   Name.Function.Call
 ' '           Text.Whitespace
 'org.clojure.MyComparator' Name.Variable
 ' '           Text.Whitespace
@@ -3939,8 +3949,9 @@
 '\n'          Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'compare'     Name.Variable
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'compare'     Name.Function
 ' '           Text.Whitespace
 '['           Punctuation
 'this'        Name.Variable
@@ -3961,7 +3972,7 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'clojure/gen-and-save-class' Name.Function
+'clojure/gen-and-save-class' Name.Function.Call
 ' '           Text.Whitespace
 '"/Users/rich/dev/clojure/gen/"' Literal.String
 ' \n '        Text.Whitespace

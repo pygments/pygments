@@ -341,12 +341,12 @@ class PhixLexer(RegexLexer):
             (r'(?://|--|#!).*$', Comment.Single),
 #Alt:
 #           (r'//.*$|--.*$|#!.*$', Comment.Single),
-            (r'"([^"\\]|\\.)*"', String.Other),
+            (r'(?<!\\)"([^"\\]|\\.)*"', String.Other),
             (r'\'[^\']*\'', String.Other),
             (r'`[^`]*`', String.Other),
 
-            (words(types, prefix=r'\b', suffix=r'\b'), Name.Function),
-            (words(routines, prefix=r'\b', suffix=r'\b'), Name.Function),
+            (words(types, prefix=r'\b', suffix=r'\b'), Keyword.Type),
+            (words(routines, prefix=r'\b', suffix=r'\b'), Name.Builtin),
             (words(preproc, prefix=r'\b', suffix=r'\b'), Keyword.Declaration),
             (words(keywords, prefix=r'\b', suffix=r'\b'), Keyword.Declaration),
             (words(constants, prefix=r'\b', suffix=r'\b'), Name.Constant),

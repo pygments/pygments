@@ -1,0 +1,42 @@
+---input---
+tokens { A = 'a' ; B ; C=   'c'  ; D = ; E 'e'; F }
+
+---tokens---
+'tokens'      Keyword
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'A'           Name.Label
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+"'a'"         Literal.String
+' '           Text.Whitespace
+';'           Punctuation
+' '           Text.Whitespace
+'B'           Name.Label
+' '           Text.Whitespace
+';'           Punctuation
+' '           Text.Whitespace
+'C'           Name.Label
+'='           Punctuation
+'   '         Text.Whitespace
+"'c'"         Literal.String
+'  '          Text.Whitespace
+';'           Punctuation
+' '           Text.Whitespace
+'D'           Name.Label
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+';'           Punctuation
+' '           Text.Whitespace
+'E'           Name.Label
+' '           Text.Whitespace
+"'e'"         Literal.String
+';'           Punctuation
+' '           Text.Whitespace
+'F'           Error
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace

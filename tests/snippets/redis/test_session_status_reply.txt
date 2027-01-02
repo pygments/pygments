@@ -1,0 +1,24 @@
+---input---
+127.0.0.1:6379> TYPE k
+set
+127.0.0.1:6379> RESET
+RESET
+
+---tokens---
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'TYPE'        Keyword
+' '           Text.Whitespace
+'k'           Name.Variable
+'\n'          Text.Whitespace
+
+'set'         Keyword.Pseudo
+'\n'          Text.Whitespace
+
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'RESET'       Keyword
+'\n'          Text.Whitespace
+
+'RESET'       Text
+'\n'          Text.Whitespace

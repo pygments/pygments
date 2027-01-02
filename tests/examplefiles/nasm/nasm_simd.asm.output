@@ -9,7 +9,7 @@
 '64'          Literal.Number.Integer
 '\n\n'        Text.Whitespace
 
-'kmovq'       Name.Function
+'kmovq'       Name.Builtin
 ' '           Text.Whitespace
 'k1'          Name.Builtin
 ','           Punctuation
@@ -21,7 +21,7 @@
 ']'           Punctuation
 '\n'          Text.Whitespace
 
-'vpxor'       Name.Function
+'vpxor'       Name.Builtin
 ' '           Text.Whitespace
 'xmm0'        Name.Builtin
 ','           Punctuation
@@ -32,7 +32,7 @@
 'xmm0'        Name.Builtin
 '\n'          Text.Whitespace
 
-'vmovdqa32'   Name.Function
+'vmovdqa32'   Name.Builtin
 ' '           Text.Whitespace
 'zmm30'       Name.Builtin
 ','           Punctuation
@@ -44,7 +44,7 @@
 ']'           Punctuation
 '\n'          Text.Whitespace
 
-'vpaddd'      Name.Function
+'vpaddd'      Name.Builtin
 ' '           Text.Whitespace
 'zmm0'        Name.Builtin
 '{'           Punctuation
@@ -57,7 +57,7 @@
 'zmm30'       Name.Builtin
 '\n'          Text.Whitespace
 
-'vpxor'       Name.Function
+'vpxor'       Name.Builtin
 ' '           Text.Whitespace
 'xmm1'        Name.Builtin
 ','           Punctuation
@@ -72,7 +72,7 @@
 ']'           Punctuation
 '\n\n'        Text.Whitespace
 
-'mask'        Name.Function
+'mask'        Name.Builtin
 ' '           Text.Whitespace
 'dq'          Name.Variable
 ' '           Text.Whitespace

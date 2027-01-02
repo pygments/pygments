@@ -282,7 +282,7 @@
 
 ---tokens---
 '{{'          Punctuation
-'#speciale'   Name.Function
+'#speciale'   Name.Function.Call
 ':'           Punctuation
 'userlogin'   Text
 '}}'          Punctuation
@@ -291,7 +291,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'#if'         Name.Function
+'#if'         Name.Function.Call
 ':'           Punctuation
 ' '           Text
 '1'           Text
@@ -311,7 +311,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'#if'         Name.Function
+'#if'         Name.Function.Call
 ':'           Punctuation
 '{{{'         Punctuation
 '1'           Name.Variable
@@ -349,11 +349,11 @@
 '\n'          Text
 
 '{{'          Punctuation
-'#ifeq'       Name.Function
+'#ifeq'       Name.Function.Call
 ':'           Punctuation
 ' '           Text
 '{{'          Punctuation
-'#expr'       Name.Function
+'#expr'       Name.Function.Call
 ':'           Punctuation
 '10'          Text
 '^'           Text
@@ -379,7 +379,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'#iferror'    Name.Function
+'#iferror'    Name.Function.Call
 ':'           Punctuation
 ' '           Text
 '<'           Punctuation
@@ -410,7 +410,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'#ifeq'       Name.Function
+'#ifeq'       Name.Function.Call
 ':'           Punctuation
 '{{{'         Punctuation
 '1'           Name.Variable
@@ -425,7 +425,7 @@
 'branch1t'    Text
 '{{'          Punctuation
 '\n  '        Text.Whitespace
-'#ifeq'       Name.Function
+'#ifeq'       Name.Function.Call
 ':'           Punctuation
 '{{{'         Punctuation
 '1'           Name.Variable
@@ -439,7 +439,7 @@
 '<!--then-->' Comment.Multiline
 'branch1t2t'  Text
 '{{'          Punctuation
-'#ifeq'       Name.Function
+'#ifeq'       Name.Function.Call
 ':'           Punctuation
 '{{{'         Punctuation
 '1'           Name.Variable
@@ -460,7 +460,7 @@
 '<!--else-->' Comment.Multiline
 'branch1t2e'  Text
 '{{'          Punctuation
-'#ifeq'       Name.Function
+'#ifeq'       Name.Function.Call
 ':'           Punctuation
 '{{{'         Punctuation
 '1'           Name.Variable
@@ -485,7 +485,7 @@
 '<!--else-->' Comment.Multiline
 'branch1e'    Text
 '{{'          Punctuation
-'#ifeq'       Name.Function
+'#ifeq'       Name.Function.Call
 ':'           Punctuation
 '{{{'         Punctuation
 '1'           Name.Variable
@@ -499,7 +499,7 @@
 '<!--then-->' Comment.Multiline
 'branch1e3t'  Text
 '{{'          Punctuation
-'#ifeq'       Name.Function
+'#ifeq'       Name.Function.Call
 ':'           Punctuation
 '{{{'         Punctuation
 '1'           Name.Variable
@@ -519,7 +519,7 @@
 'branch1e3e'  Text
 '{{'          Punctuation
 '\n    '      Text.Whitespace
-'#ifeq'       Name.Function
+'#ifeq'       Name.Function.Call
 ':'           Punctuation
 '{{{'         Punctuation
 '1'           Name.Variable
@@ -552,287 +552,287 @@
 '\n'          Text
 
 '{{'          Punctuation
-'CURRENTYEAR' Name.Function
+'CURRENTYEAR' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'CURRENTMONTH' Name.Function
+'CURRENTMONTH' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'CURRENTMONTH1' Name.Function
+'CURRENTMONTH1' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'CURRENTMONTHNAME' Name.Function
+'CURRENTMONTHNAME' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'CURRENTMONTHNAMEGEN' Name.Function
+'CURRENTMONTHNAMEGEN' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'CURRENTMONTHABBREV' Name.Function
+'CURRENTMONTHABBREV' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'CURRENTDAY'  Name.Function
+'CURRENTDAY'  Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'CURRENTDAY2' Name.Function
+'CURRENTDAY2' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'CURRENTDOW'  Name.Function
+'CURRENTDOW'  Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'CURRENTDAYNAME' Name.Function
+'CURRENTDAYNAME' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'CURRENTTIME' Name.Function
+'CURRENTTIME' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'CURRENTHOUR' Name.Function
+'CURRENTHOUR' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'CURRENTWEEK' Name.Function
+'CURRENTWEEK' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'CURRENTTIMESTAMP' Name.Function
+'CURRENTTIMESTAMP' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'LOCALYEAR'   Name.Function
+'LOCALYEAR'   Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'LOCALMONTH'  Name.Function
+'LOCALMONTH'  Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'LOCALMONTH1' Name.Function
+'LOCALMONTH1' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'LOCALMONTHNAME' Name.Function
+'LOCALMONTHNAME' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'LOCALMONTHNAMEGEN' Name.Function
+'LOCALMONTHNAMEGEN' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'LOCALMONTHABBREV' Name.Function
+'LOCALMONTHABBREV' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'LOCALDAY'    Name.Function
+'LOCALDAY'    Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'LOCALDAY2'   Name.Function
+'LOCALDAY2'   Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'LOCALDOW'    Name.Function
+'LOCALDOW'    Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'LOCALDAYNAME' Name.Function
+'LOCALDAYNAME' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'LOCALTIME'   Name.Function
+'LOCALTIME'   Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'LOCALHOUR'   Name.Function
+'LOCALHOUR'   Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'LOCALWEEK'   Name.Function
+'LOCALWEEK'   Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'LOCALTIMESTAMP' Name.Function
+'LOCALTIMESTAMP' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'SITENAME'    Name.Function
+'SITENAME'    Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'SERVER'      Name.Function
+'SERVER'      Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'SERVERNAME'  Name.Function
+'SERVERNAME'  Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'DIRMARK'     Name.Function
+'DIRMARK'     Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'DIRECTIONMARK' Name.Function
+'DIRECTIONMARK' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'SCRIPTPATH'  Name.Function
+'SCRIPTPATH'  Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'STYLEPATH'   Name.Function
+'STYLEPATH'   Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'CURRENTVERSION' Name.Function
+'CURRENTVERSION' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'CONTENTLANGUAGE' Name.Function
+'CONTENTLANGUAGE' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'CONTENTLANG' Name.Function
+'CONTENTLANG' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'PAGEID'      Name.Function
+'PAGEID'      Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'PAGELANGUAGE' Name.Function
+'PAGELANGUAGE' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'#language'   Name.Function
+'#language'   Name.Function.Call
 ':'           Punctuation
 '{{'          Punctuation
-'PAGELANGUAGE' Name.Function
+'PAGELANGUAGE' Name.Builtin
 '}}'          Punctuation
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'PROTECTIONLEVEL' Name.Function
-':'           Punctuation
-'action'      Text
-'}}'          Punctuation
-'\n'          Text
-
-'{{'          Punctuation
-'PROTECTIONEXPIRY' Name.Function
+'PROTECTIONLEVEL' Name.Function.Call
 ':'           Punctuation
 'action'      Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'CASCADINGSOURCES' Name.Function
+'PROTECTIONEXPIRY' Name.Function.Call
+':'           Punctuation
+'action'      Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'REVISIONID'  Name.Function
+'CASCADINGSOURCES' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'REVISIONDAY' Name.Function
+'REVISIONID'  Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'REVISIONDAY2' Name.Function
+'REVISIONDAY' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'REVISIONMONTH' Name.Function
+'REVISIONDAY2' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'REVISIONMONTH1' Name.Function
+'REVISIONMONTH' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'REVISIONYEAR' Name.Function
+'REVISIONMONTH1' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'REVISIONTIMESTAMP' Name.Function
+'REVISIONYEAR' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'REVISIONUSER' Name.Function
+'REVISIONTIMESTAMP' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'REVISIONSIZE' Name.Function
+'REVISIONUSER' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'DISPLAYTITLE' Name.Function
+'REVISIONSIZE' Name.Builtin
+'}}'          Punctuation
+'\n'          Text
+
+'{{'          Punctuation
+'DISPLAYTITLE' Name.Function.Call
 ':'           Punctuation
 'title'       Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'DISPLAYTITLE' Name.Function
+'DISPLAYTITLE' Name.Function.Call
 ':'           Punctuation
 'title'       Text
 '|'           Punctuation
@@ -841,7 +841,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'DISPLAYTITLE' Name.Function
+'DISPLAYTITLE' Name.Function.Call
 ':'           Punctuation
 'title'       Text
 '|'           Punctuation
@@ -850,28 +850,28 @@
 '\n'          Text
 
 '{{'          Punctuation
-'DEFAULTSORT' Name.Function
+'DEFAULTSORT' Name.Function.Call
 ':'           Punctuation
 'sortkey'     Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'DEFAULTSORTKEY' Name.Function
+'DEFAULTSORTKEY' Name.Function.Call
 ':'           Punctuation
 'sortkey'     Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'DEFAULTCATEGORYSORT' Name.Function
+'DEFAULTCATEGORYSORT' Name.Function.Call
 ':'           Punctuation
 'sortkey'     Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'DEFAULTSORT' Name.Function
+'DEFAULTSORT' Name.Function.Call
 ':'           Punctuation
 'sortkey'     Text
 '|'           Punctuation
@@ -880,7 +880,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'DEFAULTSORT' Name.Function
+'DEFAULTSORT' Name.Function.Call
 ':'           Punctuation
 'sortkey'     Text
 '|'           Punctuation
@@ -889,56 +889,56 @@
 '\n'          Text
 
 '{{'          Punctuation
-'NUMBEROFPAGES' Name.Function
+'NUMBEROFPAGES' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'NUMBEROFARTICLES' Name.Function
+'NUMBEROFARTICLES' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'NUMBEROFFILES' Name.Function
+'NUMBEROFFILES' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'NUMBEROFEDITS' Name.Function
+'NUMBEROFEDITS' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'NUMBEROFUSERS' Name.Function
+'NUMBEROFUSERS' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'NUMBEROFADMINS' Name.Function
+'NUMBEROFADMINS' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'NUMBEROFACTIVEUSERS' Name.Function
+'NUMBEROFACTIVEUSERS' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'PAGESINCATEGORY' Name.Function
+'PAGESINCATEGORY' Name.Function.Call
 ':'           Punctuation
 'categoryname' Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'PAGESINCAT'  Name.Function
+'PAGESINCAT'  Name.Function.Call
 ':'           Punctuation
 'categoryname' Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'PAGESINCATEGORY' Name.Function
+'PAGESINCATEGORY' Name.Function.Call
 ':'           Punctuation
 'categoryname' Text
 '|'           Punctuation
@@ -947,7 +947,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'PAGESINCATEGORY' Name.Function
+'PAGESINCATEGORY' Name.Function.Call
 ':'           Punctuation
 'categoryname' Text
 '|'           Punctuation
@@ -956,7 +956,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'PAGESINCATEGORY' Name.Function
+'PAGESINCATEGORY' Name.Function.Call
 ':'           Punctuation
 'categoryname' Text
 '|'           Punctuation
@@ -965,7 +965,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'PAGESINCATEGORY' Name.Function
+'PAGESINCATEGORY' Name.Function.Call
 ':'           Punctuation
 'categoryname' Text
 '|'           Punctuation
@@ -974,75 +974,75 @@
 '\n'          Text
 
 '{{'          Punctuation
-'NUMBERINGROUP' Name.Function
+'NUMBERINGROUP' Name.Function.Call
 ':'           Punctuation
 'groupname'   Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'NUMINGROUP'  Name.Function
+'NUMINGROUP'  Name.Function.Call
 ':'           Punctuation
 'groupname'   Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'PAGESINNS'   Name.Function
+'PAGESINNS'   Name.Function.Call
 ':'           Punctuation
 'index'       Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'PAGESINNAMESPACE' Name.Function
+'PAGESINNAMESPACE' Name.Function.Call
 ':'           Punctuation
 'index'       Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'FULLPAGENAME' Name.Function
+'FULLPAGENAME' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'PAGENAME'    Name.Function
+'PAGENAME'    Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'BASEPAGENAME' Name.Function
+'BASEPAGENAME' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'ROOTPAGENAME' Name.Function
+'ROOTPAGENAME' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'SUBPAGENAME' Name.Function
+'SUBPAGENAME' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'SUBJECTPAGENAME' Name.Function
+'SUBJECTPAGENAME' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'ARTICLEPAGENAME' Name.Function
+'ARTICLEPAGENAME' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'TALKPAGENAME' Name.Function
+'TALKPAGENAME' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'PAGENAME'    Name.Function
+'PAGENAME'    Name.Function.Call
 ':'           Punctuation
 'Template'    Text
 ':'           Text
@@ -1053,7 +1053,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'PAGENAME'    Name.Function
+'PAGENAME'    Name.Function.Call
 ':'           Punctuation
 'one'         Text
 '/'           Text
@@ -1064,106 +1064,106 @@
 '\n'          Text
 
 '{{'          Punctuation
-'FULLPAGENAMEE' Name.Function
+'FULLPAGENAMEE' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'PAGENAMEE'   Name.Function
+'PAGENAMEE'   Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'BASEPAGENAMEE' Name.Function
+'BASEPAGENAMEE' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'SUBPAGENAMEE' Name.Function
+'SUBPAGENAMEE' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'SUBJECTPAGENAMEE' Name.Function
+'SUBJECTPAGENAMEE' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'ARTICLEPAGENAMEE' Name.Function
+'ARTICLEPAGENAMEE' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'TALKPAGENAMEE' Name.Function
+'TALKPAGENAMEE' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'ROOTPAGENAMEE' Name.Function
+'ROOTPAGENAMEE' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'NAMESPACE'   Name.Function
+'NAMESPACE'   Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'NAMESPACENUMBER' Name.Function
+'NAMESPACENUMBER' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'SUBJECTSPACE' Name.Function
+'SUBJECTSPACE' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'ARTICLESPACE' Name.Function
+'ARTICLESPACE' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'TALKSPACE'   Name.Function
+'TALKSPACE'   Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'NAMESPACEE'  Name.Function
+'NAMESPACEE'  Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'SUBJECTSPACEE' Name.Function
+'SUBJECTSPACEE' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'ARTICLESPACEE' Name.Function
+'ARTICLESPACEE' Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'TALKSPACEE'  Name.Function
+'TALKSPACEE'  Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'NAMESPACENUMBER' Name.Function
+'NAMESPACENUMBER' Name.Function.Call
 ':'           Punctuation
 'MediaWiki'   Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'NAMESPACE'   Name.Function
+'NAMESPACE'   Name.Function.Call
 ':'           Punctuation
 'MediaWiki'   Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'NAMESPACE'   Name.Function
+'NAMESPACE'   Name.Function.Call
 ':'           Punctuation
 'Template'    Text
 ':'           Text
@@ -1174,7 +1174,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'SUBJECTSPACE' Name.Function
+'SUBJECTSPACE' Name.Function.Call
 ':'           Punctuation
 'Template'    Text
 ':'           Text
@@ -1185,7 +1185,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'ARTICLESPACE' Name.Function
+'ARTICLESPACE' Name.Function.Call
 ':'           Punctuation
 'Template'    Text
 ':'           Text
@@ -1196,7 +1196,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'TALKSPACE'   Name.Function
+'TALKSPACE'   Name.Function.Call
 ':'           Punctuation
 'Template'    Text
 ':'           Text
@@ -1207,7 +1207,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'SUBJECTSPACE' Name.Function
+'SUBJECTSPACE' Name.Function.Call
 ':'           Punctuation
 'Help'        Text
 ' '           Text
@@ -1216,17 +1216,17 @@
 '\n'          Text
 
 '{{'          Punctuation
-'!'           Name.Function
+'!'           Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'='           Name.Function
+'='           Name.Builtin
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'PAGEID'      Name.Function
+'PAGEID'      Name.Function.Call
 ':'           Punctuation
 ' '           Text
 'page'        Text
@@ -1237,7 +1237,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'PAGESIZE'    Name.Function
+'PAGESIZE'    Name.Function.Call
 ':'           Punctuation
 'page'        Text
 ' '           Text
@@ -1246,7 +1246,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'PAGESIZE'    Name.Function
+'PAGESIZE'    Name.Function.Call
 ':'           Punctuation
 ' '           Text
 'page'        Text
@@ -1259,7 +1259,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'PROTECTIONLEVEL' Name.Function
+'PROTECTIONLEVEL' Name.Function.Call
 ':'           Punctuation
 'action'      Text
 ' '           Text
@@ -1272,7 +1272,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'PROTECTIONEXPIRY' Name.Function
+'PROTECTIONEXPIRY' Name.Function.Call
 ':'           Punctuation
 ' '           Text
 'action'      Text
@@ -1286,7 +1286,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'CASCADINGSOURCES' Name.Function
+'CASCADINGSOURCES' Name.Function.Call
 ':'           Punctuation
 ' '           Text
 'page'        Text
@@ -1296,18 +1296,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'REVISIONID'  Name.Function
-':'           Punctuation
-' '           Text
-'page'        Text
-' '           Text
-'name'        Text
-' '           Text
-'}}'          Punctuation
-'\n'          Text
-
-'{{'          Punctuation
-'REVISIONDAY' Name.Function
+'REVISIONID'  Name.Function.Call
 ':'           Punctuation
 ' '           Text
 'page'        Text
@@ -1318,7 +1307,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'REVISIONDAY2' Name.Function
+'REVISIONDAY' Name.Function.Call
 ':'           Punctuation
 ' '           Text
 'page'        Text
@@ -1329,7 +1318,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'REVISIONMONTH' Name.Function
+'REVISIONDAY2' Name.Function.Call
 ':'           Punctuation
 ' '           Text
 'page'        Text
@@ -1340,7 +1329,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'REVISIONMONTH1' Name.Function
+'REVISIONMONTH' Name.Function.Call
 ':'           Punctuation
 ' '           Text
 'page'        Text
@@ -1351,7 +1340,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'REVISIONYEAR' Name.Function
+'REVISIONMONTH1' Name.Function.Call
 ':'           Punctuation
 ' '           Text
 'page'        Text
@@ -1362,7 +1351,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'REVISIONTIMESTAMP' Name.Function
+'REVISIONYEAR' Name.Function.Call
 ':'           Punctuation
 ' '           Text
 'page'        Text
@@ -1373,7 +1362,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'REVISIONUSER' Name.Function
+'REVISIONTIMESTAMP' Name.Function.Call
 ':'           Punctuation
 ' '           Text
 'page'        Text
@@ -1384,7 +1373,18 @@
 '\n'          Text
 
 '{{'          Punctuation
-'localurl'    Name.Function
+'REVISIONUSER' Name.Function.Call
+':'           Punctuation
+' '           Text
+'page'        Text
+' '           Text
+'name'        Text
+' '           Text
+'}}'          Punctuation
+'\n'          Text
+
+'{{'          Punctuation
+'localurl'    Name.Function.Call
 ':'           Punctuation
 'page'        Text
 ' '           Text
@@ -1393,7 +1393,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'localurl'    Name.Function
+'localurl'    Name.Function.Call
 ':'           Punctuation
 'page'        Text
 ' '           Text
@@ -1406,7 +1406,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'localurl'    Name.Function
+'localurl'    Name.Function.Call
 ':'           Punctuation
 'MediaWiki'   Text
 '|'           Punctuation
@@ -1417,7 +1417,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'fullurl'     Name.Function
+'fullurl'     Name.Function.Call
 ':'           Punctuation
 'page'        Text
 ' '           Text
@@ -1426,7 +1426,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'fullurl'     Name.Function
+'fullurl'     Name.Function.Call
 ':'           Punctuation
 'page'        Text
 ' '           Text
@@ -1439,7 +1439,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'fullurl'     Name.Function
+'fullurl'     Name.Function.Call
 ':'           Punctuation
 'interwiki'   Text
 ':'           Text
@@ -1456,7 +1456,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'fullurl'     Name.Function
+'fullurl'     Name.Function.Call
 ':'           Punctuation
 'Category'    Text
 ':'           Text
@@ -1471,7 +1471,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'fullurl'     Name.Function
+'fullurl'     Name.Function.Call
 ':'           Punctuation
 's'           Text
 ':'           Text
@@ -1484,7 +1484,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'fullurl'     Name.Function
+'fullurl'     Name.Function.Call
 ':'           Punctuation
 's'           Text
 ':'           Text
@@ -1499,7 +1499,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'canonicalurl' Name.Function
+'canonicalurl' Name.Function.Call
 ':'           Punctuation
 'page'        Text
 ' '           Text
@@ -1508,7 +1508,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'canonicalurl' Name.Function
+'canonicalurl' Name.Function.Call
 ':'           Punctuation
 'page'        Text
 ' '           Text
@@ -1521,7 +1521,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'canonicalurl' Name.Function
+'canonicalurl' Name.Function.Call
 ':'           Punctuation
 'interwiki'   Text
 ':'           Text
@@ -1538,7 +1538,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'canonicalurl' Name.Function
+'canonicalurl' Name.Function.Call
 ':'           Punctuation
 'Category'    Text
 ':'           Text
@@ -1553,7 +1553,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'filepath'    Name.Function
+'filepath'    Name.Function.Call
 ':'           Punctuation
 'file'        Text
 ' '           Text
@@ -1562,7 +1562,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'filepath'    Name.Function
+'filepath'    Name.Function.Call
 ':'           Punctuation
 'file'        Text
 ' '           Text
@@ -1573,7 +1573,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'filepath'    Name.Function
+'filepath'    Name.Function.Call
 ':'           Punctuation
 'file'        Text
 ' '           Text
@@ -1584,7 +1584,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'filepath'    Name.Function
+'filepath'    Name.Function.Call
 ':'           Punctuation
 'Wiki'        Text
 '.'           Text
@@ -1595,7 +1595,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'filepath'    Name.Function
+'filepath'    Name.Function.Call
 ':'           Punctuation
 'Example'     Text
 '.'           Text
@@ -1606,14 +1606,14 @@
 '\n'          Text
 
 '{{'          Punctuation
-'urlencode'   Name.Function
+'urlencode'   Name.Function.Call
 ':'           Punctuation
 'string'      Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'urlencode'   Name.Function
+'urlencode'   Name.Function.Call
 ':'           Punctuation
 'string'      Text
 '|'           Punctuation
@@ -1622,7 +1622,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'urlencode'   Name.Function
+'urlencode'   Name.Function.Call
 ':'           Punctuation
 'string'      Text
 '|'           Punctuation
@@ -1631,7 +1631,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'urlencode'   Name.Function
+'urlencode'   Name.Function.Call
 ':'           Punctuation
 'string'      Text
 '|'           Punctuation
@@ -1640,7 +1640,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'urlencode'   Name.Function
+'urlencode'   Name.Function.Call
 ':'           Punctuation
 'x'           Text
 ':'           Text
@@ -1657,7 +1657,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'urlencode'   Name.Function
+'urlencode'   Name.Function.Call
 ':'           Punctuation
 'x'           Text
 ':'           Text
@@ -1674,7 +1674,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'urlencode'   Name.Function
+'urlencode'   Name.Function.Call
 ':'           Punctuation
 'x'           Text
 ':'           Text
@@ -1691,26 +1691,26 @@
 '\n'          Text
 
 '{{'          Punctuation
-'anchorencode' Name.Function
+'anchorencode' Name.Function.Call
 ':'           Punctuation
 'string'      Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'ns'          Name.Function
+'ns'          Name.Function.Call
 ':'           Punctuation
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'nse'         Name.Function
+'nse'         Name.Function.Call
 ':'           Punctuation
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'ns'          Name.Function
+'ns'          Name.Function.Call
 ':'           Punctuation
 '-'           Text
 '2'           Text
@@ -1718,63 +1718,63 @@
 '\n'          Text
 
 '{{'          Punctuation
-'ns'          Name.Function
+'ns'          Name.Function.Call
 ':'           Punctuation
 '0'           Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'ns'          Name.Function
+'ns'          Name.Function.Call
 ':'           Punctuation
 '2'           Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'ns'          Name.Function
+'ns'          Name.Function.Call
 ':'           Punctuation
 '4'           Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'ns'          Name.Function
+'ns'          Name.Function.Call
 ':'           Punctuation
 '6'           Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'ns'          Name.Function
+'ns'          Name.Function.Call
 ':'           Punctuation
 '8'           Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'ns'          Name.Function
+'ns'          Name.Function.Call
 ':'           Punctuation
 '10'          Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'ns'          Name.Function
+'ns'          Name.Function.Call
 ':'           Punctuation
 '12'          Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'ns'          Name.Function
+'ns'          Name.Function.Call
 ':'           Punctuation
 '14'          Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'formatnum'   Name.Function
+'formatnum'   Name.Function.Call
 ':'           Punctuation
 'unformatted' Text
 ' '           Text
@@ -1783,7 +1783,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'formatnum'   Name.Function
+'formatnum'   Name.Function.Call
 ':'           Punctuation
 'formatnum'   Text
 '-'           Text
@@ -1796,7 +1796,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'formatnum'   Name.Function
+'formatnum'   Name.Function.Call
 ':'           Punctuation
 'unformatted' Text
 ' '           Text
@@ -1807,7 +1807,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'formatnum'   Name.Function
+'formatnum'   Name.Function.Call
 ':'           Punctuation
 '987654321'   Text
 '.'           Text
@@ -1816,7 +1816,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'formatnum'   Name.Function
+'formatnum'   Name.Function.Call
 ':'           Punctuation
 '987'         Text
 ','           Text
@@ -1831,10 +1831,10 @@
 '\n'          Text
 
 '{{'          Punctuation
-'formatnum'   Name.Function
+'formatnum'   Name.Function.Call
 ':'           Punctuation
 '{{'          Punctuation
-'formatnum'   Name.Function
+'formatnum'   Name.Function.Call
 ':'           Punctuation
 '987654321'   Text
 '.'           Text
@@ -1844,14 +1844,14 @@
 '\n'          Text
 
 '{{'          Punctuation
-'formatnum'   Name.Function
+'formatnum'   Name.Function.Call
 ':'           Punctuation
 '00001'       Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'formatnum'   Name.Function
+'formatnum'   Name.Function.Call
 ':'           Punctuation
 '987654321'   Text
 '.'           Text
@@ -1863,7 +1863,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'formatnum'   Name.Function
+'formatnum'   Name.Function.Call
 ':'           Punctuation
 '987654321'   Text
 '.'           Text
@@ -1872,7 +1872,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'formatnum'   Name.Function
+'formatnum'   Name.Function.Call
 ':'           Punctuation
 '987654321'   Text
 '.'           Text
@@ -1884,7 +1884,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'formatnum'   Name.Function
+'formatnum'   Name.Function.Call
 ':'           Punctuation
 '৯৮'          Text
 ','           Text
@@ -1902,10 +1902,10 @@
 '\n'          Text
 
 '{{'          Punctuation
-'formatnum'   Name.Function
+'formatnum'   Name.Function.Call
 ':'           Punctuation
 '{{'          Punctuation
-'formatnum'   Name.Function
+'formatnum'   Name.Function.Call
 ':'           Punctuation
 '987'         Text
 '.'           Text
@@ -1917,7 +1917,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'formatnum'   Name.Function
+'formatnum'   Name.Function.Call
 ':'           Punctuation
 '987'         Text
 ','           Text
@@ -1930,7 +1930,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'formatnum'   Name.Function
+'formatnum'   Name.Function.Call
 ':'           Punctuation
 '987'         Text
 '.'           Text
@@ -1943,7 +1943,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'formatnum'   Name.Function
+'formatnum'   Name.Function.Call
 ':'           Punctuation
 '987'         Text
 ' '           Text
@@ -1956,7 +1956,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'formatnum'   Name.Function
+'formatnum'   Name.Function.Call
 ':'           Punctuation
 '987'         Text
 '&nbsp;'      Name.Entity
@@ -1969,30 +1969,21 @@
 '\n'          Text
 
 '{{'          Punctuation
-'#dateformat' Name.Function
+'#dateformat' Name.Function.Call
 ':'           Punctuation
 'date'        Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'#formatdate' Name.Function
+'#formatdate' Name.Function.Call
 ':'           Punctuation
 'date'        Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'#dateformat' Name.Function
-':'           Punctuation
-'date'        Text
-'|'           Punctuation
-'format'      Text
-'}}'          Punctuation
-'\n'          Text
-
-'{{'          Punctuation
-'#formatdate' Name.Function
+'#dateformat' Name.Function.Call
 ':'           Punctuation
 'date'        Text
 '|'           Punctuation
@@ -2001,7 +1992,16 @@
 '\n'          Text
 
 '{{'          Punctuation
-'#dateformat' Name.Function
+'#formatdate' Name.Function.Call
+':'           Punctuation
+'date'        Text
+'|'           Punctuation
+'format'      Text
+'}}'          Punctuation
+'\n'          Text
+
+'{{'          Punctuation
+'#dateformat' Name.Function.Call
 ':'           Punctuation
 '25'          Text
 ' '           Text
@@ -2014,7 +2014,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'#formatdate' Name.Function
+'#formatdate' Name.Function.Call
 ':'           Punctuation
 'dec'         Text
 ' '           Text
@@ -2027,7 +2027,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'#dateformat' Name.Function
+'#dateformat' Name.Function.Call
 ':'           Punctuation
 '2009'        Text
 '-'           Text
@@ -2040,7 +2040,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'#formatdate' Name.Function
+'#formatdate' Name.Function.Call
 ':'           Punctuation
 '2009'        Text
 ' '           Text
@@ -2055,7 +2055,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'#dateformat' Name.Function
+'#dateformat' Name.Function.Call
 ':'           Punctuation
 '25'          Text
 ' '           Text
@@ -2066,14 +2066,14 @@
 '\n'          Text
 
 '{{'          Punctuation
-'lc'          Name.Function
+'lc'          Name.Function.Call
 ':'           Punctuation
 'string'      Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'lc'          Name.Function
+'lc'          Name.Function.Call
 ':'           Punctuation
 'DATA'        Text
 ' '           Text
@@ -2082,14 +2082,14 @@
 '\n'          Text
 
 '{{'          Punctuation
-'lcfirst'     Name.Function
+'lcfirst'     Name.Function.Call
 ':'           Punctuation
 'string'      Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'lcfirst'     Name.Function
+'lcfirst'     Name.Function.Call
 ':'           Punctuation
 'DATA'        Text
 ' '           Text
@@ -2098,14 +2098,14 @@
 '\n'          Text
 
 '{{'          Punctuation
-'uc'          Name.Function
+'uc'          Name.Function.Call
 ':'           Punctuation
 'string'      Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'uc'          Name.Function
+'uc'          Name.Function.Call
 ':'           Punctuation
 'text'        Text
 ' '           Text
@@ -2114,14 +2114,14 @@
 '\n'          Text
 
 '{{'          Punctuation
-'ucfirst'     Name.Function
+'ucfirst'     Name.Function.Call
 ':'           Punctuation
 'string'      Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'ucfirst'     Name.Function
+'ucfirst'     Name.Function.Call
 ':'           Punctuation
 'text'        Text
 ' '           Text
@@ -2130,7 +2130,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'padleft'     Name.Function
+'padleft'     Name.Function.Call
 ':'           Punctuation
 'xyz'         Text
 '|'           Punctuation
@@ -2139,7 +2139,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'padleft'     Name.Function
+'padleft'     Name.Function.Call
 ':'           Punctuation
 'xyz'         Text
 '|'           Punctuation
@@ -2150,7 +2150,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'padleft'     Name.Function
+'padleft'     Name.Function.Call
 ':'           Punctuation
 'xyz'         Text
 '|'           Punctuation
@@ -2161,7 +2161,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'padleft'     Name.Function
+'padleft'     Name.Function.Call
 ':'           Punctuation
 'xyz'         Text
 '|'           Punctuation
@@ -2170,7 +2170,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'padleft'     Name.Function
+'padleft'     Name.Function.Call
 ':'           Punctuation
 'xyz'         Text
 '|'           Punctuation
@@ -2181,7 +2181,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'padleft'     Name.Function
+'padleft'     Name.Function.Call
 ':'           Punctuation
 'xyz'         Text
 '|'           Punctuation
@@ -2192,7 +2192,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'padleft'     Name.Function
+'padleft'     Name.Function.Call
 ':'           Punctuation
 'xyz'         Text
 '|'           Punctuation
@@ -2201,7 +2201,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'padleft'     Name.Function
+'padleft'     Name.Function.Call
 ':'           Punctuation
 '|'           Punctuation
 '1'           Text
@@ -2211,7 +2211,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'padright'    Name.Function
+'padright'    Name.Function.Call
 ':'           Punctuation
 'xyz'         Text
 '|'           Punctuation
@@ -2220,7 +2220,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'padright'    Name.Function
+'padright'    Name.Function.Call
 ':'           Punctuation
 'xyz'         Text
 '|'           Punctuation
@@ -2231,7 +2231,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'padright'    Name.Function
+'padright'    Name.Function.Call
 ':'           Punctuation
 'xyz'         Text
 '|'           Punctuation
@@ -2242,7 +2242,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'padright'    Name.Function
+'padright'    Name.Function.Call
 ':'           Punctuation
 'xyz'         Text
 '|'           Punctuation
@@ -2251,7 +2251,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'padright'    Name.Function
+'padright'    Name.Function.Call
 ':'           Punctuation
 'xyz'         Text
 '|'           Punctuation
@@ -2262,7 +2262,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'padright'    Name.Function
+'padright'    Name.Function.Call
 ':'           Punctuation
 'xyz'         Text
 '|'           Punctuation
@@ -2273,7 +2273,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'padright'    Name.Function
+'padright'    Name.Function.Call
 ':'           Punctuation
 'xyz'         Text
 '|'           Punctuation
@@ -2282,7 +2282,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'padright'    Name.Function
+'padright'    Name.Function.Call
 ':'           Punctuation
 '|'           Punctuation
 '1'           Text
@@ -2292,7 +2292,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'PLURAL'      Name.Function
+'PLURAL'      Name.Function.Call
 ':'           Punctuation
 '2'           Text
 '|'           Punctuation
@@ -2303,7 +2303,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'PLURAL'      Name.Function
+'PLURAL'      Name.Function.Call
 ':'           Punctuation
 '1'           Text
 '*'           Text
@@ -2316,7 +2316,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'PLURAL'      Name.Function
+'PLURAL'      Name.Function.Call
 ':'           Punctuation
 '21'          Text
 ' '           Text
@@ -2331,10 +2331,10 @@
 '\n'          Text
 
 '{{'          Punctuation
-'PLURAL'      Name.Function
+'PLURAL'      Name.Function.Call
 ':'           Punctuation
 '{{'          Punctuation
-'#expr'       Name.Function
+'#expr'       Name.Function.Call
 ':'           Punctuation
 '21'          Text
 ' '           Text
@@ -2346,7 +2346,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'PLURAL'      Name.Function
+'PLURAL'      Name.Function.Call
 ':'           Punctuation
 '1'           Text
 '|'           Punctuation
@@ -2357,7 +2357,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'PLURAL'      Name.Function
+'PLURAL'      Name.Function.Call
 ':'           Punctuation
 '2'           Text
 '|'           Punctuation
@@ -2368,7 +2368,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'PLURAL'      Name.Function
+'PLURAL'      Name.Function.Call
 ':'           Punctuation
 '-'           Text
 '1'           Text
@@ -2380,7 +2380,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'PLURAL'      Name.Function
+'PLURAL'      Name.Function.Call
 ':'           Punctuation
 '-'           Text
 '2'           Text
@@ -2392,7 +2392,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'PLURAL'      Name.Function
+'PLURAL'      Name.Function.Call
 ':'           Punctuation
 '0'           Text
 '.'           Text
@@ -2405,7 +2405,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'PLURAL'      Name.Function
+'PLURAL'      Name.Function.Call
 ':'           Punctuation
 '1'           Text
 '.'           Text
@@ -2418,7 +2418,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'PLURAL'      Name.Function
+'PLURAL'      Name.Function.Call
 ':'           Punctuation
 '-'           Text
 '0'           Text
@@ -2432,7 +2432,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'PLURAL'      Name.Function
+'PLURAL'      Name.Function.Call
 ':'           Punctuation
 '-'           Text
 '1'           Text
@@ -2446,7 +2446,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'PLURAL'      Name.Function
+'PLURAL'      Name.Function.Call
 ':'           Punctuation
 '5'           Text
 '|'           Punctuation
@@ -2459,7 +2459,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'PLURAL'      Name.Function
+'PLURAL'      Name.Function.Call
 ':'           Punctuation
 '3'           Text
 '|'           Punctuation
@@ -2472,7 +2472,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'PLURAL'      Name.Function
+'PLURAL'      Name.Function.Call
 ':'           Punctuation
 '5'           Text
 '|'           Punctuation
@@ -2485,7 +2485,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'GRAMMAR'     Name.Function
+'GRAMMAR'     Name.Function.Call
 ':'           Punctuation
 'N'           Text
 '|'           Punctuation
@@ -2494,7 +2494,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'GENDER'      Name.Function
+'GENDER'      Name.Function.Call
 ':'           Punctuation
 'username'    Text
 '|'           Punctuation
@@ -2509,7 +2509,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'GENDER'      Name.Function
+'GENDER'      Name.Function.Call
 ':'           Punctuation
 'Username'    Text
 '|'           Punctuation
@@ -2530,7 +2530,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'GENDER'      Name.Function
+'GENDER'      Name.Function.Call
 ':'           Punctuation
 '|'           Punctuation
 'male'        Text
@@ -2550,7 +2550,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'GENDER'      Name.Function
+'GENDER'      Name.Function.Call
 ':'           Punctuation
 '.'           Text
 '|'           Punctuation
@@ -2571,7 +2571,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'int'         Name.Function
+'int'         Name.Function.Call
 ':'           Punctuation
 'message'     Text
 ' '           Text
@@ -2580,7 +2580,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'int'         Name.Function
+'int'         Name.Function.Call
 ':'           Punctuation
 'editsectionhint' Text
 '|'           Punctuation
@@ -2606,14 +2606,14 @@
 '\n'          Text
 
 '{{'          Punctuation
-'int'         Name.Function
+'int'         Name.Function.Call
 ':'           Punctuation
 'xyz'         Text
 '}}'          Punctuation
 '\n'          Text
 
 '{{'          Punctuation
-'#language'   Name.Function
+'#language'   Name.Function.Call
 ':'           Punctuation
 'language'    Text
 ' '           Text
@@ -2622,7 +2622,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'#language'   Name.Function
+'#language'   Name.Function.Call
 ':'           Punctuation
 'language'    Text
 ' '           Text
@@ -2637,7 +2637,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'#language'   Name.Function
+'#language'   Name.Function.Call
 ':'           Punctuation
 'ar'          Text
 '|'           Punctuation
@@ -2646,7 +2646,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'#special'    Name.Function
+'#special'    Name.Function.Call
 ':'           Punctuation
 'special'     Text
 ' '           Text
@@ -2657,7 +2657,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'#speciale'   Name.Function
+'#speciale'   Name.Function.Call
 ':'           Punctuation
 'special'     Text
 ' '           Text
@@ -2668,7 +2668,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'#tag'        Name.Function
+'#tag'        Name.Function.Call
 ':'           Punctuation
 'tagname'     Text
 '\n'          Text
@@ -2693,7 +2693,7 @@
 '\n'          Text
 
 '{{'          Punctuation
-'#tag'        Name.Function
+'#tag'        Name.Function.Call
 ':'           Punctuation
 'ref'         Text
 '|'           Punctuation

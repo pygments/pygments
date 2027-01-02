@@ -1,0 +1,12 @@
+---input---
+lager.schließe(1);
+
+---tokens---
+'lager'       Name.Other
+'.'           Punctuation
+'schließe'    Name.Function.Call
+'('           Punctuation
+'1'           Literal.Number.Float
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace

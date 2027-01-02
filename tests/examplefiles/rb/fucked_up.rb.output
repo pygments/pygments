@@ -384,8 +384,7 @@
 'print'       Name.Builtin
 ' '           Text.Whitespace
 "'"           Literal.String.Single
-'Dont escape here: ' Literal.String.Single
-'\\n'         Literal.String.Escape
+'Dont escape here: \\n' Literal.String.Single
 "'"           Literal.String.Single
 '\n\n'        Text.Whitespace
 

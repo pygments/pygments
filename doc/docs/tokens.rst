@@ -143,8 +143,11 @@ Name Tokens
     Builtin names that are implicit (e.g. ``self`` in Ruby, ``this`` in Java).
 
 `Name.Class`
-    Class names. Because no lexer can know if a name is a class or a function
-    or something else this token is meant for class declarations.
+    Class names in definitions and declarations.
+
+`Name.Class.Ref`
+    Class names used as references, for example in type annotations or base
+    class lists, when the lexer can recognize them.
 
 `Name.Constant`
     Token type for constants. In some languages you can recognise a token by the
@@ -164,7 +167,10 @@ Name Tokens
     the name of that exception using this token then.
 
 `Name.Function`
-    Token type for function names.
+    Token type for function names in definitions and declarations.
+
+`Name.Function.Call`
+    Token type for function names used in calls.
 
 `Name.Function.Magic`
     same as `Name.Function` but for special function names that have an implicit use
@@ -174,8 +180,11 @@ Name Tokens
     Token type for label names (e.g. in languages that support ``goto``).
 
 `Name.Namespace`
-    Token type for namespaces. (e.g. import paths in Java/Python), names following
-    the ``module``/``namespace`` keyword in other languages.
+    Namespace names in definitions, declarations, and imports, such as names
+    following a ``module``, ``namespace`` or ``import`` keyword.
+
+`Name.Namespace.Ref`
+    Namespace qualifiers used in code, such as ``x`` and ``y`` in ``x::y::z``.
 
 `Name.Other`
     Other names. Normally unused.

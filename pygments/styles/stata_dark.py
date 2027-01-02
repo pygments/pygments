@@ -32,6 +32,7 @@ class StataDarkStyle(Style):
         Number:                '#4FB8CC',
         Operator:              '',
         Name.Function:         '#6a6aff',
+        Name.Function.Call:    'noinherit #cccccc',
         Name.Other:            '#e2828e',
         Keyword:               'bold #7686bb',
         Keyword.Constant:      '',
@@ -39,4 +40,6 @@ class StataDarkStyle(Style):
         Name.Variable:         'bold #7AB4DB',
         Name.Variable.Global:  'bold #BE646C',
         Generic.Prompt:        '#ffffff',
+        Generic.Heading:       'bold #6a6aff',
+        Generic.Subheading:    '#6a6aff',
     }

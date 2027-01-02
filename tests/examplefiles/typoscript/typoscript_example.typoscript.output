@@ -11,7 +11,7 @@
 '\n\n'        Text
 
 '<'           Literal.String
-'INCLUDE_TYPOSCRIPT' Name.Class
+'INCLUDE_TYPOSCRIPT' Name.Builtin
 ':'           Literal.String
 ' '           Text
 'source'      Literal.String
@@ -30,7 +30,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'RECORDS'     Name.Class
+'RECORDS'     Name.Builtin
 '\n'          Text
 
 'page'        Name.Builtin
@@ -56,7 +56,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n      '    Text
 'conf'        Text
 '.'           Punctuation
@@ -68,7 +68,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n              ' Text
 '20'          Literal.Number.Integer
 '.'           Punctuation
@@ -80,7 +80,7 @@
 '\n              ' Text
 '20'          Literal.Number.Integer
 '.'           Punctuation
-'typolink'    Name.Function
+'typolink'    Name.Builtin
 '.'           Punctuation
 'parameter'   Text
 '.'           Punctuation
@@ -148,7 +148,7 @@
 '.'           Punctuation
 '1'           Literal.Number.Integer
 '.'           Punctuation
-'imageLinkWrap' Name.Function
+'imageLinkWrap' Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n   '       Text
@@ -215,7 +215,7 @@
 '.'           Punctuation
 '1'           Literal.Number.Integer
 '.'           Punctuation
-'imageLinkWrap' Name.Function
+'imageLinkWrap' Name.Builtin
 ' '           Text
 '>'           Operator
 '\n'          Text
@@ -228,7 +228,7 @@
 '.'           Punctuation
 '1'           Literal.Number.Integer
 '.'           Punctuation
-'imageLinkWrap' Name.Function
+'imageLinkWrap' Name.Builtin
 ' '           Text
 '='           Operator
 ' '           Text
@@ -243,7 +243,7 @@
 '.'           Punctuation
 '1'           Literal.Number.Integer
 '.'           Punctuation
-'imageLinkWrap' Name.Function
+'imageLinkWrap' Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n   '       Text
@@ -253,7 +253,7 @@
 ' '           Text
 '1'           Literal.Number.Integer
 '\n   '       Text
-'typolink'    Name.Function
+'typolink'    Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n         ' Text
@@ -265,7 +265,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'IMG_RESOURCE' Name.Class
+'IMG_RESOURCE' Name.Builtin
 '\n      '    Text
 'parameter'   Text
 '.'           Punctuation
@@ -307,7 +307,7 @@
 '.'           Punctuation
 'listNum'     Text
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'data'        Text
 ' '           Text
@@ -330,7 +330,7 @@
 '\n      '    Text
 'title'       Text
 '.'           Punctuation
-'split'       Name.Function
+'split'       Name.Builtin
 '.'           Punctuation
 'token'       Text
 '.'           Punctuation
@@ -342,7 +342,7 @@
 '\n      '    Text
 'title'       Text
 '.'           Punctuation
-'if'          Name.Function
+'if'          Name.Builtin
 '.'           Punctuation
 'isTrue'      Text
 '.'           Punctuation
@@ -356,7 +356,7 @@
 '\n      '    Text
 'title'       Text
 '.'           Punctuation
-'split'       Name.Function
+'split'       Name.Builtin
 '.'           Punctuation
 'token'       Text
 '.'           Punctuation
@@ -368,7 +368,7 @@
 '\n      '    Text
 'title'       Text
 '.'           Punctuation
-'split'       Name.Function
+'split'       Name.Builtin
 '.'           Punctuation
 'returnKey'   Text
 '.'           Punctuation
@@ -387,7 +387,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'IMG_RESOURCE' Name.Class
+'IMG_RESOURCE' Name.Builtin
 '\n      '    Text
 'parameter'   Text
 '.'           Punctuation
@@ -425,7 +425,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'IMAGE'       Name.Class
+'IMAGE'       Name.Builtin
 '\n'          Text
 
 '10'          Literal.Number.Integer
@@ -454,13 +454,13 @@
 '\n      '    Text
 '# add a link to tx_cms_showpic.php that shows the original image' Comment
 '\n   '       Text
-'imageLinkWrap' Name.Function
+'imageLinkWrap' Name.Builtin
 ' '           Text
 '='           Operator
 ' '           Text
 '1'           Literal.Number.Integer
 '\n   '       Text
-'imageLinkWrap' Name.Function
+'imageLinkWrap' Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t       ' Text
@@ -499,7 +499,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'CONTENT'     Name.Class
+'CONTENT'     Name.Builtin
 '\n'          Text
 
 'styles'      Name.Builtin
@@ -515,7 +515,7 @@
 '= '          Operator
 'tt_content'  Name.Builtin
 '\n\t'        Text
-'select'      Name.Function
+'select'      Name.Builtin
 '.'           Punctuation
 'orderBy'     Text
 ' '           Text
@@ -523,7 +523,7 @@
 ' '           Text
 'sorting'     Text
 '\n\t'        Text
-'select'      Name.Function
+'select'      Name.Builtin
 '.'           Punctuation
 'where'       Text
 ' '           Text
@@ -533,7 +533,7 @@
 '='           Operator
 '0'           Literal.Number.Integer
 '\n\t'        Text
-'select'      Name.Function
+'select'      Name.Builtin
 '.'           Punctuation
 'languageField' Text
 ' '           Text
@@ -568,7 +568,7 @@
 '.'           Punctuation
 'getLeft'     Text
 '.'           Punctuation
-'select'      Name.Function
+'select'      Name.Builtin
 '.'           Punctuation
 'where'       Text
 ' '           Text
@@ -602,7 +602,7 @@
 '.'           Punctuation
 'getRight'    Text
 '.'           Punctuation
-'select'      Name.Function
+'select'      Name.Builtin
 '.'           Punctuation
 'where'       Text
 ' '           Text
@@ -636,7 +636,7 @@
 '.'           Punctuation
 'getBorder'   Text
 '.'           Punctuation
-'select'      Name.Function
+'select'      Name.Builtin
 '.'           Punctuation
 'where'       Text
 ' '           Text
@@ -670,7 +670,7 @@
 '.'           Punctuation
 'getNews'     Text
 '.'           Punctuation
-'select'      Name.Function
+'select'      Name.Builtin
 '.'           Punctuation
 'pidInList'   Text
 ' '           Text
@@ -694,7 +694,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n'          Text
 
 'styles'      Name.Builtin
@@ -709,7 +709,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'EDITPANEL'   Name.Class
+'EDITPANEL'   Name.Builtin
 '\n\t'        Text
 '10'          Literal.Number.Integer
 ' '           Text
@@ -770,17 +770,17 @@
 
 'lib'         Name.Builtin
 '.'           Punctuation
-'parseFunc'   Name.Function
+'parseFunc'   Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t'        Text
-'makelinks'   Name.Function
+'makelinks'   Name.Builtin
 ' '           Text
 '='           Operator
 ' '           Text
 '1'           Literal.Number.Integer
 '\n\t'        Text
-'makelinks'   Name.Function
+'makelinks'   Name.Builtin
 '.'           Punctuation
 'http'        Text
 '.'           Punctuation
@@ -794,7 +794,7 @@
 'keep'        Name.Constant
 '}'           Literal.String.Symbol
 '\n\t'        Text
-'makelinks'   Name.Function
+'makelinks'   Name.Builtin
 '.'           Punctuation
 'http'        Text
 '.'           Punctuation
@@ -808,7 +808,7 @@
 'extTarget'   Name.Constant
 '}'           Literal.String.Symbol
 '\n\t'        Text
-'makelinks'   Name.Function
+'makelinks'   Name.Builtin
 '.'           Punctuation
 'mailto'      Text
 '.'           Punctuation
@@ -818,7 +818,7 @@
 ' '           Text
 'path'        Text
 '\n\t'        Text
-'tags'        Name.Function
+'tags'        Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t'      Text
@@ -826,7 +826,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t'      Text
 'link'        Text
 ' '           Text
@@ -838,7 +838,7 @@
 ' '           Text
 '1'           Literal.Number.Integer
 '\n\t\t\t'    Text
-'typolink'    Name.Function
+'typolink'    Name.Builtin
 '.'           Punctuation
 'parameter'   Text
 '.'           Punctuation
@@ -852,7 +852,7 @@
 ' '           Text
 'allParams'   Text
 '\n\t\t\t'    Text
-'typolink'    Name.Function
+'typolink'    Name.Builtin
 '.'           Punctuation
 'extTarget'   Text
 ' '           Text
@@ -864,7 +864,7 @@
 'extTarget'   Name.Constant
 '}'           Literal.String.Symbol
 '\n\t\t\t'    Text
-'typolink'    Name.Function
+'typolink'    Name.Builtin
 '.'           Punctuation
 'target'      Text
 ' '           Text
@@ -876,7 +876,7 @@
 'target'      Name.Constant
 '}'           Literal.String.Symbol
 '\n\t\t\t'    Text
-'parseFunc'   Name.Function
+'parseFunc'   Name.Builtin
 '.'           Punctuation
 'constants'   Text
 ' '           Text
@@ -927,7 +927,7 @@
 '\n\n\t'      Text
 'nonTypoTagStdWrap' Text
 '.'           Punctuation
-'HTMLparser'  Name.Function
+'HTMLparser'  Name.Builtin
 ' '           Text
 '='           Operator
 ' '           Text
@@ -935,7 +935,7 @@
 '\n\t'        Text
 'nonTypoTagStdWrap' Text
 '.'           Punctuation
-'HTMLparser'  Name.Function
+'HTMLparser'  Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t'      Text
@@ -964,12 +964,12 @@
 '.'           Punctuation
 'content'     Text
 '.'           Punctuation
-'parseFunc'   Name.Function
+'parseFunc'   Name.Builtin
 ' '           Text
 '< '          Operator
 'lib'         Name.Builtin
 '.'           Punctuation
-'parseFunc'   Name.Function
+'parseFunc'   Name.Builtin
 '\n\n'        Text
 
 '# Creates persistent ParseFunc setup for RTE content (which is mainly HTML) based on the "ts_css" transformation.' Comment
@@ -982,7 +982,7 @@
 '< '          Operator
 'lib'         Name.Builtin
 '.'           Punctuation
-'parseFunc'   Name.Function
+'parseFunc'   Name.Builtin
 '\n'          Text
 
 'lib'         Name.Builtin
@@ -1043,7 +1043,7 @@
 '.'           Punctuation
 'tagStdWrap'  Text
 '.'           Punctuation
-'HTMLparser'  Name.Function
+'HTMLparser'  Name.Builtin
 ' '           Text
 '='           Operator
 ' '           Text
@@ -1055,9 +1055,9 @@
 '.'           Punctuation
 'tagStdWrap'  Text
 '.'           Punctuation
-'HTMLparser'  Name.Function
+'HTMLparser'  Name.Builtin
 '.'           Punctuation
-'tags'        Name.Function
+'tags'        Name.Builtin
 '.'           Punctuation
 'blockquote'  Text
 '.'           Punctuation
@@ -1083,14 +1083,14 @@
 '\n\t\t'      Text
 'ol'          Text
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
-'parseFunc'   Name.Function
+'parseFunc'   Name.Builtin
 ' '           Text
 '= < '        Operator
 'lib'         Name.Builtin
 '.'           Punctuation
-'parseFunc'   Name.Function
+'parseFunc'   Name.Builtin
 '\n\n\t\t'    Text
 'ul'          Text
 '.'           Punctuation
@@ -1100,14 +1100,14 @@
 '\n\t\t'      Text
 'ul'          Text
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
-'parseFunc'   Name.Function
+'parseFunc'   Name.Builtin
 ' '           Text
 '= < '        Operator
 'lib'         Name.Builtin
 '.'           Punctuation
-'parseFunc'   Name.Function
+'parseFunc'   Name.Builtin
 '\n\n\t\t'    Text
 'table'       Text
 '.'           Punctuation
@@ -1117,9 +1117,9 @@
 '\n\t\t'      Text
 'table'       Text
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
-'HTMLparser'  Name.Function
+'HTMLparser'  Name.Builtin
 ' '           Text
 '='           Operator
 ' '           Text
@@ -1127,11 +1127,11 @@
 '\n\t\t'      Text
 'table'       Text
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
-'HTMLparser'  Name.Function
+'HTMLparser'  Name.Builtin
 '.'           Punctuation
-'tags'        Name.Function
+'tags'        Name.Builtin
 '.'           Punctuation
 'table'       Text
 '.'           Punctuation
@@ -1163,9 +1163,9 @@
 '\n\t\t'      Text
 'table'       Text
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
-'HTMLparser'  Name.Function
+'HTMLparser'  Name.Builtin
 '.'           Punctuation
 'keepNonMatchedTags' Text
 ' '           Text
@@ -1233,7 +1233,7 @@
 '\n\t'        Text
 'nonTypoTagStdWrap' Text
 '.'           Punctuation
-'encapsLines' Name.Function
+'encapsLines' Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t'      Text
@@ -1307,7 +1307,7 @@
 '\n\t'        Text
 'nonTypoTagStdWrap' Text
 '.'           Punctuation
-'HTMLparser'  Name.Function
+'HTMLparser'  Name.Builtin
 ' '           Text
 '='           Operator
 ' '           Text
@@ -1315,7 +1315,7 @@
 '\n\t'        Text
 'nonTypoTagStdWrap' Text
 '.'           Punctuation
-'HTMLparser'  Name.Function
+'HTMLparser'  Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t'      Text
@@ -1346,7 +1346,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n'          Text
 
 'lib'         Name.Builtin
@@ -1361,7 +1361,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'LOAD_REGISTER' Name.Class
+'LOAD_REGISTER' Name.Builtin
 '\n\t'        Text
 '2'           Literal.Number.Integer
 '.'           Punctuation
@@ -1407,7 +1407,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'LOAD_REGISTER' Name.Class
+'LOAD_REGISTER' Name.Builtin
 '\n\t'        Text
 '3'           Literal.Number.Integer
 '.'           Punctuation
@@ -1421,7 +1421,7 @@
 '.'           Punctuation
 'headerClass' Text
 '.'           Punctuation
-'if'          Name.Function
+'if'          Name.Builtin
 '.'           Punctuation
 'value'       Text
 '='           Operator
@@ -1431,7 +1431,7 @@
 '.'           Punctuation
 'headerClass' Text
 '.'           Punctuation
-'if'          Name.Function
+'if'          Name.Builtin
 '.'           Punctuation
 'equals'      Text
 '.'           Punctuation
@@ -1465,7 +1465,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t'        Text
 '5'           Literal.Number.Integer
 '.'           Punctuation
@@ -1477,7 +1477,7 @@
 '\n\t'        Text
 '5'           Literal.Number.Integer
 '.'           Punctuation
-'if'          Name.Function
+'if'          Name.Builtin
 '.'           Punctuation
 'isTrue'      Text
 '.'           Punctuation
@@ -1537,7 +1537,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'CASE'        Name.Class
+'CASE'        Name.Builtin
 '\n\t'        Text
 '10'          Literal.Number.Integer
 '.'           Punctuation
@@ -1557,7 +1557,7 @@
 ' '           Text
 '1'           Literal.Number.Integer
 '\n\t\t'      Text
-'typolink'    Name.Function
+'typolink'    Name.Builtin
 '.'           Punctuation
 'parameter'   Text
 '.'           Punctuation
@@ -1615,7 +1615,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t'        Text
 '10'          Literal.Number.Integer
 '.'           Punctuation
@@ -1777,17 +1777,17 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'RESTORE_REGISTER' Name.Class
+'RESTORE_REGISTER' Name.Builtin
 '\n\t'        Text
 '99'          Literal.Number.Integer
 ' '           Text
 '='           Operator
 ' '           Text
-'RESTORE_REGISTER' Name.Class
+'RESTORE_REGISTER' Name.Builtin
 '\n\n\t'      Text
 '# Post-processing:' Comment
 '\n\t'        Text
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'fieldRequired' Text
 ' '           Text
@@ -1795,9 +1795,9 @@
 ' '           Text
 'header'      Text
 '\n\t'        Text
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
-'if'          Name.Function
+'if'          Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t'      Text
@@ -1823,7 +1823,7 @@
 '\n\t'        Text
 '}'           Literal.String.Symbol
 '\n\n\t'      Text
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'editIcons'   Text
 ' '           Text
@@ -1850,7 +1850,7 @@
 'date'        Text
 ']'           Literal.String.Symbol
 '\n\t'        Text
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'editIcons'   Text
 '.'           Punctuation
@@ -1860,7 +1860,7 @@
 ' '           Text
 '1'           Literal.Number.Integer
 '\n\t'        Text
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'editIcons'   Text
 '.'           Punctuation
@@ -1872,7 +1872,7 @@
 ' '           Text
 'LLL:EXT:css_styled_content/pi1/locallang.xml:eIcon.header' Literal.String
 '\n\n\t'      Text
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'dataWrap'    Text
 ' '           Text
@@ -1890,7 +1890,7 @@
 '/div'        Literal.String
 '>'           Literal.String
 '\n\t'        Text
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'prefixComment' Text
 ' '           Text
@@ -1943,7 +1943,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'CASE'        Name.Class
+'CASE'        Name.Builtin
 '\n'          Text
 
 'tt_content'  Name.Builtin
@@ -1959,7 +1959,7 @@
 
 'tt_content'  Name.Builtin
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t'        Text
@@ -1969,7 +1969,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'CASE'        Name.Class
+'CASE'        Name.Builtin
 '\n\t'        Text
 'innerWrap'   Text
 '.'           Punctuation
@@ -1989,7 +1989,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n\t\t'      Text
 'default'     Text
 ' '           Text
@@ -1999,7 +1999,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t\t'    Text
 '10'          Literal.Number.Integer
 ' '           Text
@@ -2028,7 +2028,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t\t\t'  Text
 'override'    Text
 '.'           Punctuation
@@ -2043,7 +2043,7 @@
 '<'           Operator
 'div'         Text
 '\n\t\t\t\t\t' Text
-'if'          Name.Function
+'if'          Name.Builtin
 '.'           Punctuation
 'value'       Text
 ' '           Text
@@ -2051,7 +2051,7 @@
 ' '           Text
 'div'         Text
 '\n\t\t\t\t\t' Text
-'if'          Name.Function
+'if'          Name.Builtin
 '.'           Punctuation
 'equals'      Text
 '.'           Punctuation
@@ -2075,7 +2075,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t\t'    Text
 '15'          Literal.Number.Integer
 ' '           Text
@@ -2113,7 +2113,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n\t\t\t'    Text
 '20'          Literal.Number.Integer
 ' '           Text
@@ -2123,7 +2123,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n\t\t\t\t'  Text
 '10'          Literal.Number.Integer
 ' '           Text
@@ -2133,7 +2133,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t\t\t\t' Text
 '10'          Literal.Number.Integer
 ' '           Text
@@ -2156,7 +2156,7 @@
 '|'           Operator
 '+'           Operator
 '\n\t\t\t\t\t\t' Text
-'if'          Name.Function
+'if'          Name.Builtin
 '.'           Punctuation
 'isTrue'      Text
 ' '           Text
@@ -2174,7 +2174,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t\t\t\t' Text
 '20'          Literal.Number.Integer
 ' '           Text
@@ -2188,7 +2188,7 @@
 '\n\t\t\t\t\t' Text
 '}'           Literal.String.Symbol
 '\n\n\t\t\t \t\t' Text
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t\t\t\t\t' Text
@@ -2227,7 +2227,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n\t\t\t\t'  Text
 '20'          Literal.Number.Integer
 ' '           Text
@@ -2237,7 +2237,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t\t\t\t' Text
 '10'          Literal.Number.Integer
 ' '           Text
@@ -2260,7 +2260,7 @@
 '|'           Operator
 '+'           Operator
 '\n\t\t\t\t\t\t' Text
-'if'          Name.Function
+'if'          Name.Builtin
 '.'           Punctuation
 'isTrue'      Text
 ' '           Text
@@ -2278,7 +2278,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t\t\t\t' Text
 '20'          Literal.Number.Integer
 ' '           Text
@@ -2292,7 +2292,7 @@
 '\n\t\t\t\t\t' Text
 '}'           Literal.String.Symbol
 '\n\n\t\t\t\t\t' Text
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t\t\t\t\t' Text
@@ -2327,7 +2327,7 @@
 '\n\t\t\t\t'  Text
 '}'           Literal.String.Symbol
 '\n\n\t\t\t\t' Text
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'noTrimWrap'  Text
 ' '           Text
@@ -2343,7 +2343,7 @@
 ' '           Text
 '|'           Operator
 '\n\t\t\t\t'  Text
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'required'    Text
 ' '           Text
@@ -2357,7 +2357,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t\t'    Text
 '30'          Literal.Number.Integer
 '.'           Punctuation
@@ -2378,7 +2378,7 @@
 '=< '         Operator
 'tt_content'  Name.Builtin
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'innerWrap'   Text
 '.'           Punctuation
@@ -2403,7 +2403,7 @@
 '=< '         Operator
 'tt_content'  Name.Builtin
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'innerWrap'   Text
 '.'           Punctuation
@@ -2428,7 +2428,7 @@
 '=< '         Operator
 'tt_content'  Name.Builtin
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'innerWrap'   Text
 '.'           Punctuation
@@ -2453,7 +2453,7 @@
 '=< '         Operator
 'tt_content'  Name.Builtin
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'innerWrap'   Text
 '.'           Punctuation
@@ -2478,7 +2478,7 @@
 '=< '         Operator
 'tt_content'  Name.Builtin
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'innerWrap'   Text
 '.'           Punctuation
@@ -2503,7 +2503,7 @@
 '=< '         Operator
 'tt_content'  Name.Builtin
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'innerWrap'   Text
 '.'           Punctuation
@@ -2528,7 +2528,7 @@
 '=< '         Operator
 'tt_content'  Name.Builtin
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'innerWrap'   Text
 '.'           Punctuation
@@ -2553,7 +2553,7 @@
 '=< '         Operator
 'tt_content'  Name.Builtin
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'innerWrap'   Text
 '.'           Punctuation
@@ -2577,7 +2577,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n\t\t'      Text
 '66'          Literal.Number.Integer
 ' '           Text
@@ -2587,7 +2587,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t\t'    Text
 '10'          Literal.Number.Integer
 ' '           Text
@@ -2620,7 +2620,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n\t\t\t'    Text
 '20'          Literal.Number.Integer
 ' '           Text
@@ -2630,7 +2630,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t\t\t'  Text
 '10'          Literal.Number.Integer
 ' '           Text
@@ -2653,7 +2653,7 @@
 '|'           Operator
 '+'           Operator
 '\n\t\t\t\t\t' Text
-'if'          Name.Function
+'if'          Name.Builtin
 '.'           Punctuation
 'isTrue'      Text
 ' '           Text
@@ -2671,7 +2671,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t\t\t'  Text
 '20'          Literal.Number.Integer
 ' '           Text
@@ -2685,7 +2685,7 @@
 '\n\t\t\t\t'  Text
 '}'           Literal.String.Symbol
 '\n\n\t\t \t\t' Text
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t\t\t\t' Text
@@ -2741,7 +2741,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t\t'    Text
 '30'          Literal.Number.Integer
 ' '           Text
@@ -2780,7 +2780,7 @@
 'spaceAfter'  Name.Constant
 '}'           Literal.String.Symbol
 '\n\t\t\t\t\t' Text
-'if'          Name.Function
+'if'          Name.Builtin
 '.'           Punctuation
 'isTrue'      Text
 ' '           Text
@@ -2802,7 +2802,7 @@
 ' '           Text
 'spaceAfter'  Text
 '\n\t\t\t\t'  Text
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'wrap'        Text
 ' '           Text
@@ -2869,7 +2869,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t'        Text
 'prepend'     Text
 '.'           Punctuation
@@ -2890,7 +2890,7 @@
 '\n\t'        Text
 'prepend'     Text
 '.'           Punctuation
-'if'          Name.Function
+'if'          Name.Builtin
 '.'           Punctuation
 'isTrue'      Text
 '.'           Punctuation
@@ -2967,7 +2967,7 @@
 ' '           Text
 '|'           Operator
 ' '           Text
-'CONTENT'     Name.Class
+'CONTENT'     Name.Builtin
 ' '           Text
 'ELEMENT'     Text
 ','           Punctuation
@@ -3008,7 +3008,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n'          Text
 
 'tt_content'  Name.Builtin
@@ -3028,7 +3028,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t'        Text
 '20'          Literal.Number.Integer
 ' '           Text
@@ -3127,7 +3127,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n'          Text
 
 'tt_content'  Name.Builtin
@@ -3147,7 +3147,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t'        Text
 '20'          Literal.Number.Integer
 ' '           Text
@@ -3165,7 +3165,7 @@
 ' '           Text
 '1'           Literal.Number.Integer
 '\n\n\t\t'    Text
-'parseFunc'   Name.Function
+'parseFunc'   Name.Builtin
 ' '           Text
 '= < '        Operator
 'lib'         Name.Builtin
@@ -3235,7 +3235,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n'          Text
 
 'tt_content'  Name.Builtin
@@ -3258,7 +3258,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'USER'        Name.Class
+'USER'        Name.Builtin
 '\n'          Text
 
 'tt_content'  Name.Builtin
@@ -3269,7 +3269,7 @@
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t'        Text
-'userFunc'    Name.Function
+'userFunc'    Name.Builtin
 ' '           Text
 '='           Operator
 ' '           Text
@@ -3327,13 +3327,13 @@
 ' '           Text
 'imagewidth'  Text
 '\n\t\t'      Text
-'imageLinkWrap' Name.Function
+'imageLinkWrap' Name.Builtin
 ' '           Text
 '='           Operator
 ' '           Text
 '1'           Literal.Number.Integer
 '\n\t\t'      Text
-'imageLinkWrap' Name.Function
+'imageLinkWrap' Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t\t'    Text
@@ -3425,7 +3425,7 @@
 '\n\t\t\t'    Text
 'JSwindow'    Text
 '.'           Punctuation
-'if'          Name.Function
+'if'          Name.Builtin
 '.'           Punctuation
 'isFalse'     Text
 ' '           Text
@@ -3459,7 +3459,7 @@
 '.'           Punctuation
 'ifEmpty'     Text
 '.'           Punctuation
-'typolink'    Name.Function
+'typolink'    Name.Builtin
 '.'           Punctuation
 'parameter'   Text
 '.'           Punctuation
@@ -3473,7 +3473,7 @@
 '.'           Punctuation
 'ifEmpty'     Text
 '.'           Punctuation
-'typolink'    Name.Function
+'typolink'    Name.Builtin
 '.'           Punctuation
 'parameter'   Text
 '.'           Punctuation
@@ -3489,13 +3489,13 @@
 '.'           Punctuation
 'ifEmpty'     Text
 '.'           Punctuation
-'typolink'    Name.Function
+'typolink'    Name.Builtin
 '.'           Punctuation
 'parameter'   Text
 '.'           Punctuation
 'listNum'     Text
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'data'        Text
 ' '           Text
@@ -3510,7 +3510,7 @@
 '.'           Punctuation
 'ifEmpty'     Text
 '.'           Punctuation
-'typolink'    Name.Function
+'typolink'    Name.Builtin
 '.'           Punctuation
 'returnLast'  Text
 ' '           Text
@@ -3518,7 +3518,7 @@
 ' '           Text
 'url'         Text
 '\n\n\t\t\t'  Text
-'typolink'    Name.Function
+'typolink'    Name.Builtin
 '.'           Punctuation
 'parameter'   Text
 '.'           Punctuation
@@ -3528,7 +3528,7 @@
 ' '           Text
 'image_link'  Text
 '\n\t\t\t'    Text
-'typolink'    Name.Function
+'typolink'    Name.Builtin
 '.'           Punctuation
 'parameter'   Text
 '.'           Punctuation
@@ -3540,13 +3540,13 @@
 ' '           Text
 '10'          Literal.Number.Integer
 '\n\t\t\t'    Text
-'typolink'    Name.Function
+'typolink'    Name.Builtin
 '.'           Punctuation
 'parameter'   Text
 '.'           Punctuation
 'listNum'     Text
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'data'        Text
 ' '           Text
@@ -3557,7 +3557,7 @@
 ' '           Text
 'IMAGE_NUM_CURRENT' Text
 '\n\t\t\t'    Text
-'typolink'    Name.Function
+'typolink'    Name.Builtin
 '.'           Punctuation
 'target'      Text
 ' '           Text
@@ -3569,7 +3569,7 @@
 'target'      Name.Constant
 '}'           Literal.String.Symbol
 '\n\t\t\t'    Text
-'typolink'    Name.Function
+'typolink'    Name.Builtin
 '.'           Punctuation
 'extTarget'   Text
 ' '           Text
@@ -3615,7 +3615,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t'      Text
 'altText'     Text
 ' '           Text
@@ -3633,7 +3633,7 @@
 ' '           Text
 '1'           Literal.Number.Integer
 '\n\t\t\t'    Text
-'split'       Name.Function
+'split'       Name.Builtin
 '.'           Punctuation
 'token'       Text
 '.'           Punctuation
@@ -3643,11 +3643,11 @@
 ' '           Text
 '10'          Literal.Number.Integer
 '\n\t\t\t'    Text
-'split'       Name.Function
+'split'       Name.Builtin
 '.'           Punctuation
 'token'       Text
 '.'           Punctuation
-'if'          Name.Function
+'if'          Name.Builtin
 '.'           Punctuation
 'isTrue'      Text
 ' '           Text
@@ -3659,7 +3659,7 @@
 'imageTextSplit' Name.Constant
 '}'           Literal.String.Symbol
 '\n\t\t\t'    Text
-'split'       Name.Function
+'split'       Name.Builtin
 '.'           Punctuation
 'returnKey'   Text
 '.'           Punctuation
@@ -3842,7 +3842,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t'      Text
 '1'           Literal.Number.Integer
 ' '           Text
@@ -3860,12 +3860,12 @@
 ' '           Text
 '1'           Literal.Number.Integer
 '\n\t\t\t'    Text
-'parseFunc'   Name.Function
+'parseFunc'   Name.Builtin
 ' '           Text
 '=< '         Operator
 'lib'         Name.Builtin
 '.'           Punctuation
-'parseFunc'   Name.Function
+'parseFunc'   Name.Builtin
 '\n\t\t\t'    Text
 'br'          Text
 ' '           Text
@@ -3873,7 +3873,7 @@
 ' '           Text
 '1'           Literal.Number.Integer
 '\n\t\t\t'    Text
-'split'       Name.Function
+'split'       Name.Builtin
 '.'           Punctuation
 'token'       Text
 '.'           Punctuation
@@ -3883,11 +3883,11 @@
 ' '           Text
 '10'          Literal.Number.Integer
 '\n\t\t\t'    Text
-'split'       Name.Function
+'split'       Name.Builtin
 '.'           Punctuation
 'token'       Text
 '.'           Punctuation
-'if'          Name.Function
+'if'          Name.Builtin
 '.'           Punctuation
 'isPositive'  Text
 ' '           Text
@@ -3907,7 +3907,7 @@
 'captionSplit' Name.Constant
 '}'           Literal.String.Symbol
 '\n\t\t\t'    Text
-'split'       Name.Function
+'split'       Name.Builtin
 '.'           Punctuation
 'returnKey'   Text
 '.'           Punctuation
@@ -4076,7 +4076,7 @@
 '.'           Punctuation
 'override'    Text
 '.'           Punctuation
-'if'          Name.Function
+'if'          Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t'      Text
@@ -4164,7 +4164,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'CASE'        Name.Class
+'CASE'        Name.Builtin
 '\n\t'        Text
 'layout'      Text
 ' '           Text
@@ -4184,7 +4184,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t'      Text
 'default'     Text
 '.'           Punctuation
@@ -4222,7 +4222,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t'      Text
 '1'           Literal.Number.Integer
 '.'           Punctuation
@@ -4260,7 +4260,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t'      Text
 '2'           Literal.Number.Integer
 '.'           Punctuation
@@ -4298,7 +4298,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t'      Text
 '8'           Literal.Number.Integer
 '.'           Punctuation
@@ -4336,7 +4336,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t'      Text
 '9'           Literal.Number.Integer
 '.'           Punctuation
@@ -4374,7 +4374,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t'      Text
 '10'          Literal.Number.Integer
 '.'           Punctuation
@@ -4412,7 +4412,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t'      Text
 '17'          Literal.Number.Integer
 '.'           Punctuation
@@ -4463,7 +4463,7 @@
 '.'           Punctuation
 'override'    Text
 '.'           Punctuation
-'if'          Name.Function
+'if'          Name.Builtin
 '.'           Punctuation
 'isTrue'      Text
 ' '           Text
@@ -4481,7 +4481,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t'      Text
 '18'          Literal.Number.Integer
 '.'           Punctuation
@@ -4532,7 +4532,7 @@
 '.'           Punctuation
 'override'    Text
 '.'           Punctuation
-'if'          Name.Function
+'if'          Name.Builtin
 '.'           Punctuation
 'isTrue'      Text
 ' '           Text
@@ -4550,7 +4550,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t'      Text
 '25'          Literal.Number.Integer
 '.'           Punctuation
@@ -4606,7 +4606,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t'      Text
 '26'          Literal.Number.Integer
 '.'           Punctuation
@@ -4672,7 +4672,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n\t\t\t'    Text
 'fallbackRendering' Text
 ' '           Text
@@ -4684,13 +4684,13 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t\t\t'  Text
 '10'          Literal.Number.Integer
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t\t\t\t' Text
-'if'          Name.Function
+'if'          Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t\t\t\t\t' Text
@@ -4733,13 +4733,13 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t\t\t'  Text
 '20'          Literal.Number.Integer
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t\t\t\t' Text
-'if'          Name.Function
+'if'          Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t\t\t\t\t' Text
@@ -4760,7 +4760,7 @@
 '\n\t\t\t\t\t\t' Text
 'isTrue'      Text
 '.'           Punctuation
-'if'          Name.Function
+'if'          Name.Builtin
 '.'           Punctuation
 'isTrue'      Text
 '.'           Punctuation
@@ -4795,13 +4795,13 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t\t\t'  Text
 '30'          Literal.Number.Integer
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t\t\t\t' Text
-'if'          Name.Function
+'if'          Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t\t\t\t\t' Text
@@ -5467,7 +5467,7 @@
 ' '           Text
 'LLL:EXT:css_styled_content/pi1/locallang.xml:eIcon.caption' Literal.String
 '\n\n\t'      Text
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'prefixComment' Text
 ' '           Text
@@ -5501,7 +5501,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n'          Text
 
 'tt_content'  Name.Builtin
@@ -5514,11 +5514,11 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n\t'        Text
 '10'          Literal.Number.Integer
 '.'           Punctuation
-'if'          Name.Function
+'if'          Name.Builtin
 '.'           Punctuation
 'value'       Text
 ' '           Text
@@ -5528,7 +5528,7 @@
 '\n\t'        Text
 '10'          Literal.Number.Integer
 '.'           Punctuation
-'if'          Name.Function
+'if'          Name.Builtin
 '.'           Punctuation
 'isLessThan'  Text
 '.'           Punctuation
@@ -5566,7 +5566,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n\t\t'      Text
 'text'        Text
 '.'           Punctuation
@@ -5574,7 +5574,7 @@
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t\t'    Text
-'if'          Name.Function
+'if'          Name.Builtin
 '.'           Punctuation
 'value'       Text
 ' '           Text
@@ -5582,7 +5582,7 @@
 ' '           Text
 '24'          Literal.Number.Integer
 '\n\t\t\t'    Text
-'if'          Name.Function
+'if'          Name.Builtin
 '.'           Punctuation
 'isGreaterThan' Text
 '.'           Punctuation
@@ -5601,7 +5601,7 @@
 '\n\t\t\t'    Text
 '10'          Literal.Number.Integer
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'dataWrap'    Text
 ' '           Text
@@ -5673,7 +5673,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n'          Text
 
 'tt_content'  Name.Builtin
@@ -5693,7 +5693,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t'        Text
 '20'          Literal.Number.Integer
 ' '           Text
@@ -5711,7 +5711,7 @@
 ' '           Text
 '1'           Literal.Number.Integer
 '\n\t\t'      Text
-'split'       Name.Function
+'split'       Name.Builtin
 '{'           Literal.String.Symbol
 '\n\t\t\t'    Text
 'token'       Text
@@ -5748,12 +5748,12 @@
 '\n\t\t\t'    Text
 '1'           Literal.Number.Integer
 '.'           Punctuation
-'parseFunc'   Name.Function
+'parseFunc'   Name.Builtin
 ' '           Text
 '=< '         Operator
 'lib'         Name.Builtin
 '.'           Punctuation
-'parseFunc'   Name.Function
+'parseFunc'   Name.Builtin
 '\n\t\t\t'    Text
 '1'           Literal.Number.Integer
 '.'           Punctuation
@@ -5783,12 +5783,12 @@
 '\n\t\t\t'    Text
 '2'           Literal.Number.Integer
 '.'           Punctuation
-'parseFunc'   Name.Function
+'parseFunc'   Name.Builtin
 ' '           Text
 '=< '         Operator
 'lib'         Name.Builtin
 '.'           Punctuation
-'parseFunc'   Name.Function
+'parseFunc'   Name.Builtin
 '\n\t\t\t'    Text
 '2'           Literal.Number.Integer
 '.'           Punctuation
@@ -5894,7 +5894,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n'          Text
 
 'tt_content'  Name.Builtin
@@ -5914,11 +5914,11 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'USER'        Name.Class
+'USER'        Name.Builtin
 '\n\t'        Text
 '20'          Literal.Number.Integer
 '.'           Punctuation
-'userFunc'    Name.Function
+'userFunc'    Name.Builtin
 ' '           Text
 '='           Operator
 ' '           Text
@@ -6052,16 +6052,16 @@
 '.'           Punctuation
 'innerStdWrap' Text
 '.'           Punctuation
-'parseFunc'   Name.Function
+'parseFunc'   Name.Builtin
 ' '           Text
 '= < '        Operator
 'lib'         Name.Builtin
 '.'           Punctuation
-'parseFunc'   Name.Function
+'parseFunc'   Name.Builtin
 '\n\n\t'      Text
 '20'          Literal.Number.Integer
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t'      Text
@@ -6145,7 +6145,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n'          Text
 
 'tt_content'  Name.Builtin
@@ -6165,11 +6165,11 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'USER'        Name.Class
+'USER'        Name.Builtin
 '\n\t'        Text
 '20'          Literal.Number.Integer
 '.'           Punctuation
-'userFunc'    Name.Function
+'userFunc'    Name.Builtin
 ' '           Text
 '='           Operator
 ' '           Text
@@ -6205,7 +6205,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n\t\t'      Text
 'itemRendering' Text
 ' '           Text
@@ -6268,7 +6268,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t\t'    Text
 '10'          Literal.Number.Integer
 '.'           Punctuation
@@ -6299,7 +6299,7 @@
 '\n\t\t\t'    Text
 '10'          Literal.Number.Integer
 '.'           Punctuation
-'if'          Name.Function
+'if'          Name.Builtin
 '.'           Punctuation
 'isPositive'  Text
 '.'           Punctuation
@@ -6313,7 +6313,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n\t\t\t'    Text
 '20'          Literal.Number.Integer
 '.'           Punctuation
@@ -6339,7 +6339,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t\t'    Text
 '20'          Literal.Number.Integer
 '.'           Punctuation
@@ -6374,7 +6374,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t\t'    Text
 '20'          Literal.Number.Integer
 '.'           Punctuation
@@ -6423,11 +6423,11 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t\t'    Text
 '30'          Literal.Number.Integer
 '.'           Punctuation
-'if'          Name.Function
+'if'          Name.Builtin
 '.'           Punctuation
 'isTrue'      Text
 '.'           Punctuation
@@ -6664,7 +6664,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'IMAGE'       Name.Class
+'IMAGE'       Name.Builtin
 '\n\t\t'      Text
 'iconCObject' Text
 '.'           Punctuation
@@ -6721,7 +6721,7 @@
 '\n\n\t'      Text
 '20'          Literal.Number.Integer
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t'      Text
@@ -6796,7 +6796,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n'          Text
 
 'tt_content'  Name.Builtin
@@ -6816,7 +6816,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'MULTIMEDIA'  Name.Class
+'MULTIMEDIA'  Name.Builtin
 '\n\t'        Text
 '20'          Literal.Number.Integer
 '.'           Punctuation
@@ -6862,7 +6862,7 @@
 '\n\n\t'      Text
 '20'          Literal.Number.Integer
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t'      Text
@@ -6921,7 +6921,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n'          Text
 
 'tt_content'  Name.Builtin
@@ -6941,7 +6941,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'SWFOBJECT'   Name.Class
+'SWFOBJECT'   Name.Builtin
 '\n\t'        Text
 '20'          Literal.Number.Integer
 ' '           Text
@@ -7145,7 +7145,7 @@
 '\n\t'        Text
 '20'          Literal.Number.Integer
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t'      Text
@@ -7213,7 +7213,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n'          Text
 
 'tt_content'  Name.Builtin
@@ -7233,7 +7233,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'QTOBJECT'    Name.Class
+'QTOBJECT'    Name.Builtin
 '\n\t'        Text
 '20'          Literal.Number.Integer
 ' '           Text
@@ -7437,7 +7437,7 @@
 '\n\t'        Text
 '20'          Literal.Number.Integer
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t'      Text
@@ -7505,7 +7505,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n'          Text
 
 'tt_content'  Name.Builtin
@@ -7525,7 +7525,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'MEDIA'       Name.Class
+'MEDIA'       Name.Builtin
 '\n\t'        Text
 '20'          Literal.Number.Integer
 ' '           Text
@@ -7588,31 +7588,31 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'MEDIA'       Name.Class
+'MEDIA'       Name.Builtin
 '\n\t\t\t'    Text
 'avi'         Text
 ' '           Text
 '='           Operator
 ' '           Text
-'MEDIA'       Name.Class
+'MEDIA'       Name.Builtin
 '\n\t\t\t'    Text
 'asf'         Text
 ' '           Text
 '='           Operator
 ' '           Text
-'MEDIA'       Name.Class
+'MEDIA'       Name.Builtin
 '\n\t\t\t'    Text
 'class'       Text
 ' '           Text
 '='           Operator
 ' '           Text
-'MEDIA'       Name.Class
+'MEDIA'       Name.Builtin
 '\n\t\t\t'    Text
 'wmv'         Text
 ' '           Text
 '='           Operator
 ' '           Text
-'MEDIA'       Name.Class
+'MEDIA'       Name.Builtin
 '\n\t\t\t'    Text
 'mp3'         Text
 ' '           Text
@@ -7696,7 +7696,7 @@
 '\n\t'        Text
 '20'          Literal.Number.Integer
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t'      Text
@@ -7755,7 +7755,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n'          Text
 
 'tt_content'  Name.Builtin
@@ -7778,7 +7778,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'FORM'        Name.Class
+'FORM'        Name.Builtin
 '\n'          Text
 
 'tt_content'  Name.Builtin
@@ -8043,7 +8043,7 @@
 '\n\t'        Text
 'hiddenFields' Text
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'wrap'        Text
 ' '           Text
@@ -8093,7 +8093,7 @@
 '='           Operator
 '"csc-mailform-submit"' Text
 '\n\n\t'      Text
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'wrap'        Text
 ' '           Text
@@ -8113,7 +8113,7 @@
 '/fieldset'   Literal.String
 '>'           Literal.String
 '\n\t'        Text
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t'      Text
@@ -8177,7 +8177,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n'          Text
 
 'tt_content'  Name.Builtin
@@ -8203,7 +8203,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'SEARCHRESULT' Name.Class
+'SEARCHRESULT' Name.Builtin
 '\n'          Text
 
 'tt_content'  Name.Builtin
@@ -8270,7 +8270,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n\t'        Text
 'renderObj'   Text
 ' '           Text
@@ -8280,7 +8280,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t'      Text
 '10'          Literal.Number.Integer
 '.'           Punctuation
@@ -8300,7 +8300,7 @@
 '\n\t\t'      Text
 '10'          Literal.Number.Integer
 '.'           Punctuation
-'typolink'    Name.Function
+'typolink'    Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t\t'    Text
@@ -8381,7 +8381,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n\t\t'      Text
 '20'          Literal.Number.Integer
 ' '           Text
@@ -8391,7 +8391,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t\t'    Text
 '10'          Literal.Number.Integer
 '.'           Punctuation
@@ -8420,7 +8420,7 @@
 '\n\t\t'      Text
 '20'          Literal.Number.Integer
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'crop'        Text
 ' '           Text
@@ -8436,7 +8436,7 @@
 '\n\t\t'      Text
 '20'          Literal.Number.Integer
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'wrap'        Text
 ' '           Text
@@ -8460,7 +8460,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n\t'        Text
 'layout'      Text
 ' '           Text
@@ -8508,7 +8508,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t'      Text
 '10'          Literal.Number.Integer
 '.'           Punctuation
@@ -8546,7 +8546,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t'      Text
 '20'          Literal.Number.Integer
 '.'           Punctuation
@@ -8590,7 +8590,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n\t'        Text
 'noResultObj' Text
 ' '           Text
@@ -8600,7 +8600,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t'      Text
 '10'          Literal.Number.Integer
 '.'           Punctuation
@@ -8634,7 +8634,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t'        Text
 'next'        Text
 '.'           Punctuation
@@ -8648,7 +8648,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t'        Text
 'prev'        Text
 '.'           Punctuation
@@ -8674,7 +8674,7 @@
 ' '           Text
 '20'          Literal.Number.Integer
 '\n\n\t'      Text
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'prefixComment' Text
 ' '           Text
@@ -8782,7 +8782,7 @@
 ' '           Text
 'scols'       Text
 '='           Operator
-'select'      Name.Function
+'select'      Name.Builtin
 '\n\t\t'      Text
 '20'          Literal.Number.Integer
 '.'           Punctuation
@@ -8903,7 +8903,7 @@
 ' '           Text
 '1'           Literal.Number.Integer
 '\n\n\t'      Text
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'wrap'        Text
 ' '           Text
@@ -8935,7 +8935,7 @@
 '/table'      Literal.String
 '>'           Literal.String
 '\n\t'        Text
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t'      Text
@@ -9155,7 +9155,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t'        Text
 'hiddenFields' Text
 '.'           Punctuation
@@ -9191,7 +9191,7 @@
 '\n\t'        Text
 '}'           Literal.String.Symbol
 '\n\n\t'      Text
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'wrap'        Text
 ' '           Text
@@ -9211,7 +9211,7 @@
 '/div'        Literal.String
 '>'           Literal.String
 '\n\t'        Text
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t'      Text
@@ -9360,7 +9360,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'CASE'        Name.Class
+'CASE'        Name.Builtin
 '\n'          Text
 
 'tt_content'  Name.Builtin
@@ -9380,7 +9380,7 @@
 '.'           Punctuation
 'splash'      Text
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t'        Text
@@ -9412,7 +9412,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n'          Text
 
 'tt_content'  Name.Builtin
@@ -9427,7 +9427,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'CTABLE'      Name.Class
+'CTABLE'      Name.Builtin
 '\n\t'        Text
 '20'          Literal.Number.Integer
 ' '           Text
@@ -9448,7 +9448,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'IMAGE'       Name.Class
+'IMAGE'       Name.Builtin
 '\n\t\t'      Text
 'lm'          Text
 '.'           Punctuation
@@ -9711,7 +9711,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'IMAGE'       Name.Class
+'IMAGE'       Name.Builtin
 '\n\t'        Text
 '10'          Literal.Number.Integer
 '.'           Punctuation
@@ -9832,7 +9832,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n'          Text
 
 'tt_content'  Name.Builtin
@@ -9852,7 +9852,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'CASE'        Name.Class
+'CASE'        Name.Builtin
 '\n\t'        Text
 '20'          Literal.Number.Integer
 ' '           Text
@@ -9872,7 +9872,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'HMENU'       Name.Class
+'HMENU'       Name.Builtin
 '\n\t\t'      Text
 'default'     Text
 ' '           Text
@@ -9916,7 +9916,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TMENU'       Name.Class
+'TMENU'       Name.Builtin
 '\n\t\t\t'    Text
 '1'           Literal.Number.Integer
 ' '           Text
@@ -9931,11 +9931,11 @@
 'PAGE_TARGET' Name.Constant
 '}'           Literal.String.Symbol
 '\n\t\t\t\t'  Text
-'NO'          Name.Class
+'NO'          Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t\t\t\t' Text
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'htmlSpecialChars' Text
 ' '           Text
@@ -10022,7 +10022,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'HMENU'       Name.Class
+'HMENU'       Name.Builtin
 '\n\t\t'      Text
 '2'           Literal.Number.Integer
 ' '           Text
@@ -10048,7 +10048,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TMENU'       Name.Class
+'TMENU'       Name.Builtin
 '\n\t\t\t'    Text
 '1'           Literal.Number.Integer
 ' '           Text
@@ -10087,11 +10087,11 @@
 '/ul'         Literal.String
 '>'           Literal.String
 '\n\t\t\t\t'  Text
-'NO'          Name.Class
+'NO'          Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t\t\t\t' Text
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 '.'           Punctuation
 'htmlSpecialChars' Text
 ' '           Text
@@ -10202,7 +10202,7 @@
 '/ul'         Literal.String
 '>'           Literal.String
 '\n\t\t\t'    Text
-'select'      Name.Function
+'select'      Name.Builtin
 '.'           Punctuation
 'andWhere'    Text
 ' '           Text
@@ -10212,7 +10212,7 @@
 '='           Operator
 '0'           Literal.Number.Integer
 '\n\t\t\t'    Text
-'select'      Name.Function
+'select'      Name.Builtin
 '.'           Punctuation
 'pidInList'   Text
 '.'           Punctuation
@@ -10228,7 +10228,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n\t\t\t'    Text
 'renderObj'   Text
 ' '           Text
@@ -10280,7 +10280,7 @@
 '/li'         Literal.String
 '>'           Literal.String
 '\n\t\t\t\t'  Text
-'typolink'    Name.Function
+'typolink'    Name.Builtin
 '.'           Punctuation
 'parameter'   Text
 '.'           Punctuation
@@ -10290,7 +10290,7 @@
 ' '           Text
 'pid'         Text
 '\n\t\t\t\t'  Text
-'typolink'    Name.Function
+'typolink'    Name.Builtin
 '.'           Punctuation
 'section'     Text
 '.'           Punctuation
@@ -10337,7 +10337,7 @@
 '\n\t\t\t'    Text
 '1'           Literal.Number.Integer
 '.'           Punctuation
-'NO'          Name.Class
+'NO'          Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t\t\t'  Text
@@ -10600,7 +10600,7 @@
 '/ul'         Literal.String
 '>'           Literal.String
 '\n\t\t\t\t'  Text
-'NO'          Name.Class
+'NO'          Name.Builtin
 '.'           Punctuation
 'wrapItemAndSub' Text
 ' '           Text
@@ -10626,7 +10626,7 @@
 '\n\n\t'      Text
 '20'          Literal.Number.Integer
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t'      Text
@@ -10688,7 +10688,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n'          Text
 
 'tt_content'  Name.Builtin
@@ -10701,7 +10701,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'CASE'        Name.Class
+'CASE'        Name.Builtin
 '\n\t'        Text
 '20'          Literal.Number.Integer
 '.'           Punctuation
@@ -10718,7 +10718,7 @@
 '0'           Literal.Number.Integer
 '='           Operator
 ' '           Text
-'RECORDS'     Name.Class
+'RECORDS'     Name.Builtin
 '\n\t'        Text
 '20'          Literal.Number.Integer
 '.'           Punctuation
@@ -10825,7 +10825,7 @@
 '1'           Literal.Number.Integer
 '='           Operator
 ' '           Text
-'RECORDS'     Name.Class
+'RECORDS'     Name.Builtin
 '\n\t'        Text
 '20'          Literal.Number.Integer
 '.'           Punctuation
@@ -10876,7 +10876,7 @@
 '\n\n\t'      Text
 '20'          Literal.Number.Integer
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t'      Text
@@ -10945,7 +10945,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'COA'         Name.Class
+'COA'         Name.Builtin
 '\n'          Text
 
 'tt_content'  Name.Builtin
@@ -10965,7 +10965,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'CASE'        Name.Class
+'CASE'        Name.Builtin
 '\n\t'        Text
 '20'          Literal.Number.Integer
 '.'           Punctuation
@@ -10989,7 +10989,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'CASE'        Name.Class
+'CASE'        Name.Builtin
 '\n\t\t'      Text
 '3'           Literal.Number.Integer
 '.'           Punctuation
@@ -11014,7 +11014,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'CASE'        Name.Class
+'CASE'        Name.Builtin
 '\n\t\t'      Text
 '4'           Literal.Number.Integer
 '.'           Punctuation
@@ -11048,7 +11048,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'CASE'        Name.Class
+'CASE'        Name.Builtin
 '\n\t\t'      Text
 '2'           Literal.Number.Integer
 '.'           Punctuation
@@ -11073,7 +11073,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'CASE'        Name.Class
+'CASE'        Name.Builtin
 '\n\t\t'      Text
 '5'           Literal.Number.Integer
 '.'           Punctuation
@@ -11098,7 +11098,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'CASE'        Name.Class
+'CASE'        Name.Builtin
 '\n\t\t'      Text
 '7'           Literal.Number.Integer
 '.'           Punctuation
@@ -11123,7 +11123,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'CASE'        Name.Class
+'CASE'        Name.Builtin
 '\n\t\t'      Text
 '8'           Literal.Number.Integer
 '.'           Punctuation
@@ -11148,7 +11148,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'CASE'        Name.Class
+'CASE'        Name.Builtin
 '\n\t\t'      Text
 '9'           Literal.Number.Integer
 '.'           Punctuation
@@ -11173,7 +11173,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'CASE'        Name.Class
+'CASE'        Name.Builtin
 '\n\t\t'      Text
 '11'          Literal.Number.Integer
 '.'           Punctuation
@@ -11198,7 +11198,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'CASE'        Name.Class
+'CASE'        Name.Builtin
 '\n\t\t'      Text
 '20'          Literal.Number.Integer
 '.'           Punctuation
@@ -11225,7 +11225,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'CASE'        Name.Class
+'CASE'        Name.Builtin
 '\n\t\t'      Text
 '21'          Literal.Number.Integer
 '.'           Punctuation
@@ -11252,7 +11252,7 @@
 '\n\n\t'      Text
 '20'          Literal.Number.Integer
 '.'           Punctuation
-'stdWrap'     Name.Function
+'stdWrap'     Name.Builtin
 ' '           Text
 '{'           Literal.String.Symbol
 '\n\t\t'      Text
@@ -11324,7 +11324,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n'          Text
 
 'tt_content'  Name.Builtin
@@ -11372,7 +11372,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n'          Text
 
 'tt_content'  Name.Builtin
@@ -11444,7 +11444,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n'          Text
 
 'tt_content'  Name.Builtin
@@ -11487,7 +11487,7 @@
 ' '           Text
 'Raw'         Text
 ' '           Text
-'HTML'        Name.Class
+'HTML'        Name.Builtin
 ' '           Text
 'content'     Text
 ':'           Operator
@@ -11511,7 +11511,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'TEXT'        Name.Class
+'TEXT'        Name.Builtin
 '\n'          Text
 
 'tt_content'  Name.Builtin
@@ -11602,7 +11602,7 @@
 '.'           Punctuation
 'tx_cssstyledcontent' Text
 '.'           Punctuation
-'_CSS_DEFAULT_STYLE' Name.Class
+'_CSS_DEFAULT_STYLE' Name.Builtin
 ' '           Text
 '('           Literal.String.Symbol
 '\n\t'        Text

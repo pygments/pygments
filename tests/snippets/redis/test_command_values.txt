@@ -1,0 +1,90 @@
+---input---
+SET 123 NX
+SET key value NX EX 10
+SET key (error) value
+SET key "EX" NX
+SET missing-value
+SET
+GET 456
+LPUSH key (error) 1)abc
+SET "123" EX NX
+PING
+
+
+---tokens---
+'SET'         Keyword
+' '           Text.Whitespace
+'123'         Name.Variable
+' '           Text.Whitespace
+'NX'          Text
+'\n'          Text.Whitespace
+
+'SET'         Keyword
+' '           Text.Whitespace
+'key'         Name.Variable
+' '           Text.Whitespace
+'value'       Text
+' '           Text.Whitespace
+'NX'          Keyword.Pseudo
+' '           Text.Whitespace
+'EX'          Keyword.Pseudo
+' '           Text.Whitespace
+'10'          Literal.Number
+'\n'          Text.Whitespace
+
+'SET'         Keyword
+' '           Text.Whitespace
+'key'         Name.Variable
+' '           Text.Whitespace
+'(error)'     Text
+' '           Text.Whitespace
+'value'       Text
+'\n'          Text.Whitespace
+
+'SET'         Keyword
+' '           Text.Whitespace
+'key'         Name.Variable
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'EX'          Literal.String.Double
+'"'           Literal.String.Double
+' '           Text.Whitespace
+'NX'          Keyword.Pseudo
+'\n'          Text.Whitespace
+
+'SET'         Keyword
+' '           Text.Whitespace
+'missing-value' Name.Variable
+'\n'          Text.Whitespace
+
+'SET'         Keyword
+'\n'          Text.Whitespace
+
+'GET'         Keyword
+' '           Text.Whitespace
+'456'         Name.Variable
+'\n'          Text.Whitespace
+
+'LPUSH'       Keyword
+' '           Text.Whitespace
+'key'         Name.Variable
+' '           Text.Whitespace
+'('           Punctuation
+'error)'      Literal.String
+' '           Text.Whitespace
+'1)abc'       Text
+'\n'          Text.Whitespace
+
+'SET'         Keyword
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'123'         Literal.String.Double
+'"'           Literal.String.Double
+' '           Text.Whitespace
+'EX'          Text
+' '           Text.Whitespace
+'NX'          Keyword.Pseudo
+'\n'          Text.Whitespace
+
+'PING'        Keyword
+'\n'          Text.Whitespace

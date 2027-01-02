@@ -1,0 +1,68 @@
+---input---
+;; Any character can follow the backslash
+(eqv? c #\;) ; a comment
+(list #\[ #\] #\{ #\} #\# #\\ #\| #\, #\` #\@)
+#\λ
+
+;; Names and delimiters
+(#\a #\space #\x3bb)
+#\a;comment
+
+---tokens---
+';; Any character can follow the backslash' Comment.Single
+'\n'          Text.Whitespace
+
+'('           Punctuation
+'eqv?'        Name.Builtin
+' '           Text.Whitespace
+'c'           Name.Variable
+' '           Text.Whitespace
+'#\\;'        Literal.String.Char
+')'           Punctuation
+' '           Text.Whitespace
+'; a comment' Comment.Single
+'\n'          Text.Whitespace
+
+'('           Punctuation
+'list'        Name.Builtin
+' '           Text.Whitespace
+'#\\['        Literal.String.Char
+' '           Text.Whitespace
+'#\\]'        Literal.String.Char
+' '           Text.Whitespace
+'#\\{'        Literal.String.Char
+' '           Text.Whitespace
+'#\\}'        Literal.String.Char
+' '           Text.Whitespace
+'#\\#'        Literal.String.Char
+' '           Text.Whitespace
+'#\\\\'       Literal.String.Char
+' '           Text.Whitespace
+'#\\|'        Literal.String.Char
+' '           Text.Whitespace
+'#\\,'        Literal.String.Char
+' '           Text.Whitespace
+'#\\`'        Literal.String.Char
+' '           Text.Whitespace
+'#\\@'        Literal.String.Char
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'#\\λ'        Literal.String.Char
+'\n\n'        Text.Whitespace
+
+';; Names and delimiters' Comment.Single
+'\n'          Text.Whitespace
+
+'('           Punctuation
+'#\\a'        Literal.String.Char
+' '           Text.Whitespace
+'#\\space'    Literal.String.Char
+' '           Text.Whitespace
+'#\\x3bb'     Literal.String.Char
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'#\\a'        Literal.String.Char
+';comment'    Comment.Single
+'\n'          Text.Whitespace

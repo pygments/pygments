@@ -10,7 +10,7 @@ _endblock
 '\n\t'        Text.Whitespace
 '_lock'       Keyword
 ' '           Text.Whitespace
-'_self'       Name.Class
+'_self'       Name.Builtin.Pseudo
 '\n\t      '  Text.Whitespace
 '_return'     Operator
 '\n\t'        Text.Whitespace

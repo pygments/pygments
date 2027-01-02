@@ -176,7 +176,7 @@
 ' '           Text
 'function'    Keyword
 ' '           Text
-'init'        Name.Function
+'init'        Name.Function.Call
 '('           Punctuation
 'entityName'  Name.Variable
 '='           Operator
@@ -191,7 +191,7 @@
 '\t\t'        Text
 'super'       Name.Constant
 '.'           Punctuation
-'init'        Name.Function
+'init'        Name.Function.Call
 '('           Punctuation
 'entityName'  Name.Variable
 '='           Operator
@@ -270,7 +270,7 @@
 '\n\t'        Text
 'function'    Keyword
 ' '           Text
-'clearAllCaches' Name.Function
+'clearAllCaches' Name.Function.Call
 '('           Punctuation
 'boolean'     Keyword
 ' '           Text
@@ -286,7 +286,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'settingService.getAllSettings' Name.Function
+'settingService.getAllSettings' Name.Function.Call
 '('           Punctuation
 'asStruct'    Name.Variable
 '='           Operator
@@ -303,7 +303,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'cacheBox.getCache' Name.Function
+'cacheBox.getCache' Name.Function.Call
 '('           Punctuation
 ' '           Text
 'settings.cb_content_cacheName' Name.Variable
@@ -311,7 +311,7 @@
 ')'           Punctuation
 ';'           Punctuation
 '\n\t\t'      Text
-'cache.clearByKeySnippet' Name.Function
+'cache.clearByKeySnippet' Name.Function.Call
 '('           Punctuation
 'keySnippet'  Name.Variable
 '='           Operator
@@ -338,7 +338,7 @@
 '\n\t'        Text
 'function'    Keyword
 ' '           Text
-'clearAllPageWrapperCaches' Name.Function
+'clearAllPageWrapperCaches' Name.Function.Call
 '('           Punctuation
 'boolean'     Keyword
 ' '           Text
@@ -354,7 +354,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'settingService.getAllSettings' Name.Function
+'settingService.getAllSettings' Name.Function.Call
 '('           Punctuation
 'asStruct'    Name.Variable
 '='           Operator
@@ -371,7 +371,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'cacheBox.getCache' Name.Function
+'cacheBox.getCache' Name.Function.Call
 '('           Punctuation
 ' '           Text
 'settings.cb_content_cacheName' Name.Variable
@@ -379,7 +379,7 @@
 ')'           Punctuation
 ';'           Punctuation
 '\n\t\t'      Text
-'cache.clearByKeySnippet' Name.Function
+'cache.clearByKeySnippet' Name.Function.Call
 '('           Punctuation
 'keySnippet'  Name.Variable
 '='           Operator
@@ -406,7 +406,7 @@
 '\n\t'        Text
 'function'    Keyword
 ' '           Text
-'clearPageWrapperCaches' Name.Function
+'clearPageWrapperCaches' Name.Function.Call
 '('           Punctuation
 'required'    Keyword
 ' '           Text
@@ -429,7 +429,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'settingService.getAllSettings' Name.Function
+'settingService.getAllSettings' Name.Function.Call
 '('           Punctuation
 'asStruct'    Name.Variable
 '='           Operator
@@ -446,7 +446,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'cacheBox.getCache' Name.Function
+'cacheBox.getCache' Name.Function.Call
 '('           Punctuation
 ' '           Text
 'settings.cb_content_cacheName' Name.Variable
@@ -454,7 +454,7 @@
 ')'           Punctuation
 ';'           Punctuation
 '\n\t\t'      Text
-'cache.clearByKeySnippet' Name.Function
+'cache.clearByKeySnippet' Name.Function.Call
 '('           Punctuation
 'keySnippet'  Name.Variable
 '='           Operator
@@ -482,7 +482,7 @@
 '\n\t'        Text
 'function'    Keyword
 ' '           Text
-'clearPageWrapper' Name.Function
+'clearPageWrapper' Name.Function.Call
 '('           Punctuation
 'required'    Keyword
 ' '           Text
@@ -505,7 +505,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'settingService.getAllSettings' Name.Function
+'settingService.getAllSettings' Name.Function.Call
 '('           Punctuation
 'asStruct'    Name.Variable
 '='           Operator
@@ -522,7 +522,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'cacheBox.getCache' Name.Function
+'cacheBox.getCache' Name.Function.Call
 '('           Punctuation
 ' '           Text
 'settings.cb_content_cacheName' Name.Variable
@@ -530,7 +530,7 @@
 ')'           Punctuation
 ';'           Punctuation
 '\n\t\t'      Text
-'cache.clear' Name.Function
+'cache.clear' Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'cb-content-pagewrapper-' Literal.String.Double
@@ -551,7 +551,7 @@
 '\n\t'        Text
 'function'    Keyword
 ' '           Text
-'searchContent' Name.Function
+'searchContent' Name.Function.Call
 '('           Punctuation
 '\n\t\t'      Text
 'any'         Keyword
@@ -623,7 +623,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'newCriteria' Name.Function
+'newCriteria' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -634,7 +634,7 @@
 'if'          Keyword
 '('           Punctuation
 ' '           Text
-'isBoolean'   Name.Function
+'isBoolean'   Name.Function.Call
 '('           Punctuation
 ' '           Text
 'arguments'   Name.Constant
@@ -649,7 +649,7 @@
 '// Published bit\n' Comment.Single
 
 '\t\t\t'      Text
-'c.isEq'      Name.Function
+'c.isEq'      Name.Function.Call
 '('           Punctuation
 ' '           Text
 '"'           Literal.String.Double
@@ -657,7 +657,7 @@
 '"'           Literal.String.Double
 ','           Punctuation
 ' '           Text
-'javaCast'    Name.Function
+'javaCast'    Name.Function.Call
 '('           Punctuation
 ' '           Text
 '"'           Literal.String.Double
@@ -687,24 +687,24 @@
 ')'           Punctuation
 '{'           Punctuation
 '\n\t\t\t\t'  Text
-'c.isLt'      Name.Function
+'c.isLt'      Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'publishedDate' Literal.String.Double
 '"'           Literal.String.Double
 ','           Punctuation
 ' '           Text
-'now'         Name.Function
+'now'         Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ' '           Text
 ')'           Punctuation
 '\n\t\t\t\t'  Text
 '.'           Punctuation
-'$or'         Name.Function
+'$or'         Name.Function.Call
 '('           Punctuation
 ' '           Text
-'c.restrictions.isNull' Name.Function
+'c.restrictions.isNull' Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'expireDate'  Literal.String.Double
@@ -712,14 +712,14 @@
 ')'           Punctuation
 ','           Punctuation
 ' '           Text
-'c.restrictions.isGT' Name.Function
+'c.restrictions.isGT' Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'expireDate'  Literal.String.Double
 '"'           Literal.String.Double
 ','           Punctuation
 ' '           Text
-'now'         Name.Function
+'now'         Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ' '           Text
@@ -728,7 +728,7 @@
 ')'           Punctuation
 '\n\t\t\t\t'  Text
 '.'           Punctuation
-'isEq'        Name.Function
+'isEq'        Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'passwordProtection' Literal.String.Double
@@ -764,7 +764,7 @@
 '// like disjunctions\n' Comment.Single
 
 '\t\t\t'      Text
-'c.createAlias' Name.Function
+'c.createAlias' Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'activeContent' Literal.String.Double
@@ -790,10 +790,10 @@
 '{'           Punctuation
 '\n\t\t\t\t'  Text
 'c.'          Name.Variable
-'$or'         Name.Function
+'$or'         Name.Function.Call
 '('           Punctuation
 ' '           Text
-'c.restrictions.like' Name.Function
+'c.restrictions.like' Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'title'       Literal.String.Double
@@ -807,7 +807,7 @@
 ')'           Punctuation
 ','           Punctuation
 '\n\t\t\t\t  \t  ' Text
-'c.restrictions.like' Name.Function
+'c.restrictions.like' Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'ac.content'  Literal.String.Double
@@ -829,7 +829,7 @@
 'else'        Keyword
 '{'           Punctuation
 '\n\t\t\t\t'  Text
-'c.like'      Name.Function
+'c.like'      Name.Function.Call
 '('           Punctuation
 ' '           Text
 '"'           Literal.String.Double
@@ -857,7 +857,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'c.count'     Name.Function
+'c.count'     Name.Function.Call
 '('           Punctuation
 ' '           Text
 '"'           Literal.String.Double
@@ -871,7 +871,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'c.resultTransformer' Name.Function
+'c.resultTransformer' Name.Function.Call
 '('           Punctuation
 ' '           Text
 'c.DISTINCT_ROOT_ENTITY' Name.Variable
@@ -879,7 +879,7 @@
 ')'           Punctuation
 '\n\t\t\t\t\t\t\t' Text
 '.'           Punctuation
-'list'        Name.Function
+'list'        Name.Function.Call
 '('           Punctuation
 'offset'      Name.Variable
 '='           Operator
@@ -926,7 +926,7 @@
 ' '           Text
 'function'    Keyword
 ' '           Text
-'syncUpdateHits' Name.Function
+'syncUpdateHits' Name.Function.Call
 '('           Punctuation
 'required'    Keyword
 ' '           Text
@@ -952,7 +952,7 @@
 '"'           Literal.String.Double
 ')'           Punctuation
 '.'           Punctuation
-'execute'     Name.Function
+'execute'     Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -968,12 +968,12 @@
 ' '           Text
 'function'    Keyword
 ' '           Text
-'closureTest' Name.Function
+'closureTest' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '{'           Punctuation
 '\n\t\t'      Text
-'methodCall'  Name.Function
+'methodCall'  Name.Function.Call
 '('           Punctuation
 '\n\t\t\t'    Text
 'param1'      Name.Variable
@@ -998,7 +998,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'settingService.getAllSettings' Name.Function
+'settingService.getAllSettings' Name.Function.Call
 '('           Punctuation
 'asStruct'    Name.Variable
 '='           Operator
@@ -1015,7 +1015,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'cacheBox.getCache' Name.Function
+'cacheBox.getCache' Name.Function.Call
 '('           Punctuation
 ' '           Text
 'settings.cb_content_cacheName' Name.Variable
@@ -1023,7 +1023,7 @@
 ')'           Punctuation
 ';'           Punctuation
 '\n\t\t\t\t'  Text
-'cache.clear' Name.Function
+'cache.clear' Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'cb-content-pagewrapper-' Literal.String.Double
@@ -1052,7 +1052,7 @@
 ' '           Text
 'function'    Keyword
 ' '           Text
-'StructliteralTest' Name.Function
+'StructliteralTest' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '{'           Punctuation
@@ -1098,7 +1098,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'settingService.getAllSettings' Name.Function
+'settingService.getAllSettings' Name.Function.Call
 '('           Punctuation
 'asStruct'    Name.Variable
 '='           Operator
@@ -1115,7 +1115,7 @@
 ' '           Text
 '='           Operator
 ' '           Text
-'cacheBox.getCache' Name.Function
+'cacheBox.getCache' Name.Function.Call
 '('           Punctuation
 ' '           Text
 'settings.cb_content_cacheName' Name.Variable
@@ -1123,7 +1123,7 @@
 ')'           Punctuation
 ';'           Punctuation
 '\n\t\t\t\t'  Text
-'cache.clear' Name.Function
+'cache.clear' Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'cb-content-pagewrapper-' Literal.String.Double
@@ -1215,7 +1215,7 @@
 ' '           Text
 'function'    Keyword
 ' '           Text
-'arrayliteralTest' Name.Function
+'arrayliteralTest' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '{'           Punctuation

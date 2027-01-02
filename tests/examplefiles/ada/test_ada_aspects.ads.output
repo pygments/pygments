@@ -1,12 +1,12 @@
 'with'        Keyword.Namespace
 ' '           Text
-'System'      Name
+'System'      Name.Namespace
 ';'           Punctuation
 '\n'          Text
 
 'with'        Keyword.Namespace
 ' '           Text
-'Interfaces.C' Name
+'Interfaces.C' Name.Namespace
 ';'           Punctuation
 '\n\n'        Text
 
@@ -212,27 +212,23 @@
 '\n'          Text
 
 '     '       Text
-'with'        Keyword.Namespace
+'with'        Keyword.Reserved
 '\n       '   Text
-'Import'      Name
+'Import'      Name.Attribute
 '        '    Text
 '=>'          Punctuation
 ' '           Text
 'True'        Keyword.Constant
 ','           Punctuation
-'\n'          Text
-
-'       '     Text
-'Convention'  Name
+'\n       '   Text
+'Convention'  Name.Attribute
 '    '        Text
 '=>'          Punctuation
 ' '           Text
 'C'           Name
 ','           Punctuation
-'\n'          Text
-
-'       '     Text
-'External_Name' Name
+'\n       '   Text
+'External_Name' Name.Attribute
 ' '           Text
 '=>'          Punctuation
 ' '           Text
@@ -405,7 +401,7 @@
 ' '           Text
 'with'        Keyword.Namespace
 ' '           Text
-'Volatile'    Name
+'Volatile'    Name.Namespace
 ';'           Punctuation
 '\n'          Text
 
@@ -431,7 +427,7 @@
 ' '           Text
 'with'        Keyword.Namespace
 ' '           Text
-'Atomic_Components' Name
+'Atomic_Components' Name.Namespace
 ';'           Punctuation
 '\n\n'        Text
 
@@ -444,7 +440,7 @@
 ' '           Text
 'with'        Keyword.Namespace
 '\n     '     Text
-'Atomic'      Name
+'Atomic'      Name.Namespace
 ','           Punctuation
 '\n'          Text
 

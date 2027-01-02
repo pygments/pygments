@@ -30,7 +30,8 @@ EOT];
 '<<<'         Literal.String
 "'"           Literal.String
 'EOT'         Literal.String.Delimiter
-"'\ntwo's\n"  Literal.String
+"'"           Literal.String
+"\ntwo's\n"   Literal.String
 
 'EOT'         Literal.String.Delimiter
 ';'           Punctuation
@@ -54,7 +55,8 @@ EOT];
 '<<<'         Literal.String
 '"'           Literal.String
 'EOT'         Literal.String.Delimiter
-'"\nthree\'s\n' Literal.String
+'"'           Literal.String
+"\nthree's\n" Literal.String
 
 'EOT'         Literal.String.Delimiter
 '];'          Punctuation

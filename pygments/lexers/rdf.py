@@ -120,7 +120,7 @@ class SparqlLexer(RegexLexer):
              r'sha512|coalesce|if|strlang|strdt|sameterm|isiri|isuri|isblank|'
              r'isliteral|isnumeric|regex|substr|replace|exists|not\s+exists|'
              r'count|sum|min|max|avg|sample|group_concat|separator)\b',
-             Name.Function),
+             Name.Builtin),
             # boolean literals ::
             (r'true|false', Keyword.Constant),
             # double literals ::
@@ -130,7 +130,7 @@ class SparqlLexer(RegexLexer):
             # integer literals ::
             (r'[+\-]?\d+', Number.Integer),
             # operators ::
-            (r'\|\||&&|=|\*|\-|\+|/|!=|<=|>=|!|<|>', Operator),
+            (r'\|\||&&|=|\*|\-|\+|/|!=|<=|>=|!|<|>|\?|\|', Operator),
             # punctuation characters ::
             (r'[(){}.;,:^\[\]]', Punctuation),
             # line comments ::
@@ -147,7 +147,7 @@ class SparqlLexer(RegexLexer):
         ],
         'triple-double-quoted-string': [
             (r'"""', String, 'end-of-string'),
-            (r'[^\\]+', String),
+            (r'[^"\\]+|"{1,2}', String),
             (r'\\', String, 'string-escape'),
         ],
         'single-double-quoted-string': [
@@ -157,7 +157,7 @@ class SparqlLexer(RegexLexer):
         ],
         'triple-single-quoted-string': [
             (r"'''", String, 'end-of-string'),
-            (r'[^\\]+', String),
+            (r"[^'\\]+|'{1,2}", String),
             (r'\\', String.Escape, 'string-escape'),
         ],
         'single-single-quoted-string': [
@@ -172,7 +172,7 @@ class SparqlLexer(RegexLexer):
         ],
         'end-of-string': [
             (r'(@)([a-zA-Z]+(?:-[a-zA-Z0-9]+)*)',
-             bygroups(Operator, Name.Function), '#pop:2'),
+             bygroups(Operator, String.Affix), '#pop:2'),
             (r'\^\^', Operator, '#pop:2'),
             default('#pop:2'),
         ],
@@ -272,8 +272,8 @@ class TurtleLexer(RegexLexer):
             (r'#([^\n]+|$)', Comment),
 
             (r'\b(true|false)\b', Literal),
+            (r'[+\-]?(?:\d+(?:\.\d*)?|\.\d+)[eE][+\-]?\d+', Number.Float),
             (r'[+\-]?\d*\.\d+', Number.Float),
-            (r'[+\-]?\d*(:?\.\d+)?E[+\-]?\d+', Number.Float),
             (r'[+\-]?\d+', Number.Integer),
             (r'[\[\](){}.;,:^]', Punctuation),
 
@@ -288,7 +288,7 @@ class TurtleLexer(RegexLexer):
         ],
         'triple-double-quoted-string': [
             (r'"""', String, 'end-of-string'),
-            (r'[^\\]+(?=""")', String),
+            (r'[^"\\]+|"{1,2}', String),
             (r'\\', String, 'string-escape'),
         ],
         'single-double-quoted-string': [
@@ -298,7 +298,7 @@ class TurtleLexer(RegexLexer):
         ],
         'triple-single-quoted-string': [
             (r"'''", String, 'end-of-string'),
-            (r"[^\\]+(?=''')", String),
+            (r"[^'\\]+|'{1,2}", String),
             (r'\\', String, 'string-escape'),
         ],
         'single-single-quoted-string': [
@@ -449,7 +449,7 @@ class ShExCLexer(RegexLexer):
         ],
         'triple-double-quoted-string': [
             (r'"""', String, 'end-of-string'),
-            (r'[^\\]+', String),
+            (r'[^"\\]+|"{1,2}', String),
             (r'\\', String, 'string-escape'),
         ],
         'single-double-quoted-string': [
@@ -459,7 +459,7 @@ class ShExCLexer(RegexLexer):
         ],
         'triple-single-quoted-string': [
             (r"'''", String, 'end-of-string'),
-            (r'[^\\]+', String),
+            (r"[^'\\]+|'{1,2}", String),
             (r'\\', String.Escape, 'string-escape'),
         ],
         'single-single-quoted-string': [
@@ -473,7 +473,7 @@ class ShExCLexer(RegexLexer):
         ],
         'end-of-string': [
             (r'(@)([a-zA-Z]+(?:-[a-zA-Z0-9]+)*)',
-             bygroups(Operator, Name.Function), '#pop:2'),
+             bygroups(Operator, String.Affix), '#pop:2'),
             (r'\^\^', Operator, '#pop:2'),
             default('#pop:2'),
         ],

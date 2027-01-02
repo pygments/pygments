@@ -45,11 +45,48 @@ PAYLOADS = {
     'colons': lambda n: 'a:' * (n // 2),
     'angle brackets': lambda n: '<a' * (n // 2),
     'square brackets': lambda n: 'a[]' * (n // 3),
+    'unclosed square brackets': lambda n: 'a[' * (n // 2),
     'letters and dollar signs': lambda n: 'a$' * (n // 2),
     'dollar signs': lambda n: '$' * n,
-    'opening brackets': lambda n: '[' * n,
+    'opening brackets': lambda n: '[' * n * 2,
+    'comment openers': lambda n: '/* ' * (n // 3),
+    'nested comment openers': lambda n: '/+' * (n // 2),
+    'ML comment openers': lambda n: '(*' * (n // 2),
+    'opening braces': lambda n: '{' * n * 2,
+    'Haskell comment openers': lambda n: '{-' * (n // 2),
+    'template comment openers': lambda n: '{#' * (n // 2),
+    'SGML comment openers': lambda n: '<!--' * (n // 4),
+    'Lisp comment openers': lambda n: '#|' * (n // 2),
+    'Lua comment openers': lambda n: '--[[' * (n // 4),
+    'MATLAB comment openers': lambda n: '%{\n' * (n // 3),
+    'Ruby comment openers': lambda n: '=begin\n' * (n // 7),
+    'PowerShell comment openers': lambda n: '<#' * (n // 2),
+    'Julia comment openers': lambda n: '#=' * (n // 2),
+    'triple double quotes': lambda n: '"""' * (n // 3),
+    'double quotes': lambda n: '"' * n,
+    'single quotes': lambda n: "'" * n,
+    'escaped double quotes': lambda n: '\\"' * (n // 2),
+    'escaped single quotes': lambda n: "\\'" * (n // 2),
+    'escaped backslashes and quotes': lambda n: '\\\\"' * (n // 3),
+    'escaped backslashes and escaped quotes': lambda n: '\\\\\\"' * (n // 4),
+    'JSON with escaped quotes': lambda n: r'{\"id\": 1, \"a\": \"b\"}, ' * (n // 27),
+    'quote and escapes': lambda n: "'" + '\\1' * (n // 2),
+    'quotes and backslashes': lambda n: '"\'' + '\\' * n,
+    'URL and dots': lambda n: 'http://a' + '.' * n + ' ',
+    'URL schemes': lambda n: 'https:' * (n // 6),
     'closing braces': lambda n: '}' * n,
     'backticks': lambda n: '`' * n,
+    'capital letters': lambda n: 'S' * n + 'L' * n,
+    'zeros': lambda n: '0' * n,
+    'underscores': lambda n: '_' * n,
+    'number signs': lambda n: '#' * n,
+    'opening angle brackets': lambda n: '<' * n * 2,
+    'angle brackets and digits': lambda n: '<1' * (n // 2),
+    'ampersands without words': lambda n: '&' * n,
+    'percent signs': lambda n: '%' * n * 2,
+    'colons without words': lambda n: ':' * n * 2,
+    'exclamation marks': lambda n: '!' * n * 2,
+    'slashes': lambda n: '/' * n * 4,
     'quote and word': lambda n: "'" + 'a' * n,
     'at sign and word': lambda n: '@' + 'a' * n,
     'ampersands': lambda n: 'a&' * (n // 2),
@@ -60,7 +97,7 @@ PAYLOADS = {
     'assignment and blanks': lambda n: ':=' + ' ' * n,
     'quoted word and blanks': lambda n: '="' + ' ' * n,
     'blanks': lambda n: ' ' * n + 'a',
-    'blank lines': lambda n: ' \n' * (n // 2),
+    'blank lines': lambda n: ' \n' * n,
     'blank tabbed lines': lambda n: ' \t\n' * (n // 3),
     'word in a block': lambda n: 'a {' + 'b' * n,
     'hyphenated words in a block': lambda n: 'a {' + 'b-' * (n // 2),
@@ -70,6 +107,9 @@ PAYLOADS = {
     'unterminated here-documents': lambda n: 'cat <<EOF\n' * (n // 10),
     'word after a here-document operator': lambda n: '<<' + 'a' * n,
     'block comments after a keyword': lambda n: 'type ' + '--[[ ]] ' * (n // 8),
+    'template expression openers': lambda n: '${' * (n // 2),
+    'template tag openers': lambda n: '{%' * (n // 2),
+    'opening parentheses': lambda n: '(' * n,
 }
 
 
@@ -149,3 +189,36 @@ def test_running_time(name):
     slow = [f'{what}: {how}' for what, make in PAYLOADS.items()
             if (how := _slowness(lexer, make))]
     assert not slow, f'{name} is super-linear on ' + '; '.join(slow)
+
+
+@pytest.mark.parametrize('make', [
+    lambda n: '%%\n' + r'\a' * n + '!',
+    lambda n: '%%\n<' + 'a' * n,
+    lambda n: '%%\n[' + 'a' * n,
+    lambda n: '%%\n"' + 'a' * n,
+    lambda n: '%%\n(?x:' + ' (' * n,
+    lambda n: '%%\n(?#' + 'a' * n,
+    lambda n: '%{\n' + 'a' * n,
+    lambda n: '%%\nfoo {' + 'a' * n,
+    lambda n: '%%\n%%\n' + 'a' * n,
+])
+def test_flex_running_time(make):
+    lexer = find_lexer_class('Flex')()
+    assert (slow := _slowness(lexer, make)) is None, slow
+
+
+@pytest.mark.parametrize(('name', 'make'), [
+    ('Magik', lambda n: '_method ' + 'a' * n + '!'),
+    ('MoonBit', lambda n: 'impl[X] Trait for T with ' + 'a' * n + '!'),
+    ('Kusto', lambda n: 'print ' + 'a' * n + ' ' * n + '!'),
+    ('Hare', lambda n: 'fn ' + 'a' * n + ' ' * n + '!'),
+    ('Java', lambda n: 'x.' + 'a' * n + ' ' * n + '!'),
+    ('Groovy', lambda n: 'x.' + 'a' * n + ' ' * n + '!'),
+    ('Kotlin', lambda n: 'x.' + 'a' * n + ' ' * n + '!'),
+    ('JavaScript', lambda n: 'x.' + 'a' * n + ' ' * n + '!'),
+    ('Dart', lambda n: 'x.' + 'a' * n + ' ' * n + '!'),
+    ('VB.net', lambda n: 'F(' + 'a' * n + ' ' * n + '!'),
+])
+def test_call_detection_running_time(name, make):
+    lexer = find_lexer_class(name)()
+    assert (slow := _slowness(lexer, make)) is None, f'{name}: {slow}'

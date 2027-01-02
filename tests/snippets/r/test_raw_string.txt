@@ -1,0 +1,57 @@
+Raw strings end at the closing bracket followed by the same number of dashes
+and the same quote as at the start, and have no escapes.
+
+---input---
+path <- r"(C:\new\)"
+quotes <- R'{it's "raw"}'
+dashes <- r"---[a]--"]---"
+two_lines <- r"(a
+"b")"
+grepl(r"(\d)", x)
+bar <- "(a)"
+
+---tokens---
+'path'        Name
+' '           Text.Whitespace
+'<-'          Operator
+' '           Text.Whitespace
+'r"(C:\\new\\)"' Literal.String
+'\n'          Text.Whitespace
+
+'quotes'      Name
+' '           Text.Whitespace
+'<-'          Operator
+' '           Text.Whitespace
+'R\'{it\'s "raw"}\'' Literal.String
+'\n'          Text.Whitespace
+
+'dashes'      Name
+' '           Text.Whitespace
+'<-'          Operator
+' '           Text.Whitespace
+'r"---[a]--"]---"' Literal.String
+'\n'          Text.Whitespace
+
+'two_lines'   Name
+' '           Text.Whitespace
+'<-'          Operator
+' '           Text.Whitespace
+'r"(a\n"b")"' Literal.String
+'\n'          Text.Whitespace
+
+'grepl'       Name.Function.Call
+'('           Punctuation
+'r"(\\d)"'    Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'x'           Name
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'bar'         Name
+' '           Text.Whitespace
+'<-'          Operator
+' '           Text.Whitespace
+'"'           Literal.String
+'(a)"'        Literal.String
+'\n'          Text.Whitespace

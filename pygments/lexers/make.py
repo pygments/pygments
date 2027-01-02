@@ -39,10 +39,13 @@ class MakefileLexer(Lexer):
         # BSD Make
         r'\.\s*(include|undef|error|warning|if|else|elif|endif|for|endfor)|'
         # GNU Make
-        r'\s*(ifeq|ifneq|ifdef|ifndef|else|endif|-?include|define|endef|:|vpath)|'
+        r'\s*(ifeq|ifneq|ifdef|ifndef|else|endif|[-s]?include|define|endef|:|vpath)|'
         # GNU Automake
         r'\s*(if|else|endif))(?=\s)')
     r_comment = re.compile(r'^\s*@?#')
+    r_define = re.compile(
+        r'^ *(?:(?:override|export|unexport)\s+)*define(?=\s|$)')
+    r_endef = re.compile(r'^ *endef(?=\s|$)')
 
     def get_tokens_unprocessed(self, text):
         ins = []
@@ -50,8 +53,19 @@ class MakefileLexer(Lexer):
         done = ''
         lex = BaseMakefileLexer(**self.options)
         backslashflag = False
+        define_depth = 0
         for line in lines:
-            if self.r_special.match(line) or backslashflag:
+            if self.r_define.match(line):
+                define_depth += 1
+                ins.append((len(done), [(0, Comment.Preproc, line)]))
+            elif define_depth:
+                if self.r_endef.match(line):
+                    define_depth -= 1
+                    token = Comment.Preproc
+                else:
+                    token = Text
+                ins.append((len(done), [(0, token, line)]))
+            elif self.r_special.match(line) or backslashflag:
                 ins.append((len(done), [(0, Comment.Preproc, line)]))
                 backslashflag = line.strip().endswith('\\')
             elif self.r_comment.match(line):
@@ -93,7 +107,7 @@ class BaseMakefileLexer(RegexLexer):
             # not fall through to the error path (see #2683).
             (r'override(?=\s)', Keyword),
             # assignment
-            (r'([\w${}().-]+)(\s*)([!?:+]?=)([ \t]*)((?:.*\\\n)+|.*\n)',
+            (r'([\w${}().-]+)(\s*)(:{2,3}=|[!?:+]?=)([ \t]*)((?:.*\\\n)+|.*\n)',
              bygroups(
                 Name.Variable, Whitespace, Operator, Whitespace,
                 using(BashLexer))),
@@ -102,7 +116,7 @@ class BaseMakefileLexer(RegexLexer):
             (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
             # targets
             (r'([^\n:]+)(:+)([ \t]*)', bygroups(
-                Name.Function, Operator, Whitespace),
+                Name.Label, Operator, Whitespace),
              'block-header'),
             # expansions
             (r'\$\(', Keyword, 'expansion'),
@@ -185,10 +199,11 @@ class CMakeLexer(RegexLexer):
             (r'(\$\{)(.+?)(\})', bygroups(Operator, Name.Variable, Operator)),
             (r'(\$ENV\{)(.+?)(\})', bygroups(Operator, Name.Variable, Operator)),
             (r'(\$<)(.+?)(>)', bygroups(Operator, Name.Variable, Operator)),
-            (r'(?s)".*?"', String.Double),
-            (r'\\\S+', String),
+            (r'(?s)"(?:\\.|[^"\\])*"', String.Double),
+            # an escape sequence outside of quotes, such as -DNAME=\"text\"
+            (r'\\[^\n]?', String.Escape),
             (r'\[(?P<level>=*)\[[\w\W]*?\](?P=level)\]', String.Multiline),
-            (r'[^)$"# \t\n]+', String),
+            (r'[^)$"# \t\n\\]+', String),
             (r'\n', Whitespace),  # explicitly legal
             include('keywords'),
             include('ws')

@@ -49,3 +49,10 @@ def test_copying():
     t = token.String
     assert t is copy.copy(t)
     assert t is copy.deepcopy(t)
+
+
+def test_reference_token_types():
+    assert token.Name.Class.Ref in token.Name.Class
+    assert token.Name.Namespace.Ref in token.Name.Namespace
+    assert token.STANDARD_TYPES[token.Name.Class.Ref] == 'ncr'
+    assert token.STANDARD_TYPES[token.Name.Namespace.Ref] == 'nnr'

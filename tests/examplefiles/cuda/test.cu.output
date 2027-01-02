@@ -2,7 +2,7 @@
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<stdio.h>'   Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -167,7 +167,7 @@
 '\n'          Text.Whitespace
 
 '        '    Text.Whitespace
-'__threadfence' Name.Function
+'__threadfence' Name.Builtin
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -218,7 +218,7 @@
 '\n'          Text.Whitespace
 
 '        '    Text.Whitespace
-'__syncthreads' Name.Function
+'__syncthreads' Name.Builtin
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -235,7 +235,7 @@
 
 'int'         Keyword.Type
 ' '           Text.Whitespace
-'main'        Name
+'main'        Name.Function
 '('           Punctuation
 'int'         Keyword.Type
 ' '           Text.Whitespace
@@ -256,7 +256,7 @@
 '    '        Text.Whitespace
 'dim3'        Keyword.Type
 ' '           Text.Whitespace
-'dimBlock'    Name.Function
+'dimBlock'    Name
 '('           Punctuation
 '8'           Literal.Number.Integer
 ','           Punctuation
@@ -428,7 +428,7 @@
 '    '        Text.Whitespace
 'explicit'    Keyword
 ' '           Text.Whitespace
-'Buffer'      Name
+'Buffer'      Name.Function
 '('           Punctuation
 'int'         Keyword.Type
 ' '           Text.Whitespace
@@ -455,8 +455,7 @@
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'~'           Operator
-'Buffer'      Name
+'~Buffer'     Name.Function
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace

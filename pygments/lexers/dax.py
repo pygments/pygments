@@ -101,7 +101,7 @@ class DaxLexer(RegexLexer):
                     'userprincipalname', 'utcnow', 'utctoday', 'value', 'values', 'var.p',
                     'var.s', 'varx.p', 'varx.s', 'vdb', 'weekday', 'weeknum', 'window',
                     'xirr', 'xnpv', 'year', 'yearfrac', 'yield', 'yielddisc', 'yieldmat'),
-                 prefix=r'(?i)', suffix=r'\b'), Name.Function), #Functions
+                 prefix=r'(?i)', suffix=r'\b'), Name.Builtin), #Functions
 
             (words(('at','asc','boolean','both','by','create','currency',
                 'datetime','day','define','desc','double',

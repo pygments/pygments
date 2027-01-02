@@ -1,0 +1,104 @@
+---input---
+let floats = [1.5; 1.; 1_000.5; 1e5; 1.5e-3; 0x1.8p3; 0x1p-3]
+let ints = [42; 1_000; 0xFF; 0o17; 0b101]
+let others = 42l, 42L, 42n, 0xFFL
+let y = x.(1) +. a.(0).b -. 1.5
+
+---tokens---
+'let'         Keyword
+' '           Text
+'floats'      Name
+' '           Text
+'='           Operator
+' '           Text
+'['           Operator
+'1.5'         Literal.Number.Float
+';'           Operator
+' '           Text
+'1.'          Literal.Number.Float
+';'           Operator
+' '           Text
+'1_000.5'     Literal.Number.Float
+';'           Operator
+' '           Text
+'1e5'         Literal.Number.Float
+';'           Operator
+' '           Text
+'1.5e-3'      Literal.Number.Float
+';'           Operator
+' '           Text
+'0x1.8p3'     Literal.Number.Float
+';'           Operator
+' '           Text
+'0x1p-3'      Literal.Number.Float
+']'           Operator
+'\n'          Text
+
+'let'         Keyword
+' '           Text
+'ints'        Name
+' '           Text
+'='           Operator
+' '           Text
+'['           Operator
+'42'          Literal.Number.Integer
+';'           Operator
+' '           Text
+'1_000'       Literal.Number.Integer
+';'           Operator
+' '           Text
+'0xFF'        Literal.Number.Hex
+';'           Operator
+' '           Text
+'0o17'        Literal.Number.Oct
+';'           Operator
+' '           Text
+'0b101'       Literal.Number.Bin
+']'           Operator
+'\n'          Text
+
+'let'         Keyword
+' '           Text
+'others'      Name
+' '           Text
+'='           Operator
+' '           Text
+'42l'         Literal.Number.Integer
+','           Operator
+' '           Text
+'42L'         Literal.Number.Integer
+','           Operator
+' '           Text
+'42n'         Literal.Number.Integer
+','           Operator
+' '           Text
+'0xFFL'       Literal.Number.Hex
+'\n'          Text
+
+'let'         Keyword
+' '           Text
+'y'           Name
+' '           Text
+'='           Operator
+' '           Text
+'x'           Name
+'.'           Operator
+'('           Operator
+'1'           Literal.Number.Integer
+')'           Operator
+' '           Text
+'+'           Operator
+'.'           Operator
+' '           Text
+'a'           Name
+'.'           Operator
+'('           Operator
+'0'           Literal.Number.Integer
+')'           Operator
+'.'           Operator
+'b'           Name
+' '           Text
+'-.'          Operator
+' '           Text
+'1.5'         Literal.Number.Float
+'\n'          Text

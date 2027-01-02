@@ -184,11 +184,35 @@ def test_P_opt():
     assert '<title>foo, bar=baz=,</title>' in o
 
 
+@pytest.mark.parametrize('command', ['a', 'ab', 'abc', 'π'])
+@pytest.mark.parametrize('batches', [1, 2])
+def test_node_console_escapeinside(command, batches):
+    # gh-2666: escaped output stays before the comma, regardless of prompt length.
+    source = (f'> {command}\n[ @\\textit{{1}}@, 2 ]\n') * batches
+    output = check_success('-l', 'nodejsrepl', '-f', 'latex',
+                           '-P', 'escapeinside=@@', stdin=source)
+
+    expected = (r'\PY{p}{[}\PY{+w}{ }\PY{esc}{\textit{1}}\PY{p}{,}'
+                r'\PY{+w}{ }\PY{l+m+mf}{2}\PY{+w}{ }\PY{p}{]}')
+    assert output.count(expected) == batches
+
+
 def test_F_opt():
     filename = TESTFILE
     o = check_success('-Fhighlight:tokentype=Name.Blubb,'
                       'names=TESTFILE filename', '-fhtml', filename)
     assert '<span class="n n-Blubb' in o
+
+
+@pytest.mark.parametrize('flags', [(), ('-v',)])
+@pytest.mark.parametrize(('filter_option', 'message'), [
+    ('raiseonerror:excclass=bad', 'excclass option is not an exception class'),
+    ('keywordcase:case=bad', 'Value for option case'),
+])
+def test_F_opt_invalid_options(flags, filter_option, message):
+    error = check_failure(*flags, '-F', filter_option, TESTFILE)
+    assert error.startswith('Error:')
+    assert message in error
 
 
 def test_H_opt():
@@ -287,6 +311,104 @@ def test_external_formatter_dispatch(monkeypatch, style_mode, formatter_name, lo
     assert calls == [(loader_args, options)]
 
 
+CUSTOM_STYLE = '''
+from pygments.style import Style
+from pygments.token import Keyword
+class CustomStyle(Style):
+    styles = {Keyword: '#123456'}
+class NamedStyle(Style):
+    styles = {Keyword: '#abcdef'}
+'''
+
+
+@pytest.mark.parametrize('class_name, color', [('', '#123456'), (':NamedStyle', '#abcdef')])
+def test_external_style(tmp_path, class_name, color):
+    style_file = tmp_path / 'style.py'
+    style_file.write_text(CUSTOM_STYLE)
+    style = str(style_file) + class_name
+    for args in [('-S', style, '-f', 'html'),
+                 ('-O', 'full,style=' + style, '-f', 'html', '-l', 'python'),
+                 ('-P', 'style=' + style, '-O', 'full', '-f', 'html', '-l', 'python')]:
+        assert color in check_success('-x', *args, stdin=TESTCODE).lower()
+
+
+CUSTOM_FILTER = '''
+from pygments.filter import Filter, simplefilter
+class CustomFilter(Filter):
+    def filter(self, lexer, stream):
+        for ttype, value in stream:
+            yield ttype, value.replace('func', self.options.get('to', 'custom'))
+@simplefilter
+def named(self, lexer, stream, options):
+    for ttype, value in stream:
+        yield ttype, value.replace('func', options.get('to', 'named'))
+'''
+
+
+@pytest.mark.parametrize('suffix, result', [
+    ('', 'custom'),
+    (':to=a:b', 'a:b'),
+    (':named', 'named'),
+    (':named:to=a:b,x=1', 'a:b'),
+])
+def test_external_filter(tmp_path, suffix, result):
+    filter_file = tmp_path / 'filter.py'
+    filter_file.write_text(CUSTOM_FILTER)
+    output = check_success('-x', '-F', str(filter_file) + suffix, '-F', 'keywordcase:case=upper',
+                           '-l', 'python', '-f', 'null', stdin=TESTCODE)
+    assert output.splitlines()[0] == f'DEF {result}(args):'
+
+
+@pytest.mark.parametrize('filter_str, loader_args, options', [
+    (r'C:\filter.py', (r'C:\filter.py', 'CustomFilter'), {}),
+    (r'C:\filter.py:Named', (r'C:\filter.py', 'Named'), {}),
+    (r'C:\filter.py:Named:a=b,c', (r'C:\filter.py', 'Named'), {'a': 'b', 'c': True}),
+    (r'C:\filter.py:a=b', (r'C:\filter.py', 'CustomFilter'), {'a': 'b'}),
+])
+def test_external_filter_dispatch(monkeypatch, filter_str, loader_args, options):
+    from pygments.filter import Filter
+
+    calls = []
+
+    def load_filter(*args, **options):
+        calls.append((args, options))
+        return Filter(**options)
+
+    monkeypatch.setattr(cmdline, 'load_filter_from_file', load_filter)
+    monkeypatch.setattr(Filter, 'filter', lambda self, lexer, stream: stream)
+    check_success('-x', '-F', filter_str, '-l', 'python', stdin=TESTCODE)
+    assert calls == [(loader_args, options)]
+
+
+def test_external_filter_builtin_with_py_option():
+    # ".py" in an option of a built-in filter is not a file to load
+    check_success('-x', '-F', 'highlight:names=a.py', '-l', 'python', stdin=TESTCODE)
+
+
+@pytest.mark.parametrize('args', [
+    ('-S', '{}', '-f', 'html'),
+    ('-O', 'style={}', '-f', 'html', '-l', 'python'),
+    ('-F', '{}', '-l', 'python'),
+])
+def test_external_style_and_filter_errors(tmp_path, args):
+    marker = tmp_path / 'executed'
+    custom_file = tmp_path / 'custom.py'
+    custom_file.write_text(f'open({str(marker)!r}, "w").close()\n')
+
+    def check(*flags, name=custom_file):
+        return check_failure(*flags, *(arg.format(name) for arg in args), stdin=TESTCODE)
+
+    # without -x, the file is not executed
+    check()
+    assert not marker.exists()
+    assert 'no valid Custom' in check('-x')
+    assert marker.exists()
+    assert 'no valid Missing class found' in check('-x', name=f'{custom_file}:Missing')
+    assert 'cannot read' in check('-x', name=tmp_path / 'missing.py')
+    custom_file.write_text('1/0\n')
+    assert 'error when loading custom' in check('-x')
+
+
 def test_N_opt():
     o = check_success('-N', 'test.py')
     assert 'python' == o.strip()
@@ -299,6 +421,11 @@ def test_C_opt():
     assert 'python' == o.strip()
     o = check_success('-C', stdin='x')
     assert 'text' == o.strip()
+
+
+def test_C_opt_with_explicit_guess_encoding():
+    out = check_success('-C', '-O', 'inencoding=guess', stdin='#!python3\n')
+    assert out.strip() == 'python'
 
 
 @pytest.mark.parametrize('opts', [
@@ -387,6 +514,27 @@ def test_exception():
         assert raises(Exception, check_failure, '-lpython', '-v', TESTFILE)
     finally:
         cmdline.highlight = highlight
+
+
+@pytest.mark.parametrize('lines', [1, 50000])
+def test_closed_stdout_is_silent(tmp_path, lines):
+    # a closed pipe (a pager that was quit) must not print an error, neither
+    # for a long output nor for a short one, which is written only when
+    # Python flushes stdout
+    import subprocess
+    src = tmp_path / 'source.py'
+    src.write_text('x = 1\n' * lines)
+    root = path.dirname(path.dirname(path.abspath(cmdline.__file__)))
+    proc = subprocess.Popen(
+        [sys.executable, '-m', 'pygments', '-lpython', '-fterminal', str(src)],
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, cwd=root)
+    if lines > 1:
+        proc.stdout.readline()
+    proc.stdout.close()
+    err = proc.stderr.read()
+    proc.stderr.close()
+    assert proc.wait() == 0, err
+    assert err == b''
 
 
 def test_parse_opts():

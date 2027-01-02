@@ -5,34 +5,13 @@
 '0'           Text
 ' '           Text.Whitespace
 '('           Text
-'A'           Text
-'p'           Text
-'p'           Text
-'l'           Text
-'e'           Text
+'Apple'       Text
 ' '           Text.Whitespace
-'M'           Text
-'e'           Text
-'s'           Text
-'s'           Text
-'a'           Text
-'g'           Text
-'e'           Text
+'Message'     Text
 ' '           Text.Whitespace
-'f'           Text
-'r'           Text
-'a'           Text
-'m'           Text
-'e'           Text
-'w'           Text
-'o'           Text
-'r'           Text
-'k'           Text
+'framework'   Text
 ' '           Text.Whitespace
-'v'           Text
-'7'           Text
-'3'           Text
-'0'           Text
+'v730'        Text
 ')'           Text
 '\n'          Text.Whitespace
 
@@ -61,13 +40,7 @@
 
 'Subject:'    Name.Tag
 ' '           Text.Whitespace
-'t'           Text
-'e'           Text
-'s'           Text
-'t'           Text
-'i'           Text
-'n'           Text
-'g'           Text
+'testing'     Text
 '\n'          Text.Whitespace
 
 'Date:'       Name.Tag
@@ -150,75 +123,35 @@
 
 'Received:'   Name.Tag
 ' '           Text.Whitespace
-'f'           Text
-'r'           Text
-'o'           Text
-'m'           Text
+'from'        Text
 ' '           Text.Whitespace
-'l'           Text
-'o'           Text
-'c'           Text
-'a'           Text
-'l'           Text
-'h'           Text
-'o'           Text
-'s'           Text
-'t'           Text
+'localhost'   Text
 ' '           Text.Whitespace
 '('           Text
-'l'           Text
-'o'           Text
-'c'           Text
-'a'           Text
-'l'           Text
-'h'           Text
-'o'           Text
-'s'           Text
-'t'           Text
+'localhost'   Text
 ' '           Text.Whitespace
 '['           Text
 '127.0.0.1'   Literal.Number.Integer
 ']'           Text
 ')'           Text
 '\n\t'        Text.Whitespace
-'b'           Text
-'y'           Text
+'by'          Text
 ' '           Text.Whitespace
-'xxx.xxxxx.com' Name.Function
+'xxx.xxxxx.com' Name.Entity
 ' '           Text.Whitespace
 '('           Text
-'P'           Text
-'o'           Text
-'s'           Text
-'t'           Text
-'f'           Text
-'i'           Text
-'x'           Text
+'Postfix'     Text
 ')'           Text
 ' '           Text.Whitespace
-'w'           Text
-'i'           Text
-'t'           Text
-'h'           Text
+'with'        Text
 ' '           Text.Whitespace
 'ESMTP'       Keyword
 ' '           Text.Whitespace
-'i'           Text
-'d'           Text
+'id'          Text
 ' '           Text.Whitespace
-'5'           Text
-'0'           Text
-'F'           Text
-'D'           Text
-'3'           Text
-'A'           Text
-'9'           Text
-'6'           Text
-'F'           Text
+'50FD3A96F'   Text
 '\n\t'        Text.Whitespace
-'f'           Text
-'o'           Text
-'r'           Text
+'for'         Text
 ' '           Text.Whitespace
 '<xxxx@xxxx.com>' Name.Label
 ';'           Text
@@ -226,20 +159,15 @@
 'Tue, 10 May 2005 17:26:50 +0000' Name.Decorator
 ' '           Text.Whitespace
 '('           Text
-'G'           Text
-'M'           Text
-'T'           Text
+'GMT'         Text
 ')'           Text
 '\n'          Text.Whitespace
 
 'Received:'   Name.Tag
 ' '           Text.Whitespace
-'f'           Text
-'r'           Text
-'o'           Text
-'m'           Text
+'from'        Text
 ' '           Text.Whitespace
-'xxx.xxxxx.com' Name.Function
+'xxx.xxxxx.com' Name.Entity
 ' '           Text.Whitespace
 '('           Text
 '['           Text
@@ -247,21 +175,12 @@
 ']'           Text
 ')'           Text
 '\n '         Text.Whitespace
-'b'           Text
-'y'           Text
+'by'          Text
 ' '           Text.Whitespace
-'l'           Text
-'o'           Text
-'c'           Text
-'a'           Text
-'l'           Text
-'h'           Text
-'o'           Text
-'s'           Text
-'t'           Text
+'localhost'   Text
 ' '           Text.Whitespace
 '('           Text
-'xxx.xxxxx.com' Name.Function
+'xxx.xxxxx.com' Name.Entity
 ' '           Text.Whitespace
 '['           Text
 '127.0.0.1'   Literal.Number.Integer
@@ -269,56 +188,27 @@
 ')'           Text
 ' '           Text.Whitespace
 '('           Text
-'a'           Text
-'m'           Text
-'a'           Text
-'v'           Text
-'i'           Text
-'s'           Text
-'d'           Text
+'amavisd'     Text
 '-'           Text
-'n'           Text
-'e'           Text
-'w'           Text
+'new'         Text
 ','           Text
 ' '           Text.Whitespace
-'p'           Text
-'o'           Text
-'r'           Text
-'t'           Text
+'port'        Text
 ' '           Text.Whitespace
-'1'           Text
-'0'           Text
-'0'           Text
-'2'           Text
-'4'           Text
+'10024'       Text
 ')'           Text
 '\n '         Text.Whitespace
-'w'           Text
-'i'           Text
-'t'           Text
-'h'           Text
+'with'        Text
 ' '           Text.Whitespace
-'L'           Text
-'M'           Text
-'T'           Text
-'P'           Text
+'LMTP'        Text
 ' '           Text.Whitespace
-'i'           Text
-'d'           Text
+'id'          Text
 ' '           Text.Whitespace
-'7'           Text
-'0'           Text
-'0'           Text
-'6'           Text
-'0'           Text
+'70060'       Text
 '-'           Text
-'0'           Text
-'3'           Text
+'03'          Text
 ' '           Text.Whitespace
-'f'           Text
-'o'           Text
-'r'           Text
+'for'         Text
 ' '           Text.Whitespace
 '<xxxx@xxxx.com>' Name.Label
 ';'           Text
@@ -326,67 +216,41 @@
 'Tue, 10 May 2005 17:26:49 +0000' Name.Decorator
 ' '           Text.Whitespace
 '('           Text
-'G'           Text
-'M'           Text
-'T'           Text
+'GMT'         Text
 ')'           Text
 '\n'          Text.Whitespace
 
 'Received:'   Name.Tag
 ' '           Text.Whitespace
-'f'           Text
-'r'           Text
-'o'           Text
-'m'           Text
+'from'        Text
 ' '           Text.Whitespace
-'xxx.xxxxx.com' Name.Function
+'xxx.xxxxx.com' Name.Entity
 ' '           Text.Whitespace
 '('           Text
-'xxx.xxxxx.com' Name.Function
+'xxx.xxxxx.com' Name.Entity
 ' '           Text.Whitespace
 '['           Text
 '69.36.39.150' Literal.Number.Integer
 ']'           Text
 ')'           Text
 '\n\t'        Text.Whitespace
-'b'           Text
-'y'           Text
+'by'          Text
 ' '           Text.Whitespace
-'xxx.xxxxx.com' Name.Function
+'xxx.xxxxx.com' Name.Entity
 ' '           Text.Whitespace
 '('           Text
-'P'           Text
-'o'           Text
-'s'           Text
-'t'           Text
-'f'           Text
-'i'           Text
-'x'           Text
+'Postfix'     Text
 ')'           Text
 ' '           Text.Whitespace
-'w'           Text
-'i'           Text
-'t'           Text
-'h'           Text
+'with'        Text
 ' '           Text.Whitespace
 'ESMTP'       Keyword
 ' '           Text.Whitespace
-'i'           Text
-'d'           Text
+'id'          Text
 ' '           Text.Whitespace
-'8'           Text
-'B'           Text
-'9'           Text
-'5'           Text
-'7'           Text
-'A'           Text
-'9'           Text
-'4'           Text
-'B'           Text
+'8B957A94B'   Text
 '\n\t'        Text.Whitespace
-'f'           Text
-'o'           Text
-'r'           Text
+'for'         Text
 ' '           Text.Whitespace
 '<xxxx@xxxx.com>' Name.Label
 ';'           Text
@@ -394,69 +258,41 @@
 'Tue, 10 May 2005 17:26:48 +0000' Name.Decorator
 ' '           Text.Whitespace
 '('           Text
-'G'           Text
-'M'           Text
-'T'           Text
+'GMT'         Text
 ')'           Text
 '\n'          Text.Whitespace
 
 'Received:'   Name.Tag
 ' '           Text.Whitespace
-'f'           Text
-'r'           Text
-'o'           Text
-'m'           Text
+'from'        Text
 ' '           Text.Whitespace
-'xxx.xxxxx.com' Name.Function
+'xxx.xxxxx.com' Name.Entity
 ' '           Text.Whitespace
 '('           Text
-'xxx.xxxxx.com' Name.Function
+'xxx.xxxxx.com' Name.Entity
 ' '           Text.Whitespace
 '['           Text
 '64.233.184.203' Literal.Number.Integer
 ']'           Text
 ')'           Text
 '\n\t'        Text.Whitespace
-'b'           Text
-'y'           Text
+'by'          Text
 ' '           Text.Whitespace
-'xxx.xxxxx.com' Name.Function
+'xxx.xxxxx.com' Name.Entity
 ' '           Text.Whitespace
 '('           Text
-'P'           Text
-'o'           Text
-'s'           Text
-'t'           Text
-'f'           Text
-'i'           Text
-'x'           Text
+'Postfix'     Text
 ')'           Text
 ' '           Text.Whitespace
-'w'           Text
-'i'           Text
-'t'           Text
-'h'           Text
+'with'        Text
 ' '           Text.Whitespace
 'ESMTP'       Keyword
 ' '           Text.Whitespace
-'i'           Text
-'d'           Text
+'id'          Text
 ' '           Text.Whitespace
-'9'           Text
-'9'           Text
-'7'           Text
-'2'           Text
-'5'           Text
-'1'           Text
-'4'           Text
-'8'           Text
-'2'           Text
-'4'           Text
-'C'           Text
+'9972514824C' Text
 '\n\t'        Text.Whitespace
-'f'           Text
-'o'           Text
-'r'           Text
+'for'         Text
 ' '           Text.Whitespace
 '<xxxx@xxxx.com>' Name.Label
 ';'           Text
@@ -464,48 +300,26 @@
 'Tue, 10 May 2005 12:26:40 -0500' Name.Decorator
 ' '           Text.Whitespace
 '('           Text
-'C'           Text
-'D'           Text
-'T'           Text
+'CDT'         Text
 ')'           Text
 '\n'          Text.Whitespace
 
 'Received:'   Name.Tag
 ' '           Text.Whitespace
-'b'           Text
-'y'           Text
+'by'          Text
 ' '           Text.Whitespace
-'xxx.xxxxx.com' Name.Function
+'xxx.xxxxx.com' Name.Entity
 ' '           Text.Whitespace
-'w'           Text
-'i'           Text
-'t'           Text
-'h'           Text
+'with'        Text
 ' '           Text.Whitespace
 'SMTP'        Keyword
 ' '           Text.Whitespace
-'i'           Text
-'d'           Text
+'id'          Text
 ' '           Text.Whitespace
-'6'           Text
-'8'           Text
-'s'           Text
-'o'           Text
-'1'           Text
-'6'           Text
-'9'           Text
-'4'           Text
-'4'           Text
-'4'           Text
-'8'           Text
-'w'           Text
-'r'           Text
-'i'           Text
+'68so1694448wri' Text
 '\n '         Text.Whitespace
 '       '     Text.Whitespace
-'f'           Text
-'o'           Text
-'r'           Text
+'for'         Text
 ' '           Text.Whitespace
 '<xxxx@xxxx.com>' Name.Label
 ';'           Text
@@ -513,9 +327,7 @@
 'Tue, 10 May 2005 10:26:40 -0700' Name.Decorator
 ' '           Text.Whitespace
 '('           Text
-'P'           Text
-'D'           Text
-'T'           Text
+'PDT'         Text
 ')'           Text
 '\n'          Text.Whitespace
 
@@ -523,298 +335,78 @@
 ' '           Text.Whitespace
 'a'           Text
 '='           Text
-'r'           Text
-'s'           Text
-'a'           Text
+'rsa'         Text
 '-'           Text
-'s'           Text
-'h'           Text
-'a'           Text
-'1'           Text
+'sha1'        Text
 ';'           Text
 ' '           Text.Whitespace
 'q'           Text
 '='           Text
-'d'           Text
-'n'           Text
-'s'           Text
+'dns'         Text
 ';'           Text
 ' '           Text.Whitespace
 'c'           Text
 '='           Text
-'n'           Text
-'o'           Text
-'f'           Text
-'w'           Text
-'s'           Text
+'nofws'       Text
 ';'           Text
 '\n '         Text.Whitespace
 '       '     Text.Whitespace
 's'           Text
 '='           Text
-'b'           Text
-'e'           Text
-'t'           Text
-'a'           Text
+'beta'        Text
 ';'           Text
 ' '           Text.Whitespace
 'd'           Text
 '='           Text
-'xxxxx.com'   Name.Function
+'xxxxx.com'   Name.Entity
 ';'           Text
 '\n '         Text.Whitespace
 '       '     Text.Whitespace
 'h'           Text
 '='           Text
-'r'           Text
-'e'           Text
-'c'           Text
-'e'           Text
-'i'           Text
-'v'           Text
-'e'           Text
-'d'           Text
+'received'    Text
 ':'           Text
-'m'           Text
-'e'           Text
-'s'           Text
-'s'           Text
-'a'           Text
-'g'           Text
-'e'           Text
+'message'     Text
 '-'           Text
-'i'           Text
-'d'           Text
+'id'          Text
 ':'           Text
-'d'           Text
-'a'           Text
-'t'           Text
-'e'           Text
+'date'        Text
 ':'           Text
-'f'           Text
-'r'           Text
-'o'           Text
-'m'           Text
+'from'        Text
 ':'           Text
-'r'           Text
-'e'           Text
-'p'           Text
-'l'           Text
-'y'           Text
+'reply'       Text
 '-'           Text
-'t'           Text
-'o'           Text
+'to'          Text
 ':'           Text
-'t'           Text
-'o'           Text
+'to'          Text
 ':'           Text
-'s'           Text
-'u'           Text
-'b'           Text
-'j'           Text
-'e'           Text
-'c'           Text
-'t'           Text
+'subject'     Text
 ':'           Text
-'m'           Text
-'i'           Text
-'m'           Text
-'e'           Text
+'mime'        Text
 '-'           Text
-'v'           Text
-'e'           Text
-'r'           Text
-'s'           Text
-'i'           Text
-'o'           Text
-'n'           Text
+'version'     Text
 ':'           Text
-'c'           Text
-'o'           Text
-'n'           Text
-'t'           Text
-'e'           Text
-'n'           Text
-'t'           Text
+'content'     Text
 '-'           Text
-'t'           Text
-'y'           Text
-'p'           Text
-'e'           Text
+'type'        Text
 ';'           Text
 '\n '         Text.Whitespace
 '       '     Text.Whitespace
 'b'           Text
 '='           Text
-'g'           Text
-'8'           Text
-'Z'           Text
-'O'           Text
-'5'           Text
-'t'           Text
-'t'           Text
-'S'           Text
-'6'           Text
-'G'           Text
-'P'           Text
-'E'           Text
-'M'           Text
-'A'           Text
-'z'           Text
-'9'           Text
-'W'           Text
-'x'           Text
-'r'           Text
-'R'           Text
-'k'           Text
-'9'           Text
+'g8ZO5ttS6GPEMAz9WxrRk9' Text
 '+'           Text
-'9'           Text
-'I'           Text
-'X'           Text
-'B'           Text
-'U'           Text
-'f'           Text
-'Q'           Text
-'I'           Text
-'Y'           Text
-'s'           Text
-'Z'           Text
-'L'           Text
-'L'           Text
-'6'           Text
-'T'           Text
-'8'           Text
-'8'           Text
+'9IXBUfQIYsZLL6T88' Text
 '+'           Text
-'E'           Text
-'C'           Text
-'b'           Text
-'s'           Text
-'X'           Text
-'q'           Text
-'G'           Text
-'I'           Text
-'g'           Text
-'f'           Text
-'G'           Text
-'t'           Text
-'z'           Text
-'J'           Text
-'J'           Text
-'F'           Text
-'n'           Text
-'6'           Text
-'o'           Text
-'9'           Text
-'C'           Text
-'E'           Text
-'3'           Text
+'ECbsXqGIgfGtzJJFn6o9CE3' Text
 '/'           Text
-'H'           Text
-'M'           Text
-'r'           Text
-'r'           Text
-'I'           Text
-'G'           Text
-'k'           Text
-'N'           Text
-'5'           Text
-'A'           Text
-'i'           Text
-'s'           Text
-'x'           Text
-'V'           Text
-'F'           Text
-'T'           Text
-'G'           Text
-'X'           Text
-'W'           Text
-'x'           Text
-'W'           Text
-'c'           Text
-'i'           Text
-'5'           Text
-'Y'           Text
-'A'           Text
+'HMrrIGkN5AisxVFTGXWxWci5YA' Text
 '/'           Text
-'7'           Text
-'P'           Text
-'T'           Text
-'V'           Text
-'W'           Text
-'w'           Text
-'P'           Text
-'O'           Text
-'h'           Text
-'J'           Text
-'f'           Text
-'f'           Text
-'5'           Text
-'B'           Text
-'R'           Text
-'Y'           Text
-'Q'           Text
-'D'           Text
-'V'           Text
-'N'           Text
-'g'           Text
-'R'           Text
-'K'           Text
-'q'           Text
-'M'           Text
-'l'           Text
+'7PTVWwPOhJff5BRYQDVNgRKqMl' Text
 '/'           Text
-'S'           Text
-'M'           Text
-'t'           Text
-'t'           Text
-'N'           Text
-'r'           Text
-'r'           Text
-'R'           Text
-'E'           Text
-'l'           Text
-'s'           Text
-'G'           Text
-'J'           Text
-'j'           Text
-'n'           Text
-'D'           Text
-'1'           Text
-'U'           Text
-'y'           Text
-'Q'           Text
+'SMttNrrRElsGJjnD1UyQ' Text
 '/'           Text
-'5'           Text
-'k'           Text
-'Q'           Text
-'m'           Text
-'c'           Text
-'B'           Text
-'x'           Text
-'q'           Text
-'2'           Text
-'P'           Text
-'u'           Text
-'Z'           Text
-'I'           Text
-'5'           Text
-'Z'           Text
-'c'           Text
-'4'           Text
-'7'           Text
-'u'           Text
-'6'           Text
-'C'           Text
-'I'           Text
-'L'           Text
-'c'           Text
-'u'           Text
-'o'           Text
-'B'           Text
-'c'           Text
-'M'           Text
+'5kQmcBxq2PuZI5Zc47u6CILcuoBcM' Text
 '+'           Text
 'A'           Text
 '='           Text
@@ -822,71 +414,42 @@
 
 'Received:'   Name.Tag
 ' '           Text.Whitespace
-'b'           Text
-'y'           Text
+'by'          Text
 ' '           Text.Whitespace
 '10.54.96.19' Literal.Number.Integer
 ' '           Text.Whitespace
-'w'           Text
-'i'           Text
-'t'           Text
-'h'           Text
+'with'        Text
 ' '           Text.Whitespace
 'SMTP'        Keyword
 ' '           Text.Whitespace
-'i'           Text
-'d'           Text
+'id'          Text
 ' '           Text.Whitespace
-'t'           Text
-'1'           Text
-'9'           Text
-'m'           Text
-'r'           Text
-'6'           Text
-'2'           Text
-'1'           Text
-'0'           Text
-'1'           Text
-'7'           Text
-'w'           Text
-'r'           Text
-'b'           Text
+'t19mr621017wrb' Text
 ';'           Text
 '\n '         Text.Whitespace
 '       '     Text.Whitespace
 'Tue, 10 May 2005 10:26:39 -0700' Name.Decorator
 ' '           Text.Whitespace
 '('           Text
-'P'           Text
-'D'           Text
-'T'           Text
+'PDT'         Text
 ')'           Text
 '\n'          Text.Whitespace
 
 'Received:'   Name.Tag
 ' '           Text.Whitespace
-'b'           Text
-'y'           Text
+'by'          Text
 ' '           Text.Whitespace
 '10.54.110.5' Literal.Number.Integer
 ' '           Text.Whitespace
-'w'           Text
-'i'           Text
-'t'           Text
-'h'           Text
+'with'        Text
 ' '           Text.Whitespace
-'H'           Text
-'T'           Text
-'T'           Text
-'P'           Text
+'HTTP'        Text
 ';'           Text
 ' '           Text.Whitespace
 'Tue, 10 May 2005 10:26:39 -0700' Name.Decorator
 ' '           Text.Whitespace
 '('           Text
-'P'           Text
-'D'           Text
-'T'           Text
+'PDT'         Text
 ')'           Text
 '\n'          Text.Whitespace
 
@@ -902,34 +465,18 @@
 
 'From:'       Name.Tag
 ' '           Text.Whitespace
-'T'           Text
-'e'           Text
-'s'           Text
-'t'           Text
+'Test'        Text
 ' '           Text.Whitespace
-'T'           Text
-'e'           Text
-'s'           Text
-'t'           Text
-'e'           Text
-'r'           Text
+'Tester'      Text
 ' '           Text.Whitespace
 '<xxxx@xxxx.com>' Name.Label
 '\n'          Text.Whitespace
 
 'Reply-To:'   Name.Tag
 ' '           Text.Whitespace
-'T'           Text
-'e'           Text
-'s'           Text
-'t'           Text
+'Test'        Text
 ' '           Text.Whitespace
-'T'           Text
-'e'           Text
-'s'           Text
-'t'           Text
-'e'           Text
-'r'           Text
+'Tester'      Text
 ' '           Text.Whitespace
 '<xxxx@xxxx.com>' Name.Label
 '\n'          Text.Whitespace
@@ -944,17 +491,9 @@
 
 'Subject:'    Name.Tag
 ' '           Text.Whitespace
-'A'           Text
-'n'           Text
-'o'           Text
-'t'           Text
-'h'           Text
-'e'           Text
-'r'           Text
+'Another'     Text
 ' '           Text.Whitespace
-'P'           Text
-'D'           Text
-'F'           Text
+'PDF'         Text
 '\n'          Text.Whitespace
 
 'Mime-Version:' Name.Tag
@@ -1005,12 +544,7 @@
 
 'Content-Disposition:' Name.Tag
 ' '           Text.Whitespace
-'i'           Text
-'n'           Text
-'l'           Text
-'i'           Text
-'n'           Text
-'e'           Text
+'inline'      Name.Label
 '\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
@@ -1039,30 +573,12 @@
 
 'Content-Disposition:' Name.Tag
 ' '           Text.Whitespace
-'a'           Text
-'t'           Text
-'t'           Text
-'a'           Text
-'c'           Text
-'h'           Text
-'m'           Text
-'e'           Text
-'n'           Text
-'t'           Text
+'attachment'  Name.Label
 ';'           Text
 ' '           Text.Whitespace
-'f'           Text
-'i'           Text
-'l'           Text
-'e'           Text
-'n'           Text
-'a'           Text
-'m'           Text
-'e'           Text
-'='           Text
-'"'           Text
-'broken.pdf'  Name.Function
-'"'           Text
+'filename'    Name.Attribute
+'='           Operator
+'"broken.pdf"' Literal.String
 '\n'          Text.Whitespace
 
 '\n'          Text.Whitespace

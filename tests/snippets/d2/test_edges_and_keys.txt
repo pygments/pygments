@@ -1,0 +1,58 @@
+A `-` is part of a key and `->` is an edge, and a key is a keyword when it is
+reserved.
+
+---input---
+my-node: {shape: circle; style.stroke-width: 2}
+a.b -> c: ${label} {
+  layout: elk
+}
+...@imported
+
+---tokens---
+'my-node'     Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'shape'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'circle'      Literal.String
+';'           Punctuation
+' '           Text.Whitespace
+'style'       Keyword
+'.'           Punctuation
+'stroke-width' Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'a'           Name.Tag
+'.'           Punctuation
+'b'           Name.Tag
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'c'           Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'${'          Literal.String.Interpol
+'label'       Name.Variable
+'}'           Literal.String.Interpol
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'layout'      Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'elk'         Literal.String
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'...'         Operator
+'@'           Operator
+'imported'    Name.Namespace
+'\n'          Text.Whitespace

@@ -1,0 +1,68 @@
+---input---
+sealed class Shape {}
+abstract interface class Shape2 {}
+base mixin class M {}
+extension type const Meters(double v) {}
+var base = 1;
+
+---tokens---
+'sealed'      Keyword.Declaration
+' '           Text.Whitespace
+'class'       Keyword.Declaration
+' '           Text.Whitespace
+'Shape'       Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'abstract'    Keyword.Declaration
+' '           Text.Whitespace
+'interface'   Keyword.Declaration
+' '           Text.Whitespace
+'class'       Keyword.Declaration
+' '           Text.Whitespace
+'Shape2'      Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'base'        Keyword.Declaration
+' '           Text.Whitespace
+'mixin'       Keyword.Declaration
+' '           Text.Whitespace
+'class'       Keyword.Declaration
+' '           Text.Whitespace
+'M'           Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'extension'   Keyword.Declaration
+' '           Text.Whitespace
+'type'        Keyword.Declaration
+' '           Text.Whitespace
+'const'       Keyword
+' '           Text.Whitespace
+'Meters'      Name.Class
+'('           Punctuation
+'double'      Keyword.Type
+' '           Text.Whitespace
+'v'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'var'         Keyword.Declaration
+' '           Text.Whitespace
+'base'        Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number
+';'           Punctuation
+'\n'          Text.Whitespace

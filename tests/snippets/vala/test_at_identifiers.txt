@@ -1,0 +1,37 @@
+---input---
+var @class = 1;
+string s = @"a $@class";
+int @foo = @in;
+
+---tokens---
+'var'         Keyword.Declaration
+' '           Text.Whitespace
+'@class'      Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'string'      Keyword.Type
+' '           Text.Whitespace
+'s'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'@"'          Literal.String
+'a $@class'   Literal.String
+'"'           Literal.String
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'int'         Keyword.Type
+' '           Text.Whitespace
+'@foo'        Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'@in'         Name
+';'           Punctuation
+'\n'          Text.Whitespace

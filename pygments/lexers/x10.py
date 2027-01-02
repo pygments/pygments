@@ -54,12 +54,12 @@ class X10Lexer(RegexLexer):
         'root': [
             (r'[^\S\n]+', Text),
             (r'//[^\n]*\n', Comment.Single),
-            (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
             (r'\b({})\b'.format('|'.join(keywords)), Keyword),
             (r'\b({})\b'.format('|'.join(types)), Keyword.Type),
             (r'\b({})\b'.format('|'.join(values)), Keyword.Constant),
             (r'\b({})\b'.format('|'.join(modifiers)), Keyword.Declaration),
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String),
             (r"'\\.'|'[^\\]'|'\\u[0-9a-fA-F]{4}'", String.Char),
             (r'.', Text)
         ],

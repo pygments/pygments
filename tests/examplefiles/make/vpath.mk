@@ -1,3 +1,6 @@
+include required.mk
+-include generated.mk
+sinclude optional.mk
 vpath  %.c src
 vpath  %.h header
 EXEC=hello
@@ -12,6 +15,8 @@ hello: $(OBJ)
         $(CC) -o $@ $^ $(LDFLAGS)
 
 main.o: hello.h
+
+sinclude_target: hello.h
 
 %.o: %.c
         $(CC) -I header -o $@ \

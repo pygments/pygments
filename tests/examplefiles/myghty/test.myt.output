@@ -328,7 +328,7 @@
 '%>'          Name.Tag
 '" class="toclink">back to section top</a>\n    ' Other
 '<& '         Name.Tag
-'nav.myt:pagenav' Name.Function
+'nav.myt:pagenav' Name.Function.Call
 ','           Punctuation
 ' '           Text
 'item'        Name
@@ -1213,7 +1213,7 @@
 '\n    '      Text
 "'''PYESC"    Other
 '<& '         Name.Tag
-'nav.myt:link' Name.Function
+'nav.myt:link' Name.Function.Call
 ','           Punctuation
 ' '           Text
 'href'        Name
@@ -1294,7 +1294,7 @@
 '\n    '      Text
 '</pre>'      Other
 '<&|'         Name.Tag
-'SELF:popbox' Name.Function
+'SELF:popbox' Name.Function.Call
 ','           Punctuation
 ' '           Text
 'class_'      Name

@@ -1,7 +1,7 @@
 '# Execute the date dimension MAQL script' Comment.Single
 '\n'          Text
 
-'ExecuteMaql' Name.Function
+'ExecuteMaql' Name.Function.Call
 '('           Punctuation
 'maqlFile'    Name.Variable
 '='           Operator
@@ -18,7 +18,7 @@
 '# the data file config has been generated' Comment.Single
 '\n'          Text
 
-'LoadCsv'     Name.Function
+'LoadCsv'     Name.Function.Call
 '('           Punctuation
 'csvDataFile' Name.Variable
 '='           Operator
@@ -50,13 +50,13 @@
 '# transfer the stock quotes data' Comment.Single
 '\n'          Text
 
-'TransferLastSnapshot' Name.Function
+'TransferLastSnapshot' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
 '\n\n'        Text
 
-'LoadGoogleAnalytics' Name.Function
+'LoadGoogleAnalytics' Name.Function.Call
 '('           Punctuation
 'configFile'  Name.Variable
 '='           Operator

@@ -58,7 +58,7 @@ x << /\/\/\/
 
 's'           Name
 '.'           Punctuation
-'matches?'    Name
+'matches?'    Name.Function.Call
 '('           Punctuation
 '/a.*/'       Literal.String.Regex
 ')'           Punctuation
@@ -159,7 +159,7 @@ x << /\/\/\/
 'b'           Name
 '/'           Operator
 ' '           Text.Whitespace
-'_self'       Name.Class
+'_self'       Name.Builtin.Pseudo
 ' '           Text.Whitespace
 '/'           Operator
 'c'           Name
@@ -196,7 +196,7 @@ x << /\/\/\/
 
 '/b/i'        Literal.String.Regex
 '.'           Punctuation
-'matches?'    Name
+'matches?'    Name.Function.Call
 '('           Punctuation
 'c'           Name
 ')'           Punctuation

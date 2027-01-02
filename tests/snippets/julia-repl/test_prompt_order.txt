@@ -1,0 +1,44 @@
+---input---
+julia> x = 1
+help?> sin
+julia> y = 2
+shell> pwd
+julia> z = 3
+julia>
+
+---tokens---
+'julia>'      Generic.Prompt
+' '           Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'help?>'      Generic.Prompt
+' sin\n'      Text
+
+'julia>'      Generic.Prompt
+' '           Text.Whitespace
+'y'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'shell>'      Generic.Prompt
+' pwd\n'      Text
+
+'julia>'      Generic.Prompt
+' '           Text.Whitespace
+'z'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'3'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'julia>'      Generic.Prompt
+'\n'          Text.Whitespace

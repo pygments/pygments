@@ -9,8 +9,7 @@
 """
 
 import warnings
-from dataclasses import dataclass
-from typing import Optional
+from collections import namedtuple
 
 from pygments.token import Token, STANDARD_TYPES
 
@@ -96,8 +95,9 @@ def _style_color(color, css_colors):
     return '#' + rgb
 
 
-@dataclass(frozen=True)
-class TokenStyle:
+class TokenStyle(namedtuple('TokenStyle', [
+        'color', 'bold', 'italic', 'underline', 'bgcolor', 'border', 'roman',
+        'sans', 'mono', 'ansicolor', 'bgansicolor'])):
     """
     The style of a token type, see :meth:`Style.token_style`.
 
@@ -107,33 +107,20 @@ class TokenStyle:
     ``bgcolor`` as an ``ansi*`` name, that name is in ``ansicolor`` or
     ``bgansicolor``, and the color is its RGB value.
     """
-    color: Optional[str]
-    bold: bool
-    italic: bool
-    underline: bool
-    bgcolor: Optional[str]
-    border: Optional[str]
-    roman: bool
-    sans: bool
-    mono: bool
-    ansicolor: Optional[str]
-    bgansicolor: Optional[str]
+    __slots__ = ()
 
 
-@dataclass(frozen=True)
-class GlobalColors:
+class GlobalColors(namedtuple('GlobalColors', [
+        'background_color', 'highlight_color', 'line_number_color',
+        'line_number_background_color', 'line_number_special_color',
+        'line_number_special_background_color'])):
     """
     The colors that apply to a style as a whole, see
     :meth:`Style.global_colors`; they are the attributes of the same name of
     the style.  A color is as in :class:`TokenStyle`; with ``css_colors``,
     ``inherit`` is also possible.
     """
-    background_color: Optional[str]
-    highlight_color: Optional[str]
-    line_number_color: Optional[str]
-    line_number_background_color: Optional[str]
-    line_number_special_color: Optional[str]
-    line_number_special_background_color: Optional[str]
+    __slots__ = ()
 
 
 class StyleMeta(type):

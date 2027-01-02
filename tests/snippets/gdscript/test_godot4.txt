@@ -1,0 +1,138 @@
+---input---
+@tool
+@export_range(0, 1) var x: float = 1_000.5
+@onready var bar := $UI/Bar
+var flags = 0b1010_1010 | 0xFF_00
+var big = 1_000_000 + 1_0e1_0
+var name = &"idle"
+var path = ^"UI/Bar"
+await super(x & 1, x ^ 2)
+match x:
+	[1, ..]: pass
+
+---tokens---
+'@tool'       Name.Decorator
+'\n'          Text.Whitespace
+
+'@export_range' Name.Decorator
+'('           Punctuation
+'0'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+')'           Punctuation
+' '           Text.Whitespace
+'var'         Keyword
+' '           Text.Whitespace
+'x'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'float'       Name.Builtin.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1_000.5'     Literal.Number.Float
+'\n'          Text.Whitespace
+
+'@onready'    Name.Decorator
+' '           Text.Whitespace
+'var'         Keyword
+' '           Text.Whitespace
+'bar'         Name
+' '           Text.Whitespace
+':'           Punctuation
+'='           Operator
+' '           Text.Whitespace
+'$'           Operator
+'UI'          Name
+'/'           Operator
+'Bar'         Name
+'\n'          Text.Whitespace
+
+'var'         Keyword
+' '           Text.Whitespace
+'flags'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0b1010_1010' Literal.Number.Bin
+' '           Text.Whitespace
+'|'           Operator
+' '           Text.Whitespace
+'0xFF_00'     Literal.Number.Hex
+'\n'          Text.Whitespace
+
+'var'         Keyword
+' '           Text.Whitespace
+'big'         Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1_000_000'   Literal.Number.Integer
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1_0e1_0'     Literal.Number.Float
+'\n'          Text.Whitespace
+
+'var'         Keyword
+' '           Text.Whitespace
+'name'        Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'&'           Literal.String.Affix
+'"'           Literal.String.Double
+'idle'        Literal.String.Double
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'var'         Keyword
+' '           Text.Whitespace
+'path'        Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'^'           Literal.String.Affix
+'"'           Literal.String.Double
+'UI/Bar'      Literal.String.Double
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'await'       Keyword
+' '           Text.Whitespace
+'super'       Name.Builtin.Pseudo
+'('           Punctuation
+'x'           Name
+' '           Text.Whitespace
+'&'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+'^'           Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'match'       Keyword
+' '           Text.Whitespace
+'x'           Name
+':'           Punctuation
+'\n'          Text.Whitespace
+
+'\t'          Text.Whitespace
+'['           Punctuation
+'1'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'.'           Operator
+'.'           Operator
+']'           Punctuation
+':'           Punctuation
+' '           Text.Whitespace
+'pass'        Keyword
+'\n'          Text.Whitespace

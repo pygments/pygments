@@ -1,0 +1,78 @@
+---input---
+X = 1.
+Y is 2 + 3.
+X = 1.5.
+X = 1.5e3.
+X = 1e10.
+X = 1_000_000.
+X = 0xFF.
+X = 16'FF.
+
+---tokens---
+'X'           Name.Variable
+' '           Text
+'='           Operator
+' '           Text
+'1'           Literal.Number.Integer
+'.'           Punctuation
+'\n'          Text
+
+'Y'           Name.Variable
+' '           Text
+'is'          Operator
+' '           Text
+'2'           Literal.Number.Integer
+' '           Text
+'+'           Operator
+' '           Text
+'3'           Literal.Number.Integer
+'.'           Punctuation
+'\n'          Text
+
+'X'           Name.Variable
+' '           Text
+'='           Operator
+' '           Text
+'1.5'         Literal.Number.Float
+'.'           Punctuation
+'\n'          Text
+
+'X'           Name.Variable
+' '           Text
+'='           Operator
+' '           Text
+'1.5e3'       Literal.Number.Float
+'.'           Punctuation
+'\n'          Text
+
+'X'           Name.Variable
+' '           Text
+'='           Operator
+' '           Text
+'1e10'        Literal.Number.Float
+'.'           Punctuation
+'\n'          Text
+
+'X'           Name.Variable
+' '           Text
+'='           Operator
+' '           Text
+'1_000_000'   Literal.Number.Integer
+'.'           Punctuation
+'\n'          Text
+
+'X'           Name.Variable
+' '           Text
+'='           Operator
+' '           Text
+'0xFF'        Literal.Number.Hex
+'.'           Punctuation
+'\n'          Text
+
+'X'           Name.Variable
+' '           Text
+'='           Operator
+' '           Text
+"16'FF"       Literal.Number.Integer
+'.'           Punctuation
+'\n'          Text

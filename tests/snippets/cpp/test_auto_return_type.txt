@@ -1,0 +1,77 @@
+---input---
+auto value() { return 1; }
+auto& ref(int a) { return a; }
+auto name() const -> int;
+auto lock(mutex);
+auto x = 1;
+
+---tokens---
+'auto'        Keyword
+' '           Text.Whitespace
+'value'       Name.Function
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'return'      Keyword
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'auto'        Keyword
+'&'           Operator
+' '           Text.Whitespace
+'ref'         Name.Function
+'('           Punctuation
+'int'         Keyword.Type
+' '           Text.Whitespace
+'a'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'return'      Keyword
+' '           Text.Whitespace
+'a'           Name
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'auto'        Keyword
+' '           Text.Whitespace
+'name'        Name.Function
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'const'       Keyword
+' '           Text.Whitespace
+'-'           Operator
+'>'           Operator
+' '           Text.Whitespace
+'int'         Keyword.Type
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'auto'        Keyword
+' '           Text.Whitespace
+'lock'        Name
+'('           Punctuation
+'mutex'       Name
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'auto'        Keyword
+' '           Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace

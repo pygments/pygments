@@ -39,6 +39,7 @@ class FruityStyle(Style):
         Name.Attribute:     '#ff0086 bold',
         String:             '#0086d2',
         Name.Function:      '#ff0086 bold',
+        Name.Function.Call: 'nobold',
         Generic.Heading:    '#ffffff bold',
         Keyword.Type:       '#cdcaa9 bold',
         Generic.Subheading: '#ffffff bold',

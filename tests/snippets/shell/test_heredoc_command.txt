@@ -1,0 +1,74 @@
+---input---
+cat <<EOF >out.txt
+body
+EOF
+cat <<'EOF' | tr a-z \
+A-Z
+Hello World
+EOF
+cat <<\EOF
+>out.txt | $variable
+EOF
+cat <<A <<B
+x
+A
+y
+B
+
+---tokens---
+'cat'         Text
+' '           Text.Whitespace
+'<<'          Literal.String
+'EOF'         Literal.String.Delimiter
+' '           Text.Whitespace
+'>out.txt'    Text
+'\nbody\n'    Literal.String
+
+'EOF'         Literal.String.Delimiter
+'\n'          Text.Whitespace
+
+'cat'         Text
+' '           Text.Whitespace
+'<<'          Literal.String
+"'"           Literal.String
+'EOF'         Literal.String.Delimiter
+"'"           Literal.String
+' '           Text.Whitespace
+'|'           Punctuation
+' '           Text.Whitespace
+'tr'          Text
+' '           Text.Whitespace
+'a-z'         Text
+' '           Text.Whitespace
+'\\\n'        Literal.String.Escape
+
+'A-Z'         Text
+'\nHello World\n' Literal.String
+
+'EOF'         Literal.String.Delimiter
+'\n'          Text.Whitespace
+
+'cat'         Text
+' '           Text.Whitespace
+'<<'          Literal.String
+'\\EOF'       Literal.String.Delimiter
+'\n>out.txt | $variable\n' Literal.String
+
+'EOF'         Literal.String.Delimiter
+'\n'          Text.Whitespace
+
+'cat'         Text
+' '           Text.Whitespace
+'<<'          Literal.String
+'A'           Literal.String.Delimiter
+' <<B'        Literal.String
+'\nx\n'       Literal.String
+
+'A'           Literal.String.Delimiter
+'\n'          Text.Whitespace
+
+'y'           Text
+'\n'          Text.Whitespace
+
+'B'           Text
+'\n'          Text.Whitespace

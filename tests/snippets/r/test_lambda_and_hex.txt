@@ -1,0 +1,86 @@
+---input---
+f <- \(x) x + 1
+sapply(1:3, \(x, y = 2) x * y)
+g <- function(x) x
+h <- c(0x1F, 0x1FL, 0x1p3, 0x1p-3, 0x1.8p3, 0x.8p1)
+
+---tokens---
+'f'           Name
+' '           Text.Whitespace
+'<-'          Operator
+' '           Text.Whitespace
+'\\'          Keyword.Reserved
+'('           Punctuation
+'x'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number
+'\n'          Text.Whitespace
+
+'sapply'      Name.Function.Call
+'('           Punctuation
+'1'           Literal.Number
+':'           Operator
+'3'           Literal.Number
+','           Punctuation
+' '           Text.Whitespace
+'\\'          Keyword.Reserved
+'('           Punctuation
+'x'           Name
+','           Punctuation
+' '           Text.Whitespace
+'y'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'2'           Literal.Number
+')'           Punctuation
+' '           Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'y'           Name
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'g'           Name
+' '           Text.Whitespace
+'<-'          Operator
+' '           Text.Whitespace
+'function'    Keyword.Reserved
+'('           Punctuation
+'x'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'x'           Name
+'\n'          Text.Whitespace
+
+'h'           Name
+' '           Text.Whitespace
+'<-'          Operator
+' '           Text.Whitespace
+'c'           Name.Function.Call
+'('           Punctuation
+'0x1F'        Literal.Number.Hex
+','           Punctuation
+' '           Text.Whitespace
+'0x1FL'       Literal.Number.Hex
+','           Punctuation
+' '           Text.Whitespace
+'0x1p3'       Literal.Number.Hex
+','           Punctuation
+' '           Text.Whitespace
+'0x1p-3'      Literal.Number.Hex
+','           Punctuation
+' '           Text.Whitespace
+'0x1.8p3'     Literal.Number.Hex
+','           Punctuation
+' '           Text.Whitespace
+'0x.8p1'      Literal.Number.Hex
+')'           Punctuation
+'\n'          Text.Whitespace

@@ -1,0 +1,65 @@
+---input---
+public required string Name { get; init; }
+bool required = true;
+if (required is true) {}
+foreach (var required in list) {}
+
+---tokens---
+'public'      Keyword
+' '           Text.Whitespace
+'required'    Keyword
+' '           Text.Whitespace
+'string'      Keyword.Type
+' '           Text.Whitespace
+'Name'        Name
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'get'         Keyword
+';'           Punctuation
+' '           Text.Whitespace
+'init'        Keyword
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'bool'        Keyword.Type
+' '           Text.Whitespace
+'required'    Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'true'        Keyword
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'if'          Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'required'    Name
+' '           Text.Whitespace
+'is'          Keyword
+' '           Text.Whitespace
+'true'        Keyword
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'foreach'     Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'var'         Keyword.Type
+' '           Text.Whitespace
+'required'    Name
+' '           Text.Whitespace
+'in'          Keyword
+' '           Text.Whitespace
+'list'        Name
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace

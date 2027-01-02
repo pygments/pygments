@@ -258,9 +258,9 @@
 ' '           Text
 '='           Text
 ' '           Text
-'MONTH'       Name.Function
+'MONTH'       Name.Builtin
 '('           Text
-'DATE'        Name.Function
+'DATE'        Name.Builtin
 '('           Text
 ')'           Text
 ')'           Text
@@ -349,7 +349,7 @@
 'H'           Text
 ' '           Text
 'o'           Text
-'Control'     Name.Class
+'Control'     Name.Builtin
 ' '           Text
 'I'           Text
 'N'           Text
@@ -360,7 +360,7 @@
 'MESSAGEBOX'  Name.Variable
 '('           Text
 'o'           Text
-'Control'     Name.Class
+'Control'     Name.Builtin
 '.Name'       Name.Attribute
 ')'           Text
 '\n'          Text
@@ -459,14 +459,14 @@
 ' '           Text
 '='           Text
 ' '           Text
-'CREATEOBJECT' Name.Function
+'CREATEOBJECT' Name.Builtin
 '('           Text
 '"HiForm"'    Literal.String
 ')'           Text
 '\n'          Text
 
 'loForm'      Name.Variable
-'.Show'       Name.Function
+'.Show'       Name.Builtin
 '('           Text
 '1'           Text
 ')'           Text
@@ -482,12 +482,12 @@
 ' '           Text
 'H'           Text
 'i'           Text
-'Form'        Name.Class
+'Form'        Name.Builtin
 ' '           Text
 'A'           Text
 'S'           Text
 ' '           Text
-'Form'        Name.Class
+'Form'        Name.Builtin
 '\n  '        Text
 'AutoCenter'  Name.Variable
 ' '           Text
@@ -519,7 +519,7 @@
 'a'           Text
 's'           Text
 ' '           Text
-'Label'       Name.Class
+'Label'       Name.Builtin
 ' '           Text
 'W'           Text
 'I'           Text
@@ -543,7 +543,7 @@
 ' '           Text
 '='           Text
 ' '           Text
-'CREATEOBJECT' Name.Function
+'CREATEOBJECT' Name.Builtin
 '('           Text
 '"MyClass"'   Literal.String
 ')'           Text
@@ -656,7 +656,7 @@
 'A'           Text
 'S'           Text
 ' '           Text
-'Custom'      Name.Class
+'Custom'      Name.Builtin
 '\n  '        Text
 'cProp1'      Name.Variable
 ' '           Text
@@ -737,7 +737,7 @@
 '   '         Text
 'RETURN'      Keyword.Reserved
 ' '           Text
-'DATE'        Name.Function
+'DATE'        Name.Builtin
 '('           Text
 ')'           Text
 '\n  '        Text
@@ -754,7 +754,7 @@
 '_'           Text
 'A'           Text
 's'           Text
-'sign'        Name.Function
+'sign'        Name.Builtin
 '('           Text
 'v'           Text
 'N'           Text
@@ -770,7 +770,7 @@
 '    '        Text
 'IF'          Keyword.Reserved
 ' '           Text
-'VARTYPE'     Name.Function
+'VARTYPE'     Name.Builtin
 '('           Text
 'v'           Text
 'N'           Text
@@ -1032,7 +1032,7 @@
 'H'           Text
 ' '           Text
 '('           Text
-'RAND'        Name.Function
+'RAND'        Name.Builtin
 '('           Text
 ')'           Text
 ' '           Text
@@ -1075,7 +1075,7 @@
 'S'           Text
 ' '           Text
 '('           Text
-'RAND'        Name.Function
+'RAND'        Name.Builtin
 '('           Text
 ')'           Text
 ' '           Text
@@ -1434,7 +1434,7 @@
 ' '           Text
 '='           Text
 ' '           Text
-'SQLCONNECT'  Name.Function
+'SQLCONNECT'  Name.Builtin
 ' '           Text
 '('           Text
 '"ODBCDSN"'   Literal.String
@@ -1488,7 +1488,7 @@
 ' '           Text
 '='           Text
 ' '           Text
-'SQLEXEC'     Name.Function
+'SQLEXEC'     Name.Builtin
 ' '           Text
 '('           Text
 'n'           Text
@@ -1560,7 +1560,7 @@
 't'           Text
 'e'           Text
 ' '           Text
-'server'      Name.Class
+'server'      Name.Builtin
 ' '           Text
 'and'         Operator.Word
 ' '           Text
@@ -1594,14 +1594,14 @@
 't'           Text
 'a'           Text
 ' '           Text
-'cursor'      Name.Class
+'cursor'      Name.Builtin
 '\n'          Text
 
 'nResult'     Name.Variable
 ' '           Text
 '='           Text
 ' '           Text
-'SQLEXEC'     Name.Function
+'SQLEXEC'     Name.Builtin
 ' '           Text
 '('           Text
 'n'           Text
@@ -1716,7 +1716,7 @@
 ' '           Text
 '='           Text
 ' '           Text
-'SQLEXEC'     Name.Function
+'SQLEXEC'     Name.Builtin
 ' '           Text
 '('           Text
 'n'           Text

@@ -1,0 +1,44 @@
+---input---
+if \likely
+class Next
+
+fun \nodoc
+class AfterMethod
+if \(
+actor AfterOpening
+
+---tokens---
+'if'          Keyword
+' '           Text
+'\\'          Punctuation
+'likely'      Name.Decorator
+'\n'          Text
+
+'class'       Keyword
+' '           Text
+'Next'        Name.Class
+'\n'          Text
+
+'\n'          Text
+
+'fun'         Keyword
+' '           Text
+'\\'          Punctuation
+'nodoc'       Name.Decorator
+'\n'          Text
+
+'class'       Keyword
+' '           Text
+'AfterMethod' Name.Class
+'\n'          Text
+
+'if'          Keyword
+' '           Text
+'\\'          Punctuation
+'('           Punctuation
+'\n'          Text
+
+'actor'       Keyword
+' '           Text
+'AfterOpening' Name.Class
+'\n'          Text

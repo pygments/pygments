@@ -1,0 +1,101 @@
+---input---
+char a = 'a';
+char nl = '\n';
+char q = '\'';
+char x1 = '\x4';
+char x2 = '\x41';
+char x4 = '\x0041';
+char u = '\u0041';
+char U = '\U00000041';
+char e = 'é';
+
+---tokens---
+'char'        Keyword.Type
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'a'"         Literal.String.Char
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'char'        Keyword.Type
+' '           Text.Whitespace
+'nl'          Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'\\n'"       Literal.String.Char
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'char'        Keyword.Type
+' '           Text.Whitespace
+'q'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'\\''"       Literal.String.Char
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'char'        Keyword.Type
+' '           Text.Whitespace
+'x1'          Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'\\x4'"      Literal.String.Char
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'char'        Keyword.Type
+' '           Text.Whitespace
+'x2'          Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'\\x41'"     Literal.String.Char
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'char'        Keyword.Type
+' '           Text.Whitespace
+'x4'          Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'\\x0041'"   Literal.String.Char
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'char'        Keyword.Type
+' '           Text.Whitespace
+'u'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'\\u0041'"   Literal.String.Char
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'char'        Keyword.Type
+' '           Text.Whitespace
+'U'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'\\U00000041'" Literal.String.Char
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'char'        Keyword.Type
+' '           Text.Whitespace
+'e'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'é'"         Literal.String.Char
+';'           Punctuation
+'\n'          Text.Whitespace

@@ -15,7 +15,7 @@
 
 ';strategy      Bombs every fourth instruction.' Comment.Single
 '\n        '  Text.Whitespace
-'ORG'         Name.Function
+'ORG'         Name.Builtin
 '     '       Text.Whitespace
 'start'       Name
 '              ' Text.Whitespace
@@ -28,7 +28,7 @@
 
 'step'        Name
 '    '        Text.Whitespace
-'EQU'         Name.Function
+'EQU'         Name.Builtin
 '      '      Text.Whitespace
 '4'           Literal.Number.Integer
 '                 ' Text.Whitespace
@@ -39,7 +39,7 @@
 
 'target'      Name
 '  '          Text.Whitespace
-'DAT'         Name.Function
+'DAT'         Name.Builtin
 '.'           Punctuation
 'F'           Name.Decorator
 '   '         Text.Whitespace
@@ -55,7 +55,7 @@
 
 'start'       Name
 '   '         Text.Whitespace
-'ADD'         Name.Function
+'ADD'         Name.Builtin
 '.'           Punctuation
 'AB'          Name.Decorator
 '  '          Text.Whitespace
@@ -67,7 +67,7 @@
 '    '        Text.Whitespace
 '; Increments pointer by step.' Comment.Single
 '\n        '  Text.Whitespace
-'MOV'         Name.Function
+'MOV'         Name.Builtin
 '.'           Punctuation
 'AB'          Name.Decorator
 '  '          Text.Whitespace
@@ -80,7 +80,7 @@
 '    '        Text.Whitespace
 '; Bombs target instruction.' Comment.Single
 '\n        '  Text.Whitespace
-'JMP'         Name.Function
+'JMP'         Name.Builtin
 '.'           Punctuation
 'A'           Name.Decorator
 '    '        Text.Whitespace
@@ -90,5 +90,5 @@
 '\n                                   ' Text.Whitespace
 '; the instruction labelled "start".' Comment.Single
 '\n        '  Text.Whitespace
-'END'         Name.Function
+'END'         Name.Builtin
 '\n'          Text.Whitespace

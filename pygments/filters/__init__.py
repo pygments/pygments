@@ -15,7 +15,7 @@ from pygments.token import String, Comment, Keyword, Name, Error, Whitespace, \
     string_to_tokentype
 from pygments.filter import Filter
 from pygments.util import get_list_opt, get_int_opt, get_bool_opt, \
-    get_choice_opt, ClassNotFound, OptionError
+    get_choice_opt, ClassNotFound, OptionError, load_class_from_file
 from pygments.plugin import find_plugin_filters
 
 
@@ -42,6 +42,24 @@ def get_filter_by_name(filtername, **options):
         raise ClassNotFound(f'filter {filtername!r} not found')
 
 
+def load_filter_from_file(filename, filtername="CustomFilter", **options):
+    """Load a filter from a file.
+
+    This method expects a file located relative to the current working
+    directory, which contains a class named CustomFilter. By default,
+    it expects the Filter to be named CustomFilter; you can specify your
+    own class name as the second argument to this function.
+
+    Users should be very careful with the input, because this method
+    is equivalent to running eval on the input file.
+
+    Raises ClassNotFound if there are any problems importing the Filter.
+
+    .. versionadded:: 2.22
+    """
+    return load_class_from_file(filename, filtername, 'filter', options)
+
+
 def get_all_filters():
     """Return a generator of all filter names."""
     yield from FILTERS
@@ -62,6 +80,40 @@ def _replace_special(ttype, value, regex, specialttype,
         yield ttype, value[last:]
 
 
+_trailing_re = re.compile(r'[ \t]+(?=\n|\Z)')
+
+
+def _split_trailing(stream):
+    """Split the spaces and tabs at the end of each line off the stream.
+
+    Yields ``(ttype, value, trailing)``, where *trailing* is true for them.
+    """
+    pending = []
+    for ttype, value in stream:
+        if pending:
+            rest = value.lstrip(' \t')
+            if not rest:
+                pending.append((ttype, value))
+                continue
+            for pending_ttype, pending_value in pending:
+                yield pending_ttype, pending_value, rest[0] == '\n'
+            pending = []
+        last = 0
+        for match in _trailing_re.finditer(value):
+            start, end = match.start(), match.end()
+            if start != last:
+                yield ttype, value[last:start], False
+            if end == len(value):
+                pending.append((ttype, value[start:]))
+            else:
+                yield ttype, value[start:end], True
+            last = end
+        if last != len(value):
+            yield ttype, value[last:], False
+    for ttype, value in pending:
+        yield ttype, value, True
+
+
 class CodeTagFilter(Filter):
     """Highlight special code tags in comments and docstrings.
 
@@ -71,17 +123,32 @@ class CodeTagFilter(Filter):
        A list of strings that are flagged as code tags.  The default is to
        highlight ``XXX``, ``TODO``, ``FIXME``, ``BUG`` and ``NOTE``.
 
+    Tags match literally and cannot start immediately after a word character.
+    At the same position the longest matching tag wins. A tag ending in a
+    word character needs a word boundary, so ``@todo`` does not match
+    ``@todos``, but ``TODO:`` matches ``TODO:fix``.
+
     .. versionchanged:: 2.13
        Now recognizes ``FIXME`` by default.
+
+    .. versionchanged:: 2.22
+       Tags with punctuation, such as ``TODO:`` and ``@todo``, are matched,
+       and the longest tag wins.
     """
 
     def __init__(self, **options):
         Filter.__init__(self, **options)
         tags = get_list_opt(options, 'codetags',
                             ['XXX', 'TODO', 'FIXME', 'BUG', 'NOTE'])
-        self.tag_re = re.compile(r'\b({})\b'.format('|'.join([
-            re.escape(tag) for tag in tags if tag
-        ])))
+        patterns = []
+        for tag in sorted(filter(None, tags), key=len, reverse=True):
+            pattern = re.escape(tag)
+            if re.match(r'\w', tag[-1]):
+                pattern += r'\b'
+            patterns.append(pattern)
+        self.tag_re = re.compile(
+            r'(?<!\w)(?:' + '|'.join(patterns) + ')' if patterns else r'(?!)'
+        )
 
     def filter(self, lexer, stream):
         regex = self.tag_re
@@ -815,6 +882,12 @@ class VisibleWhitespaceFilter(Filter):
       If true, give whitespace the special `Whitespace` token type.  This allows
       styling the visible whitespace differently (e.g. greyed out), but it can
       disrupt background colors.  The default is ``True``.
+    `trailing` : bool
+      If true, only spaces and tabs at the end of a line are replaced (and,
+      with `wstokentype`, given the `Whitespace` token type).  The default is
+      ``False``.
+
+      .. versionadded:: 2.22
 
     .. versionadded:: 0.8
     """
@@ -835,13 +908,19 @@ class VisibleWhitespaceFilter(Filter):
         if self.newlines:
             self.newlines += '\n'
         self.wstt = get_bool_opt(options, 'wstokentype', True)
+        self.trailing = get_bool_opt(options, 'trailing', False)
 
     def filter(self, lexer, stream):
+        if self.trailing:
+            stream = _split_trailing(stream)
+        else:
+            stream = ((ttype, value, True) for ttype, value in stream)
         if self.wstt:
             spaces = self.spaces or ' '
             tabs = self.tabs or '\t'
             newlines = self.newlines or '\n'
             regex = re.compile(r'\s')
+            newline_regex = re.compile(r'\n')
 
             def replacefunc(wschar):
                 if wschar == ' ':
@@ -852,16 +931,17 @@ class VisibleWhitespaceFilter(Filter):
                     return newlines
                 return wschar
 
-            for ttype, value in stream:
-                yield from _replace_special(ttype, value, regex, Whitespace,
-                                            replacefunc)
+            for ttype, value, visible in stream:
+                yield from _replace_special(ttype, value,
+                                            regex if visible else newline_regex,
+                                            Whitespace, replacefunc)
         else:
             spaces, tabs, newlines = self.spaces, self.tabs, self.newlines
             # simpler processing
-            for ttype, value in stream:
-                if spaces:
+            for ttype, value, visible in stream:
+                if spaces and visible:
                     value = value.replace(' ', spaces)
-                if tabs:
+                if tabs and visible:
                     value = value.replace('\t', tabs)
                 if newlines:
                     value = value.replace('\n', newlines)
@@ -885,6 +965,8 @@ class GobbleFilter(Filter):
     def __init__(self, **options):
         Filter.__init__(self, **options)
         self.n = get_int_opt(options, 'n', 0)
+        if self.n < 0:
+            raise OptionError(f'Value for option n must be non-negative, got {self.n}')
 
     def gobble(self, value, left):
         if left < len(value):

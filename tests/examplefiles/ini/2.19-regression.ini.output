@@ -53,23 +53,9 @@
 '10e...21c'   Literal.String
 '\n'          Text.Whitespace
 
-'files = {"algorithm"' Name.Attribute
-':'           Operator
+'files'       Name.Attribute
 ' '           Text.Whitespace
-'"'           Literal.String
-'XXH64'       Literal.String
-'"'           Literal.String
-', "digests": {"HashHeader"' Name.Attribute
-':'           Operator
+'='           Operator
 ' '           Text.Whitespace
-'"'           Literal.String
-'eab...39e3'  Literal.String
-'"'           Literal.String
-', "final"'   Name.Attribute
-':'           Operator
-' '           Text.Whitespace
-'"'           Literal.String
-'e2a...b24'   Literal.String
-'"'           Literal.String
-'}}'          Name.Attribute
+'{"algorithm": "XXH64", "digests": {"HashHeader": "eab...39e3", "final": "e2a...b24"}}' Literal.String
 '\n'          Text.Whitespace

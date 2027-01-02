@@ -50,7 +50,7 @@
 'hiding'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'read'        Name.Function
+'read'        Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -3940,7 +3940,7 @@
 'filter'      Name
 ' '           Text.Whitespace
 '('           Punctuation
-'\\'          Name.Function
+'\\'          Operator
 'c'           Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -3977,7 +3977,7 @@
 'map'         Name
 ' '           Text.Whitespace
 '('           Punctuation
-'\\'          Name.Function
+'\\'          Operator
 'c'           Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -4161,7 +4161,7 @@
 'map'         Name
 ' '           Text.Whitespace
 '('           Punctuation
-'\\'          Name.Function
+'\\'          Operator
 '('           Punctuation
 'V'           Keyword.Type
 ' '           Text.Whitespace
@@ -4285,7 +4285,7 @@
 'map'         Name
 ' '           Text.Whitespace
 '('           Punctuation
-'\\'          Name.Function
+'\\'          Operator
 '('           Punctuation
 'V'           Keyword.Type
 ' '           Text.Whitespace

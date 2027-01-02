@@ -1,0 +1,42 @@
+---input---
+<<~OUTER
+  #{indent(<<~INNER)} a
+    b #{c}
+  INNER
+  d
+OUTER
+e
+
+---tokens---
+'<<~'         Operator
+''            Literal.String.Heredoc
+'OUTER'       Literal.String.Delimiter
+''            Literal.String.Heredoc
+'\n'          Text.Whitespace
+
+'  '          Literal.String.Heredoc
+'#{'          Literal.String.Interpol
+'indent'      Name
+'('           Punctuation
+'<<~'         Operator
+''            Literal.String.Heredoc
+'INNER'       Literal.String.Delimiter
+''            Literal.String.Heredoc
+')'           Punctuation
+'}'           Literal.String.Interpol
+' a\n'        Literal.String.Heredoc
+
+'    b '      Literal.String.Heredoc
+'#{'          Literal.String.Interpol
+'c'           Name
+'}'           Literal.String.Interpol
+'\n'          Literal.String.Heredoc
+
+'  INNER\n'   Literal.String.Delimiter
+
+'  d\n'       Literal.String.Heredoc
+
+'OUTER\n'     Literal.String.Delimiter
+
+'e'           Name
+'\n'          Text.Whitespace

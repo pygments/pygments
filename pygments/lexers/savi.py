@@ -64,6 +64,9 @@ class SaviLexer(RegexLexer):
         (r'(\.)(\s*)(_?[A-Z]\w*)', bygroups(Punctuation, Whitespace, Name.Class)),
 
         # Declare
+        (r'^([ \t]*)(:fun)([ \t]+)([a-z_]\w*)',
+          bygroups(Whitespace, Name.Tag, Whitespace, Name.Function),
+          "decl"),
         (r'^([ \t]*)(:\w+)',
           bygroups(Whitespace, Name.Tag),
           "decl"),
@@ -81,13 +84,13 @@ class SaviLexer(RegexLexer):
         (r'\b0b([01_]+)\b', Number.Bin),
 
         # Function Call (with braces)
-        (r'\w+(?=\()', Name.Function),
+        (r'\w+(?=\()', Name.Function.Call),
 
         # Function Call (with receiver)
-        (r'(\.)(\s*)(\w+)', bygroups(Punctuation, Whitespace, Name.Function)),
+        (r'(\.)(\s*)(\w+)', bygroups(Punctuation, Whitespace, Name.Function.Call)),
 
         # Function Call (with self receiver)
-        (r'(@)(\w+)', bygroups(Punctuation, Name.Function)),
+        (r'(@)(\w+)', bygroups(Punctuation, Name.Function.Call)),
 
         # Parenthesis
         (r'\(', Punctuation, "root"),

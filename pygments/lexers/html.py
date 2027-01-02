@@ -147,7 +147,7 @@ class DtdLexer(RegexLexer):
 
         'common': [
             (r'\s+', Text),
-            (r'[%&][^;]*;', Name.Entity),
+            (r'[%&][^%&;\s]*;', Name.Entity),
             ('<!--', Comment, 'comment'),
             (r'[(|)*,?+]', Operator),
             (r'"[^"]*"', String.Double),
@@ -311,8 +311,8 @@ class HamlLexer(ExtendedRegexLexer):
         ],
 
         'css': [
-            (r'\.[\w:-]+', Name.Class, 'tag'),
-            (r'#[\w:-]+', Name.Function, 'tag'),
+            (r'\.[\w:-]+', Name.Class.Ref, 'tag'),
+            (r'#[\w:-]+', Name.Attribute, 'tag'),
         ],
 
         'eval-or-plain': [
@@ -354,7 +354,8 @@ class HamlLexer(ExtendedRegexLexer):
 
         'plain': [
             (r'([^#\n]|#[^{\n]|(\\\\)*\\#\{)+', Text),
-            (r'(#\{)(' + _dot + r'*?)(\})',
+            # an interpolation without its end runs to the end of the line
+            (r'(#\{)((?:(?!\})' + _dot + r')*)(\})?',
              bygroups(String.Interpol, using(RubyLexer), String.Interpol)),
             (r'\n', Text, 'root'),
         ],
@@ -371,8 +372,8 @@ class HamlLexer(ExtendedRegexLexer):
             (r'\w+', Name.Variable, '#pop'),
             (r'@\w+', Name.Variable.Instance, '#pop'),
             (r'\$\w+', Name.Variable.Global, '#pop'),
-            (r"'(\\\\|\\[^\\]|[^'\\\n])*'", String, '#pop'),
-            (r'"(\\\\|\\[^\\]|[^"\\\n])*"', String, '#pop'),
+            (r"(?<!\\)'(\\\\|\\[^\\]|[^'\\\n])*'", String, '#pop'),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\\n])*"', String, '#pop'),
         ],
 
         'html-comment-block': [
@@ -387,7 +388,8 @@ class HamlLexer(ExtendedRegexLexer):
 
         'filter-block': [
             (r'([^#\n]|#[^{\n]|(\\\\)*\\#\{)+', Name.Decorator),
-            (r'(#\{)(' + _dot + r'*?)(\})',
+            # an interpolation without its end runs to the end of the line
+            (r'(#\{)((?:(?!\})' + _dot + r')*)(\})?',
              bygroups(String.Interpol, using(RubyLexer), String.Interpol)),
             (r'\n', Text, 'root'),
         ],
@@ -420,8 +422,8 @@ class ScamlLexer(ExtendedRegexLexer):
         ],
 
         'css': [
-            (r'\.[\w:-]+', Name.Class, 'tag'),
-            (r'#[\w:-]+', Name.Function, 'tag'),
+            (r'\.[\w:-]+', Name.Class.Ref, 'tag'),
+            (r'#[\w:-]+', Name.Attribute, 'tag'),
         ],
 
         'eval-or-plain': [
@@ -466,7 +468,8 @@ class ScamlLexer(ExtendedRegexLexer):
 
         'plain': [
             (r'([^#\n]|#[^{\n]|(\\\\)*\\#\{)+', Text),
-            (r'(#\{)(' + _dot + r'*?)(\})',
+            # an interpolation without its end runs to the end of the line
+            (r'(#\{)((?:(?!\})' + _dot + r')*)(\})?',
              bygroups(String.Interpol, using(ScalaLexer), String.Interpol)),
             (r'\n', Text, 'root'),
         ],
@@ -483,8 +486,8 @@ class ScamlLexer(ExtendedRegexLexer):
             (r'\w+', Name.Variable, '#pop'),
             (r'@\w+', Name.Variable.Instance, '#pop'),
             (r'\$\w+', Name.Variable.Global, '#pop'),
-            (r"'(\\\\|\\[^\\]|[^'\\\n])*'", String, '#pop'),
-            (r'"(\\\\|\\[^\\]|[^"\\\n])*"', String, '#pop'),
+            (r"(?<!\\)'(\\\\|\\[^\\]|[^'\\\n])*'", String, '#pop'),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\\n])*"', String, '#pop'),
         ],
 
         'html-comment-block': [
@@ -499,7 +502,8 @@ class ScamlLexer(ExtendedRegexLexer):
 
         'filter-block': [
             (r'([^#\n]|#[^{\n]|(\\\\)*\\#\{)+', Name.Decorator),
-            (r'(#\{)(' + _dot + r'*?)(\})',
+            # an interpolation without its end runs to the end of the line
+            (r'(#\{)((?:(?!\})' + _dot + r')*)(\})?',
              bygroups(String.Interpol, using(ScalaLexer), String.Interpol)),
             (r'\n', Text, 'root'),
         ],
@@ -530,8 +534,8 @@ class PugLexer(ExtendedRegexLexer):
         ],
 
         'css': [
-            (r'\.[\w:-]+', Name.Class, 'tag'),
-            (r'#[\w:-]+', Name.Function, 'tag'),
+            (r'\.[\w:-]+', Name.Class.Ref, 'tag'),
+            (r'#[\w:-]+', Name.Attribute, 'tag'),
         ],
 
         'eval-or-plain': [
@@ -575,7 +579,8 @@ class PugLexer(ExtendedRegexLexer):
 
         'plain': [
             (r'([^#\n]|#[^{\n]|(\\\\)*\\#\{)+', Text),
-            (r'(#\{)(' + _dot + r'*?)(\})',
+            # an interpolation without its end runs to the end of the line
+            (r'(#\{)((?:(?!\})' + _dot + r')*)(\})?',
              bygroups(String.Interpol, using(ScalaLexer), String.Interpol)),
             (r'\n', Text, 'root'),
         ],
@@ -592,8 +597,8 @@ class PugLexer(ExtendedRegexLexer):
             (r'\w+', Name.Variable, '#pop'),
             (r'@\w+', Name.Variable.Instance, '#pop'),
             (r'\$\w+', Name.Variable.Global, '#pop'),
-            (r"'(\\\\|\\[^\\]|[^'\\\n])*'", String, '#pop'),
-            (r'"(\\\\|\\[^\\]|[^"\\\n])*"', String, '#pop'),
+            (r"(?<!\\)'(\\\\|\\[^\\]|[^'\\\n])*'", String, '#pop'),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\\n])*"', String, '#pop'),
         ],
 
         'html-comment-block': [
@@ -608,7 +613,8 @@ class PugLexer(ExtendedRegexLexer):
 
         'filter-block': [
             (r'([^#\n]|#[^{\n]|(\\\\)*\\#\{)+', Name.Decorator),
-            (r'(#\{)(' + _dot + r'*?)(\})',
+            # an interpolation without its end runs to the end of the line
+            (r'(#\{)((?:(?!\})' + _dot + r')*)(\})?',
              bygroups(String.Interpol, using(ScalaLexer), String.Interpol)),
             (r'\n', Text, 'root'),
         ],

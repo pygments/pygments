@@ -63,7 +63,7 @@
 
 'end'         Keyword
 ' '           Text.Whitespace
-'top_testbench' Name.Class
+'top_testbench' Name.Label
 ';'           Punctuation
 ' '           Text.Whitespace
 '-- test'     Comment.Single
@@ -75,7 +75,7 @@
 ' '           Text.Whitespace
 'of'          Keyword
 ' '           Text.Whitespace
-'top_testbench' Name.Class
+'top_testbench' Name.Class.Ref
 ' '           Text.Whitespace
 'is'          Keyword
 '  \n\n    '  Text.Whitespace
@@ -715,7 +715,7 @@
 
 'end'         Keyword
 ' '           Text.Whitespace
-'top_testbench_arch' Name.Class
+'top_testbench_arch' Name.Label
 ';'           Punctuation
 '\n\n\n'      Text.Whitespace
 
@@ -725,7 +725,7 @@
 ' '           Text.Whitespace
 'of'          Keyword
 ' '           Text.Whitespace
-'top_testbench' Name.Class
+'top_testbench' Name.Class.Ref
 ' '           Text.Whitespace
 'is'          Keyword
 '\n\t'        Text.Whitespace
@@ -745,7 +745,7 @@
 ' '           Text.Whitespace
 'entity'      Keyword
 ' '           Text.Whitespace
-'work'        Name.Namespace
+'work'        Name.Namespace.Ref
 '.'           Punctuation
 'top'         Name
 '('           Punctuation
@@ -766,7 +766,7 @@
 
 'end'         Keyword
 ' '           Text.Whitespace
-'testbench_for_top' Name.Class
+'testbench_for_top' Name.Label
 ';'           Punctuation
 '\n\n\n'      Text.Whitespace
 
@@ -803,9 +803,7 @@
 ':'           Operator
 '='           Operator
 ' '           Text.Whitespace
-'3'           Literal.Number.Integer
-'.'           Punctuation
-'14159'       Literal.Number.Integer
+'3.14159'     Literal.Number.Float
 ';'           Punctuation
 '\n    '      Text.Whitespace
 'constant'    Keyword
@@ -823,9 +821,35 @@
 ' '           Text.Whitespace
 '/'           Operator
 ' '           Text.Whitespace
-'2'           Literal.Number.Integer
-'.'           Punctuation
-'0'           Literal.Number.Integer
+'2.0'         Literal.Number.Float
+';'           Punctuation
+'\n    '      Text.Whitespace
+'constant'    Keyword
+' '           Text.Whitespace
+'clock_hz'    Name
+' '           Text.Whitespace
+':'           Operator
+' '           Text.Whitespace
+'integer'     Keyword.Type
+' '           Text.Whitespace
+':'           Operator
+'='           Operator
+' '           Text.Whitespace
+'10_000e+3'   Literal.Number.Integer
+';'           Punctuation
+'\n    '      Text.Whitespace
+'constant'    Keyword
+' '           Text.Whitespace
+'tolerance'   Name
+' '           Text.Whitespace
+':'           Operator
+' '           Text.Whitespace
+'real'        Name
+' '           Text.Whitespace
+':'           Operator
+'='           Operator
+' '           Text.Whitespace
+'1.0_5E-6'    Literal.Number.Float
 ';'           Punctuation
 '\n    '      Text.Whitespace
 'constant'    Keyword
@@ -905,7 +929,7 @@
 
 'end'         Keyword
 ' '           Text.Whitespace
-'compare'     Name.Class
+'compare'     Name.Label
 ';'           Punctuation
 '\n\n\n'      Text.Whitespace
 
@@ -1026,7 +1050,7 @@
 
 'end'         Keyword
 ' '           Text.Whitespace
-'print'       Name.Class
+'print'       Name.Label
 ';'           Punctuation
 '\n\n\n'      Text.Whitespace
 
@@ -1146,7 +1170,7 @@
 
 'end'         Keyword
 ' '           Text.Whitespace
-'add32csa'    Name.Class
+'add32csa'    Name.Label
 ';'           Punctuation
 '\n\n\n'      Text.Whitespace
 
@@ -1156,7 +1180,7 @@
 ' '           Text.Whitespace
 'of'          Keyword
 ' '           Text.Whitespace
-'add32csa'    Name.Class
+'add32csa'    Name.Class.Ref
 ' '           Text.Whitespace
 'IS'          Keyword
 '\n  '        Text.Whitespace
@@ -1260,7 +1284,7 @@
 ' '           Text.Whitespace
 'comPonent'   Keyword
 ' '           Text.Whitespace
-'fadd'        Name.Class
+'fadd'        Name.Label
 ';'           Punctuation
 '\n  \n'      Text.Whitespace
 
@@ -1292,7 +1316,7 @@
 'ns'          Name
 ';'           Punctuation
 '\n  '        Text.Whitespace
-'stage'       Name.Class
+'stage'       Name.Label
 ':'           Operator
 ' '           Text.Whitespace
 'for'         Keyword
@@ -1354,7 +1378,7 @@
 ' '           Text.Whitespace
 'generate'    Keyword
 ' '           Text.Whitespace
-'stage'       Name.Class
+'stage'       Name.Label
 ';'           Punctuation
 '  \n'        Text.Whitespace
 
@@ -1362,7 +1386,7 @@
 ' '           Text.Whitespace
 'architecture' Keyword
 ' '           Text.Whitespace
-'circuits'    Name.Class
+'circuits'    Name.Label
 ';'           Punctuation
 ' '           Text.Whitespace
 '-- of add32csa' Comment.Single

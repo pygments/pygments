@@ -118,6 +118,7 @@ class GraphQLLexer(RegexLexer):
             include("ignored_tokens"),
             (r"[a-zA-Z_]\w*", Name.Function),
             (r"\(", Punctuation, "variable_definition"),
+            (r"@[a-zA-Z_]\w*", Name.Decorator, "directive"),
             (r"\{", Punctuation, ("#pop", "selection_set")),
         ],
         "variable_definition": [
@@ -126,13 +127,14 @@ class GraphQLLexer(RegexLexer):
             (r"[\]!]", Punctuation),
             (r":", Punctuation, "type"),
             (r"=", Punctuation, "value"),
+            (r"@[a-zA-Z_]\w*", Name.Decorator, "directive"),
             (r"\)", Punctuation, "#pop"),
         ],
         "type": [
             include("ignored_tokens"),
             (r"\[", Punctuation),
             (words(BUILTIN_TYPES, suffix=r"\b"), Name.Builtin, "#pop"),
-            (r"[a-zA-Z_]\w*", Name.Class, "#pop"),
+            (r"[a-zA-Z_]\w*", Name.Class.Ref, "#pop"),
         ],
         "selection_set": [
             include("ignored_tokens"),
@@ -152,6 +154,8 @@ class GraphQLLexer(RegexLexer):
         "directive": [
             include("ignored_tokens"),
             (r"\(", Punctuation, ("#pop", "arguments")),
+            # A directive without arguments ends where its name ends.
+            default("#pop"),
         ],
         "arguments": [
             include("ignored_tokens"),
@@ -172,10 +176,13 @@ class GraphQLLexer(RegexLexer):
             include("ignored_tokens"),
             (r"@[a-zA-Z_]\w*", Name.Decorator, "directive"),
             (r"[a-zA-Z_]\w*", Name, "#pop"),  # Fragment name
+            # An inline fragment without a type condition, as in `... {`
+            # or `... @include(if: $foo) {`.
+            (r"\{", Punctuation, ("#pop", "selection_set")),
         ],
         "inline_fragment": [
             include("ignored_tokens"),
-            (r"[a-zA-Z_]\w*", Name.Class),  # Type condition
+            (r"[a-zA-Z_]\w*", Name.Class.Ref),  # Type condition
             (r"@[a-zA-Z_]\w*", Name.Decorator, "directive"),
             (r"\{", Punctuation, ("#pop", "selection_set")),
         ],
@@ -195,6 +202,11 @@ class GraphQLLexer(RegexLexer):
         "type_name": [
             include("ignored_tokens"),
             (r"[a-zA-Z_]\w*", Name.Class, "#pop"),
+            default("#pop"),
+        ],
+        "type_reference": [
+            include("ignored_tokens"),
+            (r"[a-zA-Z_]\w*", Name.Class.Ref, "#pop"),
             default("#pop"),
         ],
         "schema_definition": [
@@ -224,7 +236,7 @@ class GraphQLLexer(RegexLexer):
         ],
         "implemented_interface": [
             (r"&", Punctuation),  # Optional before the first interface
-            include("type_name"),
+            include("type_reference"),
         ],
         "fields_definition": [
             include("ignored_tokens"),
@@ -255,7 +267,7 @@ class GraphQLLexer(RegexLexer):
         ],
         "union_member": [
             (r"\|", Punctuation),  # Optional before the first member
-            include("type_name"),
+            include("type_reference"),
         ],
         "enum_definition": [
             include("ignored_tokens"),

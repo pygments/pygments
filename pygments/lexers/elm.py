@@ -9,7 +9,7 @@
 """
 
 from pygments.lexer import RegexLexer, words, include, bygroups
-from pygments.token import Comment, Keyword, Name, Number, Punctuation, \
+from pygments.token import Comment, Keyword, Name, Number, Operator, Punctuation, \
     String, Whitespace
 
 __all__ = ['ElmLexer']
@@ -52,7 +52,11 @@ class ElmLexer(RegexLexer):
             # Whitespace
             (r'\s+', Whitespace),
 
+            # Characters
+            (r"'(?:[^'\\\n]|\\(?:u\{[0-9a-fA-F]+\}|[nrt\"'\\]))'", String.Char),
+
             # Strings
+            (r'"""', String, 'triplequote'),
             (r'"', String, 'doublequote'),
 
             # Modules
@@ -76,10 +80,10 @@ class ElmLexer(RegexLexer):
             (specialName, Keyword.Reserved),
 
             # Prefix Operators
-            (words((builtinOps), prefix=r'\(', suffix=r'\)'), Name.Function),
+            (words((builtinOps), prefix=r'\(', suffix=r'\)'), Operator),
 
             # Infix Operators
-            (words(builtinOps), Name.Function),
+            (words(builtinOps), Operator),
 
             # Numbers
             include('numbers'),
@@ -100,18 +104,31 @@ class ElmLexer(RegexLexer):
         ],
 
         'doublequote': [
-            (r'\\u[0-9a-fA-F]{4}', String.Escape),
-            (r'\\[nrfvb\\"]', String.Escape),
-            (r'[^"]', String),
+            include('escapes'),
+            (r'[^"\\]+', String),
+            (r'\\', String),
             (r'"', String, '#pop'),
         ],
 
+        'triplequote': [
+            include('escapes'),
+            (r'[^"\\]+', String),
+            (r'"""', String, '#pop'),
+            (r'["\\]', String),
+        ],
+
+        'escapes': [
+            (r'\\u(?:[0-9a-fA-F]{4}|\{[0-9a-fA-F]+\})', String.Escape),
+            (r'\\[nrtfvb\\"\']', String.Escape),
+        ],
+
         'imports': [
-            (r'\w+(\.\w+)*', Name.Class, '#pop'),
+            (r'\w+(\.\w+)*', Name.Namespace, '#pop'),
         ],
 
         'numbers': [
-            (r'_?\d+\.(?=\d+)', Number.Float),
+            (r'0x[0-9a-fA-F]+', Number.Hex),
+            (r'_?\d+(?:\.\d+(?:[eE][+-]?\d+)?|[eE][+-]?\d+)', Number.Float),
             (r'_?\d+', Number.Integer),
         ],
 

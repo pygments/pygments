@@ -121,7 +121,8 @@ class SMLLexer(RegexLexer):
 
         'core': [
             # Punctuation that doesn't overlap symbolic identifiers
-            (r'({})'.format('|'.join(re.escape(z) for z in nonid_reserved)),
+            (r'({})'.format('|'.join(re.escape(z)
+                                     for z in sorted(nonid_reserved))),
              Punctuation),
 
             # Special constants: strings, floats, numbers in decimal and hex
@@ -208,7 +209,7 @@ class SMLLexer(RegexLexer):
         'string': stringy(String.Double),
 
         'breakout': [
-            (r'(?=\b({})\b(?!\'))'.format('|'.join(alphanumid_reserved)), Text, '#pop'),
+            (r'(?=\b({})\b(?!\'))'.format('|'.join(sorted(alphanumid_reserved))), Text, '#pop'),
         ],
 
         # Dealing with what comes after module system keywords
@@ -377,7 +378,7 @@ class OcamlLexer(RegexLexer):
         '!=', '#', '&', '&&', r'\(', r'\)', r'\*', r'\+', ',', '-',
         r'-\.', '->', r'\.', r'\.\.', ':', '::', ':=', ':>', ';', ';;', '<',
         '<-', '=', '>', '>]', r'>\}', r'\?', r'\?\?', r'\[', r'\[<', r'\[>',
-        r'\[\|', ']', '_', '`', r'\{', r'\{<', r'\|', r'\|]', r'\}', '~',
+        r'\[\|', ']', r"_(?![\w'])", '`', r'\{', r'\{<', r'\|', r'\|]', r'\}', '~',
     )
 
     operators = r'[!$%&*+\./:<=>?@^|~-]'
@@ -388,8 +389,9 @@ class OcamlLexer(RegexLexer):
 
     tokens = {
         'escape-sequence': [
-            (r'\\[\\"\'ntbr]', String.Escape),
+            (r'\\[\\"\'ntbr ]', String.Escape),
             (r'\\[0-9]{3}', String.Escape),
+            (r'\\o[0-3][0-7]{2}', String.Escape),
             (r'\\x[0-9a-fA-F]{2}', String.Escape),
         ],
         'root': [
@@ -399,6 +401,9 @@ class OcamlLexer(RegexLexer):
             (r'\b([A-Z][\w\']*)', Name.Class),
             (r'\(\*(?![)])', Comment, 'comment'),
             (r'\b({})\b'.format('|'.join(keywords)), Keyword),
+            # quoted strings, an unterminated one goes to the end
+            (r'(?s)\{(?:%%?[\w.]+(?:\s+|(?=\|)))?([a-z_]*)\|.*?(?:\|\1\}|\Z)',
+             String),
             (r'({})'.format('|'.join(keyopts[::-1])), Operator),
             (rf'({infix_syms}|{prefix_syms})?{operators}', Operator),
             (r'\b({})\b'.format('|'.join(word_operators)), Operator.Word),
@@ -406,13 +411,20 @@ class OcamlLexer(RegexLexer):
 
             (r"[^\W\d][\w']*", Name),
 
-            (r'-?\d[\d_]*(\.[\d_]*)?([eE][+\-]?\d[\d_]*)', Number.Float),
-            (r'0[xX][\da-fA-F][\da-fA-F_]*', Number.Hex),
-            (r'0[oO][0-7][0-7_]*', Number.Oct),
-            (r'0[bB][01][01_]*', Number.Bin),
-            (r'\d[\d_]*', Number.Integer),
+            # The letter at the end is l, L or n for the other integer types, or
+            # one that a preprocessor handles.
+            (r'0[xX][\da-fA-F][\da-fA-F_]*'
+             r'(?:\.[\da-fA-F_]*(?:[pP][+\-]?\d[\d_]*)?|[pP][+\-]?\d[\d_]*)'
+             r'(?:[g-zG-Z]\b)?', Number.Float),
+            (r'\d[\d_]*(?:\.[\d_]*(?:[eE][+\-]?\d[\d_]*)?|[eE][+\-]?\d[\d_]*)'
+             r'(?:[g-zG-Z]\b)?', Number.Float),
+            (r'0[xX][\da-fA-F][\da-fA-F_]*(?:[g-zG-Z]\b)?', Number.Hex),
+            (r'0[oO][0-7][0-7_]*(?:[g-zG-Z]\b)?', Number.Oct),
+            (r'0[bB][01][01_]*(?:[g-zG-Z]\b)?', Number.Bin),
+            (r'\d[\d_]*(?:[g-zG-Z]\b)?', Number.Integer),
 
-            (r"'(?:(\\[\\\"'ntbr ])|(\\[0-9]{3})|(\\x[0-9a-fA-F]{2}))'",
+            (r"'(?:(\\[\\\"'ntbr ])|(\\[0-9]{3})|(\\o[0-3][0-7]{2})|"
+             r"(\\x[0-9a-fA-F]{2}))'",
              String.Char),
             (r"'.'", String.Char),
             (r"'", Keyword),  # a stray quote is another syntax element
@@ -430,6 +442,7 @@ class OcamlLexer(RegexLexer):
         'string': [
             (r'[^\\"]+', String.Double),
             include('escape-sequence'),
+            (r'\\u\{[0-9a-fA-F]{1,6}\}', String.Escape),
             (r'\\\n', String.Double),
             (r'"', String.Double, '#pop'),
         ],
@@ -791,7 +804,8 @@ class ReasonLexer(RegexLexer):
         '!=', '#', '&', '&&', r'\(', r'\)', r'\*', r'\+', ',', '-',
         r'-\.', '=>', r'\.', r'\.\.', r'\.\.\.', ':', '::', ':=', ':>', ';', ';;', '<',
         '<-', '=', '>', '>]', r'>\}', r'\?', r'\?\?', r'\[', r'\[<', r'\[>',
-        r'\[\|', ']', '_', '`', r'\{', r'\{<', r'\|', r'\|\|', r'\|]', r'\}', '~',
+        r'\[\|', ']', r"_(?![\w'])", '`', r'\{', r'\{<', r'\|', r'\|\|', r'\|]',
+        r'\}', '~',
     )
 
     operators = r'[!$%&*+\./:<=>?@^|~-]'
@@ -821,11 +835,17 @@ class ReasonLexer(RegexLexer):
 
             (r"[^\W\d][\w']*", Name),
 
-            (r'-?\d[\d_]*(\.[\d_]*)?([eE][+\-]?\d[\d_]*)', Number.Float),
-            (r'0[xX][\da-fA-F][\da-fA-F_]*', Number.Hex),
-            (r'0[oO][0-7][0-7_]*', Number.Oct),
-            (r'0[bB][01][01_]*', Number.Bin),
-            (r'\d[\d_]*', Number.Integer),
+            # The letter at the end is l, L or n for the other integer types, or
+            # one that a preprocessor handles.
+            (r'0[xX][\da-fA-F][\da-fA-F_]*'
+             r'(?:\.[\da-fA-F_]*(?:[pP][+\-]?\d[\d_]*)?|[pP][+\-]?\d[\d_]*)'
+             r'(?:[g-zG-Z]\b)?', Number.Float),
+            (r'\d[\d_]*(?:\.[\d_]*(?:[eE][+\-]?\d[\d_]*)?|[eE][+\-]?\d[\d_]*)'
+             r'(?:[g-zG-Z]\b)?', Number.Float),
+            (r'0[xX][\da-fA-F][\da-fA-F_]*(?:[g-zG-Z]\b)?', Number.Hex),
+            (r'0[oO][0-7][0-7_]*(?:[g-zG-Z]\b)?', Number.Oct),
+            (r'0[bB][01][01_]*(?:[g-zG-Z]\b)?', Number.Bin),
+            (r'\d[\d_]*(?:[g-zG-Z]\b)?', Number.Integer),
 
             (r"'(?:(\\[\\\"'ntbr ])|(\\[0-9]{3})|(\\x[0-9a-fA-F]{2}))'",
              String.Char),

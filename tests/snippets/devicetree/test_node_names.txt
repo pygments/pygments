@@ -8,13 +8,13 @@
 };
 
 ---tokens---
-'/'           Name.Function
+'/'           Name.Tag
 ' '           Comment.Multiline
 '{'           Punctuation
 '\n'          Text.Whitespace
 
 '\t'          Text.Whitespace
-'cpu'         Name.Function
+'cpu'         Name.Tag
 '@'           Operator
 '0x1f'        Literal.Number.Integer
 ' '           Comment.Multiline
@@ -25,7 +25,7 @@
 '\n'          Text.Whitespace
 
 '\t'          Text.Whitespace
-'deadbeef'    Name.Function
+'deadbeef'    Name.Tag
 '@'           Operator
 'a,b'         Literal.Number.Integer
 ' '           Comment.Multiline
@@ -45,7 +45,7 @@
 '\n'          Text.Whitespace
 
 '\t'          Text.Whitespace
-'feed'        Name.Function
+'feed'        Name.Tag
 ' '           Comment.Multiline
 '{'           Punctuation
 ' '           Text.Whitespace

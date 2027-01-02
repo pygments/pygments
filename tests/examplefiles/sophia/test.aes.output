@@ -34,7 +34,7 @@
 
 'namespace'   Keyword
 ' '           Text.Whitespace
-'NamespaceX'  Name.Function
+'NamespaceX'  Name
 ' '           Text.Whitespace
 '='           Operator.Word
 '\n  '        Text.Whitespace
@@ -47,18 +47,18 @@
 ' '           Text.Whitespace
 '='           Operator.Word
 ' '           Text.Whitespace
-'D'           Name.Function
+'D'           Name
 ' '           Text.Whitespace
 '|'           Operator.Word
 ' '           Text.Whitespace
-'S'           Name.Function
+'S'           Name
 '('           Punctuation
 'int'         Keyword.Type
 ')'           Punctuation
 ' '           Text.Whitespace
 '|'           Operator.Word
 ' '           Text.Whitespace
-'M'           Name.Function
+'M'           Name
 '('           Punctuation
 "'a"          Name.Variable
 ','           Punctuation
@@ -115,7 +115,7 @@
 ' '           Text.Whitespace
 'interface'   Keyword
 ' '           Text.Whitespace
-'AllSyntaxType' Name.Function
+'AllSyntaxType' Name
 ' '           Text.Whitespace
 '='           Operator.Word
 '\n  '        Text.Whitespace
@@ -173,7 +173,7 @@
 ' '           Text.Whitespace
 'contract'    Keyword
 ' '           Text.Whitespace
-'AllSyntax'   Name.Function
+'AllSyntax'   Name
 ' '           Text.Whitespace
 '='           Operator.Word
 '\n  '        Text.Whitespace
@@ -183,11 +183,11 @@
 ' '           Text.Whitespace
 '='           Operator.Word
 ' '           Text.Whitespace
-'Adam'        Name.Function
+'Adam'        Name
 ' '           Text.Whitespace
 '|'           Operator.Word
 ' '           Text.Whitespace
-'Mickiewicz'  Name.Function
+'Mickiewicz'  Name
 '\n  '        Text.Whitespace
 'record'      Keyword
 ' '           Text.Whitespace
@@ -246,7 +246,7 @@
 ' '           Text.Whitespace
 '='           Operator.Word
 ' '           Text.Whitespace
-'NamespaceX'  Name.Class
+'NamespaceX'  Name.Namespace.Ref
 '.'           Punctuation
 'datatypeX'   Name
 '('           Punctuation
@@ -321,7 +321,7 @@
 '0'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text.Whitespace
-'List'        Name.Class
+'List'        Name.Namespace.Ref
 '.'           Punctuation
 'sum'         Name
 '('           Punctuation
@@ -387,16 +387,16 @@
 '\n                                 ' Text.Whitespace
 ','           Punctuation
 ' '           Text.Whitespace
-'Adam'        Name.Function
+'Adam'        Name
 ' '           Text.Whitespace
 '<'           Operator.Word
 '-'           Operator.Word
 ' '           Text.Whitespace
 '['           Punctuation
-'Adam'        Name.Function
+'Adam'        Name
 ','           Punctuation
 ' '           Text.Whitespace
-'Mickiewicz'  Name.Function
+'Mickiewicz'  Name
 ']'           Punctuation
 '\n                                 ' Text.Whitespace
 ','           Punctuation
@@ -476,7 +476,7 @@
 ' '           Text.Whitespace
 '='           Operator.Word
 ' '           Text.Whitespace
-'Bytes'       Name.Class
+'Bytes'       Name.Namespace.Ref
 '.'           Punctuation
 'to_int'      Name
 '('           Punctuation
@@ -509,11 +509,11 @@
 '\n     '     Text.Whitespace
 'if'          Keyword
 '('           Punctuation
-'Bits'        Name.Class
+'Bits'        Name.Namespace.Ref
 '.'           Punctuation
 'test'        Name
 '('           Punctuation
-'Bits'        Name.Class
+'Bits'        Name.Namespace.Ref
 '.'           Punctuation
 'all'         Name
 ','           Punctuation
@@ -579,18 +579,18 @@
 '\n       '   Text.Whitespace
 'let'         Keyword
 ' '           Text.Whitespace
-'Some'        Name.Function
+'Some'        Name
 '('           Punctuation
 'x'           Name
 ')'           Punctuation
 ' '           Text.Whitespace
 '='           Operator.Word
 ' '           Text.Whitespace
-'String'      Name.Class
+'String'      Name.Namespace.Ref
 '.'           Punctuation
 'to_int'      Name
 '('           Punctuation
-'Address'     Name.Class
+'Address'     Name.Namespace.Ref
 '.'           Punctuation
 'to_str'      Name
 '('           Punctuation
@@ -862,11 +862,11 @@
 ' '           Text.Whitespace
 '='           Operator.Word
 ' '           Text.Whitespace
-'All'         Name.Function
+'All'         Name
 ' '           Text.Whitespace
 '|'           Operator.Word
 ' '           Text.Whitespace
-'Nothing'     Name.Function
+'Nothing'     Name
 '\n  '        Text.Whitespace
 'datatype'    Keyword
 ' '           Text.Whitespace
@@ -874,7 +874,7 @@
 ' '           Text.Whitespace
 '='           Operator.Word
 ' '           Text.Whitespace
-'EventX'      Name.Function
+'EventX'      Name
 '('           Punctuation
 'indexed'     Keyword
 ' '           Text.Whitespace
@@ -968,7 +968,7 @@
 ' '           Text.Whitespace
 '='           Operator.Word
 ' '           Text.Whitespace
-'Bits'        Name.Class
+'Bits'        Name.Namespace.Ref
 '.'           Punctuation
 'all'         Name
 '\n    '      Text.Whitespace
@@ -1136,7 +1136,7 @@
 ' '           Text.Whitespace
 '='           Operator.Word
 ' '           Text.Whitespace
-'Some'        Name.Function
+'Some'        Name
 '('           Punctuation
 '1'           Literal.Number.Integer
 ')'           Punctuation
@@ -1151,7 +1151,7 @@
 ' '           Text.Whitespace
 '='           Operator.Word
 ' '           Text.Whitespace
-'EventX'      Name.Function
+'EventX'      Name
 '('           Punctuation
 '42'          Literal.Number.Integer
 ','           Punctuation
@@ -1191,13 +1191,13 @@
 ' '           Text.Whitespace
 ':'           Operator.Word
 ' '           Text.Whitespace
-'Chain'       Name.Class
+'Chain'       Name.Namespace.Ref
 '.'           Punctuation
 'ttl'         Name
 ' '           Text.Whitespace
 '='           Operator.Word
 ' '           Text.Whitespace
-'FixedTTL'    Name.Function
+'FixedTTL'    Name
 '('           Punctuation
 '1234'        Literal.Number.Integer
 ')'           Punctuation
@@ -1208,13 +1208,13 @@
 ' '           Text.Whitespace
 ':'           Operator.Word
 ' '           Text.Whitespace
-'Chain'       Name.Class
+'Chain'       Name.Namespace.Ref
 '.'           Punctuation
 'ttl'         Name
 ' '           Text.Whitespace
 '='           Operator.Word
 ' '           Text.Whitespace
-'RelativeTTL' Name.Function
+'RelativeTTL' Name
 '('           Punctuation
 '12'          Literal.Number.Integer
 ')'           Punctuation
@@ -1261,7 +1261,7 @@
 ' '           Text.Whitespace
 ':'           Operator.Word
 ' '           Text.Whitespace
-'AllSyntaxType' Name.Function
+'AllSyntaxType' Name
 ' '           Text.Whitespace
 '='           Operator.Word
 ' '           Text.Whitespace
@@ -1277,7 +1277,7 @@
 ' '           Text.Whitespace
 '='           Operator.Word
 ' '           Text.Whitespace
-'All'         Name.Function
+'All'         Name
 '\n    '      Text.Whitespace
 'let'         Keyword
 ' '           Text.Whitespace

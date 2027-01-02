@@ -1683,7 +1683,7 @@
 ' '           Text.Whitespace
 "',symbol"    Literal.String.Symbol
 '\n                              ' Text.Whitespace
-"#'"          Name.Function
+"#'"          Operator
 '('           Punctuation
 'LAMBDA'      Name.Variable
 ' '           Text.Whitespace
@@ -3119,7 +3119,7 @@
 '('           Punctuation
 'mapcap'      Name.Variable
 ' '           Text.Whitespace
-"#'"          Name.Function
+"#'"          Operator
 '('           Punctuation
 'lambda'      Keyword
 ' '           Text.Whitespace
@@ -3962,7 +3962,7 @@
 '('           Punctuation
 'every'       Name.Builtin
 ' '           Text.Whitespace
-"#'"          Name.Function
+"#'"          Operator
 '('           Punctuation
 'lambda'      Keyword
 ' '           Text.Whitespace
@@ -4192,7 +4192,7 @@
 '('           Punctuation
 'every'       Name.Builtin
 ' '           Text.Whitespace
-"#'"          Name.Function
+"#'"          Operator
 '('           Punctuation
 'lambda'      Keyword
 ' '           Text.Whitespace
@@ -4745,7 +4745,7 @@
 ' '           Text.Whitespace
 'high'        Name.Variable
 ' '           Text.Whitespace
-"#'"          Name.Function
+"#'"          Operator
 'integerp'    Name.Builtin
 ' '           Text.Whitespace
 "'INTEGER"    Literal.String.Symbol
@@ -5213,7 +5213,7 @@
 ' '           Text.Whitespace
 'high'        Name.Variable
 ' '           Text.Whitespace
-"#'"          Name.Function
+"#'"          Operator
 'realp'       Name.Builtin
 ' '           Text.Whitespace
 "'REAL"       Literal.String.Symbol
@@ -5273,7 +5273,7 @@
 ' '           Text.Whitespace
 'high'        Name.Variable
 ' '           Text.Whitespace
-"#'"          Name.Function
+"#'"          Operator
 'rationalp'   Name.Builtin
 ' '           Text.Whitespace
 "'RATIONAL"   Literal.String.Symbol
@@ -5333,7 +5333,7 @@
 ' '           Text.Whitespace
 'high'        Name.Variable
 ' '           Text.Whitespace
-"#'"          Name.Function
+"#'"          Operator
 'floatp'      Name.Builtin
 ' '           Text.Whitespace
 "'FLOAT"      Literal.String.Symbol
@@ -5393,7 +5393,7 @@
 ' '           Text.Whitespace
 'high'        Name.Variable
 ' '           Text.Whitespace
-"#'"          Name.Function
+"#'"          Operator
 'short-float-p' Name.Variable
 ' '           Text.Whitespace
 "'SHORT-FLOAT" Literal.String.Symbol
@@ -5453,7 +5453,7 @@
 ' '           Text.Whitespace
 'high'        Name.Variable
 ' '           Text.Whitespace
-"#'"          Name.Function
+"#'"          Operator
 'single-float-p' Name.Variable
 ' '           Text.Whitespace
 "'SINGLE-FLOAT" Literal.String.Symbol
@@ -5513,7 +5513,7 @@
 ' '           Text.Whitespace
 'high'        Name.Variable
 ' '           Text.Whitespace
-"#'"          Name.Function
+"#'"          Operator
 'double-float-p' Name.Variable
 ' '           Text.Whitespace
 "'DOUBLE-FLOAT" Literal.String.Symbol
@@ -5573,7 +5573,7 @@
 ' '           Text.Whitespace
 'high'        Name.Variable
 ' '           Text.Whitespace
-"#'"          Name.Function
+"#'"          Operator
 'long-float-p' Name.Variable
 ' '           Text.Whitespace
 "'LONG-FLOAT" Literal.String.Symbol
@@ -6269,7 +6269,7 @@
 '('           Punctuation
 '*error-handler*' Name.Variable.Global
 '\n          ' Text.Whitespace
-"#'"          Name.Function
+"#'"          Operator
 '('           Punctuation
 'lambda'      Keyword
 ' '           Text.Whitespace
@@ -6600,7 +6600,7 @@
 '('           Punctuation
 'mapcar'      Name.Builtin
 ' '           Text.Whitespace
-"#'"          Name.Function
+"#'"          Operator
 '('           Punctuation
 'lambda'      Keyword
 ' '           Text.Whitespace
@@ -6628,7 +6628,7 @@
 '('           Punctuation
 'every'       Name.Builtin
 ' '           Text.Whitespace
-"#'"          Name.Function
+"#'"          Operator
 'eql'         Name.Builtin
 ' '           Text.Whitespace
 'z'           Name.Variable
@@ -11271,7 +11271,7 @@
 '('           Punctuation
 'clos::funcallable-instance-p' Name.Variable
 ' '           Text.Whitespace
-"#'"          Name.Function
+"#'"          Operator
 'clos::class-name' Name.Variable
 ')'           Punctuation
 '\n  '        Text.Whitespace

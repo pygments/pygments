@@ -85,7 +85,7 @@
 '\n            ' Text.Whitespace
 'type'        Keyword
 ' '           Text.Whitespace
-'string'      Name.Class
+'string'      Keyword.Type
 ';'           Punctuation
 '\n            ' Text.Whitespace
 'description' Keyword
@@ -103,7 +103,7 @@
 '\n            ' Text.Whitespace
 'type'        Keyword
 ' '           Text.Whitespace
-'string'      Name.Class
+'string'      Keyword.Type
 ';'           Punctuation
 '\n            ' Text.Whitespace
 'description' Keyword
@@ -127,7 +127,7 @@
 '\n                ' Text.Whitespace
 'type'        Keyword
 ' '           Text.Whitespace
-'string'      Name.Class
+'string'      Keyword.Type
 ';'           Punctuation
 '\n                ' Text.Whitespace
 'description' Keyword
@@ -139,7 +139,7 @@
 '\n\n            ' Text.Whitespace
 'list'        Keyword
 ' '           Text.Whitespace
-'user'        Name.Class
+'user'        Keyword.Constant
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n                ' Text.Whitespace
@@ -156,7 +156,7 @@
 '\n                    ' Text.Whitespace
 'type'        Keyword
 ' '           Text.Whitespace
-'string'      Name.Class
+'string'      Keyword.Type
 ';'           Punctuation
 '\n                ' Text.Whitespace
 '}'           Punctuation
@@ -184,12 +184,12 @@
 '\n                    ' Text.Whitespace
 'type'        Keyword
 ' '           Text.Whitespace
-'string'      Name.Class
+'string'      Keyword.Type
 ';'           Punctuation
 '\n                    ' Text.Whitespace
 'mandatory'   Keyword
 ' '           Text.Whitespace
-'true'        Name.Class
+'true'        Keyword.Constant
 ';'           Punctuation
 '\n                    ' Text.Whitespace
 'description' Keyword
@@ -207,7 +207,7 @@
 '\n                    ' Text.Whitespace
 'type'        Keyword
 ' '           Text.Whitespace
-'string'      Name.Class
+'string'      Keyword.Type
 ';'           Punctuation
 '\n                ' Text.Whitespace
 '}'           Punctuation

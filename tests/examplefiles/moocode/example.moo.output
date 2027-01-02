@@ -8,7 +8,7 @@
 '\n  '        Text
 'player'      Name.Variable.Instance
 ':'           Operator
-'tell'        Name.Function
+'tell'        Name.Function.Call
 '('           Operator
 '"[Train] Error: already a jump in progress"' Literal.String
 ');'          Operator
@@ -42,7 +42,7 @@
 
 'this'        Name.Variable.Instance
 ':'           Operator
-'announce_all' Name.Function
+'announce_all' Name.Function.Call
 '('           Operator
 '"[Train] departure in 20 seconds"' Literal.String
 ');'          Operator
@@ -68,14 +68,14 @@
 
 'this'        Name.Variable.Instance
 ':'           Operator
-'announce_all' Name.Function
+'announce_all' Name.Function.Call
 '('           Operator
 '"[Train] Next stop is \'"' Literal.String
 ','           Operator
 ' '           Text
 'dest'        Text
 ':'           Operator
-'title'       Name.Function
+'title'       Name.Function.Call
 '('           Operator
 '),'          Operator
 ' '           Text
@@ -85,7 +85,7 @@
 
 'this'        Name.Variable.Instance
 ':'           Operator
-'announce_all' Name.Function
+'announce_all' Name.Function.Call
 '('           Operator
 '"You hear the engines starting up"' Literal.String
 ');'          Operator
@@ -95,13 +95,13 @@
 '.'           Operator
 'location'    Text
 ':'           Operator
-'announce'    Name.Function
+'announce'    Name.Function.Call
 '('           Operator
 '"The MOOTrain starts up his engines"' Literal.String
 ');'          Operator
 '\n'          Text
 
-'suspend'     Name.Function
+'suspend'     Name.Function.Call
 '('           Operator
 '20'          Literal.Number.Integer
 ');'          Operator
@@ -142,7 +142,7 @@
 
 'this'        Name.Variable.Instance
 ':'           Operator
-'announce_all' Name.Function
+'announce_all' Name.Function.Call
 '('           Operator
 '"[Train] Departure!"' Literal.String
 ');'          Operator
@@ -152,7 +152,7 @@
 '.'           Operator
 'location'    Text
 ':'           Operator
-'announce_all' Name.Function
+'announce_all' Name.Function.Call
 '('           Operator
 '"The MOOTrain leaves into the 42th dimension!"' Literal.String
 ');'          Operator
@@ -160,7 +160,7 @@
 
 'this'        Name.Variable.Instance
 ':'           Operator
-'announce_all' Name.Function
+'announce_all' Name.Function.Call
 '('           Operator
 '"Outside you see the lights of the 42th dimension"' Literal.String
 ');'          Operator
@@ -168,13 +168,13 @@
 
 'this'        Name.Variable.Instance
 ':'           Operator
-'moveto'      Name.Function
+'moveto'      Name.Function.Call
 '('           Operator
 'dest'        Text
 ');'          Operator
 '\n'          Text
 
-'suspend'     Name.Function
+'suspend'     Name.Function.Call
 '('           Operator
 '4'           Literal.Number.Integer
 ');'          Operator
@@ -182,7 +182,7 @@
 
 'this'        Name.Variable.Instance
 ':'           Operator
-'announce_all' Name.Function
+'announce_all' Name.Function.Call
 '('           Operator
 '"The glowing gets less, until you can see the clear shape of the room, the MOOTrain has landed in"' Literal.String
 ');'          Operator
@@ -192,7 +192,7 @@
 '.'           Operator
 'location'    Text
 ':'           Operator
-'announce_all' Name.Function
+'announce_all' Name.Function.Call
 '('           Operator
 '"The MOOTrain arrives out of the 42th dimension!"' Literal.String
 ');'          Operator
@@ -200,14 +200,14 @@
 
 'this'        Name.Variable.Instance
 ':'           Operator
-'announce_all' Name.Function
+'announce_all' Name.Function.Call
 '('           Operator
 '"[Train] arrived in \'"' Literal.String
 ','           Operator
 ' '           Text
 'dest'        Text
 ':'           Operator
-'title'       Name.Function
+'title'       Name.Function.Call
 '('           Operator
 '),'          Operator
 ' '           Text

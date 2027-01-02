@@ -1,0 +1,47 @@
+---input---
+%top{
+#include <stdio.h>
+}
+%%
+%{
+int local = 1;
+%}
+foo return local;
+
+---tokens---
+'%top'        Keyword
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'#'           Comment.Preproc
+'include'     Comment.Preproc
+' '           Text.Whitespace
+'<stdio.h>'   Comment.PreprocFile
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'%%\n'        Comment.Preproc
+
+'%{\n'        Comment.Preproc
+
+'int'         Keyword.Type
+' '           Text.Whitespace
+'local'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'%}\n'        Comment.Preproc
+
+'foo'         Literal.String.Regex
+' '           Text.Whitespace
+'return'      Keyword
+' '           Text.Whitespace
+'local'       Name
+';'           Punctuation
+'\n'          Text.Whitespace

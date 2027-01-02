@@ -25,7 +25,7 @@ texture2d<float, access::read> t;
 'float'       Keyword.Type
 ','           Punctuation
 ' '           Text.Whitespace
-'access'      Name
+'access'      Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'read'        Name

@@ -4,10 +4,10 @@ use std::collections::BtreeMap;
 ---tokens---
 'use'         Keyword
 ' '           Text.Whitespace
-'std'         Name
+'std'         Name.Namespace
 '::'          Punctuation
-'collections' Name
+'collections' Name.Namespace
 '::'          Punctuation
-'BtreeMap'    Name
+'BtreeMap'    Name.Class.Ref
 ';'           Punctuation
 '\n'          Text.Whitespace

@@ -16,7 +16,7 @@ import re
 import pytest
 
 from pygments import lexers, formatters, plugin, lex, format, __version__
-from pygments.token import _TokenType, Name, Text, Token
+from pygments.token import _TokenType, Error, Name, Text, Token, Whitespace
 from pygments.lexer import RegexLexer
 from pygments.style import Style
 from pygments.formatter import Formatter
@@ -38,9 +38,25 @@ def test_lexer_instantiate_all(name):
     getattr(lexers, name)
 
 
+@pytest.mark.parametrize('option', ['encoding', 'inencoding'])
+@pytest.mark.parametrize('encoding', ['guess', 'chardet'])
+def test_guess_lexer_with_pseudo_encoding(option, encoding):
+    if encoding == 'chardet':
+        pytest.importorskip('chardet')
+    code = '#!/usr/bin/perl\n# música\n'.encode()
+    lexer = lexers.guess_lexer(code, **{option: encoding})
+    assert isinstance(lexer, lexers.PerlLexer)
+
+
+def test_lexer_chardet_encoding():
+    pytest.importorskip('chardet')
+    lexer = lexers.PythonLexer(encoding='chardet')
+    assert ''.join(v for _, v in lexer.get_tokens(b'x = 1\n')) == 'x = 1\n'
+
+
 major, minor, micro = (int(x) for x in __version__.split("."))
 
-@pytest.mark.parametrize('cls', lexers._iter_lexerclasses(plugins=False))
+@pytest.mark.parametrize('cls', tuple(lexers._iter_lexerclasses(plugins=False)))
 def test_lexer_classes(cls):
     # test that every lexer class has the correct public API
     assert isinstance(cls.name, str)
@@ -122,7 +138,7 @@ def test_lexer_metadata_uniqueness():
             ), f"Mimetype {mimetype} is not unique: {mimetype_index[mimetype]}"
 
 
-@pytest.mark.parametrize("cls", lexers._iter_lexerclasses(plugins=False))
+@pytest.mark.parametrize("cls", tuple(lexers._iter_lexerclasses(plugins=False)))
 def test_random_input(cls):
     inst = cls()
     try:
@@ -139,7 +155,90 @@ def test_random_input(cls):
     assert txt == test_content, f"{cls.name} lexer roundtrip failed: {test_content!r} != {txt!r}"
 
 
-@pytest.mark.parametrize('cls', lexers._iter_lexerclasses(plugins=False))
+# The lexers that split the text into lines themselves.
+@pytest.mark.parametrize('name', [
+    'BashSessionLexer', 'DylanConsoleLexer', 'ElixirConsoleLexer',
+    'ErlangShellLexer', 'JuliaConsoleLexer', 'LiterateAgdaLexer',
+    'LiterateHaskellLexer',
+    'MatlabSessionLexer', 'MSDOSSessionLexer', 'NodeConsoleLexer',
+    'PostgresConsoleLexer', 'PowerShellSessionLexer', 'PsyshConsoleLexer',
+    'PythonConsoleLexer', 'Python2TracebackLexer', 'PythonTracebackLexer',
+    'RConsoleLexer', 'RubyConsoleLexer', 'SqliteConsoleLexer',
+    'TcshSessionLexer',
+])
+def test_last_line_without_newline(name):
+    cls = getattr(lexers, name)
+    examples = pathlib.Path(TESTDIR, 'examplefiles')
+    if cls._example:
+        files = [examples / cls._example]
+    else:
+        files = [f for alias in cls.aliases
+                 for f in sorted((examples / alias).glob('*'))
+                 if f.suffix != '.output']
+    assert files
+    for file in files:
+        text = file.read_text(encoding='utf-8').rstrip('\n')
+        tokens = cls(ensurenl=False).get_tokens_unprocessed(text)
+        assert ''.join(v for _, _, v in tokens) == text, file.name
+
+
+@pytest.mark.parametrize('name', ['PythonTracebackLexer',
+                                  'Python2TracebackLexer'])
+@pytest.mark.parametrize('text', [
+    # a "File" line at the end of the text made the Python 3 lexer loop
+    '  File "x.py", line 3',
+    'Traceback (most recent call last):\n  File "x.py", line 3, in f',
+    'Traceback (most recent call last):\n  File "x.py", line 3, in f\n    code',
+    'Traceback (most recent call last):\n  File "x.py", line 3, in f\n    code'
+    '\nValueError',
+    'Traceback (most recent call last):\n  File "x.py", line 3, in f\n    code'
+    '\nValueError: bad value',
+    'Traceback (most recent call last):',
+])
+def test_traceback_at_the_end_of_the_text(name, text):
+    tokens = list(getattr(lexers, name)(ensurenl=False)
+                  .get_tokens_unprocessed(text))
+    assert ''.join(v for _, _, v in tokens) == text
+    assert Error not in [t for _, t, _ in tokens]
+
+
+def test_error_location_at_the_end_of_the_text():
+    text = ('Traceback (most recent call last):\n  File "x.py", line 3, in f'
+            '\n    code\n    ^^^^')
+    tokens = list(lexers.PythonTracebackLexer(ensurenl=False)
+                  .get_tokens_unprocessed(text))
+    assert ''.join(v for _, _, v in tokens) == text
+    assert tokens[-1][1:] == (Token.Punctuation.Marker, '^^^^')
+
+
+def test_python_console_traceback_at_the_end_of_the_text():
+    text = '>>> :\n  File "<stdin>", line 1'
+    tokens = list(lexers.PythonConsoleLexer(ensurenl=False)
+                  .get_tokens_unprocessed(text))
+    assert ''.join(v for _, _, v in tokens) == text
+
+
+def test_raw_token_lexer_last_line_without_newline():
+    tokens = list(lexers.RawTokenLexer().get_tokens_unprocessed(
+        "Token.Name\t'a'\nToken.Text\t'b'"))
+    assert [(t, v) for _, t, v in tokens] == [(Name, 'a'), (Text, 'b')]
+
+
+def test_pony_comment_without_newline():
+    text = '// \\nodoc\\'
+    tokens = list(lexers.PonyLexer(ensurenl=False).get_tokens(text))
+    assert tokens == [(Token.Comment.Single, text)]
+
+
+@pytest.mark.parametrize('code', ['procedure i', 'function Foo',
+                                  'class procedure A.B'])
+def test_delphi_input_ends_after_function_name(code):
+    tokens = list(lexers.DelphiLexer(ensurenl=False).get_tokens(code))
+    assert ''.join(value for _, value in tokens) == code
+    assert tokens[-1][0] is Name.Function
+
+
+@pytest.mark.parametrize('cls', tuple(lexers._iter_lexerclasses(plugins=False)))
 def test_lexer_options(cls):
     if cls.__name__ == 'RawTokenLexer':
         # this one is special
@@ -289,6 +388,26 @@ def test_formatter_public_api(cls):
         inst.format(ts, string_out)
     else:
         inst.format(ts, bytes_out)
+
+
+@pytest.mark.parametrize('cls', [getattr(formatters, name)
+                                 for name in formatters.FORMATTERS])
+@pytest.mark.parametrize('options', [
+    {}, {'linenos': True}, {'linenos': True, 'wrap': 10}])
+def test_formatter_reuse(cls, options):
+    # a formatter that has formatted another text gives the same output as a
+    # new one, also if that text did not end with a newline
+    before = list(lexers.PythonLexer(ensurenl=False).get_tokens(
+        'x = [1,\n     2]\nprint("a long line to wrap")'))
+    tokens = list(lexers.PythonLexer().get_tokens('def f():\n    pass\n'))
+    try:
+        reused = cls(**options)
+        expected = format(tokens, cls(**options))
+    except (ImportError, FontNotFound) as e:
+        pytest.skip(str(e))
+
+    format(before, reused)
+    assert format(tokens, reused) == expected
 
 
 def test_formatter_encodings():
@@ -472,6 +591,20 @@ class TestFilters:
         lxtext = ''.join([t[1] for t in list(lx.get_tokens(text))])
         assert ' ' not in lxtext
 
+    def test_whitespace_trailing(self):
+        text = ' a b \t\n-c  \n'
+        for lx in lexers.DiffLexer(), lexers.TextLexer():
+            lx.add_filter('whitespace', spaces='%', tabs='>', tabsize=1,
+                          trailing=True)
+            lxtext = ''.join([t[1] for t in lx.get_tokens(text)])
+            assert lxtext == ' a b%>\n-c%%\n'
+        text_lexer = lx
+        assert list(text_lexer.get_tokens(text)) == [
+            (Text, ' a b'), (Whitespace, '%'), (Whitespace, '>'),
+            (Whitespace, '\n'), (Text, '-c'), (Whitespace, '%'),
+            (Whitespace, '%'), (Whitespace, '\n'),
+        ]
+
     def test_keywordcase(self):
         lx = lexers.PythonLexer()
         lx.add_filter('keywordcase', case='capitalize')
@@ -495,6 +628,19 @@ class TestFilters:
         text = '# DEBUG: text'
         tokens = list(lx.get_tokens(text))
         assert '# DEBUG: text' == tokens[0][1]
+
+    def test_codetag_punctuation(self):
+        # the longest tag wins, and a tag does not start after a word character
+        lx = lexers.PythonLexer()
+        lx.add_filter('codetagify', codetags=['TODO', 'TODO:', '@todo'])
+        tokens = list(lx.get_tokens('# TODO:fix me@todo.org @todo'))
+        assert [v for t, v in tokens if t is Token.Comment.Special] == \
+            ['TODO:', '@todo']
+
+    def test_codetag_empty(self):
+        lx = lexers.PythonLexer()
+        lx.add_filter('codetagify', codetags=[])
+        assert Token.Comment.Special not in [t[0] for t in lx.get_tokens('# x')]
 
     def test_symbols(self):
         lx = lexers.IsabelleLexer()

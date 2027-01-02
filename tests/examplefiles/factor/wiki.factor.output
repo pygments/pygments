@@ -101,17 +101,17 @@
 ' '           Text.Whitespace
 'wiki-url'    Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
 'rest'        Name.Variable
 ' '           Text.Whitespace
 'path'        Name.Variable
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'url'         Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 '['           Text
 ' '           Text.Whitespace
@@ -150,15 +150,15 @@
 ' '           Text.Whitespace
 'view-url'    Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
 'title'       Name.Variable
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'url'         Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 ' '           Text.Whitespace
 '"view"'      Literal.String
 ' '           Text.Whitespace
@@ -173,15 +173,15 @@
 ' '           Text.Whitespace
 'edit-url'    Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
 'title'       Name.Variable
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'url'         Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 ' '           Text.Whitespace
 '"edit"'      Literal.String
 ' '           Text.Whitespace
@@ -196,15 +196,15 @@
 ' '           Text.Whitespace
 'revisions-url' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
 'title'       Name.Variable
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'url'         Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 ' '           Text.Whitespace
 '"revisions"' Literal.String
 ' '           Text.Whitespace
@@ -219,15 +219,15 @@
 ' '           Text.Whitespace
 'revision-url' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
 'id'          Name.Variable
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'url'         Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 ' '           Text.Whitespace
 '"revision"'  Literal.String
 ' '           Text.Whitespace
@@ -242,15 +242,15 @@
 ' '           Text.Whitespace
 'user-edits-url' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
 'author'      Name.Variable
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'url'         Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 ' '           Text.Whitespace
 '"user-edits"' Literal.String
 ' '           Text.Whitespace
@@ -267,14 +267,14 @@
 ' '           Text.Whitespace
 '<'           Punctuation
 ' '           Text.Whitespace
-'dispatcher'  Name.Class
+'dispatcher'  Name.Class.Ref
 ' '           Text.Whitespace
 ';'           Keyword
 '\n\n'        Text.Whitespace
 
 'SYMBOL:'     Keyword
 ' '           Text.Whitespace
-'can-delete-wiki-articles?' Name.Function
+'can-delete-wiki-articles?' Name.Constant
 '\n\n'        Text.Whitespace
 
 'can-delete-wiki-articles?' Text
@@ -342,15 +342,15 @@
 ' '           Text.Whitespace
 '<article>'   Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
 'title'       Name.Variable
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'article'     Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 ' '           Text.Whitespace
 'article'     Text
 ' '           Text.Whitespace
@@ -482,7 +482,7 @@
 
 'M:'          Keyword
 ' '           Text.Whitespace
-'revision'    Name.Class
+'revision'    Name.Class.Ref
 ' '           Text.Whitespace
 'feed-entry-title' Name.Function
 '\n    '      Text.Whitespace
@@ -517,7 +517,7 @@
 
 'M:'          Keyword
 ' '           Text.Whitespace
-'revision'    Name.Class
+'revision'    Name.Class.Ref
 ' '           Text.Whitespace
 'feed-entry-date' Name.Function
 ' '           Text.Whitespace
@@ -530,7 +530,7 @@
 
 'M:'          Keyword
 ' '           Text.Whitespace
-'revision'    Name.Class
+'revision'    Name.Class.Ref
 ' '           Text.Whitespace
 'feed-entry-url' Name.Function
 ' '           Text.Whitespace
@@ -547,15 +547,15 @@
 ' '           Text.Whitespace
 'reverse-chronological-order' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
 'seq'         Name.Variable
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'sorted'      Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 '['           Text
 ' '           Text.Whitespace
@@ -574,15 +574,15 @@
 ' '           Text.Whitespace
 '<revision>'  Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
 'id'          Name.Variable
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'revision'    Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 'revision'    Text
 ' '           Text.Whitespace
@@ -601,11 +601,11 @@
 ' '           Text.Whitespace
 'validate-title' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 '{'           Text
 ' '           Text.Whitespace
@@ -634,11 +634,11 @@
 ' '           Text.Whitespace
 'validate-author' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 '{'           Text
 ' '           Text.Whitespace
@@ -667,15 +667,15 @@
 ' '           Text.Whitespace
 '<article-boilerplate>' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
 'responder'   Name.Variable
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 "responder'"  Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 '<boilerplate>' Text
 '\n        '  Text.Whitespace
@@ -698,13 +698,13 @@
 ' '           Text.Whitespace
 '<main-article-action>' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'action'      Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 '<action>'    Text
 '\n        '  Text.Whitespace
@@ -729,15 +729,15 @@
 ' '           Text.Whitespace
 'latest-revision' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
 'title'       Name.Variable
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'revision/f'  Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 '<article>'   Text
 ' '           Text.Whitespace
@@ -766,13 +766,13 @@
 ' '           Text.Whitespace
 '<view-article-action>' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'action'      Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 '<action>'    Text
 '\n\n        ' Text.Whitespace
@@ -839,13 +839,13 @@
 ' '           Text.Whitespace
 '<view-revision-action>' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'action'      Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 '<page-action>' Text
 '\n\n        ' Text.Whitespace
@@ -892,13 +892,13 @@
 ' '           Text.Whitespace
 '<random-article-action>' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'action'      Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 '<action>'    Text
 '\n        '  Text.Whitespace
@@ -943,15 +943,15 @@
 ' '           Text.Whitespace
 'amend-article' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
 'revision'    Name.Variable
 ' '           Text.Whitespace
 'article'     Name.Variable
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 'swap'        Name.Builtin
 ' '           Text.Whitespace
@@ -970,13 +970,13 @@
 ' '           Text.Whitespace
 'add-article' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
 'revision'    Name.Variable
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 '['           Text
 ' '           Text.Whitespace
@@ -1007,13 +1007,13 @@
 ' '           Text.Whitespace
 'add-revision' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
 'revision'    Name.Variable
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 '['           Text
 ' '           Text.Whitespace
@@ -1058,13 +1058,13 @@
 ' '           Text.Whitespace
 '<edit-article-action>' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'action'      Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 '<page-action>' Text
 '\n\n        ' Text.Whitespace
@@ -1157,13 +1157,13 @@
 ' '           Text.Whitespace
 '<submit-article-action>' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'action'      Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 '<action>'    Text
 '\n        '  Text.Whitespace
@@ -1274,15 +1274,15 @@
 ' '           Text.Whitespace
 '<revisions-boilerplate>' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
 'responder'   Name.Variable
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'responder'   Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 '<boilerplate>' Text
 '\n        '  Text.Whitespace
@@ -1305,13 +1305,13 @@
 ' '           Text.Whitespace
 'list-revisions' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'seq'         Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 'f'           Name.Constant
 ' '           Text.Whitespace
@@ -1336,13 +1336,13 @@
 ' '           Text.Whitespace
 '<list-revisions-action>' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'action'      Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 '<page-action>' Text
 '\n\n        ' Text.Whitespace
@@ -1387,13 +1387,13 @@
 ' '           Text.Whitespace
 '<list-revisions-feed-action>' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'action'      Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 '<feed-action>' Text
 '\n\n        ' Text.Whitespace
@@ -1452,15 +1452,15 @@
 ' '           Text.Whitespace
 'rollback-description' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
 'description' Name.Variable
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 "description'" Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 '['           Text
 ' '           Text.Whitespace
@@ -1489,13 +1489,13 @@
 ' '           Text.Whitespace
 '<rollback-action>' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'action'      Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 '<action>'    Text
 '\n\n        ' Text.Whitespace
@@ -1574,13 +1574,13 @@
 ' '           Text.Whitespace
 'list-changes' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'seq'         Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 'f'           Name.Constant
 ' '           Text.Whitespace
@@ -1599,13 +1599,13 @@
 ' '           Text.Whitespace
 '<list-changes-action>' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'action'      Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 '<page-action>' Text
 '\n        '  Text.Whitespace
@@ -1642,13 +1642,13 @@
 ' '           Text.Whitespace
 '<list-changes-feed-action>' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'action'      Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 '<feed-action>' Text
 '\n        '  Text.Whitespace
@@ -1687,13 +1687,13 @@
 ' '           Text.Whitespace
 '<delete-action>' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'action'      Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 '<action>'    Text
 '\n\n        ' Text.Whitespace
@@ -1760,13 +1760,13 @@
 ' '           Text.Whitespace
 '<diff-action>' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'action'      Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 '<page-action>' Text
 '\n\n        ' Text.Whitespace
@@ -1907,13 +1907,13 @@
 ' '           Text.Whitespace
 '<list-articles-action>' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'action'      Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 '<page-action>' Text
 '\n\n        ' Text.Whitespace
@@ -1960,13 +1960,13 @@
 ' '           Text.Whitespace
 'list-user-edits' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'seq'         Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 'f'           Name.Constant
 ' '           Text.Whitespace
@@ -1991,13 +1991,13 @@
 ' '           Text.Whitespace
 '<user-edits-action>' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'action'      Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 '<page-action>' Text
 '\n\n        ' Text.Whitespace
@@ -2040,13 +2040,13 @@
 ' '           Text.Whitespace
 '<user-edits-feed-action>' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'action'      Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 '<feed-action>' Text
 '\n        '  Text.Whitespace
@@ -2105,11 +2105,11 @@
 ' '           Text.Whitespace
 'init-sidebars' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 '"Contents"'  Literal.String
 ' '           Text.Whitespace
@@ -2160,11 +2160,11 @@
 ' '           Text.Whitespace
 'init-relative-link-prefix' Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 'URL"'        Literal.String
 ' '           Text.Whitespace
@@ -2187,13 +2187,13 @@
 ' '           Text.Whitespace
 '<wiki>'      Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
 'dispatcher'  Name.Variable
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 'wiki'        Text
 ' '           Text.Whitespace
@@ -2326,11 +2326,11 @@
 ' '           Text.Whitespace
 'init-wiki'   Name.Function
 ' '           Text.Whitespace
-'('           Name.Function
+'('           Punctuation
 ' '           Text.Whitespace
-'--'          Name.Function
+'--'          Punctuation
 ' '           Text.Whitespace
-')'           Name.Function
+')'           Punctuation
 '\n    '      Text.Whitespace
 '"resource:extra/webapps/wiki/initial-content"' Literal.String
 ' '           Text.Whitespace

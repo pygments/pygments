@@ -202,17 +202,17 @@ class FactorLexer(RegexLexer):
             (r'((?:MACRO|MEMO|TYPED)?:[:]?)(\s+)(\S+)',
              bygroups(Keyword, Whitespace, Name.Function)),
             (r'(M:[:]?)(\s+)(\S+)(\s+)(\S+)',
-             bygroups(Keyword, Whitespace, Name.Class, Whitespace,
+             bygroups(Keyword, Whitespace, Name.Class.Ref, Whitespace,
                  Name.Function)),
             (r'(C:)(\s+)(\S+)(\s+)(\S+)',
              bygroups(Keyword, Whitespace, Name.Function, Whitespace,
-                 Name.Class)),
+                 Name.Class.Ref)),
             (r'(GENERIC:)(\s+)(\S+)',
              bygroups(Keyword, Whitespace, Name.Function)),
             (r'(HOOK:|GENERIC#)(\s+)(\S+)(\s+)(\S+)',
              bygroups(Keyword, Whitespace, Name.Function, Whitespace,
-                 Name.Function)),
-            (r'(\()(\s)', bygroups(Name.Function, Whitespace), 'stackeffect'),
+                 Name)),
+            (r'(\()(\s)', bygroups(Punctuation, Whitespace), 'stackeffect'),
             (r'(;)(\s)', bygroups(Keyword, Whitespace)),
 
             # imports and namespaces
@@ -227,35 +227,41 @@ class FactorLexer(RegexLexer):
              bygroups(Keyword.Namespace, Whitespace, Name.Namespace,
                  Whitespace), 'words'),
             (r'(RENAME:)(\s+)(\S+)(\s+)(\S+)(\s+)(=>)(\s+)(\S+)',
-             bygroups(Keyword.Namespace, Whitespace, Name.Function, Whitespace,
+             bygroups(Keyword.Namespace, Whitespace, Name.Function.Call, Whitespace,
                  Name.Namespace, Whitespace, Punctuation, Whitespace,
                  Name.Function)),
-            (r'(ALIAS:|TYPEDEF:)(\s+)(\S+)(\s+)(\S+)',
+            (r'(ALIAS:)(\s+)(\S+)(\s+)(\S+)',
              bygroups(Keyword.Namespace, Whitespace, Name.Function, Whitespace,
-                 Name.Function)),
-            (r'(DEFER:|FORGET:|POSTPONE:)(\s+)(\S+)',
+                 Name.Function.Call)),
+            (r'(TYPEDEF:)(\s+)(\S+)(\s+)(\S+)',
+             bygroups(Keyword.Namespace, Whitespace, Name, Whitespace, Name)),
+            (r'(DEFER:)(\s+)(\S+)',
              bygroups(Keyword.Namespace, Whitespace, Name.Function)),
+            (r'(FORGET:|POSTPONE:)(\s+)(\S+)',
+             bygroups(Keyword.Namespace, Whitespace, Name.Function.Call)),
 
             # tuples and classes
             (r'(TUPLE:|ERROR:)(\s+)(\S+)(\s+)(<)(\s+)(\S+)',
              bygroups(Keyword, Whitespace, Name.Class, Whitespace, Punctuation,
-                 Whitespace, Name.Class), 'slots'),
+                 Whitespace, Name.Class.Ref), 'slots'),
             (r'(TUPLE:|ERROR:|BUILTIN:)(\s+)(\S+)',
              bygroups(Keyword, Whitespace, Name.Class), 'slots'),
             (r'(MIXIN:|UNION:|INTERSECTION:)(\s+)(\S+)',
              bygroups(Keyword, Whitespace, Name.Class)),
             (r'(PREDICATE:)(\s+)(\S+)(\s+)(<)(\s+)(\S+)',
              bygroups(Keyword, Whitespace, Name.Class, Whitespace,
-                 Punctuation, Whitespace, Name.Class)),
+                 Punctuation, Whitespace, Name.Class.Ref)),
             (r'(INSTANCE:)(\s+)(\S+)(\s+)(\S+)',
-             bygroups(Keyword, Whitespace, Name.Class, Whitespace, Name.Class)),
+             bygroups(Keyword, Whitespace, Name.Class.Ref, Whitespace, Name.Class.Ref)),
             (r'(SLOT:)(\s+)(\S+)', bygroups(Keyword, Whitespace, Name.Function)),
             (r'(SINGLETON:)(\s+)(\S+)', bygroups(Keyword, Whitespace, Name.Class)),
             (r'SINGLETONS:', Keyword, 'classes'),
 
             # other syntax
-            (r'(CONSTANT:|SYMBOL:|MAIN:|HELP:)(\s+)(\S+)',
-             bygroups(Keyword, Whitespace, Name.Function)),
+            (r'(CONSTANT:|SYMBOL:)(\s+)(\S+)',
+             bygroups(Keyword, Whitespace, Name.Constant)),
+            (r'(MAIN:|HELP:)(\s+)(\S+)',
+             bygroups(Keyword, Whitespace, Name.Function.Call)),
             (r'(SYMBOLS:)(\s+)', bygroups(Keyword, Whitespace), 'words'),
             (r'(SYNTAX:)(\s+)', bygroups(Keyword, Whitespace)),
             (r'(ALIEN:)(\s+)', bygroups(Keyword, Whitespace)),
@@ -272,7 +278,7 @@ class FactorLexer(RegexLexer):
                 r'(\()(\s+)([^)]+)(\))(\s)',
              bygroups(Keyword.Namespace, Whitespace,
                  Text, Whitespace, Name.Function, Whitespace,
-                 Name.Function, Whitespace,
+                 Name.Function.Call, Whitespace,
                  Punctuation, Whitespace, Text, Punctuation, Whitespace)),
 
             # vocab.private
@@ -291,7 +297,7 @@ class FactorLexer(RegexLexer):
             # comments
             (r'!\s+.*$', Comment),
             (r'#!\s+.*$', Comment),
-            (r'/\*\s+[\s\S]*?\s\*/', Comment),
+            (r'/\*\s+[\s\S]*?(?:\s\*/|\Z)', Comment),
 
             # boolean constants
             (r'[tf]\b', Name.Constant),
@@ -332,18 +338,26 @@ class FactorLexer(RegexLexer):
         ],
         'stackeffect': [
             (r'\s+', Whitespace),
-            (r'(\()(\s+)', bygroups(Name.Function, Whitespace), 'stackeffect'),
-            (r'(\))(\s+)', bygroups(Name.Function, Whitespace), '#pop'),
-            (r'(--)(\s+)', bygroups(Name.Function, Whitespace)),
+            (r'(\()(\s+)', bygroups(Punctuation, Whitespace), 'stackeffect'),
+            (r'(\))(\s+)', bygroups(Punctuation, Whitespace), '#pop'),
+            (r'(--)(\s+)', bygroups(Punctuation, Whitespace)),
             (r'\S+', Name.Variable),
         ],
         'slots': [
             (r'\s+', Whitespace),
             (r'(;)(\s+)', bygroups(Keyword, Whitespace), '#pop'),
-            (r'(\{)(\s+)(\S+)(\s+)([^}]+)(\s+)(\})(\s+)',
-             bygroups(Text, Whitespace, Name.Variable, Whitespace,
-                 Text, Whitespace, Text, Whitespace)),
+            # A slot specification is lexed in a state that ends at its closing
+            # brace, so that the text is read only once; one that is not
+            # closed runs to the end of the text.
+            (r'(\{)(\s+)([^\s}]+)(\s+)',
+             bygroups(Text, Whitespace, Name.Variable, Whitespace), 'slot'),
             (r'\S+', Name.Variable),
+        ],
+        'slot': [
+            (r'\s+', Whitespace),
+            (r'\{', Text, '#push'),
+            (r'\}', Text, '#pop'),
+            (r'[^\s{}]+', Text),
         ],
         'vocabs': [
             (r'\s+', Whitespace),
@@ -358,6 +372,6 @@ class FactorLexer(RegexLexer):
         'words': [
             (r'\s+', Whitespace),
             (r'(;)(\s+)', bygroups(Keyword, Whitespace), '#pop'),
-            (r'\S+', Name.Function),
+            (r'\S+', Name),
         ],
     }

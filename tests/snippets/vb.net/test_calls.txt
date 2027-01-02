@@ -1,0 +1,64 @@
+---input---
+Function F(n As Integer) As Integer
+    Return n
+End Function
+Dim s = $"{F(n:=1)}"
+Dim x = values(1)
+
+---tokens---
+'Function'    Keyword
+' '           Text.Whitespace
+'F'           Name.Function
+'('           Punctuation
+'n'           Name
+' '           Text.Whitespace
+'As'          Operator.Word
+' '           Text.Whitespace
+'Integer'     Keyword.Type
+')'           Punctuation
+' '           Text.Whitespace
+'As'          Operator.Word
+' '           Text.Whitespace
+'Integer'     Keyword.Type
+'\n    '      Text.Whitespace
+'Return'      Keyword
+' '           Text.Whitespace
+'n'           Name
+'\n'          Text.Whitespace
+
+'End'         Keyword
+' '           Text.Whitespace
+'Function'    Keyword
+'\n'          Text.Whitespace
+
+'Dim'         Keyword
+' '           Text.Whitespace
+'s'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$'           Literal.String.Affix
+'"'           Literal.String
+'{'           Literal.String.Interpol
+'F'           Name.Function.Call
+'('           Punctuation
+'n'           Name
+':'           Punctuation
+'='           Operator
+'1'           Literal.Number.Integer
+')'           Punctuation
+'}'           Literal.String.Interpol
+'"'           Literal.String
+'\n'          Text.Whitespace
+
+'Dim'         Keyword
+' '           Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'values'      Name
+'('           Punctuation
+'1'           Literal.Number.Integer
+')'           Punctuation
+'\n'          Text.Whitespace

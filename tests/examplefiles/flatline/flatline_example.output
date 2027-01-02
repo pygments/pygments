@@ -166,7 +166,7 @@
 '('           Punctuation
 'let '        Keyword
 '('           Punctuation
-'v'           Name.Function
+'v'           Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
 'f '          Name.Builtin
@@ -260,7 +260,7 @@
 'step'        Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'/'           Name.Function
+'/'           Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
 '- '          Name.Builtin
@@ -312,7 +312,7 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'contains-items?' Name.Function
+'contains-items?' Name.Function.Call
 ' '           Text.Whitespace
 '"000000"'    Literal.String
 ' '           Text.Whitespace
@@ -437,7 +437,7 @@
 '"/"'         Literal.String
 ' '           Text.Whitespace
 '('           Punctuation
-'name'        Name.Function
+'name'        Name.Function.Call
 ' '           Text.Whitespace
 '"000001"'    Literal.String
 ')'           Punctuation
@@ -871,7 +871,7 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'/'           Name.Function
+'/'           Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
 'f '          Name.Builtin
@@ -883,7 +883,7 @@
 '\n'          Text.Whitespace
 
 '('           Punctuation
-'/'           Name.Function
+'/'           Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
 'epoch '      Name.Builtin
@@ -920,7 +920,7 @@
 '('           Punctuation
 'let '        Keyword
 '('           Punctuation
-'x'           Name.Function
+'x'           Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
 '+ '          Name.Builtin
@@ -937,7 +937,7 @@
 'a'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'/'           Name.Function
+'/'           Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
 '* '          Name.Builtin
@@ -994,7 +994,7 @@
 '('           Punctuation
 'let '        Keyword
 '('           Punctuation
-'z'           Name.Function
+'z'           Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
 'f '          Name.Builtin
@@ -1023,7 +1023,7 @@
 '('           Punctuation
 'let '        Keyword
 '('           Punctuation
-'pi'          Name.Function
+'pi'          Name.Function.Call
 ' '           Text.Whitespace
 '3.141592653589793' Literal.Number.Float
 ' '           Text.Whitespace
@@ -1693,7 +1693,7 @@
 '('           Punctuation
 'let '        Keyword
 '('           Punctuation
-'now'         Name.Function
+'now'         Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
 'f '          Name.Builtin

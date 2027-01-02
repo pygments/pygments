@@ -8,8 +8,9 @@
 '\n\n\n'      Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'_numeric-check' Name.Variable
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'_numeric-check' Name.Function
 ' '           Text.Whitespace
 '['           Punctuation
 '↻'           Name.Variable
@@ -19,7 +20,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'not'         Name.Function
+'not'         Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
 'numeric? '   Name.Builtin
@@ -34,7 +35,7 @@
 'TypeError'   Name.Exception
 ' '           Text.Whitespace
 '('           Punctuation
-'.format'     Name.Function
+'.format'     Name.Function.Call
 ' '           Text.Whitespace
 '"{0!r} (↻) is not a number"' Literal.String
 ' '           Text.Whitespace
@@ -47,8 +48,10 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'cycle '      Name.Builtin
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'cycle'       Name.Function
+' '           Text.Whitespace
 '['           Punctuation
 'coll'        Name.Variable
 ']'           Punctuation
@@ -79,7 +82,7 @@
 ')'           Punctuation
 '\n    '      Text.Whitespace
 '('           Punctuation
-'.append'     Name.Function
+'.append'     Name.Function.Call
 ' '           Text.Whitespace
 'seen'        Name.Variable
 ' '           Text.Whitespace
@@ -112,8 +115,10 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'dec '        Name.Builtin
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'dec'         Name.Function
+' '           Text.Whitespace
 '['           Punctuation
 'n'           Name.Variable
 ']'           Punctuation
@@ -121,13 +126,13 @@
 '"Decrement n by 1"' Literal.String
 '\n  '        Text.Whitespace
 '('           Punctuation
-'_numeric-check' Name.Function
+'_numeric-check' Name.Function.Call
 ' '           Text.Whitespace
 'n'           Name.Variable
 ')'           Punctuation
 '\n  '        Text.Whitespace
 '('           Punctuation
-'-'           Name.Function
+'-'           Name.Function.Call
 ' '           Text.Whitespace
 'n'           Name.Variable
 ' '           Text.Whitespace
@@ -137,8 +142,10 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'distinct '   Name.Builtin
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'distinct'    Name.Function
+' '           Text.Whitespace
 '['           Punctuation
 'coll'        Name.Variable
 ']'           Punctuation
@@ -179,7 +186,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'not_in'      Name.Function
+'not_in'      Name.Function.Call
 ' '           Text.Whitespace
 'val'         Name.Variable
 ' '           Text.Whitespace
@@ -187,7 +194,7 @@
 ')'           Punctuation
 '\n        '  Text.Whitespace
 '('           Punctuation
-'do'          Name.Function
+'do'          Name.Function.Call
 '\n         ' Text.Whitespace
 '('           Punctuation
 'yield'       Keyword
@@ -196,7 +203,7 @@
 ')'           Punctuation
 '\n         ' Text.Whitespace
 '('           Punctuation
-'.append'     Name.Function
+'.append'     Name.Function.Call
 ' '           Text.Whitespace
 'seen'        Name.Variable
 ' '           Text.Whitespace
@@ -210,8 +217,10 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'drop '       Name.Builtin
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'drop'        Name.Function
+' '           Text.Whitespace
 '['           Punctuation
 'count'       Name.Variable
 ' '           Text.Whitespace
@@ -258,7 +267,7 @@
 ')'           Punctuation
 '\n         ' Text.Whitespace
 '('           Punctuation
-'catch'       Name.Function
+'catch'       Name.Function.Call
 ' '           Text.Whitespace
 '['           Punctuation
 'StopIteration' Name.Exception
@@ -272,8 +281,10 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'even? '      Name.Builtin
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'even?'       Name.Function
+' '           Text.Whitespace
 '['           Punctuation
 'n'           Name.Variable
 ']'           Punctuation
@@ -281,16 +292,16 @@
 '"Return true if n is an even number"' Literal.String
 '\n  '        Text.Whitespace
 '('           Punctuation
-'_numeric-check' Name.Function
+'_numeric-check' Name.Function.Call
 ' '           Text.Whitespace
 'n'           Name.Variable
 ')'           Punctuation
 '\n  '        Text.Whitespace
 '('           Punctuation
-'='           Name.Function
+'='           Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
-'%'           Name.Function
+'%'           Name.Function.Call
 ' '           Text.Whitespace
 'n'           Name.Variable
 ' '           Text.Whitespace
@@ -303,8 +314,9 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'filter'      Name.Builtin
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'filter'      Name.Function
 ' '           Text.Whitespace
 '['           Punctuation
 'pred'        Name.Variable
@@ -341,7 +353,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'pred'        Name.Function
+'pred'        Name.Function.Call
 ' '           Text.Whitespace
 'val'         Name.Variable
 ')'           Punctuation
@@ -358,8 +370,10 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'inc '        Name.Builtin
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'inc'         Name.Function
+' '           Text.Whitespace
 '['           Punctuation
 'n'           Name.Variable
 ']'           Punctuation
@@ -367,13 +381,13 @@
 '"Increment n by 1"' Literal.String
 '\n  '        Text.Whitespace
 '('           Punctuation
-'_numeric-check' Name.Function
+'_numeric-check' Name.Function.Call
 ' '           Text.Whitespace
 'n'           Name.Variable
 ')'           Punctuation
 '\n  '        Text.Whitespace
 '('           Punctuation
-'+'           Name.Function
+'+'           Name.Function.Call
 ' '           Text.Whitespace
 'n'           Name.Variable
 ' '           Text.Whitespace
@@ -383,8 +397,10 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'instance? '  Name.Builtin
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'instance?'   Name.Function
+' '           Text.Whitespace
 '['           Punctuation
 'klass'       Name.Variable
 ' '           Text.Whitespace
@@ -402,8 +418,10 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'iterable? '  Name.Builtin
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'iterable?'   Name.Function
+' '           Text.Whitespace
 '['           Punctuation
 'x'           Name.Variable
 ']'           Punctuation
@@ -425,7 +443,7 @@
 ')'           Punctuation
 '\n       '   Text.Whitespace
 '('           Punctuation
-'catch'       Name.Function
+'catch'       Name.Function.Call
 ' '           Text.Whitespace
 '['           Punctuation
 'Exception'   Name.Exception
@@ -438,8 +456,10 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'iterate '    Name.Builtin
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'iterate'     Name.Function
+' '           Text.Whitespace
 '['           Punctuation
 'f'           Name.Variable
 ' '           Text.Whitespace
@@ -469,7 +489,7 @@
 'val'         Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'f'           Name.Function
+'f'           Name.Function.Call
 ' '           Text.Whitespace
 'val'         Name.Variable
 ')'           Punctuation
@@ -479,8 +499,10 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'iterator? '  Name.Builtin
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'iterator?'   Name.Function
+' '           Text.Whitespace
 '['           Punctuation
 'x'           Name.Variable
 ']'           Punctuation
@@ -491,7 +513,7 @@
 'try'         Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'='           Name.Function
+'='           Name.Function.Call
 ' '           Text.Whitespace
 'x'           Name.Variable
 ' '           Text.Whitespace
@@ -503,7 +525,7 @@
 ')'           Punctuation
 '\n       '   Text.Whitespace
 '('           Punctuation
-'catch'       Name.Function
+'catch'       Name.Function.Call
 ' '           Text.Whitespace
 '['           Punctuation
 'TypeError'   Name.Exception
@@ -516,8 +538,10 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'neg? '       Name.Builtin
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'neg?'        Name.Function
+' '           Text.Whitespace
 '['           Punctuation
 'n'           Name.Variable
 ']'           Punctuation
@@ -525,13 +549,13 @@
 '"Return true if n is < 0"' Literal.String
 '\n  '        Text.Whitespace
 '('           Punctuation
-'_numeric-check' Name.Function
+'_numeric-check' Name.Function.Call
 ' '           Text.Whitespace
 'n'           Name.Variable
 ')'           Punctuation
 '\n  '        Text.Whitespace
 '('           Punctuation
-'<'           Name.Function
+'<'           Name.Function.Call
 ' '           Text.Whitespace
 'n'           Name.Variable
 ' '           Text.Whitespace
@@ -541,8 +565,10 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'none? '      Name.Builtin
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'none?'       Name.Function
+' '           Text.Whitespace
 '['           Punctuation
 'x'           Name.Variable
 ']'           Punctuation
@@ -559,8 +585,10 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'numeric? '   Name.Builtin
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'numeric?'    Name.Function
+' '           Text.Whitespace
 '['           Punctuation
 'x'           Name.Variable
 ']'           Punctuation
@@ -580,8 +608,10 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'nth '        Name.Builtin
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'nth'         Name.Function
+' '           Text.Whitespace
 '['           Punctuation
 'coll'        Name.Variable
 ' '           Text.Whitespace
@@ -594,7 +624,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'not'         Name.Function
+'not'         Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
 'neg? '       Name.Builtin
@@ -633,7 +663,7 @@
 ')'           Punctuation
 '\n           ' Text.Whitespace
 '('           Punctuation
-'catch'       Name.Function
+'catch'       Name.Function.Call
 ' '           Text.Whitespace
 '['           Punctuation
 'IndexError'  Name.Exception
@@ -654,7 +684,7 @@
 ')'           Punctuation
 '\n           ' Text.Whitespace
 '('           Punctuation
-'catch'       Name.Function
+'catch'       Name.Function.Call
 ' '           Text.Whitespace
 '['           Punctuation
 'IndexError'  Name.Exception
@@ -671,8 +701,10 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'odd? '       Name.Builtin
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'odd?'        Name.Function
+' '           Text.Whitespace
 '['           Punctuation
 'n'           Name.Variable
 ']'           Punctuation
@@ -680,16 +712,16 @@
 '"Return true if n is an odd number"' Literal.String
 '\n  '        Text.Whitespace
 '('           Punctuation
-'_numeric-check' Name.Function
+'_numeric-check' Name.Function.Call
 ' '           Text.Whitespace
 'n'           Name.Variable
 ')'           Punctuation
 '\n  '        Text.Whitespace
 '('           Punctuation
-'='           Name.Function
+'='           Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
-'%'           Name.Function
+'%'           Name.Function.Call
 ' '           Text.Whitespace
 'n'           Name.Variable
 ' '           Text.Whitespace
@@ -702,8 +734,10 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'pos? '       Name.Builtin
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'pos?'        Name.Function
+' '           Text.Whitespace
 '['           Punctuation
 'n'           Name.Variable
 ']'           Punctuation
@@ -711,13 +745,13 @@
 '"Return true if n is > 0"' Literal.String
 '\n  '        Text.Whitespace
 '('           Punctuation
-'_numeric_check' Name.Function
+'_numeric_check' Name.Function.Call
 ' '           Text.Whitespace
 'n'           Name.Variable
 ')'           Punctuation
 '\n  '        Text.Whitespace
 '('           Punctuation
-'>'           Name.Function
+'>'           Name.Function.Call
 ' '           Text.Whitespace
 'n'           Name.Variable
 ' '           Text.Whitespace
@@ -727,8 +761,10 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'remove '     Name.Builtin
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'remove'      Name.Function
+' '           Text.Whitespace
 '['           Punctuation
 'pred'        Name.Variable
 ' '           Text.Whitespace
@@ -764,10 +800,10 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'not'         Name.Function
+'not'         Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
-'pred'        Name.Function
+'pred'        Name.Function.Call
 ' '           Text.Whitespace
 'val'         Name.Variable
 ')'           Punctuation
@@ -785,8 +821,10 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'repeat '     Name.Builtin
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'repeat'      Name.Function
+' '           Text.Whitespace
 '['           Punctuation
 'x'           Name.Variable
 ' '           Text.Whitespace
@@ -862,14 +900,16 @@
 ')'           Punctuation
 '\n  '        Text.Whitespace
 '('           Punctuation
-'dispatch'    Name.Function
+'dispatch'    Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'repeatedly ' Name.Builtin
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'repeatedly'  Name.Function
+' '           Text.Whitespace
 '['           Punctuation
 'func'        Name.Variable
 ']'           Punctuation
@@ -885,7 +925,7 @@
 'yield'       Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'func'        Name.Function
+'func'        Name.Function.Call
 ')'           Punctuation
 ')'           Punctuation
 ')'           Punctuation
@@ -893,8 +933,10 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'take '       Name.Builtin
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'take'        Name.Function
+' '           Text.Whitespace
 '['           Punctuation
 'count'       Name.Variable
 ' '           Text.Whitespace
@@ -945,8 +987,9 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'take-nth'    Name.Variable
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'take-nth'    Name.Function
 ' '           Text.Whitespace
 '['           Punctuation
 'n'           Name.Variable
@@ -1038,8 +1081,9 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'take-while'  Name.Variable
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'take-while'  Name.Function
 ' '           Text.Whitespace
 '['           Punctuation
 'pred'        Name.Variable
@@ -1076,7 +1120,7 @@
 'if'          Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'pred'        Name.Function
+'pred'        Name.Function.Call
 ' '           Text.Whitespace
 'val'         Name.Variable
 ')'           Punctuation
@@ -1097,8 +1141,10 @@
 '\n\n'        Text.Whitespace
 
 '('           Punctuation
-'defn '       Keyword.Declaration
-'zero? '      Name.Builtin
+'defn'        Keyword.Declaration
+' '           Text.Whitespace
+'zero?'       Name.Function
+' '           Text.Whitespace
 '['           Punctuation
 'n'           Name.Variable
 ']'           Punctuation
@@ -1106,13 +1152,13 @@
 '"Return true if n is 0"' Literal.String
 '\n  '        Text.Whitespace
 '('           Punctuation
-'_numeric_check' Name.Function
+'_numeric_check' Name.Function.Call
 ' '           Text.Whitespace
 'n'           Name.Variable
 ')'           Punctuation
 '\n  '        Text.Whitespace
 '('           Punctuation
-'='           Name.Function
+'='           Name.Function.Call
 ' '           Text.Whitespace
 'n'           Name.Variable
 ' '           Text.Whitespace

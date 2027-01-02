@@ -1,0 +1,42 @@
+---input---
+Feature: F
+  Scenario: Empty
+  Scenario: S
+    Given 1
+    When 2
+    Then 3
+
+---tokens---
+'Feature'     Keyword
+':'           Keyword
+' F'          Generic.Heading
+'\n'          Text
+
+'  '          Text
+'Scenario'    Keyword
+':'           Keyword
+' Empty'      Generic.Subheading
+'\n'          Text
+
+'  '          Text
+'Scenario'    Keyword
+':'           Keyword
+' S'          Generic.Subheading
+'\n'          Text
+
+'    '        Text
+'Given '      Keyword
+'1'           Literal.Number
+'\n'          Text
+
+'    '        Text
+'When '       Keyword
+'2'           Literal.Number
+''            Keyword
+'\n'          Text
+
+'    '        Text
+'Then '       Keyword
+'3'           Literal.Number
+''            Keyword
+'\n'          Text

@@ -39,8 +39,11 @@ class EmacsStyle(Style):
 
         Name.Builtin:              "#AA22FF",
         Name.Function:             "#00A000",
+        Name.Function.Call:        "noinherit",
         Name.Class:                "#0000FF",
+        Name.Class.Ref:            "noinherit",
         Name.Namespace:            "bold #0000FF",
+        Name.Namespace.Ref:        "nobold",
         Name.Exception:            "bold #D2413A",
         Name.Variable:             "#B8860B",
         Name.Constant:             "#880000",

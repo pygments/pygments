@@ -1,0 +1,29 @@
+Used to backtrack exponentially on comments with several ``!``.
+
+---input---
+[ Main; print (The !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+ x); ];
+
+---tokens---
+'['           Punctuation
+' '           Text
+'Main'        Name.Function
+';'           Punctuation
+' '           Text
+'print'       Keyword
+' '           Text
+'('           Punctuation
+''            Text
+'The'         Name
+' '           Text
+'!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!' Comment.Single
+'\n '         Text
+''            Text
+'x'           Name
+')'           Punctuation
+';'           Punctuation
+' '           Text
+']'           Punctuation
+''            Punctuation
+';'           Punctuation
+'\n'          Text

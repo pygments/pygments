@@ -210,8 +210,8 @@ def test_data_types(lexer, text):
     ),
 )
 def test_functions(lexer, text):
-    assert list(lexer.get_tokens(text + '('))[0] == (Name.Function, text)
-    assert list(lexer.get_tokens(text + ' ('))[0] == (Name.Function, text)
+    assert list(lexer.get_tokens(text + '('))[0] == (Name.Builtin, text)
+    assert list(lexer.get_tokens(text + ' ('))[0] == (Name.Builtin, text)
 
 
 @pytest.mark.parametrize(
@@ -264,7 +264,7 @@ def test_operators(lexer, text):
     (
         ('abc.efg', (Name, Punctuation, Name)),
         ('abc,efg', (Name, Punctuation, Name)),
-        ('MAX(abc)', (Name.Function, Punctuation, Name, Punctuation)),
+        ('MAX(abc)', (Name.Builtin, Punctuation, Name, Punctuation)),
         ('efg;', (Name, Punctuation)),
     ),
 )

@@ -38,6 +38,7 @@ class SasStyle(Style):
         Keyword.Constant:      'bold',
         Name.Builtin:          '#2c2cff',
         Name.Function:         'bold italic',
+        Name.Function.Call:    'nobold noitalic',
         Name.Variable:         'bold #2c2cff',
         Generic:               '#2c2cff',
         Generic.Emph:          '#008800',

@@ -95,7 +95,7 @@
 ' '           Text.Whitespace
 '|'           Punctuation
 ' '           Text.Whitespace
-'upcase'      Name.Function
+'upcase'      Name.Function.Call
 ' '           Text.Whitespace
 '}}'          Punctuation
 '\n'          Text.Whitespace
@@ -108,11 +108,11 @@
 ' '           Text.Whitespace
 '|'           Punctuation
 ' '           Text.Whitespace
-'textilize'   Name.Function
+'textilize'   Name.Function.Call
 ' '           Text.Whitespace
 '|'           Punctuation
 ' '           Text.Whitespace
-'markdownify' Name.Function
+'markdownify' Name.Function.Call
 ' '           Text.Whitespace
 '}}'          Punctuation
 '\n'          Text.Whitespace
@@ -127,11 +127,11 @@
 ' '           Text.Whitespace
 '|'           Punctuation
 ' '           Text.Whitespace
-'textilize'   Name.Function
+'textilize'   Name.Function.Call
 ' '           Text.Whitespace
 '|'           Punctuation
 ' '           Text.Whitespace
-'markdownify' Name.Function
+'markdownify' Name.Function.Call
 ' '           Text.Whitespace
 '}}'          Punctuation
 '\n'          Text.Whitespace
@@ -142,7 +142,7 @@
 ' '           Text.Whitespace
 '|'           Punctuation
 ' '           Text.Whitespace
-'truncate'    Name.Function
+'truncate'    Name.Function.Call
 ':'           Punctuation
 ' '           Text.Whitespace
 '100'         Literal.Number.Integer

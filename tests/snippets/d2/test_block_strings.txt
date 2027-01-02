@@ -1,0 +1,57 @@
+A block string has a tag that selects the language of its content, and one
+without its end goes to the end of the text.
+
+---input---
+a: |md
+  # a *title*
+|
+b: |||go
+  func f() {}
+|||
+c: |unterminated
+  and more
+
+---tokens---
+'a'           Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'|md'         Literal.String.Delimiter
+'\n'          Text.Whitespace
+
+' '           Text
+' '           Text
+'#'           Text
+' '           Text
+'a'           Text
+' '           Text
+'*title*'     Generic.Emph
+'\n'          Text.Whitespace
+
+'|'           Literal.String.Delimiter
+'\n'          Text.Whitespace
+
+'b'           Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'|||go'       Literal.String.Delimiter
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'func'        Keyword.Declaration
+' '           Text.Whitespace
+'f'           Name.Other
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'|||'         Literal.String.Delimiter
+'\n'          Text.Whitespace
+
+'c'           Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'|unterminated' Literal.String.Delimiter
+'\n  and more\n' Literal.String

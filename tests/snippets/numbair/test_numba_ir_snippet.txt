@@ -21,7 +21,7 @@ label 0
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'arg'         Name.Function
+'arg'         Name.Function.Call
 '('           Punctuation
 '0'           Literal.Number
 ','           Punctuation
@@ -40,7 +40,7 @@ label 0
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'const'       Name.Function
+'const'       Name.Function.Call
 '('           Punctuation
 'int'         Name.Constant
 ','           Punctuation
@@ -102,7 +102,7 @@ label 0
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'cast'        Name.Function
+'cast'        Name.Function.Call
 '('           Punctuation
 'value'       Name.Attribute
 '='           Punctuation

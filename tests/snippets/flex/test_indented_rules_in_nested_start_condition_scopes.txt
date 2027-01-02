@@ -1,0 +1,73 @@
+---input---
+%%
+<ONE>{
+  [a-z]+ { BEGIN(TWO); }
+  <TWO>{
+    \" return yytext[0];
+  }
+  [[:digit:]]+ ECHO;
+}
+next return yyleng;
+
+---tokens---
+'%%\n'        Comment.Preproc
+
+'<ONE>'       Name.Label
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'['           Literal.String.Regex
+'a-z'         Literal.String.Regex
+']'           Literal.String.Regex
+'+'           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'BEGIN'       Name.Builtin
+'('           Punctuation
+'TWO'         Name
+')'           Punctuation
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'<TWO>'       Name.Label
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'\\"'         Literal.String.Escape
+' '           Text.Whitespace
+'return'      Keyword
+' '           Text.Whitespace
+'yytext'      Name.Builtin
+'['           Punctuation
+'0'           Literal.Number.Integer
+']'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'  }\n'       Punctuation
+
+'  '          Text.Whitespace
+'['           Literal.String.Regex
+'[:digit:]'   Literal.String.Regex
+']'           Literal.String.Regex
+'+'           Operator
+' '           Text.Whitespace
+'ECHO'        Name.Builtin
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}\n'         Punctuation
+
+'next'        Literal.String.Regex
+' '           Text.Whitespace
+'return'      Keyword
+' '           Text.Whitespace
+'yyleng'      Name.Builtin
+';'           Punctuation
+'\n'          Text.Whitespace

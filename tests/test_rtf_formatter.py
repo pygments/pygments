@@ -11,6 +11,7 @@ import itertools
 import re
 import pytest
 
+from pygments import highlight
 from pygments.formatters import RtfFormatter
 from pygments.lexers import CppLexer, PythonLexer
 from pygments.lexers.special import TextLexer
@@ -122,8 +123,10 @@ def test_single_characters():
 def test_double_characters():
     t = 'က 힣 ↕ ↕︎ 鼖'
     result = format_rtf(t)
-    expected = (r'{\u4096} {\u55203} {\u8597} '
-                r'{\u8597}{\u65038} {\u55422}{\u56859}')
+    # Code points above 32767 are written as negative numbers, because the
+    # argument of an RTF \u escape is a signed 16 bit integer.
+    expected = (r'{\u4096} {\u-10333} {\u8597} '
+                r'{\u8597}{\u-498} {\u-10114}{\u-8677}')
     msg = _build_message(t=t, result=result, expected=expected)
     assert result.endswith(expected+foot), msg
 
@@ -274,6 +277,16 @@ def test_linenos_off_hl_lines():
                 r'}' + '\n')
     msg = _build_message(t=t, result=result, expected=expected)
     assert result.endswith(expected), msg
+
+
+@pytest.mark.parametrize(('text', 'lines', 'ending'), [
+    ('first\nlast', [2], r'{\highlight1 last}}' + '\n'),
+    ('first\nlast\n', [2], r'{\highlight1 last\par}' + '\n}\n'),
+])
+def test_rtf_closes_final_line_highlight(text, lines, ending):
+    lexer = TextLexer(stripnl=False, ensurenl=False)
+    result = highlight(text, lexer, RtfFormatter(hl_lines=lines))
+    assert result.endswith(ending)
 
 
 def test_hl_linenostart_no_lines_highlighted():
@@ -587,3 +600,21 @@ def test_colors_that_are_not_six_digit_hex():
     assert r'\red127\green0\blue0;' in result      # border
     assert 'var(' not in result
     assert 'transparent' not in result
+
+
+@pytest.mark.parametrize('char, expected', [
+    ('\u00e9', [233]),          # Latin-1, unchanged
+    ('\u4e00', [19968]),        # CJK below the signed 16 bit limit, unchanged
+    ('\u8000', [-32768]),       # CJK at the limit
+    ('\u9fa5', [-24667]),       # CJK above the limit
+    ('\U0001f600', [-10179, -8704]),   # non-BMP, emitted as a surrogate pair
+    ('\U0010ffff', [-9217, -8193]),    # the last code point
+])
+def test_rtf_unicode_is_signed_16_bit(char, expected):
+    r"""The argument of an RTF \u escape is a signed 16 bit integer.
+
+    Code points above 32767 have to be written as negative numbers, so
+    '\u8000' is '\u-32768' and not '\u32768'.
+    """
+    result = format_rtf(char)
+    assert [int(n) for n in re.findall(r'\\u(-?\d+)', result)] == expected

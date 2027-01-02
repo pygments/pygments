@@ -47,6 +47,10 @@ class MagikLexer(RegexLexer):
             # Variables
             (r"(?i)\b(_dynamic|_global|_import|_local|_constant|_class)\b", Keyword),
             # Method
+            (r"(?i)\b(_method)([ \t]+)([\w?!]+:[\w?!]+)(\.)([\w?!]+)",
+             bygroups(Keyword, Whitespace, Name.Variable.Global, Punctuation, Name.Function)),
+            (r"(?i)\b(_method)([ \t]+)([\w?!]+)(\.)([\w?!]+)",
+             bygroups(Keyword, Whitespace, Name, Punctuation, Name.Function)),
             (r"(?i)\b(_abstract|_private|_iter|_method|_endmethod)\b", Keyword),
             # Procedure
             (r"(?i)\b_proc\b", Keyword),
@@ -87,7 +91,7 @@ class MagikLexer(RegexLexer):
             (r"(?i)\b_package\b", Name.Builtin),
             (r"(?i)\b_thisthread\b", Name.Builtin, "operand"),
             # Special keywords
-            (r"(?i)\b(_self|_super|_clone)\b", Name.Class, "operand"),
+            (r"(?i)\b(_self|_super|_clone)\b", Name.Builtin.Pseudo, "operand"),
             # Kleenean
             (r"(?i)\b(_true|_false|_maybe)\b", Literal, "operand"),
             # Unset
@@ -127,10 +131,11 @@ class MagikLexer(RegexLexer):
             (r"![\w?!]+!", Name.Variable, "operand"),
             (r"[\w?!]+:[\w?!]+", Name.Variable.Global, "operand"),
             (r"@[\w?!:]+", Name.Label, "operand"),
+            (r"[\w?!]+(?=[ \t]*\()", Name.Function.Call, "operand"),
             (r"[\w?!]+", Name, "operand"),
             # Strings
-            (r'"([^"\\\n]|\\.)*"', String.Double, "operand"),
-            (r"'([^'\\\n]|\\.)*'", String.Single, "operand"),
+            (r'(?<!\\)"([^"\\\n]|\\.)*"', String.Double, "operand"),
+            (r"(?<!\\)'([^'\\\n]|\\.)*'", String.Single, "operand"),
             # Character literal
             (r"%([a-zA-Z][a-zA-Z0-9_?!]*|.| )", String.Char, "operand"),
             (r"\\", String.Regex),

@@ -1,0 +1,44 @@
+Used to backtrack exponentially on comments with several ``--``.
+
+---input---
+type ------------------------------------------------------------
+= 1
+type -- comment
+Foo = number
+export type -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+= 1
+
+---tokens---
+'type'        Name.Variable
+' '           Text.Whitespace
+'------------------------------------------------------------' Comment.Single
+'\n'          Text.Whitespace
+
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Float
+'\n'          Text.Whitespace
+
+'type'        Keyword.Reserved
+' '           Text.Whitespace
+'-- comment'  Comment.Single
+'\n'          Text.Whitespace
+
+'Foo'         Name.Class
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'number'      Name.Class.Ref
+'\n'          Text.Whitespace
+
+'export'      Keyword.Reserved
+' '           Text.Whitespace
+'type'        Name.Variable
+' '           Text.Whitespace
+'-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- ' Comment.Single
+'\n'          Text.Whitespace
+
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Float
+'\n'          Text.Whitespace

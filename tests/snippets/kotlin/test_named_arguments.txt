@@ -1,0 +1,170 @@
+---input---
+execute(context = Context(), str = "string")
+execute(
+    `argument name` = 1,
+    other = outer(inner(value = 1))
+)
+@Annotation(value = "text") class Example
+execute(action = { value -> println(value) })
+execute(value == other)
+fun execute(value: Int = 1) {}
+class Example(val value: Int = 1)
+val (value, other) = pair
+"(value = 1)" // (other = 2)
+
+---tokens---
+'execute'     Name
+'('           Punctuation
+'context'     Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'Context'     Name
+'('           Punctuation
+')'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'str'         Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"'           Literal.String
+'string'      Literal.String
+'"'           Literal.String
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'execute'     Name
+'('           Punctuation
+'\n    '      Text.Whitespace
+'`argument name`' Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+','           Punctuation
+'\n    '      Text.Whitespace
+'other'       Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'outer'       Name
+'('           Punctuation
+'inner'       Name
+'('           Punctuation
+'value'       Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+')'           Punctuation
+')'           Punctuation
+'\n'          Text.Whitespace
+
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'@Annotation' Name.Decorator
+'('           Punctuation
+'value'       Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"'           Literal.String
+'text'        Literal.String
+'"'           Literal.String
+')'           Punctuation
+' '           Text.Whitespace
+'class'       Keyword.Declaration
+' '           Text.Whitespace
+'Example'     Name.Class
+'\n'          Text.Whitespace
+
+'execute'     Name
+'('           Punctuation
+'action'      Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'value'       Name
+' '           Text.Whitespace
+'-'           Operator
+'>'           Operator
+' '           Text.Whitespace
+'println'     Name
+'('           Punctuation
+'value'       Name
+')'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'execute'     Name
+'('           Punctuation
+'value'       Name
+' '           Text.Whitespace
+'='           Operator
+'='           Operator
+' '           Text.Whitespace
+'other'       Name
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'fun'         Keyword.Declaration
+' '           Text.Whitespace
+'execute'     Name.Function
+'('           Punctuation
+'value'       Name
+':'           Punctuation
+' '           Text.Whitespace
+'Int'         Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'class'       Keyword.Declaration
+' '           Text.Whitespace
+'Example'     Name.Class
+'('           Punctuation
+'val'         Keyword.Declaration
+' '           Text.Whitespace
+'value'       Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'Int'         Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'val'         Keyword.Declaration
+' '           Text.Whitespace
+'('           Punctuation
+'value'       Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'other'       Name.Variable
+')'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'pair'        Name
+'\n'          Text.Whitespace
+
+'"'           Literal.String
+'(value = 1)' Literal.String
+'"'           Literal.String
+' '           Text.Whitespace
+'// (other = 2)' Comment.Single
+'\n'          Text.Whitespace

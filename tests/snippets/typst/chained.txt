@@ -12,13 +12,13 @@
 ---tokens---
 '#datetime'   Name.Variable
 '.'           Punctuation
-'today'       Name.Function
+'today'       Name.Function.Call
 '('           Punctuation
 '\n  \n'      Text.Whitespace
 
 ')'           Punctuation
 '.'           Punctuation
-'display'     Name.Function
+'display'     Name.Function.Call
 '('           Punctuation
 '\n  '        Text.Whitespace
 '"foo"'       Literal.String.Double
@@ -47,12 +47,12 @@
 'bar'         Text
 '\n'          Text.Whitespace
 
-'#baz'        Name.Function
+'#baz'        Name.Function.Call
 '['           Punctuation
 'something()' Text
 ']'           Punctuation
 '.'           Punctuation
-'more'        Name.Function
+'more'        Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 'text()'      Text
@@ -60,7 +60,7 @@
 
 '#foo'        Name.Variable
 '.'           Punctuation
-'bar'         Name.Function
+'bar'         Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation

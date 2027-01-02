@@ -75,7 +75,7 @@ class LilyPondLexer(SchemeLexer):
     def get_tokens_unprocessed(self, text):
         """Highlight Scheme variables as LilyPond builtins when applicable."""
         for index, token, value in super().get_tokens_unprocessed(text):
-            if token is Token.Name.Function or token is Token.Name.Variable:
+            if token is Token.Name.Function.Call or token is Token.Name.Variable:
                 if value in scheme_functions:
                     token = Token.Name.Builtin.SchemeFunction
             elif token is Token.Name.Builtin:

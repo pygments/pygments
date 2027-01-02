@@ -1,0 +1,111 @@
+# Sigils on string literals, https://www.erlang.org/eeps/eep-0066.html
+
+---input---
+A = ~"caf\x{e9}",
+B = ~b"a\"b",
+C = ~s{a "b"},
+D = ~B[\d+"\s*],
+E = ~S/C:\dir/,
+F = [~`x`, ~#y#, ~'z', ~|v|, ~(u), ~<t>].
+
+---tokens---
+'A'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'~'           Literal.String.Affix
+'"'           Literal.String
+'caf'         Literal.String
+'\\x{e9}'     Literal.String.Escape
+'"'           Literal.String
+','           Punctuation
+'\n'          Text.Whitespace
+
+'B'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'~b'          Literal.String.Affix
+'"'           Literal.String
+'a'           Literal.String
+'\\"'         Literal.String.Escape
+'b'           Literal.String
+'"'           Literal.String
+','           Punctuation
+'\n'          Text.Whitespace
+
+'C'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'~s'          Literal.String.Affix
+'{'           Literal.String
+'a "b"'       Literal.String
+'}'           Literal.String
+','           Punctuation
+'\n'          Text.Whitespace
+
+'D'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'~B'          Literal.String.Affix
+'['           Literal.String
+'\\d+"\\s*'   Literal.String
+']'           Literal.String
+','           Punctuation
+'\n'          Text.Whitespace
+
+'E'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'~S'          Literal.String.Affix
+'/'           Literal.String
+'C:\\dir'     Literal.String
+'/'           Literal.String
+','           Punctuation
+'\n'          Text.Whitespace
+
+'F'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'['           Punctuation
+'~'           Literal.String.Affix
+'`'           Literal.String
+'x'           Literal.String
+'`'           Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'~'           Literal.String.Affix
+'#'           Literal.String
+'y'           Literal.String
+'#'           Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'~'           Literal.String.Affix
+"'"           Literal.String
+'z'           Literal.String
+"'"           Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'~'           Literal.String.Affix
+'|'           Literal.String
+'v'           Literal.String
+'|'           Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'~'           Literal.String.Affix
+'('           Literal.String
+'u'           Literal.String
+')'           Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'~'           Literal.String.Affix
+'<'           Literal.String
+'t'           Literal.String
+'>'           Literal.String
+']'           Punctuation
+'.'           Punctuation
+'\n'          Text.Whitespace

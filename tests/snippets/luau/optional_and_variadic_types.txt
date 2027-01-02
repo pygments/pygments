@@ -1,0 +1,81 @@
+---input---
+type A<T...> =
+  | "a"
+  | B.C?
+local function f<T...>(x: number?, ...: T...): ...string end
+local s = v :: any .. "a"
+
+---tokens---
+'type'        Keyword.Reserved
+' '           Text.Whitespace
+'A'           Name.Class
+'<'           Punctuation
+'T'           Name.Class.Ref
+'...'         Punctuation
+'>'           Punctuation
+' '           Text.Whitespace
+'='           Punctuation
+'\n  '        Text.Whitespace
+'|'           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'a'           Literal.String.Double
+'"'           Literal.String.Double
+'\n  '        Text.Whitespace
+'|'           Punctuation
+' '           Text.Whitespace
+'B'           Name.Class.Ref
+'.'           Punctuation
+'C'           Name.Class.Ref
+'?'           Punctuation
+'\n'          Text.Whitespace
+
+'local'       Keyword.Declaration
+' '           Text.Whitespace
+'function'    Keyword.Reserved
+' '           Text.Whitespace
+'f'           Name.Function
+'<'           Punctuation
+'T'           Name.Class.Ref
+'...'         Punctuation
+'>'           Punctuation
+'('           Punctuation
+'x'           Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'number'      Name.Class.Ref
+'?'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'...'         Punctuation
+':'           Punctuation
+' '           Text.Whitespace
+'T'           Name.Class.Ref
+'...'         Punctuation
+')'           Punctuation
+':'           Punctuation
+' '           Text.Whitespace
+'...'         Punctuation
+'string'      Name.Class.Ref
+' '           Text.Whitespace
+'end'         Keyword.Reserved
+'\n'          Text.Whitespace
+
+'local'       Keyword.Declaration
+' '           Text.Whitespace
+'s'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'v'           Name.Variable
+' '           Text.Whitespace
+'::'          Punctuation
+' '           Text.Whitespace
+'any'         Name.Class.Ref
+' '           Text.Whitespace
+'..'          Operator
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'a'           Literal.String.Double
+'"'           Literal.String.Double
+'\n'          Text.Whitespace

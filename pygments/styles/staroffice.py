@@ -9,7 +9,7 @@
 """
 
 from pygments.style import Style
-from pygments.token import Comment, Error, Literal, Name, Token
+from pygments.token import Comment, Error, Generic, Literal, Name, Token
 
 
 __all__ = ['StarofficeStyle']
@@ -28,4 +28,6 @@ class StarofficeStyle(Style):
         Error:                  '#800000',   # Maroon
         Literal:                '#EE0000',   # Red
         Name:                   '#008000',   # Green
+        Generic.Heading:        'bold #008000',   # Green
+        Generic.Subheading:     '#008000',   # Green
     }

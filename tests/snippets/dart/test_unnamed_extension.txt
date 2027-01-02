@@ -1,0 +1,35 @@
+---input---
+extension on String {}
+extension NumberParsing on String {}
+class onboarding {}
+
+---tokens---
+'extension'   Keyword.Declaration
+' '           Text.Whitespace
+'on'          Keyword.Declaration
+' '           Text.Whitespace
+'String'      Keyword.Type
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'extension'   Keyword.Declaration
+' '           Text.Whitespace
+'NumberParsing' Name.Class
+' '           Text.Whitespace
+'on'          Keyword.Declaration
+' '           Text.Whitespace
+'String'      Keyword.Type
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'class'       Keyword.Declaration
+' '           Text.Whitespace
+'onboarding'  Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace

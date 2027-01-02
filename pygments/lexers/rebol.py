@@ -65,7 +65,7 @@ class RebolLexer(RegexLexer):
             r'seventh|eighth|ninth|tenth|last|path|find|select|make|to|copy\*|'
             r'insert|remove|change|poke|clear|trim|sort|min|max|abs|cp|'
             r'copy)$', word):
-            yield match.start(), Name.Function, word
+            yield match.start(), Name.Builtin, word
         elif re.match(
             r'(error|source|input|license|help|install|echo|Usage|with|func|'
             r'throw-on-error|function|does|has|context|probe|\?\?|as-pair|'
@@ -143,7 +143,8 @@ class RebolLexer(RegexLexer):
             (r'[\[\]()]', Generic.Strong),
             (r'[a-z][^(^{"\s:)\[\]]*://[^(^{"\s)]*', Name.Decorator),  # url
             (r'mailto:[^(^{"@\s)]+@[^(^{"@\s)]+', Name.Decorator),  # url
-            (r'[^(^{"@\s)\[\]]+@[^(^{"@\s)]+', Name.Decorator),     # email
+            (r'(?<![^(^{"@\s)\[\]])[^(^{"@\s)\[\]]+@[^(^{"@\s)]+',
+             Name.Decorator),     # email
             (r'comment\s"', Comment, 'commentString1'),
             (r'comment\s\{', Comment, 'commentString2'),
             (r'comment\s\[', Comment, 'commentBlock'),
@@ -170,7 +171,7 @@ class RebolLexer(RegexLexer):
             (r'\}', String, '#pop'),
         ],
         'stringFile': [
-            (r'[^(^")]+', Name.Decorator),
+            (r'[^"^]+', Name.Decorator),
             (escape_re, Name.Decorator),
             (r'\^.', Name.Decorator),
             (r'"', Name.Decorator, '#pop'),
@@ -222,7 +223,7 @@ class RebolLexer(RegexLexer):
             (r'\]', Comment, '#pop'),
             (r'"', Comment, "commentString1"),
             (r'\{', Comment, "commentString2"),
-            (r'[^(\[\]"{)]+', Comment),
+            (r'[^\[\]"{]+', Comment),
         ],
     }
 
@@ -271,7 +272,7 @@ class RedLexer(RegexLexer):
                       r'length\?|next|pick|poke|remove|reverse|select|sort|skip|swap|tail|tail\?|'
                       r'take|trim|create|close|delete|modify|open|open\?|query|read|rename|'
                       r'update|write)$', word):
-            yield match.start(), Name.Function, word
+            yield match.start(), Name.Builtin, word
         elif re.match(r'(yes|on|no|off|true|false|tab|cr|lf|newline|escape|slash|sp|space|null|'
                       r'none|crlf|dot|null-byte)$', word):
             yield match.start(), Name.Builtin.Pseudo, word
@@ -335,7 +336,8 @@ class RedLexer(RegexLexer):
             (r'[\[\]()]', Generic.Strong),
             (r'[a-z][^(^{"\s:)\[\]]*://[^(^{"\s)]*', Name.Decorator),  # url
             (r'mailto:[^(^{"@\s)]+@[^(^{"@\s)]+', Name.Decorator),  # url
-            (r'[^(^{"@\s)\[\]]+@[^(^{"@\s)]+', Name.Decorator),     # email
+            (r'(?<![^(^{"@\s)\[\]])[^(^{"@\s)\[\]]+@[^(^{"@\s)]+',
+             Name.Decorator),     # email
             (r'comment\s"', Comment, 'commentString1'),
             (r'comment\s\{', Comment, 'commentString2'),
             (r'comment\s\[', Comment, 'commentBlock'),
@@ -362,7 +364,7 @@ class RedLexer(RegexLexer):
             (r'\}', String, '#pop'),
         ],
         'stringFile': [
-            (r'[^(^")]+', Name.Decorator),
+            (r'[^"^]+', Name.Decorator),
             (escape_re, Name.Decorator),
             (r'\^.', Name.Decorator),
             (r'"', Name.Decorator, '#pop'),
@@ -414,6 +416,6 @@ class RedLexer(RegexLexer):
             (r'\]', Comment, '#pop'),
             (r'"', Comment, "commentString1"),
             (r'\{', Comment, "commentString2"),
-            (r'[^(\[\]"{)]+', Comment),
+            (r'[^\[\]"{]+', Comment),
         ],
     }

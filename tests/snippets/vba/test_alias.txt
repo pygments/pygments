@@ -1,0 +1,62 @@
+---input---
+Public Sub Hello()
+    Dim ws As Worksheet
+    Set ws = ThisWorkbook.Sheets("Sheet1")
+    ws.Cells(1, 1).Value = 2 ' set A1
+End Sub
+
+---tokens---
+'Public'      Keyword
+' '           Text.Whitespace
+'Sub'         Keyword
+' '           Text.Whitespace
+'Hello'       Name.Function
+'('           Punctuation
+')'           Punctuation
+'\n    '      Text.Whitespace
+'Dim'         Keyword
+' '           Text.Whitespace
+'ws'          Name
+' '           Text.Whitespace
+'As'          Operator.Word
+' '           Text.Whitespace
+'Worksheet'   Name
+'\n    '      Text.Whitespace
+'Set'         Keyword
+' '           Text.Whitespace
+'ws'          Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'ThisWorkbook' Name
+'.'           Punctuation
+'Sheets'      Name
+'('           Punctuation
+'"'           Literal.String
+'Sheet1'      Literal.String
+'"'           Literal.String
+')'           Punctuation
+'\n    '      Text.Whitespace
+'ws'          Name
+'.'           Punctuation
+'Cells'       Name
+'('           Punctuation
+'1'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+')'           Punctuation
+'.'           Punctuation
+'Value'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+' '           Text.Whitespace
+"' set A1"    Comment
+'\n'          Text.Whitespace
+
+'End'         Keyword
+' '           Text.Whitespace
+'Sub'         Keyword
+'\n'          Text.Whitespace

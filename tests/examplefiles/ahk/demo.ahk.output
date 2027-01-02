@@ -161,7 +161,7 @@
 
 '#If'         Name
 ' '           Text.Whitespace
-'WinExist'    Name.Function
+'WinExist'    Name.Builtin
 '('           Punctuation
 '"'           Literal.String
 'iviper'      Literal.String
@@ -292,7 +292,7 @@
 
 '#If'         Name
 ' '           Text.Whitespace
-'WinExist'    Name.Function
+'WinExist'    Name.Builtin
 '('           Punctuation
 '"'           Literal.String
 'iviper'      Literal.String
@@ -301,7 +301,7 @@
 ' '           Text.Whitespace
 'and'         Operator.Word
 ' '           Text.Whitespace
-'WinActive'   Name.Function
+'WinActive'   Name.Builtin
 '('           Punctuation
 '"'           Literal.String
 'ahk_class Emacs' Literal.String
@@ -593,7 +593,7 @@
 '\n'          Text.Whitespace
 
 ' '           Text.Whitespace
-'regexmatch'  Name.Function
+'regexmatch'  Name.Builtin
 '('           Punctuation
 'ppm'         Name
 ','           Punctuation
@@ -626,7 +626,7 @@
 '\n'          Text.Whitespace
 
 ' '           Text.Whitespace
-'regexmatch'  Name.Function
+'regexmatch'  Name.Builtin
 '('           Punctuation
 'ppm'         Name
 ','           Punctuation
@@ -661,7 +661,7 @@
 '{'           Punctuation
 '\n'          Text.Whitespace
 
-'regexmatch'  Name.Function
+'regexmatch'  Name.Builtin
 '('           Punctuation
 'ppm'         Name
 ','           Punctuation
@@ -700,7 +700,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 '  '          Text.Whitespace
-'regexmatch'  Name.Function
+'regexmatch'  Name.Builtin
 '('           Punctuation
 'ppm'         Name
 ','           Punctuation
@@ -729,7 +729,7 @@
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
-'strlen'      Name.Function
+'strlen'      Name.Builtin
 '('           Punctuation
 'colors1'     Name
 ')'           Punctuation
@@ -756,7 +756,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 '  '          Text.Whitespace
-'regexmatch'  Name.Function
+'regexmatch'  Name.Builtin
 '('           Punctuation
 'ppm'         Name
 ','           Punctuation
@@ -785,7 +785,7 @@
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace
-'strlen'      Name.Function
+'strlen'      Name.Builtin
 '('           Punctuation
 'colors1'     Name
 ')'           Punctuation
@@ -860,7 +860,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'strlen'      Name.Function
+'strlen'      Name.Builtin
 '('           Punctuation
 'header'      Name
 ')'           Punctuation
@@ -868,7 +868,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'varsetcapacity' Name.Function
+'varsetcapacity' Name.Builtin
 '('           Punctuation
 'data'        Name
 ','           Punctuation
@@ -909,7 +909,7 @@
 '\n'          Text.Whitespace
 
 '   '         Text.Whitespace
-'numput'      Name.Function
+'numput'      Name.Builtin
 '('           Punctuation
 'r'           Name
 ','           Punctuation
@@ -942,7 +942,7 @@
 '\n'          Text.Whitespace
 
 '   '         Text.Whitespace
-'numput'      Name.Function
+'numput'      Name.Builtin
 '('           Punctuation
 'g'           Name
 ','           Punctuation
@@ -979,7 +979,7 @@
 '\n'          Text.Whitespace
 
 '   '         Text.Whitespace
-'numput'      Name.Function
+'numput'      Name.Builtin
 '('           Punctuation
 'b'           Name
 ','           Punctuation
@@ -1077,14 +1077,14 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'strlen'      Name.Function
+'strlen'      Name.Builtin
 '('           Punctuation
 'header'      Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'varsetcapacity' Name.Function
+'varsetcapacity' Name.Builtin
 '('           Punctuation
 'ppm'         Name
 ','           Punctuation
@@ -1105,7 +1105,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'varsetcapacity' Name.Function
+'varsetcapacity' Name.Builtin
 '('           Punctuation
 'data'        Name
 ','           Punctuation

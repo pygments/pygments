@@ -34,7 +34,7 @@ class SpiceLexer(RegexLexer):
             # comments
             (r'//(.*?)\n', Comment.Single),
             (r'/(\\\n)?[*]{2}[\s\S]*?[*](\\\n)?/', String.Doc),
-            (r'/(\\\n)?[*][\s\S]*?[*](\\\n)?/', Comment.Multiline),
+            (r'/(\\\n)?[*][\s\S]*?(?:[*](\\\n)?/|\Z)', Comment.Multiline),
             # keywords
             (r'(import|as)\b', Keyword.Namespace),
             (r'(f|p|type|struct|interface|enum|alias|operator)\b', Keyword.Declaration),
@@ -57,7 +57,7 @@ class SpiceLexer(RegexLexer):
             (r'0[xXhH][0-9a-fA-F]+[slu]?', Number.Hex),
             (r'(0[dD])?[0-9]+[slu]?', Number.Integer),
             # string literal
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String),
             # char literal
             (r'\'(\\\\|\\[^\\]|[^\'\\])\'', String.Char),
             # tokens

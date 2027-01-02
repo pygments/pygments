@@ -66,7 +66,7 @@ class SlashLanguageLexer(ExtendedRegexLexer):
             (r"\"",                     String,             move_state("string")),
             (r"'[a-zA-Z0-9_]+",         String),
             (r'%r{',                    String.Regex,       move_state("regexp")),
-            (r'/\*.*?\*/',              Comment.Multiline),
+            (r'/\*[\s\S]*?(?:\*/|\Z)',  Comment.Multiline),
             (r"(#|//)[^\n]*\n",            Comment.Single),
             (r'-?[0-9]+e[+-]?[0-9]+',   Number.Float),
             (r'-?[0-9]+\.[0-9]+(e[+-]?[0-9]+)?', Number.Float),

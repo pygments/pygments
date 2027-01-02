@@ -1,0 +1,74 @@
+---input---
+class Example {
+    void run() { Module module = getClass(); object.getClass(); module.addOpens(pkg, other); }
+    void use() { object.field; }
+}
+
+---tokens---
+'class'       Keyword.Declaration
+' '           Text
+'Example'     Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'void'        Keyword.Type
+' '           Text.Whitespace
+'run'         Name.Function
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'Module'      Name
+' '           Text.Whitespace
+'module'      Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'getClass'    Name.Function.Call
+'('           Punctuation
+')'           Punctuation
+';'           Punctuation
+' '           Text.Whitespace
+'object'      Name
+'.'           Punctuation
+'getClass'    Name.Function.Call
+'('           Punctuation
+')'           Punctuation
+';'           Punctuation
+' '           Text.Whitespace
+'module'      Name
+'.'           Punctuation
+'addOpens'    Name.Function.Call
+'('           Punctuation
+'pkg'         Name
+','           Punctuation
+' '           Text.Whitespace
+'other'       Name
+')'           Punctuation
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'void'        Keyword.Type
+' '           Text.Whitespace
+'use'         Name.Function
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'object'      Name
+'.'           Punctuation
+'field'       Name.Attribute
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

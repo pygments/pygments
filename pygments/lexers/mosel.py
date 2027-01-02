@@ -426,7 +426,7 @@ class MoselLexer(RegexLexer):
             (r'(\+|\-|\*|/|=|<=|>=|\||\^|<|>|<>|\.\.|\.|:=|::|:|in|mod|div)',
              Operator),
             (r'[()\[\]{},;]+', Punctuation),
-            (words(FUNCTIONS,  prefix=r'\b', suffix=r'\b'), Name.Function),
+            (words(FUNCTIONS,  prefix=r'\b', suffix=r'\b'), Name.Builtin),
             # a leading dot must not be the second dot of a range like `1..5`
             (r'(\d+\.(?!\.)\d*|(?<!\.)\.\d+)([eE][+-]?\d+)?', Number.Float),
             (r'\d+([eE][+-]?\d+)?', Number.Integer),

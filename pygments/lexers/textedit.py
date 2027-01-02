@@ -49,7 +49,9 @@ class AwkLexer(RegexLexer):
         'root': [
             (r'^(?=[\s/])', Text, 'slashstartsregex'),
             include('commentsandwhitespace'),
-            (r'\+\+|--|\|[|&]|&&|in\b|\$|!?~|\?|:|'
+            # after x++ or x--, a slash is a division
+            (r'\+\+|--', Operator),
+            (r'\|[|&]|&&|in\b|\$|!?~|\?|:|'
              r'(\*\*|[-<>+*%\^/!=|])=?', Operator, 'slashstartsregex'),
             (r'[{(\[;,]', Punctuation, 'slashstartsregex'),
             (r'[})\].]', Punctuation),
@@ -67,8 +69,8 @@ class AwkLexer(RegexLexer):
             (r'[0-9][0-9]*\.[0-9]+([eE][0-9]+)?[fd]?', Number.Float),
             (r'0x[0-9a-fA-F]+', Number.Hex),
             (r'[0-9]+', Number.Integer),
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
-            (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
+            (r"(?<!\\)'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
         ]
     }
 
@@ -100,7 +102,10 @@ class SedLexer(RegexLexer):
             (r'([aci])((?:.*?\\\n)*(?:.*?[^\\]$))', bygroups(Keyword, String.Double)),
             (r'([qQ])([0-9]*)', bygroups(Keyword, Number.Integer)),
             (r'(/)' + _inside_delims + r'(/)', bygroups(Punctuation, String.Regex, Punctuation)),
-            (r'(\\(.))' + _inside_delims + r'(\2)',
+            # any character can follow the backslash and delimit the regex; the
+            # number of escapes in it is limited, or each escape would need a
+            # look at the whole rest of the text
+            (r'(\\(.))([^\\]*?(?:\\[\s\S][^\\]*?){0,100}?)(\2)',
              bygroups(Punctuation, None, String.Regex, Punctuation)),
             (r'(y)(.)' + _inside_delims + r'(\2)' + _inside_delims + r'(\2)',
              bygroups(Keyword, Punctuation, String.Single, Punctuation, String.Single, Punctuation)),
@@ -139,8 +144,13 @@ class VimLexer(RegexLexer):
 
             (r'[ \t]+', Text),
             # TODO: regexes can have other delims
-            (r'/[^/\\\n]*(?:\\[\s\S][^/\\\n]*)*/', String.Regex),
-            (r'"[^"\\\n]*(?:\\[\s\S][^"\\\n]*)*"', String.Double),
+            (r'(?<!\\)/[^/\\\n]*(?:\\[\s\S][^/\\\n]*)*/', String.Regex),
+            (r'(?<!\\)"[^"\\\n]*(?:\\[\s\S][^"\\\n]*)*"', String.Double),
+            # They can follow the backslash of a continued line or of s\/text/.
+            # The number of escapes is limited then, since each quote of a line
+            # with only escaped ones would need a look at the rest of the line.
+            (r'(?<=\\)/[^/\\\n]*(?:\\[\s\S][^/\\\n]*){0,100}/', String.Regex),
+            (r'(?<=\\)"[^"\\\n]*(?:\\[\s\S][^"\\\n]*){0,100}"', String.Double),
             (r"'[^\n']*(?:''[^\n']*)*'", String.Single),
 
             # Who decided that doublequote was a good comment character??

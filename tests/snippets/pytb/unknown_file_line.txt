@@ -1,0 +1,8 @@
+A `File` line which is not a valid traceback line used to cause an
+infinite loop.
+
+---input---
+  File "main.ml", line 3, characters 5-8
+
+---tokens---
+'  File "main.ml", line 3, characters 5-8\n' Other

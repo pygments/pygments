@@ -5,7 +5,7 @@
 };
 
 ---tokens---
-'/'           Name.Function
+'/'           Name.Tag
 ' '           Comment.Multiline
 '{'           Punctuation
 '\n'          Text.Whitespace
@@ -14,7 +14,7 @@
 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' Name.Label
 ':'           Punctuation
 ' '           Text.Whitespace
-'node'        Name.Function
+'node'        Name.Tag
 '@'           Operator
 '1'           Literal.Number.Integer
 ' '           Comment.Multiline

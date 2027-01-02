@@ -394,7 +394,7 @@
 'spam8'       Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'lambda'      Name.Function
+'lambda'      Name.Function.Call
 '('           Punctuation
 '1'           Literal.Number.Float
 ','           Punctuation
@@ -409,7 +409,7 @@
 ' '           Text.Whitespace
 'self'        Keyword
 '.'           Punctuation
-'spam2'       Name.Function
+'spam2'       Name.Function.Call
 '('           Punctuation
 '3'           Literal.Number.Float
 ','           Punctuation

@@ -3,12 +3,12 @@ _super
 _super.new()
 
 ---tokens---
-'_super'      Name.Class
+'_super'      Name.Builtin.Pseudo
 '\n'          Text.Whitespace
 
-'_super'      Name.Class
+'_super'      Name.Builtin.Pseudo
 '.'           Punctuation
-'new'         Name
+'new'         Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace

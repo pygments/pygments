@@ -1,0 +1,211 @@
+---input---
+let window = 7d;
+let hosts = dynamic(["web-1", "web-2"]);
+SigninLogs
+| where TimeGenerated > ago(window) and AppName !in~ ("Teams", "Outlook")
+| where Host in~ (hosts) or Host !in ("db-1") or Host endswith "-dev"
+| where Tags has_any ("a", "b") and Path !startswith_cs "/tmp" and Size !between (1 .. 5)
+| join kind=inner (Users) on $left.UserId == $right.Id
+| extend begin_in = 1, inbound = 2
+| order by TimeGenerated desc
+
+---tokens---
+'let'         Keyword
+' '           Text.Whitespace
+'window'      Name
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'7'           Literal.Number.Integer
+'d'           Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'let'         Keyword
+' '           Text.Whitespace
+'hosts'       Name
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'dynamic'     Name.Function.Call
+'('           Punctuation
+'['           Punctuation
+'"'           Literal.String
+'web-1'       Literal.String
+'"'           Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String
+'web-2'       Literal.String
+'"'           Literal.String
+']'           Punctuation
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'SigninLogs'  Name
+'\n'          Text.Whitespace
+
+'|'           Punctuation
+' '           Text.Whitespace
+'where'       Keyword
+' '           Text.Whitespace
+'TimeGenerated' Name
+' '           Text.Whitespace
+'>'           Punctuation
+' '           Text.Whitespace
+'ago'         Name.Function.Call
+'('           Punctuation
+'window'      Name
+')'           Punctuation
+' '           Text.Whitespace
+'and'         Keyword
+' '           Text.Whitespace
+'AppName'     Name
+' '           Text.Whitespace
+'!in~'        Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'"'           Literal.String
+'Teams'       Literal.String
+'"'           Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String
+'Outlook'     Literal.String
+'"'           Literal.String
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'|'           Punctuation
+' '           Text.Whitespace
+'where'       Keyword
+' '           Text.Whitespace
+'Host'        Name
+' '           Text.Whitespace
+'in~'         Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'hosts'       Name
+')'           Punctuation
+' '           Text.Whitespace
+'or'          Keyword
+' '           Text.Whitespace
+'Host'        Name
+' '           Text.Whitespace
+'!in'         Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'"'           Literal.String
+'db-1'        Literal.String
+'"'           Literal.String
+')'           Punctuation
+' '           Text.Whitespace
+'or'          Keyword
+' '           Text.Whitespace
+'Host'        Name
+' '           Text.Whitespace
+'endswith'    Keyword
+' '           Text.Whitespace
+'"'           Literal.String
+'-dev'        Literal.String
+'"'           Literal.String
+'\n'          Text.Whitespace
+
+'|'           Punctuation
+' '           Text.Whitespace
+'where'       Keyword
+' '           Text.Whitespace
+'Tags'        Name
+' '           Text.Whitespace
+'has_any'     Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'"'           Literal.String
+'a'           Literal.String
+'"'           Literal.String
+','           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String
+'b'           Literal.String
+'"'           Literal.String
+')'           Punctuation
+' '           Text.Whitespace
+'and'         Keyword
+' '           Text.Whitespace
+'Path'        Name
+' '           Text.Whitespace
+'!startswith_cs' Keyword
+' '           Text.Whitespace
+'"'           Literal.String
+'/tmp'        Literal.String
+'"'           Literal.String
+' '           Text.Whitespace
+'and'         Keyword
+' '           Text.Whitespace
+'Size'        Name
+' '           Text.Whitespace
+'!between'    Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'..'          Punctuation
+' '           Text.Whitespace
+'5'           Literal.Number.Integer
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'|'           Punctuation
+' '           Text.Whitespace
+'join'        Keyword
+' '           Text.Whitespace
+'kind'        Name
+'='           Punctuation
+'inner'       Name
+' '           Text.Whitespace
+'('           Punctuation
+'Users'       Name
+')'           Punctuation
+' '           Text.Whitespace
+'on'          Keyword
+' '           Text.Whitespace
+'$left'       Name
+'.'           Punctuation
+'UserId'      Name
+' '           Text.Whitespace
+'=='          Punctuation
+' '           Text.Whitespace
+'$right'      Name
+'.'           Punctuation
+'Id'          Name
+'\n'          Text.Whitespace
+
+'|'           Punctuation
+' '           Text.Whitespace
+'extend'      Keyword
+' '           Text.Whitespace
+'begin_in'    Name
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'inbound'     Name
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'|'           Punctuation
+' '           Text.Whitespace
+'order'       Keyword
+' '           Text.Whitespace
+'by'          Keyword
+' '           Text.Whitespace
+'TimeGenerated' Name
+' '           Text.Whitespace
+'desc'        Keyword
+'\n'          Text.Whitespace

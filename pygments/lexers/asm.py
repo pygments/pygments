@@ -47,7 +47,7 @@ class GasLexer(RegexLexer):
             (identifier + ':', Name.Label),
             (r'\.' + identifier, Name.Attribute, 'directive-args'),
             (r'lock|rep(n?z)?|data\d+', Name.Attribute),
-            (identifier, Name.Function, 'instruction-args'),
+            (identifier, Name.Builtin, 'instruction-args'),
             (r'[\r\n]+', Text)
         ],
         'directive-args': [
@@ -94,7 +94,7 @@ class GasLexer(RegexLexer):
             (r'\n', Whitespace),
             (r'\s+', Whitespace),
             (r'([;#]|//)[^\n]*\n', Comment.Single),
-            (r'/[*][\w\W]*?[*]/', Comment.Multiline)
+            (r'/[*][\w\W]*?(?:[*]/|\Z)', Comment.Multiline)
         ],
         'punctuation': [
             (r'[-*,.()\[\]!:{}]+', Punctuation)
@@ -288,7 +288,7 @@ class HsailLexer(RegexLexer):
             (r'\s+', Whitespace),
         ],
         'comments': [
-            (r'/\*.*?\*/', Comment.Multiline),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
             (r'//[^\n]*\n', Comment.Single),
         ],
         'keyword': [
@@ -781,7 +781,7 @@ class NasmLexer(RegexLexer):
                 'instruction-args'),
             (directives, Keyword, 'instruction-args'),
             (declkw, Keyword.Declaration, 'instruction-args'),
-            (identifier, Name.Function, 'instruction-args'),
+            (identifier, Name.Builtin, 'instruction-args'),
             (r'[\r\n]+', Whitespace)
         ],
         'instruction-args': [
@@ -881,7 +881,7 @@ class TasmLexer(RegexLexer):
                 bygroups(Name.Constant, Whitespace, Keyword.Declaration),
                 'instruction-args'),
             (declkw, Keyword.Declaration, 'instruction-args'),
-            (identifier, Name.Function, 'instruction-args'),
+            (identifier, Name.Builtin, 'instruction-args'),
             (r'[\r\n]+', Whitespace)
         ],
         'instruction-args': [
@@ -1024,8 +1024,8 @@ class Dasm16Lexer(RegexLexer):
             include('whitespace'),
             (':' + identifier, Name.Label),
             (identifier + ':', Name.Label),
-            (instruction, Name.Function, 'instruction-args'),
-            (r'\.' + identifier, Name.Function, 'data-args'),
+            (instruction, Name.Builtin, 'instruction-args'),
+            (r'\.' + identifier, Name.Attribute, 'data-args'),
             (r'[\r\n]+', Whitespace),
             # a word that no rule accepts: take all of it at once, since the
             # label rules scan the whole word each time they fail

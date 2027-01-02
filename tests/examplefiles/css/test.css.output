@@ -50,10 +50,10 @@
 '\n\n'        Text.Whitespace
 
 '#'           Punctuation
-'nav'         Name.Namespace
+'nav'         Name.Attribute
 ' '           Text.Whitespace
 '.'           Punctuation
-'new'         Name.Class
+'new'         Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n    '      Text.Whitespace
@@ -108,11 +108,11 @@
 
 'ul'          Name.Tag
 '#'           Punctuation
-'nav'         Name.Namespace
+'nav'         Name.Attribute
 ' '           Text.Whitespace
 'li'          Name.Tag
 '.'           Punctuation
-'new'         Name.Class
+'new'         Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n    '      Text.Whitespace
@@ -336,7 +336,7 @@
 '/'           Operator
 'pygments'    Name.Tag
 '.'           Punctuation
-'org'         Name.Class
+'org'         Name.Class.Ref
 ')'           Operator
 ' '           Text.Whitespace
 '{'           Punctuation

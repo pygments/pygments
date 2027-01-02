@@ -1,0 +1,32 @@
+---input---
+TUPLE: point { x integer initial: 0
+: f ( -- ) ;
+
+---tokens---
+'TUPLE:'      Keyword
+' '           Text.Whitespace
+'point'       Name.Class
+' '           Text.Whitespace
+'{'           Text
+' '           Text.Whitespace
+'x'           Name.Variable
+' '           Text.Whitespace
+'integer'     Text
+' '           Text.Whitespace
+'initial:'    Text
+' '           Text.Whitespace
+'0'           Text
+'\n'          Text.Whitespace
+
+':'           Text
+' '           Text.Whitespace
+'f'           Text
+' '           Text.Whitespace
+'('           Text
+' '           Text.Whitespace
+'--'          Text
+' '           Text.Whitespace
+')'           Text
+' '           Text.Whitespace
+';'           Text
+'\n'          Text.Whitespace

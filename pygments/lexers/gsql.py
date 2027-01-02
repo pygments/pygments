@@ -45,7 +45,7 @@ class GSQLLexer(RegexLexer):
         ],
         'comment': [
             (r'#.*', Comment.Single),
-            (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
         ],
         'keywords': [
             (words((
@@ -85,7 +85,7 @@ class GSQLLexer(RegexLexer):
             (r'[.*{}\[\]<>_]', Punctuation),
         ],
         'strings': [
-            (r'"([^"\\]|\\.)*"', String),
+            (r'(?<!\\)"([^"\\]|\\.)*"', String),
             (r'@{1,2}\w+', Name.Variable),
         ],
         'whitespace': [

@@ -8,7 +8,7 @@
 
 ---tokens---
 '.'           Punctuation
-'sidenote'    Name.Class
+'sidenote'    Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n  '        Text.Whitespace
@@ -37,7 +37,7 @@
 'width'       Keyword
 ':'           Punctuation
 ' '           Text.Whitespace
-'var'         Name.Function
+'var'         Name.Function.Call
 '('           Punctuation
 '--sidenote-width' Name.Variable
 ','           Punctuation

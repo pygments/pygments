@@ -1,0 +1,66 @@
+---input---
+function format(x) { return x.trim().split(',').join(' '); }
+const value = item.format();
+const field = item.format;
+
+---tokens---
+'function'    Keyword.Declaration
+' '           Text.Whitespace
+'format'      Name.Other
+'('           Punctuation
+'x'           Name.Other
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'return'      Keyword
+' '           Text.Whitespace
+'x'           Name.Other
+'.'           Punctuation
+'trim'        Name.Function.Call
+'('           Punctuation
+')'           Punctuation
+'.'           Punctuation
+'split'       Name.Function.Call
+'('           Punctuation
+"'"           Literal.String.Single
+','           Literal.String.Single
+"'"           Literal.String.Single
+')'           Punctuation
+'.'           Punctuation
+'join'        Name.Function.Call
+'('           Punctuation
+"'"           Literal.String.Single
+' '           Literal.String.Single
+"'"           Literal.String.Single
+')'           Punctuation
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'const'       Keyword.Declaration
+' '           Text.Whitespace
+'value'       Name.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'item'        Name.Other
+'.'           Punctuation
+'format'      Name.Function.Call
+'('           Punctuation
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'const'       Keyword.Declaration
+' '           Text.Whitespace
+'field'       Name.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'item'        Name.Other
+'.'           Punctuation
+'format'      Name.Other
+';'           Punctuation
+'\n'          Text.Whitespace

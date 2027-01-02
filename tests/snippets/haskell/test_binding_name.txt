@@ -1,0 +1,18 @@
+A name at the start of a binding is the name of a function.
+
+---input---
+n x = x * 2
+
+---tokens---
+'n'           Name.Function
+' '           Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+'='           Operator.Word
+' '           Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+'\n'          Text.Whitespace

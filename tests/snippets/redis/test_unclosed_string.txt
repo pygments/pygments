@@ -1,0 +1,17 @@
+---input---
+127.0.0.1:6379> GET "abc
+127.0.0.1:6379> PING
+
+---tokens---
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'GET'         Keyword
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'abc'         Literal.String.Double
+'\n'          Text.Whitespace
+
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'PING'        Keyword
+'\n'          Text.Whitespace

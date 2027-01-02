@@ -1,0 +1,46 @@
+---input---
+TUPLE: point { x integer initial: 0 } { y { 1 2 } } z ;
+2 3 point boa
+
+---tokens---
+'TUPLE:'      Keyword
+' '           Text.Whitespace
+'point'       Name.Class
+' '           Text.Whitespace
+'{'           Text
+' '           Text.Whitespace
+'x'           Name.Variable
+' '           Text.Whitespace
+'integer'     Text
+' '           Text.Whitespace
+'initial:'    Text
+' '           Text.Whitespace
+'0'           Text
+' '           Text.Whitespace
+'}'           Text
+' '           Text.Whitespace
+'{'           Text
+' '           Text.Whitespace
+'y'           Name.Variable
+' '           Text.Whitespace
+'{'           Text
+' '           Text.Whitespace
+'1'           Text
+' '           Text.Whitespace
+'2'           Text
+' '           Text.Whitespace
+'}'           Text
+' '           Text.Whitespace
+'}'           Text
+' '           Text.Whitespace
+'z'           Name.Variable
+' '           Text.Whitespace
+';'           Keyword
+'\n'          Text.Whitespace
+
+'2 '          Literal.Number
+'3 '          Literal.Number
+'point'       Text
+' '           Text.Whitespace
+'boa'         Name.Builtin
+'\n'          Text.Whitespace

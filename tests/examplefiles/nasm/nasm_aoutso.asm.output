@@ -192,13 +192,13 @@
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'push'        Name.Function
+'push'        Name.Builtin
 ' '           Text.Whitespace
 'ebp'         Name.Builtin
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'mov'         Name.Function
+'mov'         Name.Builtin
 ' '           Text.Whitespace
 'ebp'         Name.Builtin
 ','           Punctuation
@@ -206,7 +206,7 @@
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'mov'         Name.Function
+'mov'         Name.Builtin
 ' '           Text.Whitespace
 'eax'         Name.Builtin
 ',['          Punctuation
@@ -217,7 +217,7 @@
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'mov'         Name.Function
+'mov'         Name.Builtin
 ' '           Text.Whitespace
 'ecx'         Name.Builtin
 ',['          Punctuation
@@ -227,7 +227,7 @@
 ']'           Punctuation
 '\n'          Text.Whitespace
 
-'.label'      Name.Function
+'.label'      Name.Builtin
 '\t  '        Text.Whitespace
 'rol'         Name.Variable
 ' '           Text.Whitespace
@@ -239,7 +239,7 @@
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'loop'        Name.Function
+'loop'        Name.Builtin
 ' '           Text.Whitespace
 '.label'      Name.Variable
 '\t\t'        Text.Whitespace
@@ -247,7 +247,7 @@
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'mov'         Name.Function
+'mov'         Name.Builtin
 ' '           Text.Whitespace
 'esp'         Name.Builtin
 ','           Punctuation
@@ -255,19 +255,19 @@
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'pop'         Name.Function
+'pop'         Name.Builtin
 ' '           Text.Whitespace
 'ebp'         Name.Builtin
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'ret'         Name.Function
+'ret'         Name.Builtin
 '\n\n'        Text.Whitespace
 
 '; prototype: void greet(void);' Comment.Single
 '\n'          Text.Whitespace
 
-'_greet'      Name.Function
+'_greet'      Name.Builtin
 '\t  '        Text.Whitespace
 'push'        Name.Variable
 ' '           Text.Whitespace
@@ -277,20 +277,20 @@
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'call'        Name.Function
+'call'        Name.Builtin
 ' '           Text.Whitespace
 '.getgot'     Name.Variable
 '\n'          Text.Whitespace
 
 '.getgot:'    Name.Label
 '  '          Text.Whitespace
-'pop'         Name.Function
+'pop'         Name.Builtin
 ' '           Text.Whitespace
 'ebx'         Name.Builtin
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'add'         Name.Function
+'add'         Name.Builtin
 ' '           Text.Whitespace
 'ebx'         Name.Builtin
 ','           Punctuation
@@ -310,7 +310,7 @@
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'mov'         Name.Function
+'mov'         Name.Builtin
 ' '           Text.Whitespace
 'eax'         Name.Builtin
 ',['          Punctuation
@@ -327,7 +327,7 @@
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'mov'         Name.Function
+'mov'         Name.Builtin
 ' '           Text.Whitespace
 'eax'         Name.Builtin
 ',['          Punctuation
@@ -336,13 +336,13 @@
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'inc'         Name.Function
+'inc'         Name.Builtin
 ' '           Text.Whitespace
 'eax'         Name.Builtin
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'mov'         Name.Function
+'mov'         Name.Builtin
 ' '           Text.Whitespace
 '['           Punctuation
 'ebx'         Name.Builtin
@@ -359,7 +359,7 @@
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'mov'         Name.Function
+'mov'         Name.Builtin
 ' '           Text.Whitespace
 'eax'         Name.Builtin
 ',['          Punctuation
@@ -374,7 +374,7 @@
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'push'        Name.Function
+'push'        Name.Builtin
 ' '           Text.Whitespace
 'dword'       Keyword.Type
 ' '           Text.Whitespace
@@ -384,7 +384,7 @@
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'mov'         Name.Function
+'mov'         Name.Builtin
 ' '           Text.Whitespace
 'eax'         Name.Builtin
 ',['          Punctuation
@@ -401,7 +401,7 @@
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'push'        Name.Function
+'push'        Name.Builtin
 ' '           Text.Whitespace
 'dword'       Keyword.Type
 ' '           Text.Whitespace
@@ -411,7 +411,7 @@
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'mov'         Name.Function
+'mov'         Name.Builtin
 ' '           Text.Whitespace
 'eax'         Name.Builtin
 ',['          Punctuation
@@ -428,7 +428,7 @@
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'push'        Name.Function
+'push'        Name.Builtin
 ' '           Text.Whitespace
 'dword'       Keyword.Type
 ' '           Text.Whitespace
@@ -438,7 +438,7 @@
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'lea'         Name.Function
+'lea'         Name.Builtin
 ' '           Text.Whitespace
 'eax'         Name.Builtin
 ',['          Punctuation
@@ -453,7 +453,7 @@
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'push'        Name.Function
+'push'        Name.Builtin
 ' '           Text.Whitespace
 'eax'         Name.Builtin
 '\t\t'        Text.Whitespace
@@ -461,7 +461,7 @@
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'call'        Name.Function
+'call'        Name.Builtin
 ' '           Text.Whitespace
 '_printf'     Name.Variable
 ' '           Text.Whitespace
@@ -473,7 +473,7 @@
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'add'         Name.Function
+'add'         Name.Builtin
 ' '           Text.Whitespace
 'esp'         Name.Builtin
 ','           Punctuation
@@ -481,13 +481,13 @@
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'pop'         Name.Function
+'pop'         Name.Builtin
 ' '           Text.Whitespace
 'ebx'         Name.Builtin
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'ret'         Name.Function
+'ret'         Name.Builtin
 '\n\n'        Text.Whitespace
 
 '\t  '        Text.Whitespace
@@ -499,7 +499,7 @@
 '; a string'  Comment.Single
 '\n'          Text.Whitespace
 
-'_asmstr'     Name.Function
+'_asmstr'     Name.Builtin
 '\t  '        Text.Whitespace
 'db'          Name.Variable
 ' '           Text.Whitespace
@@ -511,13 +511,13 @@
 '; [2]'       Comment.Single
 '\n'          Text.Whitespace
 
-'.end'        Name.Function
+'.end'        Name.Builtin
 '\n\n'        Text.Whitespace
 
 '; a string for Printf' Comment.Single
 '\n'          Text.Whitespace
 
-'_printfstr'  Name.Function
+'_printfstr'  Name.Builtin
 ' '           Text.Whitespace
 'db'          Name.Variable
 ' '           Text.Whitespace
@@ -536,7 +536,7 @@
 '; some pointers' Comment.Single
 '\n'          Text.Whitespace
 
-'localptr'    Name.Function
+'localptr'    Name.Builtin
 '  '          Text.Whitespace
 'dd'          Name.Variable
 ' '           Text.Whitespace
@@ -545,7 +545,7 @@
 '; [5] [17]'  Comment.Single
 '\n'          Text.Whitespace
 
-'_textptr'    Name.Function
+'_textptr'    Name.Builtin
 '  '          Text.Whitespace
 'dd'          Name.Variable
 ' '           Text.Whitespace
@@ -558,7 +558,7 @@
 '; [15]'      Comment.Single
 '\n'          Text.Whitespace
 
-'_selfptr'    Name.Function
+'_selfptr'    Name.Builtin
 '  '          Text.Whitespace
 'dd'          Name.Variable
 ' '           Text.Whitespace
@@ -580,7 +580,7 @@
 '; an integer' Comment.Single
 '\n'          Text.Whitespace
 
-'_integer'    Name.Function
+'_integer'    Name.Builtin
 '  '          Text.Whitespace
 'resd'        Name.Variable
 ' '           Text.Whitespace
@@ -592,7 +592,7 @@
 '; a local integer' Comment.Single
 '\n'          Text.Whitespace
 
-'localint'    Name.Function
+'localint'    Name.Builtin
 '  '          Text.Whitespace
 'resd'        Name.Variable
 ' '           Text.Whitespace

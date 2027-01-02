@@ -1,0 +1,40 @@
+---input---
+{
+  ... @include(if: $expanded) {
+    name
+  }
+  ... {
+    id
+  }
+}
+
+---tokens---
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'...'         Punctuation
+' '           Text.Whitespace
+'@include'    Name.Decorator
+'('           Punctuation
+'if'          Name
+':'           Punctuation
+' '           Text.Whitespace
+'$expanded'   Name.Variable
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'name'        Name
+'\n  '        Text.Whitespace
+'}'           Punctuation
+'\n  '        Text.Whitespace
+'...'         Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'id'          Name
+'\n  '        Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

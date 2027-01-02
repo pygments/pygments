@@ -151,7 +151,7 @@
 'item'        Name.Variable
 '.href'       Name.Variable
 '|'           Operator
-'e'           Name.Function
+'e'           Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '"'           Literal.String
@@ -161,7 +161,7 @@
 'item'        Name.Variable
 '.caption'    Name.Variable
 '|'           Operator
-'e'           Name.Function
+'e'           Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '<'           Punctuation
@@ -305,7 +305,7 @@
 '('           Operator
 ')'           Operator
 '|'           Operator
-'e'           Name.Function
+'e'           Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '<'           Punctuation
@@ -420,7 +420,7 @@
 ' '           Text
 'variable'    Name.Variable
 '|'           Operator
-'replace'     Name.Function
+'replace'     Name.Function.Call
 '('           Operator
 "'foo'"       Literal.String.Single
 ','           Operator
@@ -428,7 +428,7 @@
 "'bar'"       Literal.String.Single
 ')'           Operator
 '|'           Operator
-'escape'      Name.Function
+'escape'      Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n\n'        Other
@@ -515,7 +515,7 @@
 '('           Operator
 'foo'         Name.Variable
 '|'           Operator
-'filter'      Name.Function
+'filter'      Name.Function.Call
 ')'           Operator
 ' '           Text
 '+'           Operator
@@ -523,7 +523,7 @@
 '('           Operator
 'bar'         Name.Variable
 '|'           Operator
-'filter'      Name.Function
+'filter'      Name.Function.Call
 ')'           Operator
 ' '           Text
 '}}'          Comment.Preproc
@@ -538,13 +538,13 @@
 ' '           Text
 'foo'         Name.Variable
 '|'           Operator
-'filter'      Name.Function
+'filter'      Name.Function.Call
 ' '           Text
 '+'           Operator
 ' '           Text
 'bar'         Name.Variable
 '|'           Operator
-'filter'      Name.Function
+'filter'      Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n\n'        Other
@@ -559,7 +559,7 @@
 '('           Operator
 'foo'         Name.Variable
 '|'           Operator
-'filter'      Name.Function
+'filter'      Name.Function.Call
 ')'           Operator
 '.attribute'  Name.Variable
 ' '           Text
@@ -575,7 +575,7 @@
 ' '           Text
 'foo'         Name.Variable
 '|'           Operator
-'filter'      Name.Function
+'filter'      Name.Function.Call
 '.attribute'  Name.Variable
 ' '           Text
 '}}'          Comment.Preproc
@@ -612,7 +612,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'numeric'     Name.Function
+'numeric'     Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 ' -> true\n'  Other
@@ -624,7 +624,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'numeric'     Name.Function
+'numeric'     Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 ' -> false\n' Other
@@ -636,7 +636,7 @@
 ' '           Text
 'is'          Keyword
 ' '           Text
-'upper'       Name.Function
+'upper'       Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 ' -> true\n\n' Other
@@ -792,7 +792,7 @@
 'user'        Name.Variable
 '.username'   Name.Variable
 '|'           Operator
-'escape'      Name.Function
+'escape'      Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '<'           Punctuation
@@ -1043,7 +1043,7 @@
 'item'        Name.Variable
 '.url'        Name.Variable
 '|'           Operator
-'e'           Name.Function
+'e'           Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '"'           Literal.String
@@ -1053,7 +1053,7 @@
 'item'        Name.Variable
 '.title'      Name.Variable
 '|'           Operator
-'e'           Name.Function
+'e'           Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '<'           Punctuation
@@ -1218,7 +1218,7 @@
 ' '           Text
 'message'     Name.Variable
 '|'           Operator
-'e'           Name.Function
+'e'           Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '<'           Punctuation
@@ -1333,7 +1333,7 @@
 'user'        Name.Variable
 '.name'       Name.Variable
 '|'           Operator
-'e'           Name.Function
+'e'           Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 ' is active.\n' Other
@@ -1356,7 +1356,7 @@
 'user'        Name.Variable
 '.name'       Name.Variable
 '|'           Operator
-'e'           Name.Function
+'e'           Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 ' was deleted some time ago.\n' Other
@@ -1376,7 +1376,7 @@
 'user'        Name.Variable
 '.username'   Name.Variable
 '|'           Operator
-'e'           Name.Function
+'e'           Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -2022,7 +2022,7 @@
 'user'        Name.Variable
 '.name'       Name.Variable
 '|'           Operator
-'e'           Name.Function
+'e'           Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '<'           Punctuation
@@ -2165,7 +2165,7 @@
 ' '           Text
 'title'       Name.Variable
 '|'           Operator
-'e'           Name.Function
+'e'           Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '<'           Punctuation
@@ -2187,7 +2187,7 @@
 ' '           Text
 'text'        Name.Variable
 '|'           Operator
-'e'           Name.Function
+'e'           Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '<'           Punctuation
@@ -2568,7 +2568,7 @@
 '    '        Text
 '    '        Text.Whitespace
 '.'           Punctuation
-'important'   Name.Class
+'important'   Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n'          Text.Whitespace
@@ -2865,7 +2865,7 @@
 ' '           Text
 'filter'      Keyword
 ' '           Text
-'escape'      Name.Function
+'escape'      Name.Function.Call
 ' '           Text
 '%}'          Comment.Preproc
 '\n'          Other
@@ -2906,9 +2906,9 @@
 ' '           Text
 'filter'      Keyword
 ' '           Text
-'lower'       Name.Function
+'lower'       Name.Function.Call
 '|'           Operator
-'escape'      Name.Function
+'escape'      Name.Function.Call
 ' '           Text
 '%}'          Comment.Preproc
 '\n'          Other
@@ -3062,7 +3062,7 @@
 ' '           Text
 'name'        Name.Variable
 '|'           Operator
-'upper'       Name.Function
+'upper'       Name.Function.Call
 ' '           Text
 '%}'          Comment.Preproc
 '\n'          Other
@@ -3218,7 +3218,7 @@
 ' '           Text
 'not'         Keyword
 ' '           Text
-'defined'     Name.Function
+'defined'     Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '\n'          Other
@@ -3716,18 +3716,18 @@
 '('           Operator
 'users'       Name.Variable
 '|'           Operator
-'first'       Name.Function
+'first'       Name.Function.Call
 ')'           Operator
 '.username'   Name.Variable
 '|'           Operator
-'escape'      Name.Function
+'escape'      Name.Function.Call
 ','           Operator
 ' '           Text
 'user'        Name.Variable
 '='           Operator
 'users'       Name.Variable
 '|'           Operator
-'length'      Name.Function
+'length'      Name.Function.Call
 ' '           Text
 '%}'          Comment.Preproc
 '\n'          Other

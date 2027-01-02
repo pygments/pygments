@@ -10,9 +10,9 @@
 
 import re
 
-from pygments.lexer import RegexLexer, include, bygroups
-from pygments.token import Keyword, Text, Comment, Name, String, Number, \
-    Punctuation, Whitespace
+from pygments.lexer import RegexLexer, include, bygroups, default
+from pygments.token import Error, Keyword, Text, Comment, Name, String, \
+    Number, Punctuation, Whitespace
 
 __all__ = ['SmaliLexer']
 
@@ -45,6 +45,8 @@ class SmaliLexer(RegexLexer):
             include('whitespace')
         ],
         'directive': [
+            (r'^([ \t]*)(\.class)\b',
+             bygroups(Whitespace, Keyword), 'class-declaration'),
             (r'^([ \t]*)(\.(?:class|super|implements|field|subannotation|annotation|'
              r'enum|method|registers|locals|array-data|packed-switch|'
              r'sparse-switch|catchall|catch|line|parameter|local|prologue|'
@@ -54,6 +56,13 @@ class SmaliLexer(RegexLexer):
              bygroups(Whitespace, Keyword, Whitespace, Keyword)),
             (r'^([ \t]*)(\.restart)( )(local)',
              bygroups(Whitespace, Keyword, Whitespace, Keyword)),
+        ],
+        'class-declaration': [
+            include('whitespace'),
+            include('access-modifier'),
+            (r'(L)((?:[\w$]+/)*)([\w$]+)(;)',
+             bygroups(Keyword.Type, Text, Name.Class, Text), '#pop'),
+            default('#pop'),
         ],
         'access-modifier': [
             (r'(public|private|protected|static|final|synchronized|bridge|'
@@ -80,6 +89,9 @@ class SmaliLexer(RegexLexer):
              bygroups(Punctuation, Name.Variable, Punctuation)),
         ],
         'method': [
+            (r'(?<=->)<(?:cl)?init>(?=\()', Name.Function.Call),
+            (r'(?<=->)(\$?[\w$]+)(\()',
+             bygroups(Name.Function.Call, Punctuation)),
             (r'<(?:cl)?init>', Name.Function),  # constructor
             (r'(?<![\w$])(\$?\b)([\w$]*)(\()',
              bygroups(Punctuation, Name.Function, Punctuation)),
@@ -92,7 +104,10 @@ class SmaliLexer(RegexLexer):
             # I only want to color the ClassName part, so the namespace part is
             # treated as 'Text'
             (r'(L)((?:[\w$]+/)*)([\w$]+)(;)',
-                bygroups(Keyword.Type, Text, Name.Class, Text)),
+                bygroups(Keyword.Type, Text, Name.Class.Ref, Text)),
+            # a word that is no class is taken at once, and not looked at
+            # again from each `L` in it
+            (r'L[\w$/]*', Error),
         ],
         'punctuation': [
             (r'->', Punctuation),

@@ -10,17 +10,21 @@
 
 import re
 import fnmatch
+from functools import cache
+from itertools import chain
 from os.path import basename
 
 from pygments.lexers._mapping import LEXERS
 from pygments.modeline import get_filetype_from_buffer
 from pygments.plugin import find_plugin_lexers
-from pygments.util import ClassNotFound, guess_decode
+from pygments.util import ClassNotFound, decode_text, guess_decode, \
+    load_class_from_file
 
 COMPAT = {
     'Python3Lexer': 'PythonLexer',
     'Python3TracebackLexer': 'PythonTracebackLexer',
     'LeanLexer': 'Lean3Lexer',
+    'Perl6Lexer': 'RakuLexer',
 }
 
 __all__ = ['get_lexer_by_name', 'get_lexer_for_filename', 'find_lexer_class',
@@ -36,6 +40,21 @@ def _fn_matches(fn, glob):
         pattern = _pattern_cache[glob] = re.compile(fnmatch.translate(glob))
         return pattern.match(fn)
     return _pattern_cache[glob].match(fn)
+
+
+@cache
+def _filename_pattern_index():
+    """Group built-in patterns by the literal text after their last dot."""
+    index = {None: []}
+    for module, name, _, patterns, _ in LEXERS.values():
+        for pattern in patterns:
+            suffix = pattern.rpartition('.')[-1]
+            # A dot inside a character class need not match a literal dot.
+            # Keep those patterns and wildcard suffixes in the fallback list.
+            if any(char in suffix for char in '*?[]'):
+                suffix = None
+            index.setdefault(suffix, []).append((module, name, pattern))
+    return index
 
 
 def _load_lexers(module_name):
@@ -145,41 +164,29 @@ def load_lexer_from_file(filename, lexername="CustomLexer", **options):
 
     .. versionadded:: 2.2
     """
-    try:
-        # This empty dict will contain the namespace for the exec'd file
-        custom_namespace = {}
-        with open(filename, 'rb') as f:
-            exec(f.read(), custom_namespace)
-        # Retrieve the class `lexername` from that namespace
-        if lexername not in custom_namespace:
-            raise ClassNotFound(f'no valid {lexername} class found in {filename}')
-        lexer_class = custom_namespace[lexername]
-        # And finally instantiate it with the options
-        return lexer_class(**options)
-    except OSError as err:
-        raise ClassNotFound(f'cannot read {filename}: {err}')
-    except ClassNotFound:
-        raise
-    except Exception as err:
-        raise ClassNotFound(f'error when loading custom lexer: {err}')
+    return load_class_from_file(filename, lexername, 'lexer', options)
 
 
 def find_lexer_class_for_filename(_fn, code=None):
-    """Get a lexer for a filename.
+    """Find the lexer class that best matches a filename.
 
     If multiple lexers match the filename pattern, use ``analyse_text()`` to
-    figure out which one is more appropriate.
+    choose between them when *code* is nonempty. Otherwise, use lexer
+    priority. In either case, filename patterns without ``*`` receive a
+    bonus. Bytes passed as *code* are decoded before analysis.
 
-    Returns None if not found.
+    Return the lexer class without instantiating it, or ``None`` if no lexer
+    matches the filename.
     """
     matches = []
     fn = basename(_fn)
-    for modname, name, _, filenames, _ in LEXERS.values():
-        for filename in filenames:
-            if _fn_matches(fn, filename):
-                if name not in _lexer_cache:
-                    _load_lexers(modname)
-                matches.append((_lexer_cache[name], filename))
+    index = _filename_pattern_index()
+    suffix = fn.rpartition('.')[-1]
+    for modname, name, filename in chain(index.get(suffix, ()), index[None]):
+        if _fn_matches(fn, filename):
+            if name not in _lexer_cache:
+                _load_lexers(modname)
+            matches.append((_lexer_cache[name], filename))
     for cls in find_plugin_lexers():
         for filename in cls.filenames:
             if _fn_matches(fn, filename):
@@ -187,7 +194,7 @@ def find_lexer_class_for_filename(_fn, code=None):
 
     if isinstance(code, bytes):
         # decode it, since all analyse_text functions expect unicode
-        code = guess_decode(code)
+        code, _ = guess_decode(code)
 
     def get_rating(info):
         cls, filename = info
@@ -198,7 +205,7 @@ def find_lexer_class_for_filename(_fn, code=None):
         # gets turned into 0.0.  Run scripts/detect_missing_analyse_text.py
         # to find lexers which need it overridden.
         if code:
-            return cls.analyse_text(code) + bonus, cls.__name__
+            return cls.analyse_text(code) + bonus, cls.priority, cls.__name__
         return cls.priority + bonus, cls.__name__
 
     if matches:
@@ -208,17 +215,17 @@ def find_lexer_class_for_filename(_fn, code=None):
 
 
 def get_lexer_for_filename(_fn, code=None, **options):
-    """Get a lexer for a filename.
+    """Get a lexer instance for a filename.
 
-    Return a `Lexer` subclass instance that has a filename pattern
-    matching `fn`. The lexer is given the `options` at its
-    instantiation.
+    Return an instance of a lexer whose filename pattern matches *fn*. If
+    multiple lexers match, nonempty *code* is used to compare their
+    ``analyse_text()`` results; otherwise, lexer priority is used. Filename
+    patterns without ``*`` receive a bonus, as described in
+    :func:`find_lexer_class_for_filename`. Bytes passed as *code* are decoded
+    before analysis. The lexer is instantiated with *options*.
 
-    Raise :exc:`pygments.util.ClassNotFound` if no lexer for that filename
-    is found.
-
-    If multiple lexers match the filename pattern, use their ``analyse_text()``
-    methods to figure out which one is more appropriate.
+    Raise :exc:`pygments.util.ClassNotFound` if no lexer matches the
+    filename.
     """
     res = find_lexer_class_for_filename(_fn, code)
     if not res:
@@ -261,11 +268,17 @@ def _iter_lexerclasses(plugins=True):
 
 def guess_lexer_for_filename(_fn, _text, **options):
     """
-    As :func:`guess_lexer()`, but only lexers which have a pattern in `filenames`
-    or `alias_filenames` that matches `filename` are taken into consideration.
+    Guess a lexer instance from a filename and its text.
 
-    :exc:`pygments.util.ClassNotFound` is raised if no lexer thinks it can
-    handle the content.
+    Only lexers whose ``filenames`` or ``alias_filenames`` pattern matches
+    *fn* are considered. If more than one lexer matches, their
+    ``analyse_text()`` methods are used to choose one. If exactly one lexer
+    matches, it is returned without analyzing the text. The chosen lexer is
+    instantiated with *options*.
+
+    Raise :exc:`pygments.util.ClassNotFound` if no lexer matches the
+    filename. Text analysis ranks matching lexers; it does not validate the
+    text or require a positive analysis score.
     """
     fn = basename(_fn)
     primary = {}
@@ -315,10 +328,7 @@ def guess_lexer(_text, **options):
 
     if not isinstance(_text, str):
         inencoding = options.get('inencoding', options.get('encoding'))
-        if inencoding:
-            _text = _text.decode(inencoding or 'utf8')
-        else:
-            _text, _ = guess_decode(_text)
+        _text = decode_text(_text, inencoding or 'guess')
 
     # a byte order mark is not part of the text, and would hide a leading
     # shebang line or XML declaration from the analysers

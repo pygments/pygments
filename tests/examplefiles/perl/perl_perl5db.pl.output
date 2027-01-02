@@ -2134,12 +2134,11 @@
 ' '           Text.Whitespace
 '<<'          Literal.String
 'EO_GRIPE'    Literal.String.Delimiter
-';\nperldb: Must not source insecure rcfile $file.\n        You or the superuser must be the owner, and it must not \n        be writable by anyone but its owner.\n' Literal.String
+';'           Punctuation
+'\nperldb: Must not source insecure rcfile $file.\n        You or the superuser must be the owner, and it must not \n        be writable by anyone but its owner.\n' Literal.String
 
 'EO_GRIPE'    Literal.String.Delimiter
-'\n'          Text.Whitespace
-
-'        '    Text.Whitespace
+'\n        '  Text.Whitespace
 'return'      Keyword
 ';'           Punctuation
 '\n    '      Text.Whitespace

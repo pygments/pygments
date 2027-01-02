@@ -1,0 +1,51 @@
+Used to backtrack exponentially on an unterminated regexp.
+
+---input---
+#px"\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d\d
+
+---tokens---
+''            Text
+'#px'         Name
+''            Text
+'"'           Literal.String.Double
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\\d'         Literal.String.Escape
+'\n'          Literal.String.Double

@@ -252,7 +252,7 @@
 ' '           Text
 ':='          Operator
 ' '           Text
-'DrawCircle'  Name.Function
+'DrawCircle'  Name.Builtin
 '\n\n'        Text
 
 '   '         Text
@@ -264,7 +264,7 @@
 '   '         Text
 'process_args' Name
 '('           Punctuation
-'args'        Name.Function
+'args'        Name.Builtin
 ')'           Punctuation
 '\n\n'        Text
 
@@ -306,7 +306,7 @@
 '\n'          Text
 
 '                 ' Text
-'stop'        Name.Function
+'stop'        Name.Builtin
 ' '           Text
 '('           Punctuation
 '"bad mainwin"' Literal.String
@@ -438,7 +438,7 @@
 ' '           Text
 ':='          Operator
 ' '           Text
-'FillCircle'  Name.Function
+'FillCircle'  Name.Builtin
 '\n'          Text
 
 '   '         Text
@@ -454,7 +454,7 @@
 ' '           Text
 ':='          Operator
 ' '           Text
-'map'         Name.Function
+'map'         Name.Builtin
 '('           Punctuation
 '"HhMmYy"'    Literal.String
 ','           Punctuation
@@ -522,7 +522,7 @@
 ':='          Operator
 ' '           Text
 '!'           Operator
-'args'        Name.Function
+'args'        Name.Builtin
 ' '           Text
 'do'          Keyword.Reserved
 ' '           Text
@@ -550,7 +550,7 @@
 ' '           Text
 ':='          Operator
 ' '           Text
-'integer'     Name.Function
+'integer'     Name.Builtin
 '('           Punctuation
 'arg'         Name
 '['           Punctuation
@@ -571,7 +571,7 @@
 ' '           Text
 ':='          Operator
 ' '           Text
-'integer'     Name.Function
+'integer'     Name.Builtin
 '('           Punctuation
 'arg'         Name
 '['           Punctuation
@@ -592,7 +592,7 @@
 ' '           Text
 ':='          Operator
 ' '           Text
-'integer'     Name.Function
+'integer'     Name.Builtin
 '('           Punctuation
 'arg'         Name
 '['           Punctuation
@@ -613,7 +613,7 @@
 ' '           Text
 ':='          Operator
 ' '           Text
-'integer'     Name.Function
+'integer'     Name.Builtin
 '('           Punctuation
 'arg'         Name
 '['           Punctuation
@@ -634,7 +634,7 @@
 ' '           Text
 ':='          Operator
 ' '           Text
-'integer'     Name.Function
+'integer'     Name.Builtin
 '('           Punctuation
 'arg'         Name
 '['           Punctuation
@@ -655,7 +655,7 @@
 ' '           Text
 ':='          Operator
 ' '           Text
-'integer'     Name.Function
+'integer'     Name.Builtin
 '('           Punctuation
 'arg'         Name
 '['           Punctuation
@@ -676,7 +676,7 @@
 ' '           Text
 ':='          Operator
 ' '           Text
-'integer'     Name.Function
+'integer'     Name.Builtin
 '('           Punctuation
 'arg'         Name
 '['           Punctuation
@@ -697,7 +697,7 @@
 ' '           Text
 ':='          Operator
 ' '           Text
-'numeric'     Name.Function
+'numeric'     Name.Builtin
 '('           Punctuation
 'arg'         Name
 '['           Punctuation
@@ -744,7 +744,7 @@
 ' '           Text
 ':='          Operator
 ' '           Text
-'integer'     Name.Function
+'integer'     Name.Builtin
 '('           Punctuation
 'arg'         Name
 '['           Punctuation
@@ -761,7 +761,7 @@
 ' '           Text
 ':'           Punctuation
 ' '           Text
-'stop'        Name.Function
+'stop'        Name.Builtin
 '('           Punctuation
 '"usage: kal [-wn] [-dn] [-ln] [-Mn] [-mn] [-Xn] [-xn] _\n                     [-sn] [-F] [-C] [-rn]"' Literal.String
 ')'           Punctuation
@@ -880,7 +880,7 @@
 '\n'          Text
 
 '   '         Text
-'WAttrib'     Name.Function
+'WAttrib'     Name.Builtin
 '('           Punctuation
 '"drawop=xor"' Literal.String
 ')'           Punctuation
@@ -922,7 +922,7 @@
 '\n'          Text
 
 '       '     Text
-'Fg'          Name.Function
+'Fg'          Name.Builtin
 '('           Punctuation
 '?'           Operator
 'colors'      Name
@@ -976,7 +976,7 @@
 '\n'          Text
 
 '       '     Text
-'Fg'          Name.Function
+'Fg'          Name.Builtin
 '('           Punctuation
 '?'           Operator
 'colors'      Name
@@ -1052,7 +1052,7 @@
 'if'          Keyword.Reserved
 ' '           Text
 '*'           Operator
-'Pending'     Name.Function
+'Pending'     Name.Builtin
 '('           Punctuation
 '&window'     Keyword.Reserved
 ')'           Punctuation
@@ -1096,7 +1096,7 @@
 '\n\n'        Text
 
 '   '         Text
-'close'       Name.Function
+'close'       Name.Builtin
 '('           Punctuation
 '&window'     Keyword.Reserved
 ')'           Punctuation
@@ -1513,7 +1513,7 @@
 '\n'          Text
 
 '           ' Text
-'stop'        Name.Function
+'stop'        Name.Builtin
 ' '           Text
 '('           Punctuation
 '"bad win"'   Literal.String
@@ -2619,7 +2619,7 @@
 '\n'          Text
 
 '   '         Text
-'stop'        Name.Function
+'stop'        Name.Builtin
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text
@@ -2644,7 +2644,7 @@
 '   '         Text
 ':='          Operator
 ' '           Text
-'numeric'     Name.Function
+'numeric'     Name.Builtin
 '('           Punctuation
 'rs_v'        Name
 '.'           Literal.Number.Float
@@ -2657,7 +2657,7 @@
 ' '           Text
 ':='          Operator
 ' '           Text
-'integer'     Name.Function
+'integer'     Name.Builtin
 '('           Punctuation
 'du_v'        Name
 '.'           Literal.Number.Float
@@ -2670,7 +2670,7 @@
 '  '          Text
 ':='          Operator
 ' '           Text
-'integer'     Name.Function
+'integer'     Name.Builtin
 '('           Punctuation
 'de_v'        Name
 '.'           Literal.Number.Float
@@ -2683,7 +2683,7 @@
 '     '       Text
 ':='          Operator
 ' '           Text
-'integer'     Name.Function
+'integer'     Name.Builtin
 '('           Punctuation
 'sk_v'        Name
 '.'           Literal.Number.Float
@@ -2778,7 +2778,7 @@
 ' '           Text
 ':='          Operator
 ' '           Text
-'DrawCircle'  Name.Function
+'DrawCircle'  Name.Builtin
 '\n'          Text
 
 '   '         Text
@@ -2788,7 +2788,7 @@
 ' '           Text
 ':='          Operator
 ' '           Text
-'FillCircle'  Name.Function
+'FillCircle'  Name.Builtin
 '\n'          Text
 
 'end'         Keyword.Reserved
@@ -2903,7 +2903,7 @@
 ' '           Text
 ':='          Operator
 ' '           Text
-'integer'     Name.Function
+'integer'     Name.Builtin
 '('           Punctuation
 'value'       Name
 ')'           Punctuation
@@ -2929,7 +2929,7 @@
 ' '           Text
 ':='          Operator
 ' '           Text
-'integer'     Name.Function
+'integer'     Name.Builtin
 '('           Punctuation
 'value'       Name
 ')'           Punctuation
@@ -2957,7 +2957,7 @@
 ' '           Text
 'then'        Keyword.Reserved
 ' '           Text
-'stop'        Name.Function
+'stop'        Name.Builtin
 ' '           Text
 '('           Punctuation
 '"Exiting Kaleidoscope"' Literal.String

@@ -4,7 +4,7 @@ def_slotted_exemplar(:exemplar, {}, {}, {_class |com.gesmallworld.magik.language
 def_slotted_exemplar(:another_exemplar, {}, _unset, {_class |com.gesmallworld.magik.html5.MagikHTML5Component|})
 
 ---tokens---
-'def_slotted_exemplar' Name
+'def_slotted_exemplar' Name.Function.Call
 '('           Punctuation
 ':exemplar'   Literal.String.Symbol
 ','           Punctuation
@@ -35,7 +35,7 @@ def_slotted_exemplar(:another_exemplar, {}, _unset, {_class |com.gesmallworld.ma
 ')'           Punctuation
 '\n\n'        Text.Whitespace
 
-'def_slotted_exemplar' Name
+'def_slotted_exemplar' Name.Function.Call
 '('           Punctuation
 ':another_exemplar' Literal.String.Symbol
 ','           Punctuation

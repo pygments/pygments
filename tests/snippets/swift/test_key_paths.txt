@@ -1,0 +1,65 @@
+---input---
+ForEach(items, id: \.self) { }
+people.map(\.name)
+let street = \Person.address?.street
+let first = \[Int].[0]
+
+---tokens---
+'ForEach'     Name
+'('           Punctuation
+'items'       Name
+','           Punctuation
+' '           Text.Whitespace
+'id'          Name
+':'           Punctuation
+' '           Text.Whitespace
+'\\'          Punctuation
+'.'           Punctuation
+'self'        Keyword.Constant
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text
+
+'people'      Name
+'.'           Punctuation
+'map'         Name.Builtin.Pseudo
+'('           Punctuation
+'\\'          Punctuation
+'.'           Punctuation
+'name'        Name
+')'           Punctuation
+'\n'          Text
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'street'      Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'\\'          Punctuation
+'Person'      Name
+'.'           Punctuation
+'address'     Name
+'?'           Punctuation
+'.'           Punctuation
+'street'      Name
+'\n'          Text
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'first'       Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'\\'          Punctuation
+'['           Punctuation
+'Int'         Name.Builtin
+']'           Punctuation
+'.'           Punctuation
+'['           Punctuation
+'0'           Literal.Number.Integer
+']'           Punctuation
+'\n'          Text

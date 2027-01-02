@@ -14,11 +14,11 @@
 ' '           Text.Whitespace
 'for'         Keyword
 ' '           Text.Whitespace
-'Random'      Name.Class
+'Random'      Name.Class.Ref
 ' '           Text.Whitespace
 'as'          Keyword
 ' '           Text.Whitespace
-'Rand'        Name.Class
+'Rand'        Name.Class.Ref
 '\n\n'        Text.Whitespace
 
 '/*'          Comment.Multiline
@@ -122,7 +122,7 @@
 ' '           Text.Whitespace
 'is'          Operator.Word
 ' '           Text.Whitespace
-'Parent'      Name.Class
+'Parent'      Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n    '      Text.Whitespace
@@ -184,7 +184,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'Rand'        Name.Class
+'Rand'        Name.Class.Ref
 '.'           Operator
 'new'         Name
 '('           Punctuation
@@ -220,7 +220,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'Child'       Name.Class
+'Child'       Name.Class.Ref
 '.'           Operator
 'new'         Name
 '('           Punctuation
@@ -343,7 +343,7 @@
 '\n    '      Text.Whitespace
 '}'           Punctuation
 '\n    '      Text.Whitespace
-'System'      Name.Class
+'System'      Name.Class.Ref
 '.'           Operator
 'print'       Name
 '('           Punctuation
@@ -387,7 +387,7 @@
 ' '           Text.Whitespace
 'break'       Keyword
 '\n    '      Text.Whitespace
-'System'      Name.Class
+'System'      Name.Class.Ref
 '.'           Operator
 'print'       Name
 '('           Punctuation
@@ -643,7 +643,7 @@
 ' '           Text.Whitespace
 'is'          Operator.Word
 ' '           Text.Whitespace
-'Parent'      Name.Class
+'Parent'      Name.Class.Ref
 '\n\n'        Text.Whitespace
 
 '/*'          Comment.Multiline
@@ -657,7 +657,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'Fn'          Name.Class
+'Fn'          Name.Class.Ref
 '.'           Operator
 'new'         Name
 ' '           Text.Whitespace
@@ -677,7 +677,7 @@
 'this'        Literal.String
 '"'           Literal.String
 '\n    '      Text.Whitespace
-'System'      Name.Class
+'System'      Name.Class.Ref
 '.'           Operator
 'print'       Name
 '('           Punctuation

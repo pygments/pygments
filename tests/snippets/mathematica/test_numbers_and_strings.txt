@@ -1,0 +1,64 @@
+---input---
+{42, 1.5, .5, 16^^FF, 2^^101.1, 1.5*^3, 2*^-3, 1.5`20, 1.5``20*^3, 2`}
+s = "a \"quoted\" word" <> "next";
+(* a (* nested *) comment *) x = 1
+
+---tokens---
+'{'           Punctuation
+'42'          Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'1.5'         Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'.5'          Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'16^^FF'      Literal.Number
+','           Punctuation
+' '           Text.Whitespace
+'2^^101.1'    Literal.Number
+','           Punctuation
+' '           Text.Whitespace
+'1.5*^3'      Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'2*^-3'       Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1.5`20'      Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1.5``20*^3'  Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'2`'          Literal.Number.Float
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'s'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"a \\"quoted\\" word"' Literal.String
+' '           Text.Whitespace
+'<>'          Operator
+' '           Text.Whitespace
+'"next"'      Literal.String
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'(*'          Comment
+' a '         Comment
+'(*'          Comment
+' nested '    Comment
+'*)'          Comment
+' comment '   Comment
+'*)'          Comment
+' '           Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace

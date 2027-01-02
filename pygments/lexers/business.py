@@ -46,6 +46,7 @@ class CobolLexer(RegexLexer):
         'root': [
             include('comment'),
             include('strings'),
+            (r'(?<![\w.-])\d[\w-]*[a-z_][\w-]*', Name.Variable),
             include('core'),
             include('nums'),
             (r'[a-z0-9]([\w\-]*[a-z0-9]+)?', Name.Variable),
@@ -194,7 +195,7 @@ class CobolLexer(RegexLexer):
              r'STANDARD-DEVIATION|STORED-CHAR-LENGTH|SUBSTITUTE(?:-CASE)?|'
              r'SUM|TAN|TEST-DATE-YYYYMMDD|TEST-DAY-YYYYDDD|TRIM|'
              r'UPPER-CASE|VARIANCE|WHEN-COMPILED|YEAR-TO-YYYY)\s*'
-             r'($|(?=[^\w\-]))', Name.Function),
+             r'($|(?=[^\w\-]))', Name.Builtin),
 
             # Booleans
             (r'(^|(?<=[^\w\-]))(true|false)\s*($|(?=[^\w\-]))', Name.Builtin),
@@ -260,7 +261,7 @@ class ABAPLexer(RegexLexer):
             (r'##\w+', Comment.Special),
         ],
         'variable-names': [
-            (r'<\S+>', Name.Variable),
+            (r'<[^\s<>]+>', Name.Variable),
             (r'\w[\w~]*(?:(\[\])|->\*)?', Name.Variable),
         ],
         'root': [
@@ -271,8 +272,10 @@ class ABAPLexer(RegexLexer):
             (r'(CALL\s+(?:DIALOG|SCREEN|SUBSCREEN|SELECTION-SCREEN|'
              r'TRANSACTION|TRANSFORMATION))\b',
              Keyword),
-            (r'(FORM|PERFORM)(\s+)(\w+)',
+            (r'(FORM)(\s+)(\w+)',
              bygroups(Keyword, Whitespace, Name.Function)),
+            (r'(PERFORM)(\s+)(\w+)',
+             bygroups(Keyword, Whitespace, Name.Function.Call)),
             (r'(PERFORM)(\s+)(\()(\w+)(\))',
              bygroups(Keyword, Whitespace, Punctuation, Name.Variable, Punctuation)),
             (r'(MODULE)(\s+)(\S+)(\s+)(INPUT|OUTPUT)',
@@ -283,15 +286,20 @@ class ABAPLexer(RegexLexer):
              bygroups(Keyword, Whitespace, Name.Function)),
             # method calls
             (r'(\s+)([\w\-]+)([=\-]>)([\w\-~]+)',
-             bygroups(Whitespace, Name.Variable, Operator, Name.Function)),
+             bygroups(Whitespace, Name.Variable, Operator, Name.Function.Call)),
             # call methodnames returning style
-            (r'(?<=[=-]>)([\w\-~]+)(?=\()', Name.Function),
+            (r'(?<=[=-]>)([\w\-~]+)(?=\()', Name.Function.Call),
 
             # text elements
             (r'(TEXT)(-)(\d{3})',
              bygroups(Keyword, Punctuation, Number.Integer)),
             (r'(TEXT)(-)(\w{3})',
              bygroups(Keyword, Punctuation, Name.Variable)),
+
+            # the function code that follows USER-COMMAND is a name chosen by
+            # the program, not a keyword or a number
+            (r'(USER-COMMAND)(\s+)(\w+)',
+             bygroups(Keyword, Whitespace, Name.Variable)),
 
             # keywords with dashes in them.
             # these need to be first, because for instance the -ID part
@@ -305,7 +313,7 @@ class ABAPLexer(RegexLexer):
              r'INTERFACE-POOL|INVERTED-DATE|'
              r'LOAD-OF-PROGRAM|LOG-POINT|'
              r'MESSAGE-ID|MOVE-CORRESPONDING|MULTIPLY-CORRESPONDING|'
-             r'NEW-LINE|NEW-PAGE|NEW-SECTION|NO-EXTENSION|'
+             r'NEW-LINE|NEW-PAGE|NEW-SECTION|NO-EXTENSION|NO-GAPS?|'
              r'OUTPUT-LENGTH|PRINT-CONTROL|'
              r'SELECT-OPTIONS|START-OF-SELECTION|SUBTRACT-CORRESPONDING|'
              r'SYNTAX-CHECK|SYSTEM-EXCEPTIONS|'
@@ -383,7 +391,7 @@ class ABAPLexer(RegexLexer):
              r'ELSE(IF)?|ENDAT|ENDCASE|ENDCATCH|ENDCLASS|ENDDO|ENDFORM|ENDFUNCTION|'
              r'ENDIF|ENDINTERFACE|ENDLOOP|ENDMETHOD|ENDMODULE|ENDSELECT|ENDTRY|ENDWHILE|'
              r'ENHANCEMENT|EVENTS|EXACT|EXCEPTIONS?|EXIT|EXPONENT|EXPORT|EXPORTING|EXTRACT|'
-             r'FETCH|FIELDS?|FOR|FORM|FORMAT|FREE|FROM|FUNCTION|'
+             r'FETCH|FIELDS?|FINAL|FOR|FORM|FORMAT|FREE|FROM|FUNCTION|'
              r'HIDE|'
              r'ID|IF|IMPORT|IMPLEMENTATION|IMPORTING|IN|INCLUDE|INCLUDING|'
              r'INDEX|INFOTYPES|INITIALIZATION|INTERFACE|INTERFACES|INTO|'
@@ -437,10 +445,12 @@ class ABAPLexer(RegexLexer):
 
             # standard operators after variable names,
             # because < and > are part of field symbols.
-            (r'[?*<>=\-+&]', Operator),
+            (r'[=\-]>|[?*<>=\-+&]', Operator),
             (r"'(''|[^'])*'", String.Single),
             (r"`([^`])*`", String.Single),
-            (r"([|}])([^{}|]*?)([|{])",
+            # string template, which ends at the end of its line if it has no
+            # closing delimiter
+            (r"([|}])((?:[^{}|\\\n]|\\.)*\\?)([|{]|$)",
              bygroups(Punctuation, String.Single, Punctuation)),
             (r'[/;:()\[\],.]', Punctuation),
             (r'(!)(\w+)', bygroups(Operator, Name)),
@@ -478,8 +488,8 @@ class OpenEdgeLexer(RegexLexer):
             (r'(?i)(DEFINE|DEF|DEFI|DEFIN)\b', Keyword.Declaration),
             (types, Keyword.Type),
             (keywords, Name.Builtin),
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
-            (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
+            (r"(?<!\\)'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
             (r'[0-9][0-9]*\.[0-9]+([eE][0-9]+)?[fd]?', Number.Float),
             (r'[0-9]+', Number.Integer),
             (r'\s+', Whitespace),
@@ -537,7 +547,7 @@ class GoodDataCLLexer(RegexLexer):
             # Comments
             (r'#.*', Comment.Single),
             # Function call
-            (r'[a-z]\w*', Name.Function),
+            (r'[a-z]\w*', Name.Function.Call),
             # Argument list
             (r'\(', Punctuation, 'args-list'),
             # Punctuation
@@ -581,7 +591,7 @@ class MaqlLexer(RegexLexer):
             # IDENTITY
             (r'IDENTIFIER\b', Name.Builtin),
             # IDENTIFIER
-            (r'\{[^}]+\}', Name.Variable),
+            (r'\{[^{}]+\}', Name.Variable),
             # NUMBER
             (r'[0-9]+(?:\.[0-9]+)?(?:e[+-]?[0-9]{1,3})?', Number),
             # STRING
@@ -592,7 +602,7 @@ class MaqlLexer(RegexLexer):
             # :=
             (r':=', Operator),
             # OBJECT
-            (r'\[[^]]+\]', Name.Variable.Class),
+            (r'\[[^\[\]]+\]', Name.Variable.Class),
             # keywords
             (words((
                 'DIMENSION', 'DIMENSIONS', 'BOTTOM', 'METRIC', 'COUNT', 'OTHER',
@@ -609,7 +619,8 @@ class MaqlLexer(RegexLexer):
                 suffix=r'\b'),
              Keyword),
             # FUNCNAME
-            (r'[a-z]\w*\b', Name.Function),
+            (r'[a-z]\w*\b(?=\s*\()', Name.Function.Call),
+            (r'[a-z]\w*\b', Name),
             # Comments
             (r'#.*', Comment.Single),
             # Punctuation

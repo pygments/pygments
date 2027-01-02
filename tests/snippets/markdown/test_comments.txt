@@ -1,0 +1,61 @@
+---input---
+<!-- a comment -->
+Some text <!--inline--> more
+<!-- spans
+lines -->
+* item <!-- in a list -->
+# Heading <!--c--> tail
+## Subheading <!--c-->
+Setext <!--c-->
+======
+`<!-- code span -->`
+```
+<!-- code block -->
+```
+<!-- not closed
+
+---tokens---
+'<!-- a comment -->' Comment
+'\n'          Text.Whitespace
+
+'Some'        Text
+' '           Text
+'text'        Text
+' '           Text
+'<!--inline-->' Comment
+' '           Text
+'more'        Text
+'\n'          Text.Whitespace
+
+'<!-- spans\nlines -->' Comment
+'\n'          Text.Whitespace
+
+'*'           Keyword
+' '           Text.Whitespace
+'item'        Text
+' '           Text
+'<!-- in a list -->' Comment
+'\n'          Text.Whitespace
+
+'# Heading '  Generic.Heading
+'<!--c-->'    Comment
+' tail'       Generic.Heading
+'\n'          Text
+
+'## Subheading ' Generic.Subheading
+'<!--c-->'    Comment
+'\n'          Text
+
+'Setext '     Generic.Heading
+'<!--c-->'    Comment
+'\n'          Text
+
+'======'      Generic.Heading
+'\n'          Text
+
+'`<!-- code span -->`' Literal.String.Backtick
+'\n'          Text.Whitespace
+
+'```\n<!-- code block -->\n```\n' Literal.String.Backtick
+
+'<!-- not closed\n' Comment

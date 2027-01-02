@@ -15,13 +15,13 @@ A block can hold declarations, nested rules, mixin calls and at-rules.
 ' '           Text.Whitespace
 ''            Text
 '.'           Punctuation
-'box'         Name.Class
+'box'         Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
 ''            Text
 '.'           Punctuation
-'mixin'       Name.Class
+'mixin'       Name.Class.Ref
 '('           Punctuation
 '2'           Literal.Number.Integer
 'px'          Keyword.Type
@@ -51,7 +51,7 @@ A block can hold declarations, nested rules, mixin calls and at-rules.
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'a-'          Name.Class
+'a-'          Name.Class.Ref
 '@{b}'        Name.Variable
 ' '           Text.Whitespace
 '{'           Punctuation
@@ -84,7 +84,7 @@ A block can hold declarations, nested rules, mixin calls and at-rules.
 '\n'          Text.Whitespace
 
 '.'           Punctuation
-'e'           Name.Class
+'e'           Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace

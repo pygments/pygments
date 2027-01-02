@@ -1,0 +1,52 @@
+---input---
+127.0.0.1:6379> SET 789 EX
+OK
+127.0.0.1:6379> SET key (error) value
+(error) ERR actual error
+127.0.0.1:6379> EXEC
+1) (error) ERR nested
+
+
+---tokens---
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'SET'         Keyword
+' '           Text.Whitespace
+'789'         Name.Variable
+' '           Text.Whitespace
+'EX'          Text
+'\n'          Text.Whitespace
+
+'OK'          Keyword.Constant
+'\n'          Text.Whitespace
+
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'SET'         Keyword
+' '           Text.Whitespace
+'key'         Name.Variable
+' '           Text.Whitespace
+'(error)'     Text
+' '           Text.Whitespace
+'value'       Text
+'\n'          Text.Whitespace
+
+'('           Punctuation
+'error'       Generic.Error
+')'           Punctuation
+' ERR actual error' Generic.Error
+'\n'          Text.Whitespace
+
+'127.0.0.1:6379>' Generic.Prompt
+' '           Text.Whitespace
+'EXEC'        Keyword
+'\n'          Text.Whitespace
+
+'1'           Literal.Number.Integer
+')'           Punctuation
+' '           Text.Whitespace
+'('           Punctuation
+'error'       Generic.Error
+')'           Punctuation
+' ERR nested' Generic.Error
+'\n'          Text.Whitespace

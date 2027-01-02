@@ -124,7 +124,7 @@ class PraatLexer(RegexLexer):
 
             (r'\bprocedure\b', Keyword,       'procedure_definition'),
             (r'\bcall\b',      Keyword,       'procedure_call'),
-            (r'@',             Name.Function, 'procedure_call'),
+            (r'@',             Punctuation, 'procedure_call'),
 
             include('function_call'),
 
@@ -161,9 +161,9 @@ class PraatLexer(RegexLexer):
         'procedure_call': [
             (r'\s+', Whitespace),
             (r'([\w.]+)(?:(:)|(?:(\s*)(\()))',
-             bygroups(Name.Function, Punctuation,
+             bygroups(Name.Function.Call, Punctuation,
                       Text.Whitespace, Punctuation), '#pop'),
-            (r'[\w.]+', Name.Function, ('#pop', 'old_arguments')),
+            (r'[\w.]+', Name.Function.Call, ('#pop', 'old_arguments')),
         ],
         'procedure_definition': [
             (r'\s', Whitespace),
@@ -173,9 +173,9 @@ class PraatLexer(RegexLexer):
              bygroups(Name.Function, Text), '#pop'),
         ],
         'function_call': [
-            (words(functions_string, suffix=r'\$(?=\s*[:(])'), Name.Function, 'function'),
-            (words(functions_array, suffix=r'#(?=\s*[:(])'),   Name.Function, 'function'),
-            (words(functions_numeric, suffix=r'(?=\s*[:(])'),  Name.Function, 'function'),
+            (words(functions_string, suffix=r'\$(?=\s*[:(])'), Name.Builtin, 'function'),
+            (words(functions_array, suffix=r'#(?=\s*[:(])'),   Name.Builtin, 'function'),
+            (words(functions_numeric, suffix=r'(?=\s*[:(])'),  Name.Builtin, 'function'),
         ],
         'function': [
             (r'\s+',   Whitespace),

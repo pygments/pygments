@@ -1,0 +1,64 @@
+---input---
+a, // selector comment
+b {
+  color: red; // after declaration
+  background: url(//example.com/a//b); // not part of the URL
+  content: "// in a string";
+}
+a:not(url(x//y)) {}
+
+---tokens---
+'a'           Name.Tag
+','           Operator
+' '           Text.Whitespace
+'// selector comment' Comment.Single
+'\n'          Text.Whitespace
+
+'b'           Name.Tag
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'color'       Name.Attribute
+':'           Operator
+' '           Text.Whitespace
+'red'         Name.Entity
+';'           Punctuation
+' '           Text.Whitespace
+'// after declaration\n' Comment.Single
+
+'  '          Text.Whitespace
+'background'  Name.Attribute
+':'           Operator
+' '           Text.Whitespace
+'url('        Literal.String.Other
+'//example.com/a//b' Literal.String.Other
+')'           Literal.String.Other
+';'           Punctuation
+' '           Text.Whitespace
+'// not part of the URL\n' Comment.Single
+
+'  '          Text.Whitespace
+'content'     Name.Attribute
+':'           Operator
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'// in a string' Literal.String.Double
+'"'           Literal.String.Double
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'a'           Name.Tag
+':'           Name.Decorator
+'not'         Name.Decorator
+'('           Operator
+'url('        Literal.String.Other
+'x//y'        Literal.String.Other
+')'           Literal.String.Other
+')'           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace

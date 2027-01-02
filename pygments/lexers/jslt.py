@@ -37,7 +37,7 @@ class JSLTLexer(RegexLexer):
             (r'-?(0|[1-9][0-9]*)(\.[0-9]+([Ee][+-]?[0-9]+)?|[Ee][+-]?[0-9]+)',
              Number.Float),
             (r'-?(0|[1-9][0-9]*)', Number.Integer),
-            (r'"([^"\\]|\\.)*"', String.Double),
+            (r'(?<!\\)"([^"\\]|\\.)*"', String.Double),
             (r'[(),:\[\]{}]', Punctuation),
             (r'!=|[<=>]=?', Operator),
             (r'[*+/|-]', Operator),
@@ -60,7 +60,7 @@ class JSLTLexer(RegexLexer):
                 'split', 'starts-with', 'string', 'sum', 'test', 'to-json',
                 'trim', 'uppercase', 'zip', 'zip-with-index', 'fallback'), suffix=_WORD_END),
              Name.Builtin),
-            (r'[A-Z_a-z][0-9A-Z_a-z-]*:[A-Z_a-z][0-9A-Z_a-z-]*', Name.Function),
+            (r'[A-Z_a-z][0-9A-Z_a-z-]*:[A-Z_a-z][0-9A-Z_a-z-]*', Name.Function.Call),
             (r'[A-Z_a-z][0-9A-Z_a-z-]*', Name),
             (r'\$[A-Z_a-z][0-9A-Z_a-z-]*', Name.Variable),
         ],
@@ -79,7 +79,7 @@ class JSLTLexer(RegexLexer):
             (r'[A-Z_a-z][0-9A-Z_a-z-]*', Name.Variable),
         ],
         'import-path': [
-            (r'"(?:\\[\s\S]|[^"\\])*"', String.Symbol, 'root'),
+            (r'(?<!\\)"(?:\\[\s\S]|[^"\\])*"', String.Symbol, 'root'),
         ],
         'import-alias': [
             (r'[A-Z_a-z][0-9A-Z_a-z-]*', Name.Namespace, 'root'),

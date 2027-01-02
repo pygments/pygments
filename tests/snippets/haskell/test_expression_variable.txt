@@ -1,0 +1,13 @@
+A variable that is alone, or the start of an arithmetic expression, is a name
+and not a function.
+
+---input---
+n * 123
+
+---tokens---
+'n'           Name
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'123'         Literal.Number.Integer
+'\n'          Text.Whitespace

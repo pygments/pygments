@@ -12,7 +12,7 @@
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"ansigenerator.h"' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -172,10 +172,7 @@
 
 '\n'          Text.Whitespace
 
-'AnsiGenerator' Name
-':'           Operator
-':'           Operator
-'AnsiGenerator' Name
+'AnsiGenerator::AnsiGenerator' Name.Function
 '('           Punctuation
 'const'       Keyword
 ' '           Text.Whitespace
@@ -469,10 +466,7 @@
 
 '\n'          Text.Whitespace
 
-'AnsiGenerator' Name
-':'           Operator
-':'           Operator
-'AnsiGenerator' Name
+'AnsiGenerator::AnsiGenerator' Name.Function
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -480,11 +474,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'AnsiGenerator' Name
-':'           Operator
-':'           Operator
-'~'           Operator
-'AnsiGenerator' Name
+'AnsiGenerator::~AnsiGenerator' Name.Function
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -496,10 +486,7 @@
 
 'string'      Name
 ' '           Text.Whitespace
-'AnsiGenerator' Name
-':'           Operator
-':'           Operator
-'getHeader'   Name
+'AnsiGenerator::getHeader' Name.Function
 '('           Punctuation
 'const'       Keyword
 ' '           Text.Whitespace
@@ -529,10 +516,7 @@
 
 'void'        Keyword.Type
 ' '           Text.Whitespace
-'AnsiGenerator' Name
-':'           Operator
-':'           Operator
-'printBody'   Name
+'AnsiGenerator::printBody' Name.Function
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -553,10 +537,7 @@
 
 'string'      Name
 ' '           Text.Whitespace
-'AnsiGenerator' Name
-':'           Operator
-':'           Operator
-'getFooter'   Name
+'AnsiGenerator::getFooter' Name.Function
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -579,10 +560,7 @@
 
 'string'      Name
 ' '           Text.Whitespace
-'AnsiGenerator' Name
-':'           Operator
-':'           Operator
-'maskCharacter' Name
+'AnsiGenerator::maskCharacter' Name.Function
 '('           Punctuation
 'unsigned'    Keyword.Type
 ' '           Text.Whitespace
@@ -623,10 +601,7 @@
 
 'string'      Name
 ' '           Text.Whitespace
-'AnsiGenerator' Name
-':'           Operator
-':'           Operator
-'getMatchingOpenTag' Name
+'AnsiGenerator::getMatchingOpenTag' Name.Function
 '('           Punctuation
 'unsigned'    Keyword.Type
 ' '           Text.Whitespace
@@ -682,10 +657,7 @@
 
 'string'      Name
 ' '           Text.Whitespace
-'AnsiGenerator' Name
-':'           Operator
-':'           Operator
-'getMatchingCloseTag' Name
+'AnsiGenerator::getMatchingCloseTag' Name.Function
 '('           Punctuation
 'unsigned'    Keyword.Type
 ' '           Text.Whitespace
@@ -727,11 +699,11 @@
 
 '#'           Comment.Preproc
 'ifndef ANSIGENERATOR_H' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define ANSIGENERATOR_H' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -739,25 +711,25 @@
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<iostream>'  Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<fstream>'   Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<string>'    Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<sstream>'   Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -765,19 +737,19 @@
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"codegenerator.h"' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"charcodes.h"' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"version.h"' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -803,7 +775,7 @@
 ' '           Text.Whitespace
 'public'      Keyword
 ' '           Text.Whitespace
-'highlight'   Name
+'highlight'   Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'CodeGenerator' Name
@@ -846,8 +818,7 @@
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
-'~'           Operator
-'AnsiGenerator' Name
+'~AnsiGenerator' Name.Function
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -923,7 +894,7 @@
 ' '           Text.Whitespace
 'string'      Name
 ' '           Text.Whitespace
-'maskCharacter' Name
+'maskCharacter' Name.Function
 '('           Punctuation
 'unsigned'    Keyword.Type
 ' '           Text.Whitespace
@@ -1020,7 +991,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '/*\n * Copyright (c) 1998,1999,2000,2001,2002 Tal Davidson. All rights reserved.\n *\n * ASBeautifier.cpp\n * by Tal Davidson (davidsont@bigfoot.com)\n * This file is a part of "Artistic Style" - an indentater and reformatter\n * of C, C, C# and Java source files.\n *\n * The "Artistic Style" project, including all files needed to compile it,\n * is free software; you can redistribute it and/or use it and/or modify it\n * under the terms of the GNU General Public License as published \n * by the Free Software Foundation; either version 2 of the License, \n * or (at your option) any later version.\n *\n * This program is distributed in the hope that it will be useful,\n * but WITHOUT ANY WARRANTY; without even the implied warranty of\n * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n *\n * You should have received a copy of the GNU General Public\n * License along with this program.\n *\n * Patches:\n * 18 March 1999 - Brian Rampel -\n *       Fixed inverse insertion of spaces vs. tabs when in -t mode.\n * 08 may 2004 \n *       applied ASBeautifier.cpp.BITFIELD.patch.bz2\n */' Comment.Multiline
 '\n'          Text.Whitespace
@@ -1031,13 +1002,13 @@
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"compiler_defines.h"' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"ASBeautifier.h"' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -1045,31 +1016,31 @@
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<vector>'    Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<string>'    Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<cctype>'    Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<algorithm>' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<iostream>'  Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -1077,17 +1048,17 @@
 
 '#'           Comment.Preproc
 'define INIT_CONTAINER(container, value)     {if ( (container) != NULL ) delete (container); (container) = (value); }' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define DELETE_CONTAINER(container)          {if ( (container) != NULL ) delete (container) ; }' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'ifdef USES_NAMESPACE' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 'using'       Keyword
 ' '           Text.Whitespace
@@ -1099,7 +1070,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -1111,7 +1082,7 @@
 
 '#'           Comment.Preproc
 'ifdef USES_NAMESPACE' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 'namespace'   Keyword
 ' '           Text.Whitespace
@@ -1124,14 +1095,14 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
 'bool'        Keyword.Type
 ' '           Text.Whitespace
-'ASBeautifier' Name
+'ASBeautifier' Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'calledInitStatic' Name
@@ -1153,7 +1124,7 @@
 '*'           Operator
 '>'           Operator
 ' '           Text.Whitespace
-'ASBeautifier' Name
+'ASBeautifier' Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'headers'     Name
@@ -1169,7 +1140,7 @@
 '*'           Operator
 '>'           Operator
 ' '           Text.Whitespace
-'ASBeautifier' Name
+'ASBeautifier' Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'nonParenHeaders' Name
@@ -1185,7 +1156,7 @@
 '*'           Operator
 '>'           Operator
 ' '           Text.Whitespace
-'ASBeautifier' Name
+'ASBeautifier' Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'preBlockStatements' Name
@@ -1201,7 +1172,7 @@
 '*'           Operator
 '>'           Operator
 ' '           Text.Whitespace
-'ASBeautifier' Name
+'ASBeautifier' Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'assignmentOperators' Name
@@ -1217,7 +1188,7 @@
 '*'           Operator
 '>'           Operator
 ' '           Text.Whitespace
-'ASBeautifier' Name
+'ASBeautifier' Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'nonAssignmentOperators' Name
@@ -2163,10 +2134,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'ASBeautifier' Name
+'ASBeautifier::ASBeautifier' Name.Function
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -2436,10 +2404,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'ASBeautifier' Name
+'ASBeautifier::ASBeautifier' Name.Function
 '('           Punctuation
 'const'       Keyword
 ' '           Text.Whitespace
@@ -3391,11 +3356,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'~'           Operator
-'ASBeautifier' Name
+'ASBeautifier::~ASBeautifier' Name.Function
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -3512,10 +3473,7 @@
 '  '          Text.Whitespace
 'void'        Keyword.Type
 ' '           Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'init'        Name
+'ASBeautifier::init' Name.Function
 '('           Punctuation
 'ASSourceIterator' Name
 ' '           Text.Whitespace
@@ -3559,10 +3517,7 @@
 '  '          Text.Whitespace
 'void'        Keyword.Type
 ' '           Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'init'        Name
+'ASBeautifier::init' Name.Function
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -4154,10 +4109,7 @@
 '  '          Text.Whitespace
 'void'        Keyword.Type
 ' '           Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'setCStyle'   Name
+'ASBeautifier::setCStyle' Name.Function
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -4188,10 +4140,7 @@
 '  '          Text.Whitespace
 'void'        Keyword.Type
 ' '           Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'setJavaStyle' Name
+'ASBeautifier::setJavaStyle' Name.Function
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -4222,10 +4171,7 @@
 '  '          Text.Whitespace
 'void'        Keyword.Type
 ' '           Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'setTabIndentation' Name
+'ASBeautifier::setTabIndentation' Name.Function
 '('           Punctuation
 'int'         Keyword.Type
 ' '           Text.Whitespace
@@ -4308,10 +4254,7 @@
 '  '          Text.Whitespace
 'void'        Keyword.Type
 ' '           Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'setSpaceIndentation' Name
+'ASBeautifier::setSpaceIndentation' Name.Function
 '('           Punctuation
 'int'         Keyword.Type
 ' '           Text.Whitespace
@@ -4384,10 +4327,7 @@
 '  '          Text.Whitespace
 'void'        Keyword.Type
 ' '           Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'setMaxInStatementIndentLength' Name
+'ASBeautifier::setMaxInStatementIndentLength' Name.Function
 '('           Punctuation
 'int'         Keyword.Type
 ' '           Text.Whitespace
@@ -4421,10 +4361,7 @@
 '  '          Text.Whitespace
 'void'        Keyword.Type
 ' '           Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'setMinConditionalIndentLength' Name
+'ASBeautifier::setMinConditionalIndentLength' Name.Function
 '('           Punctuation
 'int'         Keyword.Type
 ' '           Text.Whitespace
@@ -4467,10 +4404,7 @@
 '  '          Text.Whitespace
 'void'        Keyword.Type
 ' '           Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'setBracketIndent' Name
+'ASBeautifier::setBracketIndent' Name.Function
 '('           Punctuation
 'bool'        Keyword.Type
 ' '           Text.Whitespace
@@ -4504,10 +4438,7 @@
 '  '          Text.Whitespace
 'void'        Keyword.Type
 ' '           Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'setBlockIndent' Name
+'ASBeautifier::setBlockIndent' Name.Function
 '('           Punctuation
 'bool'        Keyword.Type
 ' '           Text.Whitespace
@@ -4558,10 +4489,7 @@
 '  '          Text.Whitespace
 'void'        Keyword.Type
 ' '           Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'setClassIndent' Name
+'ASBeautifier::setClassIndent' Name.Function
 '('           Punctuation
 'bool'        Keyword.Type
 ' '           Text.Whitespace
@@ -4595,10 +4523,7 @@
 '  '          Text.Whitespace
 'void'        Keyword.Type
 ' '           Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'setSwitchIndent' Name
+'ASBeautifier::setSwitchIndent' Name.Function
 '('           Punctuation
 'bool'        Keyword.Type
 ' '           Text.Whitespace
@@ -4632,10 +4557,7 @@
 '  '          Text.Whitespace
 'void'        Keyword.Type
 ' '           Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'setCaseIndent' Name
+'ASBeautifier::setCaseIndent' Name.Function
 '('           Punctuation
 'bool'        Keyword.Type
 ' '           Text.Whitespace
@@ -4667,10 +4589,7 @@
 '  '          Text.Whitespace
 'void'        Keyword.Type
 ' '           Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'setNamespaceIndent' Name
+'ASBeautifier::setNamespaceIndent' Name.Function
 '('           Punctuation
 'bool'        Keyword.Type
 ' '           Text.Whitespace
@@ -4704,10 +4623,7 @@
 '  '          Text.Whitespace
 'void'        Keyword.Type
 ' '           Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'setLabelIndent' Name
+'ASBeautifier::setLabelIndent' Name.Function
 '('           Punctuation
 'bool'        Keyword.Type
 ' '           Text.Whitespace
@@ -4741,10 +4657,7 @@
 '  '          Text.Whitespace
 'void'        Keyword.Type
 ' '           Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'setPreprocessorIndent' Name
+'ASBeautifier::setPreprocessorIndent' Name.Function
 '('           Punctuation
 'bool'        Keyword.Type
 ' '           Text.Whitespace
@@ -4778,10 +4691,7 @@
 '  '          Text.Whitespace
 'void'        Keyword.Type
 ' '           Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'setEmptyLineFill' Name
+'ASBeautifier::setEmptyLineFill' Name.Function
 '('           Punctuation
 'bool'        Keyword.Type
 ' '           Text.Whitespace
@@ -4815,10 +4725,7 @@
 '  '          Text.Whitespace
 'bool'        Keyword.Type
 ' '           Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'hasMoreLines' Name
+'ASBeautifier::hasMoreLines' Name.Function
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -4854,10 +4761,7 @@
 '  '          Text.Whitespace
 'string'      Name
 ' '           Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'nextLine'    Name
+'ASBeautifier::nextLine' Name.Function
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -4894,10 +4798,7 @@
 '  '          Text.Whitespace
 'string'      Name
 ' '           Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'beautify'    Name
+'ASBeautifier::beautify' Name.Function
 '('           Punctuation
 'const'       Keyword
 ' '           Text.Whitespace
@@ -6621,7 +6522,8 @@
 ')'           Punctuation
 '['           Punctuation
 'i'           Name
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ']'           Punctuation
 ' '           Text.Whitespace
 '!'           Operator
@@ -6695,7 +6597,8 @@
 ')'           Punctuation
 '['           Punctuation
 'i'           Name
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ']'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -6761,7 +6664,8 @@
 ')'           Punctuation
 '['           Punctuation
 'i'           Name
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ']'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -6857,7 +6761,8 @@
 ')'           Punctuation
 '['           Punctuation
 'i'           Name
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ']'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -6972,7 +6877,8 @@
 ')'           Punctuation
 '['           Punctuation
 'headerStackSize' Name
-'-2'          Literal.Number.Integer
+'-'           Operator
+'2'           Literal.Number.Integer
 ']'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -6992,7 +6898,8 @@
 ')'           Punctuation
 '['           Punctuation
 'headerStackSize' Name
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ']'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -7075,7 +6982,8 @@
 ')'           Punctuation
 '['           Punctuation
 'headerStackSize' Name
-'-2'          Literal.Number.Integer
+'-'           Operator
+'2'           Literal.Number.Integer
 ']'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -7095,7 +7003,8 @@
 ')'           Punctuation
 '['           Punctuation
 'headerStackSize' Name
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ']'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -9834,7 +9743,8 @@
 '!'           Operator
 '='           Operator
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -10034,7 +9944,8 @@
 '!'           Operator
 '='           Operator
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -10238,7 +10149,8 @@
 '='           Operator
 '='           Operator
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -10268,7 +10180,8 @@
 '!'           Operator
 '='           Operator
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -10918,7 +10831,8 @@
 '='           Operator
 '='           Operator
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -12670,7 +12584,8 @@
 '!'           Operator
 '='           Operator
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -13757,7 +13672,8 @@
 'size'        Name
 '('           Punctuation
 ')'           Punctuation
-'-2'          Literal.Number.Integer
+'-'           Operator
+'2'           Literal.Number.Integer
 ']'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -14373,10 +14289,7 @@
 '  '          Text.Whitespace
 'string'      Name
 ' '           Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'preLineWS'   Name
+'ASBeautifier::preLineWS' Name.Function
 '('           Punctuation
 'int'         Keyword.Type
 ' '           Text.Whitespace
@@ -14491,10 +14404,7 @@
 '  '          Text.Whitespace
 'void'        Keyword.Type
 ' '           Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'registerInStatementIndent' Name
+'ASBeautifier::registerInStatementIndent' Name.Function
 '('           Punctuation
 'const'       Keyword
 ' '           Text.Whitespace
@@ -14878,10 +14788,7 @@
 '  '          Text.Whitespace
 'int'         Keyword.Type
 ' '           Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'getNextProgramCharDistance' Name
+'ASBeautifier::getNextProgramCharDistance' Name.Function
 '('           Punctuation
 'const'       Keyword
 ' '           Text.Whitespace
@@ -15239,10 +15146,7 @@
 '  '          Text.Whitespace
 'bool'        Keyword.Type
 ' '           Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'isLegalNameChar' Name
+'ASBeautifier::isLegalNameChar' Name.Function
 '('           Punctuation
 'char'        Keyword.Type
 ' '           Text.Whitespace
@@ -15344,10 +15248,7 @@
 'string'      Name
 ' '           Text.Whitespace
 '*'           Operator
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'findHeader'  Name
+'ASBeautifier::findHeader' Name.Function
 '('           Punctuation
 'const'       Keyword
 ' '           Text.Whitespace
@@ -15641,7 +15542,8 @@
 'line'        Name
 '['           Punctuation
 'i'           Name
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ']'           Punctuation
 ';'           Punctuation
 '\n'          Text.Whitespace
@@ -15829,10 +15731,7 @@
 '  '          Text.Whitespace
 'bool'        Keyword.Type
 ' '           Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'isWhiteSpace' Name
+'ASBeautifier::isWhiteSpace' Name.Function
 '('           Punctuation
 'char'        Keyword.Type
 ' '           Text.Whitespace
@@ -15887,10 +15786,7 @@
 '  '          Text.Whitespace
 'int'         Keyword.Type
 ' '           Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'indexOf'     Name
+'ASBeautifier::indexOf' Name.Function
 '('           Punctuation
 'vector'      Name
 '<'           Operator
@@ -15980,7 +15876,8 @@
 '      '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'-1'          Literal.Number.Integer
+'-'           Operator
+'1'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -16016,10 +15913,7 @@
 '  '          Text.Whitespace
 'string'      Name
 ' '           Text.Whitespace
-'ASBeautifier' Name
-':'           Operator
-':'           Operator
-'trim'        Name
+'ASBeautifier::trim' Name.Function
 '('           Punctuation
 'const'       Keyword
 ' '           Text.Whitespace
@@ -16136,7 +16030,7 @@
 '    '        Text.Whitespace
 'string'      Name
 ' '           Text.Whitespace
-'returnStr'   Name.Function
+'returnStr'   Name
 '('           Punctuation
 'str'         Name
 ','           Punctuation
@@ -16168,14 +16062,14 @@
 
 '#'           Comment.Preproc
 'ifdef USES_NAMESPACE' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '}'           Punctuation
 '\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '/*\n * Copyright (c) 1998,1999,2000,2001,2002 Tal Davidson. All rights reserved.\n *\n * compiler_defines.h   (1 January 1999)\n * by Tal Davidson (davidsont@bigfoot.com)\n * This file is a part of "Artistic Style" - an indentater and reformatter\n * of C, C++, C# and Java source files.\n *\n * The "Artistic Style" project, including all files needed to compile it,\n * is free software; you can redistribute it and/or use it and/or modify it\n * under the terms of the GNU General Public License as published \n * by the Free Software Foundation; either version 2 of the License, \n * or (at your option) any later version.\n *\n * This program is distributed in the hope that it will be useful,\n * but WITHOUT ANY WARRANTY; without even the implied warranty of\n * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n *\n * You should have received a copy of the GNU General Public\n * License along with this program.\n */' Comment.Multiline
 '\n'          Text.Whitespace
@@ -16186,11 +16080,11 @@
 
 '#'           Comment.Preproc
 'ifndef ASBEAUTIFIER_H' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define ASBEAUTIFIER_H' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -16198,19 +16092,19 @@
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"ASResource.h"' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"compiler_defines.h"' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"ASSourceIterator.h"' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -16218,13 +16112,13 @@
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<string>'    Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<vector>'    Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -16360,8 +16254,7 @@
 '      '      Text.Whitespace
 'virtual'     Keyword
 ' '           Text.Whitespace
-'~'           Operator
-'ASBeautifier' Name
+'~ASBeautifier' Name.Function
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -16638,7 +16531,7 @@
 '      '      Text.Whitespace
 'int'         Keyword.Type
 ' '           Text.Whitespace
-'getNextProgramCharDistance' Name
+'getNextProgramCharDistance' Name.Function
 '('           Punctuation
 'const'       Keyword
 ' '           Text.Whitespace
@@ -17498,7 +17391,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '/*\n * Copyright (c) 1998,1999,2000,2001,2002 Tal Davidson. All rights reserved.\n *\n * ASFormatter.cpp\n * by Tal Davidson (davidsont@bigfoot.com)\n * This file is a part of "Artistic Style" - an indentater and reformatter\n * of C, C++, C# and Java source files.\n *\n * The "Artistic Style" project, including all files needed to compile it,\n * is free software; you can redistribute it and/or use it and/or modify it\n * under the terms of the GNU General Public License as published \n * by the Free Software Foundation; either version 2 of the License, \n * or (at your option) any later version.\n *\n * This program is distributed in the hope that it will be useful,\n * but WITHOUT ANY WARRANTY; without even the implied warranty of\n * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n *\n * You should have received a copy of the GNU General Public\n * License along with this program.\n *\n *\n * Patches:\n * 26 November 1998 - Richard Bullington -\n *        A correction of line-breaking in headers following \'}\',\n \n *        was created using a variation of a  patch by Richard Bullington.\n * 08 May 2004\n *        applied   ASFormatter450670.patch.bz2, ASFormatter.cpp.patch.bz2,\n *                  patch1_ssvb_patch.tar.gz\n */' Comment.Multiline
 '\n'          Text.Whitespace
@@ -17509,13 +17402,13 @@
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"compiler_defines.h"' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"ASFormatter.h"' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -17525,31 +17418,31 @@
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<string>'    Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<cctype>'    Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<vector>'    Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<algorithm>' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<iostream>'  Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -17557,19 +17450,19 @@
 
 '#'           Comment.Preproc
 'define INIT_CONTAINER(container, value)     {if ( (container) != NULL ) delete (container); (container) = (value); }' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define DELETE_CONTAINER(container)          {if ( (container) != NULL ) delete (container) ; }' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'define IS_A(a,b)                            ( ((a) & (b)) == (b))' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'ifdef USES_NAMESPACE' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 'using'       Keyword
 ' '           Text.Whitespace

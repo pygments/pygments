@@ -65,7 +65,7 @@ class ChapelLexer(RegexLexer):
             (r'\\\n', Text),
 
             (r'//(.*?)\n', Comment.Single),
-            (r'/(\\\n)?[*][\s\S]*?[*](\\\n)?/', Comment.Multiline),
+            (r'/(\\\n)?[*][\s\S]*?(?:[*](\\\n)?/|\Z)', Comment.Multiline),
 
             (words(declarations, suffix=r'\b'), Keyword.Declaration),
             (words(constants, suffix=r'\b'), Keyword.Constant),
@@ -101,8 +101,8 @@ class ChapelLexer(RegexLexer):
             (r'[0-9]+', Number.Integer),
 
             # strings
-            (r'"(?:\\[\s\S]|[^"\\])*"', String),
-            (r"'(?:\\[\s\S]|[^'\\])*'", String),
+            (r'(?<!\\)"(?:\\[\s\S]|[^"\\])*"', String),
+            (r"(?<!\\)'(?:\\[\s\S]|[^'\\])*'", String),
 
             # tokens
             (r'(=|\+=|-=|\*=|/=|\*\*=|%=|&=|\|=|\^=|&&=|\|\|=|<<=|>>=|'

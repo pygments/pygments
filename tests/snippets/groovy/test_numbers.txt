@@ -1,0 +1,101 @@
+---input---
+def ints = [42, 1_000, 10L, 5i, 7G, 0xFF, 0xFF_FFL, 0b1010, 017]
+def floats = [1.5, 1.5e3, 1.5e-3, 1e5, 1_000.5, 1.5f, 1f, 2.0G, 3d]
+def range = 1..10
+def s = 1.toString()
+
+---tokens---
+'def'         Keyword.Type
+' '           Text.Whitespace
+'ints'        Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'['           Operator
+'42'          Literal.Number.Integer
+','           Operator
+' '           Text.Whitespace
+'1_000'       Literal.Number.Integer
+','           Operator
+' '           Text.Whitespace
+'10L'         Literal.Number.Integer
+','           Operator
+' '           Text.Whitespace
+'5i'          Literal.Number.Integer
+','           Operator
+' '           Text.Whitespace
+'7G'          Literal.Number.Integer
+','           Operator
+' '           Text.Whitespace
+'0xFF'        Literal.Number.Hex
+','           Operator
+' '           Text.Whitespace
+'0xFF_FFL'    Literal.Number.Hex
+','           Operator
+' '           Text.Whitespace
+'0b1010'      Literal.Number.Bin
+','           Operator
+' '           Text.Whitespace
+'017'         Literal.Number.Oct
+']'           Operator
+'\n'          Text.Whitespace
+
+'def'         Keyword.Type
+' '           Text.Whitespace
+'floats'      Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'['           Operator
+'1.5'         Literal.Number.Float
+','           Operator
+' '           Text.Whitespace
+'1.5e3'       Literal.Number.Float
+','           Operator
+' '           Text.Whitespace
+'1.5e-3'      Literal.Number.Float
+','           Operator
+' '           Text.Whitespace
+'1e5'         Literal.Number.Float
+','           Operator
+' '           Text.Whitespace
+'1_000.5'     Literal.Number.Float
+','           Operator
+' '           Text.Whitespace
+'1.5f'        Literal.Number.Float
+','           Operator
+' '           Text.Whitespace
+'1f'          Literal.Number.Float
+','           Operator
+' '           Text.Whitespace
+'2.0G'        Literal.Number.Float
+','           Operator
+' '           Text.Whitespace
+'3d'          Literal.Number.Float
+']'           Operator
+'\n'          Text.Whitespace
+
+'def'         Keyword.Type
+' '           Text.Whitespace
+'range'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'.'           Operator
+'.'           Operator
+'10'          Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'def'         Keyword.Type
+' '           Text.Whitespace
+'s'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'.'           Operator
+'toString'    Name.Function.Call
+'('           Operator
+')'           Operator
+'\n'          Text.Whitespace

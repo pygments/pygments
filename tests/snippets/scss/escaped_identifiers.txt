@@ -1,0 +1,101 @@
+---input---
+.a\.b { color: red; }
+.sm\:p-1:hover { color: red; }
+#id\.c { color: red; }
+.\31 0 { color: red; }
+.a\#{$i} { color: red; }
+.a#{$i}\.b { color: red; }
+
+---tokens---
+'.'           Punctuation
+'a\\.b'       Name.Class.Ref
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'color'       Name.Attribute
+':'           Operator
+' '           Text.Whitespace
+'red'         Name.Entity
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'.'           Punctuation
+'sm\\:p-1'    Name.Class.Ref
+':'           Name.Decorator
+'hover'       Name.Decorator
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'color'       Name.Attribute
+':'           Operator
+' '           Text.Whitespace
+'red'         Name.Entity
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'#'           Punctuation
+'id\\.c'      Name.Attribute
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'color'       Name.Attribute
+':'           Operator
+' '           Text.Whitespace
+'red'         Name.Entity
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'.'           Punctuation
+'\\31 0'      Name.Class.Ref
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'color'       Name.Attribute
+':'           Operator
+' '           Text.Whitespace
+'red'         Name.Entity
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'.'           Punctuation
+'a\\#'        Name.Class.Ref
+'{'           Punctuation
+'$i'          Name.Variable
+'}'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'color'       Name.Attribute
+':'           Operator
+' '           Text.Whitespace
+'red'         Name.Entity
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'.'           Punctuation
+'a'           Name.Class.Ref
+'#{'          Literal.String.Interpol
+'$i'          Name.Variable
+'}'           Literal.String.Interpol
+'\\.b'        Name.Class.Ref
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'color'       Name.Attribute
+':'           Operator
+' '           Text.Whitespace
+'red'         Name.Entity
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace

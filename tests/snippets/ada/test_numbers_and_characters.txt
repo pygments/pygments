@@ -1,0 +1,132 @@
+---input---
+A := 42 + 1_000 + 1E6 + 1E+6;
+B := 1.5 + 1.5E3 + 1.5E-3;
+C := 16#FF# + 2#1010#E3;
+D := (1 .. 10, 1..10);
+E := 'a' & ' ' & ''' & '"';
+F := Character'('a');
+G := X'First + Integer'Image (1)'Length;
+
+---tokens---
+'A'           Name
+' '           Text
+':='          Punctuation
+' '           Text
+'42'          Literal.Number.Integer
+' '           Text
+'+'           Operator
+' '           Text
+'1_000'       Literal.Number.Integer
+' '           Text
+'+'           Operator
+' '           Text
+'1E6'         Literal.Number.Integer
+' '           Text
+'+'           Operator
+' '           Text
+'1E+6'        Literal.Number.Integer
+';'           Punctuation
+'\n'          Text
+
+'B'           Name
+' '           Text
+':='          Punctuation
+' '           Text
+'1.5'         Literal.Number.Float
+' '           Text
+'+'           Operator
+' '           Text
+'1.5E3'       Literal.Number.Float
+' '           Text
+'+'           Operator
+' '           Text
+'1.5E-3'      Literal.Number.Float
+';'           Punctuation
+'\n'          Text
+
+'C'           Name
+' '           Text
+':='          Punctuation
+' '           Text
+'16#FF#'      Literal.Number.Hex
+' '           Text
+'+'           Operator
+' '           Text
+'2#1010#E3'   Literal.Number.Hex
+';'           Punctuation
+'\n'          Text
+
+'D'           Name
+' '           Text
+':='          Punctuation
+' '           Text
+'('           Punctuation
+'1'           Literal.Number.Integer
+' '           Text
+'.'           Punctuation
+'.'           Punctuation
+' '           Text
+'10'          Literal.Number.Integer
+','           Punctuation
+' '           Text
+'1'           Literal.Number.Integer
+'.'           Punctuation
+'.'           Punctuation
+'10'          Literal.Number.Integer
+')'           Punctuation
+';'           Punctuation
+'\n'          Text
+
+'E'           Name
+' '           Text
+':='          Punctuation
+' '           Text
+"'a'"         Literal.String.Character
+' '           Text
+'&'           Operator
+' '           Text
+"' '"         Literal.String.Character
+' '           Text
+'&'           Operator
+' '           Text
+"'''"         Literal.String.Character
+' '           Text
+'&'           Operator
+' '           Text
+'\'"\''       Literal.String.Character
+';'           Punctuation
+'\n'          Text
+
+'F'           Name
+' '           Text
+':='          Punctuation
+' '           Text
+'Character'   Keyword.Type
+"'"           Punctuation
+'('           Punctuation
+"'a'"         Literal.String.Character
+')'           Punctuation
+';'           Punctuation
+'\n'          Text
+
+'G'           Name
+' '           Text
+':='          Punctuation
+' '           Text
+'X'           Name
+"'"           Punctuation
+'First'       Name.Attribute
+' '           Text
+'+'           Operator
+' '           Text
+'Integer'     Keyword.Type
+"'"           Punctuation
+'Image'       Name.Attribute
+' '           Text
+'('           Punctuation
+'1'           Literal.Number.Integer
+')'           Punctuation
+"'"           Punctuation
+'Length'      Name.Attribute
+';'           Punctuation
+'\n'          Text

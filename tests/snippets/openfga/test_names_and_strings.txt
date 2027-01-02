@@ -1,0 +1,71 @@
+---input---
+type document
+relations
+    define can-view: [user] but not from-parent # note
+condition ok(a: string) {
+    a == "x\"y" || a == 'z' || a == "open
+    a == """open
+
+---tokens---
+'type'        Keyword
+' '           Text.Whitespace
+'document'    Name
+'\n'          Text.Whitespace
+
+'relations'   Keyword
+'\n    '      Text.Whitespace
+'define'      Keyword
+' '           Text.Whitespace
+'can-view'    Name.Function
+':'           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'user'        Name
+']'           Punctuation
+' '           Text.Whitespace
+'but not'     Operator.Word
+' '           Text.Whitespace
+'from-parent' Name
+' '           Text.Whitespace
+'# note'      Comment.Single
+'\n'          Text.Whitespace
+
+'condition'   Keyword
+' '           Text.Whitespace
+'ok'          Name.Function
+'('           Punctuation
+'a'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'string'      Keyword.Type
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'=='          Operator
+' '           Text.Whitespace
+'"x\\"y"'     Literal.String.Double
+' '           Text.Whitespace
+'||'          Operator
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'=='          Operator
+' '           Text.Whitespace
+"'z'"         Literal.String.Single
+' '           Text.Whitespace
+'||'          Operator
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'=='          Operator
+' '           Text.Whitespace
+'"open'       Literal.String.Double
+'\n    '      Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'=='          Operator
+' '           Text.Whitespace
+'"""open\n'   Literal.String.Double

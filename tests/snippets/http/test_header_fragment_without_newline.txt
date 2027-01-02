@@ -1,0 +1,18 @@
+---input---
+Accept: text/html
+X-Empty:
+
+---tokens---
+'Accept'      Name.Attribute
+''            Text
+':'           Operator
+' '           Text
+'text/html'   Literal
+'\n'          Text
+
+'X-Empty'     Name.Attribute
+''            Text
+':'           Operator
+''            Text
+''            Literal
+'\n'          Text

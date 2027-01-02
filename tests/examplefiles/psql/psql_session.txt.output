@@ -78,7 +78,7 @@
 ' '           Text.Whitespace
 'E'           Literal.String.Affix
 "'"           Literal.String.Single
-'\\x'         Literal.String.Single
+'\\x'         Literal.String.Escape
 "'"           Literal.String.Single
 ';'           Punctuation
 '\n'          Text.Whitespace
@@ -185,7 +185,7 @@
 
 'regression(#' Generic.Prompt
 ' '           Text.Whitespace
-'1'           Literal.Number.Float
+'1'           Literal.Number.Integer
 ')'           Punctuation
 ';'           Punctuation
 '\n'          Text.Whitespace
@@ -233,12 +233,12 @@
 ' '           Text.Whitespace
 'from'        Keyword
 ' '           Text.Whitespace
-'"'           Literal.String.Name
-'\n'          Literal.String.Name
+'"'           Name.Quoted
+'\n'          Name.Quoted
 
 'piro">'      Generic.Prompt
-' foo'        Literal.String.Name
-'"'           Literal.String.Name
+' foo'        Name.Quoted
+'"'           Name.Quoted
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -275,7 +275,7 @@
 ' '           Text.Whitespace
 'default'     Keyword
 ' '           Text.Whitespace
-'0'           Literal.Number.Float
+'0'           Literal.Number.Integer
 ','           Punctuation
 '\n'          Text.Whitespace
 
@@ -306,9 +306,9 @@
 ' '           Text.Whitespace
 'AS'          Keyword
 ' '           Text.Whitespace
-'"'           Literal.String.Name
-'hex'         Literal.String.Name
-'"'           Literal.String.Name
+'"'           Name.Quoted
+'hex'         Name.Quoted
+'"'           Name.Quoted
 ','           Punctuation
 ' '           Text.Whitespace
 "'"           Literal.String.Single
@@ -319,9 +319,9 @@
 ' '           Text.Whitespace
 'AS'          Keyword
 ' '           Text.Whitespace
-'"'           Literal.String.Name
-'dec'         Literal.String.Name
-'"'           Literal.String.Name
+'"'           Name.Quoted
+'dec'         Name.Quoted
+'"'           Name.Quoted
 ','           Punctuation
 '\n'          Text.Whitespace
 
@@ -374,7 +374,7 @@
 ' '           Text.Whitespace
 'limit'       Keyword
 ' '           Text.Whitespace
-'3'           Literal.Number.Float
+'3'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -398,7 +398,7 @@
 ' '           Text.Whitespace
 'select'      Keyword
 ' '           Text.Whitespace
-'1'           Literal.Number.Float
+'1'           Literal.Number.Integer
 ' '           Text.Whitespace
 '/*'          Comment.Multiline
 ' multiline\ntest' Comment.Multiline
@@ -413,7 +413,7 @@
 '*/'          Comment.Multiline
 ','           Punctuation
 ' '           Text.Whitespace
-'2'           Literal.Number.Float
+'2'           Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -496,7 +496,7 @@
 'values'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'10'          Literal.Number.Float
+'10'          Literal.Number.Integer
 ')'           Punctuation
 ' '           Text.Whitespace
 'returning'   Keyword
@@ -549,7 +549,7 @@
 ' '           Text.Whitespace
 '<'           Operator
 ' '           Text.Whitespace
-'100'         Literal.Number.Float
+'100'         Literal.Number.Integer
 ';'           Punctuation
 '   '         Text.Whitespace
 "-- Don't take -> in the plan as a prompt\n" Comment.Single
@@ -578,7 +578,7 @@
 ' '           Text.Whitespace
 'select'      Keyword
 ' '           Text.Whitespace
-'1'           Literal.Number.Float
+'1'           Literal.Number.Integer
 ','           Punctuation
 '\n'          Text.Whitespace
 

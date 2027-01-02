@@ -201,7 +201,7 @@
 'versionInfo' Name.Class
 ':'           Punctuation
 ' '           Text
-'GameID'      Name.Class
+'GameID'      Name.Class.Ref
 '\n'          Text
 
 '    '        Text
@@ -363,14 +363,14 @@
 'gameMain'    Name.Class
 ':'           Punctuation
 ' '           Text
-'GameMainDef' Name.Class
+'GameMainDef' Name.Class.Ref
 '\n'          Text
 
 '    '        Text
 'initialPlayerChar' Name.Variable
 ':'           Punctuation
 ' '           Text
-'Actor'       Name.Class
+'Actor'       Name.Class.Ref
 ' '           Text
 '{'           Punctuation
 '\n'          Text
@@ -486,7 +486,7 @@
 ' '           Text
 'new'         Keyword.Reserved
 ' '           Text
-'RexPattern'  Name.Class
+'RexPattern'  Name.Class.Ref
 '('           Punctuation
 "'"           Literal.String.Single
 '%s+'         Literal.String.Single
@@ -515,7 +515,7 @@
 ' '           Text
 'new'         Keyword.Reserved
 ' '           Text
-'RexPattern'  Name.Class
+'RexPattern'  Name.Class.Ref
 '('           Punctuation
 "'"           Literal.String.Single
 '[.,;:?!]'    Literal.String.Single
@@ -545,7 +545,7 @@
 '         '   Text
 'new'         Keyword.Reserved
 ' '           Text
-'RexPattern'  Name.Class
+'RexPattern'  Name.Class.Ref
 '('           Punctuation
 "'"           Literal.String.Single
 '<NoCase'     Name.Tag
@@ -605,7 +605,7 @@
 ' '           Text
 'new'         Keyword.Reserved
 ' '           Text
-'RexPattern'  Name.Class
+'RexPattern'  Name.Class.Ref
 '('           Punctuation
 '\n'          Text
 
@@ -683,7 +683,7 @@
 ' '           Text
 'new'         Keyword.Reserved
 ' '           Text
-'RexPattern'  Name.Class
+'RexPattern'  Name.Class.Ref
 '('           Punctuation
 "'"           Literal.String.Single
 '<Alpha|-|&'  Name.Tag
@@ -769,7 +769,7 @@
 ' '           Text
 'new'         Keyword.Reserved
 ' '           Text
-'RexPattern'  Name.Class
+'RexPattern'  Name.Class.Ref
 '('           Punctuation
 "'"           Literal.String.Single
 '<min'        Name.Tag
@@ -803,7 +803,7 @@
 ' '           Text
 'new'         Keyword.Reserved
 ' '           Text
-'RexPattern'  Name.Class
+'RexPattern'  Name.Class.Ref
 '('           Punctuation
 "'"           Literal.String.Single
 '<min'        Name.Tag
@@ -868,7 +868,7 @@
 ' '           Text
 'new'         Keyword.Reserved
 ' '           Text
-'RexPattern'  Name.Class
+'RexPattern'  Name.Class.Ref
 '('           Punctuation
 "'"           Literal.String.Single
 '[0-9]+'      Literal.String.Single
@@ -965,7 +965,7 @@
 'Token'       Name.Class
 ':'           Punctuation
 ' '           Text
-'Achievement' Name.Class
+'Achievement' Name.Class.Ref
 '\n'          Text
 
 '{'           Punctuation
@@ -1711,7 +1711,7 @@
 ' '           Text
 ':'           Punctuation
 ' '           Text
-'AdjPhraseWithVocab' Name.Class
+'AdjPhraseWithVocab' Name.Class.Ref
 '\n'          Text
 
 '    '        Text
@@ -1810,7 +1810,7 @@
 'entrance'    Name.Class
 ':'           Punctuation
 ' '           Text
-'Room'        Name.Class
+'Room'        Name.Class.Ref
 ' '           Text
 "'"           Literal.String.Single
 'Entrance'    Literal.String.Single
@@ -1874,10 +1874,10 @@
 'door'        Name.Class
 ':'           Punctuation
 ' '           Text
-'LockableWithKey' Name.Class
+'LockableWithKey' Name.Class.Ref
 ','           Punctuation
 ' '           Text
-'Door'        Name.Class
+'Door'        Name.Class.Ref
 ' '           Text
 "'"           Literal.String.Single
 'door'        Literal.String.Single
@@ -1948,10 +1948,10 @@
 'key'         Name.Class
 ':'           Punctuation
 ' '           Text
-'PresentLater' Name.Class
+'PresentLater' Name.Class.Ref
 ','           Punctuation
 ' '           Text
-'Key'         Name.Class
+'Key'         Name.Class.Ref
 ' '           Text
 "'"           Literal.String.Single
 'key'         Literal.String.Single
@@ -2186,7 +2186,7 @@
 'workbenchRoom' Name.Class
 ':'           Punctuation
 ' '           Text
-'Room'        Name.Class
+'Room'        Name.Class.Ref
 ' '           Text
 "'"           Literal.String.Single
 'At the Workbench' Literal.String.Single
@@ -2259,10 +2259,10 @@
 'workbench'   Name.Class
 ':'           Punctuation
 ' '           Text
-'Fixture'     Name.Class
+'Fixture'     Name.Class.Ref
 ','           Punctuation
 ' '           Text
-'Surface'     Name.Class
+'Surface'     Name.Class.Ref
 '\n'          Text
 
 '    '        Text
@@ -2290,10 +2290,10 @@
 'plinth'      Name.Class
 ':'           Punctuation
 ' '           Text
-'Fixture'     Name.Class
+'Fixture'     Name.Class.Ref
 ','           Punctuation
 ' '           Text
-'Thing'       Name.Class
+'Thing'       Name.Class.Ref
 ' '           Text
 "'"           Literal.String.Single
 'marble plinth/pedestal' Literal.String.Single
@@ -2365,10 +2365,10 @@
 'statue'      Name.Class
 ':'           Punctuation
 ' '           Text
-'Fixture'     Name.Class
+'Fixture'     Name.Class.Ref
 ','           Punctuation
 ' '           Text
-'Surface'     Name.Class
+'Surface'     Name.Class.Ref
 '\n'          Text
 
 '    '        Text
@@ -2696,7 +2696,7 @@
 'necklace'    Name.Class
 ':'           Punctuation
 ' '           Text
-'Wearable'    Name.Class
+'Wearable'    Name.Class.Ref
 '\n'          Text
 
 '    '        Text
@@ -2751,7 +2751,7 @@
 'altarRoom'   Name.Class
 ':'           Punctuation
 ' '           Text
-'Room'        Name.Class
+'Room'        Name.Class.Ref
 ' '           Text
 "'"           Literal.String.Single
 'At the Altar' Literal.String.Single
@@ -2820,7 +2820,7 @@
 'window'      Name.Class
 ':'           Punctuation
 ' '           Text
-'Fixture'     Name.Class
+'Fixture'     Name.Class.Ref
 ' '           Text
 "'"           Literal.String.Single
 'window'      Literal.String.Single
@@ -2883,10 +2883,10 @@
 'altar'       Name.Class
 ':'           Punctuation
 ' '           Text
-'Fixture'     Name.Class
+'Fixture'     Name.Class.Ref
 ','           Punctuation
 ' '           Text
-'Surface'     Name.Class
+'Surface'     Name.Class.Ref
 ' '           Text
 "'"           Literal.String.Single
 'crude rough altar/banker/slab' Literal.String.Single
@@ -3307,7 +3307,7 @@
 'aphrodite'   Name.Class
 ':'           Punctuation
 ' '           Text
-'Unthing'     Name.Class
+'Unthing'     Name.Class.Ref
 '\n'          Text
 
 '    '        Text
@@ -3439,7 +3439,7 @@
 'sinkRoom'    Name.Class
 ':'           Punctuation
 ' '           Text
-'Room'        Name.Class
+'Room'        Name.Class.Ref
 ' '           Text
 "'"           Literal.String.Single
 'Washroom'    Literal.String.Single
@@ -3517,7 +3517,7 @@
 'sink'        Name.Class
 ':'           Punctuation
 ' '           Text
-'Fixture'     Name.Class
+'Fixture'     Name.Class.Ref
 ' '           Text
 "'"           Literal.String.Single
 '(auto) (mop) auto-sink/autosink/bowl/drain/faucet/sink' Literal.String.Single
@@ -3813,10 +3813,10 @@
 'sinkWater'   Name.Class
 ':'           Punctuation
 ' '           Text
-'PresentLater' Name.Class
+'PresentLater' Name.Class.Ref
 ','           Punctuation
 ' '           Text
-'Fixture'     Name.Class
+'Fixture'     Name.Class.Ref
 '\n'          Text
 
 '    '        Text
@@ -3983,10 +3983,10 @@
 'table'       Name.Class
 ':'           Punctuation
 ' '           Text
-'Fixture'     Name.Class
+'Fixture'     Name.Class.Ref
 ','           Punctuation
 ' '           Text
-'Surface'     Name.Class
+'Surface'     Name.Class.Ref
 ' '           Text
 "'"           Literal.String.Single
 'small end bracket/table' Literal.String.Single
@@ -4107,10 +4107,10 @@
 'calculator'  Name.Class
 ':'           Punctuation
 ' '           Text
-'Fixture'     Name.Class
+'Fixture'     Name.Class.Ref
 ','           Punctuation
 ' '           Text
-'Thing'       Name.Class
+'Thing'       Name.Class.Ref
 ' '           Text
 "'"           Literal.String.Single
 'button/buttons/calculator/screen' Literal.String.Single
@@ -4233,7 +4233,7 @@
 'portico'     Name.Class
 ':'           Punctuation
 ' '           Text
-'OutdoorRoom' Name.Class
+'OutdoorRoom' Name.Class.Ref
 ' '           Text
 "'"           Literal.String.Single
 'Portico'     Literal.String.Single
@@ -4284,7 +4284,7 @@
 'south'       Name.Variable
 ':'           Punctuation
 ' '           Text
-'FakeConnector' Name.Class
+'FakeConnector' Name.Class.Ref
 '\n'          Text
 
 '    '        Text
@@ -4356,10 +4356,10 @@
 'error'       Name.Class
 ':'           Punctuation
 ' '           Text
-'LockableWithKey' Name.Class
+'LockableWithKey' Name.Class.Ref
 ','           Punctuation
 ' '           Text
-'Door'        Name.Class
+'Door'        Name.Class.Ref
 ' '           Text
 '->'          Punctuation
 'door'        Name
@@ -4451,7 +4451,7 @@
 'Fixture'     Name.Class
 ','           Punctuation
 ' '           Text
-'Readable'    Name.Class
+'Readable'    Name.Class.Ref
 ' '           Text
 "'"           Literal.String.Single
 'label/doorpost' Literal.String.Single
@@ -4523,10 +4523,10 @@
 'basin'       Name.Class
 ':'           Punctuation
 ' '           Text
-'RestrictedContainer' Name.Class
+'RestrictedContainer' Name.Class.Ref
 ','           Punctuation
 ' '           Text
-'Fixture'     Name.Class
+'Fixture'     Name.Class.Ref
 '\n'          Text
 
 '    '        Text
@@ -4719,10 +4719,10 @@
 'basinWater'  Name.Class
 ':'           Punctuation
 ' '           Text
-'PresentLater' Name.Class
+'PresentLater' Name.Class.Ref
 ','           Punctuation
 ' '           Text
-'Fixture'     Name.Class
+'Fixture'     Name.Class.Ref
 ' '           Text
 "'"           Literal.String.Single
 '(basin) water basin water' Literal.String.Single
@@ -4851,10 +4851,10 @@
 'feather'     Name.Class
 ':'           Punctuation
 ' '           Text
-'PresentLater' Name.Class
+'PresentLater' Name.Class.Ref
 ','           Punctuation
 ' '           Text
-'Thing'       Name.Class
+'Thing'       Name.Class.Ref
 '\n'          Text
 
 '    '        Text
@@ -5086,9 +5086,9 @@
 ' '           Text
 'Water'       Name.Class
 ':'           Punctuation
-'PresentLater' Name.Class
+'PresentLater' Name.Class.Ref
 ','           Punctuation
-'Fixture'     Name.Class
+'Fixture'     Name.Class.Ref
 "'"           Literal.String.Single
 '(floor) (ground) water puddle water' Literal.String.Single
 "'"           Literal.String.Single
@@ -5295,7 +5295,7 @@
 'entranceWater' Name.Class
 ':'           Punctuation
 ' '           Text
-'Water'       Name.Class
+'Water'       Name.Class.Ref
 ' '           Text
 '+'           Punctuation
 'entrance'    Name
@@ -5338,7 +5338,7 @@
 
 'trickling'   Name.Function
 '('           Punctuation
-'entranceWater' Name.Class
+'entranceWater' Name.Class.Ref
 ' '           Text
 'w'           Name.Variable
 ')'           Punctuation
@@ -5381,7 +5381,7 @@
 'porticoWater' Name.Class
 ':'           Punctuation
 ' '           Text
-'Water'       Name.Class
+'Water'       Name.Class.Ref
 ' '           Text
 '~'           Punctuation
 'portico'     Name
@@ -5390,7 +5390,7 @@
 
 'trickling'   Name.Function
 '('           Punctuation
-'porticoWater' Name.Class
+'porticoWater' Name.Class.Ref
 ' '           Text
 'w'           Name.Variable
 ')'           Punctuation
@@ -5439,7 +5439,7 @@
 'is'          Name.Class
 ':'           Punctuation
 ' '           Text
-'Exception'   Name.Class
+'Exception'   Name.Class.Ref
 ' '           Text
 '{'           Punctuation
 ' '           Text
@@ -5559,7 +5559,7 @@
 ''            Text
 'new'         Keyword.Reserved
 ' '           Text
-'is'          Name.Class
+'is'          Name.Class.Ref
 '('           Punctuation
 ')'           Punctuation
 ''            Punctuation
@@ -7814,7 +7814,7 @@
 '    '        Text
 ':'           Punctuation
 ' '           Text
-'CalculateAction' Name.Class
+'CalculateAction' Name.Class.Ref
 '\n'          Text
 
 '    '        Text
@@ -7927,7 +7927,7 @@
 '    '        Text
 ':'           Punctuation
 ' '           Text
-'CleanWithAction' Name.Class
+'CleanWithAction' Name.Class.Ref
 '\n'          Text
 
 '    '        Text
@@ -7987,7 +7987,7 @@
 '    '        Text
 ':'           Punctuation
 ' '           Text
-'PrayAtAction' Name.Class
+'PrayAtAction' Name.Class.Ref
 '\n'          Text
 
 '    '        Text
@@ -8034,7 +8034,7 @@
 '    '        Text
 ':'           Punctuation
 ' '           Text
-'PrayAtAction' Name.Class
+'PrayAtAction' Name.Class.Ref
 '\n'          Text
 
 '    '        Text
@@ -8501,7 +8501,7 @@
 '    '        Text
 ':'           Punctuation
 ' '           Text
-'SayAction'   Name.Class
+'SayAction'   Name.Class.Ref
 '\n'          Text
 
 '    '        Text
@@ -8558,7 +8558,7 @@
 '    '        Text
 ':'           Punctuation
 ' '           Text
-'SayAction'   Name.Class
+'SayAction'   Name.Class.Ref
 '\n'          Text
 
 '    '        Text
@@ -8815,7 +8815,7 @@
 ' '           Text
 'transient'   Keyword.Reserved
 ' '           Text
-'Vector'      Name.Class
+'Vector'      Name.Class.Ref
 '('           Punctuation
 '['           Punctuation
 '\n'          Text
@@ -11444,7 +11444,7 @@
 '    '        Text
 ':'           Punctuation
 ' '           Text
-'XyzzyAction' Name.Class
+'XyzzyAction' Name.Class.Ref
 '\n'          Text
 
 '    '        Text
@@ -12951,7 +12951,7 @@
 '        '    Text
 'new'         Keyword.Reserved
 ' '           Text
-'RexPattern'  Name.Class
+'RexPattern'  Name.Class.Ref
 '('           Punctuation
 "'"           Literal.String.Single
 '^(eu|hy|[pgm]n|bd|tm|rh)|(.h.|pp|kc|rr)h|ch([^aeioy])|' Literal.String.Single

@@ -218,9 +218,9 @@
 'opts'        Name.Variable
 '.verbose_name_plural' Name.Variable
 '|'           Operator
-'capfirst'    Name.Function
+'capfirst'    Name.Function.Call
 '|'           Operator
-'escape'      Name.Function
+'escape'      Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '</a> &rsaquo;\n     ' Other
@@ -244,7 +244,7 @@
 'opts'        Name.Variable
 '.verbose_name' Name.Variable
 '|'           Operator
-'escape'      Name.Function
+'escape'      Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '{%'          Comment.Preproc
@@ -256,10 +256,10 @@
 ' '           Text
 'original'    Name.Variable
 '|'           Operator
-'truncatewords' Name.Function
+'truncatewords' Name.Function.Call
 ':"18"'       Literal.String.Double
 '|'           Operator
-'escape'      Name.Function
+'escape'      Name.Function.Call
 ' '           Text
 '}}'          Comment.Preproc
 '{%'          Comment.Preproc
@@ -456,7 +456,7 @@
 '.error_dict' Name.Variable
 '.items'      Name.Variable
 '|'           Operator
-'length'      Name.Function
+'length'      Name.Function.Call
 ' '           Text
 'as'          Keyword
 ' '           Text

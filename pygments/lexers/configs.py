@@ -42,17 +42,22 @@ class IniLexer(RegexLexer):
 
     # A key does not end in whitespace: a run of blanks is part of it only if
     # something else follows, so every character can be matched in one way
-    # only.  The first form stops before the next delimiter that may follow,
-    # the second one ends at the first '=' or ':' of the line.
-    _key = r'((?:[^ \t\n]|[ \t]+(?=[^ \t\n]))*?)'
+    # only.  The key ends at the first '=' or ':' of the line.
     _first_key = r'((?:[^ \t\n=:]|[ \t]+(?=[^ \t\n=:]))*)'
 
     tokens = {
         'root': [
             (r'\s+', Whitespace),
             (r'[;#].*', Comment.Single),
+            # a quoted string on a line of its own, such as an item of a list
+            (r'''("[^"\n]*"|'[^'\n]*')(,?)([ \t]*)([;#].*)?$''',
+             bygroups(String, String, Whitespace, Comment.Single)),
             (r'(\[.*?\])([ \t]*)$', bygroups(Keyword, Whitespace)),
-            (rf'''{_key}([ \t]*)([=:])([ \t]*)(["'])''',
+            # a quoted key can have a delimiter inside
+            (r'''("[^"\n]*"|'[^'\n]*')([ \t]*)([=:])([ \t]*)(["'])''',
+             bygroups(Name.Attribute, Whitespace, Operator, Whitespace, String),
+             "quoted_value"),
+            (rf'''(?!["']){_first_key}([ \t]*)([=:])([ \t]*)(["'])''',
              bygroups(Name.Attribute, Whitespace, Operator, Whitespace, String),
              "quoted_value"),
             (rf'{_first_key}([ \t]*)([=:])([ \t]*)((?:[^;#\n \t][^;#\n]*)?)(\\)(\s+)',
@@ -65,8 +70,9 @@ class IniLexer(RegexLexer):
             (r'(.+?)$', Name.Attribute),
         ],
         'quoted_value': [
-            (r'''([^"'\n]*)(["'])(\s*)''',
-             bygroups(String, String, Whitespace), "#pop"),
+            # The opening quote was consumed by the assignment rule.
+            (r'(?<=")([^"\n]*)(")(\s*)', bygroups(String, String, Whitespace), '#pop'),
+            (r"(?<=')([^'\n]*)(')(\s*)", bygroups(String, String, Whitespace), '#pop'),
             (r'[;#].*', Comment.Single),
             (r'$', String, "#pop"),
             # No closing quote on the line: take the text up to a comment at
@@ -107,7 +113,9 @@ class DesktopLexer(RegexLexer):
             (r'^[ \t]*\n', Whitespace),
             (r'^(#.*)(\n)', bygroups(Comment.Single, Whitespace)),
             (r'(\[[^\[\]\n]+\])(\n)', bygroups(Keyword, Whitespace)),
-            (r'([-A-Za-z0-9]+)(\[[^\] \t=]+\])?([ \t]*)(=)([ \t]*)([^\n]*)([ \t\n]*\n)',
+            # the locale has no ``[``, so that a ``[`` without its ``]`` is not
+            # scanned to the end of the line from each of many ``[``
+            (r'([-A-Za-z0-9]+)(\[[^\[\] \t=]+\])?([ \t]*)(=)([ \t]*)([^\n]*)([ \t\n]*\n)',
              bygroups(Name.Attribute, Name.Namespace, Whitespace, Operator, Whitespace, String, Whitespace)),
             # A key that the rule above did not accept: take all of it at once,
             # since that rule scans the whole run each time it fails.
@@ -207,12 +215,18 @@ class RegeditLexer(RegexLexer):
         ],
         'value': [
             (r'-', Operator, '#pop'),  # delete value
-            (r'(dword|hex(?:\([0-9a-fA-F]\))?)(:)([0-9a-fA-F,]+)',
+            (r'(dword)(:)([0-9a-fA-F,]+)',
              bygroups(Name.Variable, Punctuation, Number), '#pop'),
-            # As far as I know, .reg files do not support line continuation.
+            (r'(hex(?:\([0-9a-fA-F]\))?)(:)',
+             bygroups(Name.Variable, Punctuation), ('#pop', 'hex-value')),
             (r'.+', String, '#pop'),
             default('#pop'),
-        ]
+        ],
+        'hex-value': [
+            (r'[0-9a-fA-F,]+', Number),
+            (r'(\\)(\n[ \t]*)', bygroups(Punctuation, Whitespace)),
+            default('#pop'),
+        ],
     }
 
     def analyse_text(text):
@@ -236,25 +250,25 @@ class PropertiesLexer(RegexLexer):
     tokens = {
         'root': [
             # comments
-            (r'[!#].*|/{2}.*', Comment.Single),
+            (r'[!#].*', Comment.Single),
             # ending a comment or whitespace-only line
             (r'\n', Whitespace),
-            # eat whitespace at the beginning of a line
-            (r'^[^\S\n]+', Whitespace),
+            # Properties.load only skips spaces, tabs and form feeds.
+            (r'^[ \t\f]+', Whitespace),
             # start lexing a key
             default('key'),
         ],
         'key': [
             # non-escaped key characters
-            (r'[^\\:=\s]+', Name.Attribute),
+            (r'[^\\:= \t\f\n]+', Name.Attribute),
             # escapes
             include('escapes'),
             # separator is the first non-escaped whitespace or colon or '=' on the line;
             # if it's whitespace, = and : are gobbled after it
-            (r'([^\S\n]*)([:=])([^\S\n]*)',
+            (r'([ \t\f]*)([:=])([ \t\f]*)',
              bygroups(Whitespace, Operator, Whitespace),
              ('#pop', 'value')),
-            (r'[^\S\n]+', Whitespace, ('#pop', 'value')),
+            (r'[ \t\f]+', Whitespace, ('#pop', 'value')),
             # maybe we got no value after all
             (r'\n', Whitespace, '#pop'),
         ],
@@ -268,7 +282,7 @@ class PropertiesLexer(RegexLexer):
         ],
         'escapes': [
             # line continuations; these gobble whitespace at the beginning of the next line
-            (r'(\\\n)([^\S\n]*)', bygroups(String.Escape, Whitespace)),
+            (r'(\\\n)([ \t\f]*)', bygroups(String.Escape, Whitespace)),
             # other escapes
             (r'\\([\s\S])', String.Escape),
         ],
@@ -403,10 +417,10 @@ class Cfengine3Lexer(RegexLexer):
             (r'(\S{1,100})(\s*)(=>)(\s*)',
              bygroups(Keyword.Reserved, Whitespace, Operator, Text)),
             (r'"', String, 'string'),
-            (r'(\w+)(\()', bygroups(Name.Function, Punctuation)),
+            (r'(\w+)(\()', bygroups(Name.Function.Call, Punctuation)),
             # the class expression is bounded, since the rule is tried again
             # from each position of a long word
-            (r'([\w.!&|()]{1,200})(::)', bygroups(Name.Class, Punctuation)),
+            (r'([\w.!&|()]{1,200})(::)', bygroups(Name, Punctuation)),
             (r'(\w+)(:)', bygroups(Keyword.Declaration, Punctuation)),
             (r'@[{(][^)}]+[})]', Name.Variable),
             (r'[(){},;]', Punctuation),
@@ -414,7 +428,7 @@ class Cfengine3Lexer(RegexLexer):
             (r'->', Operator),
             (r'\d+\.\d+', Number.Float),
             (r'\d+', Number.Integer),
-            (r'\w+', Name.Function),
+            (r'\w+', Name),
             (r'\s+', Whitespace),
         ],
         'string': [
@@ -478,7 +492,7 @@ class ApacheConfLexer(RegexLexer):
              r'os|productonly|full|emerg|alert|crit|error|warn|'
              r'notice|info|debug|registry|script|inetd|standalone|'
              r'user|group)\b', Keyword),
-            (r'"([^"\\]*(?:\\([\s\S])[^"\\]*)*)"', String.Double),
+            (r'(?<!\\)"([^"\\]*(?:\\([\s\S])[^"\\]*)*)"', String.Double),
             (r'[^\s"\\]+', Text)
         ],
     }
@@ -648,7 +662,7 @@ class NginxConfLexer(RegexLexer):
              bygroups(Name, Punctuation, Number.Integer)),
             (r'[a-z-]+/[a-z-+]+', String),  # mimetype
             # (r'[a-zA-Z._-]+', Keyword),
-            (r'[0-9]+[km]?\b', Number.Integer),
+            (r'[0-9]+[km]?(?=[\s;#{}]|$)', Number.Integer),
             (r'(~)(\s*)([^\s{]+)', bygroups(Punctuation, Whitespace, String.Regex)),
             (r'[:=~]', Punctuation),
             (r'[^\s;#{}$]+', String),  # catch all
@@ -680,7 +694,7 @@ class LighttpdConfLexer(RegexLexer):
             (r'=>|=~|\+=|==|=|\+', Operator),
             (r'\$[A-Z]+', Name.Builtin),
             (r'[(){}\[\],]', Punctuation),
-            (r'"([^"\\]*(?:\\.[^"\\]*)*)"', String.Double),
+            (r'(?<!\\)"([^"\\]*(?:\\.[^"\\]*)*)"', String.Double),
             (r'\s+', Whitespace),
         ],
 
@@ -739,26 +753,27 @@ class TerraformLexer(ExtendedRegexLexer):
     mimetypes = ['application/x-tf', 'application/x-terraform']
     version_added = '2.1'
 
-    classes = ('backend', 'data', 'module', 'output', 'provider',
-               'provisioner', 'resource', 'variable')
+    classes = ('backend', 'check', 'data', 'dynamic', 'module', 'output',
+               'provider', 'provisioner', 'resource', 'variable')
     classes_re = "({})".format(('|').join(classes))
 
     types = ('string', 'number', 'bool', 'list', 'tuple', 'map', 'set', 'object', 'null')
 
     numeric_functions = ('abs', 'ceil', 'floor', 'log', 'max',
-                         'mix', 'parseint', 'pow', 'signum')
+                         'min', 'parseint', 'pow', 'signum')
 
-    string_functions = ('chomp', 'format', 'formatlist', 'indent',
+    string_functions = ('chomp', 'endswith', 'format', 'formatlist', 'indent',
                         'join', 'lower', 'regex', 'regexall', 'replace',
-                        'split', 'strrev', 'substr', 'title', 'trim',
-                        'trimprefix', 'trimsuffix', 'trimspace', 'upper'
+                        'split', 'startswith', 'strcontains', 'strrev', 'substr',
+                        'templatestring', 'title', 'trim', 'trimprefix',
+                        'trimsuffix', 'trimspace', 'upper'
                         )
 
     collection_functions = ('alltrue', 'anytrue', 'chunklist', 'coalesce',
                             'coalescelist', 'compact', 'concat', 'contains',
                             'distinct', 'element', 'flatten', 'index', 'keys',
                             'length', 'list', 'lookup', 'map', 'matchkeys',
-                            'merge', 'range', 'reverse', 'setintersection',
+                            'merge', 'one', 'range', 'reverse', 'setintersection',
                             'setproduct', 'setsubtract', 'setunion', 'slice',
                             'sort', 'sum', 'transpose', 'values', 'zipmap'
                             )
@@ -770,7 +785,8 @@ class TerraformLexer(ExtendedRegexLexer):
     filesystem_functions = ('abspath', 'dirname', 'pathexpand', 'basename',
                             'file', 'fileexists', 'fileset', 'filebase64', 'templatefile')
 
-    date_time_functions = ('formatdate', 'timeadd', 'timestamp')
+    date_time_functions = ('formatdate', 'plantimestamp', 'timeadd', 'timecmp',
+                           'timestamp')
 
     hash_crypto_functions = ('base64sha256', 'base64sha512', 'bcrypt', 'filebase64sha256',
                              'filebase64sha512', 'filemd5', 'filesha1', 'filesha256', 'filesha512',
@@ -778,8 +794,10 @@ class TerraformLexer(ExtendedRegexLexer):
 
     ip_network_functions = ('cidrhost', 'cidrnetmask', 'cidrsubnet', 'cidrsubnets')
 
-    type_conversion_functions = ('can', 'defaults', 'tobool', 'tolist', 'tomap',
-                                 'tonumber', 'toset', 'tostring', 'try')
+    type_conversion_functions = ('can', 'defaults', 'ephemeralasnull',
+                                 'issensitive', 'nonsensitive', 'sensitive',
+                                 'tobool', 'tolist', 'tomap', 'tonumber',
+                                 'toset', 'tostring', 'try')
 
     builtins = numeric_functions + string_functions + collection_functions + encoding_functions +\
         filesystem_functions + date_time_functions + hash_crypto_functions + ip_network_functions +\
@@ -834,6 +852,13 @@ class TerraformLexer(ExtendedRegexLexer):
             include('basic'),
             include('whitespace'),
 
+            # A minus sign is an operator here, not part of a name.  The
+            # block and assignment rules in ``basic`` scan a whole word
+            # before they fail on it, so matching a run of dashes keeps a
+            # long run from being re-scanned at every position.
+            (r'-+', Operator),
+            (r'&&|\|\||=>|[=!<>]=|[!<>+*/%]', Operator),
+
             # Strings
             (r'(".*")', bygroups(String.Double)),
 
@@ -846,9 +871,12 @@ class TerraformLexer(ExtendedRegexLexer):
             include('identifier'),
             include('punctuation'),
             (r'[0-9]+', Number),
-            # A word that no rule accepts: take all of it at once, since the
-            # rules of the 'basic' state scan the whole word each time they fail.
-            (r'[0-9a-zA-Z_-]+', Error),
+
+            # Bare words, e.g. the provider reference in ``provider = aws``.
+            # Taking the whole word at once also keeps the rules of 'basic',
+            # which scan the whole word each time they fail, from re-scanning
+            # the rest of it at every position.
+            (r'[a-zA-Z_][\w-]*', Name),
         ],
         'basic': [
             (r'\s*/\*', Comment.Multiline, 'comment'),
@@ -857,20 +885,21 @@ class TerraformLexer(ExtendedRegexLexer):
 
             # e.g. terraform {
             # e.g. egress {
-            (r'(\s*)([0-9a-zA-Z-_]+)(\s*)(=?)(\s*)(\{)',
+            (r'(\s*)([0-9a-zA-Z-_]+)(?=\s*(?:=\s*)?\{)(\s*)(=?)(\s*)(\{)',
              bygroups(Whitespace, Name.Builtin, Whitespace, Operator, Whitespace, Punctuation)),
 
             # Assignment with attributes, e.g. something = ...
-            (r'(\s*)([0-9a-zA-Z-_]+)(\s*)(=)(\s*)',
+            # (but not ``something == ...`` or ``something => ...``)
+            (r'(\s*)([0-9a-zA-Z-_]+)(\s*)(=)(?![=>])(\s*)',
              bygroups(Whitespace, Name.Attribute, Whitespace, Operator, Whitespace)),
 
             # Assignment with environment variables and similar, e.g. "something" = ...
             # or key value assignment, e.g. "SlotName" : ...
-            (r'(\s*)("\S+")(\s*)([=:])(\s*)',
+            (r'(\s*)("\S+")(\s*)([=:])(?![=>])(\s*)',
              bygroups(Whitespace, Literal.String.Double, Whitespace, Operator, Whitespace)),
 
             # Functions, e.g. jsonencode(element("value"))
-            (builtins_re + r'(\()', bygroups(Name.Function, Punctuation)),
+            (builtins_re + r'(\()', bygroups(Name.Builtin, Punctuation)),
 
             # List of attributes, e.g. ignore_changes = [last_modified, filename]
             (r'(\[)([a-z_,\s]+)(\])', bygroups(Punctuation, Name.Builtin, Punctuation)),
@@ -885,7 +914,11 @@ class TerraformLexer(ExtendedRegexLexer):
         ],
         'identifier': [
             (r'\b(var\.[0-9a-zA-Z-_\.\[\]]+)\b', bygroups(Name.Variable)),
-            (r'\b([0-9a-zA-Z-_\[\]]+\.[0-9a-zA-Z-_\.\[\]]+)\b',
+            # an index has no brackets in it, so that a ``[`` without its ``]``
+            # does not make the first part run to the end of the word from
+            # each of many starts
+            (r'\b([0-9a-zA-Z_-]+(?:\[[0-9a-zA-Z_.-]*\])*'
+             r'\.[0-9a-zA-Z-_\.\[\]]+)\b',
              bygroups(Name.Variable)),
         ],
         'punctuation': [
@@ -1136,7 +1169,7 @@ class AugeasLexer(RegexLexer):
             (r'[()\[\]{}]', Operator),
             (r'"', String.Double, 'string'),
             (r'/', String.Regex, 'regex'),
-            (r'([A-Z]\w*)(\.)(\w+)', bygroups(Name.Namespace, Punctuation, Name.Variable)),
+            (r'\b([A-Z]\w*)(\.)(\w+)', bygroups(Name.Namespace, Punctuation, Name.Variable)),
             (r'.', Name.Variable),
             (r'\s+', Whitespace),
         ],
@@ -1313,7 +1346,8 @@ class TOMLLexer(RegexLexer):
         ],
         'multiline-basic-string': [
             (r'"{3,5}', String.Double, '#pop'),
-            (r'(\\)(\n)', bygroups(String.Escape, Whitespace)),
+            # A line-ending backslash trims whitespace through the next indentation.
+            (r'(\\)([ \t]*\n[ \t\n]*)', bygroups(String.Escape, Whitespace)),
             include('escapes'),
             (r'[^"\\]+', String.Double),
             (r'"', String.Double),

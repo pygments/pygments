@@ -1,0 +1,94 @@
+---input---
+'a $b ${c} d'
+'${list.map((e) { return e; })} end'
+"${ {1: 2} } end"
+'''${ f({'a': '}'}) }'''
+'${a['${b}']} end'
+
+---tokens---
+"'"           Literal.String.Single
+'a '          Literal.String.Single
+'$'           Literal.String.Interpol
+'b'           Name
+' '           Literal.String.Single
+'${'          Literal.String.Interpol
+'c'           Name
+'}'           Literal.String.Interpol
+' d'          Literal.String.Single
+"'"           Literal.String.Single
+'\n'          Text.Whitespace
+
+"'"           Literal.String.Single
+'${'          Literal.String.Interpol
+'list'        Name
+'.'           Punctuation
+'map'         Name.Function.Call
+'('           Punctuation
+'('           Punctuation
+'e'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'return'      Keyword
+' '           Text.Whitespace
+'e'           Name
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+')'           Punctuation
+'}'           Literal.String.Interpol
+' end'        Literal.String.Single
+"'"           Literal.String.Single
+'\n'          Text.Whitespace
+
+'"'           Literal.String.Double
+'${'          Literal.String.Interpol
+' '           Text.Whitespace
+'{'           Punctuation
+'1'           Literal.Number
+':'           Operator
+' '           Text.Whitespace
+'2'           Literal.Number
+'}'           Punctuation
+' '           Text.Whitespace
+'}'           Literal.String.Interpol
+' end'        Literal.String.Double
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+"'''"         Literal.String.Single
+'${'          Literal.String.Interpol
+' '           Text.Whitespace
+'f'           Name
+'('           Punctuation
+'{'           Punctuation
+"'"           Literal.String.Single
+'a'           Literal.String.Single
+"'"           Literal.String.Single
+':'           Operator
+' '           Text.Whitespace
+"'"           Literal.String.Single
+'}'           Literal.String.Single
+"'"           Literal.String.Single
+'}'           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'}'           Literal.String.Interpol
+"'''"         Literal.String.Single
+'\n'          Text.Whitespace
+
+"'"           Literal.String.Single
+'${'          Literal.String.Interpol
+'a'           Name
+'['           Punctuation
+"'"           Literal.String.Single
+'${'          Literal.String.Interpol
+'b'           Name
+'}'           Literal.String.Interpol
+"'"           Literal.String.Single
+']'           Punctuation
+'}'           Literal.String.Interpol
+' end'        Literal.String.Single
+"'"           Literal.String.Single
+'\n'          Text.Whitespace

@@ -1,0 +1,102 @@
+An E'...' string has backslash escapes, so \' does not end it; in other
+strings a backslash is an ordinary character.
+
+---input---
+SELECT E'It\'s', a FROM t WHERE b = 'x';
+SELECT e'\\', E'\b\101\x41\u00e91\U0001F600\q''', b;
+SELECT 'C:\', U&'\0041\', c;
+SELECT E'a'
+  'b\'c', E'\X41';
+
+---tokens---
+'SELECT'      Keyword
+' '           Text.Whitespace
+'E'           Literal.String.Affix
+"'"           Literal.String.Single
+'It'          Literal.String.Single
+"\\'"         Literal.String.Escape
+'s'           Literal.String.Single
+"'"           Literal.String.Single
+','           Punctuation
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'FROM'        Keyword
+' '           Text.Whitespace
+'t'           Name
+' '           Text.Whitespace
+'WHERE'       Keyword
+' '           Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'"           Literal.String.Single
+'x'           Literal.String.Single
+"'"           Literal.String.Single
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'SELECT'      Keyword
+' '           Text.Whitespace
+'e'           Literal.String.Affix
+"'"           Literal.String.Single
+'\\\\'        Literal.String.Escape
+"'"           Literal.String.Single
+','           Punctuation
+' '           Text.Whitespace
+'E'           Literal.String.Affix
+"'"           Literal.String.Single
+'\\b'         Literal.String.Escape
+'\\101'       Literal.String.Escape
+'\\x41'       Literal.String.Escape
+'\\u00e9'     Literal.String.Escape
+'1'           Literal.String.Single
+'\\U0001F600' Literal.String.Escape
+'\\q'         Literal.String.Escape
+"''"          Literal.String.Single
+"'"           Literal.String.Single
+','           Punctuation
+' '           Text.Whitespace
+'b'           Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'SELECT'      Keyword
+' '           Text.Whitespace
+"'"           Literal.String.Single
+'C:\\'        Literal.String.Single
+"'"           Literal.String.Single
+','           Punctuation
+' '           Text.Whitespace
+'U&'          Literal.String.Affix
+"'"           Literal.String.Single
+'\\0041\\'    Literal.String.Single
+"'"           Literal.String.Single
+','           Punctuation
+' '           Text.Whitespace
+'c'           Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'SELECT'      Keyword
+' '           Text.Whitespace
+'E'           Literal.String.Affix
+"'"           Literal.String.Single
+'a'           Literal.String.Single
+"'"           Literal.String.Single
+'\n  '        Text.Whitespace
+"'"           Literal.String.Single
+'b'           Literal.String.Single
+"\\'"         Literal.String.Escape
+'c'           Literal.String.Single
+"'"           Literal.String.Single
+','           Punctuation
+' '           Text.Whitespace
+'E'           Literal.String.Affix
+"'"           Literal.String.Single
+'\\X'         Literal.String.Escape
+'41'          Literal.String.Single
+"'"           Literal.String.Single
+';'           Punctuation
+'\n'          Text.Whitespace

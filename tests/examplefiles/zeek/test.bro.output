@@ -627,7 +627,7 @@
 '\n'          Text.Whitespace
 
 '\t'          Text.Whitespace
-'Log::create_stream' Name.Function
+'Log::create_stream' Name.Function.Call
 '('           Punctuation
 'SSH'         Name
 ','           Punctuation
@@ -701,7 +701,7 @@
 '$'           Operator
 'ts'          Name
 '='           Operator
-'network_time' Name.Function
+'network_time' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -890,7 +890,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'Site::is_local_addr' Name.Function
+'Site::is_local_addr' Name.Function.Call
 '('           Punctuation
 'c'           Name
 '$'           Operator
@@ -941,7 +941,7 @@
 ' '           Text.Whitespace
 '?'           Punctuation
 ' '           Text.Whitespace
-'lookup_location' Name.Function
+'lookup_location' Name.Function.Call
 '('           Punctuation
 'c'           Name
 '$'           Operator
@@ -952,7 +952,7 @@
 ' '           Text.Whitespace
 ':'           Punctuation
 ' '           Text.Whitespace
-'lookup_location' Name.Function
+'lookup_location' Name.Function.Call
 '('           Punctuation
 'c'           Name
 '$'           Operator
@@ -1025,7 +1025,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'new_track_count' Name.Function
+'new_track_count' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -1099,7 +1099,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 ' '           Text.Whitespace
-'default_check_threshold' Name.Function
+'default_check_threshold' Name.Function.Call
 '('           Punctuation
 'password_rejections' Name
 '['           Punctuation
@@ -1133,7 +1133,7 @@
 '\n'          Text.Whitespace
 
 '\t\t\t'      Text.Whitespace
-'NOTICE'      Name.Function
+'NOTICE'      Name.Function.Call
 '('           Punctuation
 '['           Punctuation
 '$'           Operator
@@ -1155,7 +1155,7 @@
 '$'           Operator
 'msg'         Name
 '='           Operator
-'fmt'         Name.Function
+'fmt'         Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'SSH password guessing by ' Literal.String
@@ -1176,7 +1176,7 @@
 '$'           Operator
 'sub'         Name
 '='           Operator
-'fmt'         Name.Function
+'fmt'         Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 '%d'          Literal.String.Escape
@@ -1358,7 +1358,7 @@
 '\n'          Text.Whitespace
 
 '\t\t\t'      Text.Whitespace
-'NOTICE'      Name.Function
+'NOTICE'      Name.Function.Call
 '('           Punctuation
 '['           Punctuation
 '$'           Operator
@@ -1397,7 +1397,7 @@
 '$'           Operator
 'msg'         Name
 '='           Operator
-'fmt'         Name.Function
+'fmt'         Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'Successful SSH login by password guesser ' Literal.String
@@ -1418,7 +1418,7 @@
 '$'           Operator
 'sub'         Name
 '='           Operator
-'fmt'         Name.Function
+'fmt'         Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 '%d'          Literal.String.Escape
@@ -1453,7 +1453,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'fmt'         Name.Function
+'fmt'         Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'SSH login '  Literal.String
@@ -1514,7 +1514,7 @@
 '\n'          Text.Whitespace
 
 '\t\t              ' Text.Whitespace
-'id_string'   Name.Function
+'id_string'   Name.Function.Call
 '('           Punctuation
 'c'           Name
 '$'           Operator
@@ -1532,7 +1532,7 @@
 '\n'          Text.Whitespace
 
 '\t\t'        Text.Whitespace
-'NOTICE'      Name.Function
+'NOTICE'      Name.Function.Call
 '('           Punctuation
 '['           Punctuation
 '$'           Operator
@@ -1585,7 +1585,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'lookup_addr' Name.Function
+'lookup_addr' Name.Function.Call
 '('           Punctuation
 'c'           Name
 '$'           Operator
@@ -1620,7 +1620,7 @@
 '\n'          Text.Whitespace
 
 '\t\t\t\t'    Text.Whitespace
-'NOTICE'      Name.Function
+'NOTICE'      Name.Function.Call
 '('           Punctuation
 '['           Punctuation
 '$'           Operator
@@ -1642,7 +1642,7 @@
 '$'           Operator
 'msg'         Name
 '='           Operator
-'fmt'         Name.Function
+'fmt'         Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'Strange login from ' Literal.String
@@ -1725,7 +1725,7 @@
 '\n'          Text.Whitespace
 
 '\t\t'        Text.Whitespace
-'NOTICE'      Name.Function
+'NOTICE'      Name.Function.Call
 '('           Punctuation
 '['           Punctuation
 '$'           Operator
@@ -1757,7 +1757,7 @@
 '$'           Operator
 'sub'         Name
 '='           Operator
-'fmt'         Name.Function
+'fmt'         Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 '%d'          Literal.String.Escape
@@ -1837,7 +1837,7 @@
 '\n'          Text.Whitespace
 
 '\t\n\t'      Text.Whitespace
-'Log::write'  Name.Function
+'Log::write'  Name.Function.Call
 '('           Punctuation
 'SSH'         Name
 ','           Punctuation
@@ -1885,7 +1885,7 @@
 '\n'          Text.Whitespace
 
 '\t\t'        Text.Whitespace
-'skip_further_processing' Name.Function
+'skip_further_processing' Name.Function.Call
 '('           Punctuation
 'c'           Name
 '$'           Operator
@@ -1895,7 +1895,7 @@
 '\n'          Text.Whitespace
 
 '\t\t'        Text.Whitespace
-'set_record_packets' Name.Function
+'set_record_packets' Name.Function.Call
 '('           Punctuation
 'c'           Name
 '$'           Operator
@@ -1950,7 +1950,7 @@
 '\n'          Text.Whitespace
 
 '\t\t'        Text.Whitespace
-'check_ssh_connection' Name.Function
+'check_ssh_connection' Name.Function.Call
 '('           Punctuation
 'c'           Name
 ','           Punctuation
@@ -2004,7 +2004,7 @@
 '('           Punctuation
 ' '           Text.Whitespace
 '!'           Operator
-'connection_exists' Name.Function
+'connection_exists' Name.Function.Call
 '('           Punctuation
 'id'          Name
 ')'           Punctuation
@@ -2020,7 +2020,7 @@
 '\n'          Text.Whitespace
 
 '\t'          Text.Whitespace
-'check_ssh_connection' Name.Function
+'check_ssh_connection' Name.Function.Call
 '('           Punctuation
 'c'           Name
 ','           Punctuation
@@ -2054,7 +2054,7 @@
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
-'ssh_watcher' Name.Function
+'ssh_watcher' Name.Function.Call
 '('           Punctuation
 'c'           Name
 ')'           Punctuation
@@ -2095,7 +2095,7 @@
 '\n'          Text.Whitespace
 
 '\t'          Text.Whitespace
-'set_session' Name.Function
+'set_session' Name.Function.Call
 '('           Punctuation
 'c'           Name
 ')'           Punctuation
@@ -2147,7 +2147,7 @@
 '\n'          Text.Whitespace
 
 '\t'          Text.Whitespace
-'set_session' Name.Function
+'set_session' Name.Function.Call
 '('           Punctuation
 'c'           Name
 ')'           Punctuation
@@ -2175,7 +2175,7 @@
 ' '           Text.Whitespace
 '{'           Punctuation
 ' '           Text.Whitespace
-'ssh_watcher' Name.Function
+'ssh_watcher' Name.Function.Call
 '('           Punctuation
 'c'           Name
 ')'           Punctuation

@@ -1,9 +1,8 @@
 'using'       Keyword
 ' '           Text.Whitespace
-'std'         Name
-':'           Operator
-':'           Operator
-'numerical'   Name
+'std'         Name.Namespace
+'::'          Punctuation
+'numerical'   Name.Namespace
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1151,7 +1150,7 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'string'      Name
@@ -1169,7 +1168,7 @@
 ';'           Punctuation
 '\n'          Text.Whitespace
 
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'string'      Name
@@ -1189,14 +1188,14 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'string'      Name
 ' '           Text.Whitespace
 'contains'    Name.Function
 '('           Punctuation
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -1213,14 +1212,14 @@
 ';'           Punctuation
 '\n'          Text.Whitespace
 
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'string'      Name
 ' '           Text.Whitespace
 'contains'    Name.Function
 '('           Punctuation
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -1239,14 +1238,14 @@
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'string'      Name
 ' '           Text.Whitespace
 'std::vector::contains' Name.Function
 '('           Punctuation
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -1261,14 +1260,14 @@
 ';'           Punctuation
 '\n'          Text.Whitespace
 
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'string'      Name
 ' '           Text.Whitespace
 'std::vector::contains' Name.Function
 '('           Punctuation
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -1291,14 +1290,14 @@
 ' '           Text.Whitespace
 'explicit'    Keyword
 ' '           Text.Whitespace
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'string'      Name
 ' '           Text.Whitespace
 'std::vector::contains' Name.Function
 '('           Punctuation
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -1321,14 +1320,14 @@
 ' '           Text.Whitespace
 'explicit'    Keyword
 ' '           Text.Whitespace
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'string'      Name
 ' '           Text.Whitespace
 'std::vector::contains' Name.Function
 '('           Punctuation
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'vector'      Name
@@ -1361,7 +1360,7 @@
 ' '           Text.Whitespace
 'virtual'     Keyword
 ' '           Text.Whitespace
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'string'      Name
@@ -1370,7 +1369,7 @@
 '('           Punctuation
 'const'       Keyword
 ' '           Text.Whitespace
-'std'         Name
+'std'         Name.Namespace.Ref
 ':'           Operator
 ':'           Operator
 'string'      Name

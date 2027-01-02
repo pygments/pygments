@@ -136,7 +136,7 @@ class AutohotkeyLexer(RegexLexer):
              r'GetCapacity|GetAddress|_NewEnum|FileOpen|Read|Write|ReadLine|'
              r'WriteLine|ReadNumType|WriteNumType|RawRead|RawWrite|Seek|Tell|'
              r'Close|Next|IsObject|StrPut|StrGet|Trim|LTrim|RTrim)\b',
-             Name.Function),
+             Name.Builtin),
         ],
         'builtInVariables': [
             (r'(?i)(A_AhkPath|A_AhkVersion|A_AppData|A_AppDataCommon|'
@@ -351,7 +351,7 @@ class AutoItLexer(RegexLexer):
         ],
         'builtInFunctions': [
             (r'(?i)({})\b'.format('|'.join(functions)),
-             Name.Function),
+             Name.Builtin),
         ],
         'builtInMarcros': [
             (r'(?i)({})\b'.format('|'.join(macros)),

@@ -28,14 +28,14 @@
 ','           Punctuation
 '"A is "'     Literal.String
 '_'           Operator
-'$ascii'      Name.Function
+'$ascii'      Name.Function.Call
 '('           Punctuation
 '"A"'         Literal.String
 ')'           Punctuation
 '_'           Operator
 '", a is "'   Literal.String
 '_'           Operator
-'$a'          Name.Function
+'$a'          Name.Function.Call
 '('           Punctuation
 '"play"'      Literal.String
 ','           Punctuation
@@ -50,14 +50,14 @@
 ','           Punctuation
 '"Newline could be "' Literal.String
 '_'           Operator
-'$char'       Name.Function
+'$char'       Name.Function.Call
 '('           Punctuation
 '10'          Literal.Number
 ')'           Punctuation
 '_'           Operator
 '" or "'      Literal.String
 '_'           Operator
-'$c'          Name.Function
+'$c'          Name.Function.Call
 '('           Punctuation
 '13'          Literal.Number
 ','           Punctuation
@@ -72,9 +72,9 @@
 ','           Punctuation
 '"The variable array is "' Literal.String
 '_'           Operator
-'$s'          Name.Function
+'$s'          Name.Function.Call
 '('           Punctuation
-'$data'       Name.Function
+'$data'       Name.Function.Call
 '('           Punctuation
 'array'       Name.Variable
 ')'           Punctuation
@@ -83,7 +83,7 @@
 ':'           Punctuation
 '"undefined"' Literal.String
 ','           Punctuation
-'$d'          Name.Function
+'$d'          Name.Function.Call
 '('           Punctuation
 'array'       Name.Variable
 ')'           Punctuation
@@ -92,7 +92,7 @@
 ':'           Punctuation
 '"a scalar"'  Literal.String
 ','           Punctuation
-'$DATA'       Name.Function
+'$DATA'       Name.Function.Call
 '('           Punctuation
 'array'       Name.Variable
 ')'           Punctuation
@@ -114,14 +114,14 @@
 ','           Punctuation
 '"The first letter is "' Literal.String
 '_'           Operator
-'$Extract'    Name.Function
+'$Extract'    Name.Function.Call
 '('           Punctuation
 '"ABCD"'      Literal.String
 ')'           Punctuation
 '_'           Operator
 '", the second is "' Literal.String
 '_'           Operator
-'$e'          Name.Function
+'$e'          Name.Function.Call
 '('           Punctuation
 '"ABCD"'      Literal.String
 ','           Punctuation
@@ -130,7 +130,7 @@
 '_'           Operator
 '", so the first two are "' Literal.String
 '_'           Operator
-'$EXTRACT'    Name.Function
+'$EXTRACT'    Name.Function.Call
 '('           Punctuation
 '"ABC"'       Literal.String
 ','           Punctuation
@@ -145,7 +145,7 @@
 ' '           Text.Whitespace
 'pos'         Name.Variable
 '='           Operator
-'$FIND'       Name.Function
+'$FIND'       Name.Function.Call
 '('           Punctuation
 'string'      Name.Variable
 ','           Punctuation
@@ -158,7 +158,7 @@
 ','           Punctuation
 '"The substring "' Literal.String
 '_'           Operator
-'$s'          Name.Function
+'$s'          Name.Function.Call
 '('           Punctuation
 'pos'         Name.Variable
 '='           Operator
@@ -166,7 +166,7 @@
 ':'           Punctuation
 '"is not present"' Literal.String
 ','           Punctuation
-'$f'          Name.Function
+'$f'          Name.Function.Call
 '('           Punctuation
 'string'      Name.Variable
 ','           Punctuation
@@ -192,7 +192,7 @@
 ','           Punctuation
 '"Format one: "' Literal.String
 '_'           Operator
-'$FNumber'    Name.Function
+'$FNumber'    Name.Function.Call
 '('           Punctuation
 'x'           Name.Variable
 ','           Punctuation
@@ -203,7 +203,7 @@
 ','           Punctuation
 '"Format two: "' Literal.String
 '_'           Operator
-'$fn'         Name.Function
+'$fn'         Name.Function.Call
 '('           Punctuation
 'x'           Name.Variable
 ','           Punctuation
@@ -220,7 +220,7 @@
 ','           Punctuation
 '"Current value: "' Literal.String
 '_'           Operator
-'$get'        Name.Function
+'$get'        Name.Function.Call
 '('           Punctuation
 '@'           Operator
 'varName'     Name.Variable
@@ -230,7 +230,7 @@
 ','           Punctuation
 '"Value with default: "' Literal.String
 '_'           Operator
-'$g'          Name.Function
+'$g'          Name.Function.Call
 '('           Punctuation
 '@'           Operator
 'varName'     Name.Variable
@@ -244,7 +244,7 @@
 ' '           Text.Whitespace
 '!'           Keyword.Pseudo
 ','           Punctuation
-'$justify'    Name.Function
+'$justify'    Name.Function.Call
 '('           Punctuation
 '"Score"'     Literal.String
 ','           Punctuation
@@ -254,7 +254,7 @@
 '?'           Keyword.Pseudo
 '15'          Literal.Number
 ','           Punctuation
-'$j'          Name.Function
+'$j'          Name.Function.Call
 '('           Punctuation
 'x'           Name.Variable
 '*'           Operator
@@ -276,7 +276,7 @@
 ','           Punctuation
 '"Character count: "' Literal.String
 '_'           Operator
-'$LENGTH'     Name.Function
+'$LENGTH'     Name.Function.Call
 '('           Punctuation
 'str'         Name.Variable
 ')'           Punctuation
@@ -285,7 +285,7 @@
 ','           Punctuation
 '"Word count: "' Literal.String
 '_'           Operator
-'$l'          Name.Function
+'$l'          Name.Function.Call
 '('           Punctuation
 'str'         Name.Variable
 ','           Punctuation
@@ -300,7 +300,7 @@
 ','           Punctuation
 '"Node "'     Literal.String
 '_'           Operator
-'$NAME'       Name.Function
+'$NAME'       Name.Function.Call
 '('           Punctuation
 '@'           Operator
 'glo'         Name.Variable
@@ -314,7 +314,7 @@
 '_'           Operator
 '" is a descendent of global "' Literal.String
 '_'           Operator
-'$na'         Name.Function
+'$na'         Name.Function.Call
 '('           Punctuation
 '@'           Operator
 'glo'         Name.Variable
@@ -334,7 +334,7 @@
 ' '           Text.Whitespace
 'root'        Name.Variable
 '='           Operator
-'$ORDER'      Name.Function
+'$ORDER'      Name.Function.Call
 '('           Punctuation
 'array'       Name.Variable
 '('           Punctuation
@@ -352,7 +352,7 @@
 ' '           Text.Whitespace
 'leaf'        Name.Variable
 '='           Operator
-'$o'          Name.Function
+'$o'          Name.Function.Call
 '('           Punctuation
 'array'       Name.Variable
 '('           Punctuation
@@ -380,7 +380,7 @@
 '4'           Literal.Number
 ')'           Punctuation
 '='           Operator
-'$p'          Name.Function
+'$p'          Name.Function.Call
 '('           Punctuation
 'str1'        Name.Variable
 ','           Punctuation
@@ -389,7 +389,7 @@
 '_'           Operator
 '"|"'         Literal.String
 '_'           Operator
-'$p'          Name.Function
+'$p'          Name.Function.Call
 '('           Punctuation
 'str2'        Name.Variable
 ','           Punctuation
@@ -402,12 +402,12 @@
 ' '           Text.Whitespace
 'i'           Keyword
 ' '           Text.Whitespace
-'$qlength'    Name.Function
+'$qlength'    Name.Function.Call
 '('           Punctuation
 'gloName'     Name.Variable
 ')'           Punctuation
 '>'           Operator
-'$ql'         Name.Function
+'$ql'         Name.Function.Call
 '('           Punctuation
 'otherGlo'    Name.Variable
 ')'           Punctuation
@@ -430,7 +430,7 @@
 ','           Punctuation
 '"Environment: "' Literal.String
 '_'           Operator
-'$QSUBSCRIPT' Name.Function
+'$QSUBSCRIPT' Name.Function.Call
 '('           Punctuation
 'gloName'     Name.Variable
 ','           Punctuation
@@ -442,7 +442,7 @@
 ','           Punctuation
 '"Variable: "' Literal.String
 '_'           Operator
-'$qs'         Name.Function
+'$qs'         Name.Function.Call
 '('           Punctuation
 'gloName'     Name.Variable
 ','           Punctuation
@@ -457,7 +457,7 @@
 ' '           Text.Whitespace
 'ptr'         Name.Variable
 '='           Operator
-'$query'      Name.Function
+'$query'      Name.Function.Call
 '('           Punctuation
 'ptr'         Name.Variable
 ')'           Punctuation
@@ -478,7 +478,7 @@
 '_'           Operator
 '", next is "' Literal.String
 '_'           Operator
-'$q'          Name.Function
+'$q'          Name.Function.Call
 '('           Punctuation
 'ptr'         Name.Variable
 ')'           Punctuation
@@ -494,12 +494,12 @@
 '('           Punctuation
 '2'           Literal.Number
 '+'           Operator
-'$random'     Name.Function
+'$random'     Name.Function.Call
 '('           Punctuation
 '6'           Literal.Number
 ')'           Punctuation
 '+'           Operator
-'$r'          Name.Function
+'$r'          Name.Function.Call
 '('           Punctuation
 '6'           Literal.Number
 ')'           Punctuation
@@ -511,11 +511,11 @@
 ' '           Text.Whitespace
 'lastFour'    Name.Variable
 '='           Operator
-'$reverse'    Name.Function
+'$reverse'    Name.Function.Call
 '('           Punctuation
-'$e'          Name.Function
+'$e'          Name.Function.Call
 '('           Punctuation
-'$re'         Name.Function
+'$re'         Name.Function.Call
 '('           Punctuation
 'str'         Name.Variable
 ')'           Punctuation
@@ -534,9 +534,9 @@
 ','           Punctuation
 '"Code: "'    Literal.String
 '_'           Operator
-'$STACK'      Name.Function
+'$STACK'      Name.Function.Call
 '('           Punctuation
-'$st'         Name.Function
+'$st'         Name.Function.Call
 '('           Punctuation
 '-'           Operator
 '1'           Literal.Number
@@ -553,19 +553,19 @@
 ','           Punctuation
 '"Third line of ROUTINE: "' Literal.String
 '_'           Operator
-'$TEXT'       Name.Function
+'$TEXT'       Name.Function.Call
 '('           Punctuation
 '+'           Operator
 '3'           Literal.Number
 '^'           Punctuation
-'ROUTINE'     Name.Namespace
+'ROUTINE'     Name.Namespace.Ref
 ')'           Punctuation
 ','           Punctuation
 '!'           Keyword.Pseudo
 ','           Punctuation
 '"Your line: "' Literal.String
 '_'           Operator
-'$t'          Name.Function
+'$t'          Name.Function.Call
 '('           Punctuation
 '@'           Operator
 'tagNRou'     Name.Variable
@@ -577,14 +577,14 @@
 ' '           Text.Whitespace
 '!'           Keyword.Pseudo
 ','           Punctuation
-'$TRANSLATE'  Name.Function
+'$TRANSLATE'  Name.Function.Call
 '('           Punctuation
 '"Hellop"'    Literal.String
 ','           Punctuation
 '"p"'         Literal.String
 ')'           Punctuation
 '_'           Operator
-'$tr'         Name.Function
+'$tr'         Name.Function.Call
 '('           Punctuation
 '"sworld!"'   Literal.String
 ','           Punctuation

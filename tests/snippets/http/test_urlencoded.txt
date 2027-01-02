@@ -7,9 +7,9 @@ login=foo&password=12345
 
 
 ---tokens---
-'POST'        Name.Function
+'POST'        Keyword
 ' '           Text
-'/login'      Name.Namespace
+'/login'      Name.Entity
 ' '           Text
 'HTTP'        Keyword.Reserved
 '/'           Operator

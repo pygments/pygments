@@ -1,0 +1,70 @@
+---input---
+val ints = List(42, 1_000, 1_000L, 0xFF_FF, 0xFFL, 0b1010, 0b1111_0000L)
+val floats = List(1.5, 1_000.5, 1_000e1_0, 1_000f, .5)
+val s = 1.toString
+
+---tokens---
+'val'         Keyword.Declaration
+' '           Text.Whitespace
+'ints'        Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'List'        Name.Class
+'('           Punctuation
+'42'          Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'1_000'       Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'1_000L'      Literal.Number.Integer.Long
+','           Punctuation
+' '           Text.Whitespace
+'0xFF_FF'     Literal.Number.Hex
+','           Punctuation
+' '           Text.Whitespace
+'0xFFL'       Literal.Number.Hex
+','           Punctuation
+' '           Text.Whitespace
+'0b1010'      Literal.Number.Bin
+','           Punctuation
+' '           Text.Whitespace
+'0b1111_0000L' Literal.Number.Bin
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'val'         Keyword.Declaration
+' '           Text.Whitespace
+'floats'      Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'List'        Name.Class
+'('           Punctuation
+'1.5'         Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1_000.5'     Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1_000e1_0'   Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'1_000f'      Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'.5'          Literal.Number.Float
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'val'         Keyword.Declaration
+' '           Text.Whitespace
+'s'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'.'           Punctuation
+'toString'    Name
+'\n'          Text.Whitespace

@@ -37,18 +37,23 @@ class VerilogLexer(RegexLexer):
             (r'\s+', Whitespace),
             (r'(\\)(\n)', bygroups(String.Escape, Whitespace)),  # line continuation
             (r'/(\\\n)?/(\n|[\s\S]*?[^\\]\n)', Comment.Single),
-            (r'/(\\\n)?[*][\s\S]*?[*](\\\n)?/', Comment.Multiline),
+            (r'/(\\\n)?[*][\s\S]*?(?:[*](\\\n)?/|\Z)', Comment.Multiline),
             (r'[{}#@]', Punctuation),
             (r'L?"', String, 'string'),
             (r"L?'(\\.|\\[0-7]{1,3}|\\x[a-fA-F0-9]{1,2}|[^\\\'\n])'", String.Char),
             (r'(\d+\.\d*|\.\d+|\d+)[eE][+-]?\d+[lL]?', Number.Float),
             (r'(\d+\.\d*|\.\d+|\d+[fF])[fF]?', Number.Float),
-            (r'([0-9]+)|(\'h)[0-9a-fA-F]+', Number.Hex),
-            (r'([0-9]+)|(\'b)[01]+', Number.Bin),
-            (r'([0-9]+)|(\'d)[0-9]+', Number.Integer),
-            (r'([0-9]+)|(\'o)[0-7]+', Number.Oct),
-            (r'\'[01xz]', Number),
-            (r'\d+[Ll]?', Number.Integer),
+            (r'([1-9][_0-9]*)?\s*\'[sS]?[bB]\s*[xXzZ?01][_xXzZ?01]*',
+             Number.Bin),
+            (r'([1-9][_0-9]*)?\s*\'[sS]?[oO]\s*[xXzZ?0-7][_xXzZ?0-7]*',
+             Number.Oct),
+            (r'([1-9][_0-9]*)?\s*\'[sS]?[dD]\s*[xXzZ?0-9][_xXzZ?0-9]*',
+             Number.Integer),
+            (r'([1-9][_0-9]*)?\s*\'[sS]?[hH]\s*[xXzZ?0-9a-fA-F][_xXzZ?0-9a-fA-F]*',
+             Number.Hex),
+
+            (r'\'[01xXzZ]', Number),
+            (r'[0-9][_0-9]*', Number.Integer),
             (r'[~!%^&*+=|?:<>/-]', Operator),
             (r'[()\[\],.;\']', Punctuation),
             (r'`[a-zA-Z_]\w*', Name.Constant),
@@ -118,7 +123,7 @@ class VerilogLexer(RegexLexer):
         ],
         'macro': [
             (r'[^/\n]+', Comment.Preproc),
-            (r'/[*][\s\S]*?[*]/', Comment.Multiline),
+            (r'/[*][\s\S]*?(?:[*]/|\Z)', Comment.Multiline),
             (r'//[^\n]*\n', Comment.Single, '#pop'),
             (r'/', Comment.Preproc),
             (r'(?<=\\)\n', Comment.Preproc),
@@ -167,11 +172,13 @@ class SystemVerilogLexer(RegexLexer):
             (r'\s+', Whitespace),
             (r'(\\)(\n)', bygroups(String.Escape, Whitespace)),  # line continuation
             (r'/(\\\n)?/(\n|[\s\S]*?[^\\]\n)', Comment.Single),
-            (r'/(\\\n)?[*][\s\S]*?[*](\\\n)?/', Comment.Multiline),
+            (r'/(\\\n)?[*][\s\S]*?(?:[*](\\\n)?/|\Z)', Comment.Multiline),
             (r'[{}#@]', Punctuation),
             (r'L?"', String, 'string'),
             (r"L?'(\\.|\\[0-7]{1,3}|\\x[a-fA-F0-9]{1,2}|[^\\\'\n])'", String.Char),
 
+            # Match the unit before the float rule can consume the f in 1fs.
+            (r'(?<![\w$])[0-9][0-9_]*(?:\.[0-9][0-9_]*)?[munpf]?s(?![\w$])', Number),
             (r'(\d+\.\d*|\.\d+|\d+)[eE][+-]?\d+[lL]?', Number.Float),
             (r'(\d+\.\d*|\.\d+|\d+[fF])[fF]?', Number.Float),
 
@@ -240,9 +247,9 @@ class SystemVerilogLexer(RegexLexer):
             (r'(class)(\s+)([a-zA-Z_]\w*)',
              bygroups(Keyword.Declaration, Whitespace, Name.Class)),
             (r'(extends)(\s+)([a-zA-Z_]\w*)',
-             bygroups(Keyword.Declaration, Whitespace, Name.Class)),
+             bygroups(Keyword.Declaration, Whitespace, Name.Class.Ref)),
             (r'(endclass\b)(?:(\s*)(:)(\s*)([a-zA-Z_]\w*))?',
-             bygroups(Keyword.Declaration, Whitespace, Punctuation, Whitespace, Name.Class)),
+             bygroups(Keyword.Declaration, Whitespace, Punctuation, Whitespace, Name.Class.Ref)),
 
             (words((
                 # Variable types
@@ -358,7 +365,7 @@ class SystemVerilogLexer(RegexLexer):
         ],
         'macro': [
             (r'[^/\n]+', Comment.Preproc),
-            (r'/[*][\s\S]*?[*]/', Comment.Multiline),
+            (r'/[*][\s\S]*?(?:[*]/|\Z)', Comment.Multiline),
             (r'//[^\n]*$', Comment.Single, '#pop'),
             (r'/', Comment.Preproc),
             (r'(?<=\\)\n', Comment.Preproc),
@@ -384,13 +391,21 @@ class VhdlLexer(RegexLexer):
     version_added = '1.5'
     flags = re.MULTILINE | re.IGNORECASE
 
+    _digits = r'\d+(?:_\d+)*'
+    _based_digits = r'[0-9a-f]+(?:_[0-9a-f]+)*'
+
     tokens = {
         'root': [
+            (r'`[^\n]*', Comment.Preproc),
             (r'\s+', Whitespace),
             (r'(\\)(\n)', bygroups(String.Escape, Whitespace)),  # line continuation
+            (r'\\(?:[^\\\n]|\\\\)+\\', Name),  # extended identifier (VHDL-93)
             (r'--[^\n]*$', Comment.Single),
-            (r'/(\\\n)?[*][\s\S]*?[*](\\\n)?/', Comment.Multiline),
-            (r"'(U|X|0|1|Z|W|L|H|-)'", String.Char),
+            (r'/(\\\n)?[*][\s\S]*?(?:[*](\\\n)?/|\Z)', Comment.Multiline),
+            # the qualification mark of character'('A') is not the start of
+            # the character literal '('
+            (r"(?<=\w)'(?=\()", Punctuation),
+            (r"'[\x20-\x7e\xa0-\xff]'", String.Char),
             (r'[~!%^&*+=|?:<>/-]', Operator),
             (r"'[a-z_]\w*", Name.Attribute),
             (r'[()\[\],.;\']', Punctuation),
@@ -404,17 +419,17 @@ class VhdlLexer(RegexLexer):
             (r'(use)(\s+)([a-z_][\w.]*)',
              bygroups(Keyword, Whitespace, Name.Namespace)),
             (r'(std|ieee)(\.[a-z_]\w*)',
-             bygroups(Name.Namespace, Name.Namespace)),
+             bygroups(Name.Namespace.Ref, Name.Namespace.Ref)),
             (words(('std', 'ieee', 'work'), suffix=r'\b'),
-             Name.Namespace),
+             Name.Namespace.Ref),
             (r'(entity|component)(\s+)([a-z_]\w*)',
              bygroups(Keyword, Whitespace, Name.Class)),
             (r'(architecture|configuration)(\s+)([a-z_]\w*)(\s+)'
              r'(of)(\s+)([a-z_]\w*)(\s+)(is)',
              bygroups(Keyword, Whitespace, Name.Class, Whitespace, Keyword, Whitespace,
-                      Name.Class, Whitespace, Keyword)),
+                      Name.Class.Ref, Whitespace, Keyword)),
             (r'([a-z_]\w*)(:)(\s+)(process|for)',
-             bygroups(Name.Class, Operator, Whitespace, Keyword)),
+             bygroups(Name.Label, Operator, Whitespace, Keyword)),
             (r'(end)(\s+)', bygroups(using(this), Whitespace), 'endblock'),
 
             include('types'),
@@ -424,8 +439,9 @@ class VhdlLexer(RegexLexer):
             (r'[a-z_]\w*', Name),
         ],
         'endblock': [
+            (r'`[^\n]*', Comment.Preproc),
             include('keywords'),
-            (r'[a-z_]\w*', Name.Class),
+            (r'[a-z_]\w*', Name.Label),
             (r'\s+', Whitespace),
             (r';', Punctuation, '#pop'),
         ],
@@ -459,9 +475,10 @@ class VhdlLexer(RegexLexer):
              Keyword),
         ],
         'numbers': [
-            (r'\d{1,2}#[0-9a-f_]+#?', Number.Integer),
-            (r'\d+', Number.Integer),
-            (r'(\d+\.\d*|\.\d+|\d+)E[+-]?\d+', Number.Float),
+            (rf'{_digits}#{_based_digits}\.{_based_digits}#(?:e[+-]?{_digits})?', Number.Float),
+            (rf'{_digits}#{_based_digits}(?:#(?:e\+?{_digits})?)?', Number.Integer),
+            (rf'{_digits}\.{_digits}(?:e[+-]?{_digits})?', Number.Float),
+            (rf'{_digits}(?:e\+?{_digits})?', Number.Integer),
             (r'X"[0-9a-f_]+"', Number.Hex),
             (r'O"[0-7_]+"', Number.Oct),
             (r'B"[01_]+"', Number.Bin),

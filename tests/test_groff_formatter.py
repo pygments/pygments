@@ -6,10 +6,14 @@
     :license: BSD, see LICENSE for details.
 """
 
+import io
+import re
+
 from pygments import highlight
 from pygments.lexer import RegexLexer
 from pygments.lexers import PythonLexer
 from pygments.style import Style
+from pygments.styles import get_all_styles
 from pygments.token import Token
 from pygments.formatters import GroffFormatter
 
@@ -110,3 +114,46 @@ def test_escape_chars_astral_code_points():
         assert 4 <= len(digits) <= 6, (char, digits)
         assert digits == digits.upper()
         assert int(digits, 16) == ord(char)
+
+
+def test_define_background_colors():
+    class BgStyle(Style):
+        styles = {
+            Token.Name: 'bg:#112233',
+            Token.Error: '#FF0000 bg:#FAA',
+            Token.Comment: 'bg:ansigreen',
+            Token.String: '#112233 bg:#112233',
+            Token.Keyword: 'bg:transparent',
+        }
+
+    out = highlight('a$', ToyLexer(), GroffFormatter(style=BgStyle))
+    defcolors = [line for line in out.splitlines() if line.startswith('.defcolor ')]
+    assert defcolors == [
+        '.defcolor 007f00 rgb #007f00',
+        '.defcolor 112233 rgb #112233',
+        '.defcolor FF0000 rgb #FF0000',
+        '.defcolor FFAAAA rgb #FFAAAA',
+    ]
+    assert r'\M[112233]a\M[]' in out
+
+
+def test_all_builtin_styles_define_referenced_colors():
+    color_ref_re = re.compile(r'\\[mM]\[([^\]]+)\]')
+    for style_name in get_all_styles():
+        fmt = GroffFormatter(style=style_name)
+        buf = io.StringIO()
+        fmt._define_colors(buf)
+        defined = {
+            line.split()[1]
+            for line in buf.getvalue().splitlines()
+            if line.startswith('.defcolor ')
+        }
+        referenced = {
+            match.group(1)
+            for start, _ in fmt.styles.values()
+            for match in color_ref_re.finditer(start)
+        }
+        assert referenced <= defined, (
+            f'Style {style_name!r} references undefined groff colors: '
+            f'{sorted(referenced - defined)}'
+        )

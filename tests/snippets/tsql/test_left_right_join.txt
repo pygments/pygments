@@ -1,0 +1,280 @@
+---input---
+SELECT LEFT('AString', 5) FROM dbo.SomeTable AS A LEFT JOIN dbo.AnotherTable AS B ON A.ID = B.ID
+SELECT RIGHT('abc', 1) FROM a RIGHT OUTER JOIN b ON a.id=b.id
+SELECT * FROM a lEfT	OuTeR
+JoIn b ON a.id=b.id RIGHT
+JOIN c ON b.id=c.id
+SELECT * FROM a LEFT OUTER MERGE JOIN b ON a.id=b.id RIGHT MERGE JOIN c ON b.id=c.id
+SELECT LEFT ('word', 2), RIGHT
+('word', 2), LEFT/*comment*/('word', 2);
+SELECT [LEFT], [RIGHT], left_join, right_side, LEFTovers, RIGHTmost FROM t
+-- LEFT JOIN and RIGHT OUTER JOIN
+SELECT 'LEFT JOIN', "RIGHT JOIN" /* LEFT JOIN */
+SELECT LEFT JOINED, RIGHT OUTER JOINER FROM t
+
+---tokens---
+'SELECT'      Keyword
+' '           Text.Whitespace
+'LEFT'        Name.Builtin
+'('           Punctuation
+"'AString'"   Literal.String.Single
+','           Punctuation
+' '           Text.Whitespace
+'5'           Literal.Number.Integer
+')'           Punctuation
+' '           Text.Whitespace
+'FROM'        Keyword
+' '           Text.Whitespace
+'dbo'         Name
+'.'           Punctuation
+'SomeTable'   Name
+' '           Text.Whitespace
+'AS'          Keyword
+' '           Text.Whitespace
+'A'           Name
+' '           Text.Whitespace
+'LEFT'        Keyword
+' '           Text.Whitespace
+'JOIN'        Keyword
+' '           Text.Whitespace
+'dbo'         Name
+'.'           Punctuation
+'AnotherTable' Name
+' '           Text.Whitespace
+'AS'          Keyword
+' '           Text.Whitespace
+'B'           Name
+' '           Text.Whitespace
+'ON'          Keyword
+' '           Text.Whitespace
+'A'           Name
+'.'           Punctuation
+'ID'          Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'B'           Name
+'.'           Punctuation
+'ID'          Name
+'\n'          Text.Whitespace
+
+'SELECT'      Keyword
+' '           Text.Whitespace
+'RIGHT'       Name.Builtin
+'('           Punctuation
+"'abc'"       Literal.String.Single
+','           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+')'           Punctuation
+' '           Text.Whitespace
+'FROM'        Keyword
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'RIGHT'       Keyword
+' '           Text.Whitespace
+'OUTER'       Keyword
+' '           Text.Whitespace
+'JOIN'        Keyword
+' '           Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'ON'          Keyword
+' '           Text.Whitespace
+'a'           Name
+'.'           Punctuation
+'id'          Name
+'='           Operator
+'b'           Name
+'.'           Punctuation
+'id'          Name
+'\n'          Text.Whitespace
+
+'SELECT'      Keyword
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'FROM'        Keyword
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'lEfT'        Keyword
+'\t'          Text.Whitespace
+'OuTeR'       Keyword
+'\n'          Text.Whitespace
+
+'JoIn'        Keyword
+' '           Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'ON'          Keyword
+' '           Text.Whitespace
+'a'           Name
+'.'           Punctuation
+'id'          Name
+'='           Operator
+'b'           Name
+'.'           Punctuation
+'id'          Name
+' '           Text.Whitespace
+'RIGHT'       Keyword
+'\n'          Text.Whitespace
+
+'JOIN'        Keyword
+' '           Text.Whitespace
+'c'           Name
+' '           Text.Whitespace
+'ON'          Keyword
+' '           Text.Whitespace
+'b'           Name
+'.'           Punctuation
+'id'          Name
+'='           Operator
+'c'           Name
+'.'           Punctuation
+'id'          Name
+'\n'          Text.Whitespace
+
+'SELECT'      Keyword
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'FROM'        Keyword
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'LEFT'        Keyword
+' '           Text.Whitespace
+'OUTER'       Keyword
+' '           Text.Whitespace
+'MERGE'       Keyword
+' '           Text.Whitespace
+'JOIN'        Keyword
+' '           Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'ON'          Keyword
+' '           Text.Whitespace
+'a'           Name
+'.'           Punctuation
+'id'          Name
+'='           Operator
+'b'           Name
+'.'           Punctuation
+'id'          Name
+' '           Text.Whitespace
+'RIGHT'       Keyword
+' '           Text.Whitespace
+'MERGE'       Keyword
+' '           Text.Whitespace
+'JOIN'        Keyword
+' '           Text.Whitespace
+'c'           Name
+' '           Text.Whitespace
+'ON'          Keyword
+' '           Text.Whitespace
+'b'           Name
+'.'           Punctuation
+'id'          Name
+'='           Operator
+'c'           Name
+'.'           Punctuation
+'id'          Name
+'\n'          Text.Whitespace
+
+'SELECT'      Keyword
+' '           Text.Whitespace
+'LEFT'        Name.Builtin
+' '           Text.Whitespace
+'('           Punctuation
+"'word'"      Literal.String.Single
+','           Punctuation
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+')'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'RIGHT'       Name.Builtin
+'\n'          Text.Whitespace
+
+'('           Punctuation
+"'word'"      Literal.String.Single
+','           Punctuation
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+')'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'LEFT'        Name.Builtin
+'/*'          Comment.Multiline
+'comment'     Comment.Multiline
+'*/'          Comment.Multiline
+'('           Punctuation
+"'word'"      Literal.String.Single
+','           Punctuation
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'SELECT'      Keyword
+' '           Text.Whitespace
+'['           Operator
+'LEFT'        Name
+']'           Operator
+','           Punctuation
+' '           Text.Whitespace
+'['           Operator
+'RIGHT'       Name
+']'           Operator
+','           Punctuation
+' '           Text.Whitespace
+'left_join'   Name
+','           Punctuation
+' '           Text.Whitespace
+'right_side'  Name
+','           Punctuation
+' '           Text.Whitespace
+'LEFTovers'   Name
+','           Punctuation
+' '           Text.Whitespace
+'RIGHTmost'   Name
+' '           Text.Whitespace
+'FROM'        Keyword
+' '           Text.Whitespace
+'t'           Name
+'\n'          Text.Whitespace
+
+'-- LEFT JOIN and RIGHT OUTER JOIN\n' Comment.Single
+
+'SELECT'      Keyword
+' '           Text.Whitespace
+"'LEFT JOIN'" Literal.String.Single
+','           Punctuation
+' '           Text.Whitespace
+'"RIGHT JOIN"' Literal.String.Symbol
+' '           Text.Whitespace
+'/*'          Comment.Multiline
+' LEFT JOIN ' Comment.Multiline
+'*/'          Comment.Multiline
+'\n'          Text.Whitespace
+
+'SELECT'      Keyword
+' '           Text.Whitespace
+'LEFT'        Name.Builtin
+' '           Text.Whitespace
+'JOINED'      Name
+','           Punctuation
+' '           Text.Whitespace
+'RIGHT'       Name.Builtin
+' '           Text.Whitespace
+'OUTER'       Keyword
+' '           Text.Whitespace
+'JOINER'      Name
+' '           Text.Whitespace
+'FROM'        Keyword
+' '           Text.Whitespace
+'t'           Name
+'\n'          Text.Whitespace

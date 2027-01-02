@@ -1,0 +1,26 @@
+---input---
+SELECT s.id, 1.5, 2., .5e3 FROM public.t;
+
+---tokens---
+'SELECT'      Keyword
+' '           Text.Whitespace
+'s'           Name
+'.'           Punctuation
+'id'          Name
+','           Punctuation
+' '           Text.Whitespace
+'1.5'         Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'2.'          Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'.5e3'        Literal.Number.Float
+' '           Text.Whitespace
+'FROM'        Keyword
+' '           Text.Whitespace
+'public'      Name
+'.'           Punctuation
+'t'           Name
+';'           Punctuation
+'\n'          Text.Whitespace

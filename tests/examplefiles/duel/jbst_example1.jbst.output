@@ -49,7 +49,7 @@
 '('           Punctuation
 ')'           Punctuation
 '.'           Punctuation
-'toString'    Name.Other
+'toString'    Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -79,7 +79,7 @@
 ' '           Text.Whitespace
 'this'        Keyword
 '.'           Punctuation
-'generateValue' Name.Other
+'generateValue' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -101,7 +101,7 @@
 ' '           Text.Whitespace
 'this'        Keyword
 '.'           Punctuation
-'generateValue' Name.Other
+'generateValue' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation

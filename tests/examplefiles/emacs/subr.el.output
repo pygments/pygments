@@ -1623,7 +1623,7 @@
 '('           Punctuation
 'apply'       Name.Function
 ' '           Text.Whitespace
-"#'"          Name.Function
+"#'"          Operator
 'format'      Name.Function
 ' '           Text.Whitespace
 'format'      Name.Function
@@ -1691,7 +1691,7 @@
 '('           Punctuation
 'apply'       Name.Function
 ' '           Text.Whitespace
-"#'"          Name.Function
+"#'"          Operator
 'append'      Name.Function
 '\n                    ' Text.Whitespace
 '('           Punctuation
@@ -10140,7 +10140,7 @@
 '('           Punctuation
 'mapcar'      Name.Function
 ' '           Text.Whitespace
-"#'"          Name.Function
+"#'"          Operator
 'car'         Name.Function
 ' '           Text.Whitespace
 'binders'     Name.Variable
@@ -13727,7 +13727,7 @@
 '-u'          Literal.String
 '"'           Literal.String
 ' '           Text.Whitespace
-"#'"          Name.Function
+"#'"          Operator
 'delete-minibuffer-contents' Name.Variable
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -24334,7 +24334,7 @@
 '('           Punctuation
 'apply'       Name.Function
 ' '           Text.Whitespace
-"#'"          Name.Function
+"#'"          Operator
 'concat'      Name.Function
 ' '           Text.Whitespace
 '('           Punctuation
@@ -25416,7 +25416,7 @@
 '('           Punctuation
 'mapc'        Name.Function
 ' '           Text.Whitespace
-"#'"          Name.Function
+"#'"          Operator
 'funcall'     Name.Function
 ' '           Text.Whitespace
 '('           Punctuation

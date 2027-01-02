@@ -1,0 +1,169 @@
+---input---
+head, last :: [a] -> a
+
+first, (<+>), last :: Eq a => a -> a
+
+first,
+  middle,
+  last
+  :: a -> a
+
+α, β' :: a -> a
+
+outer = first
+  where
+    first, last :: a -> a
+
+result = (first, last)
+result = [first, last]
+result = (first, last) :: (a, a)
+-- first, last :: a
+"first, last :: a"
+
+---tokens---
+'head'        Name.Function
+','           Punctuation
+' '           Text.Whitespace
+'last'        Name.Function
+' '           Text.Whitespace
+'::'          Operator.Word
+' '           Text.Whitespace
+'['           Punctuation
+'a'           Name
+']'           Punctuation
+' '           Text.Whitespace
+'->'          Operator.Word
+' '           Text.Whitespace
+'a'           Name
+'\n\n'        Text.Whitespace
+
+'first'       Name.Function
+','           Punctuation
+' '           Text.Whitespace
+'('           Punctuation
+'<+>'         Operator
+')'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'last'        Name.Function
+' '           Text.Whitespace
+'::'          Operator.Word
+' '           Text.Whitespace
+'Eq'          Keyword.Type
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'=>'          Operator.Word
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'->'          Operator.Word
+' '           Text.Whitespace
+'a'           Name
+'\n\n'        Text.Whitespace
+
+'first'       Name.Function
+','           Punctuation
+'\n  '        Text.Whitespace
+'middle'      Name.Function
+','           Punctuation
+'\n  '        Text.Whitespace
+'last'        Name.Function
+'\n  '        Text.Whitespace
+'::'          Operator.Word
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'->'          Operator.Word
+' '           Text.Whitespace
+'a'           Name
+'\n\n'        Text.Whitespace
+
+'α'           Name.Function
+','           Punctuation
+' '           Text.Whitespace
+"β'"          Name.Function
+' '           Text.Whitespace
+'::'          Operator.Word
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'->'          Operator.Word
+' '           Text.Whitespace
+'a'           Name
+'\n\n'        Text.Whitespace
+
+'outer'       Name.Function
+' '           Text.Whitespace
+'='           Operator.Word
+' '           Text.Whitespace
+'first'       Name
+'\n  '        Text.Whitespace
+'where'       Keyword.Reserved
+'\n    '      Text.Whitespace
+'first'       Name.Function
+','           Punctuation
+' '           Text.Whitespace
+'last'        Name.Function
+' '           Text.Whitespace
+'::'          Operator.Word
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'->'          Operator.Word
+' '           Text.Whitespace
+'a'           Name
+'\n\n'        Text.Whitespace
+
+'result'      Name.Function
+' '           Text.Whitespace
+'='           Operator.Word
+' '           Text.Whitespace
+'('           Punctuation
+'first'       Name
+','           Punctuation
+' '           Text.Whitespace
+'last'        Name
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'result'      Name.Function
+' '           Text.Whitespace
+'='           Operator.Word
+' '           Text.Whitespace
+'['           Punctuation
+'first'       Name
+','           Punctuation
+' '           Text.Whitespace
+'last'        Name
+']'           Punctuation
+'\n'          Text.Whitespace
+
+'result'      Name.Function
+' '           Text.Whitespace
+'='           Operator.Word
+' '           Text.Whitespace
+'('           Punctuation
+'first'       Name
+','           Punctuation
+' '           Text.Whitespace
+'last'        Name
+')'           Punctuation
+' '           Text.Whitespace
+'::'          Operator.Word
+' '           Text.Whitespace
+'('           Punctuation
+'a'           Name
+','           Punctuation
+' '           Text.Whitespace
+'a'           Name
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'-- first, last :: a' Comment.Single
+'\n'          Text.Whitespace
+
+'"'           Literal.String
+'first, last :: a' Literal.String
+'"'           Literal.String
+'\n'          Text.Whitespace

@@ -9,11 +9,12 @@
 """
 
 from pygments.lexer import Lexer, ExtendedRegexLexer, LexerContext, \
-    include, bygroups
+    RegexLexer, include, bygroups
 from pygments.token import Comment, Error, Keyword, Name, Number, \
-    Punctuation, String, Whitespace
+    Punctuation, String, Text, Whitespace
 
-__all__ = ['YamlLexer', 'JsonLexer', 'JsonBareObjectLexer', 'JsonLdLexer']
+__all__ = ['YamlLexer', 'JsonLexer', 'JsonBareObjectLexer', 'JsonLdLexer',
+           'CsvLexer']
 
 
 class YamlLexerContext(LexerContext):
@@ -238,6 +239,10 @@ class YamlLexer(ExtendedRegexLexer):
             include('block-nodes'),
             # flow collections and quoted scalars
             include('flow-nodes'),
+            # key that has an indicator character after the first character
+            (r'''((?=[^\s?:,\[\]{}#&*!|>'"%@`-]|[?:-]\S)'''
+             r'''(?:[^#:\n]|(?<!\s)#|:(?![ ]|$)){1,1024})(:)(?=[ ]|$)''',
+             bygroups(Name.Tag, set_indent(Punctuation, implicit=True))),
             # a plain scalar
             (r'(?=[^\s?:,\[\]{}#&*!|>\'"%@`-]|[?:-]\S)',
              something(Name.Variable),
@@ -252,9 +257,9 @@ class YamlLexer(ExtendedRegexLexer):
             (r'!(?:[\w-]+!)?'
              r'[\w#;/?:@&=+$,.!~*\'()\[\]%-]*', Keyword.Type),
             # an anchor
-            (r'&[\w-]+', Name.Label),
+            (r'&[^\s\[\]{},]+', Name.Label),
             # an alias
-            (r'\*[\w-]+', Name.Variable),
+            (r'\*[^\s\[\]{},]+', Name.Variable),
         ],
 
         # block collections and scalars
@@ -761,3 +766,42 @@ class JsonLdLexer(JsonLexer):
                 yield start, Name.Decorator, value
             else:
                 yield start, token, value
+
+
+class CsvLexer(RegexLexer):
+    """
+    For CSV (comma-separated values) data, as described in RFC 4180.
+    """
+    name = 'CSV'
+    url = 'https://datatracker.ietf.org/doc/html/rfc4180'
+    aliases = ['csv']
+    filenames = ['*.csv']
+    mimetypes = ['text/csv']
+    version_added = '2.22'
+
+    tokens = {
+        'root': [
+            # Quoted field: the opening quote enters the "quoted" state.
+            (r'"', Punctuation, 'quoted'),
+            # Numbers must span an entire field (the lookahead ensures the
+            # number is not a prefix of a larger value such as "123abc").
+            (r'[-+]?(?:\d+\.\d*|\.\d+)(?:[eE][-+]?\d+)?(?=[,\r\n])',
+             Number.Float),
+            (r'[-+]?\d+[eE][-+]?\d+(?=[,\r\n])', Number.Float),
+            (r'[-+]?\d+(?=[,\r\n])', Number.Integer),
+            # Field separator and record separator.
+            (r',', Punctuation),
+            (r'[\r\n]+', Whitespace),
+            # Any other unquoted field content, up to the next separator.
+            # This rule consumes double quotes inside the field, so a
+            # quote that is not at the start of a field is treated as
+            # literal content (this matches the behaviour of Python's
+            # csv module); only the rule above can open a quoted field.
+            (r'[^,\r\n]+', Text),
+        ],
+        'quoted': [
+            (r'""', String.Double.Escape),
+            (r'"', Punctuation, '#pop'),
+            (r'[^"]+', String.Double),
+        ],
+    }

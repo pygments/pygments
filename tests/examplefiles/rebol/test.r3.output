@@ -165,7 +165,7 @@
 
 ';## some numbers ##\n' Comment.Special
 
-'to'          Name.Function
+'to'          Name.Builtin
 ' '           Text
 'integer!'    Keyword.Type
 ' '           Text
@@ -429,11 +429,11 @@
 '.syntax .'   Literal.String
 '"'           Literal.String
 ' '           Text
-'copy'        Name.Function
+'copy'        Name.Builtin
 ' '           Text
 'c'           Name.Variable
 ' '           Text
-'to'          Name.Function
+'to'          Name.Builtin
 ' '           Text
 '"'           Literal.String
 ' '           Literal.String
@@ -445,17 +445,17 @@
 '/*'          Literal.String
 '"'           Literal.String
 ' '           Text
-'copy'        Name.Function
+'copy'        Name.Builtin
 ' '           Text
 't'           Name.Variable
 ' '           Text
-'to'          Name.Function
+'to'          Name.Builtin
 ' '           Text
 '"'           Literal.String
 '*/'          Literal.String
 '"'           Literal.String
 ' '           Text
-'to'          Name.Function
+'to'          Name.Builtin
 ' '           Text
 'end'         Name.Variable
 ' '           Text

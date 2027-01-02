@@ -26,7 +26,7 @@ _endblock
 ' '           Text.Whitespace
 'external_text_input_stream' Name
 '.'           Punctuation
-'new'         Name
+'new'         Name.Function.Call
 '('           Punctuation
 'a_file_name' Name
 ')'           Punctuation
@@ -35,7 +35,7 @@ _endblock
 '\n\t\t'      Text.Whitespace
 'stream'      Name
 '.'           Punctuation
-'write'       Name
+'write'       Name.Function.Call
 '('           Punctuation
 '"something"' Literal.String.Double
 ')'           Punctuation
@@ -44,7 +44,7 @@ _endblock
 '\n\t\t'      Text.Whitespace
 'stream'      Name
 '.'           Punctuation
-'close'       Name
+'close'       Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n\t'        Text.Whitespace
@@ -62,7 +62,7 @@ _endblock
 ' '           Text.Whitespace
 'external_text_input_stream' Name
 '.'           Punctuation
-'new'         Name
+'new'         Name.Function.Call
 '('           Punctuation
 'a_file_name' Name
 ')'           Punctuation
@@ -71,11 +71,11 @@ _endblock
 ' '           Text.Whitespace
 '_locking'    Keyword
 ' '           Text.Whitespace
-'_self'       Name.Class
+'_self'       Name.Builtin.Pseudo
 '\n\t\t'      Text.Whitespace
 'stream'      Name
 '.'           Punctuation
-'write'       Name
+'write'       Name.Function.Call
 '('           Punctuation
 '"something"' Literal.String.Double
 ')'           Punctuation
@@ -84,7 +84,7 @@ _endblock
 '\n\t\t'      Text.Whitespace
 'stream'      Name
 '.'           Punctuation
-'close'       Name
+'close'       Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n\t'        Text.Whitespace

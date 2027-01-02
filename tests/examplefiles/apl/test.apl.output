@@ -43,7 +43,7 @@
 '1'           Literal.Number
 ')'           Punctuation
 '-'           Operator
-'⎕IO'         Name.Function
+'⎕IO'         Name.Builtin
 '\n  '        Text.Whitespace
 'D'           Name.Variable
 '←'           Keyword.Declaration
@@ -72,7 +72,7 @@
 ':'           Name.Builtin.Pseudo
 '→'           Keyword.Declaration
 '('           Punctuation
-'⎕IO'         Name.Function
+'⎕IO'         Name.Builtin
 '>'           Operator
 '1'           Literal.Number
 '↑'           Operator

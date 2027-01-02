@@ -1,0 +1,121 @@
+---input---
+{%- if a == b -%}
+  {{- a | upcase -}}
+{%- else -%}
+  {%- assign x = 1.5 -%}
+{%- endif -%}
+{%- comment -%} hidden {%- endcomment -%}
+{%- raw -%} {{ a }} {%- endraw -%}
+{%- for item in items -%}{{ item }}{%- endfor -%}
+
+---tokens---
+'{%-'         Punctuation
+' '           Text.Whitespace
+'if'          Keyword.Reserved
+' '           Text.Whitespace
+'a'           Name.Variable
+' '           Text.Whitespace
+'=='          Operator
+' '           Text.Whitespace
+'b'           Name.Variable
+' '           Text.Whitespace
+'-%}'         Punctuation
+'\n'          Text.Whitespace
+
+'  '          Text
+'{{-'         Punctuation
+' '           Text.Whitespace
+'a'           Name.Variable
+' '           Text.Whitespace
+'|'           Punctuation
+' '           Text.Whitespace
+'upcase'      Name.Function.Call
+' '           Text.Whitespace
+'-}}'         Punctuation
+'\n'          Text.Whitespace
+
+'{%-'         Punctuation
+' '           Text.Whitespace
+'else'        Keyword.Reserved
+' '           Text.Whitespace
+'-%}'         Punctuation
+'\n  '        Text
+'{%-'         Punctuation
+' '           Text.Whitespace
+'assign'      Name.Tag
+' '           Text.Whitespace
+'x'           Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1.5'         Literal.Number.Float
+' '           Text.Whitespace
+'-%}'         Punctuation
+'\n'          Text
+
+'{%-'         Punctuation
+' '           Text.Whitespace
+'endif'       Keyword.Reserved
+' '           Text.Whitespace
+'-%}'         Punctuation
+'\n'          Text
+
+'{%-'         Punctuation
+' '           Text.Whitespace
+'comment'     Name.Tag
+' '           Text.Whitespace
+'-%}'         Punctuation
+' hidden '    Comment
+'{%-'         Punctuation
+' '           Text.Whitespace
+'endcomment'  Name.Tag
+' '           Text.Whitespace
+'-%}'         Punctuation
+'\n'          Text
+
+'{%-'         Punctuation
+' '           Text.Whitespace
+'raw'         Name.Tag
+' '           Text.Whitespace
+'-%}'         Punctuation
+' '           Text
+'{'           Text
+'{'           Text
+' a }} '      Text
+'{%-'         Punctuation
+' '           Text.Whitespace
+'endraw'      Name.Tag
+' '           Text.Whitespace
+'-%}'         Punctuation
+'\n'          Text.Whitespace
+
+'{%-'         Punctuation
+' '           Text.Whitespace
+'for'         Name.Tag
+' '           Text.Whitespace
+'i'           Text
+'t'           Text
+'e'           Text
+'m'           Text
+' '           Text.Whitespace
+'i'           Text
+'n'           Text
+' '           Text.Whitespace
+'i'           Text
+'t'           Text
+'e'           Text
+'m'           Text
+'s'           Text
+' '           Text.Whitespace
+'-%}'         Punctuation
+'{{'          Punctuation
+' '           Text.Whitespace
+'item'        Name.Variable
+' '           Text.Whitespace
+'}}'          Punctuation
+'{%-'         Punctuation
+' '           Text.Whitespace
+'endfor'      Name.Tag
+' '           Text.Whitespace
+'-%}'         Punctuation
+'\n'          Text

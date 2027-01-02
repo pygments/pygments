@@ -1,0 +1,36 @@
+---input---
+fun show(x: Any) { x.toString(); x?.toString(); x.hashCode }
+
+---tokens---
+'fun'         Keyword.Declaration
+' '           Text.Whitespace
+'show'        Name.Function
+'('           Punctuation
+'x'           Name
+':'           Punctuation
+' '           Text.Whitespace
+'Any'         Keyword.Type
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'x'           Name
+'.'           Punctuation
+'toString'    Name.Function.Call
+'('           Punctuation
+')'           Punctuation
+';'           Punctuation
+' '           Text.Whitespace
+'x'           Name
+'?.'          Operator
+'toString'    Name.Function.Call
+'('           Punctuation
+')'           Punctuation
+';'           Punctuation
+' '           Text.Whitespace
+'x'           Name
+'.'           Punctuation
+'hashCode'    Name.Attribute
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace

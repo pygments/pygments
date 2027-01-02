@@ -1,0 +1,21 @@
+---input---
+{% include 'a', b:1,c:2 %}
+
+---tokens---
+'{%'          Punctuation
+' '           Text.Whitespace
+'include'     Name.Tag
+' '           Text.Whitespace
+"'a'"         Literal.String.Single
+','           Punctuation
+' '           Text.Whitespace
+'b'           Name.Attribute
+':'           Operator
+'1'           Literal.Number.Integer
+','           Punctuation
+'c'           Name.Attribute
+':'           Operator
+'2'           Literal.Number.Integer
+' '           Text.Whitespace
+'%}'          Punctuation
+'\n'          Text

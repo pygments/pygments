@@ -1,0 +1,12 @@
+---input---
+$line-height: 1.5
+
+---tokens---
+''            Text.Whitespace
+'$line-height' Name.Variable
+':'           Operator
+' '           Text.Whitespace
+'1.5'         Literal.Number.Float
+'\n'          Text.Whitespace
+
+''            Text.Whitespace

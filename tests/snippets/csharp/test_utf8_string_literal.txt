@@ -1,0 +1,52 @@
+---input---
+ReadOnlySpan<byte> a = "hello"u8;
+var b = @"C:\dir"U8;
+var c = """raw"""u8;
+var u8 = "x";
+
+---tokens---
+'ReadOnlySpan' Name
+'<'           Operator
+'byte'        Keyword.Type
+'>'           Operator
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"hello"'     Literal.String
+'u8'          Literal.String.Affix
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'var'         Keyword.Type
+' '           Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'@"C:\\dir"'  Literal.String
+'U8'          Literal.String.Affix
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'var'         Keyword.Type
+' '           Text.Whitespace
+'c'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"""raw"""'   Literal.String
+'u8'          Literal.String.Affix
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'var'         Keyword.Type
+' '           Text.Whitespace
+'u8'          Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'"x"'         Literal.String
+';'           Punctuation
+'\n'          Text.Whitespace

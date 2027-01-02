@@ -1,0 +1,34 @@
+---input---
+define two-lines
+echo foo
+echo $(bar)
+endef
+override define nested =
+x
+define inner
+endef
+endef
+all:
+
+---tokens---
+'define two-lines\n' Comment.Preproc
+
+'echo foo\n'  Text
+
+'echo $(bar)\n' Text
+
+'endef\n'     Comment.Preproc
+
+'override define nested =\n' Comment.Preproc
+
+'x\n'         Text
+
+'define inner\n' Comment.Preproc
+
+'endef\n'     Comment.Preproc
+
+'endef\n'     Comment.Preproc
+
+'all'         Name.Label
+':'           Operator
+'\n'          Text.Whitespace

@@ -29,7 +29,7 @@ class CsoundLexer(RegexLexer):
     tokens = {
         'whitespace': [
             (r'[ \t]+', Whitespace),
-            (r'/[*][\s\S]*?[*]/', Comment.Multiline),
+            (r'/[*][\s\S]*?(?:[*]/|\Z)', Comment.Multiline),
             (r'(?:;|//).*$', Comment.Single),
             (r'(\\)(\n)', bygroups(Text, Whitespace))
         ],
@@ -222,7 +222,7 @@ class CsoundOrchestraLexer(CsoundLexer):
         if name in OPCODES or name in DEPRECATED_OPCODES or name in REMOVED_OPCODES:
             yield match.start(), Name.Builtin, name
         elif name in lexer.user_defined_opcodes:
-            yield match.start(), Name.Function, name
+            yield match.start(), Name.Function.Call, name
         else:
             type_annotation_token = Name
             name_match = re.search(r'^(g?[afikSw])(\w+)', name)
@@ -427,7 +427,7 @@ class CsoundDocumentLexer(RegexLexer):
     # be XML files.
     tokens = {
         'root': [
-            (r'/[*][\s\S]*?[*]/', Comment.Multiline),
+            (r'/[*][\s\S]*?(?:[*]/|\Z)', Comment.Multiline),
             (r'(?:;|//).*$', Comment.Single),
             (r'[^/;<]+|/(?!/)', Text),
 

@@ -1,0 +1,45 @@
+---input---
+a = [.5, 1., 1.5, 1.5e3, 1E-3, 42];
+b = a.x + a.y;
+
+---tokens---
+'a'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'['           Punctuation
+'.5'          Literal.Number
+','           Punctuation
+' '           Text.Whitespace
+'1.'          Literal.Number
+','           Punctuation
+' '           Text.Whitespace
+'1.5'         Literal.Number
+','           Punctuation
+' '           Text.Whitespace
+'1.5e3'       Literal.Number
+','           Punctuation
+' '           Text.Whitespace
+'1E-3'        Literal.Number
+','           Punctuation
+' '           Text.Whitespace
+'42'          Literal.Number
+']'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'b'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'a'           Name
+'.'           Punctuation
+'x'           Name
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'a'           Name
+'.'           Punctuation
+'y'           Name
+';'           Punctuation
+'\n'          Text.Whitespace

@@ -1,38 +1,38 @@
-'version'     Name.Function
+'version'     Keyword
 ' '           Text
 'U12'         Text
 '.1'          Literal.Number.Float
 '.00'         Literal.Number.Float
 '\n'          Text
 
-'uid'         Name.Function
+'uid'         Keyword
 '     '       Text
-'version'     Name.Function
+'version'     Keyword
 '.'           Punctuation
 'u1-1494453463-0' Text
 '\n'          Text
 
-'impl'        Name.Function
+'impl'        Keyword
 '    '        Text
-'local'       Name.Function
+'local'       Keyword
 '\n'          Text
 
-'global'      Name.Function
+'global'      Keyword
 '  '          Text
 '1\n        ' Literal.Number.Integer
 '0'           Literal.Number.Integer
 ','           Punctuation
 '000005'      Literal.Number.Integer
 ','           Punctuation
-'version'     Name.Function
+'version'     Keyword
 ','           Punctuation
 '0\n\n\n'     Literal.Number.Integer
 
 'proc'        Keyword.Declaration
 ' '           Text
-'version'     Name.Function
+'version'     Keyword
 '\n        '  Text
-'local'       Name.Function
+'local'       Keyword
 '   '         Text
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -40,7 +40,7 @@
 ','           Punctuation
 'tab'         Text
 '\n        '  Text
-'local'       Name.Function
+'local'       Keyword
 '   '         Text
 '1'           Literal.Number.Integer
 ','           Punctuation
@@ -48,7 +48,7 @@
 ','           Punctuation
 'find'        Text
 '\n        '  Text
-'local'       Name.Function
+'local'       Keyword
 '   '         Text
 '2'           Literal.Number.Integer
 ','           Punctuation
@@ -56,7 +56,7 @@
 ','           Punctuation
 'many'        Text
 '\n        '  Text
-'con'         Name.Function
+'con'         Keyword
 '     '       Text
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -79,7 +79,7 @@
 '156'         Literal.Number.Integer
 ','           Punctuation
 '040\n        ' Literal.Number.Integer
-'con'         Name.Function
+'con'         Keyword
 '     '       Text
 '1'           Literal.Number.Integer
 ','           Punctuation
@@ -88,7 +88,7 @@
 '1'           Literal.Number.Integer
 ','           Punctuation
 '8\n        ' Literal.Number.Integer
-'con'         Name.Function
+'con'         Keyword
 '     '       Text
 '2'           Literal.Number.Integer
 ','           Punctuation
@@ -117,7 +117,7 @@
 '071'         Literal.Number.Integer
 ','           Punctuation
 '056\n        ' Literal.Number.Integer
-'con'         Name.Function
+'con'         Keyword
 '     '       Text
 '3'           Literal.Number.Integer
 ','           Punctuation
@@ -126,11 +126,11 @@
 '1'           Literal.Number.Integer
 ','           Punctuation
 '1\n        ' Literal.Number.Integer
-'declend'     Name.Function
+'declend'     Keyword
 '\n        '  Text
 'filen'       Comment
 '   '         Text
-'version'     Name.Function
+'version'     Keyword
 '.'           Punctuation
 'icn'         Text
 '\n        '  Text
@@ -160,7 +160,7 @@
 '\n        '  Text
 'keywd'       Keyword.Declaration
 '   '         Text
-'version'     Name.Function
+'version'     Keyword
 '\n        '  Text
 'line'        Comment
 '    '        Text
@@ -251,7 +251,7 @@
 'L4'          Text
 '\n'          Text
 
-'lab'         Name.Function
+'lab'         Keyword
 ' '           Text
 'L3'          Text
 '\n        '  Text
@@ -268,14 +268,14 @@
 'pfail'       Keyword.Declaration
 '\n'          Text
 
-'lab'         Name.Function
+'lab'         Keyword
 ' '           Text
 'L4'          Text
 '\n        '  Text
 'unmark'      Keyword.Declaration
 '\n'          Text
 
-'lab'         Name.Function
+'lab'         Keyword
 ' '           Text
 'L2'          Text
 '\n        '  Text
@@ -376,7 +376,7 @@
 'pret'        Keyword.Declaration
 '\n'          Text
 
-'lab'         Name.Function
+'lab'         Keyword
 ' '           Text
 'L5'          Text
 '\n        '  Text
@@ -413,7 +413,7 @@
 'unmark'      Keyword.Declaration
 '\n'          Text
 
-'lab'         Name.Function
+'lab'         Keyword
 ' '           Text
 'L1'          Text
 '\n        '  Text
@@ -431,5 +431,5 @@
 '\n        '  Text
 'pfail'       Keyword.Declaration
 '\n        '  Text
-'end'         Name.Function
+'end'         Keyword
 '\n'          Text

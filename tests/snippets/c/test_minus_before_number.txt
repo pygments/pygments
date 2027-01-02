@@ -1,0 +1,55 @@
+---input---
+-2 -0x2 -0b10 -02 -2.5 -.5 -2. -2e-3 -2e+3 -0x1p-2 -0x1p+2 -2'000u 1-2 1 -2 1 - 2
+
+---tokens---
+'-'           Operator
+'2'           Literal.Number.Integer
+' '           Text.Whitespace
+'-'           Operator
+'0x2'         Literal.Number.Hex
+' '           Text.Whitespace
+'-'           Operator
+'0b10'        Literal.Number.Bin
+' '           Text.Whitespace
+'-'           Operator
+'02'          Literal.Number.Oct
+' '           Text.Whitespace
+'-'           Operator
+'2.5'         Literal.Number.Float
+' '           Text.Whitespace
+'-'           Operator
+'.5'          Literal.Number.Float
+' '           Text.Whitespace
+'-'           Operator
+'2.'          Literal.Number.Float
+' '           Text.Whitespace
+'-'           Operator
+'2e-3'        Literal.Number.Float
+' '           Text.Whitespace
+'-'           Operator
+'2e+3'        Literal.Number.Float
+' '           Text.Whitespace
+'-'           Operator
+'0x1p-2'      Literal.Number.Float
+' '           Text.Whitespace
+'-'           Operator
+'0x1p+2'      Literal.Number.Float
+' '           Text.Whitespace
+'-'           Operator
+"2'000u"      Literal.Number.Integer
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'-'           Operator
+'2'           Literal.Number.Integer
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'-'           Operator
+'2'           Literal.Number.Integer
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+' '           Text.Whitespace
+'-'           Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+'\n'          Text.Whitespace

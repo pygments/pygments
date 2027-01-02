@@ -1,0 +1,791 @@
+'# A D2 sample covering most of the syntax.' Comment.Single
+'\n'          Text.Whitespace
+
+'"""'         Comment.Multiline
+'\nBlock comments can span\nseveral lines.\n' Comment.Multiline
+
+'"""'         Comment.Multiline
+'\n\n'        Text.Whitespace
+
+'vars'        Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'primary'     Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'#4a90d9'     Literal.String.Double
+'"'           Literal.String.Double
+'\n  '        Text.Whitespace
+'replicas'    Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'3'           Literal.Number.Integer
+'\n  '        Text.Whitespace
+'d2-config'   Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'theme-id'    Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'4'           Literal.Number.Integer
+'\n    '      Text.Whitespace
+'sketch'      Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'false'       Keyword.Constant
+'\n  '        Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'direction'   Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'right'       Literal.String
+'\n\n'        Text.Whitespace
+
+'# Shapes and labels' Comment.Single
+'\n'          Text.Whitespace
+
+'server'      Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'Web Server'  Literal.String
+'\n'          Text.Whitespace
+
+'db'          Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'Database'    Literal.String
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'shape'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'cylinder'    Literal.String
+'\n  '        Text.Whitespace
+'style'       Keyword
+'.'           Punctuation
+'fill'        Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'${'          Literal.String.Interpol
+'primary'     Name.Variable
+'}'           Literal.String.Interpol
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'cache'       Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+"'"           Literal.String.Single
+'Redis cache' Literal.String.Single
+"'"           Literal.String.Single
+' '           Text.Whitespace
+'{'           Punctuation
+'shape'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'hexagon'     Literal.String
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'queue'       Name.Tag
+'.'           Punctuation
+'shape'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'queue'       Literal.String
+'\n\n'        Text.Whitespace
+
+'# Connections' Comment.Single
+'\n'          Text.Whitespace
+
+'server'      Name.Tag
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'db'          Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'reads and writes' Literal.String
+'\n'          Text.Whitespace
+
+'db'          Name.Tag
+' '           Text.Whitespace
+'<-'          Operator
+' '           Text.Whitespace
+'backup'      Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'restores'    Literal.String
+'\n'          Text.Whitespace
+
+'server'      Name.Tag
+' '           Text.Whitespace
+'<->'         Operator
+' '           Text.Whitespace
+'cache'       Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'${'          Literal.String.Interpol
+'replicas'    Name.Variable
+'}'           Literal.String.Interpol
+' replicas'   Literal.String.Double
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'client'      Name.Tag
+' '           Text.Whitespace
+'--'          Operator
+' '           Text.Whitespace
+'server'      Name.Tag
+'\n'          Text.Whitespace
+
+'a'           Name.Tag
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'b'           Name.Tag
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'c'           Name.Tag
+'\n'          Text.Whitespace
+
+'('           Punctuation
+'server'      Name.Tag
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'db'          Name.Tag
+')'           Punctuation
+'['           Punctuation
+'0'           Literal.Number.Integer
+']'           Punctuation
+'.'           Punctuation
+'style'       Keyword
+'.'           Punctuation
+'stroke-dash' Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'3'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'('           Punctuation
+'a'           Name.Tag
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'b'           Name.Tag
+')'           Punctuation
+'['           Punctuation
+'*'           Operator
+']'           Punctuation
+'.'           Punctuation
+'style'       Keyword
+'.'           Punctuation
+'animated'    Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'true'        Keyword.Constant
+'\n\n'        Text.Whitespace
+
+'# Containers and nested keys' Comment.Single
+'\n'          Text.Whitespace
+
+'cloud'       Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'AWS'         Literal.String
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'vpc'         Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'subnet'      Name.Tag
+'.'           Punctuation
+'app'         Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'App'         Literal.String
+'\n    '      Text.Whitespace
+'subnet'      Name.Tag
+'.'           Punctuation
+'app'         Name.Tag
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'subnet'      Name.Tag
+'.'           Punctuation
+'rds'         Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'SQL'         Literal.String
+'\n  '        Text.Whitespace
+'}'           Punctuation
+'\n  '        Text.Whitespace
+'icon'        Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'https://icons.terrastruct.com/aws.svg' Literal.String
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'cloud'       Name.Tag
+'.'           Punctuation
+'vpc'         Name.Tag
+'.'           Punctuation
+'subnet'      Name.Tag
+'.'           Punctuation
+'rds'         Name.Tag
+'.'           Punctuation
+'style'       Keyword
+'.'           Punctuation
+'border-radius' Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'8'           Literal.Number.Integer
+'\n\n'        Text.Whitespace
+
+'# Tables'    Comment.Single
+'\n'          Text.Whitespace
+
+'users'       Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'shape'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'sql_table'   Literal.String
+'\n  '        Text.Whitespace
+'id'          Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'int'         Literal.String
+' '           Text.Whitespace
+'{'           Punctuation
+'constraint'  Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'primary_key' Literal.String
+'}'           Punctuation
+'\n  '        Text.Whitespace
+'email'       Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'varchar(255)' Literal.String
+' '           Text.Whitespace
+'{'           Punctuation
+'constraint'  Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'unique'      Literal.String
+'}'           Punctuation
+'\n  '        Text.Whitespace
+'org_id'      Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'int'         Literal.String
+' '           Text.Whitespace
+'{'           Punctuation
+'constraint'  Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'foreign_key' Literal.String
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'orgs'        Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'shape'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'sql_table'   Literal.String
+'\n  '        Text.Whitespace
+'id'          Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'int'         Literal.String
+' '           Text.Whitespace
+'{'           Punctuation
+'constraint'  Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'primary_key' Literal.String
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'users'       Name.Tag
+'.'           Punctuation
+'org_id'      Name.Tag
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'orgs'        Name.Tag
+'.'           Punctuation
+'id'          Name.Tag
+'\n\n'        Text.Whitespace
+
+'# Class diagrams' Comment.Single
+'\n'          Text.Whitespace
+
+'Parser'      Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'shape'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'class'       Literal.String
+'\n  '        Text.Whitespace
+'+reader'     Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'io.RuneReader' Literal.String
+'\n  '        Text.Whitespace
+'-lookahead'  Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'[]rune'      Literal.String.Double
+'"'           Literal.String.Double
+'\n  '        Text.Whitespace
+'peek'        Name.Tag
+'('           Punctuation
+')'           Punctuation
+':'           Punctuation
+' '           Text.Whitespace
+'(rune, bool)' Literal.String
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'# Classes'   Comment.Single
+'\n'          Text.Whitespace
+
+'classes'     Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'important'   Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'style'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n      '    Text.Whitespace
+'stroke'      Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'red'         Literal.String
+'\n      '    Text.Whitespace
+'stroke-width' Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'3'           Literal.Number.Integer
+'\n      '    Text.Whitespace
+'bold'        Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'true'        Keyword.Constant
+'\n      '    Text.Whitespace
+'opacity'     Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'0.85'        Literal.Number.Float
+'\n      '    Text.Whitespace
+'font-size'   Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'0x10'        Literal.Number.Hex
+'\n    '      Text.Whitespace
+'}'           Punctuation
+'\n  '        Text.Whitespace
+'}'           Punctuation
+'\n  '        Text.Whitespace
+'muted'       Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'style'       Keyword
+'.'           Punctuation
+'opacity'     Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'.5'          Literal.Number.Float
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'server'      Name.Tag
+'.'           Punctuation
+'class'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'important'   Literal.String
+'\n'          Text.Whitespace
+
+'cache'       Name.Tag
+'.'           Punctuation
+'class'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'important'   Literal.String
+';'           Punctuation
+' '           Text.Whitespace
+'muted'       Literal.String
+']'           Punctuation
+'\n\n'        Text.Whitespace
+
+'# Text and code blocks' Comment.Single
+'\n'          Text.Whitespace
+
+'explanation' Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'|md'         Literal.String.Delimiter
+'\n'          Text.Whitespace
+
+' '           Text
+' '           Text
+'#'           Text
+' '           Text
+'Title'       Text
+'\n'          Text.Whitespace
+
+' '           Text
+' '           Text
+'Some'        Text
+' '           Text
+'**bold**'    Generic.Strong
+' '           Text
+'text'        Text
+' '           Text
+'and'         Text
+' '           Text
+'a'           Text
+' '           Text
+'['           Text
+'link'        Name.Tag
+']'           Text
+'('           Text
+'https://d2lang.com' Name.Attribute
+')'           Text
+'.'           Text
+'\n'          Text.Whitespace
+
+'|'           Literal.String.Delimiter
+'\n'          Text.Whitespace
+
+'snippet'     Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'|||go'       Literal.String.Delimiter
+'\n'          Text.Whitespace
+
+'  '          Text.Whitespace
+'func'        Keyword.Declaration
+' '           Text.Whitespace
+'main'        Name.Other
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'fmt'         Name.Other
+'.'           Punctuation
+'Println'     Name.Other
+'('           Punctuation
+'"a | b"'     Literal.String
+')'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'|||'         Literal.String.Delimiter
+'\n'          Text.Whitespace
+
+'quote'       Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'|`md'        Literal.String.Delimiter
+' '           Text
+"It's"        Text
+' '           Text
+'a'           Text
+' '           Text
+'|'           Text
+' '           Text
+'inside'      Text
+'`|'          Literal.String.Delimiter
+'\n'          Text.Whitespace
+
+'plain'       Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'|text'       Literal.String.Delimiter
+'\n  nothing special here\n' Text
+
+'|'           Literal.String.Delimiter
+'\n\n'        Text.Whitespace
+
+'# Imports and spreads' Comment.Single
+'\n'          Text.Whitespace
+
+'team'        Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'@'           Operator
+'people.d2'   Name.Namespace
+'\n'          Text.Whitespace
+
+'models'      Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'...'         Operator
+'@'           Operator
+'models'      Name.Namespace
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'base'        Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'...'         Operator
+'${'          Literal.String.Interpol
+'base-style'  Name.Variable
+'}'           Literal.String.Interpol
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'# Globs and filters' Comment.Single
+'\n'          Text.Whitespace
+
+'*'           Operator
+'.'           Punctuation
+'style'       Keyword
+'.'           Punctuation
+'shadow'      Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'true'        Keyword.Constant
+'\n'          Text.Whitespace
+
+'**'          Operator
+'.'           Punctuation
+'style'       Keyword
+'.'           Punctuation
+'font-color'  Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'#333'        Literal.String.Double
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'*'           Operator
+':'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'&'           Operator
+'shape'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'circle'      Literal.String
+'\n  '        Text.Whitespace
+'!&'          Operator
+'label'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'skip'        Literal.String
+'\n  '        Text.Whitespace
+'style'       Keyword
+'.'           Punctuation
+'multiple'    Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'true'        Keyword.Constant
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'x'           Name.Tag
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'y'           Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'source-arrowhead' Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n  '        Text.Whitespace
+'target-arrowhead' Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'shape'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'diamond'     Literal.String
+'\n    '      Text.Whitespace
+'style'       Keyword
+'.'           Punctuation
+'filled'      Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'false'       Keyword.Constant
+'\n  '        Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'gone'        Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'null'        Keyword.Constant
+';'           Punctuation
+' '           Text.Whitespace
+'tooltip'     Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'escaped '    Literal.String.Double
+'\\"'         Literal.String.Escape
+'quote'       Literal.String.Double
+'\\"'         Literal.String.Escape
+'"'           Literal.String.Double
+';'           Punctuation
+' '           Text.Whitespace
+'width'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'1e3'         Literal.Number.Float
+'\n\n'        Text.Whitespace
+
+'layers'      Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'detail'      Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'server'      Name.Tag
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'db'          Name.Tag
+'\n  '        Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'scenarios'   Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'outage'      Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'db'          Name.Tag
+'.'           Punctuation
+'style'       Keyword
+'.'           Punctuation
+'fill'        Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'red'         Literal.String
+'\n  '        Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'steps'       Keyword
+':'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'1'           Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'a'           Name.Tag
+'}'           Punctuation
+'\n  '        Text.Whitespace
+'2'           Name.Tag
+':'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'a'           Name.Tag
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'b'           Name.Tag
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

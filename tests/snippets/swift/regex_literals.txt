@@ -1,0 +1,110 @@
+---input---
+let path = #/usr/lib/([^/]+)/vmlinuz/#
+let quoted = #/(?<word>\w+) "\d+"/#
+let nested = ##/a/#b/##
+let empty = #//#
+let multi = #/
+  (?<kind> \w+) \s+ # a "comment"
+  /vmlinuz
+/#
+let ratio = a / b / c
+let unterminated = #/abc
+
+---tokens---
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'path'        Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'#/'          Literal.String.Regex
+'usr'         Literal.String.Regex
+'/'           Literal.String.Regex
+'lib'         Literal.String.Regex
+'/'           Literal.String.Regex
+'([^'         Literal.String.Regex
+'/'           Literal.String.Regex
+']+)'         Literal.String.Regex
+'/'           Literal.String.Regex
+'vmlinuz'     Literal.String.Regex
+'/#'          Literal.String.Regex
+'\n'          Text
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'quoted'      Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'#/'          Literal.String.Regex
+'(?<word>\\w+) "\\d+"' Literal.String.Regex
+'/#'          Literal.String.Regex
+'\n'          Text
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'nested'      Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'##/'         Literal.String.Regex
+'a'           Literal.String.Regex
+'/'           Literal.String.Regex
+'#b'          Literal.String.Regex
+'/##'         Literal.String.Regex
+'\n'          Text
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'empty'       Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'#/'          Literal.String.Regex
+'/#'          Literal.String.Regex
+'\n'          Text
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'multi'       Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'#/'          Literal.String.Regex
+'\n'          Literal.String.Regex
+
+'  (?<kind> \\w+) \\s+ # a "comment"' Literal.String.Regex
+'\n'          Literal.String.Regex
+
+'  /vmlinuz'  Literal.String.Regex
+'\n'          Literal.String.Regex
+
+'/#'          Literal.String.Regex
+'\n'          Text
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'ratio'       Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'/'           Operator
+' '           Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'/'           Operator
+' '           Text.Whitespace
+'c'           Name
+'\n'          Text
+
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'unterminated' Name.Variable
+' '           Text.Whitespace
+'='           Punctuation
+' '           Text.Whitespace
+'#/'          Literal.String.Regex
+'abc'         Literal.String.Regex
+'\n'          Text

@@ -1,0 +1,17 @@
+---input---
+void f() {}
+/* never closed
+int x;
+
+---tokens---
+'void'        Keyword.Type
+' '           Text.Whitespace
+'f'           Name
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'/* never closed\nint x;\n' Comment.Multiline

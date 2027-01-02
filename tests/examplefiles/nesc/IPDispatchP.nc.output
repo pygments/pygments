@@ -7,37 +7,37 @@
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<lib6lowpan/blip-tinyos-includes.h>' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<lib6lowpan/6lowpan.h>' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<lib6lowpan/lib6lowpan.h>' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<lib6lowpan/ip.h>' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<lib6lowpan/in_cksum.h>' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<lib6lowpan/ip_malloc.h>' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -45,25 +45,25 @@
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"blip_printf.h"' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"IPDispatch.h"' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"BlipStatistics.h"' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '"table.h"'   Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -348,7 +348,7 @@
 
 '#'           Comment.Preproc
 'define HAVE_LOWPAN_EXTERN_MATCH_CONTEXT' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 'int'         Keyword.Type
 ' '           Text.Whitespace
@@ -448,25 +448,25 @@
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<lib6lowpan/ieee154_header.c>' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<lib6lowpan/lib6lowpan.c>' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<lib6lowpan/lib6lowpan_4944.c>' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '#'           Comment.Preproc
 'include'     Comment.Preproc
 ' '           Text.Whitespace
 '<lib6lowpan/lib6lowpan_frag.c>' Comment.PreprocFile
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -836,7 +836,7 @@
 
 '#'           Comment.Preproc
 'define SENDINFO_INCR(X) ((X)->_refcount)++' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 'void'        Keyword.Type
 ' '           Text.Whitespace
@@ -1035,7 +1035,7 @@
 
 '#'           Comment.Preproc
 'ifdef LPL_SLEEP_INTERVAL' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '    '        Text.Whitespace
 'call'        Keyword
@@ -1051,7 +1051,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -1764,7 +1764,7 @@
 
 '#'           Comment.Preproc
 'ifdef PRINTFUART_ENABLED' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '    '        Text.Whitespace
 'bndrt_t'     Name
@@ -1893,7 +1893,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '  '          Text.Whitespace
 '}'           Punctuation
@@ -3281,7 +3281,7 @@
 
 '#'           Comment.Preproc
 'ifdef LPL_SLEEP_INTERVAL' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '    '        Text.Whitespace
 'call'        Keyword
@@ -3311,7 +3311,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '\n'          Text.Whitespace
 
@@ -4876,7 +4876,7 @@
 
 '#'           Comment.Preproc
 'ifdef BLIP_STATS_IP_MEM' Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '    '        Text.Whitespace
 'stats'       Name
@@ -5006,7 +5006,7 @@
 
 '#'           Comment.Preproc
 'endif'       Comment.Preproc
-'\n'          Comment.Preproc
+'\n'          Text.Whitespace
 
 '    '        Text.Whitespace
 'memcpy'      Name

@@ -33,7 +33,7 @@ class TlsLexer(RegexLexer):
         'root': [
             (r'\s+', Whitespace),
             # comments
-            (r'/[*].*?[*]/', Comment.Multiline),
+            (r'/[*].*?(?:[*]/|\Z)', Comment.Multiline),
             # Keywords
             (words(('struct', 'enum', 'select', 'case'), suffix=r'\b'),
              Keyword),
@@ -43,7 +43,7 @@ class TlsLexer(RegexLexer):
             (r'0x[0-9a-fA-F]+', Number.Hex),
             (r'[0-9]+', Number.Integer),
             # string literal
-            (r'"(\\.|[^"\\])*"', String),
+            (r'(?<!\\)"(\\.|[^"\\])*"', String),
             # tokens
             (r'[.]{2}', Operator),
             (r'[+\-*/&^]', Operator),

@@ -1,0 +1,16 @@
+Used to backtrack exponentially on unterminated strings.
+
+---input---
+"_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1
+'_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1
+
+---tokens---
+'"'           Error
+'_'           Keyword
+'1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1' Name
+'\n'          Text.Whitespace
+
+"'"           Error
+'_'           Keyword
+'1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1' Name
+'\n'          Text.Whitespace

@@ -2174,12 +2174,12 @@ Two Wikipedia logos
 ' '           Text
 '{{'          Punctuation
 ' '           Text.Whitespace
-'#if'         Name.Function
+'#if'         Name.Function.Call
 ':'           Punctuation
 '1'           Text
 '|'           Punctuation
 '{{'          Punctuation
-'!'           Name.Function
+'!'           Name.Builtin
 '}}'          Punctuation
 '-'           Text
 '\n'          Text
@@ -2192,7 +2192,7 @@ Two Wikipedia logos
 'row'         Text
 ' '           Text
 '{{'          Punctuation
-'!'           Name.Function
+'!'           Name.Builtin
 '}}'          Punctuation
 ' '           Text
 'row'         Text
@@ -2211,7 +2211,7 @@ Two Wikipedia logos
 
 '  '          Text
 '{{'          Punctuation
-'!'           Name.Function
+'!'           Name.Builtin
 '}}'          Punctuation
 'row'         Text
 ' '           Text
@@ -2231,12 +2231,12 @@ Two Wikipedia logos
 ' '           Text
 '{{'          Punctuation
 ' '           Text.Whitespace
-'#if'         Name.Function
+'#if'         Name.Function.Call
 ':'           Punctuation
 ' '           Text
 '|'           Punctuation
 '{{'          Punctuation
-'!'           Name.Function
+'!'           Name.Builtin
 '}}'          Punctuation
 '-'           Text
 '\n'          Text
@@ -2249,7 +2249,7 @@ Two Wikipedia logos
 'row'         Text
 ' '           Text
 '{{'          Punctuation
-'!'           Name.Function
+'!'           Name.Builtin
 '}}'          Punctuation
 ' '           Text
 'row'         Text
@@ -2264,7 +2264,7 @@ Two Wikipedia logos
 
 '  '          Text
 '{{'          Punctuation
-'!'           Name.Function
+'!'           Name.Builtin
 '}}'          Punctuation
 'row'         Text
 ' '           Text

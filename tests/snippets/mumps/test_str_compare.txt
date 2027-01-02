@@ -11,7 +11,7 @@ lowersub(a,b) q $s(a="":b,b']"":a,a]]b:b,1:a)
 ' '           Text.Whitespace
 'q'           Keyword
 ' '           Text.Whitespace
-'$s'          Name.Function
+'$s'          Name.Function.Call
 '('           Punctuation
 'a'           Name.Variable
 '='           Operator

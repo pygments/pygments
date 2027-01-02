@@ -3,7 +3,7 @@
 
 ---tokens---
 '{'           Comment.Preproc
-'if'          Name.Function
+'if'          Keyword
 ' '           Text
 '$x'          Name.Variable
 ' '           Text
@@ -23,6 +23,6 @@
 '0xFF'        Literal.Number
 '}'           Comment.Preproc
 '{'           Comment.Preproc
-'/if'         Name.Function
+'/if'         Name.Tag
 '}'           Comment.Preproc
 '\n'          Other

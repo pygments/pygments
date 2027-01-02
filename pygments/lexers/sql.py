@@ -43,7 +43,8 @@
 import collections
 import re
 
-from pygments.lexer import Lexer, RegexLexer, do_insertions, bygroups, words
+from pygments.lexer import Lexer, RegexLexer, do_insertions, bygroups, words, \
+    all_lines_re
 from pygments.lexers import _googlesql_builtins
 from pygments.lexers import _mysql_builtins
 from pygments.lexers import _postgres_builtins
@@ -58,7 +59,6 @@ __all__ = ['GoogleSqlLexer', 'PostgresLexer', 'PlPgsqlLexer',
            'PostgresConsoleLexer', 'PostgresExplainLexer', 'SqlLexer',
            'TransactSqlLexer', 'MySqlLexer', 'SqliteConsoleLexer', 'RqlLexer']
 
-line_re  = re.compile('[^\n]*\n')
 sqlite_prompt_re = re.compile(r'^(?:sqlite|   ...)>(?= )')
 
 language_re = re.compile(r"\s+LANGUAGE\s+'?(\w+)'?", re.IGNORECASE)
@@ -73,7 +73,7 @@ tsql_declare_re = re.compile(r'\bdeclare\s+@', re.IGNORECASE)
 tsql_variable_re = re.compile(r'@[a-zA-Z_]\w*\b')
 
 # Identifiers for analyse_text()
-googlesql_identifiers = (
+googlesql_identifiers = frozenset(
     _googlesql_builtins.functionnames
     + _googlesql_builtins.keywords
     + _googlesql_builtins.types)
@@ -106,7 +106,8 @@ def language_callback(lexer, match):
     yield (match.start(3), String, match.group(3))
     # 4 = string contents
     if lx:
-        yield from lx.get_tokens_unprocessed(match.group(4))
+        for index, token, value in lx.get_tokens_unprocessed(match.group(4)):
+            yield match.start(4) + index, token, value
     else:
         yield (match.start(4), String, match.group(4))
     # 5 = $, 6 = delimiter, 7 = $
@@ -177,12 +178,20 @@ class PostgresLexer(PostgresBase, RegexLexer):
             (r'[+*/<>=~!@#%^&|`?-]+', Operator),
             (r'::', Operator),  # cast
             (r'\$\d+', Name.Variable),
-            (r'([0-9]*\.[0-9]*|[0-9]+)(e[+-]?[0-9]+)?', Number.Float),
-            (r'[0-9]+', Number.Integer),
-            (r"((?:E|U&)?)(')", bygroups(String.Affix, String.Single), 'string'),
+            (r'0x(?:_?[0-9a-f])+', Number.Hex),
+            (r'0o(?:_?[0-7])+', Number.Oct),
+            (r'0b(?:_?[01])+', Number.Bin),
+            # the dots of a.b and 1..10 are not part of a number
+            (r'(?:[0-9](?:_?[0-9])*\.(?!\.)(?:[0-9](?:_?[0-9])*)?'
+             r'|(?<!\.)\.[0-9](?:_?[0-9])*)(?:e[+-]?[0-9](?:_?[0-9])*)?'
+             r'|[0-9](?:_?[0-9])*e[+-]?[0-9](?:_?[0-9])*', Number.Float),
+            (r'[0-9](?:_?[0-9])*', Number.Integer),
+            (r"(E)(')", bygroups(String.Affix, String.Single), 'escape-string'),
+            (r"((?:U&)?)(')", bygroups(String.Affix, String.Single), 'string'),
             # quoted identifier
-            (r'((?:U&)?)(")', bygroups(String.Affix, String.Name), 'quoted-ident'),
-            (r'(?s)(\$)([^$]*)(\$)(.*?)(\$)(\2)(\$)', language_callback),
+            (r'((?:U&)?)(")', bygroups(String.Affix, Name.Quoted), 'quoted-ident'),
+            # Dollar-quote tags are case-sensitive, unlike SQL keywords.
+            (r'(?s)(\$)([^$]*)(\$)(.*?)(\$)((?-i:\2))(\$)', language_callback),
             (r'[a-z_]\w*', Name),
 
             # psql variable in SQL
@@ -201,10 +210,22 @@ class PostgresLexer(PostgresBase, RegexLexer):
             (r"''", String.Single),
             (r"'", String.Single, '#pop'),
         ],
+        'escape-string': [
+            (r"[^'\\]+", String.Single),
+            (r"''", String.Single),
+            # a string continued on the next line keeps its escapes
+            (r"(')([^\S\n]*\n\s*)(')",
+             bygroups(String.Single, Whitespace, String.Single)),
+            (r"'", String.Single, '#pop'),
+            # the case of the "x" and the "u" matters
+            (r'\\(?:(?-i:x)[0-9a-f]{1,2}|(?-i:u)[0-9a-f]{4}|(?-i:U)[0-9a-f]{8}|'
+             r'[0-7]{1,3}|.)', String.Escape),
+            (r'\\', String.Single),
+        ],
         'quoted-ident': [
-            (r'[^"]+', String.Name),
-            (r'""', String.Name),
-            (r'"', String.Name, '#pop'),
+            (r'[^"]+', Name.Quoted),
+            (r'""', Name.Quoted),
+            (r'"', Name.Quoted, '#pop'),
         ],
     }
 
@@ -318,7 +339,7 @@ class PostgresConsoleLexer(Lexer):
     def get_tokens_unprocessed(self, data):
         sql = PsqlRegexLexer(**self.options)
 
-        lines = lookahead(line_re.findall(data))
+        lines = lookahead(all_lines_re.findall(data))
 
         # prompt-output cycle
         while 1:
@@ -403,10 +424,11 @@ class PostgresExplainLexer(RegexLexer):
                     'Batches', 'originally', 'row', 'rows', 'Hits', 'Misses',
                     'Evictions', 'Overflows', 'Planned Partitions', 'Estimates',
                     'capacity', 'distinct keys', 'lookups', 'hit percent',
-                    'Index Searches', 'Storage', 'Disk Maximum Storage'), suffix=r'\b'),
+                    'Index Searches', 'Storage', 'Disk Maximum Storage',
+                    'Memory  Maximum Storage'), suffix=r'\b'),
              Comment.Single),
 
-            (r'(hit|read|dirtied|written|write|time|calls|records|bytes|allocated|used|output|format)(=)', bygroups(Comment.Single, Operator)),
+            (r'(hit|read|dirtied|written|write|time|calls|records|bytes|allocated|used|output|format|fpi)(=)', bygroups(Comment.Single, Operator)),
             (r'shared|temp|local', Keyword.Pseudo),
 
             # We move to sort state in order to emphasize specific keywords (especially disk access)
@@ -576,9 +598,10 @@ class SqlLexer(RegexLexer):
     name = 'SQL'
     aliases = ['sql']
     filenames = ['*.sql']
-    mimetypes = ['text/x-sql']
+    mimetypes = ['text/x-sql', 'application/sql']
     url = 'https://en.wikipedia.org/wiki/SQL'
     version_added = ''
+    priority = 0.1
 
     flags = re.IGNORECASE
     tokens = {
@@ -589,12 +612,17 @@ class SqlLexer(RegexLexer):
             (words(_sql_builtins.KEYWORDS, suffix=r'\b'), Keyword),
             (words(_sql_builtins.DATATYPES, suffix=r'\b'), Name.Builtin),
             (r'[+*/<>=~!@#%^&|`?-]', Operator),
+            # a dot after a name or another dot is not part of a number
+            (r'([0-9]+\.(?!\.)[0-9]*|(?<![\w"`\].])\.[0-9]+)(e[+-]?[0-9]+)?',
+             Number.Float),
+            (r'[0-9]+e[+-]?[0-9]+', Number.Float),
             (r'[0-9]+', Number.Integer),
             # TODO: Backslash escapes?
             (r"'(''|[^'])*'", String.Single),
             (r'"(""|[^"])*"', String.Symbol),  # not a real string literal in ANSI SQL
             (r'[a-z_][\w$]*', Name),  # allow $s in strings for Oracle
-            (r'[;:()\[\],.]', Punctuation)
+            # braces delimit object/struct literals and ODBC escapes
+            (r'[;:()\[\]{},.]', Punctuation)
         ],
         'multiline-comments': [
             (r'/\*', Comment.Multiline, 'multiline-comments'),
@@ -632,8 +660,12 @@ class TransactSqlLexer(RegexLexer):
             (r'/\*', Comment.Multiline, 'multiline-comments'),
             (words(_tsql_builtins.OPERATORS), Operator),
             (words(_tsql_builtins.OPERATOR_WORDS, suffix=r'\b'), Operator.Word),
-            (words(_tsql_builtins.TYPES, suffix=r'\b'), Name.Class),
-            (words(_tsql_builtins.FUNCTIONS, suffix=r'\b'), Name.Function),
+            (words(_tsql_builtins.TYPES, suffix=r'\b'), Keyword.Type),
+            # LEFT and RIGHT also name functions; recognize their JOIN role first.
+            (r'(left|right)\b'
+             r'(?=\s+(?:outer\s+)?(?:(?:loop|hash|merge|remote)\s+)?join\b)',
+             Keyword),
+            (words(_tsql_builtins.FUNCTIONS, suffix=r'\b'), Name.Builtin),
             (r'(goto)(\s+)(\w+\b)', bygroups(Keyword, Whitespace, Name.Label)),
             (words(_tsql_builtins.KEYWORDS, suffix=r'\b'), Keyword),
             # an identifier has at most 128 characters
@@ -646,6 +678,7 @@ class TransactSqlLexer(RegexLexer):
             # Float variant 3, for example: 123e45
             (r'[0-9]+e[+-]?[0-9]+', Number.Float),
             (r'[0-9]+', Number.Integer),
+            (r"(?-i:N)(?=')", String.Affix),
             (r"'(''|[^'])*'", String.Single),
             (r'"(""|[^"])*"', String.Symbol),
             (r'[;(),.]', Punctuation),
@@ -779,7 +812,7 @@ class MySqlLexer(RegexLexer):
             (words(_mysql_builtins.MYSQL_KEYWORDS, prefix=r'\b', suffix=r'\b'),
              Keyword),
             (words(_mysql_builtins.MYSQL_FUNCTIONS, prefix=r'\b', suffix=r'\b(\s*)(\()'),
-             bygroups(Name.Function, Whitespace, Punctuation)),
+             bygroups(Name.Builtin, Whitespace, Punctuation)),
 
             # Schema object names
             #
@@ -960,7 +993,7 @@ class GoogleSqlLexer(RegexLexer):
             (words(_googlesql_builtins.types, prefix=r'\b', suffix=r'\b'), Keyword.Type),
             (words(_googlesql_builtins.keywords, prefix=r'\b', suffix=r'\b'), Keyword),
             (words(_googlesql_builtins.functionnames, prefix=r'\b', suffix=r'\b(\s*)(\()'),
-             bygroups(Name.Function, Whitespace, Punctuation)),
+             bygroups(Name.Builtin, Whitespace, Punctuation)),
             (words(_googlesql_builtins.operators, prefix=r'\b', suffix=r'\b'), Operator),
 
             # Schema object names
@@ -1060,30 +1093,35 @@ class SqliteConsoleLexer(Lexer):
     def get_tokens_unprocessed(self, data):
         sql = SqlLexer(**self.options)
 
+        def command_tokens():
+            tokens = sql.get_tokens_unprocessed(curcode)
+            for index, token, value in do_insertions(insertions, tokens):
+                yield start + index, token, value
+
         curcode = ''
         insertions = []
-        for match in line_re.finditer(data):
+        for match in all_lines_re.finditer(data):
             line = match.group()
             prompt_match = sqlite_prompt_re.match(line)
             if prompt_match is not None:
+                if not insertions:
+                    start = match.start()
                 insertions.append((len(curcode),
                                    [(0, Generic.Prompt, line[:7])]))
                 insertions.append((len(curcode),
                                    [(7, Whitespace, ' ')]))
                 curcode += line[8:]
             else:
-                if curcode:
-                    yield from do_insertions(insertions,
-                                             sql.get_tokens_unprocessed(curcode))
+                if insertions:
+                    yield from command_tokens()
                     curcode = ''
                     insertions = []
                 if line.startswith('SQL error: '):
                     yield (match.start(), Generic.Traceback, line)
                 else:
                     yield (match.start(), Generic.Output, line)
-        if curcode:
-            yield from do_insertions(insertions,
-                                     sql.get_tokens_unprocessed(curcode))
+        if insertions:
+            yield from command_tokens()
 
 
 class RqlLexer(RegexLexer):

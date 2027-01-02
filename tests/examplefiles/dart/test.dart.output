@@ -90,7 +90,7 @@
 ' '           Text.Whitespace
 'prefix'      Name
 '.'           Punctuation
-'compareTo'   Name
+'compareTo'   Name.Function.Call
 '('           Punctuation
 'other'       Name
 '.'           Punctuation
@@ -159,7 +159,7 @@
 ' '           Text.Whitespace
 'greeter2'    Name
 '.'           Punctuation
-'compareTo'   Name
+'compareTo'   Name.Function.Call
 '('           Punctuation
 'greeter'     Name
 ')'           Punctuation
@@ -184,7 +184,7 @@
 '    '        Text.Whitespace
 'greeter2'    Name
 '.'           Punctuation
-'greet'       Name
+'greet'       Name.Function.Call
 '('           Punctuation
 "'"           Literal.String.Single
 'you are the same.' Literal.String.Single
@@ -204,7 +204,7 @@
 '    '        Text.Whitespace
 'greeter2'    Name
 '.'           Punctuation
-'greet'       Name
+'greet'       Name.Function.Call
 '('           Punctuation
 "'"           Literal.String.Single
 'you are different.' Literal.String.Single

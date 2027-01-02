@@ -25,10 +25,10 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '\n  '        Text.Whitespace
-'smallCheck'  Name.Function
+'smallCheck'  Name
 ','           Punctuation
 ' '           Text.Whitespace
-'depthCheck'  Name.Function
+'depthCheck'  Name
 ','           Punctuation
 '\n  '        Text.Whitespace
 'Property'    Keyword.Type
@@ -37,22 +37,22 @@
 'Testable'    Keyword.Type
 ','           Punctuation
 '\n  '        Text.Whitespace
-'forAll'      Name.Function
+'forAll'      Name
 ','           Punctuation
 ' '           Text.Whitespace
-'forAllElem'  Name.Function
+'forAllElem'  Name
 ','           Punctuation
 '\n  '        Text.Whitespace
-'exists'      Name.Function
+'exists'      Name
 ','           Punctuation
 ' '           Text.Whitespace
-'existsDeeperBy' Name.Function
+'existsDeeperBy' Name
 ','           Punctuation
 ' '           Text.Whitespace
-'thereExists' Name.Function
+'thereExists' Name
 ','           Punctuation
 ' '           Text.Whitespace
-'thereExistsElem' Name.Function
+'thereExistsElem' Name
 ','           Punctuation
 '\n  '        Text.Whitespace
 '('           Punctuation
@@ -79,43 +79,43 @@
 ')'           Punctuation
 ','           Punctuation
 ' '           Text.Whitespace
-'two'         Name.Function
+'two'         Name
 ','           Punctuation
 ' '           Text.Whitespace
-'three'       Name.Function
+'three'       Name
 ','           Punctuation
 ' '           Text.Whitespace
-'four'        Name.Function
+'four'        Name
 ','           Punctuation
 '\n  '        Text.Whitespace
-'cons0'       Name.Function
+'cons0'       Name
 ','           Punctuation
 ' '           Text.Whitespace
-'cons1'       Name.Function
+'cons1'       Name
 ','           Punctuation
 ' '           Text.Whitespace
-'cons2'       Name.Function
+'cons2'       Name
 ','           Punctuation
 ' '           Text.Whitespace
-'cons3'       Name.Function
+'cons3'       Name
 ','           Punctuation
 ' '           Text.Whitespace
-'cons4'       Name.Function
+'cons4'       Name
 ','           Punctuation
 '\n  '        Text.Whitespace
-'alts0'       Name.Function
+'alts0'       Name
 ','           Punctuation
 ' '           Text.Whitespace
-'alts1'       Name.Function
+'alts1'       Name
 ','           Punctuation
 ' '           Text.Whitespace
-'alts2'       Name.Function
+'alts2'       Name
 ','           Punctuation
 ' '           Text.Whitespace
-'alts3'       Name.Function
+'alts3'       Name
 ','           Punctuation
 ' '           Text.Whitespace
-'alts4'       Name.Function
+'alts4'       Name
 ','           Punctuation
 '\n  '        Text.Whitespace
 'N'           Keyword.Type
@@ -130,13 +130,13 @@
 'Natural'     Keyword.Type
 ','           Punctuation
 '\n  '        Text.Whitespace
-'depth'       Name.Function
+'depth'       Name
 ','           Punctuation
 ' '           Text.Whitespace
-'inc'         Name.Function
+'inc'         Name
 ','           Punctuation
 ' '           Text.Whitespace
-'dec'         Name.Function
+'dec'         Name
 '\n  '        Text.Whitespace
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -148,7 +148,7 @@
 'Data.List'   Name.Namespace
 ' '           Text.Whitespace
 '('           Punctuation
-'intersperse' Name.Function
+'intersperse' Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -157,7 +157,7 @@
 'Control.Monad' Name.Namespace
 ' '           Text.Whitespace
 '('           Punctuation
-'when'        Name.Function
+'when'        Name
 ')'           Punctuation
 '\n'          Text.Whitespace
 
@@ -166,10 +166,10 @@
 'System.IO'   Name.Namespace
 ' '           Text.Whitespace
 '('           Punctuation
-'stdout'      Name.Function
+'stdout'      Name
 ','           Punctuation
 ' '           Text.Whitespace
-'hFlush'      Name.Function
+'hFlush'      Name
 ')'           Punctuation
 '\n\n'        Text.Whitespace
 
@@ -240,7 +240,7 @@
 ' '           Text.Whitespace
 '='           Operator.Word
 ' '           Text.Whitespace
-'\\'          Name.Function
+'\\'          Operator
 'd'           Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -301,7 +301,7 @@
 ' '           Text.Whitespace
 '='           Operator.Word
 ' '           Text.Whitespace
-'\\'          Name.Function
+'\\'          Operator
 'd'           Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -416,7 +416,7 @@
 ' '           Text.Whitespace
 '['           Punctuation
 ' '           Text.Whitespace
-'\\'          Name.Function
+'\\'          Operator
 '()'          Name.Builtin
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -467,7 +467,7 @@
 ' '           Text.Whitespace
 '['           Punctuation
 ' '           Text.Whitespace
-'\\'          Name.Function
+'\\'          Operator
 'i'           Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -741,7 +741,7 @@
 ' '           Text.Whitespace
 '['           Punctuation
 ' '           Text.Whitespace
-'\\'          Name.Function
+'\\'          Operator
 '('           Punctuation
 'N'           Keyword.Type
 ' '           Text.Whitespace
@@ -1058,7 +1058,7 @@
 ' '           Text.Whitespace
 '['           Punctuation
 ' '           Text.Whitespace
-'\\'          Name.Function
+'\\'          Operator
 'c'           Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -1178,7 +1178,7 @@
 '   '         Text.Whitespace
 '='           Operator.Word
 ' '           Text.Whitespace
-'\\'          Name.Function
+'\\'          Operator
 'd'           Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -1267,7 +1267,7 @@
 '   '         Text.Whitespace
 '='           Operator.Word
 ' '           Text.Whitespace
-'\\'          Name.Function
+'\\'          Operator
 'd'           Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -1490,7 +1490,7 @@
 ' '           Text.Whitespace
 '='           Operator.Word
 ' '           Text.Whitespace
-'\\'          Name.Function
+'\\'          Operator
 'd'           Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -1563,7 +1563,7 @@
 ' '           Text.Whitespace
 '='           Operator.Word
 ' '           Text.Whitespace
-'\\'          Name.Function
+'\\'          Operator
 'd'           Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -2036,7 +2036,7 @@
 'else'        Keyword.Reserved
 ' '           Text.Whitespace
 '['           Punctuation
-'\\'          Name.Function
+'\\'          Operator
 '_'           Keyword.Reserved
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -2115,7 +2115,7 @@
 'else'        Keyword.Reserved
 ' '           Text.Whitespace
 '['           Punctuation
-'\\'          Name.Function
+'\\'          Operator
 '_'           Keyword.Reserved
 ' '           Text.Whitespace
 '_'           Keyword.Reserved
@@ -2203,7 +2203,7 @@
 'else'        Keyword.Reserved
 ' '           Text.Whitespace
 '['           Punctuation
-'\\'          Name.Function
+'\\'          Operator
 '_'           Keyword.Reserved
 ' '           Text.Whitespace
 '_'           Keyword.Reserved
@@ -2300,7 +2300,7 @@
 'else'        Keyword.Reserved
 ' '           Text.Whitespace
 '['           Punctuation
-'\\'          Name.Function
+'\\'          Operator
 '_'           Keyword.Reserved
 ' '           Text.Whitespace
 '_'           Keyword.Reserved
@@ -2355,7 +2355,7 @@
 ' '           Text.Whitespace
 '['           Punctuation
 ' '           Text.Whitespace
-'\\'          Name.Function
+'\\'          Operator
 'x'           Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -2429,7 +2429,7 @@
 ' '           Text.Whitespace
 '['           Punctuation
 ' '           Text.Whitespace
-'\\'          Name.Function
+'\\'          Operator
 'm'           Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -2528,7 +2528,7 @@
 ' '           Text.Whitespace
 '['           Punctuation
 ' '           Text.Whitespace
-'\\'          Name.Function
+'\\'          Operator
 'e'           Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -2622,7 +2622,7 @@
 ' '           Text.Whitespace
 '['           Punctuation
 ' '           Text.Whitespace
-'\\'          Name.Function
+'\\'          Operator
 'xs'          Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -2718,7 +2718,7 @@
 ' '           Text.Whitespace
 '['           Punctuation
 ' '           Text.Whitespace
-'\\'          Name.Function
+'\\'          Operator
 'f'           Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -3551,7 +3551,7 @@
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'\\'          Name.Function
+'\\'          Operator
 'd'           Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -3695,7 +3695,7 @@
 ' '           Text.Whitespace
 '$'           Operator
 ' '           Text.Whitespace
-'\\'          Name.Function
+'\\'          Operator
 'd'           Name
 ' '           Text.Whitespace
 '->'          Operator.Word
@@ -4195,7 +4195,7 @@
 ')'           Punctuation
 '\n          ' Text.Whitespace
 '('           Punctuation
-'\\'          Name.Function
+'\\'          Operator
 'dTo'         Name
 ' '           Text.Whitespace
 '->'          Operator.Word

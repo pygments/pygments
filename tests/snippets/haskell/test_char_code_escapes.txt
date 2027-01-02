@@ -1,0 +1,27 @@
+Character literals with escapes of several characters are not promoted
+constructors, operators or lists.
+
+---input---
+'\DEL' '\SOH'
+'\^A' '\^[' '\^\'
+'\1234' '\o17' '\x1F'
+
+---tokens---
+"'\\DEL'"     Literal.String.Char
+' '           Text.Whitespace
+"'\\SOH'"     Literal.String.Char
+'\n'          Text.Whitespace
+
+"'\\^A'"      Literal.String.Char
+' '           Text.Whitespace
+"'\\^['"      Literal.String.Char
+' '           Text.Whitespace
+"'\\^\\'"     Literal.String.Char
+'\n'          Text.Whitespace
+
+"'\\1234'"    Literal.String.Char
+' '           Text.Whitespace
+"'\\o17'"     Literal.String.Char
+' '           Text.Whitespace
+"'\\x1F'"     Literal.String.Char
+'\n'          Text.Whitespace

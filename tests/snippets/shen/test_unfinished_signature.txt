@@ -1,0 +1,9 @@
+---input---
+(define add
+
+---tokens---
+'('           Punctuation
+'define'      Keyword
+' '           Text.Whitespace
+'add'         Name.Function
+'\n'          Text.Whitespace

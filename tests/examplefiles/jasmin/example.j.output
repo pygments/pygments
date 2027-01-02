@@ -27,14 +27,14 @@
 
 '.super'      Keyword.Reserved
 ' '           Text.Whitespace
-'java/lang/'  Name.Namespace
-'Object'      Name.Class
+'java/lang/'  Name.Namespace.Ref
+'Object'      Name.Class.Ref
 '\n'          Text.Whitespace
 
 '.implements' Keyword.Reserved
 ' '           Text.Whitespace
-'java/io/'    Name.Namespace
-'Serializable' Name.Class
+'java/io/'    Name.Namespace.Ref
+'Serializable' Name.Class.Ref
 '\n'          Text.Whitespace
 
 '.signature'  Keyword.Reserved
@@ -49,9 +49,9 @@
 'method'      Keyword.Reserved
 ' '           Text.Whitespace
 ''            Text
-'hw/jasmin.'  Name.Namespace
-'HelloWorldRunner.' Name.Class
-'run'         Name.Function
+'hw/jasmin.'  Name.Namespace.Ref
+'HelloWorldRunner.' Name.Class.Ref
+'run'         Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 'V'           Keyword.Type
@@ -64,7 +64,7 @@
 ' '           Text.Whitespace
 'visible'     Keyword.Reserved
 ' '           Text.Whitespace
-'HelloWorld'  Name.Class
+'HelloWorld'  Name.Class.Ref
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
@@ -95,7 +95,7 @@
 ' '           Text.Whitespace
 'public'      Keyword.Reserved
 ' '           Text.Whitespace
-'InnerInterface' Name.Class
+'InnerInterface' Name.Class.Ref
 ' '           Text.Whitespace
 'inner'       Keyword.Reserved
 ' '           Text.Whitespace
@@ -105,7 +105,7 @@
 ' '           Text.Whitespace
 'outer'       Keyword.Reserved
 ' '           Text.Whitespace
-'HelloWorld'  Name.Class
+'HelloWorld'  Name.Class.Ref
 '\n'          Text.Whitespace
 
 '.inner'      Keyword.Reserved
@@ -114,11 +114,11 @@
 ' '           Text.Whitespace
 'public'      Keyword.Reserved
 ' '           Text.Whitespace
-'InnerClass'  Name.Class
+'InnerClass'  Name.Class.Ref
 ' '           Text.Whitespace
 'inner'       Keyword.Reserved
 ' '           Text.Whitespace
-'HelloWorld$InnerClass' Name.Class
+'HelloWorld$InnerClass' Name.Class.Ref
 ' '           Text.Whitespace
 'outer'       Keyword.Reserved
 ' '           Text.Whitespace
@@ -177,8 +177,8 @@
 ' '           Text.Whitespace
 '[[['         Punctuation
 'L'           Keyword.Type
-'com/oracle/util/' Name.Namespace
-'Checksums'   Name.Class
+'com/oracle/util/' Name.Namespace.Ref
+'Checksums'   Name.Class.Ref
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -276,7 +276,7 @@
 'self'        Name.Variable
 ' '           Text.Whitespace
 'L'           Keyword.Type
-'HelloWorld'  Name.Class
+'HelloWorld'  Name.Class.Ref
 ';'           Punctuation
 ' '           Text.Whitespace
 'from'        Keyword.Reserved
@@ -295,9 +295,9 @@
 '    '        Text.Whitespace
 'invokenonvirtual' Keyword.Reserved
 ' '           Text.Whitespace
-'java/lang/'  Name.Namespace
-'Object/'     Name.Class
-'<init>'      Name.Function
+'java/lang/'  Name.Namespace.Ref
+'Object/'     Name.Class.Ref
+'<init>'      Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 'V'           Keyword.Type
@@ -322,8 +322,8 @@
 '('           Punctuation
 '['           Punctuation
 'L'           Keyword.Type
-'java/lang/'  Name.Namespace
-'String'      Name.Class
+'java/lang/'  Name.Namespace.Ref
+'String'      Name.Class.Ref
 ';'           Punctuation
 ')'           Punctuation
 'V'           Keyword.Type
@@ -396,8 +396,8 @@
 ' '           Text.Whitespace
 'Object'      Keyword
 ' '           Text.Whitespace
-'java/lang/'  Name.Namespace
-'String'      Name.Class
+'java/lang/'  Name.Namespace.Ref
+'String'      Name.Class.Ref
 '\n'          Text.Whitespace
 
 '        '    Text.Whitespace
@@ -465,8 +465,8 @@
 ' '           Text.Whitespace
 'Object'      Keyword
 ' '           Text.Whitespace
-'java/lang/'  Name.Namespace
-'String'      Name.Class
+'java/lang/'  Name.Namespace.Ref
+'String'      Name.Class.Ref
 '\n'          Text.Whitespace
 
 '        '    Text.Whitespace
@@ -591,8 +591,8 @@
 ' '           Text.Whitespace
 '['           Punctuation
 'L'           Keyword.Type
-'java/lang/'  Name.Namespace
-'String'      Name.Class
+'java/lang/'  Name.Namespace.Ref
+'String'      Name.Class.Ref
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -619,8 +619,8 @@
 '    '        Text.Whitespace
 'anewarray'   Keyword.Reserved
 ' '           Text.Whitespace
-'java/lang/'  Name.Namespace
-'String'      Name.Class
+'java/lang/'  Name.Namespace.Ref
+'String'      Name.Class.Ref
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
@@ -628,8 +628,8 @@
 ' '           Text.Whitespace
 '['           Punctuation
 'L'           Keyword.Type
-'java/lang/'  Name.Namespace
-'String'      Name.Class
+'java/lang/'  Name.Namespace.Ref
+'String'      Name.Class.Ref
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -660,12 +660,12 @@
 '    '        Text.Whitespace
 'putstatic'   Keyword.Reserved
 ' '           Text.Whitespace
-'HelloWorld.' Name.Class
+'HelloWorld.' Name.Class.Ref
 'defaultString' Name.Variable.Class
 ' '           Text.Whitespace
 'L'           Keyword.Type
-'java/lang/'  Name.Namespace
-'String'      Name.Class
+'java/lang/'  Name.Namespace.Ref
+'String'      Name.Class.Ref
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -745,8 +745,8 @@
 '    '        Text.Whitespace
 'invokestatic' Keyword.Reserved
 ' '           Text.Whitespace
-'HelloWorld/' Name.Class
-'int'         Name.Function
+'HelloWorld/' Name.Class.Ref
+'int'         Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 'I'           Keyword.Type
@@ -783,8 +783,8 @@
 '    '        Text.Whitespace
 'invokestatic' Keyword.Reserved
 ' '           Text.Whitespace
-'HelloWorld/' Name.Class
-'double'      Name.Function
+'HelloWorld/' Name.Class.Ref
+'double'      Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 'D'           Keyword.Type
@@ -845,8 +845,8 @@
 '    '        Text.Whitespace
 'invokestatic' Keyword.Reserved
 ' '           Text.Whitespace
-'HelloWorld/' Name.Class
-'long'        Name.Function
+'HelloWorld/' Name.Class.Ref
+'long'        Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 'J'           Keyword.Type
@@ -907,8 +907,8 @@
 '    '        Text.Whitespace
 'invokestatic' Keyword.Reserved
 ' '           Text.Whitespace
-'HelloWorld/' Name.Class
-'float'       Name.Function
+'HelloWorld/' Name.Class.Ref
+'float'       Name.Function.Call
 '('           Punctuation
 'F'           Keyword.Type
 ')'           Punctuation
@@ -1240,13 +1240,13 @@
 ' '           Text.Whitespace
 'getstatic'   Keyword.Reserved
 ' '           Text.Whitespace
-'java/lang/'  Name.Namespace
-'System/'     Name.Class
+'java/lang/'  Name.Namespace.Ref
+'System/'     Name.Class.Ref
 'out'         Name.Variable.Class
 ' '           Text.Whitespace
 'L'           Keyword.Type
-'java/io/'    Name.Namespace
-'PrintStream' Name.Class
+'java/io/'    Name.Namespace.Ref
+'PrintStream' Name.Class.Ref
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1277,9 +1277,9 @@
 '    '        Text.Whitespace
 'invokevirtual' Keyword.Reserved
 ' '           Text.Whitespace
-'java/io/'    Name.Namespace
-'PrintStream/' Name.Class
-'print'       Name.Function
+'java/io/'    Name.Namespace.Ref
+'PrintStream/' Name.Class.Ref
+'print'       Name.Function.Call
 '('           Punctuation
 'C'           Keyword.Type
 ')'           Punctuation
@@ -1347,32 +1347,32 @@
 '    '        Text.Whitespace
 'getstatic'   Keyword.Reserved
 ' '           Text.Whitespace
-'java/lang/'  Name.Namespace
-'System/'     Name.Class
+'java/lang/'  Name.Namespace.Ref
+'System/'     Name.Class.Ref
 'out'         Name.Variable.Class
 ' '           Text.Whitespace
 'L'           Keyword.Type
-'java/io/'    Name.Namespace
-'PrintStream' Name.Class
+'java/io/'    Name.Namespace.Ref
+'PrintStream' Name.Class.Ref
 ';'           Punctuation
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
 'invokestatic' Keyword.Reserved
 ' '           Text.Whitespace
-'HelloWorld/' Name.Class
-'get"example' Name.Function
+'HelloWorld/' Name.Class.Ref
+'get"example' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 'L'           Keyword.Type
-'HelloWorld'  Name.Class
+'HelloWorld'  Name.Class.Ref
 ';'           Punctuation
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
 'getfield'    Keyword.Reserved
 ' '           Text.Whitespace
-'HelloWorld/' Name.Class
+'HelloWorld/' Name.Class.Ref
 'newline'     Name.Variable.Instance
 ' '           Text.Whitespace
 'I'           Keyword.Type
@@ -1381,9 +1381,9 @@
 '    '        Text.Whitespace
 'invokevirtual' Keyword.Reserved
 ' '           Text.Whitespace
-'java/io/'    Name.Namespace
-'PrintStream/' Name.Class
-'print'       Name.Function
+'java/io/'    Name.Namespace.Ref
+'PrintStream/' Name.Class.Ref
+'print'       Name.Function.Call
 '('           Punctuation
 'C'           Keyword.Type
 ')'           Punctuation
@@ -1450,13 +1450,13 @@
 '    '        Text.Whitespace
 'getstatic'   Keyword.Reserved
 ' '           Text.Whitespace
-'java/lang/'  Name.Namespace
-'System/'     Name.Class
+'java/lang/'  Name.Namespace.Ref
+'System/'     Name.Class.Ref
 'out'         Name.Variable.Class
 ' '           Text.Whitespace
 'L'           Keyword.Type
-'java/io/'    Name.Namespace
-'PrintStream' Name.Class
+'java/io/'    Name.Namespace.Ref
+'PrintStream' Name.Class.Ref
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1477,13 +1477,13 @@
 '    '        Text.Whitespace
 'invokevirtual' Keyword.Reserved
 ' '           Text.Whitespace
-'java/io/'    Name.Namespace
-'PrintStream/' Name.Class
-'print'       Name.Function
+'java/io/'    Name.Namespace.Ref
+'PrintStream/' Name.Class.Ref
+'print'       Name.Function.Call
 '('           Punctuation
 'L'           Keyword.Type
-'java/lang/'  Name.Namespace
-'String'      Name.Class
+'java/lang/'  Name.Namespace.Ref
+'String'      Name.Class.Ref
 ';'           Punctuation
 ')'           Punctuation
 'V'           Keyword.Type
@@ -1496,15 +1496,15 @@
 '    '        Text.Whitespace
 'ldc'         Keyword.Reserved
 ' '           Text.Whitespace
-'java/lang/'  Name.Namespace
-'String'      Name.Class
+'java/lang/'  Name.Namespace.Ref
+'String'      Name.Class.Ref
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
 'checkcast'   Keyword.Reserved
 ' '           Text.Whitespace
-'java/lang/'  Name.Namespace
-'Class'       Name.Class
+'java/lang/'  Name.Namespace.Ref
+'Class'       Name.Class.Ref
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
@@ -1515,8 +1515,8 @@
 'ldc'         Keyword.Reserved
 ' '           Text.Whitespace
 'L'           Keyword.Type
-'java/lang/'  Name.Namespace
-'String'      Name.Class
+'java/lang/'  Name.Namespace.Ref
+'String'      Name.Class.Ref
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1524,8 +1524,8 @@
 'checkcast'   Keyword.Reserved
 ' '           Text.Whitespace
 'L'           Keyword.Type
-'java/lang/'  Name.Namespace
-'Class'       Name.Class
+'java/lang/'  Name.Namespace.Ref
+'Class'       Name.Class.Ref
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1569,14 +1569,14 @@
 '    '        Text.Whitespace
 'checkcast'   Keyword.Reserved
 ' '           Text.Whitespace
-'HelloWorld'  Name.Class
+'HelloWorld'  Name.Class.Ref
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
 'checkcast'   Keyword.Reserved
 ' '           Text.Whitespace
 'L'           Keyword.Type
-'HelloWorld'  Name.Class
+'HelloWorld'  Name.Class.Ref
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1591,13 +1591,13 @@
 '    '        Text.Whitespace
 'getstatic'   Keyword.Reserved
 ' '           Text.Whitespace
-'java/lang/'  Name.Namespace
-'System/'     Name.Class
+'java/lang/'  Name.Namespace.Ref
+'System/'     Name.Class.Ref
 'out'         Name.Variable.Class
 ' '           Text.Whitespace
 'L'           Keyword.Type
-'java/io/'    Name.Namespace
-'PrintStream' Name.Class
+'java/io/'    Name.Namespace.Ref
+'PrintStream' Name.Class.Ref
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1640,9 +1640,9 @@
 '    '        Text.Whitespace
 'invokeinterface' Keyword.Reserved
 ' '           Text.Whitespace
-'java/lang/'  Name.Namespace
-'CharSequence/' Name.Class
-'charAt'      Name.Function
+'java/lang/'  Name.Namespace.Ref
+'CharSequence/' Name.Class.Ref
+'charAt'      Name.Function.Call
 '('           Punctuation
 'I'           Keyword.Type
 ')'           Punctuation
@@ -1654,9 +1654,9 @@
 '    '        Text.Whitespace
 'invokevirtual' Keyword.Reserved
 ' '           Text.Whitespace
-'java/io/'    Name.Namespace
-'PrintStream/' Name.Class
-'print'       Name.Function
+'java/io/'    Name.Namespace.Ref
+'PrintStream/' Name.Class.Ref
+'print'       Name.Function.Call
 '('           Punctuation
 'C'           Keyword.Type
 ')'           Punctuation
@@ -1692,7 +1692,7 @@
 '('           Punctuation
 ')'           Punctuation
 'L'           Keyword.Type
-'HelloWorld'  Name.Class
+'HelloWorld'  Name.Class.Ref
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -1771,7 +1771,7 @@
 '    '        Text.Whitespace
 'putfield'    Keyword.Reserved
 ' '           Text.Whitespace
-'HelloWorld/' Name.Class
+'HelloWorld/' Name.Class.Ref
 'newline'     Name.Variable.Instance
 ' '           Text.Whitespace
 'I'           Keyword.Type
@@ -1810,7 +1810,7 @@
 '    '        Text.Whitespace
 'new'         Keyword.Reserved
 ' '           Text.Whitespace
-'HelloWorld'  Name.Class
+'HelloWorld'  Name.Class.Ref
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
@@ -1824,8 +1824,8 @@
 '    '        Text.Whitespace
 'invokespecial' Keyword.Reserved
 ' '           Text.Whitespace
-'HelloWorld/' Name.Class
-'<init>'      Name.Function
+'HelloWorld/' Name.Class.Ref
+'<init>'      Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 'V'           Keyword.Type
@@ -1854,8 +1854,8 @@
 '    '        Text.Whitespace
 'new'         Keyword.Reserved
 ' '           Text.Whitespace
-'java/lang/'  Name.Namespace
-'RuntimeException' Name.Class
+'java/lang/'  Name.Namespace.Ref
+'RuntimeException' Name.Class.Ref
 '\n'          Text.Whitespace
 
 '    '        Text.Whitespace
@@ -1865,9 +1865,9 @@
 '    '        Text.Whitespace
 'invokespecial' Keyword.Reserved
 ' '           Text.Whitespace
-'java/lang/'  Name.Namespace
-'RuntimeException/' Name.Class
-'<init>'      Name.Function
+'java/lang/'  Name.Namespace.Ref
+'RuntimeException/' Name.Class.Ref
+'<init>'      Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 'V'           Keyword.Type
@@ -1997,7 +1997,7 @@
 ' '           Text.Whitespace
 'invisible'   Keyword.Reserved
 ' '           Text.Whitespace
-'HelloWorld'  Name.Class
+'HelloWorld'  Name.Class.Ref
 '\n'          Text.Whitespace
 
 '        '    Text.Whitespace
@@ -2134,7 +2134,7 @@
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
 'L'           Keyword.Type
-'HelloWorld'  Name.Class
+'HelloWorld'  Name.Class.Ref
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -2176,7 +2176,7 @@
 ' '           Text.Whitespace
 '255'         Literal.Number.Integer
 ' '           Text.Whitespace
-'HelloWorld'  Name.Class
+'HelloWorld'  Name.Class.Ref
 '\n'          Text.Whitespace
 
 '        '    Text.Whitespace

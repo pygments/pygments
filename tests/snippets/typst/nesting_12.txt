@@ -37,7 +37,7 @@
 ' '           Text.Whitespace
 '=>'          Operator
 ' '           Text.Whitespace
-'grid'        Name.Function
+'grid'        Name.Function.Call
 '('           Punctuation
 '\n    '      Text.Whitespace
 'inset'       Name.Variable
@@ -48,12 +48,12 @@
 '\n    '      Text.Whitespace
 'grid'        Name.Variable
 '.'           Punctuation
-'cell'        Name.Function
+'cell'        Name.Function.Call
 '('           Punctuation
 'fill'        Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'rgb'         Name.Function
+'rgb'         Name.Function.Call
 '('           Punctuation
 '0xd0'        Literal.Number.Hex
 ','           Punctuation
@@ -70,7 +70,7 @@
 '\n'          Text.Whitespace
 
 '      '      Text.Whitespace
-'#heading'    Name.Function
+'#heading'    Name.Function.Call
 '('           Punctuation
 'title'       Name.Variable
 ')'           Punctuation
@@ -87,7 +87,7 @@
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n        '  Text.Whitespace
-'strong'      Name.Function
+'strong'      Name.Function.Call
 '('           Punctuation
 'singer'      Name.Variable
 ')'           Punctuation

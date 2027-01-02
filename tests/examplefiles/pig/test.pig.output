@@ -40,7 +40,7 @@
 
 'define'      Keyword
 ' '           Text.Whitespace
-'recsys__GetItemItemRecommendations_ModifyCustom' Name.Function
+'recsys__GetItemItemRecommendations_ModifyCustom' Name.Function.Call
 '('           Punctuation
 'user_item_signals,' Text
 ' '           Text.Whitespace
@@ -61,7 +61,7 @@
 '   '         Text.Whitespace
 '='           Operator
 '   '         Text.Whitespace
-'recsys__BuildItemItemGraph' Name.Function
+'recsys__BuildItemItemGraph' Name.Function.Call
 '('           Punctuation
 '\n                                       ' Text.Whitespace
 '$user_item_signals,' Text
@@ -83,7 +83,7 @@
 '           ' Text.Whitespace
 '='           Operator
 '   '         Text.Whitespace
-'recsys__AddMetadataToItemItemLinks' Name.Function
+'recsys__AddMetadataToItemItemLinks' Name.Function.Call
 '('           Punctuation
 '\n                                        ' Text.Whitespace
 'ii_links_raw,' Text
@@ -186,7 +186,7 @@
 '                    ' Text.Whitespace
 '='           Operator
 '   '         Text.Whitespace
-'recsys__AdjustItemItemGraphWeight' Name.Function
+'recsys__AdjustItemItemGraphWeight' Name.Function.Call
 '('           Punctuation
 '\n                                        ' Text.Whitespace
 'ii_links_adjusted_filt,' Text
@@ -204,7 +204,7 @@
 ' '           Text.Whitespace
 '='           Operator
 '  '          Text.Whitespace
-'recsys__BuildItemItemRecommendationsFromGraph' Name.Function
+'recsys__BuildItemItemRecommendationsFromGraph' Name.Function.Call
 '('           Punctuation
 '\n                           ' Text.Whitespace
 'ii_links,'   Text
@@ -456,7 +456,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'recsys__GetItemItemRecommendations_ModifyCustom' Name.Function
+'recsys__GetItemItemRecommendations_ModifyCustom' Name.Function.Call
 '('           Punctuation
 'user_signals,' Text
 ' '           Text.Whitespace
@@ -472,7 +472,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'recsys__GetUserItemRecommendations' Name.Function
+'recsys__GetUserItemRecommendations' Name.Function.Call
 '('           Punctuation
 'user_signals,' Text
 ' '           Text.Whitespace

@@ -40,8 +40,11 @@ class FriendlyStyle(Style):
 
         Name.Builtin:              "#007020",
         Name.Function:             "#06287e",
+        Name.Function.Call:        "noinherit",
         Name.Class:                "bold #0e84b5",
+        Name.Class.Ref:            "nobold",
         Name.Namespace:            "bold #0e84b5",
+        Name.Namespace.Ref:        "nobold",
         Name.Exception:            "#007020",
         Name.Variable:             "#bb60d5",
         Name.Constant:             "#60add5",

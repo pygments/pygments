@@ -9,7 +9,7 @@ a { background: image-set(url(a.png) 1x, url(b.png) 2x); width: 10Q }
 'background'  Keyword
 ':'           Punctuation
 ' '           Text.Whitespace
-'image-set'   Name.Function
+'image-set'   Name.Function.Call
 '('           Punctuation
 'url'         Name.Builtin
 '('           Punctuation

@@ -30,7 +30,8 @@
 """
 
 from pygments.style import Style
-from pygments.token import Keyword, Name, Comment, String, Error, Operator
+from pygments.token import Keyword, Name, Comment, String, Error, Operator, \
+    Generic
 
 
 __all__ = ['AlgolStyle']
@@ -52,10 +53,16 @@ class AlgolStyle(Style):
         Name.Builtin:              "bold italic",
         Name.Builtin.Pseudo:       "bold italic",
         Name.Namespace:            "bold italic #666",
+        Name.Namespace.Ref:        "nobold noitalic",
         Name.Class:                "bold italic #666",
+        Name.Class.Ref:            "nobold noitalic",
         Name.Function:             "bold italic #666",
+        Name.Function.Call:        "nobold noitalic",
         Name.Variable:             "bold italic #666",
         Name.Constant:             "bold italic #666",
+
+        Generic.Heading:           "bold italic #666",
+        Generic.Subheading:        "bold italic #666",
 
         Operator.Word:             "bold",
 

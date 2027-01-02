@@ -14,7 +14,7 @@
 
 'typedef'     Keyword
 ' '           Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'AnotherNameForTestInterface' Name.Class
 ';'           Punctuation
@@ -22,7 +22,7 @@
 
 'typedef'     Keyword
 ' '           Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'NullableTestInterface' Name.Class
@@ -31,7 +31,7 @@
 
 'typedef'     Keyword
 ' '           Text
-'CustomEventInit' Name.Class
+'CustomEventInit' Name.Class.Ref
 ' '           Text
 'TestDictionaryTypedef' Name.Class
 ';'           Punctuation
@@ -101,7 +101,7 @@
 'arg'         Name.Variable
 ','           Punctuation
 ' '           Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'otherArg'    Name.Variable
 ')'           Punctuation
@@ -137,7 +137,7 @@
 ' '           Text
 'doMozMapLongArg' Name.Function
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'long'        Keyword.Type
 '>'           Punctuation
@@ -158,7 +158,7 @@
 '\n  '        Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 'getSequenceOfInterfaces' Name.Function
@@ -168,7 +168,7 @@
 '\n  '        Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '>'           Punctuation
 '?'           Punctuation
 ' '           Text
@@ -179,7 +179,7 @@
 '\n  '        Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '?'           Punctuation
 '>'           Punctuation
 ' '           Text
@@ -190,7 +190,7 @@
 '\n  '        Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '?'           Punctuation
 '>'           Punctuation
 '?'           Punctuation
@@ -202,7 +202,7 @@
 '\n  '        Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestCallbackInterface' Name.Class
+'TestCallbackInterface' Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 'getSequenceOfCallbackInterfaces' Name.Function
@@ -212,7 +212,7 @@
 '\n  '        Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestCallbackInterface' Name.Class
+'TestCallbackInterface' Name.Class.Ref
 '>'           Punctuation
 '?'           Punctuation
 ' '           Text
@@ -223,7 +223,7 @@
 '\n  '        Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestCallbackInterface' Name.Class
+'TestCallbackInterface' Name.Class.Ref
 '?'           Punctuation
 '>'           Punctuation
 ' '           Text
@@ -234,7 +234,7 @@
 '\n  '        Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestCallbackInterface' Name.Class
+'TestCallbackInterface' Name.Class.Ref
 '?'           Punctuation
 '>'           Punctuation
 '?'           Punctuation
@@ -244,7 +244,7 @@
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'long'        Keyword.Type
 '>'           Punctuation
@@ -254,7 +254,7 @@
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'Dict'        Name.Class
+'Dict'        Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'getDictionary' Name.Function
@@ -328,7 +328,7 @@
 ' '           Text
 'passArrayBufferView' Name.Function
 '('           Punctuation
-'ArrayBufferView' Name.Class
+'ArrayBufferView' Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -511,7 +511,7 @@
 ' '           Text
 '{'           Punctuation
 '\n  '        Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'doSomething' Name.Function
 '('           Punctuation
@@ -654,7 +654,7 @@
 ' '           Text
 '='           Punctuation
 ' '           Text
-'TestEnum'    Name.Class
+'TestEnum'    Name.Class.Ref
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -666,7 +666,7 @@
 ' '           Text
 '='           Punctuation
 ' '           Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -678,7 +678,7 @@
 ' '           Text
 '='           Punctuation
 ' '           Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '?'           Punctuation
 '('           Punctuation
 ')'           Punctuation
@@ -691,7 +691,7 @@
 ' '           Text
 '='           Punctuation
 ' '           Text
-'TestExternalInterface' Name.Class
+'TestExternalInterface' Name.Class.Ref
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -703,7 +703,7 @@
 ' '           Text
 '='           Punctuation
 ' '           Text
-'TestExternalInterface' Name.Class
+'TestExternalInterface' Name.Class.Ref
 '?'           Punctuation
 '('           Punctuation
 ')'           Punctuation
@@ -716,7 +716,7 @@
 ' '           Text
 '='           Punctuation
 ' '           Text
-'TestCallbackInterface' Name.Class
+'TestCallbackInterface' Name.Class.Ref
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -728,7 +728,7 @@
 ' '           Text
 '='           Punctuation
 ' '           Text
-'TestCallbackInterface' Name.Class
+'TestCallbackInterface' Name.Class.Ref
 '?'           Punctuation
 '('           Punctuation
 ')'           Punctuation
@@ -741,7 +741,7 @@
 ' '           Text
 '='           Punctuation
 ' '           Text
-'TestCallback' Name.Class
+'TestCallback' Name.Class.Ref
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
@@ -753,7 +753,7 @@
 ' '           Text
 '='           Punctuation
 ' '           Text
-'TestCallback' Name.Class
+'TestCallback' Name.Class.Ref
 '?'           Punctuation
 '('           Punctuation
 ')'           Punctuation
@@ -894,34 +894,34 @@
 ' '           Text
 'void'        Keyword.Type
 '('           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'arg1'        Name.Variable
 ','           Punctuation
 ' '           Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg2'        Name.Variable
 ','           Punctuation
 '\n                                       ' Text
-'TestExternalInterface' Name.Class
+'TestExternalInterface' Name.Class.Ref
 ' '           Text
 'arg3'        Name.Variable
 ','           Punctuation
 '\n                                       ' Text
-'TestExternalInterface' Name.Class
+'TestExternalInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg4'        Name.Variable
 ','           Punctuation
 '\n                                       ' Text
-'TestCallbackInterface' Name.Class
+'TestCallbackInterface' Name.Class.Ref
 ' '           Text
 'arg5'        Name.Variable
 ','           Punctuation
 '\n                                       ' Text
-'TestCallbackInterface' Name.Class
+'TestCallbackInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg6'        Name.Variable
@@ -929,7 +929,7 @@
 '\n                                       ' Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 'arg7'        Name.Variable
@@ -937,7 +937,7 @@
 '\n                                       ' Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '?'           Punctuation
 '>'           Punctuation
 '?'           Punctuation
@@ -947,7 +947,7 @@
 '\n                                       ' Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestExternalInterface' Name.Class
+'TestExternalInterface' Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 'arg9'        Name.Variable
@@ -955,7 +955,7 @@
 '\n                                       ' Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestExternalInterface' Name.Class
+'TestExternalInterface' Name.Class.Ref
 '?'           Punctuation
 '>'           Punctuation
 '?'           Punctuation
@@ -965,7 +965,7 @@
 '\n                                       ' Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestCallbackInterface' Name.Class
+'TestCallbackInterface' Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 'arg11'       Name.Variable
@@ -973,7 +973,7 @@
 '\n                                       ' Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestCallbackInterface' Name.Class
+'TestCallbackInterface' Name.Class.Ref
 '?'           Punctuation
 '>'           Punctuation
 '?'           Punctuation
@@ -1002,7 +1002,7 @@
 'nullString'  Name.Variable
 ','           Punctuation
 '\n                                        ' Text
-'TestEnum'    Name.Class
+'TestEnum'    Name.Class.Ref
 ' '           Text
 'myEnum'      Name.Variable
 ')'           Punctuation
@@ -1067,7 +1067,7 @@
 ' '           Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 'aSeq'        Name.Variable
@@ -1075,7 +1075,7 @@
 '\n                                      ' Text
 'optional'    Keyword
 ' '           Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'anInterface' Name.Variable
@@ -1083,7 +1083,7 @@
 '\n                                      ' Text
 'optional'    Keyword
 ' '           Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'anotherInterface' Name.Variable
 ','           Punctuation
@@ -1103,11 +1103,11 @@
 '// method on TestInterface so it actually gets tested.' Comment.Single
 '\n\n'        Text
 
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'implements'  Keyword
 ' '           Text
-'ImplementedInterface' Name.Class
+'ImplementedInterface' Name.Class.Ref
 ';'           Punctuation
 '\n\n'        Text
 
@@ -1153,7 +1153,7 @@
 '\n '         Text
 'Constructor' Name.Decorator
 '('           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'iface'       Name.Variable
@@ -1167,7 +1167,7 @@
 'arg1'        Name.Variable
 ','           Punctuation
 ' '           Text
-'IndirectlyImplementedInterface' Name.Class
+'IndirectlyImplementedInterface' Name.Class.Ref
 ' '           Text
 'iface'       Name.Variable
 ')'           Punctuation
@@ -1175,7 +1175,7 @@
 '\n '         Text
 'Constructor' Name.Decorator
 '('           Punctuation
-'Date'        Name.Class
+'Date'        Name.Class.Ref
 ' '           Text
 'arg1'        Name.Variable
 ')'           Punctuation
@@ -1218,7 +1218,7 @@
 '='           Punctuation
 'Test2'       Name
 '('           Punctuation
-'DictForConstructor' Name.Class
+'DictForConstructor' Name.Class.Ref
 ' '           Text
 'dict'        Name.Variable
 ','           Punctuation
@@ -1241,7 +1241,7 @@
 ' '           Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'Dict'        Name.Class
+'Dict'        Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 'seq'         Name.Variable
@@ -1279,7 +1279,7 @@
 ' '           Text
 'or'          Keyword
 ' '           Text
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'any'         Keyword.Type
 '>'           Punctuation
@@ -2498,14 +2498,14 @@
 '\n  '        Text
 '// XXXbz add tests for throwing versions of all the castable interface stuff' Comment.Single
 '\n  '        Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'receiveSelf' Name.Function
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'receiveNullableSelf' Name.Function
@@ -2513,14 +2513,14 @@
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'receiveWeakSelf' Name.Function
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'receiveWeakNullableSelf' Name.Function
@@ -2532,7 +2532,7 @@
 ' '           Text
 'passSelf'    Name.Function
 '('           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -2542,7 +2542,7 @@
 ' '           Text
 'passNullableSelf' Name.Function
 '('           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -2551,14 +2551,14 @@
 '\n  '        Text
 'attribute'   Keyword
 ' '           Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'nonNullSelf' Name.Variable
 ';'           Punctuation
 '\n  '        Text
 'attribute'   Keyword
 ' '           Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'nullableSelf' Name.Variable
@@ -2575,7 +2575,7 @@
 ' '           Text
 'attribute'   Keyword
 ' '           Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'cachedSelf'  Name.Variable
 ';'           Punctuation
@@ -2588,7 +2588,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -2601,7 +2601,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -2613,7 +2613,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -2630,7 +2630,7 @@
 'NewObject'   Name.Decorator
 ']'           Punctuation
 '\n  '        Text
-'TestNonWrapperCacheInterface' Name.Class
+'TestNonWrapperCacheInterface' Name.Class.Ref
 ' '           Text
 'receiveNonWrapperCacheInterface' Name.Function
 '('           Punctuation
@@ -2641,7 +2641,7 @@
 'NewObject'   Name.Decorator
 ']'           Punctuation
 '\n  '        Text
-'TestNonWrapperCacheInterface' Name.Class
+'TestNonWrapperCacheInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'receiveNullableNonWrapperCacheInterface' Name.Function
@@ -2655,7 +2655,7 @@
 '\n  '        Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestNonWrapperCacheInterface' Name.Class
+'TestNonWrapperCacheInterface' Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 'receiveNonWrapperCacheInterfaceSequence' Name.Function
@@ -2669,7 +2669,7 @@
 '\n  '        Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestNonWrapperCacheInterface' Name.Class
+'TestNonWrapperCacheInterface' Name.Class.Ref
 '?'           Punctuation
 '>'           Punctuation
 ' '           Text
@@ -2684,7 +2684,7 @@
 '\n  '        Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestNonWrapperCacheInterface' Name.Class
+'TestNonWrapperCacheInterface' Name.Class.Ref
 '>'           Punctuation
 '?'           Punctuation
 ' '           Text
@@ -2699,7 +2699,7 @@
 '\n  '        Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestNonWrapperCacheInterface' Name.Class
+'TestNonWrapperCacheInterface' Name.Class.Ref
 '?'           Punctuation
 '>'           Punctuation
 '?'           Punctuation
@@ -2711,14 +2711,14 @@
 '\n\n  '      Text
 '// Non-castable interface types' Comment.Single
 '\n  '        Text
-'IndirectlyImplementedInterface' Name.Class
+'IndirectlyImplementedInterface' Name.Class.Ref
 ' '           Text
 'receiveOther' Name.Function
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'IndirectlyImplementedInterface' Name.Class
+'IndirectlyImplementedInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'receiveNullableOther' Name.Function
@@ -2726,14 +2726,14 @@
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'IndirectlyImplementedInterface' Name.Class
+'IndirectlyImplementedInterface' Name.Class.Ref
 ' '           Text
 'receiveWeakOther' Name.Function
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'IndirectlyImplementedInterface' Name.Class
+'IndirectlyImplementedInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'receiveWeakNullableOther' Name.Function
@@ -2745,7 +2745,7 @@
 ' '           Text
 'passOther'   Name.Function
 '('           Punctuation
-'IndirectlyImplementedInterface' Name.Class
+'IndirectlyImplementedInterface' Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -2755,7 +2755,7 @@
 ' '           Text
 'passNullableOther' Name.Function
 '('           Punctuation
-'IndirectlyImplementedInterface' Name.Class
+'IndirectlyImplementedInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -2764,14 +2764,14 @@
 '\n  '        Text
 'attribute'   Keyword
 ' '           Text
-'IndirectlyImplementedInterface' Name.Class
+'IndirectlyImplementedInterface' Name.Class.Ref
 ' '           Text
 'nonNullOther' Name.Variable
 ';'           Punctuation
 '\n  '        Text
 'attribute'   Keyword
 ' '           Text
-'IndirectlyImplementedInterface' Name.Class
+'IndirectlyImplementedInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'nullableOther' Name.Variable
@@ -2785,7 +2785,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'IndirectlyImplementedInterface' Name.Class
+'IndirectlyImplementedInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -2798,7 +2798,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'IndirectlyImplementedInterface' Name.Class
+'IndirectlyImplementedInterface' Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -2810,7 +2810,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'IndirectlyImplementedInterface' Name.Class
+'IndirectlyImplementedInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -2823,14 +2823,14 @@
 '\n\n  '      Text
 '// External interface types' Comment.Single
 '\n  '        Text
-'TestExternalInterface' Name.Class
+'TestExternalInterface' Name.Class.Ref
 ' '           Text
 'receiveExternal' Name.Function
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'TestExternalInterface' Name.Class
+'TestExternalInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'receiveNullableExternal' Name.Function
@@ -2838,14 +2838,14 @@
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'TestExternalInterface' Name.Class
+'TestExternalInterface' Name.Class.Ref
 ' '           Text
 'receiveWeakExternal' Name.Function
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'TestExternalInterface' Name.Class
+'TestExternalInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'receiveWeakNullableExternal' Name.Function
@@ -2857,7 +2857,7 @@
 ' '           Text
 'passExternal' Name.Function
 '('           Punctuation
-'TestExternalInterface' Name.Class
+'TestExternalInterface' Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -2867,7 +2867,7 @@
 ' '           Text
 'passNullableExternal' Name.Function
 '('           Punctuation
-'TestExternalInterface' Name.Class
+'TestExternalInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -2876,14 +2876,14 @@
 '\n  '        Text
 'attribute'   Keyword
 ' '           Text
-'TestExternalInterface' Name.Class
+'TestExternalInterface' Name.Class.Ref
 ' '           Text
 'nonNullExternal' Name.Variable
 ';'           Punctuation
 '\n  '        Text
 'attribute'   Keyword
 ' '           Text
-'TestExternalInterface' Name.Class
+'TestExternalInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'nullableExternal' Name.Variable
@@ -2897,7 +2897,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'TestExternalInterface' Name.Class
+'TestExternalInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -2910,7 +2910,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'TestExternalInterface' Name.Class
+'TestExternalInterface' Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -2922,7 +2922,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'TestExternalInterface' Name.Class
+'TestExternalInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -2935,14 +2935,14 @@
 '\n\n  '      Text
 '// Callback interface types' Comment.Single
 '\n  '        Text
-'TestCallbackInterface' Name.Class
+'TestCallbackInterface' Name.Class.Ref
 ' '           Text
 'receiveCallbackInterface' Name.Function
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'TestCallbackInterface' Name.Class
+'TestCallbackInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'receiveNullableCallbackInterface' Name.Function
@@ -2950,14 +2950,14 @@
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'TestCallbackInterface' Name.Class
+'TestCallbackInterface' Name.Class.Ref
 ' '           Text
 'receiveWeakCallbackInterface' Name.Function
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'TestCallbackInterface' Name.Class
+'TestCallbackInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'receiveWeakNullableCallbackInterface' Name.Function
@@ -2969,7 +2969,7 @@
 ' '           Text
 'passCallbackInterface' Name.Function
 '('           Punctuation
-'TestCallbackInterface' Name.Class
+'TestCallbackInterface' Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -2979,7 +2979,7 @@
 ' '           Text
 'passNullableCallbackInterface' Name.Function
 '('           Punctuation
-'TestCallbackInterface' Name.Class
+'TestCallbackInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -2988,14 +2988,14 @@
 '\n  '        Text
 'attribute'   Keyword
 ' '           Text
-'TestCallbackInterface' Name.Class
+'TestCallbackInterface' Name.Class.Ref
 ' '           Text
 'nonNullCallbackInterface' Name.Variable
 ';'           Punctuation
 '\n  '        Text
 'attribute'   Keyword
 ' '           Text
-'TestCallbackInterface' Name.Class
+'TestCallbackInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'nullableCallbackInterface' Name.Variable
@@ -3009,7 +3009,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'TestCallbackInterface' Name.Class
+'TestCallbackInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -3022,7 +3022,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'TestCallbackInterface' Name.Class
+'TestCallbackInterface' Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -3034,7 +3034,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'TestCallbackInterface' Name.Class
+'TestCallbackInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -3047,7 +3047,7 @@
 '\n\n  '      Text
 '// Miscellaneous interface tests' Comment.Single
 '\n  '        Text
-'IndirectlyImplementedInterface' Name.Class
+'IndirectlyImplementedInterface' Name.Class.Ref
 ' '           Text
 'receiveConsequentialInterface' Name.Function
 '('           Punctuation
@@ -3058,7 +3058,7 @@
 ' '           Text
 'passConsequentialInterface' Name.Function
 '('           Punctuation
-'IndirectlyImplementedInterface' Name.Class
+'IndirectlyImplementedInterface' Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -3098,7 +3098,7 @@
 ' '           Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'Dict'        Name.Class
+'Dict'        Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 'readonlySequenceOfDictionaries' Name.Variable
@@ -3117,7 +3117,7 @@
 ' '           Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'Dict'        Name.Class
+'Dict'        Name.Class.Ref
 '>'           Punctuation
 '?'           Punctuation
 ' '           Text
@@ -3140,7 +3140,7 @@
 ' '           Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'Dict'        Name.Class
+'Dict'        Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 'readonlyFrozenSequence' Name.Variable
@@ -3162,7 +3162,7 @@
 ' '           Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'Dict'        Name.Class
+'Dict'        Name.Class.Ref
 '>'           Punctuation
 '?'           Punctuation
 ' '           Text
@@ -3289,7 +3289,7 @@
 '\n  '        Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 'receiveCastableObjectSequence' Name.Function
@@ -3299,7 +3299,7 @@
 '\n  '        Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestCallbackInterface' Name.Class
+'TestCallbackInterface' Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 'receiveCallbackObjectSequence' Name.Function
@@ -3309,7 +3309,7 @@
 '\n  '        Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '?'           Punctuation
 '>'           Punctuation
 ' '           Text
@@ -3320,7 +3320,7 @@
 '\n  '        Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestCallbackInterface' Name.Class
+'TestCallbackInterface' Name.Class.Ref
 '?'           Punctuation
 '>'           Punctuation
 ' '           Text
@@ -3331,7 +3331,7 @@
 '\n  '        Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '>'           Punctuation
 '?'           Punctuation
 ' '           Text
@@ -3342,7 +3342,7 @@
 '\n  '        Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '?'           Punctuation
 '>'           Punctuation
 '?'           Punctuation
@@ -3354,7 +3354,7 @@
 '\n  '        Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 'receiveWeakCastableObjectSequence' Name.Function
@@ -3364,7 +3364,7 @@
 '\n  '        Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '?'           Punctuation
 '>'           Punctuation
 ' '           Text
@@ -3375,7 +3375,7 @@
 '\n  '        Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '>'           Punctuation
 '?'           Punctuation
 ' '           Text
@@ -3386,7 +3386,7 @@
 '\n  '        Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '?'           Punctuation
 '>'           Punctuation
 '?'           Punctuation
@@ -3402,7 +3402,7 @@
 '('           Punctuation
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -3415,7 +3415,7 @@
 '('           Punctuation
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '?'           Punctuation
 '>'           Punctuation
 ' '           Text
@@ -3429,7 +3429,7 @@
 '('           Punctuation
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '>'           Punctuation
 '?'           Punctuation
 ' '           Text
@@ -3443,7 +3443,7 @@
 '('           Punctuation
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '?'           Punctuation
 '>'           Punctuation
 '?'           Punctuation
@@ -3550,7 +3550,7 @@
 ' '           Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -3563,7 +3563,7 @@
 '('           Punctuation
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestExternalInterface' Name.Class
+'TestExternalInterface' Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -3576,7 +3576,7 @@
 '('           Punctuation
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestExternalInterface' Name.Class
+'TestExternalInterface' Name.Class.Ref
 '?'           Punctuation
 '>'           Punctuation
 ' '           Text
@@ -3755,7 +3755,7 @@
 ' '           Text
 'passMozMap'  Name.Function
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'long'        Keyword.Type
 '>'           Punctuation
@@ -3768,7 +3768,7 @@
 ' '           Text
 'passNullableMozMap' Name.Function
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'long'        Keyword.Type
 '>'           Punctuation
@@ -3782,7 +3782,7 @@
 ' '           Text
 'passMozMapOfNullableInts' Name.Function
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'long'        Keyword.Type
 '?'           Punctuation
@@ -3798,7 +3798,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'long'        Keyword.Type
 '?'           Punctuation
@@ -3814,7 +3814,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'long'        Keyword.Type
 '?'           Punctuation
@@ -3829,9 +3829,9 @@
 ' '           Text
 'passCastableObjectMozMap' Name.Function
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -3842,9 +3842,9 @@
 ' '           Text
 'passNullableCastableObjectMozMap' Name.Function
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '?'           Punctuation
 '>'           Punctuation
 ' '           Text
@@ -3856,9 +3856,9 @@
 ' '           Text
 'passCastableObjectNullableMozMap' Name.Function
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '>'           Punctuation
 '?'           Punctuation
 ' '           Text
@@ -3870,9 +3870,9 @@
 ' '           Text
 'passNullableCastableObjectNullableMozMap' Name.Function
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '?'           Punctuation
 '>'           Punctuation
 '?'           Punctuation
@@ -3887,7 +3887,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'long'        Keyword.Type
 '>'           Punctuation
@@ -3902,7 +3902,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'long'        Keyword.Type
 '>'           Punctuation
@@ -3918,7 +3918,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'long'        Keyword.Type
 '>'           Punctuation
@@ -3938,9 +3938,9 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -3951,9 +3951,9 @@
 ' '           Text
 'passExternalInterfaceMozMap' Name.Function
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
-'TestExternalInterface' Name.Class
+'TestExternalInterface' Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -3964,9 +3964,9 @@
 ' '           Text
 'passNullableExternalInterfaceMozMap' Name.Function
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
-'TestExternalInterface' Name.Class
+'TestExternalInterface' Name.Class.Ref
 '?'           Punctuation
 '>'           Punctuation
 ' '           Text
@@ -3978,7 +3978,7 @@
 ' '           Text
 'passStringMozMap' Name.Function
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'DOMString'   Keyword.Type
 '>'           Punctuation
@@ -3991,7 +3991,7 @@
 ' '           Text
 'passByteStringMozMap' Name.Function
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'ByteString'  Keyword.Type
 '>'           Punctuation
@@ -4004,9 +4004,9 @@
 ' '           Text
 'passMozMapOfMozMaps' Name.Function
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'long'        Keyword.Type
 '>'           Punctuation
@@ -4016,7 +4016,7 @@
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'long'        Keyword.Type
 '>'           Punctuation
@@ -4026,7 +4026,7 @@
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'long'        Keyword.Type
 '>'           Punctuation
@@ -4037,7 +4037,7 @@
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'long'        Keyword.Type
 '?'           Punctuation
@@ -4048,7 +4048,7 @@
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'long'        Keyword.Type
 '?'           Punctuation
@@ -4060,9 +4060,9 @@
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'long'        Keyword.Type
 '>'           Punctuation
@@ -4073,7 +4073,7 @@
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'any'         Keyword.Type
 '>'           Punctuation
@@ -4151,7 +4151,7 @@
 ' '           Text
 'passArrayBufferView' Name.Function
 '('           Punctuation
-'ArrayBufferView' Name.Class
+'ArrayBufferView' Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -4278,7 +4278,7 @@
 ' '           Text
 'passMozMapOfArrayBuffers' Name.Function
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'ArrayBuffer' Keyword.Type
 '>'           Punctuation
@@ -4291,7 +4291,7 @@
 ' '           Text
 'passMozMapOfNullableArrayBuffers' Name.Function
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'ArrayBuffer' Keyword.Type
 '?'           Punctuation
@@ -4674,7 +4674,7 @@
 ' '           Text
 'passEnum'    Name.Function
 '('           Punctuation
-'TestEnum'    Name.Class
+'TestEnum'    Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -4684,7 +4684,7 @@
 ' '           Text
 'passNullableEnum' Name.Function
 '('           Punctuation
-'TestEnum'    Name.Class
+'TestEnum'    Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -4697,7 +4697,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'TestEnum'    Name.Class
+'TestEnum'    Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -4709,7 +4709,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'TestEnum'    Name.Class
+'TestEnum'    Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ' '           Text
@@ -4725,7 +4725,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'TestEnum'    Name.Class
+'TestEnum'    Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -4738,7 +4738,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'TestEnum'    Name.Class
+'TestEnum'    Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -4755,7 +4755,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'TestEnum'    Name.Class
+'TestEnum'    Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -4766,14 +4766,14 @@
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'TestEnum'    Name.Class
+'TestEnum'    Name.Class.Ref
 ' '           Text
 'receiveEnum' Name.Function
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'TestEnum'    Name.Class
+'TestEnum'    Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'receiveNullableEnum' Name.Function
@@ -4783,7 +4783,7 @@
 '\n  '        Text
 'attribute'   Keyword
 ' '           Text
-'TestEnum'    Name.Class
+'TestEnum'    Name.Class.Ref
 ' '           Text
 'enumAttribute' Name.Variable
 ';'           Punctuation
@@ -4792,7 +4792,7 @@
 ' '           Text
 'attribute'   Keyword
 ' '           Text
-'TestEnum'    Name.Class
+'TestEnum'    Name.Class.Ref
 ' '           Text
 'readonlyEnumAttribute' Name.Variable
 ';'           Punctuation
@@ -4803,7 +4803,7 @@
 ' '           Text
 'passCallback' Name.Function
 '('           Punctuation
-'TestCallback' Name.Class
+'TestCallback' Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -4813,7 +4813,7 @@
 ' '           Text
 'passNullableCallback' Name.Function
 '('           Punctuation
-'TestCallback' Name.Class
+'TestCallback' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -4826,7 +4826,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'TestCallback' Name.Class
+'TestCallback' Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -4838,7 +4838,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'TestCallback' Name.Class
+'TestCallback' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -4851,7 +4851,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'TestCallback' Name.Class
+'TestCallback' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -4862,14 +4862,14 @@
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'TestCallback' Name.Class
+'TestCallback' Name.Class.Ref
 ' '           Text
 'receiveCallback' Name.Function
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'TestCallback' Name.Class
+'TestCallback' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'receiveNullableCallback' Name.Function
@@ -4881,7 +4881,7 @@
 ' '           Text
 'passNullableTreatAsNullCallback' Name.Function
 '('           Punctuation
-'TestTreatAsNullCallback' Name.Class
+'TestTreatAsNullCallback' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -4894,7 +4894,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'TestTreatAsNullCallback' Name.Class
+'TestTreatAsNullCallback' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -4907,7 +4907,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'TestTreatAsNullCallback' Name.Class
+'TestTreatAsNullCallback' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -4920,14 +4920,14 @@
 '\n  '        Text
 'attribute'   Keyword
 ' '           Text
-'TestTreatAsNullCallback' Name.Class
+'TestTreatAsNullCallback' Name.Class.Ref
 ' '           Text
 'treatAsNullCallback' Name.Variable
 ';'           Punctuation
 '\n  '        Text
 'attribute'   Keyword
 ' '           Text
-'TestTreatAsNullCallback' Name.Class
+'TestTreatAsNullCallback' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'nullableTreatAsNullCallback' Name.Variable
@@ -4939,127 +4939,127 @@
 ' '           Text
 'forceCallbackGeneration' Name.Function
 '('           Punctuation
-'TestIntegerReturn' Name.Class
+'TestIntegerReturn' Name.Class.Ref
 ' '           Text
 'arg1'        Name.Variable
 ','           Punctuation
 '\n                               ' Text
-'TestNullableIntegerReturn' Name.Class
+'TestNullableIntegerReturn' Name.Class.Ref
 ' '           Text
 'arg2'        Name.Variable
 ','           Punctuation
 '\n                               ' Text
-'TestBooleanReturn' Name.Class
+'TestBooleanReturn' Name.Class.Ref
 ' '           Text
 'arg3'        Name.Variable
 ','           Punctuation
 '\n                               ' Text
-'TestFloatReturn' Name.Class
+'TestFloatReturn' Name.Class.Ref
 ' '           Text
 'arg4'        Name.Variable
 ','           Punctuation
 '\n                               ' Text
-'TestStringReturn' Name.Class
+'TestStringReturn' Name.Class.Ref
 ' '           Text
 'arg5'        Name.Variable
 ','           Punctuation
 '\n                               ' Text
-'TestEnumReturn' Name.Class
+'TestEnumReturn' Name.Class.Ref
 ' '           Text
 'arg6'        Name.Variable
 ','           Punctuation
 '\n                               ' Text
-'TestInterfaceReturn' Name.Class
+'TestInterfaceReturn' Name.Class.Ref
 ' '           Text
 'arg7'        Name.Variable
 ','           Punctuation
 '\n                               ' Text
-'TestNullableInterfaceReturn' Name.Class
+'TestNullableInterfaceReturn' Name.Class.Ref
 ' '           Text
 'arg8'        Name.Variable
 ','           Punctuation
 '\n                               ' Text
-'TestExternalInterfaceReturn' Name.Class
+'TestExternalInterfaceReturn' Name.Class.Ref
 ' '           Text
 'arg9'        Name.Variable
 ','           Punctuation
 '\n                               ' Text
-'TestNullableExternalInterfaceReturn' Name.Class
+'TestNullableExternalInterfaceReturn' Name.Class.Ref
 ' '           Text
 'arg10'       Name.Variable
 ','           Punctuation
 '\n                               ' Text
-'TestCallbackInterfaceReturn' Name.Class
+'TestCallbackInterfaceReturn' Name.Class.Ref
 ' '           Text
 'arg11'       Name.Variable
 ','           Punctuation
 '\n                               ' Text
-'TestNullableCallbackInterfaceReturn' Name.Class
+'TestNullableCallbackInterfaceReturn' Name.Class.Ref
 ' '           Text
 'arg12'       Name.Variable
 ','           Punctuation
 '\n                               ' Text
-'TestCallbackReturn' Name.Class
+'TestCallbackReturn' Name.Class.Ref
 ' '           Text
 'arg13'       Name.Variable
 ','           Punctuation
 '\n                               ' Text
-'TestNullableCallbackReturn' Name.Class
+'TestNullableCallbackReturn' Name.Class.Ref
 ' '           Text
 'arg14'       Name.Variable
 ','           Punctuation
 '\n                               ' Text
-'TestObjectReturn' Name.Class
+'TestObjectReturn' Name.Class.Ref
 ' '           Text
 'arg15'       Name.Variable
 ','           Punctuation
 '\n                               ' Text
-'TestNullableObjectReturn' Name.Class
+'TestNullableObjectReturn' Name.Class.Ref
 ' '           Text
 'arg16'       Name.Variable
 ','           Punctuation
 '\n                               ' Text
-'TestTypedArrayReturn' Name.Class
+'TestTypedArrayReturn' Name.Class.Ref
 ' '           Text
 'arg17'       Name.Variable
 ','           Punctuation
 '\n                               ' Text
-'TestNullableTypedArrayReturn' Name.Class
+'TestNullableTypedArrayReturn' Name.Class.Ref
 ' '           Text
 'arg18'       Name.Variable
 ','           Punctuation
 '\n                               ' Text
-'TestSequenceReturn' Name.Class
+'TestSequenceReturn' Name.Class.Ref
 ' '           Text
 'arg19'       Name.Variable
 ','           Punctuation
 '\n                               ' Text
-'TestNullableSequenceReturn' Name.Class
+'TestNullableSequenceReturn' Name.Class.Ref
 ' '           Text
 'arg20'       Name.Variable
 ','           Punctuation
 '\n                               ' Text
-'TestIntegerArguments' Name.Class
+'TestIntegerArguments' Name.Class.Ref
 ' '           Text
 'arg21'       Name.Variable
 ','           Punctuation
 '\n                               ' Text
-'TestInterfaceArguments' Name.Class
+'TestInterfaceArguments' Name.Class.Ref
 ' '           Text
 'arg22'       Name.Variable
 ','           Punctuation
 '\n                               ' Text
-'TestStringEnumArguments' Name.Class
+'TestStringEnumArguments' Name.Class.Ref
 ' '           Text
 'arg23'       Name.Variable
 ','           Punctuation
 '\n                               ' Text
-'TestObjectArguments' Name.Class
+'TestObjectArguments' Name.Class.Ref
 ' '           Text
 'arg24'       Name.Variable
 ','           Punctuation
 '\n                               ' Text
-'TestOptionalArguments' Name.Class
+'TestOptionalArguments' Name.Class.Ref
 ' '           Text
 'arg25'       Name.Variable
 ')'           Punctuation
@@ -5269,7 +5269,7 @@
 ' '           Text
 'passMozMapOfAny' Name.Function
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'any'         Keyword.Type
 '>'           Punctuation
@@ -5282,7 +5282,7 @@
 ' '           Text
 'passNullableMozMapOfAny' Name.Function
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'any'         Keyword.Type
 '>'           Punctuation
@@ -5298,7 +5298,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'any'         Keyword.Type
 '>'           Punctuation
@@ -5313,7 +5313,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'any'         Keyword.Type
 '>'           Punctuation
@@ -5329,7 +5329,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'any'         Keyword.Type
 '>'           Punctuation
@@ -5347,9 +5347,9 @@
 ' '           Text
 'passMozMapOfMozMapOfAny' Name.Function
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'any'         Keyword.Type
 '>'           Punctuation
@@ -5363,9 +5363,9 @@
 ' '           Text
 'passMozMapOfNullableMozMapOfAny' Name.Function
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'any'         Keyword.Type
 '>'           Punctuation
@@ -5380,9 +5380,9 @@
 ' '           Text
 'passNullableMozMapOfNullableMozMapOfAny' Name.Function
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'any'         Keyword.Type
 '>'           Punctuation
@@ -5400,9 +5400,9 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'any'         Keyword.Type
 '>'           Punctuation
@@ -5420,7 +5420,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'sequence'    Keyword.Type
 '<'           Punctuation
@@ -5442,7 +5442,7 @@
 ' '           Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'any'         Keyword.Type
 '>'           Punctuation
@@ -5634,7 +5634,7 @@
 ' '           Text
 'passMozMapOfObject' Name.Function
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'object'      Keyword.Type
 '>'           Punctuation
@@ -5724,7 +5724,7 @@
 'passUnion4'  Name.Function
 '('           Punctuation
 '('           Punctuation
-'Node'        Name.Class
+'Node'        Name.Class.Ref
 ' '           Text
 'or'          Keyword
 ' '           Text
@@ -5842,7 +5842,7 @@
 'optional'    Keyword
 ' '           Text
 '('           Punctuation
-'EventInit'   Name.Class
+'EventInit'   Name.Class.Ref
 ' '           Text
 'or'          Keyword
 ' '           Text
@@ -5860,7 +5860,7 @@
 'optional'    Keyword
 ' '           Text
 '('           Punctuation
-'CustomEventInit' Name.Class
+'CustomEventInit' Name.Class.Ref
 ' '           Text
 'or'          Keyword
 ' '           Text
@@ -5878,7 +5878,7 @@
 'optional'    Keyword
 ' '           Text
 '('           Punctuation
-'EventInit'   Name.Class
+'EventInit'   Name.Class.Ref
 ' '           Text
 'or'          Keyword
 ' '           Text
@@ -6075,7 +6075,7 @@
 'passUnion21' Name.Function
 '('           Punctuation
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'long'        Keyword.Type
 '>'           Punctuation
@@ -6094,7 +6094,7 @@
 'passUnion22' Name.Function
 '('           Punctuation
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'object'      Keyword.Type
 '>'           Punctuation
@@ -6115,7 +6115,7 @@
 '('           Punctuation
 'sequence'    Keyword.Type
 '<'           Punctuation
-'ImageData'   Name.Class
+'ImageData'   Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 'or'          Keyword
@@ -6134,7 +6134,7 @@
 '('           Punctuation
 'sequence'    Keyword.Type
 '<'           Punctuation
-'ImageData'   Name.Class
+'ImageData'   Name.Class.Ref
 '?'           Punctuation
 '>'           Punctuation
 ' '           Text
@@ -6156,7 +6156,7 @@
 '<'           Punctuation
 'sequence'    Keyword.Type
 '<'           Punctuation
-'ImageData'   Name.Class
+'ImageData'   Name.Class.Ref
 '>'           Punctuation
 '>'           Punctuation
 ' '           Text
@@ -6178,7 +6178,7 @@
 '<'           Punctuation
 'sequence'    Keyword.Type
 '<'           Punctuation
-'ImageData'   Name.Class
+'ImageData'   Name.Class.Ref
 '?'           Punctuation
 '>'           Punctuation
 '>'           Punctuation
@@ -6206,7 +6206,7 @@
 ' '           Text
 'or'          Keyword
 ' '           Text
-'EventInit'   Name.Class
+'EventInit'   Name.Class.Ref
 ')'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -6220,7 +6220,7 @@
 'optional'    Keyword
 ' '           Text
 '('           Punctuation
-'EventInit'   Name.Class
+'EventInit'   Name.Class.Ref
 ' '           Text
 'or'          Keyword
 ' '           Text
@@ -6239,7 +6239,7 @@
 'passUnionWithCallback' Name.Function
 '('           Punctuation
 '('           Punctuation
-'EventHandler' Name.Class
+'EventHandler' Name.Class.Ref
 ' '           Text
 'or'          Keyword
 ' '           Text
@@ -6271,7 +6271,7 @@
 'passUnionWithMozMap' Name.Function
 '('           Punctuation
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'DOMString'   Keyword.Type
 '>'           Punctuation
@@ -6290,7 +6290,7 @@
 'passUnionWithMozMapAndSequence' Name.Function
 '('           Punctuation
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'DOMString'   Keyword.Type
 '>'           Punctuation
@@ -6319,7 +6319,7 @@
 ' '           Text
 'or'          Keyword
 ' '           Text
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'DOMString'   Keyword.Type
 '>'           Punctuation
@@ -6493,7 +6493,7 @@
 'passUnionWithEnum' Name.Function
 '('           Punctuation
 '('           Punctuation
-'SupportedType' Name.Class
+'SupportedType' Name.Class.Ref
 ' '           Text
 'or'          Keyword
 ' '           Text
@@ -6891,7 +6891,7 @@
 ' '           Text
 'or'          Keyword
 ' '           Text
-'SupportedType' Name.Class
+'SupportedType' Name.Class.Ref
 ')'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -6913,7 +6913,7 @@
 ' '           Text
 'or'          Keyword
 ' '           Text
-'SupportedType' Name.Class
+'SupportedType' Name.Class.Ref
 ')'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -6935,7 +6935,7 @@
 ' '           Text
 'or'          Keyword
 ' '           Text
-'SupportedType' Name.Class
+'SupportedType' Name.Class.Ref
 ')'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -7325,7 +7325,7 @@
 ' '           Text
 'or'          Keyword
 ' '           Text
-'SupportedType' Name.Class
+'SupportedType' Name.Class.Ref
 ')'           Punctuation
 '?'           Punctuation
 ' '           Text
@@ -7348,7 +7348,7 @@
 ' '           Text
 'or'          Keyword
 ' '           Text
-'SupportedType' Name.Class
+'SupportedType' Name.Class.Ref
 ')'           Punctuation
 '?'           Punctuation
 ' '           Text
@@ -7371,7 +7371,7 @@
 ' '           Text
 'or'          Keyword
 ' '           Text
-'SupportedType' Name.Class
+'SupportedType' Name.Class.Ref
 ')'           Punctuation
 '?'           Punctuation
 ' '           Text
@@ -7394,7 +7394,7 @@
 ' '           Text
 'or'          Keyword
 ' '           Text
-'SupportedType' Name.Class
+'SupportedType' Name.Class.Ref
 ')'           Punctuation
 '?'           Punctuation
 ' '           Text
@@ -7413,11 +7413,11 @@
 'sequence'    Keyword.Type
 '<'           Punctuation
 '('           Punctuation
-'CanvasPattern' Name.Class
+'CanvasPattern' Name.Class.Ref
 ' '           Text
 'or'          Keyword
 ' '           Text
-'CanvasGradient' Name.Class
+'CanvasGradient' Name.Class.Ref
 ')'           Punctuation
 '>'           Punctuation
 ' '           Text
@@ -7449,11 +7449,11 @@
 'passVariadicUnion' Name.Function
 '('           Punctuation
 '('           Punctuation
-'CanvasPattern' Name.Class
+'CanvasPattern' Name.Class.Ref
 ' '           Text
 'or'          Keyword
 ' '           Text
-'CanvasGradient' Name.Class
+'CanvasGradient' Name.Class.Ref
 ')'           Punctuation
 '...'         Punctuation
 ' '           Text
@@ -7468,11 +7468,11 @@
 'sequence'    Keyword.Type
 '<'           Punctuation
 '('           Punctuation
-'CanvasPattern' Name.Class
+'CanvasPattern' Name.Class.Ref
 ' '           Text
 'or'          Keyword
 ' '           Text
-'CanvasGradient' Name.Class
+'CanvasGradient' Name.Class.Ref
 ')'           Punctuation
 '?'           Punctuation
 '>'           Punctuation
@@ -7486,11 +7486,11 @@
 'passVariadicNullableUnion' Name.Function
 '('           Punctuation
 '('           Punctuation
-'CanvasPattern' Name.Class
+'CanvasPattern' Name.Class.Ref
 ' '           Text
 'or'          Keyword
 ' '           Text
-'CanvasGradient' Name.Class
+'CanvasGradient' Name.Class.Ref
 ')'           Punctuation
 '?'           Punctuation
 '...'         Punctuation
@@ -7503,14 +7503,14 @@
 ' '           Text
 'passMozMapOfUnions' Name.Function
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 '('           Punctuation
-'CanvasPattern' Name.Class
+'CanvasPattern' Name.Class.Ref
 ' '           Text
 'or'          Keyword
 ' '           Text
-'CanvasGradient' Name.Class
+'CanvasGradient' Name.Class.Ref
 ')'           Punctuation
 '>'           Punctuation
 ' '           Text
@@ -7523,11 +7523,11 @@
 '// void passMozMapOfUnions2(MozMap<(object or long)> arg);' Comment.Single
 '\n\n  '      Text
 '('           Punctuation
-'CanvasPattern' Name.Class
+'CanvasPattern' Name.Class.Ref
 ' '           Text
 'or'          Keyword
 ' '           Text
-'CanvasGradient' Name.Class
+'CanvasGradient' Name.Class.Ref
 ')'           Punctuation
 ' '           Text
 'receiveUnion' Name.Function
@@ -7549,12 +7549,12 @@
 ';'           Punctuation
 '\n  '        Text
 '('           Punctuation
-'CanvasPattern' Name.Class
+'CanvasPattern' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'or'          Keyword
 ' '           Text
-'CanvasGradient' Name.Class
+'CanvasGradient' Name.Class.Ref
 ')'           Punctuation
 ' '           Text
 'receiveUnionContainingNull' Name.Function
@@ -7563,11 +7563,11 @@
 ';'           Punctuation
 '\n  '        Text
 '('           Punctuation
-'CanvasPattern' Name.Class
+'CanvasPattern' Name.Class.Ref
 ' '           Text
 'or'          Keyword
 ' '           Text
-'CanvasGradient' Name.Class
+'CanvasGradient' Name.Class.Ref
 ')'           Punctuation
 '?'           Punctuation
 ' '           Text
@@ -7593,11 +7593,11 @@
 'attribute'   Keyword
 ' '           Text
 '('           Punctuation
-'CanvasPattern' Name.Class
+'CanvasPattern' Name.Class.Ref
 ' '           Text
 'or'          Keyword
 ' '           Text
-'CanvasGradient' Name.Class
+'CanvasGradient' Name.Class.Ref
 ')'           Punctuation
 ' '           Text
 'writableUnion' Name.Variable
@@ -7606,12 +7606,12 @@
 'attribute'   Keyword
 ' '           Text
 '('           Punctuation
-'CanvasPattern' Name.Class
+'CanvasPattern' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'or'          Keyword
 ' '           Text
-'CanvasGradient' Name.Class
+'CanvasGradient' Name.Class.Ref
 ')'           Punctuation
 ' '           Text
 'writableUnionContainingNull' Name.Variable
@@ -7620,11 +7620,11 @@
 'attribute'   Keyword
 ' '           Text
 '('           Punctuation
-'CanvasPattern' Name.Class
+'CanvasPattern' Name.Class.Ref
 ' '           Text
 'or'          Keyword
 ' '           Text
-'CanvasGradient' Name.Class
+'CanvasGradient' Name.Class.Ref
 ')'           Punctuation
 '?'           Punctuation
 ' '           Text
@@ -7637,7 +7637,7 @@
 ' '           Text
 'passDate'    Name.Function
 '('           Punctuation
-'Date'        Name.Class
+'Date'        Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -7647,7 +7647,7 @@
 ' '           Text
 'passNullableDate' Name.Function
 '('           Punctuation
-'Date'        Name.Class
+'Date'        Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -7660,7 +7660,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'Date'        Name.Class
+'Date'        Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -7672,7 +7672,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'Date'        Name.Class
+'Date'        Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -7685,7 +7685,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'Date'        Name.Class
+'Date'        Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -7702,7 +7702,7 @@
 '('           Punctuation
 'sequence'    Keyword.Type
 '<'           Punctuation
-'Date'        Name.Class
+'Date'        Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -7715,7 +7715,7 @@
 '('           Punctuation
 'sequence'    Keyword.Type
 '<'           Punctuation
-'Date'        Name.Class
+'Date'        Name.Class.Ref
 '?'           Punctuation
 '>'           Punctuation
 ' '           Text
@@ -7727,23 +7727,23 @@
 ' '           Text
 'passDateMozMap' Name.Function
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
-'Date'        Name.Class
+'Date'        Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'Date'        Name.Class
+'Date'        Name.Class.Ref
 ' '           Text
 'receiveDate' Name.Function
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'Date'        Name.Class
+'Date'        Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'receiveNullableDate' Name.Function
@@ -7951,7 +7951,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'Dict'        Name.Class
+'Dict'        Name.Class.Ref
 ' '           Text
 'x'           Name.Variable
 ')'           Punctuation
@@ -7961,7 +7961,7 @@
 ' '           Text
 'passDictionary2' Name.Function
 '('           Punctuation
-'Dict'        Name.Class
+'Dict'        Name.Class.Ref
 ' '           Text
 'x'           Name.Variable
 ')'           Punctuation
@@ -7978,7 +7978,7 @@
 ' '           Text
 'attribute'   Keyword
 ' '           Text
-'Dict'        Name.Class
+'Dict'        Name.Class.Ref
 ' '           Text
 'readonlyDictionary' Name.Variable
 ';'           Punctuation
@@ -7994,7 +7994,7 @@
 ' '           Text
 'attribute'   Keyword
 ' '           Text
-'Dict'        Name.Class
+'Dict'        Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'readonlyNullableDictionary' Name.Variable
@@ -8009,7 +8009,7 @@
 '\n  '        Text
 'attribute'   Keyword
 ' '           Text
-'Dict'        Name.Class
+'Dict'        Name.Class.Ref
 ' '           Text
 'writableDictionary' Name.Variable
 ';'           Punctuation
@@ -8028,7 +8028,7 @@
 ' '           Text
 'attribute'   Keyword
 ' '           Text
-'Dict'        Name.Class
+'Dict'        Name.Class.Ref
 ' '           Text
 'readonlyFrozenDictionary' Name.Variable
 ';'           Punctuation
@@ -8047,7 +8047,7 @@
 ' '           Text
 'attribute'   Keyword
 ' '           Text
-'Dict'        Name.Class
+'Dict'        Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'readonlyFrozenNullableDictionary' Name.Variable
@@ -8065,19 +8065,19 @@
 '\n  '        Text
 'attribute'   Keyword
 ' '           Text
-'Dict'        Name.Class
+'Dict'        Name.Class.Ref
 ' '           Text
 'writableFrozenDictionary' Name.Variable
 ';'           Punctuation
 '\n  '        Text
-'Dict'        Name.Class
+'Dict'        Name.Class.Ref
 ' '           Text
 'receiveDictionary' Name.Function
 '('           Punctuation
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'Dict'        Name.Class
+'Dict'        Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'receiveNullableDictionary' Name.Function
@@ -8091,7 +8091,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'GrandparentDict' Name.Class
+'GrandparentDict' Name.Class.Ref
 ' '           Text
 'x'           Name.Variable
 ')'           Punctuation
@@ -8103,7 +8103,7 @@
 '('           Punctuation
 'sequence'    Keyword.Type
 '<'           Punctuation
-'Dict'        Name.Class
+'Dict'        Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 'x'           Name.Variable
@@ -8114,9 +8114,9 @@
 ' '           Text
 'passMozMapOfDictionaries' Name.Function
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
-'GrandparentDict' Name.Class
+'GrandparentDict' Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 'x'           Name.Variable
@@ -8133,7 +8133,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'Dict'        Name.Class
+'Dict'        Name.Class.Ref
 ' '           Text
 'x'           Name.Variable
 ')'           Punctuation
@@ -8155,7 +8155,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'DictContainingDict' Name.Class
+'DictContainingDict' Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -8167,13 +8167,13 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'DictContainingSequence' Name.Class
+'DictContainingSequence' Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'DictContainingSequence' Name.Class
+'DictContainingSequence' Name.Class.Ref
 ' '           Text
 'receiveDictContainingSequence' Name.Function
 '('           Punctuation
@@ -8184,7 +8184,7 @@
 ' '           Text
 'passVariadicDictionary' Name.Function
 '('           Punctuation
-'Dict'        Name.Class
+'Dict'        Name.Class.Ref
 '...'         Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -8257,7 +8257,7 @@
 '\n  '        Text
 'const'       Keyword
 ' '           Text
-'myLong'      Name.Class
+'myLong'      Name.Class.Ref
 ' '           Text
 'myLongConstant' Name.Constant
 ' '           Text
@@ -8270,17 +8270,17 @@
 ' '           Text
 'exerciseTypedefInterfaces1' Name.Function
 '('           Punctuation
-'AnotherNameForTestInterface' Name.Class
+'AnotherNameForTestInterface' Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'AnotherNameForTestInterface' Name.Class
+'AnotherNameForTestInterface' Name.Class.Ref
 ' '           Text
 'exerciseTypedefInterfaces2' Name.Function
 '('           Punctuation
-'NullableTestInterface' Name.Class
+'NullableTestInterface' Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -8290,7 +8290,7 @@
 ' '           Text
 'exerciseTypedefInterfaces3' Name.Function
 '('           Punctuation
-'YetAnotherNameForTestInterface' Name.Class
+'YetAnotherNameForTestInterface' Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -8447,13 +8447,13 @@
 ' '           Text
 'overload1'   Name.Function
 '('           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
 ';'           Punctuation
 '\n  '        Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'overload1'   Name.Function
 '('           Punctuation
@@ -8462,7 +8462,7 @@
 'strs'        Name.Variable
 ','           Punctuation
 ' '           Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -8472,7 +8472,7 @@
 ' '           Text
 'overload2'   Name.Function
 '('           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -8484,7 +8484,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'Dict'        Name.Class
+'Dict'        Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -8514,7 +8514,7 @@
 ' '           Text
 'overload2'   Name.Function
 '('           Punctuation
-'Date'        Name.Class
+'Date'        Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -8524,7 +8524,7 @@
 ' '           Text
 'overload3'   Name.Function
 '('           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -8534,7 +8534,7 @@
 ' '           Text
 'overload3'   Name.Function
 '('           Punctuation
-'TestCallback' Name.Class
+'TestCallback' Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -8554,7 +8554,7 @@
 ' '           Text
 'overload4'   Name.Function
 '('           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -8564,7 +8564,7 @@
 ' '           Text
 'overload4'   Name.Function
 '('           Punctuation
-'TestCallbackInterface' Name.Class
+'TestCallbackInterface' Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -8594,7 +8594,7 @@
 ' '           Text
 'overload5'   Name.Function
 '('           Punctuation
-'TestEnum'    Name.Class
+'TestEnum'    Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -8664,7 +8664,7 @@
 ' '           Text
 'overload8'   Name.Function
 '('           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -8791,7 +8791,7 @@
 ' '           Text
 'overload14'  Name.Function
 '('           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -8813,7 +8813,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -8835,7 +8835,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg'         Name.Variable
@@ -8859,7 +8859,7 @@
 ' '           Text
 'overload17'  Name.Function
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'long'        Keyword.Type
 '>'           Punctuation
@@ -8872,7 +8872,7 @@
 ' '           Text
 'overload18'  Name.Function
 '('           Punctuation
-'MozMap'      Name.Class
+'MozMap'      Name.Class.Ref
 '<'           Punctuation
 'DOMString'   Keyword.Type
 '>'           Punctuation
@@ -8913,7 +8913,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'Dict'        Name.Class
+'Dict'        Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -8925,7 +8925,7 @@
 '('           Punctuation
 'optional'    Keyword
 ' '           Text
-'Dict'        Name.Class
+'Dict'        Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -8960,7 +8960,7 @@
 'arg2'        Name.Variable
 ','           Punctuation
 ' '           Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '...'         Punctuation
 ' '           Text
 'arg3'        Name.Variable
@@ -9530,7 +9530,7 @@
 ' '           Text
 'passRenamedInterface' Name.Function
 '('           Punctuation
-'TestRenamedInterface' Name.Class
+'TestRenamedInterface' Name.Class.Ref
 ' '           Text
 'arg'         Name.Variable
 ')'           Punctuation
@@ -9546,7 +9546,7 @@
 ' '           Text
 'attribute'   Keyword
 ' '           Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'putForwardsAttr' Name.Variable
 ';'           Punctuation
@@ -9564,7 +9564,7 @@
 ' '           Text
 'attribute'   Keyword
 ' '           Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'putForwardsAttr2' Name.Variable
 ';'           Punctuation
@@ -9582,7 +9582,7 @@
 ' '           Text
 'attribute'   Keyword
 ' '           Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'putForwardsAttr3' Name.Variable
 ';'           Punctuation
@@ -9640,7 +9640,7 @@
 'arg1'        Name.Variable
 ','           Punctuation
 ' '           Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'arg2'        Name.Variable
 ')'           Punctuation
@@ -9659,7 +9659,7 @@
 '\n                            ' Text
 'optional'    Keyword
 ' '           Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'arg2'        Name.Variable
@@ -9671,7 +9671,7 @@
 '\n                            ' Text
 'optional'    Keyword
 ' '           Text
-'Dict'        Name.Class
+'Dict'        Name.Class.Ref
 ' '           Text
 'arg3'        Name.Variable
 ','           Punctuation
@@ -9704,14 +9704,14 @@
 '\n  '        Text
 'attribute'   Keyword
 ' '           Text
-'TestParentInterface' Name.Class
+'TestParentInterface' Name.Class.Ref
 ' '           Text
 'jsonifierShouldSkipThis2' Name.Variable
 ';'           Punctuation
 '\n  '        Text
 'attribute'   Keyword
 ' '           Text
-'TestCallbackInterface' Name.Class
+'TestCallbackInterface' Name.Class.Ref
 ' '           Text
 'jsonifierShouldSkipThis3' Name.Variable
 ';'           Punctuation
@@ -9757,7 +9757,7 @@
 ' '           Text
 ':'           Punctuation
 ' '           Text
-'TestParentInterface' Name.Class
+'TestParentInterface' Name.Class.Ref
 ' '           Text
 '{'           Punctuation
 '\n'          Text
@@ -9818,11 +9818,11 @@
 ';'           Punctuation
 '\n\n'        Text
 
-'ImplementedInterfaceParent' Name.Class
+'ImplementedInterfaceParent' Name.Class.Ref
 ' '           Text
 'implements'  Keyword
 ' '           Text
-'IndirectlyImplementedInterface' Name.Class
+'IndirectlyImplementedInterface' Name.Class.Ref
 ';'           Punctuation
 '\n\n'        Text
 
@@ -9878,7 +9878,7 @@
 ' '           Text
 ':'           Punctuation
 ' '           Text
-'ImplementedInterfaceParent' Name.Class
+'ImplementedInterfaceParent' Name.Class.Ref
 ' '           Text
 '{'           Punctuation
 '\n  '        Text
@@ -9980,7 +9980,7 @@
 ' '           Text
 ':'           Punctuation
 ' '           Text
-'DiamondImplements' Name.Class
+'DiamondImplements' Name.Class.Ref
 ' '           Text
 '{'           Punctuation
 '\n'          Text
@@ -10000,7 +10000,7 @@
 ' '           Text
 ':'           Punctuation
 ' '           Text
-'DiamondImplements' Name.Class
+'DiamondImplements' Name.Class.Ref
 ' '           Text
 '{'           Punctuation
 '\n'          Text
@@ -10009,51 +10009,51 @@
 ';'           Punctuation
 '\n'          Text
 
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'implements'  Keyword
 ' '           Text
-'DiamondBranch1A' Name.Class
+'DiamondBranch1A' Name.Class.Ref
 ';'           Punctuation
 '\n'          Text
 
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'implements'  Keyword
 ' '           Text
-'DiamondBranch1B' Name.Class
+'DiamondBranch1B' Name.Class.Ref
 ';'           Punctuation
 '\n'          Text
 
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'implements'  Keyword
 ' '           Text
-'DiamondBranch2A' Name.Class
+'DiamondBranch2A' Name.Class.Ref
 ';'           Punctuation
 '\n'          Text
 
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'implements'  Keyword
 ' '           Text
-'DiamondBranch2B' Name.Class
+'DiamondBranch2B' Name.Class.Ref
 ';'           Punctuation
 '\n'          Text
 
-'DiamondBranch1A' Name.Class
+'DiamondBranch1A' Name.Class.Ref
 ' '           Text
 'implements'  Keyword
 ' '           Text
-'DiamondImplements' Name.Class
+'DiamondImplements' Name.Class.Ref
 ';'           Punctuation
 '\n'          Text
 
-'DiamondBranch1B' Name.Class
+'DiamondBranch1B' Name.Class.Ref
 ' '           Text
 'implements'  Keyword
 ' '           Text
-'DiamondImplements' Name.Class
+'DiamondImplements' Name.Class.Ref
 ';'           Punctuation
 '\n\n'        Text
 
@@ -10063,11 +10063,11 @@
 ' '           Text
 ':'           Punctuation
 ' '           Text
-'ParentDict'  Name.Class
+'ParentDict'  Name.Class.Ref
 ' '           Text
 '{'           Punctuation
 '\n  '        Text
-'TestEnum'    Name.Class
+'TestEnum'    Name.Class.Ref
 ' '           Text
 'someEnum'    Name.Variable
 ';'           Punctuation
@@ -10132,7 +10132,7 @@
 '""'          Literal.String
 ';'           Punctuation
 '\n  '        Text
-'TestEnum'    Name.Class
+'TestEnum'    Name.Class.Ref
 ' '           Text
 'otherEnum'   Name.Variable
 ' '           Text
@@ -10208,7 +10208,7 @@
 'null'        Keyword.Constant
 ';'           Punctuation
 '\n  '        Text
-'TestCallback' Name.Class
+'TestCallback' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'someCallback' Name.Variable
@@ -10406,7 +10406,7 @@
 '#ifdef DEBUG' Comment.Preproc
 '\n  '        Text
 '('           Punctuation
-'EventInit'   Name.Class
+'EventInit'   Name.Class.Ref
 ' '           Text
 'or'          Keyword
 ' '           Text
@@ -10417,7 +10417,7 @@
 ';'           Punctuation
 '\n  '        Text
 '('           Punctuation
-'EventInit'   Name.Class
+'EventInit'   Name.Class.Ref
 ' '           Text
 'or'          Keyword
 ' '           Text
@@ -10429,7 +10429,7 @@
 ';'           Punctuation
 '\n  '        Text
 '('           Punctuation
-'HTMLElement' Name.Class
+'HTMLElement' Name.Class.Ref
 ' '           Text
 'or'          Keyword
 ' '           Text
@@ -10443,7 +10443,7 @@
 '// CustomEventInit is useful to test because it needs rooting.' Comment.Single
 '\n  '        Text
 '('           Punctuation
-'CustomEventInit' Name.Class
+'CustomEventInit' Name.Class.Ref
 ' '           Text
 'or'          Keyword
 ' '           Text
@@ -10454,7 +10454,7 @@
 ';'           Punctuation
 '\n  '        Text
 '('           Punctuation
-'CustomEventInit' Name.Class
+'CustomEventInit' Name.Class.Ref
 ' '           Text
 'or'          Keyword
 ' '           Text
@@ -10466,7 +10466,7 @@
 ';'           Punctuation
 '\n  '        Text
 '('           Punctuation
-'EventInit'   Name.Class
+'EventInit'   Name.Class.Ref
 ' '           Text
 'or'          Keyword
 ' '           Text
@@ -10481,7 +10481,7 @@
 ';'           Punctuation
 '\n  '        Text
 '('           Punctuation
-'CustomEventInit' Name.Class
+'CustomEventInit' Name.Class.Ref
 ' '           Text
 'or'          Keyword
 ' '           Text
@@ -10496,7 +10496,7 @@
 ';'           Punctuation
 '\n  '        Text
 '('           Punctuation
-'EventInit'   Name.Class
+'EventInit'   Name.Class.Ref
 ' '           Text
 'or'          Keyword
 ' '           Text
@@ -10511,7 +10511,7 @@
 ';'           Punctuation
 '\n  '        Text
 '('           Punctuation
-'CustomEventInit' Name.Class
+'CustomEventInit' Name.Class.Ref
 ' '           Text
 'or'          Keyword
 ' '           Text
@@ -10526,7 +10526,7 @@
 ';'           Punctuation
 '\n  '        Text
 '('           Punctuation
-'EventInit'   Name.Class
+'EventInit'   Name.Class.Ref
 ' '           Text
 'or'          Keyword
 ' '           Text
@@ -10542,7 +10542,7 @@
 ';'           Punctuation
 '\n  '        Text
 '('           Punctuation
-'CustomEventInit' Name.Class
+'CustomEventInit' Name.Class.Ref
 ' '           Text
 'or'          Keyword
 ' '           Text
@@ -10558,7 +10558,7 @@
 ';'           Punctuation
 '\n  '        Text
 '('           Punctuation
-'EventInit'   Name.Class
+'EventInit'   Name.Class.Ref
 ' '           Text
 'or'          Keyword
 ' '           Text
@@ -10574,7 +10574,7 @@
 ';'           Punctuation
 '\n  '        Text
 '('           Punctuation
-'CustomEventInit' Name.Class
+'CustomEventInit' Name.Class.Ref
 ' '           Text
 'or'          Keyword
 ' '           Text
@@ -10795,12 +10795,12 @@
 'requiredObject' Name.Variable
 ';'           Punctuation
 '\n\n  '      Text
-'CustomEventInit' Name.Class
+'CustomEventInit' Name.Class.Ref
 ' '           Text
 'customEventInit' Name.Variable
 ';'           Punctuation
 '\n  '        Text
-'TestDictionaryTypedef' Name.Class
+'TestDictionaryTypedef' Name.Class.Ref
 ' '           Text
 'dictionaryTypedef' Name.Variable
 ';'           Punctuation
@@ -10835,7 +10835,7 @@
 ' '           Text
 ':'           Punctuation
 ' '           Text
-'GrandparentDict' Name.Class
+'GrandparentDict' Name.Class.Ref
 ' '           Text
 '{'           Punctuation
 '\n  '        Text
@@ -10848,12 +10848,12 @@
 '5'           Literal.Number.Integer
 ';'           Punctuation
 '\n  '        Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 ' '           Text
 'someInterface' Name.Variable
 ';'           Punctuation
 '\n  '        Text
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '?'           Punctuation
 ' '           Text
 'someNullableInterface' Name.Variable
@@ -10863,7 +10863,7 @@
 'null'        Keyword.Constant
 ';'           Punctuation
 '\n  '        Text
-'TestExternalInterface' Name.Class
+'TestExternalInterface' Name.Class.Ref
 ' '           Text
 'someExternalInterface' Name.Variable
 ';'           Punctuation
@@ -10884,7 +10884,7 @@
 ' '           Text
 '{'           Punctuation
 '\n  '        Text
-'Dict'        Name.Class
+'Dict'        Name.Class.Ref
 ' '           Text
 'memberDict'  Name.Variable
 ';'           Punctuation
@@ -10910,7 +10910,7 @@
 '\n  '        Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'TestInterface' Name.Class
+'TestInterface' Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 'ourSequence2' Name.Variable
@@ -11012,19 +11012,19 @@
 ' '           Text
 '{'           Punctuation
 '\n  '        Text
-'Dict'        Name.Class
+'Dict'        Name.Class.Ref
 ' '           Text
 'dict'        Name.Variable
 ';'           Punctuation
 '\n  '        Text
-'DictContainingDict' Name.Class
+'DictContainingDict' Name.Class.Ref
 ' '           Text
 'dict2'       Name.Variable
 ';'           Punctuation
 '\n  '        Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'Dict'        Name.Class
+'Dict'        Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 'seq1'        Name.Variable
@@ -11034,7 +11034,7 @@
 '<'           Punctuation
 'sequence'    Keyword.Type
 '<'           Punctuation
-'Dict'        Name.Class
+'Dict'        Name.Class.Ref
 '>'           Punctuation
 '>'           Punctuation
 '?'           Punctuation
@@ -11046,7 +11046,7 @@
 '<'           Punctuation
 'sequence'    Keyword.Type
 '<'           Punctuation
-'Dict'        Name.Class
+'Dict'        Name.Class.Ref
 '>'           Punctuation
 '?'           Punctuation
 '>'           Punctuation
@@ -11072,7 +11072,7 @@
 '\n  '        Text
 'sequence'    Keyword.Type
 '<'           Punctuation
-'DictContainingSequence' Name.Class
+'DictContainingSequence' Name.Class.Ref
 '>'           Punctuation
 ' '           Text
 'seq6'        Name.Variable
@@ -11362,7 +11362,7 @@
 'myName'      Name.Variable
 ','           Punctuation
 ' '           Text
-'TestIndexedSetterInterface' Name.Class
+'TestIndexedSetterInterface' Name.Class.Ref
 ' '           Text
 'item'        Name.Variable
 ')'           Punctuation
@@ -11370,7 +11370,7 @@
 '\n  '        Text
 'getter'      Keyword
 ' '           Text
-'TestIndexedSetterInterface' Name.Class
+'TestIndexedSetterInterface' Name.Class.Ref
 ' '           Text
 '('           Punctuation
 'DOMString'   Keyword.Type
@@ -11402,7 +11402,7 @@
 'index'       Name.Variable
 ','           Punctuation
 ' '           Text
-'TestIndexedSetterInterface' Name.Class
+'TestIndexedSetterInterface' Name.Class.Ref
 ' '           Text
 'item'        Name.Variable
 ')'           Punctuation
@@ -11410,7 +11410,7 @@
 '\n  '        Text
 'getter'      Keyword
 ' '           Text
-'TestIndexedSetterInterface' Name.Class
+'TestIndexedSetterInterface' Name.Class.Ref
 ' '           Text
 '('           Punctuation
 'unsigned long' Keyword.Type
@@ -11432,7 +11432,7 @@
 'name'        Name.Variable
 ','           Punctuation
 ' '           Text
-'TestIndexedSetterInterface' Name.Class
+'TestIndexedSetterInterface' Name.Class.Ref
 ' '           Text
 'item'        Name.Variable
 ')'           Punctuation
@@ -11440,7 +11440,7 @@
 '\n  '        Text
 'getter'      Keyword
 ' '           Text
-'TestIndexedSetterInterface' Name.Class
+'TestIndexedSetterInterface' Name.Class.Ref
 ' '           Text
 '('           Punctuation
 'DOMString'   Keyword.Type
@@ -11460,7 +11460,7 @@
 ' '           Text
 ':'           Punctuation
 ' '           Text
-'TestIndexedSetterInterface' Name.Class
+'TestIndexedSetterInterface' Name.Class.Ref
 ' '           Text
 '{'           Punctuation
 '\n  '        Text

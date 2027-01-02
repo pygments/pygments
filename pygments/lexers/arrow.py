@@ -68,7 +68,7 @@ class ArrowLexer(RegexLexer):
                 Keyword.Reserved, Whitespace, Keyword.Type
             )),
             (IDENT + r'(\()', bygroups(
-                Name.Function, Punctuation
+                Name.Function.Call, Punctuation
             ), 'fargs'),
             (IDENT, Name.Variable),
             (r'\[', Punctuation, 'index'),

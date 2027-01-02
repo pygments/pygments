@@ -1,0 +1,46 @@
+---input---
+0x1p-2 0X1.FP+3 0x.8p0 0x1.p2 0x_1_0p1_2 0x1p2i
+0xFF 0x1.foo
+1_000.5 1e3 .5_5 1.e+2_0 1_0i 1e3i 0b101i 0o17i 0xFFi 0123i
+
+---tokens---
+'0x1p-2'      Literal.Number.Float
+' '           Text.Whitespace
+'0X1.FP+3'    Literal.Number.Float
+' '           Text.Whitespace
+'0x.8p0'      Literal.Number.Float
+' '           Text.Whitespace
+'0x1.p2'      Literal.Number.Float
+' '           Text.Whitespace
+'0x_1_0p1_2'  Literal.Number.Float
+' '           Text.Whitespace
+'0x1p2i'      Literal.Number
+'\n'          Text.Whitespace
+
+'0xFF'        Literal.Number.Hex
+' '           Text.Whitespace
+'0x1'         Literal.Number.Hex
+'.'           Punctuation
+'foo'         Name.Other
+'\n'          Text.Whitespace
+
+'1_000.5'     Literal.Number.Float
+' '           Text.Whitespace
+'1e3'         Literal.Number.Float
+' '           Text.Whitespace
+'.5_5'        Literal.Number.Float
+' '           Text.Whitespace
+'1.e+2_0'     Literal.Number.Float
+' '           Text.Whitespace
+'1_0i'        Literal.Number
+' '           Text.Whitespace
+'1e3i'        Literal.Number
+' '           Text.Whitespace
+'0b101i'      Literal.Number
+' '           Text.Whitespace
+'0o17i'       Literal.Number
+' '           Text.Whitespace
+'0xFFi'       Literal.Number
+' '           Text.Whitespace
+'0123i'       Literal.Number
+'\n'          Text.Whitespace

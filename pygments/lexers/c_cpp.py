@@ -39,7 +39,10 @@ class CFamilyLexer(RegexLexer):
     # This includes decimal separators matching.
     _decpart = r'\d(\'?\d)*'
     # Integer literal suffix (e.g. 'ull' or 'll').
-    _intsuffix = r'(([uU]?[zZ])|([zZ][uU])|([uU][lL]{0,2})|([lL]{1,2}[uU]?))?'
+    _intsuffix = r'(([uU][zZ])|([zZ][uU]?)|([uU][lL]{0,2})|([lL]{1,2}[uU]?))?'
+    # Floating-point literal suffix, with the extended floating-point
+    # suffixes of C++23 (e.g. 'f16' or 'bf16').
+    _floatsuffix = r'(?:[fF](?:16|32|64|128)|bf16|BF16|[fFlL])?'
 
     # Identifier regex with C and C++ Universal Character Name (UCN) support.
     _ident = r'(?!\d)(?:[\w$]|\\u[0-9a-fA-F]{4}|\\U[0-9a-fA-F]{8})+'
@@ -50,7 +53,7 @@ class CFamilyLexer(RegexLexer):
     # are embedded in larger regexes, that can cause the stuff*? to
     # match more than it would have if the regex had been used in
     # a standalone way ...
-    _comment_single = r'//(?:.|(?<=\\)\n)*\n'
+    _comment_single = r'//(?:\\[^\S\n]*\n|[^\n])*\n'
     _comment_multiline = r'/(?:\\\n)?[*](?:[^*]|[*](?!(?:\\\n)?/))*[*](?:\\\n)?/'
 
     # Regex to match optional comments
@@ -62,7 +65,7 @@ class CFamilyLexer(RegexLexer):
     # Skip complete comments so their ')' cannot end the parameter list.
     # Even when backtracking, a comment opener cannot be division and
     # a // comment cannot end at an escaped newline.
-    _signature = (r'\((?:[^;/"\')]|/(?!/|(?:\\\n)?[*])|'
+    _signature = (r'\((?!\s*[-+]?\.?\d)(?:[^;/"\')]|/(?!/|(?:\\\n)?[*])|'
                   rf'{_comment_single}(?<!\\\n)|{_comment_multiline})*\)')
 
     tokens = {
@@ -85,7 +88,7 @@ class CFamilyLexer(RegexLexer):
              bygroups(Whitespace, Name.Label, Whitespace, Punctuation)),
             (r'\n', Whitespace),
             (r'[^\S\n]+', Whitespace),
-            (r'\\\n', Text),  # line continuation
+            (r'\\[^\S\n]*\n', Text),  # line continuation
             (_comment_single, Comment.Single),
             (_comment_multiline, Comment.Multiline),
             # Open until EOF, so no ending delimiter
@@ -95,21 +98,25 @@ class CFamilyLexer(RegexLexer):
             include('keywords'),
             include('types'),
             (r'([LuU]|u8)?(")', bygroups(String.Affix, String), 'string'),
-            (r"([LuU]|u8)?(')(\\.|\\[0-7]{1,3}|\\x[a-fA-F0-9]{1,2}|[^\\\'\n])(')",
+            # Every character or escape can be matched in one way only, and a
+            # quote after a backslash does not start a literal that would run
+            # over all the escaped quotes after it, so that a literal without
+            # its closing quote fails in linear time.
+            (r"(?<!\\)([LuU]|u8)?(')((?:\\.|[^\\\'\n])+)(')",
              bygroups(String.Affix, String.Char, String.Char, String.Char)),
 
              # Hexadecimal floating-point literals (C11, C++17)
-            (r'0[xX](' + _hexpart + r'\.' + _hexpart + r'|\.' + _hexpart +
+            (r'0[xX](' + _hexpart + r'\.(' + _hexpart + r')?|\.' + _hexpart +
              r'|' + _hexpart + r')[pP][+-]?' + _hexpart + r'[lL]?', Number.Float),
 
-            (r'(-)?(' + _decpart + r'\.' + _decpart + r'|\.' + _decpart + r'|' +
-             _decpart + r')[eE][+-]?' + _decpart + r'[fFlL]?', Number.Float),
-            (r'(-)?((' + _decpart + r'\.(' + _decpart + r')?|\.' +
-             _decpart + r')[fFlL]?)|(' + _decpart + r'[fFlL])', Number.Float),
-            (r'(-)?0[xX]' + _hexpart + _intsuffix, Number.Hex),
-            (r'(-)?0[bB][01](\'?[01])*' + _intsuffix, Number.Bin),
-            (r'(-)?0(\'?[0-7])+' + _intsuffix, Number.Oct),
-            (r'(-)?' + _decpart + _intsuffix, Number.Integer),
+            (r'(' + _decpart + r'\.' + _decpart + r'|\.' + _decpart + r'|' +
+             _decpart + r')[eE][+-]?' + _decpart + _floatsuffix, Number.Float),
+            (r'((' + _decpart + r'\.(' + _decpart + r')?|\.' +
+             _decpart + r')' + _floatsuffix + r')|(' + _decpart + r'[fF])', Number.Float),
+            (r'0[xX]' + _hexpart + _intsuffix, Number.Hex),
+            (r'0[bB][01](\'?[01])*' + _intsuffix, Number.Bin),
+            (r'0(\'?[0-7])+' + _intsuffix, Number.Oct),
+            (_decpart + _intsuffix, Number.Integer),
             (r'[~!%^&*+=|?:<>/-]', Operator),
             (r'[()\[\],.]', Punctuation),
             (r'(true|false|NULL|nullptr)\b', Name.Builtin),
@@ -145,6 +152,20 @@ class CFamilyLexer(RegexLexer):
         ],
         'root': [
             include('whitespace'),
+            # Functions with an 'auto' return type. These must come before
+            # 'keywords', which would otherwise match 'auto' first. Without a
+            # body or a trailing return type, `auto name(...)` is a variable,
+            # as in `auto lock(mutex);`.
+            (r'(auto)(\s*[&*]+\s*|\s+)(' + _namespaced_ident +
+             r')(\([^;"\')]*?\))([^;{/"\']*)(\{)',
+             bygroups(Keyword, using(this), Name.Function, using(this),
+                      using(this), Punctuation),
+             'function'),
+            (r'(auto)(\s*[&*]+\s*|\s+)(' + _namespaced_ident +
+             r')(\([^;"\')]*?\))'
+             r'([^;{/"\'-]*(?:-(?!>)[^;{/"\'-]*)*->[^;/"\']*)(;)',
+             bygroups(Keyword, using(this), Name.Function, using(this),
+                      using(this), Punctuation)),
             include('keywords'),
             # functions
             (r'(' + _namespaced_ident + r'(?:[&*\s])+)'  # return arguments
@@ -202,12 +223,13 @@ class CFamilyLexer(RegexLexer):
             (r'('+_ws1+r')(include)('+_ws1+r')("[^"]+"|<[^>]+>)([^\S\n]*)([^\n]*)',
                 bygroups(using(this), Comment.Preproc, using(this),
                          Comment.PreprocFile, using(this), Comment.Single)),
-            (r'[^/\n]+', Comment.Preproc),
-            (r'/[*][\s\S]*?[*]/', Comment.Multiline),
+            # a backslash that does not start a line continuation
+            (r'(?:[^/\\\n]|\\(?![^\S\n]*\n))+', Comment.Preproc),
+            (r'/[*][\s\S]*?(?:[*]/|\Z)', Comment.Multiline),
             (r'//[^\n]*\n', Comment.Single, '#pop'),
             (r'/', Comment.Preproc),
-            (r'(?<=\\)\n', Comment.Preproc),
-            (r'\n', Comment.Preproc, '#pop'),
+            (r'\\[^\S\n]*\n', Comment.Preproc),
+            (r'\n', Whitespace, '#pop'),
         ],
         'if0': [
             (r'^\s*#if.*?(?<!\\)\n', Comment.Preproc, '#push'),
@@ -392,7 +414,27 @@ class CppLexer(CFamilyLexer):
     version_added = ''
     priority = 0.1
 
+    # Constructors and destructors have no return type, so the function rules
+    # of C do not see them.  The name can be qualified (``A::A``, ``A::~A``),
+    # and it is not a keyword that has a parenthesis after it, also one of the
+    # languages that build on this one, such as ``lambda`` in Pike.
+    _ctor_name = (
+        r'(?!(?:alignas|alignof|asm|catch|co_await|co_return|co_yield|decltype'
+        r'|delete|for|foreach|gauge|if|lambda|new|noexcept|operator|requires'
+        r'|return|sizeof|static_assert|switch|throw|typeid|while)\b)'
+        rf'(?:{CFamilyLexer._ident}\s*::\s*)*~?{CFamilyLexer._ident}')
+    # A parameter list that stops at a ``{`` or ``;``, so that an attempt that
+    # fails does not scan the rest of the text.
+    _ctor_signature = (
+        r'\((?:[^;{}/"\')]|/(?!/|(?:\\\n)?[*])|'
+        rf'{CFamilyLexer._comment_single}(?<!\\\n)|'
+        rf'{CFamilyLexer._comment_multiline})*\)')
+
     tokens = {
+        'statement': [
+            (r'\}', Punctuation, '#pop'),
+            inherit,
+        ],
         'statements': [
             # C++11 raw strings
             (r'((?:[LuU]|u8)?R)(")([^\\()\s]{,16})(\()([\s\S]*?)(\)\3)(")',
@@ -403,9 +445,41 @@ class CppLexer(CFamilyLexer):
              bygroups(Punctuation, Punctuation, Name.Decorator), 'annotation'),
             # C++11 attributes [[...]]
             (r'\[\[(?=[^\[\]]*\]\])', Punctuation, 'attribute'),
+            (CFamilyLexer._ident + r'(?=\s*::)', Name.Namespace.Ref),
             inherit,
         ],
         'root': [
+            (r'(public|protected|private)(' + CFamilyLexer._possible_comments + r')(:)(?!:)',
+             bygroups(Keyword, using(this, state='whitespace'), Operator)),
+            # C++26 annotations and C++11 attributes before a declaration
+            (r'(\[\[)(=)(' + CFamilyLexer._ident + r')',
+             bygroups(Punctuation, Punctuation, Name.Decorator), 'annotation'),
+            (r'\[\[(?=[^\[\]]*\]\])', Punctuation, 'attribute'),
+            # A constructor or destructor with a body, after the optional
+            # ``noexcept`` and the initializer list of a constructor.  The two
+            # are lexed apart, as ``noexcept :`` at the start of a text looks
+            # like a label.
+            (rf'({_ctor_name})({CFamilyLexer._possible_comments})'
+             rf'({_ctor_signature})'
+             rf'(\s*noexcept\b(?:\s*\([^;{{}}()]*\))?)?'
+             rf'(\s*:(?!:)[^;{{/"\']*)?(\s*)(\{{)',
+             bygroups(Name.Function, using(this, state='whitespace'),
+                      using(this), using(this, state='statement'),
+                      using(this, state='statement'),
+                      using(this, state='whitespace'), Punctuation),
+             'function'),
+            # ``= default;`` and ``= delete;``
+            (rf'({_ctor_name})({CFamilyLexer._possible_comments})'
+             rf'({_ctor_signature})(?=\s*=\s*(?:default|delete)\s*;)',
+             bygroups(Name.Function, using(this, state='whitespace'),
+                      using(this))),
+            # The declaration of a destructor, which is not a call of a macro
+            # because of the ``~``.
+            (rf'((?:{CFamilyLexer._ident}\s*::\s*)*~{CFamilyLexer._ident})'
+             rf'({CFamilyLexer._possible_comments})({_ctor_signature})'
+             r'(?=\s*(?:noexcept\b[^;{}]*)?;)',
+             bygroups(Name.Function, using(this, state='whitespace'),
+                      using(this))),
             inherit,
             # C++ Microsoft-isms
             (words(('virtual_inheritance', 'uuidof', 'super', 'extends', 'single_inheritance',
@@ -447,6 +521,8 @@ class CppLexer(CFamilyLexer):
         ],
         'keywords': [
             (r'(class|concept|typename)(\s+)', bygroups(Keyword, Whitespace), 'classname'),
+            (r'using(?=\s+(?:namespace\s+)?' + CFamilyLexer._ident + r'\s*::)',
+             Keyword, 'using-path'),
             (words((
                 'catch', 'const_cast', 'delete', 'dynamic_cast', 'explicit',
                 'export', 'friend', 'mutable', 'new', 'operator',
@@ -472,6 +548,14 @@ class CppLexer(CFamilyLexer):
             (r'inline\b', Keyword.Reserved),
             (CFamilyLexer._ident, Name.Namespace),
             include('statement')
+        ],
+        'using-path': [
+            include('whitespace'),
+            (r'namespace\b', Keyword),
+            (CFamilyLexer._ident, Name.Namespace),
+            (r'::', Punctuation),
+            (r';', Punctuation, '#pop'),
+            default('#pop'),
         ],
         'namespace-body': [
             (r'\}', Punctuation, '#pop'),

@@ -1,0 +1,20 @@
+---input---
+[alias]
+    lg = log --pretty=format:'%h'
+    k = x:"y"
+
+---tokens---
+'[alias]'     Keyword
+'\n    '      Text.Whitespace
+'lg'          Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"log --pretty=format:'%h'" Literal.String
+'\n    '      Text.Whitespace
+'k'           Name.Attribute
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'x:"y"'       Literal.String
+'\n'          Text.Whitespace

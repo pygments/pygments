@@ -1,0 +1,98 @@
+---input---
+String show(int n) { return n.toString(); }
+final result = list.map((e) => e);
+final field = list.map;
+class Point { Point.named(int x); }
+final point = Point.named(1);
+
+---tokens---
+'String'      Keyword.Type
+' '           Text.Whitespace
+'show'        Name
+'('           Punctuation
+'int'         Keyword.Type
+' '           Text.Whitespace
+'n'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'return'      Keyword
+' '           Text.Whitespace
+'n'           Name
+'.'           Punctuation
+'toString'    Name.Function.Call
+'('           Punctuation
+')'           Punctuation
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'final'       Keyword.Declaration
+' '           Text.Whitespace
+'result'      Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'list'        Name
+'.'           Punctuation
+'map'         Name.Function.Call
+'('           Punctuation
+'('           Punctuation
+'e'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+'>'           Operator
+' '           Text.Whitespace
+'e'           Name
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'final'       Keyword.Declaration
+' '           Text.Whitespace
+'field'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'list'        Name
+'.'           Punctuation
+'map'         Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'class'       Keyword.Declaration
+' '           Text.Whitespace
+'Point'       Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'Point'       Name
+'.'           Punctuation
+'named'       Name
+'('           Punctuation
+'int'         Keyword.Type
+' '           Text.Whitespace
+'x'           Name
+')'           Punctuation
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'final'       Keyword.Declaration
+' '           Text.Whitespace
+'point'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'Point'       Name
+'.'           Punctuation
+'named'       Name
+'('           Punctuation
+'1'           Literal.Number
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace

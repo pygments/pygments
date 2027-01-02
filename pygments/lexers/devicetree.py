@@ -80,11 +80,11 @@ class DevicetreeLexer(RegexLexer):
             include('macro'),
             # Overlay/fragment: &label { ... } or &{/path/to/node} { ... }
             (r'(&)(?:([A-Za-z_]\w*)|(\{)([^}]+)(\}))(' + _ws + r')(\{)',
-             bygroups(Operator, Name.Function, Punctuation, Name.Namespace,
+             bygroups(Operator, Name.Label, Punctuation, Name.Entity,
                       Punctuation, Comment.Multiline, Punctuation), 'node'),
             # Nodes
             (r'([^/*@\s&]{1,100}|/)(?:(@)((?:0x)?[0-9a-fA-F,]*))?(' + _ws + r')(\{)',
-             bygroups(Name.Function, Operator, Number.Integer,
+             bygroups(Name.Tag, Operator, Number.Integer,
                       Comment.Multiline, Punctuation), 'node'),
 
             default('statement'),
@@ -99,10 +99,10 @@ class DevicetreeLexer(RegexLexer):
             include('macro'),
             # Overlay/fragment: &label { ... } or &{/path/to/node} { ... }
             (r'(&)(?:([A-Za-z_]\w*)|(\{)([^}]+)(\}))(' + _ws + r')(\{)',
-             bygroups(Operator, Name.Function, Punctuation, Name.Namespace,
+             bygroups(Operator, Name.Label, Punctuation, Name.Entity,
                       Punctuation, Comment.Multiline, Punctuation), '#push'),
             (r'([^/*@\s&]{1,100}|/)(?:(@)((?:0x)?[0-9a-fA-F,]*))?(' + _ws + r')(\{)',
-             bygroups(Name.Function, Operator, Number.Integer,
+             bygroups(Name.Tag, Operator, Number.Integer,
                       Comment.Multiline, Punctuation), '#push'),
 
             include('statements'),
@@ -119,8 +119,12 @@ class DevicetreeLexer(RegexLexer):
             (r'\\', String),  # stray backslash
         ],
         'bytestring': [
+            include('whitespace'),
             (r'\]', Punctuation, '#pop'),
-            (r'[0-9a-fA-F]{2}', Number.Hex),
-            (r'\s+', Whitespace),
+            # a word of hex pairs is one token, so that a long one is not
+            # scanned again for every pair
+            (r'(?:[0-9a-fA-F]{2})+\b', Number.Hex),
+            # C preprocessor macros, e.g. [FOO_BYTE 01]
+            (r'[a-zA-Z_]\w*', Name.Attribute),
         ],
     }

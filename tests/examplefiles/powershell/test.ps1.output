@@ -53,7 +53,7 @@
 '('           Punctuation
 'Position'    Keyword
 '='           Punctuation
-'0'           Name
+'0'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text
 'Mandatory'   Keyword
@@ -75,7 +75,7 @@
 '('           Punctuation
 'Position'    Keyword
 '='           Punctuation
-'1'           Name
+'1'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text
 'Mandatory'   Keyword
@@ -97,7 +97,7 @@
 '('           Punctuation
 'Position'    Keyword
 '='           Punctuation
-'2'           Name
+'2'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text
 'Mandatory'   Keyword
@@ -116,7 +116,7 @@
 '('           Punctuation
 'Position'    Keyword
 '='           Punctuation
-'3'           Name
+'3'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text
 'Mandatory'   Keyword
@@ -139,7 +139,7 @@
 '('           Punctuation
 'Position'    Keyword
 '='           Punctuation
-'4'           Name
+'4'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text
 'Mandatory'   Keyword
@@ -158,7 +158,7 @@
 '('           Punctuation
 'Position'    Keyword
 '='           Punctuation
-'7'           Name
+'7'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text
 'Mandatory'   Keyword
@@ -184,7 +184,7 @@
 '('           Punctuation
 'Position'    Keyword
 '='           Punctuation
-'5'           Name
+'5'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text
 'Mandatory'   Keyword
@@ -203,7 +203,7 @@
 '('           Punctuation
 'Position'    Keyword
 '='           Punctuation
-'6'           Name
+'6'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text
 'Mandatory'   Keyword
@@ -222,7 +222,7 @@
 '('           Punctuation
 'Position'    Keyword
 '='           Punctuation
-'8'           Name
+'8'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text
 'Mandatory'   Keyword
@@ -234,7 +234,7 @@
 '[Int32]'     Name.Constant
 '$QueryTimeout' Name.Variable
 '='           Punctuation
-'600'         Name
+'600'         Literal.Number.Integer
 ','           Punctuation
 '\n'          Text
 
@@ -243,7 +243,7 @@
 '('           Punctuation
 'Position'    Keyword
 '='           Punctuation
-'9'           Name
+'9'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text
 'Mandatory'   Keyword
@@ -255,7 +255,7 @@
 '[Int32]'     Name.Constant
 '$ConnectionTimeout' Name.Variable
 '='           Punctuation
-'15'          Name
+'15'          Literal.Number.Integer
 '\n'          Text
 
 ')'           Punctuation
@@ -304,7 +304,7 @@
 '('           Punctuation
 'Position'    Keyword
 '='           Punctuation
-'0'           Name
+'0'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text
 'Mandatory'   Keyword
@@ -322,7 +322,7 @@
 '('           Punctuation
 'Position'    Keyword
 '='           Punctuation
-'1'           Name
+'1'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text
 'Mandatory'   Keyword
@@ -340,7 +340,7 @@
 '('           Punctuation
 'Position'    Keyword
 '='           Punctuation
-'2'           Name
+'2'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text
 'Mandatory'   Keyword
@@ -358,7 +358,7 @@
 '('           Punctuation
 'Position'    Keyword
 '='           Punctuation
-'3'           Name
+'3'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text
 'Mandatory'   Keyword
@@ -376,7 +376,7 @@
 '('           Punctuation
 'Position'    Keyword
 '='           Punctuation
-'4'           Name
+'4'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text
 'Mandatory'   Keyword
@@ -394,7 +394,7 @@
 '('           Punctuation
 'Position'    Keyword
 '='           Punctuation
-'5'           Name
+'5'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text
 'Mandatory'   Keyword
@@ -412,7 +412,7 @@
 '('           Punctuation
 'Position'    Keyword
 '='           Punctuation
-'6'           Name
+'6'           Literal.Number.Integer
 ','           Punctuation
 ' '           Text
 'Mandatory'   Keyword
@@ -569,7 +569,7 @@
 '.'           Punctuation
 'Tables'      Name
 '['           Punctuation
-'0'           Name
+'0'           Literal.Number.Integer
 ']'           Punctuation
 ')'           Punctuation
 '\n    '      Text
@@ -611,7 +611,7 @@
 ' '           Text
 '-eq'         Operator
 ' '           Text
-'0'           Name
+'0'           Literal.Number.Integer
 ')'           Punctuation
 '\n'          Text
 
@@ -722,7 +722,7 @@
 ' '           Text
 '-EventId'    Name
 ' '           Text
-'12345'       Name
+'12345'       Literal.Number.Integer
 ' '           Text
 '-Message'    Name
 ' '           Text
@@ -825,7 +825,7 @@
 ' '           Text
 '-EventId'    Name
 ' '           Text
-'12345'       Name
+'12345'       Literal.Number.Integer
 ' '           Text
 '-Message'    Name
 ' '           Text
@@ -859,7 +859,7 @@
 ' '           Text
 '-EventId'    Name
 ' '           Text
-'12345'       Name
+'12345'       Literal.Number.Integer
 ' '           Text
 '-Message'    Name
 ' '           Text
@@ -934,7 +934,7 @@
 ' '           Text
 '-EventId'    Name
 ' '           Text
-'12345'       Name
+'12345'       Literal.Number.Integer
 ' '           Text
 '-Message'    Name
 ' '           Text

@@ -10,14 +10,16 @@
 
 import re
 
-from pygments.lexer import RegexLexer, include, bygroups, using, default, words
+from pygments.lexer import RegexLexer, include, bygroups, using, default, \
+    inherit, words
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Whitespace
 
 from pygments.lexers.html import HtmlLexer
+from pygments.lexers.jvm import JavaLexer
 from pygments.lexers import _stan_builtins
 
-__all__ = ['ModelicaLexer', 'BugsLexer', 'JagsLexer', 'StanLexer']
+__all__ = ['ModelicaLexer', 'BugsLexer', 'JagsLexer', 'StanLexer', 'UmpleLexer']
 
 
 class ModelicaLexer(RegexLexer):
@@ -33,13 +35,13 @@ class ModelicaLexer(RegexLexer):
 
     flags = re.DOTALL | re.MULTILINE
 
-    _name = r"(?:'(?:[^\\']|\\.)+'|[a-zA-Z_]\w*)"
+    _name = r"(?:(?<!\\)'(?:[^\\']|\\.)+'|[a-zA-Z_]\w*)"
 
     tokens = {
         'whitespace': [
             (r'[\s\ufeff]+', Text),
             (r'//[^\n]*\n?', Comment.Single),
-            (r'/\*.*?\*/', Comment.Multiline)
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline)
         ],
         'root': [
             include('whitespace'),
@@ -252,7 +254,7 @@ class JagsLexer(RegexLexer):
         ],
         'comments': [
             # do not use stateful comments
-            (r'(?s)/\*.*?\*/', Comment.Multiline),
+            (r'(?s)/\*.*?(?:\*/|\Z)', Comment.Multiline),
             # Comments
             (r'#.*$', Comment.Single),
         ],
@@ -316,7 +318,7 @@ class StanLexer(RegexLexer):
             (r"\s+", Text),
         ],
         'comments': [
-            (r'(?s)/\*.*?\*/', Comment.Multiline),
+            (r'(?s)/\*.*?(?:\*/|\Z)', Comment.Multiline),
             # Comments
             (r'(//|#).*$', Comment.Single),
         ],
@@ -357,14 +359,14 @@ class StanLexer(RegexLexer):
             (r'[A-Za-z]\w*__\b', Name.Builtin.Pseudo),
             (r'({})\b'.format(r'|'.join(_stan_builtins.RESERVED)), Keyword.Reserved),
             # user-defined functions
-            (r'[A-Za-z]\w*(?=\s*\()]', Name.Function),
+            (r'[A-Za-z]\w*(?=\s*\()', Name.Function),
             # Imaginary Literals
             (r'[0-9]+(\.[0-9]*)?([eE][+-]?[0-9]+)?i', Number.Float),
             (r'\.[0-9]+([eE][+-]?[0-9]+)?i', Number.Float),
             (r'[0-9]+i', Number.Float),
-            # Real Literals
-            (r'[0-9]+(\.[0-9]*)?([eE][+-]?[0-9]+)?', Number.Float),
-            (r'\.[0-9]+([eE][+-]?[0-9]+)?', Number.Float),
+            # Real literals require a decimal point or an exponent.
+            (r'([0-9]+\.[0-9]*|\.[0-9]+)([eE][+-]?[0-9]+)?', Number.Float),
+            (r'[0-9]+[eE][+-]?[0-9]+', Number.Float),
             # Integer Literals
             (r'[0-9]+', Number.Integer),
             # Regular variable names
@@ -385,3 +387,86 @@ class StanLexer(RegexLexer):
             return 1.0
         else:
             return 0.0
+
+
+class UmpleLexer(JavaLexer):
+    """
+    For Umple source code.
+    """
+
+    name = 'Umple'
+    aliases = ['umple']
+    filenames = ['*.ump', '*.umpt']
+    mimetypes = []
+    url = 'https://cruise.umple.org/umple/'
+    version_added = '2.22'
+
+    tokens = {
+        'root': [
+            (words((
+                'activate', 'active', 'after', 'afterEvery', 'all', 'around',
+                'atomic', 'attr', 'attribute', 'before', 'custom',
+                'deactivate', 'debug', 'displayColor', 'displayColour',
+                'during', 'emit', 'entry', 'execute', 'exit', 'generate',
+                'generated', 'hops', 'include', 'includeFilter', 'inner',
+                'isA', 'isFeature', 'key', 'model', 'off', 'Off', 'on', 'On',
+                'pooled', 'position', 'position.association', 'post',
+                'prefix', 'primitive', 'queued', 'regex', 'require',
+                'singleton', 'sorted', 'sub', 'subclass', 'suffix', 'super',
+                'superclass', 'top', 'trace', 'unspecified'),
+                suffix=r'\b'), Keyword),
+            (words((
+                'around_proceed', 'assertAttribute', 'assertEqual',
+                'assertFalse', 'assertMethod', 'assertNull', 'assertTrue'),
+                suffix=r'\b'), Name.Function),
+            (words((
+                'autounique', 'const', 'defaulted', 'external', 'filter',
+                'final', 'Final', 'fixml', 'generic', 'immutable', 'inner',
+                'internal', 'ivar', 'lazy', 'mixset', 'pre', 'settable',
+                'statemachine', 'template', 'test', 'tracer', 'trait',
+                'unique'), suffix=r'\b'), Keyword.Declaration),
+            (r'((queued|pooled)?sm)\b', Keyword),
+            (words(('association', 'associationClass'), suffix=r'\b'),
+             Keyword.Declaration, 'associations'),
+            (r'(distributable)\b(\s+)(RMI|WS|off|forced)',
+             bygroups(Keyword.Reserved, Whitespace, Keyword.Reserved)),
+            (r'(depend)(\s+)([\w.]+\*?)',
+             bygroups(Keyword.Reserved, Whitespace, Keyword.Namespace)),
+            (r'(namespace)\b(\s+)([\w.]+\*?|-)(\s+)?(--redefine)?',
+             bygroups(Keyword.Namespace, Whitespace, Name.Namespace,
+                      Whitespace, Keyword)),
+            (r'(strictness)\b(\s+)', bygroups(Keyword.Reserved, Whitespace),
+             'strictness'),
+            (r'(use)\b(\s+)(\w+\.ump)\b',
+             bygroups(Keyword.Reserved, Whitespace, Name.Other)),
+            # attribute types
+            (words(('Boolean', 'Double', 'Float', 'Integer', 'String'),
+                   suffix=r'\b'), Keyword.Type),
+            # alternate languages
+            (words((
+                'Java', 'Php', 'RTCpp', 'SimpleCpp', 'Ruby', 'Cpp', 'Json',
+                'StructureDiagram', 'Yuml', 'Violet', 'Umlet', 'Simulate',
+                'TextUml', 'Scxml', 'GvStateDiagram', 'GvClassDiagram',
+                'GvFeatureDiagram', 'GvClassTrait',
+                'GvEntityRelationshipDiagram', 'Alloy', 'NuSMV',
+                'NuSMVOptimizer', 'Papyrus', 'Ecore', 'Xmi', 'Xtext', 'Sql',
+                'Umple', 'UmpleSelf', 'USE', 'Test', 'SimpleMetrics',
+                'Uigu2'), suffix=r'\b'), Keyword),
+            # operators
+            (words(('and', 'cardinality', 'giving', 'has', 'not', 'or',
+                    'until', 'where', 'xor'), suffix=r'\b'), Operator.Word),
+            # associations
+            (r'[0-9]+\.+[0-9*]+|<@>|->|--', Operator),
+            inherit,
+        ],
+        'associations': [
+            (r'(\s+)(\w[\w$]+)', bygroups(Whitespace, Name.Class), '#pop'),
+            (r'(\s*)([{}])', bygroups(Whitespace, Punctuation), '#pop'),
+            default('#pop'),
+        ],
+        'strictness': [
+            (words(('modelOnly', 'noExtraCode', 'none', 'allow', 'ignore',
+                    'expect', 'disallow'), suffix=r'\b'), Keyword, '#pop'),
+            default('#pop'),
+        ],
+    }

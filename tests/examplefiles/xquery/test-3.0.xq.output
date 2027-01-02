@@ -127,16 +127,16 @@
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n\t'        Text.Whitespace
-'sum'         Name.Function
+'sum'         Name.Function.Call
 '('           Punctuation
 '$'           Name.Variable
 'elms'        Name
 ' '           Text.Whitespace
 '!'           Operator
 ' '           Text.Whitespace
-'count'       Name.Function
+'count'       Name.Function.Call
 '('           Punctuation
-'tokenize'    Name.Function
+'tokenize'    Name.Function.Call
 '('           Punctuation
 '.'           Punctuation
 ','           Punctuation
@@ -246,7 +246,7 @@
 ' '           Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'local:bill'  Name.Function
+'local:bill'  Name.Function.Call
 '('           Punctuation
 '$'           Name.Variable
 'node'        Name
@@ -262,7 +262,7 @@
 ' '           Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'local:btitle' Name.Function
+'local:btitle' Name.Function.Call
 '('           Punctuation
 '$'           Name.Variable
 'node'        Name
@@ -278,7 +278,7 @@
 ' '           Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'local:section-id' Name.Function
+'local:section-id' Name.Function.Call
 '('           Punctuation
 '$'           Name.Variable
 'node'        Name
@@ -294,7 +294,7 @@
 ' '           Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'local:bill-text' Name.Function
+'local:bill-text' Name.Function.Call
 '('           Punctuation
 '$'           Name.Variable
 'node'        Name
@@ -310,7 +310,7 @@
 ' '           Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'local:strike' Name.Function
+'local:strike' Name.Function.Call
 '('           Punctuation
 '$'           Name.Variable
 'node'        Name
@@ -320,7 +320,7 @@
 ' '           Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'local:passthru' Name.Function
+'local:passthru' Name.Function.Call
 '('           Punctuation
 '$'           Name.Variable
 'node'        Name
@@ -542,9 +542,9 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'upper-case'  Name.Function
+'upper-case'  Name.Function.Call
 '('           Punctuation
-'substring'   Name.Function
+'substring'   Name.Function.Call
 '('           Punctuation
 '$'           Name.Variable
 'item'        Name
@@ -1238,14 +1238,14 @@
 ' '           Text.Whitespace
 'in'          Operator.Word
 ' '           Text.Whitespace
-'doc'         Name.Function
+'doc'         Name.Function.Call
 '('           Punctuation
 '"/db/doc-with-indexes.xml"' Literal.String.Double
 ')'           Punctuation
 '//'          Punctuation
 'tei:p'       Name.Tag
 '['           Punctuation
-'other:query' Name.Function
+'other:query' Name.Function.Call
 '('           Punctuation
 '.'           Punctuation
 ','           Punctuation
@@ -1266,7 +1266,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'other:score' Name.Function
+'other:score' Name.Function.Call
 '('           Punctuation
 '$'           Name.Variable
 'hit'         Name
@@ -1303,7 +1303,7 @@
 '>'           Name.Tag
 ','           Punctuation
 '\n\t\t'      Text.Whitespace
-'other:summarize' Name.Function
+'other:summarize' Name.Function.Call
 '('           Punctuation
 '$'           Name.Variable
 'hit'         Name
@@ -1347,7 +1347,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'other:uri'   Name.Function
+'other:uri'   Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -1396,7 +1396,7 @@
 ' '           Text.Whitespace
 '>'           Operator
 ' '           Text.Whitespace
-'math:pow'    Name.Function
+'math:pow'    Name.Function.Call
 '('           Punctuation
 '1024'        Literal.Number.Integer
 ','           Punctuation
@@ -1408,7 +1408,7 @@
 'then'        Keyword
 '\n\t\t'      Text.Whitespace
 '('           Punctuation
-'math:pow'    Name.Function
+'math:pow'    Name.Function.Call
 '('           Punctuation
 '1024'        Literal.Number.Integer
 ','           Punctuation
@@ -1429,7 +1429,7 @@
 ' '           Text.Whitespace
 '>'           Operator
 ' '           Text.Whitespace
-'math:pow'    Name.Function
+'math:pow'    Name.Function.Call
 '('           Punctuation
 '1024'        Literal.Number.Integer
 ','           Punctuation
@@ -1441,7 +1441,7 @@
 'then'        Keyword
 '\n\t\t'      Text.Whitespace
 '('           Punctuation
-'math:pow'    Name.Function
+'math:pow'    Name.Function.Call
 '('           Punctuation
 '1024'        Literal.Number.Integer
 ','           Punctuation
@@ -1464,7 +1464,7 @@
 '\n\t'        Text.Whitespace
 'return'      Keyword
 '\n\t\t'      Text.Whitespace
-'format-number' Name.Function
+'format-number' Name.Function.Call
 '('           Punctuation
 '$'           Name.Variable
 'bytes'       Name
@@ -1741,7 +1741,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'upper-case'  Name.Function
+'upper-case'  Name.Function.Call
 '#'           Keyword.Type
 '1'           Literal.Number.Integer
 '\n'          Text.Whitespace
@@ -1764,7 +1764,7 @@
 ' '           Text.Whitespace
 ':='          Operator
 ' '           Text.Whitespace
-'upper-case'  Name.Function
+'upper-case'  Name.Function.Call
 '#'           Keyword.Type
 '1'           Literal.Number.Integer
 '\n'          Text.Whitespace
@@ -1782,7 +1782,7 @@
 ' '           Literal
 '{'           Punctuation
 '\n        '  Text.Whitespace
-'local:apply-all' Name.Function
+'local:apply-all' Name.Function.Call
 '('           Punctuation
 '$'           Name.Variable
 'to-upper'    Name
@@ -1809,9 +1809,9 @@
 '>'           Name.Tag
 ','           Punctuation
 '\n        '  Text.Whitespace
-'local:apply-all-long' Name.Function
+'local:apply-all-long' Name.Function.Call
 '('           Punctuation
-'lower-case'  Name.Function
+'lower-case'  Name.Function.Call
 '#'           Keyword.Type
 '1'           Literal.Number.Integer
 ','           Punctuation

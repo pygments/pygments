@@ -1,0 +1,22 @@
+---input---
+1.5f32
+2f64
+3.5e-2f64
+2e3f32
+1.5
+
+---tokens---
+'1.5f32'      Literal.Number.Float
+'\n'          Text.Whitespace
+
+'2f64'        Literal.Number.Float
+'\n'          Text.Whitespace
+
+'3.5e-2f64'   Literal.Number.Float
+'\n'          Text.Whitespace
+
+'2e3f32'      Literal.Number.Float
+'\n'          Text.Whitespace
+
+'1.5'         Literal.Number.Float
+'\n'          Text.Whitespace

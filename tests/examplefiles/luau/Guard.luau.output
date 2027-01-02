@@ -7,21 +7,21 @@
 ' '           Text.Whitespace
 'Check'       Name.Class
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 '>'           Punctuation
 ' '           Text.Whitespace
 '='           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'Value'       Name.Class
+'Value'       Name.Class.Ref
 ':'           Punctuation
 ' '           Text.Whitespace
-'unknown'     Name.Class
+'unknown'     Name.Class.Ref
 ')'           Punctuation
 ' '           Text.Whitespace
 '->'          Punctuation
 ' '           Text.Whitespace
-'T'           Name.Class
+'T'           Name.Class.Ref
 '\n\n'        Text.Whitespace
 
 '-- Luau Primitive Types' Comment.Single
@@ -32,9 +32,9 @@
 'Any'         Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'any'         Name.Class
+'any'         Name.Class.Ref
 '>'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -57,9 +57,9 @@
 'Boolean'     Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'boolean'     Name.Class
+'boolean'     Name.Class.Ref
 '>'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -69,9 +69,9 @@
 'Value'       Name.Variable
 ')'           Punctuation
 '\n\t'        Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
-'type'        Name.Function
+'type'        Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ')'           Punctuation
@@ -96,9 +96,9 @@
 'Thread'      Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'thread'      Name.Class
+'thread'      Name.Class.Ref
 '>'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -108,9 +108,9 @@
 'Value'       Name.Variable
 ')'           Punctuation
 '\n\t'        Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
-'type'        Name.Function
+'type'        Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ')'           Punctuation
@@ -135,9 +135,9 @@
 'Nil'         Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'nil'         Name.Class
+'nil'         Name.Class.Ref
 '>'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -147,7 +147,7 @@
 'Value'       Name.Variable
 ')'           Punctuation
 '\n\t'        Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ' '           Text.Whitespace
@@ -162,7 +162,7 @@
 ' '           Text.Whitespace
 '::'          Punctuation
 ' '           Text.Whitespace
-'any'         Name.Class
+'any'         Name.Class.Ref
 '\n'          Text.Whitespace
 
 'end'         Keyword.Reserved
@@ -173,9 +173,9 @@
 'Number'      Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'number'      Name.Class
+'number'      Name.Class.Ref
 '>'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -185,9 +185,9 @@
 'Value'       Name.Variable
 ')'           Punctuation
 '\n\t'        Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
-'type'        Name.Function
+'type'        Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ')'           Punctuation
@@ -199,7 +199,7 @@
 '"'           Literal.String.Double
 ')'           Punctuation
 '\n\t'        Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ' '           Text.Whitespace
@@ -221,9 +221,9 @@
 'String'      Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'string'      Name.Class
+'string'      Name.Class.Ref
 '>'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -233,9 +233,9 @@
 'Value'       Name.Variable
 ')'           Punctuation
 '\n\t'        Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
-'type'        Name.Function
+'type'        Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ')'           Punctuation
@@ -264,38 +264,38 @@
 ' '           Text.Whitespace
 'Or'          Name.Function
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
-'U'           Name.Class
+'U'           Name.Class.Ref
 '>'           Punctuation
 '('           Punctuation
 'Left'        Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 '>'           Punctuation
 ','           Punctuation
 ' '           Text.Whitespace
 'Right'       Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'U'           Name.Class
+'U'           Name.Class.Ref
 '>'           Punctuation
 ')'           Punctuation
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 ' '           Text.Whitespace
 '|'           Punctuation
 ' '           Text.Whitespace
-'U'           Name.Class
+'U'           Name.Class.Ref
 '>'           Punctuation
 '\n\t'        Text.Whitespace
 'return'      Keyword.Reserved
@@ -311,7 +311,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'pcall'       Name.Function
+'pcall'       Name.Function.Call
 '('           Punctuation
 'Left'        Name.Variable
 ','           Punctuation
@@ -331,7 +331,7 @@
 ' '           Text.Whitespace
 '::'          Punctuation
 ' '           Text.Whitespace
-'any'         Name.Class
+'any'         Name.Class.Ref
 '\n\t\t'      Text.Whitespace
 'end'         Keyword.Reserved
 '\n\n\t\t'    Text.Whitespace
@@ -341,7 +341,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'pcall'       Name.Function
+'pcall'       Name.Function.Call
 '('           Punctuation
 'Right'       Name.Variable
 ','           Punctuation
@@ -361,11 +361,11 @@
 ' '           Text.Whitespace
 '::'          Punctuation
 ' '           Text.Whitespace
-'any'         Name.Class
+'any'         Name.Class.Ref
 '\n\t\t'      Text.Whitespace
 'end'         Keyword.Reserved
 '\n\n\t\t'    Text.Whitespace
-'error'       Name.Function
+'error'       Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'Union check failed' Literal.String.Double
@@ -384,38 +384,38 @@
 ' '           Text.Whitespace
 'And'         Name.Function
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
-'U'           Name.Class
+'U'           Name.Class.Ref
 '>'           Punctuation
 '('           Punctuation
 'Left'        Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 '>'           Punctuation
 ','           Punctuation
 ' '           Text.Whitespace
 'Right'       Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'U'           Name.Class
+'U'           Name.Class.Ref
 '>'           Punctuation
 ')'           Punctuation
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 ' '           Text.Whitespace
 '&'           Punctuation
 ' '           Text.Whitespace
-'U'           Name.Class
+'U'           Name.Class.Ref
 '>'           Punctuation
 '\n\t'        Text.Whitespace
 'return'      Keyword.Reserved
@@ -431,7 +431,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'pcall'       Name.Function
+'pcall'       Name.Function.Call
 '('           Punctuation
 'Left'        Name.Variable
 ','           Punctuation
@@ -447,7 +447,7 @@
 ' '           Text.Whitespace
 'then'        Keyword.Reserved
 '\n\t\t\t'    Text.Whitespace
-'error'       Name.Function
+'error'       Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'Intersection check failed' Literal.String.Double
@@ -462,7 +462,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'pcall'       Name.Function
+'pcall'       Name.Function.Call
 '('           Punctuation
 'Right'       Name.Variable
 ','           Punctuation
@@ -478,7 +478,7 @@
 ' '           Text.Whitespace
 'then'        Keyword.Reserved
 '\n\t\t\t'    Text.Whitespace
-'error'       Name.Function
+'error'       Name.Function.Call
 '('           Punctuation
 '"'           Literal.String.Double
 'Intersection check failed' Literal.String.Double
@@ -493,7 +493,7 @@
 ' '           Text.Whitespace
 '::'          Punctuation
 ' '           Text.Whitespace
-'any'         Name.Class
+'any'         Name.Class.Ref
 '\n\t'        Text.Whitespace
 'end'         Keyword.Reserved
 '\n'          Text.Whitespace
@@ -510,26 +510,26 @@
 ' '           Text.Whitespace
 'Optional'    Name.Function
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 '>'           Punctuation
 '('           Punctuation
 'Check'       Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 '>'           Punctuation
 ')'           Punctuation
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 ' '           Text.Whitespace
 '|'           Punctuation
 ' '           Text.Whitespace
-'nil'         Name.Class
+'nil'         Name.Class.Ref
 '>'           Punctuation
 '\n\t'        Text.Whitespace
 'return'      Keyword.Reserved
@@ -557,7 +557,7 @@
 '\n\t\t\t'    Text.Whitespace
 'return'      Keyword.Reserved
 ' '           Text.Whitespace
-'Check'       Name.Function
+'Check'       Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ')'           Punctuation
@@ -576,19 +576,19 @@
 ' '           Text.Whitespace
 'Literal'     Name.Function
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 '>'           Punctuation
 '('           Punctuation
 'Literal'     Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'T'           Name.Class
+'T'           Name.Class.Ref
 ')'           Punctuation
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 '>'           Punctuation
 '\n\t'        Text.Whitespace
 'return'      Keyword.Reserved
@@ -598,7 +598,7 @@
 'Value'       Name.Variable
 ')'           Punctuation
 '\n\t\t'      Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ' '           Text.Whitespace
@@ -613,7 +613,7 @@
 ' '           Text.Whitespace
 '::'          Punctuation
 ' '           Text.Whitespace
-'any'         Name.Class
+'any'         Name.Class.Ref
 '\n\t'        Text.Whitespace
 'end'         Keyword.Reserved
 '\n'          Text.Whitespace
@@ -627,40 +627,40 @@
 ' '           Text.Whitespace
 'Map'         Name.Function
 '<'           Punctuation
-'K'           Name.Class
+'K'           Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
-'V'           Name.Class
+'V'           Name.Class.Ref
 '>'           Punctuation
 '('           Punctuation
 'KeyCheck'    Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'K'           Name.Class
+'K'           Name.Class.Ref
 '>'           Punctuation
 ','           Punctuation
 ' '           Text.Whitespace
 'ValueCheck'  Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'V'           Name.Class
+'V'           Name.Class.Ref
 '>'           Punctuation
 ')'           Punctuation
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
 '{'           Punctuation
 ' '           Text.Whitespace
 '['           Punctuation
-'K'           Name.Class
+'K'           Name.Class.Ref
 ']:'          Punctuation
 ' '           Text.Whitespace
-'V'           Name.Class
+'V'           Name.Class.Ref
 ' '           Text.Whitespace
 '}'           Punctuation
 '>'           Punctuation
@@ -672,9 +672,9 @@
 'Value'       Name.Variable
 ')'           Punctuation
 '\n\t\t'      Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
-'type'        Name.Function
+'type'        Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ')'           Punctuation
@@ -699,16 +699,16 @@
 ' '           Text.Whitespace
 '::'          Punctuation
 ' '           Text.Whitespace
-'any'         Name.Class
+'any'         Name.Class.Ref
 ' '           Text.Whitespace
 'do'          Keyword.Reserved
 '\n\t\t\t'    Text.Whitespace
-'KeyCheck'    Name.Function
+'KeyCheck'    Name.Function.Call
 '('           Punctuation
 'k'           Name.Variable
 ')'           Punctuation
 '\n\t\t\t'    Text.Whitespace
-'ValueCheck'  Name.Function
+'ValueCheck'  Name.Function.Call
 '('           Punctuation
 'v'           Name.Variable
 ')'           Punctuation
@@ -721,7 +721,7 @@
 ' '           Text.Whitespace
 '::'          Punctuation
 ' '           Text.Whitespace
-'any'         Name.Class
+'any'         Name.Class.Ref
 '\n\t'        Text.Whitespace
 'end'         Keyword.Reserved
 '\n'          Text.Whitespace
@@ -735,40 +735,40 @@
 ' '           Text.Whitespace
 'Set'         Name.Function
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 '>'           Punctuation
 '('           Punctuation
 'Check'       Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 '>'           Punctuation
 ')'           Punctuation
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
 '{'           Punctuation
 ' '           Text.Whitespace
 '['           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 ']:'          Punctuation
 ' '           Text.Whitespace
-'boolean'     Name.Class
+'boolean'     Name.Class.Ref
 ' '           Text.Whitespace
 '}'           Punctuation
 '>'           Punctuation
 '\n\t'        Text.Whitespace
 'return'      Keyword.Reserved
 ' '           Text.Whitespace
-'Map'         Name.Function
+'Map'         Name.Function.Call
 '('           Punctuation
 'Check'       Name.Variable
 ','           Punctuation
 ' '           Text.Whitespace
-'Literal'     Name.Function
+'Literal'     Name.Function.Call
 '('           Punctuation
 'true'        Keyword.Constant
 ')'           Punctuation
@@ -784,24 +784,24 @@
 ' '           Text.Whitespace
 'List'        Name.Function
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 '>'           Punctuation
 '('           Punctuation
 'Check'       Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 '>'           Punctuation
 ')'           Punctuation
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
 '{'           Punctuation
 ' '           Text.Whitespace
-'T'           Name.Class
+'T'           Name.Class.Ref
 ' '           Text.Whitespace
 '}'           Punctuation
 '>'           Punctuation
@@ -813,9 +813,9 @@
 'Value'       Name.Variable
 ')'           Punctuation
 '\n\t\t'      Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
-'type'        Name.Function
+'type'        Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ')'           Punctuation
@@ -838,25 +838,25 @@
 ' '           Text.Whitespace
 'table'       Name.Builtin
 '.'           Punctuation
-'maxn'        Name.Function
+'maxn'        Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ' '           Text.Whitespace
 '::'          Punctuation
 ' '           Text.Whitespace
-'any'         Name.Class
+'any'         Name.Class.Ref
 ')'           Punctuation
 ' '           Text.Whitespace
 'do'          Keyword.Reserved
 '\n\t\t\t'    Text.Whitespace
-'Check'       Name.Function
+'Check'       Name.Function.Call
 '('           Punctuation
 '('           Punctuation
 'Value'       Name.Variable
 ' '           Text.Whitespace
 '::'          Punctuation
 ' '           Text.Whitespace
-'any'         Name.Class
+'any'         Name.Class.Ref
 ')'           Punctuation
 '['           Punctuation
 'i'           Name.Variable
@@ -870,7 +870,7 @@
 ' '           Text.Whitespace
 '::'          Punctuation
 ' '           Text.Whitespace
-'any'         Name.Class
+'any'         Name.Class.Ref
 '\n\t'        Text.Whitespace
 'end'         Keyword.Reserved
 '\n'          Text.Whitespace
@@ -886,9 +886,9 @@
 'Integer'     Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'number'      Name.Class
+'number'      Name.Class.Ref
 '>'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -898,9 +898,9 @@
 'Value'       Name.Variable
 ')'           Punctuation
 '\n\t'        Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
-'type'        Name.Function
+'type'        Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ')'           Punctuation
@@ -912,7 +912,7 @@
 '"'           Literal.String.Double
 ')'           Punctuation
 '\n\t'        Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ' '           Text.Whitespace
@@ -942,13 +942,13 @@
 'Min'         Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'number'      Name.Class
+'number'      Name.Class.Ref
 ')'           Punctuation
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'number'      Name.Class
+'number'      Name.Class.Ref
 '>'           Punctuation
 '\n\t'        Text.Whitespace
 'return'      Keyword.Reserved
@@ -958,9 +958,9 @@
 'Value'       Name.Variable
 ')'           Punctuation
 '\n\t\t'      Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
-'type'        Name.Function
+'type'        Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ')'           Punctuation
@@ -972,7 +972,7 @@
 '"'           Literal.String.Double
 ')'           Punctuation
 '\n\t\t'      Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ' '           Text.Whitespace
@@ -1000,13 +1000,13 @@
 'Max'         Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'number'      Name.Class
+'number'      Name.Class.Ref
 ')'           Punctuation
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'number'      Name.Class
+'number'      Name.Class.Ref
 '>'           Punctuation
 '\n\t'        Text.Whitespace
 'return'      Keyword.Reserved
@@ -1016,9 +1016,9 @@
 'Value'       Name.Variable
 ')'           Punctuation
 '\n\t\t'      Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
-'type'        Name.Function
+'type'        Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ')'           Punctuation
@@ -1030,7 +1030,7 @@
 '"'           Literal.String.Double
 ')'           Punctuation
 '\n\t\t'      Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ' '           Text.Whitespace
@@ -1058,19 +1058,19 @@
 'Min'         Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'number'      Name.Class
+'number'      Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
 'Max'         Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'number'      Name.Class
+'number'      Name.Class.Ref
 ')'           Punctuation
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'number'      Name.Class
+'number'      Name.Class.Ref
 '>'           Punctuation
 '\n\t'        Text.Whitespace
 'return'      Keyword.Reserved
@@ -1080,9 +1080,9 @@
 'Value'       Name.Variable
 ')'           Punctuation
 '\n\t\t'      Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
-'type'        Name.Function
+'type'        Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ')'           Punctuation
@@ -1094,7 +1094,7 @@
 '"'           Literal.String.Double
 ')'           Punctuation
 '\n\t\t'      Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ' '           Text.Whitespace
@@ -1103,7 +1103,7 @@
 'Min'         Name.Variable
 ')'           Punctuation
 '\n\t\t'      Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ' '           Text.Whitespace
@@ -1130,9 +1130,9 @@
 'CFrame'      Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'CFrame'      Name.Class
+'CFrame'      Name.Class.Ref
 '>'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -1142,9 +1142,9 @@
 'Value'       Name.Variable
 ')'           Punctuation
 '\n\t'        Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
-'typeof'      Name.Function
+'typeof'      Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ')'           Punctuation
@@ -1156,7 +1156,7 @@
 '"'           Literal.String.Double
 ')'           Punctuation
 '\n\t'        Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ' '           Text.Whitespace
@@ -1178,9 +1178,9 @@
 'Color3'      Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'Color3'      Name.Class
+'Color3'      Name.Class.Ref
 '>'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -1190,9 +1190,9 @@
 'Value'       Name.Variable
 ')'           Punctuation
 '\n\t'        Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
-'typeof'      Name.Function
+'typeof'      Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ')'           Punctuation
@@ -1204,7 +1204,7 @@
 '"'           Literal.String.Double
 ')'           Punctuation
 '\n\t'        Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ' '           Text.Whitespace
@@ -1226,9 +1226,9 @@
 'DateTime'    Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'DateTime'    Name.Class
+'DateTime'    Name.Class.Ref
 '>'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -1238,9 +1238,9 @@
 'Value'       Name.Variable
 ')'           Punctuation
 '\n\t'        Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
-'typeof'      Name.Function
+'typeof'      Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ')'           Punctuation
@@ -1265,9 +1265,9 @@
 'Instance'    Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'Instance'    Name.Class
+'Instance'    Name.Class.Ref
 '>'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -1277,9 +1277,9 @@
 'Value'       Name.Variable
 ')'           Punctuation
 '\n\t'        Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
-'typeof'      Name.Function
+'typeof'      Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ')'           Punctuation
@@ -1304,9 +1304,9 @@
 'Vector2'     Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'Vector2'     Name.Class
+'Vector2'     Name.Class.Ref
 '>'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -1316,9 +1316,9 @@
 'Value'       Name.Variable
 ')'           Punctuation
 '\n\t'        Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
-'typeof'      Name.Function
+'typeof'      Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ')'           Punctuation
@@ -1330,7 +1330,7 @@
 '"'           Literal.String.Double
 ')'           Punctuation
 '\n\t'        Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ' '           Text.Whitespace
@@ -1352,9 +1352,9 @@
 'Vector2int16' Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'Vector2int16' Name.Class
+'Vector2int16' Name.Class.Ref
 '>'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -1364,9 +1364,9 @@
 'Value'       Name.Variable
 ')'           Punctuation
 '\n\t'        Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
-'typeof'      Name.Function
+'typeof'      Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ')'           Punctuation
@@ -1391,9 +1391,9 @@
 'Vector3'     Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'Vector3'     Name.Class
+'Vector3'     Name.Class.Ref
 '>'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -1403,9 +1403,9 @@
 'Value'       Name.Variable
 ')'           Punctuation
 '\n\t'        Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
-'typeof'      Name.Function
+'typeof'      Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ')'           Punctuation
@@ -1417,7 +1417,7 @@
 '"'           Literal.String.Double
 ')'           Punctuation
 '\n\t'        Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ' '           Text.Whitespace
@@ -1439,9 +1439,9 @@
 'Vector3int16' Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'Vector3int16' Name.Class
+'Vector3int16' Name.Class.Ref
 '>'           Punctuation
 ' '           Text.Whitespace
 '='           Operator
@@ -1451,9 +1451,9 @@
 'Value'       Name.Variable
 ')'           Punctuation
 '\n\t'        Text.Whitespace
-'assert'      Name.Function
+'assert'      Name.Function.Call
 '('           Punctuation
-'typeof'      Name.Function
+'typeof'      Name.Function.Call
 '('           Punctuation
 'Value'       Name.Variable
 ')'           Punctuation
@@ -1482,33 +1482,33 @@
 ' '           Text.Whitespace
 'Check'       Name.Function
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 '>'           Punctuation
 '('           Punctuation
 'Check'       Name.Variable
 ':'           Punctuation
 ' '           Text.Whitespace
-'Check'       Name.Class
+'Check'       Name.Class.Ref
 '<'           Punctuation
-'T'           Name.Class
+'T'           Name.Class.Ref
 '>'           Punctuation
 ')'           Punctuation
 ':'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'Value'       Name.Class
+'Value'       Name.Class.Ref
 ':'           Punctuation
 ' '           Text.Whitespace
-'unknown'     Name.Class
+'unknown'     Name.Class.Ref
 ')'           Punctuation
 ' '           Text.Whitespace
 '->'          Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
-'boolean'     Name.Class
+'boolean'     Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
-'T'           Name.Class
+'T'           Name.Class.Ref
 ')'           Punctuation
 '\n\t'        Text.Whitespace
 'return'      Keyword.Reserved
@@ -1520,7 +1520,7 @@
 '\n\t\t'      Text.Whitespace
 'return'      Keyword.Reserved
 ' '           Text.Whitespace
-'pcall'       Name.Function
+'pcall'       Name.Function.Call
 '('           Punctuation
 'Check'       Name.Variable
 ','           Punctuation

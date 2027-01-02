@@ -1,0 +1,13 @@
+---input---
+x = 1-2'000u;
+
+---tokens---
+'x'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'-'           Operator
+"2'000u"      Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace

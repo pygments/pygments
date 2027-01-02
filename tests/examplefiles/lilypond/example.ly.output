@@ -124,7 +124,7 @@
 'define-music-function' Name.Builtin.SchemeFunction
 ' '           Text.Whitespace
 '('           Punctuation
-'music'       Name.Function
+'music'       Name.Function.Call
 ' '           Text.Whitespace
 'n'           Name.Variable
 ')'           Punctuation
@@ -140,7 +140,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 '('           Punctuation
-'repeated'    Name.Function
+'repeated'    Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'make-list'   Name.Builtin.SchemeBuiltin
@@ -152,7 +152,7 @@
 ')'           Punctuation
 '\n          ' Text.Whitespace
 '('           Punctuation
-'copied'      Name.Function
+'copied'      Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
 'map'         Name.Builtin.SchemeBuiltin
@@ -185,7 +185,7 @@
 'define-music-function' Name.Builtin.SchemeFunction
 ' '           Text.Whitespace
 '('           Punctuation
-'music'       Name.Function
+'music'       Name.Function.Call
 ')'           Punctuation
 ' '           Text.Whitespace
 '('           Punctuation
@@ -223,7 +223,7 @@
 'define-markup-command' Name.Builtin.SchemeFunction
 ' '           Text.Whitespace
 '('           Punctuation
-'small-italic' Name.Function
+'small-italic' Name.Function.Call
 ' '           Text.Whitespace
 'layout'      Name.Variable
 ' '           Text.Whitespace

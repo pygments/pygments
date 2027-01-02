@@ -21,7 +21,7 @@ module_name {
 }
 
 ---tokens---
-'package'     Name.Function
+'package'     Name.Tag
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n    '      Text.Whitespace
@@ -37,7 +37,7 @@ module_name {
 '}'           Punctuation
 '\n\n'        Text.Whitespace
 
-'module_name' Name.Function
+'module_name' Name.Tag
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n    '      Text.Whitespace

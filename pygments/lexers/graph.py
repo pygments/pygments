@@ -88,19 +88,29 @@ class CypherLexer(RegexLexer):
             (r'(<-\[)(.{0,500}?)(\]-)', bygroups(Operator, using(this), Operator)),
             (r'(-\[)(.{0,500}?)(\]-)', bygroups(Operator, using(this), Operator)),
             (r'-->|<--|\[|\]', Operator),
+            (r'=~', Operator),
+            # After the relationship patterns, so that '-[', '-->' and '<--' keep
+            # their '-'.  A '/' is not the start of a '//' comment, and '*' stays
+            # punctuation, as in node(*) and count(*).
+            (r'\+=|/(?!/)|[+\-%^]', Operator),
             (r'<|>|<>|=|<=|=>|\(|\)|\||:|,|;', Punctuation),
             (r'[.*{}]', Punctuation),
         ],
         'strings': [
-            (r'([\'"])(?:\\[tbnrf\'"\\]|[^\\])*?\1', String),
+            (r'(?<!\\)([\'"])(?:\\[tbnrf\'"\\]|[^\\])*?\1', String),
             (r'`(?:``|[^`])+`', Name.Variable),
+            # query parameters
+            (r'\$(?:\w+|`(?:``|[^`])+`)', Name.Variable),
         ],
         'whitespace': [
             (r'\s+', Whitespace),
         ],
         'barewords': [
             (r'[a-z]\w*', Name),
-            (r'\d+', Number),
+            (r'0x[0-9a-f]+', Number.Hex),
+            (r'0o[0-7]+', Number.Oct),
+            (r'\d+(?:\.\d+(?:e[+-]?\d+)?|e[+-]?\d+)', Number.Float),
+            (r'\d+', Number.Integer),
         ],
         'comment': [
             (r'//.*$', Comment.Single),

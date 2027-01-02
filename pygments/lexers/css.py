@@ -78,17 +78,21 @@ _keyword_values = (
     'disc', 'distribute', 'dot', 'dotted', 'double', 'double-circle', 'e-resize',
     'each-line', 'ease', 'ease-in', 'ease-in-out', 'ease-out', 'edges',
     'ellipsis', 'end', 'ew-resize', 'exclusion', 'expanded', 'extra-condensed',
-    'extra-expanded', 'fantasy', 'fill', 'fill-box', 'filled', 'first', 'fixed',
+    'extra-expanded', 'fantasy', 'fill', 'fill-box', 'filled', 'first',
+    'fit-content', 'fixed',
     'flat', 'flex', 'flex-end', 'flex-start', 'flip', 'flow-root', 'force-end',
-    'forwards', 'from-image', 'full-width', 'geometricPrecision', 'georgian', 'groove',
+    'forwards', 'from-image', 'full-width', 'geometricPrecision', 'georgian',
+    'grab', 'grabbing', 'groove',
     'hanging', 'hard-light', 'help', 'hidden', 'hide', 'horizontal', 'hue',
     'icon', 'infinite', 'inherit', 'initial', 'ink', 'inline', 'inline-block',
-    'inline-flex', 'inline-grid', 'inline-table', 'inset', 'inside', 'inter-word',
+    'inline-flex', 'inline-grid', 'inline-size', 'inline-table', 'inset',
+    'inside', 'inter-word',
     'invert', 'isolate', 'italic', 'justify', 'large', 'larger', 'last', 'left',
     'lighten', 'lighter', 'line-through', 'linear', 'list-item', 'local',
     'loose', 'lower-alpha', 'lower-greek', 'lower-latin', 'lower-roman',
     'lowercase', 'ltr', 'luminance', 'luminosity', 'mandatory', 'manipulation',
-    'manual', 'margin-box', 'match-parent', 'medium', 'mixed', 'monospace',
+    'manual', 'margin-box', 'match-parent', 'max-content', 'medium',
+    'min-content', 'mixed', 'monospace',
     'move', 'multiply', 'n-resize', 'ne-resize', 'nesw-resize',
     'no-close-quote', 'no-drop', 'no-open-quote', 'no-repeat', 'none', 'normal',
     'not-allowed', 'nowrap', 'ns-resize', 'nw-resize', 'nwse-resize', 'objects',
@@ -97,13 +101,14 @@ _keyword_values = (
     'padding-box', 'page', 'pan-down', 'pan-left', 'pan-right', 'pan-up',
     'pan-x', 'pan-y', 'paused', 'petite-caps', 'pixelated', 'pointer',
     'preserve-3d', 'progress', 'proximity', 'relative', 'repeat',
-    'repeat no-repeat', 'repeat-x', 'repeat-y', 'reverse', 'revert', 'ridge', 'right',
-    'round', 'row', 'row-resize', 'row-reverse', 'rtl', 'ruby', 'ruby-base',
-    'ruby-base-container', 'ruby-text', 'ruby-text-container', 'run-in',
-    'running', 's-resize', 'sans-serif', 'saturation', 'scale-down', 'screen',
-    'scroll', 'se-resize', 'semi-condensed', 'semi-expanded', 'separate',
-    'serif', 'sesame', 'show', 'sideways', 'sideways-left', 'sideways-right',
-    'slice', 'small', 'small-caps', 'smaller', 'smooth', 'snap', 'soft-light',
+    'repeat no-repeat', 'repeat-x', 'repeat-y', 'reverse', 'revert',
+    'revert-layer', 'ridge', 'right', 'round', 'row', 'row-resize',
+    'row-reverse', 'rtl', 'ruby', 'ruby-base', 'ruby-base-container',
+    'ruby-text', 'ruby-text-container', 'run-in', 'running', 's-resize',
+    'sans-serif', 'saturation', 'scale-down', 'screen', 'scroll',
+    'se-resize', 'semi-condensed', 'semi-expanded', 'separate', 'serif',
+    'sesame', 'show', 'sideways', 'sideways-left', 'sideways-right', 'slice',
+    'small', 'small-caps', 'smaller', 'smooth', 'snap', 'soft-light',
     'solid', 'space', 'space-around', 'space-between', 'spaces', 'square',
     'start', 'static', 'step-end', 'step-start', 'sticky', 'stretch', 'strict',
     'stroke-box', 'style', 'sw-resize', 'table', 'table-caption', 'table-cell',
@@ -177,6 +182,17 @@ _all_units = _angle_units + _frequency_units + _length_units + \
     _resolution_units + _time_units + _flex_units
 
 
+# An escape is a backslash and up to six hex digits, which take one whitespace
+# character after them, or a backslash and any other character but a newline.
+# The alternatives must not overlap, otherwise a run of escapes backtracks.
+_escape = (r'\\(?:(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{1,5}(?![0-9a-fA-F]))\s?'
+           r'|[^\n0-9a-fA-F])')
+_ident_char = rf'(?:[\w-]|{_escape})'
+# The same, for the lexers that ignore the case.
+_ident_char_i = (r'(?:[\w-]|\\(?:(?:[0-9a-f]{6}|[0-9a-f]{1,5}(?![0-9a-f]))\s?'
+                 r'|[^\n0-9a-f]))')
+
+
 class CssLexer(RegexLexer):
     """
     For CSS (Cascading Style Sheets).
@@ -195,11 +211,11 @@ class CssLexer(RegexLexer):
         ],
         'basics': [
             (r'\s+', Whitespace),
-            (r'/\*[\s\S]*?\*/', Comment),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment),
             (r'\{', Punctuation, 'content'),
-            (r'(:{1,2})([\w-]+)', bygroups(Punctuation, Name.Decorator)),
-            (r'(\.)([\w-]+)', bygroups(Punctuation, Name.Class)),
-            (r'(#)([\w-]+)', bygroups(Punctuation, Name.Namespace)),
+            (rf'(:{{1,2}})({_ident_char}+)', bygroups(Punctuation, Name.Decorator)),
+            (rf'(\.)({_ident_char}+)', bygroups(Punctuation, Name.Class.Ref)),
+            (rf'(#)({_ident_char}+)', bygroups(Punctuation, Name.Attribute)),
             # at-rules whose block holds declarations, like a rule does
             (r'(@)(font-face|property|counter-style|font-palette-values|'
              r'position-try|view-transition)\b',
@@ -207,11 +223,11 @@ class CssLexer(RegexLexer):
             # the selectors of a keyframes block are percentages
             (r'(@)((?:-[a-z]+-)?keyframes)\b',
              bygroups(Punctuation, Keyword), 'keyframes'),
-            (r'(@)([\w-]+)', bygroups(Punctuation, Keyword), 'atrule'),
-            (r'[\w-]+', Name.Tag),
+            (rf'(@)({_ident_char}+)', bygroups(Punctuation, Keyword), 'atrule'),
+            (rf'{_ident_char}+', Name.Tag),
             (r'[~^*!%&$\[\]()<>|+=@:;,./?-]', Operator),
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
-            (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
+            (r"(?<!\\)'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
         ],
         'atrule': [
             (r'\{', Punctuation, ('#pop', 'content')),
@@ -238,18 +254,18 @@ class CssLexer(RegexLexer):
             (r'\s+', Whitespace),
             (r'\}', Punctuation, '#pop'),
             (r';', Punctuation),
-            (r'^@.*?$', Comment.Preproc),
 
             (words(_vendor_prefixes,), Keyword.Pseudo),
             (r'('+r'|'.join(_css_properties)+r')(\s*)(:)',
              bygroups(Keyword, Whitespace, Punctuation), 'value-start'),
-            (r'([-]+[a-zA-Z_][\w-]*)(\s*)(:)', bygroups(Name.Variable, Whitespace, Punctuation),
+            (rf'([-]+(?:[a-zA-Z_]|{_escape}){_ident_char}*)(\s*)(:)',
+             bygroups(Name.Variable, Whitespace, Punctuation),
              'value-start'),
             # not `a:hover {` or `a::before {`, the selector of a nested rule
-            (r'([a-zA-Z_][\w-]*)(\s*)(:)(?![^;{}]{0,200}\{)',
+            (rf'((?:[a-zA-Z_]|{_escape}){_ident_char}*)(\s*)(:)(?![^;{{}}]{{0,200}}\{{)',
              bygroups(Name, Whitespace, Punctuation), 'value-start'),
 
-            (r'/\*[\s\S]*?\*/', Comment),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment),
 
             # nested rules; `basics` takes a word that is not a declaration
             # as a whole, so that the rules above do not look at it again at
@@ -263,22 +279,22 @@ class CssLexer(RegexLexer):
             (r'('+r'|'.join(_functional_notation_keyword_values)+r')(\()',
              bygroups(Name.Builtin, Punctuation), 'function-start'),
             (r'([a-zA-Z_][\w-]+)(\()',
-             bygroups(Name.Function, Punctuation), 'function-start'),
+             bygroups(Name.Function.Call, Punctuation), 'function-start'),
             (words(_keyword_values, suffix=r'\b'), Keyword.Constant),
             (words(_other_keyword_values, suffix=r'\b'), Keyword.Constant),
             (words(_color_keywords, suffix=r'\b'), Keyword.Constant),
             # for transition-property etc.
             (words(_css_properties, suffix=r'\b'), Keyword),
             (r'!important', Comment.Preproc),
-            (r'/\*[\s\S]*?\*/', Comment),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment),
 
             include('numeric-values'),
 
             (r'-{1,2}[a-zA-Z_][\w-]*', Name.Variable),
             (r'[~^*!%&<>|+=@:./?-]+', Operator),
             (r'[\[\](),]+', Punctuation),
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
-            (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
+            (r"(?<!\\)'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
             (r'[a-zA-Z_][\w-]*', Name),
             (r';', Punctuation, '#pop'),
             (r'\}', Punctuation, '#pop:2'),
@@ -296,14 +312,14 @@ class CssLexer(RegexLexer):
             (r'(' + r'|'.join(_functional_notation_keyword_values) + r')(\()',
              bygroups(Name.Builtin, Punctuation), 'function-start'),
             (r'([a-zA-Z_][\w-]+)(\()',
-             bygroups(Name.Function, Punctuation), 'function-start'),
+             bygroups(Name.Function.Call, Punctuation), 'function-start'),
 
-            (r'/\*[\s\S]*?\*/', Comment),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment),
             include('numeric-values'),
             (r'[*+/<>-]', Operator),
             (r',', Punctuation),
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
-            (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
+            (r'(?<!\\)"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
+            (r"(?<!\\)'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
             (r'[a-zA-Z_][\w-]*', Name),
             # a group, as in `calc((1px + 2px) * 3)`
             (r'\(', Punctuation, 'function-start'),
@@ -339,7 +355,7 @@ common_sass_tokens = {
         (r'[ \t]+', Whitespace),
         (r'[!$][\w-]+', Name.Variable),
         (r'url\(', String.Other, 'string-url'),
-        (r'[a-z_-][\w-]*(?=\()', Name.Function),
+        (r'[a-z_-][\w-]*(?=\()', Name.Function.Call),
         (words(_css_properties + (
             'above', 'absolute', 'always', 'armenian', 'aural', 'auto', 'avoid', 'baseline',
             'behind', 'below', 'bidi-override', 'blink', 'block', 'bold', 'bolder', 'both',
@@ -382,8 +398,8 @@ common_sass_tokens = {
         (r'/\*', Comment.Multiline, 'inline-comment'),
         (r'//[^\n]*', Comment.Single),
         (r'#[a-f0-9]{1,8}', Number.Hex),
-        (r'(-?\d+)(%|[a-z]+)?', bygroups(Number.Integer, Keyword.Type)),
         (r'(-?\d*\.\d+)(%|[a-z]+)?', bygroups(Number.Float, Keyword.Type)),
+        (r'(-?\d+)(%|[a-z]+)?', bygroups(Number.Integer, Keyword.Type)),
         (r'#\{', String.Interpol, 'interpolation'),
         (r'[~^*!&%<>|+=@:,./?-]+', Operator),
         (r'[\[\]()]+', Punctuation),
@@ -400,13 +416,13 @@ common_sass_tokens = {
     'selector': [
         (r'[ \t]+', Whitespace),
         (r':', Name.Decorator, 'pseudo-class'),
-        (r'\.', Name.Class, 'class'),
+        (r'\.', Punctuation, 'class'),
         (r'#\{', String.Interpol, 'interpolation'),
-        (r'#', Name.Namespace, 'id'),
-        (r'[\w-]+', Name.Tag),
+        (r'#', Punctuation, 'id'),
+        (rf'{_ident_char_i}+', Name.Tag),
         (r'\$[\w-]+', Name.Variable),
         (r'&', Keyword),
-        (r'[~^*!&\[\]()<>|+=@:;,./?-]', Operator),
+        (r'[~^*!&$\[\]()<>|+=@:;,./?-]', Operator),
         (r'"', String.Double, 'string-double'),
         (r"'", String.Single, 'string-single'),
     ],
@@ -430,19 +446,19 @@ common_sass_tokens = {
     ],
 
     'pseudo-class': [
-        (r'[\w-]+', Name.Decorator),
+        (rf'{_ident_char_i}+', Name.Decorator),
         (r'#\{', String.Interpol, 'interpolation'),
         default('#pop'),
     ],
 
     'class': [
-        (r'[\w-]+', Name.Class),
+        (rf'{_ident_char_i}+', Name.Class.Ref),
         (r'#\{', String.Interpol, 'interpolation'),
         default('#pop'),
     ],
 
     'id': [
-        (r'[\w-]+', Name.Namespace),
+        (rf'{_ident_char_i}+', Name.Attribute),
         (r'#\{', String.Interpol, 'interpolation'),
         default('#pop'),
     ],
@@ -584,7 +600,7 @@ class ScssLexer(RegexLexer):
         'root': [
             (r'\s+', Whitespace),
             (r'//.*?\n', Comment.Single),
-            (r'/\*.*?\*/', Comment.Multiline),
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
             (r'@import', Keyword, 'value'),
             (r'@for', Keyword, 'for'),
             (r'@(debug|warn|if|while)', Keyword, 'value'),
@@ -600,7 +616,18 @@ class ScssLexer(RegexLexer):
             # A declaration ends with ``;`` or ``}`` before any ``{`` opens a block.
             (r'([\w-]+)([ \t]*)(:)(?=(?:#\{[^}]*\}|[^;{}])*[;}])',
              bygroups(Name.Attribute, Whitespace, Operator), 'value'),
+            # The same for a property name with interpolation in it.
+            (r'([\w-]*)(?=(?:#\{[^}]*\}[\w-]*)+[ \t]*:'
+             r'(?:#\{[^}]*\}|[^;{}])*[;}])',
+             bygroups(Name.Attribute), 'interpolated-attr'),
             default('selector'),
+        ],
+
+        'interpolated-attr': [
+            (r'#\{', String.Interpol, 'interpolation'),
+            (r'[\w-]+', Name.Attribute),
+            (r'([ \t]*)(:)', bygroups(Whitespace, Operator), ('#pop', 'value')),
+            default('#pop'),
         ],
 
         'attr': [
@@ -615,9 +642,26 @@ class ScssLexer(RegexLexer):
             (r'#\{', String.Interpol, 'interpolation'),
             (r"\*/", Comment, '#pop'),
         ],
+
+        'selector-url': [
+            (r'\s+', Whitespace),
+            (r'"', String.Double, 'string-double'),
+            (r"'", String.Single, 'string-single'),
+            (r'(\\[^\n]|#(?=[^\n{])|[^\n#)\\\'\"])+', String.Other),
+            (r'#\{', String.Interpol, 'interpolation'),
+            (r'\)', String.Other, '#pop'),
+        ],
     }
     for group, common in common_sass_tokens.items():
         tokens[group] = copy.copy(common)
+    # Declarations also use this state; keep URL contents opaque to comments.
+    tokens['pseudo-class'].insert(0, (
+        r'url\(', String.Other, ('#pop', 'selector-url')))
+    tokens['selector'] = [
+        (r'url\(', String.Other, 'selector-url'),
+        (r'/\*', Comment.Multiline, 'inline-comment'),
+        (r'//[^\n]*', Comment.Single),
+    ] + tokens['selector']
     tokens['value'].extend([(r'\n', Whitespace), (r'[;{}]', Punctuation, '#pop')])
     tokens['selector'].extend([(r'\n', Whitespace), (r'[;{}]', Punctuation, '#pop')])
 
@@ -664,13 +708,13 @@ class LessCssLexer(CssLexer):
              Name.Variable),
             (r'@\{[\w-]+\}', Name.Variable),
             (r'//.*\n', Comment.Single),
-            (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
             inherit,
         ],
         'atrule': [
             (r'@\w+', Name.Variable),
             (r'//.*\n', Comment.Single),
-            (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
             # like a rule, the block can hold declarations, nested rules and
             # mixin calls
             (r'\{', Punctuation, ('#pop', 'content')),
@@ -683,7 +727,7 @@ class LessCssLexer(CssLexer):
             # the lookaheads below must start at a statement
             (r'\s+', Whitespace),
             (r'//.*\n', Comment.Single),
-            (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
             (r'@\{[\w-]+\}', Name.Variable),
             (r'(@[\w-]+)(:)', bygroups(Name.Variable, Punctuation),
              'less-value'),
@@ -711,7 +755,7 @@ class LessCssLexer(CssLexer):
             (r'@\{[\w-]+\}', Name.Variable),
             (r'@@?[\w-]+', Name.Variable),
             (r'//.*\n', Comment.Single),
-            (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
             include('basics'),
         ],
         'less-mixin-call': [
@@ -719,12 +763,13 @@ class LessCssLexer(CssLexer):
             (r'(?=\})', Text, '#pop'),
             (r'\s+', Whitespace),
             (r'//.*\n', Comment.Single),
-            (r'/\*[\s\S]*?\*/', Comment.Multiline),
-            (r'([.#])([\w-]+)', bygroups(Punctuation, Name.Class)),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
+            (r'(\.)([\w-]+)', bygroups(Punctuation, Name.Class.Ref)),
+            (r'(#)([\w-]+)', bygroups(Punctuation, Name.Attribute)),
             (r'\(', Punctuation, 'function-start'),
             (r'!important', Comment.Preproc),
             (r'[&>:+~]', Operator),
-            (r'[\w-]+', Name.Function),
+            (r'[\w-]+', Name.Function.Call),
         ],
         # The value of a variable: like a property value, but it ends before
         # a brace, since it can also be a mixin parameter default.
@@ -735,19 +780,23 @@ class LessCssLexer(CssLexer):
         ],
         'value-start': [
             (r'//.*\n', Comment.Single),
-            (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
             (r'@\{[\w-]+\}', Name.Variable),
+            (r'\\[\\@]', String.Escape),
             (r'@@?[\w-]+', Name.Variable),
+            # Stop CSS operator runs before comments and Less variables.
+            (r'(?:[~^*!%&<>|+=:.?-]|/(?![/*]))+(?=/[/*]|@)', Operator),
             # the nested properties of `font: { family: fantasy }`
             (r'\{', Punctuation, ('#pop', 'content')),
             inherit,
         ],
         'function-start': [
             (r'//.*\n', Comment.Single),
-            (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
+            (r'\\[\\@]', String.Escape),
             (r'@@?[\w-]+', Name.Variable),
             # `&:extend(.a all)`
-            (r'(\.)([a-zA-Z_-][\w-]*)', bygroups(Punctuation, Name.Class)),
+            (r'(\.)([a-zA-Z_-][\w-]*)', bygroups(Punctuation, Name.Class.Ref)),
             # separates the arguments of a mixin call, which can be named
             (r'[;:]', Punctuation),
             inherit,

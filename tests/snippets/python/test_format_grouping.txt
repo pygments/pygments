@@ -1,0 +1,26 @@
+---input---
+"{:_d}"
+"{:,.2f}"
+"{:.,f}"
+"{value:{width}_.{precision}_f}"
+
+---tokens---
+'"'           Literal.String.Double
+'{:_d}'       Literal.String.Interpol
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'"'           Literal.String.Double
+'{:,.2f}'     Literal.String.Interpol
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'"'           Literal.String.Double
+'{:.,f}'      Literal.String.Interpol
+'"'           Literal.String.Double
+'\n'          Text.Whitespace
+
+'"'           Literal.String.Double
+'{value:{width}_.{precision}_f}' Literal.String.Interpol
+'"'           Literal.String.Double
+'\n'          Text.Whitespace

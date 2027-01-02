@@ -23,7 +23,7 @@ manyFunctions(a,b,c)
 '!'           Keyword.Pseudo
 ','           Punctuation
 '$$'          Punctuation
-'one'         Name.Function
+'one'         Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text
@@ -34,9 +34,9 @@ manyFunctions(a,b,c)
 '!'           Keyword.Pseudo
 ','           Punctuation
 '$$'          Punctuation
-'TWO'         Name.Function
+'TWO'         Name.Function.Call
 '^'           Punctuation
-'Routine'     Name.Namespace
+'Routine'     Name.Namespace.Ref
 '('           Punctuation
 'a'           Name.Variable
 ','           Punctuation
@@ -50,7 +50,7 @@ manyFunctions(a,b,c)
 '!'           Keyword.Pseudo
 ','           Punctuation
 '$$'          Punctuation
-'three'       Name.Function
+'three'       Name.Function.Call
 '^'           Punctuation
 '|'           Punctuation
 '"ABC.M"'     Literal.String
@@ -72,9 +72,9 @@ manyFunctions(a,b,c)
 ','           Punctuation
 '$'           Punctuation
 '&'           Punctuation
-'Package'     Name.Namespace
+'Package'     Name.Namespace.Ref
 '.'           Punctuation
-'Func'        Name.Function
+'Func'        Name.Function.Call
 '('           Punctuation
 'a'           Name.Variable
 ','           Punctuation
@@ -90,5 +90,5 @@ manyFunctions(a,b,c)
 '!'           Keyword.Pseudo
 ','           Punctuation
 '$$'          Punctuation
-'var'         Name.Function
+'var'         Name.Function.Call
 '\n'          Text

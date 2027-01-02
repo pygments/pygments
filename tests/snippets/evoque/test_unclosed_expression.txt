@@ -1,0 +1,22 @@
+---input---
+${a!b} $if{%x%} ${%y%} ${z
+
+---tokens---
+'${'          Punctuation
+'a'           Name
+'!b'          Name.Builtin
+'}'           Punctuation
+' '           Other
+'$'           Punctuation
+'if'          Name.Builtin
+'{%'          Punctuation
+'x'           Name
+'%}'          Punctuation
+' '           Other
+'${%'         Punctuation
+'y'           Name
+'%}'          Punctuation
+' '           Other
+'${'          Punctuation
+'z'           Name
+'\n'          Text.Whitespace

@@ -22,7 +22,7 @@
 '\n\n  '      Text.Whitespace
 'def'         Keyword
 ' '           Text.Whitespace
-'to_s'        Name
+'to_s'        Name.Function
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n    '      Text.Whitespace
@@ -69,7 +69,7 @@
 '\n\n  '      Text.Whitespace
 'def'         Keyword
 ' '           Text.Whitespace
-'to_s'        Name
+'to_s'        Name.Function
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n    '      Text.Whitespace
@@ -93,11 +93,11 @@
 ' '           Text.Whitespace
 'Person'      Name.Constant
 ' '           Text.Whitespace
-'new:'        Name.Function
+'new:'        Name.Function.Call
 ' '           Text.Whitespace
 '"Johnny Jackson"' Literal.String
 ' '           Text.Whitespace
-'age:'        Name.Function
+'age:'        Name.Function.Call
 ' '           Text.Whitespace
 '42'          Literal.Number.Integer
 '\n'          Text.Whitespace
@@ -116,15 +116,15 @@
 ' '           Text.Whitespace
 'PersonWithCity' Name.Constant
 ' '           Text.Whitespace
-'new:'        Name.Function
+'new:'        Name.Function.Call
 ' '           Text.Whitespace
 '"John Appleseed"' Literal.String
 ' '           Text.Whitespace
-'age:'        Name.Function
+'age:'        Name.Function.Call
 ' '           Text.Whitespace
 '55'          Literal.Number.Integer
 ' '           Text.Whitespace
-'city:'       Name.Function
+'city:'       Name.Function.Call
 ' '           Text.Whitespace
 '"New York"'  Literal.String
 '\n'          Text.Whitespace
@@ -218,7 +218,7 @@
 
 'block'       Name
 ' '           Text.Whitespace
-'call:'       Name.Function
+'call:'       Name.Function.Call
 ' '           Text.Whitespace
 '['           Operator
 '4'           Literal.Number.Integer
@@ -233,7 +233,7 @@
 ' '           Text.Whitespace
 '0b00101'     Literal.Number.Bin
 ' '           Text.Whitespace
-'to_s:'       Name.Function
+'to_s:'       Name.Function.Call
 ' '           Text.Whitespace
 '2'           Literal.Number.Integer
 ' '           Text.Whitespace
@@ -248,7 +248,7 @@
 ' '           Text.Whitespace
 '0xAB'        Literal.Number.Hex
 ' '           Text.Whitespace
-'to_s:'       Name.Function
+'to_s:'       Name.Function.Call
 ' '           Text.Whitespace
 '16'          Literal.Number.Integer
 ' '           Text.Whitespace
@@ -362,16 +362,16 @@
 '}'           Punctuation
 '\n\n'        Text.Whitespace
 
-'a_method:'   Name.Function
+'a_method:'   Name.Function.Call
 ' '           Text.Whitespace
 '42'          Literal.Number.Integer
 '\n'          Text.Whitespace
 
-'a_method:'   Name.Function
+'a_method:'   Name.Function.Call
 ' '           Text.Whitespace
 '42'          Literal.Number.Integer
 ' '           Text.Whitespace
-'with_default_arg:' Name.Function
+'with_default_arg:' Name.Function.Call
 ' '           Text.Whitespace
 '85'          Literal.Number.Integer
 '\n\n'        Text.Whitespace
@@ -386,7 +386,7 @@
 ' '           Text.Whitespace
 'self'        Name.Constant
 ' '           Text.Whitespace
-'class_method1' Name
+'class_method1' Name.Function
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n    '      Text.Whitespace
@@ -398,7 +398,7 @@
 ' '           Text.Whitespace
 'ClassWithClassMethod' Name.Constant
 ' '           Text.Whitespace
-'class_method2' Name
+'class_method2' Name.Function
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n    '      Text.Whitespace
@@ -434,13 +434,13 @@
 '\n  '        Text.Whitespace
 '1'           Literal.Number.Integer
 ' '           Text.Whitespace
-'upto:'       Name.Function
+'upto:'       Name.Function.Call
 ' '           Text.Whitespace
 '10'          Literal.Number.Integer
 ' '           Text.Whitespace
 '.'           Operator
 ' '           Text.Whitespace
-'map:'        Name.Function
+'map:'        Name.Function.Call
 ' '           Text.Whitespace
 'block'       Name
 '\n'          Text.Whitespace
@@ -450,7 +450,7 @@
 
 '# local returns\n' Comment.Single
 
-'another_method:' Name.Function
+'another_method:' Name.Function.Call
 ' '           Text.Whitespace
 '|'           Punctuation
 'x'           Name
@@ -591,28 +591,28 @@
 
 'pm'          Name
 ' '           Text.Whitespace
-'match_it:'   Name.Function
+'match_it:'   Name.Function.Call
 ' '           Text.Whitespace
 '"foo"'       Literal.String
 '\n'          Text.Whitespace
 
 'pm'          Name
 ' '           Text.Whitespace
-'match_it:'   Name.Function
+'match_it:'   Name.Function.Call
 ' '           Text.Whitespace
 '42'          Literal.Number.Integer
 '\n'          Text.Whitespace
 
 'pm'          Name
 ' '           Text.Whitespace
-'match_it:'   Name.Function
+'match_it:'   Name.Function.Call
 ' '           Text.Whitespace
 "'foo"        Literal.String.Symbol
 '\n\n'        Text.Whitespace
 
 'pm'          Name
 ' '           Text.Whitespace
-'match_with_extract:' Name.Function
+'match_with_extract:' Name.Function.Call
 ' '           Text.Whitespace
 '"Hello : World!"' Literal.String
 '\n\n\n'      Text.Whitespace
@@ -765,7 +765,7 @@
 ' '           Text.Whitespace
 '@'           Operator
 ' '           Text.Whitespace
-'to_s:'       Name.Function
+'to_s:'       Name.Function.Call
 ' '           Text.Whitespace
 '16'          Literal.Number.Integer
 ' '           Text.Whitespace
@@ -789,7 +789,7 @@
 ' '           Text.Whitespace
 '@@'          Operator
 ' '           Text.Whitespace
-'upto:'       Name.Function
+'upto:'       Name.Function.Call
 ' '           Text.Whitespace
 '100'         Literal.Number.Integer
 '\n'          Text.Whitespace

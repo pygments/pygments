@@ -568,14 +568,45 @@ class MarkdownLexer(RegexLexer):
 
     tokens = {
         'root': [
+            # Match fences before setext headings: a block can start with ---.
+            # A closing fence needs at least as many backticks as the opener.
+            # Highlight extra text after the language name as plain text
+            # (for example, https://docs.enola.dev/use/execmd).  The language
+            # may contain punctuation, as in ``c++``, ``c#`` and ``vb.net``.
+            (r'''(?x)
+              ^(?P<initial>[^\S\n]*(?P<fence>`{3,})[^\S\n]*)
+              (?P<lang>[^\s`]+)
+              (?P<afterlang>
+                 (?P<whitespace>[^\S\n]+)
+                 (?P<extra>(?:[^\s`][^`\n]*)?))?
+              (?P<newline>\n)
+              (?P<code>[\s\S]*?)
+              (?P<terminator>^[ \t]*(?P=fence)`*[ \t]*(?:\n|\Z)|\Z)
+              ''',
+             _handle_codeblock),
+            # A fence without a language opens a block too.  Exclude backticks
+            # so a one-line code span does not open one.
+            (r'^[^\S\n]*(?P<fence>`{3,})[^`\n]*\n[\s\S]*?'
+             r'(?:^[ \t]*(?P=fence)`*[ \t]*(?:\n|\Z)|\Z)',
+             String.Backtick),
+
+            # The text of a heading stops at the first '<!--', so that a line
+            # with many of them is scanned once, and a comment can end the line.
             # heading with '#' prefix (atx-style)
-            (r'(^#[^#].+)(\n)', bygroups(Generic.Heading, Text)),
+            (r'(^#[^#](?=[^\n])(?:(?!<!--)[^\n])*)(<!--[^\n]*?-->)?'
+             r'([^\n]*)(\n|\Z)',
+             bygroups(Generic.Heading, Comment, Generic.Heading, Text)),
             # subheading with '#' prefix (atx-style)
-            (r'(^#{2,6}[^#].+)(\n)', bygroups(Generic.Subheading, Text)),
+            (r'(^#{2,6}[^#](?=[^\n])(?:(?!<!--)[^\n])*)(<!--[^\n]*?-->)?'
+             r'([^\n]*)(\n|\Z)',
+             bygroups(Generic.Subheading, Comment, Generic.Subheading, Text)),
             # heading with '=' underlines (Setext-style)
-            (r'^(.+)(\n)(=+)(\n)', bygroups(Generic.Heading, Text, Generic.Heading, Text)),
+            (r'^((?:(?!<!--)[^\n])+)(<!--[^\n]*?-->)?(\n)(=+)(\n)',
+             bygroups(Generic.Heading, Comment, Text, Generic.Heading, Text)),
             # subheading with '-' underlines (Setext-style)
-            (r'^(.+)(\n)(-+)(\n)', bygroups(Generic.Subheading, Text, Generic.Subheading, Text)),
+            (r'^((?:(?!<!--)[^\n])+)(<!--[^\n]*?-->)?(\n)(-+)(\n)',
+             bygroups(Generic.Subheading, Comment, Text, Generic.Subheading,
+                      Text)),
             # task list
             (r'^([^\S\n]*)([*-] )(\[[ xX]\])( .+\n)',
             bygroups(Whitespace, Keyword, Keyword, using(this, state='inline'))),
@@ -587,27 +618,14 @@ class MarkdownLexer(RegexLexer):
             bygroups(Whitespace, Keyword, using(this, state='inline'))),
             # quote
             (r'^([^\S\n]*>\s)(.+\n)', bygroups(Keyword, Generic.Emph)),
-            # code block fenced by 3 backticks
-            (r'^([^\S\n]*```\n[\w\W]*?(?:^[ \t]*```+[ \t]*(?:\n|\Z)|\Z))',
-             String.Backtick),
-            # code block with language
-            # Some tools include extra stuff after the language name, just
-            # highlight that as text. For example: https://docs.enola.dev/use/execmd
-            (r'''(?x)
-              ^(?P<initial>[^\S\n]*```)
-              (?P<lang>[\w\-]+)
-              (?P<afterlang>
-                 (?P<whitespace>[^\S\n]+)
-                 (?P<extra>.*))?
-              (?P<newline>\n)
-              (?P<code>([\s\S])*?)
-              (?P<terminator>^[ \t]*```+[ \t]*(?:\n|\Z)|\Z)
-              ''',
-             _handle_codeblock),
-
             include('inline'),
         ],
         'inline': [
+            # definition of a reference-style link, e.g.:
+            #   [id]: http://example.com/
+            # comes first, because the id can start with markup
+            (r'^([^\S\n]*\[)([^]]*)(\]:\s*)(.+)',
+             bygroups(Text, Name.Label, Text, Name.Attribute)),
             # escape
             (r'\\.', Text),
             # inline code
@@ -629,17 +647,19 @@ class MarkdownLexer(RegexLexer):
             # strikethrough
             (r'([^~]?)(~~[^~ \n][^~\n]*~~)', bygroups(Text, Generic.Deleted)),
             # mentions and topics (twitter and github stuff)
-            (r'[@#][\w/:-]+', Name.Entity),
+            # The name of a GitHub app or bot account has a tag, such as
+            # `@dependabot[bot]`, unless it starts a link.
+            (r'@[\w/:-]+(?:\[[\w-]+\](?![(\[]))?|#[\w/:-]+', Name.Entity),
             # (image?) links eg: ![Image of Yaktocat](https://octodex.github.com/images/yaktocat.png)
             (r'(!?\[)([^]]+)(\])(\()([^)]+)(\))',
              bygroups(Text, Name.Tag, Text, Text, Name.Attribute, Text)),
             # reference-style links, e.g.:
             #   [an example][id]
-            #   [id]: http://example.com/
             (r'(\[)([^]]+)(\])(\[)([^]]*)(\])',
              bygroups(Text, Name.Tag, Text, Text, Name.Label, Text)),
-            (r'^(\s*\[)([^]]*)(\]:\s*)(.+)',
-             bygroups(Text, Name.Label, Text, Name.Attribute)),
+            # an HTML comment, which can span lines; an unterminated one ends
+            # at the end of the text
+            (r'<!--[\s\S]*?(?:-->|\Z)', Comment),
 
             # general text, must come last!
             (r'[^\\\s]+', Text),
@@ -662,8 +682,14 @@ class OrgLexer(RegexLexer):
     mimetypes = ["text/org"]
     version_added = '2.18'
 
+    # the types of links that Org recognizes without brackets; each of them
+    # starts with one of the letters ``hfmnid``, which the text rule relies on
+    _link_types = r'(?:https?|ftp|file|mailto|news|irc|doi|info)'
+
     def _inline(start, end):
-        return rf'(?<!\w){start}(.|\n(?!\n))+?{end}(?!\w)'
+        # the length is bounded, as a start without its end is not scanned
+        # to the end of the paragraph from each of many starts
+        return rf'(?<!\w){start}(.|\n(?!\n)){{1,1000}}?{end}(?!\w)'
 
     tokens = {
         'root': [
@@ -732,6 +758,12 @@ class OrgLexer(RegexLexer):
             (r'^[^\S\n]*CLOSED:\s+', Generic.Deleted, 'dateline'),
             (r'^[^\S\n]*(?:DEADLINE:|SCHEDULED:)\s+', Generic.Error, 'dateline'),
 
+            # Links without brackets, before the inline markup so that the
+            # ``/`` and ``_`` in a URL do not start any; the end of a sentence
+            # is not part of the link
+            (rf'(?<!\w){_link_types}:(?:[^\s<>\[\]()]*[^\s<>\[\]().,;:!?\'"])?',
+             Name.Attribute),
+
             # Bold
             (_inline(r'\*', r'\*+'), Generic.Strong),
             # Italic
@@ -748,7 +780,7 @@ class OrgLexer(RegexLexer):
             # Dates
             (r'<[^<>\n]+>', Literal.Date),
             # Macros
-            (r'\{\{\{.+?\}\}\}', Comment.Preproc),
+            (r'\{\{\{.+?(?:\}\}\}|$)', Comment.Preproc),
             # Footnotes
             (r'(?<!\[)\[fn:.+?\]', Name.Tag),
             # Links
@@ -759,13 +791,15 @@ class OrgLexer(RegexLexer):
              bygroups(Punctuation, Name.Attribute, Punctuation, Name.Tag, Punctuation)),
             (r'(\[\[)((?:[^\[]|\[(?!\[))+?)(\]\])',
              bygroups(Punctuation, Name.Attribute, Punctuation)),
-            (r'(<<)(.+?)(>>)', bygroups(Punctuation, Name.Attribute, Punctuation)),
+            (r'(<<<?)([^<>\n]+)(>>>?)',
+             bygroups(Punctuation, Name.Attribute, Punctuation)),
 
             # Tables
             (r'^( *)(\|[ -].*?[ -]\|)$', bygroups(Whitespace, String)),
 
-            # Any other text
-            (r'[^#*+\-0-9:\\/=~_<{\[|\n]+', Text),
+            # Any other text; it ends before a link without brackets
+            (rf'(?:[^#*+\-0-9:\\/=~_<{{\[|\nhfmnid]'
+             rf'|(?!(?<!\w){_link_types}:)[hfmnid])+', Text),
             (r'[#*+\-0-9:\\/=~_<{\[|\n]', Text),
         ],
         'dateline': [
@@ -908,13 +942,13 @@ class TiddlyWiki5Lexer(RegexLexer):
             (r'(\s)(~~[^~]+~~)((?=\W))',
              bygroups(Text, Generic.Deleted, Text)),
             # TiddlyWiki variables
-            (r'<<[^>]+>>', Name.Tag),
+            (r'<<(?:[^<>]|<(?!<))+>>', Name.Tag),
             (r'\$\$[^$]+\$\$', Name.Tag),
             (r'\$\([^)]+\)\$', Name.Tag),
             # TiddlyWiki style or class
             (r'^@@.*$', Name.Tag),
             # HTML tags
-            (r'</?[^>]+>', Name.Tag),
+            (r'</?[^<>]+>', Name.Tag),
             # inline code
             (r'`[^`]+`', String.Backtick),
             # HTML escaped symbols
@@ -925,7 +959,7 @@ class TiddlyWiki5Lexer(RegexLexer):
             (r'(\[{2})([^\]\|]{1,256})(\|)([^\]\|]{1,256})(\]{2})',
             bygroups(Text, Name.Tag, Text, Name.Attribute, Text)),
             # Transclusion
-            (r'(\{{2})([^}]+)(\}{2})', bygroups(Text, Name.Tag, Text)),
+            (r'(\{{2})([^{}]+)(\}{2})', bygroups(Text, Name.Tag, Text)),
             # URLs
             (r'(\b.?.?tps?://[^\s"]+)', bygroups(Name.Attribute)),
 
@@ -1158,6 +1192,15 @@ class WikitextLexer(RegexLexer):
         'INT', 'DISPLAYTITLE', 'PAGESINNAMESPACE', 'PAGESINNS',
     }
 
+    # A set has no fixed order. Sorting the names that are joined into the
+    # patterns gives the same patterns on every run, with the longest first.
+    (protocols, html_tags, parser_tags, variant_langs, magic_vars_i,
+     magic_vars, parser_functions_i, parser_functions) = (
+        sorted(names, key=lambda name: (-len(name), name))
+        for names in (protocols, html_tags, parser_tags, variant_langs,
+                      magic_vars_i, magic_vars, parser_functions_i,
+                      parser_functions))
+
     tokens = {
         'root': [
             # Redirects
@@ -1303,7 +1346,7 @@ class WikitextLexer(RegexLexer):
             (r'(?i)(<)(gallery)\b', bygroups(
                 Punctuation, Name.Tag), ('tag-gallery', 'tag-inner')),
             # <graph>
-            (r'(?i)(<)(gallery)\b', bygroups(
+            (r'(?i)(<)(graph)\b', bygroups(
                 Punctuation, Name.Tag), ('tag-graph', 'tag-inner')),
             # <dynamicpagelist>
             (r'(?i)(<)(dynamicpagelist)\b', bygroups(
@@ -1475,16 +1518,16 @@ class WikitextLexer(RegexLexer):
                 r"""(?x)
                 (\{{3})
                     ([^|]*?)
-                    (?=\}{3}|\|)
+                    (?=\}{3}|\||\Z)
                 """,
                 bygroups(Punctuation, Name.Variable),
                 'parameter-inner',
             ),
             # Magic variables
             (r'(?i)(\{{\{{)(\s*)({})(\s*)(\}}\}})'.format('|'.join(magic_vars_i)),
-             bygroups(Punctuation, Whitespace, Name.Function, Whitespace, Punctuation)),
+             bygroups(Punctuation, Whitespace, Name.Builtin, Whitespace, Punctuation)),
             (r'(\{{\{{)(\s*)({})(\s*)(\}}\}})'.format('|'.join(magic_vars)),
-                bygroups(Punctuation, Whitespace, Name.Function, Whitespace, Punctuation)),
+                bygroups(Punctuation, Whitespace, Name.Builtin, Whitespace, Punctuation)),
             # Parser functions & templates
             (r'\{\{', Punctuation, 'template-begin-space'),
             # <tvar> legacy syntax
@@ -1511,11 +1554,11 @@ class WikitextLexer(RegexLexer):
             (
                 r'(?i)(\#[{}]*?|{})(:)'.format(title_char,
                                            '|'.join(parser_functions_i)),
-                bygroups(Name.Function, Punctuation), ('#pop', 'template-inner')
+                bygroups(Name.Function.Call, Punctuation), ('#pop', 'template-inner')
             ),
             (
                 r'({})(:)'.format('|'.join(parser_functions)),
-                bygroups(Name.Function, Punctuation), ('#pop', 'template-inner')
+                bygroups(Name.Function.Call, Punctuation), ('#pop', 'template-inner')
             ),
             # Templates
             (

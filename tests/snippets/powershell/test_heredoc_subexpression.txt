@@ -12,12 +12,14 @@ sum: $(1+2) and "] and a $ sign
 
 'sum: '       Literal.String.Heredoc
 '$('          Punctuation
-'1'           Name
+'1'           Literal.Number.Integer
 '+'           Punctuation
-'2'           Name
+'2'           Literal.Number.Integer
 ')'           Punctuation
 ' and "] and a ' Literal.String.Heredoc
 '$'           Literal.String.Heredoc
 ' sign'       Literal.String.Heredoc
-'\n"@'        Literal.String.Heredoc
+'\n'          Literal.String.Heredoc
+
+'"@'          Literal.String.Heredoc
 '\n'          Text

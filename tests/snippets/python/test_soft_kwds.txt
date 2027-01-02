@@ -6,6 +6,16 @@ match spam:
         print("found nothing")
     case _:
         assert False
+match spam:
+    case [1, "_"] | {"k": _x, **_} as whole if whole:
+        pass
+    case (
+        _,
+        "_",
+    ):  # _
+        pass
+case(spam)
+import eggs
 
 ---tokens---
 'match'       Keyword
@@ -55,7 +65,7 @@ match spam:
 
 '    '        Text
 'case'        Keyword
-' '           Text.Whitespace
+' '           Text
 '_'           Keyword
 ':'           Punctuation
 '\n'          Text.Whitespace
@@ -64,4 +74,92 @@ match spam:
 'assert'      Keyword
 ' '           Text
 'False'       Keyword.Constant
+'\n'          Text.Whitespace
+
+'match'       Keyword
+' '           Text
+'spam'        Name
+':'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text
+'case'        Keyword
+' '           Text
+'['           Punctuation
+'1'           Literal.Number.Integer
+','           Punctuation
+' '           Text
+'"'           Literal.String.Double
+'_'           Literal.String.Double
+'"'           Literal.String.Double
+']'           Punctuation
+' '           Text
+'|'           Operator
+' '           Text
+'{'           Punctuation
+'"'           Literal.String.Double
+'k'           Literal.String.Double
+'"'           Literal.String.Double
+':'           Punctuation
+' '           Text
+'_x'          Name
+','           Punctuation
+' '           Text
+'*'           Operator
+'*'           Operator
+'_'           Keyword
+'}'           Punctuation
+' '           Text
+'as'          Keyword
+' '           Text
+'whole'       Name
+' '           Text
+'if'          Keyword
+' '           Text
+'whole'       Name
+':'           Punctuation
+'\n'          Text.Whitespace
+
+'        '    Text
+'pass'        Keyword
+'\n'          Text.Whitespace
+
+'    '        Text
+'case'        Keyword
+' '           Text
+'('           Punctuation
+'\n'          Text.Whitespace
+
+'        '    Text
+'_'           Keyword
+','           Punctuation
+'\n'          Text.Whitespace
+
+'        '    Text
+'"'           Literal.String.Double
+'_'           Literal.String.Double
+'"'           Literal.String.Double
+','           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text
+')'           Punctuation
+':'           Punctuation
+'  '          Text
+'# _'         Comment.Single
+'\n'          Text.Whitespace
+
+'        '    Text
+'pass'        Keyword
+'\n'          Text.Whitespace
+
+'case'        Keyword
+'('           Punctuation
+'spam'        Name
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'import'      Keyword.Namespace
+' '           Text.Whitespace
+'eggs'        Name.Namespace
 '\n'          Text.Whitespace

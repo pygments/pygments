@@ -414,7 +414,7 @@ class IgorLexer(RegexLexer):
     tokens = {
         'root': [
             (r'//.*$', Comment.Single),
-            (r'"([^"\\]|\\.)*"', String),
+            (r'(?<!\\)"([^"\\]|\\.)*"', String),
             # Flow Control.
             (words(flowControl, prefix=r'\b', suffix=r'\b'), Keyword),
             # Types.
@@ -422,9 +422,9 @@ class IgorLexer(RegexLexer):
             # Keywords.
             (words(keywords, prefix=r'\b', suffix=r'\b'), Keyword.Reserved),
             # Built-in operations.
-            (words(operations, prefix=r'\b', suffix=r'\b'), Name.Class),
+            (words(operations, prefix=r'\b', suffix=r'\b'), Keyword),
             # Built-in functions.
-            (words(functions, prefix=r'\b', suffix=r'\b'), Name.Function),
+            (words(functions, prefix=r'\b', suffix=r'\b'), Name.Builtin),
             # Compiler directives.
             (r'^#(include|pragma|define|undef|ifdef|ifndef|if|elif|else|endif)',
              Name.Decorator),

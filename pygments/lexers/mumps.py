@@ -204,28 +204,28 @@ class MumpsLexer(ExtendedRegexLexer):
         ],
         # 7.1.5 - Intrinsic function function
         'function': [
-            (r'(\$ASCII|\$A)(\()', bygroups(Name.Function, Punctuation), ('#pop', 'close_paren', 'expr', 'opt_param_comma', 'expr')),
-            (r'(\$CHAR|\$C)(\()', bygroups(Name.Function, Punctuation), ('#pop', 'close_paren', 'l_expr')),
-            (r'(\$DATA|\$D)(\()', bygroups(Name.Function, Punctuation), ('#pop', 'close_paren', 'glvn')),
-            (r'(\$EXTRACT|\$E)(\()', bygroups(Name.Function, Punctuation), ('#pop', 'close_paren', 'expr', 'opt_param_comma', 'expr', 'opt_param_comma', 'expr')),
-            (r'(\$FIND|\$F)(\()', bygroups(Name.Function, Punctuation), ('#pop', 'close_paren', 'expr', 'opt_param_comma', 'expr', 'comma', 'expr')),
-            (r'(\$FNUMBER|\$FN)(\()', bygroups(Name.Function, Punctuation), ('#pop', 'close_paren', 'expr', 'opt_param_comma', 'expr', 'comma', 'expr')),
-            (r'(\$GET|\$G)(\()', bygroups(Name.Function, Punctuation), ('#pop', 'close_paren', 'expr', 'opt_param_comma', 'glvn')),
-            (r'(\$JUSTIFY|\$J)(\()', bygroups(Name.Function, Punctuation), ('#pop', 'close_paren', 'expr', 'opt_param_comma', 'expr', 'comma', 'expr')),
-            (r'(\$LENGTH|\$L)(\()', bygroups(Name.Function, Punctuation), ('#pop', 'close_paren', 'expr', 'opt_param_comma', 'expr')),
-            (r'(\$NAME|\$NA)(\()', bygroups(Name.Function, Punctuation), ('#pop', 'close_paren', 'expr', 'opt_param_comma', 'glvn')),
-            (r'(\$ORDER|\$O)(\()', bygroups(Name.Function, Punctuation), ('#pop', 'close_paren', 'expr', 'opt_param_comma', 'glvn')),
-            (r'(\$PIECE|\$P)(\()', bygroups(Name.Function, Punctuation), ('#pop', 'close_paren', 'expr', 'opt_param_comma', 'expr', 'opt_param_comma', 'expr', 'comma', 'expr')),
-            (r'(\$QLENGTH|\$QL)(\()', bygroups(Name.Function, Punctuation), ('#pop', 'close_paren', 'expr')),
-            (r'(\$QSUBSCRIPT|\$QS)(\()', bygroups(Name.Function, Punctuation), ('#pop', 'close_paren', 'expr', 'comma', 'expr')),
-            (r'(\$QUERY|\$Q)(\()', bygroups(Name.Function, Punctuation), ('#pop', 'close_paren', 'glvn')),
-            (r'(\$RANDOM|\$R)(\()', bygroups(Name.Function, Punctuation), ('#pop', 'close_paren', 'expr')),
-            (r'(\$REVERSE|\$RE)(\()', bygroups(Name.Function, Punctuation), ('#pop', 'close_paren', 'expr')),
-            (r'(\$SELECT|\$S)(\()', bygroups(Name.Function, Punctuation), ('#pop', 'close_paren', 'l_selectatom')),
-            (r'(\$STACK|\$ST)(\()', bygroups(Name.Function, Punctuation), ('#pop', 'close_paren', 'expr', 'opt_param_comma', 'expr')),
-            (r'(\$TEXT|\$T)(\()', bygroups(Name.Function, Punctuation), ('#pop', 'close_paren', 'textarg')),
-            (r'(\$TRANSLATE|\$TR)(\()', bygroups(Name.Function, Punctuation), ('#pop', 'close_paren', 'expr', 'opt_param_comma', 'expr', 'comma', 'expr')),
-            (r'(\$VIEW|\$V)(\()(\))', bygroups(Name.Function, Punctuation, Punctuation), '#pop'),
+            (r'(\$ASCII|\$A)(\()', bygroups(Name.Function.Call, Punctuation), ('#pop', 'close_paren', 'expr', 'opt_param_comma', 'expr')),
+            (r'(\$CHAR|\$C)(\()', bygroups(Name.Function.Call, Punctuation), ('#pop', 'close_paren', 'l_expr')),
+            (r'(\$DATA|\$D)(\()', bygroups(Name.Function.Call, Punctuation), ('#pop', 'close_paren', 'glvn')),
+            (r'(\$EXTRACT|\$E)(\()', bygroups(Name.Function.Call, Punctuation), ('#pop', 'close_paren', 'expr', 'opt_param_comma', 'expr', 'opt_param_comma', 'expr')),
+            (r'(\$FIND|\$F)(\()', bygroups(Name.Function.Call, Punctuation), ('#pop', 'close_paren', 'expr', 'opt_param_comma', 'expr', 'comma', 'expr')),
+            (r'(\$FNUMBER|\$FN)(\()', bygroups(Name.Function.Call, Punctuation), ('#pop', 'close_paren', 'expr', 'opt_param_comma', 'expr', 'comma', 'expr')),
+            (r'(\$GET|\$G)(\()', bygroups(Name.Function.Call, Punctuation), ('#pop', 'close_paren', 'expr', 'opt_param_comma', 'glvn')),
+            (r'(\$JUSTIFY|\$J)(\()', bygroups(Name.Function.Call, Punctuation), ('#pop', 'close_paren', 'expr', 'opt_param_comma', 'expr', 'comma', 'expr')),
+            (r'(\$LENGTH|\$L)(\()', bygroups(Name.Function.Call, Punctuation), ('#pop', 'close_paren', 'expr', 'opt_param_comma', 'expr')),
+            (r'(\$NAME|\$NA)(\()', bygroups(Name.Function.Call, Punctuation), ('#pop', 'close_paren', 'expr', 'opt_param_comma', 'glvn')),
+            (r'(\$ORDER|\$O)(\()', bygroups(Name.Function.Call, Punctuation), ('#pop', 'close_paren', 'expr', 'opt_param_comma', 'glvn')),
+            (r'(\$PIECE|\$P)(\()', bygroups(Name.Function.Call, Punctuation), ('#pop', 'close_paren', 'expr', 'opt_param_comma', 'expr', 'opt_param_comma', 'expr', 'comma', 'expr')),
+            (r'(\$QLENGTH|\$QL)(\()', bygroups(Name.Function.Call, Punctuation), ('#pop', 'close_paren', 'expr')),
+            (r'(\$QSUBSCRIPT|\$QS)(\()', bygroups(Name.Function.Call, Punctuation), ('#pop', 'close_paren', 'expr', 'comma', 'expr')),
+            (r'(\$QUERY|\$Q)(\()', bygroups(Name.Function.Call, Punctuation), ('#pop', 'close_paren', 'glvn')),
+            (r'(\$RANDOM|\$R)(\()', bygroups(Name.Function.Call, Punctuation), ('#pop', 'close_paren', 'expr')),
+            (r'(\$REVERSE|\$RE)(\()', bygroups(Name.Function.Call, Punctuation), ('#pop', 'close_paren', 'expr')),
+            (r'(\$SELECT|\$S)(\()', bygroups(Name.Function.Call, Punctuation), ('#pop', 'close_paren', 'l_selectatom')),
+            (r'(\$STACK|\$ST)(\()', bygroups(Name.Function.Call, Punctuation), ('#pop', 'close_paren', 'expr', 'opt_param_comma', 'expr')),
+            (r'(\$TEXT|\$T)(\()', bygroups(Name.Function.Call, Punctuation), ('#pop', 'close_paren', 'textarg')),
+            (r'(\$TRANSLATE|\$TR)(\()', bygroups(Name.Function.Call, Punctuation), ('#pop', 'close_paren', 'expr', 'opt_param_comma', 'expr', 'comma', 'expr')),
+            (r'(\$VIEW|\$V)(\()(\))', bygroups(Name.Function.Call, Punctuation, Punctuation), '#pop'),
         ],
         'opt_param_comma': [
             include('comma'),
@@ -308,7 +308,7 @@ class MumpsLexer(ExtendedRegexLexer):
         ],
         'routineref_strict': [
             (r'\|', Punctuation, ('#pop', 'routinename', 'vert_bar', 'expr')),
-            ( name_re, Name.Namespace, '#pop'),
+            ( name_re, Name.Namespace.Ref, '#pop'),
         ],
         'opt_routineref': [
             (r'\^', Punctuation, ('#pop', 'routineref')),
@@ -320,7 +320,7 @@ class MumpsLexer(ExtendedRegexLexer):
             (r'\^', Punctuation, ('#pop', 'routineref_strict')),
         ],
         'labelref_func': [
-            ( name_re , Name.Function, ('#pop', 'opt_routineref_strict')),
+            ( name_re , Name.Function.Call, ('#pop', 'opt_routineref_strict')),
             (r'\^', Punctuation, ('#pop', 'routineref_strict')),
         ],
         'opt_environment': [
@@ -336,7 +336,7 @@ class MumpsLexer(ExtendedRegexLexer):
             ('&', Punctuation, ('#pop', 'labelref', 'opt_packagename'))
         ],
         'opt_packagename': [
-            ('(' + name_re + r')(\.)', bygroups(Name.Namespace, Punctuation), '#pop'),
+            ('(' + name_re + r')(\.)', bygroups(Name.Namespace.Ref, Punctuation), '#pop'),
             default('#pop')
         ],
         # 8.1.7 - Parameter passing

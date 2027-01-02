@@ -71,11 +71,13 @@ class RainbowDashStyle(Style):
         Name.Attribute: f'italic {BLUE}',
         Name.Builtin: f'bold {PURPLE}',
         Name.Class: 'underline',
+        Name.Class.Ref: 'noinherit',
         Name.Constant: TURQUOISE,
         Name.Decorator: f'bold {ORANGE}',
         Name.Entity: f'bold {PURPLE}',
         Name.Exception: f'bold {PURPLE}',
         Name.Function: f'bold {ORANGE}',
+        Name.Function.Call: 'nobold',
         Name.Tag: f'bold {BLUE}',
 
         Number: f'bold {PURPLE}',

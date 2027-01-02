@@ -44,17 +44,16 @@
 
 'use'         Keyword
 ' '           Text.Whitespace
-'std'         Name
+'std'         Name.Namespace
 '::'          Punctuation
-'fmt'         Name
-':'           Punctuation
-':'           Punctuation
+'fmt'         Name.Namespace
+'::'          Punctuation
 '{'           Punctuation
 ' '           Text.Whitespace
-'Debug'       Name
+'Debug'       Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
-'Display'     Name
+'Display'     Name.Class.Ref
 ' '           Text.Whitespace
 '}'           Punctuation
 ';'           Punctuation
@@ -62,19 +61,19 @@
 
 'use'         Keyword
 ' '           Text.Whitespace
-'std'         Name
+'std'         Name.Namespace
 '::'          Punctuation
-'io'          Name
+'io'          Name.Namespace
 '::'          Punctuation
-'Write'       Name
+'Write'       Name.Class.Ref
 ';'           Punctuation
 '\n'          Text.Whitespace
 
 'use'         Keyword
 ' '           Text.Whitespace
-'std'         Name
+'std'         Name.Namespace
 '::'          Punctuation
-'u16'         Keyword.Type
+'u16'         Name.Function.Call
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -82,36 +81,35 @@
 
 'use'         Keyword
 ' '           Text.Whitespace
-'err'         Name
-':'           Punctuation
-':'           Punctuation
+'err'         Name.Namespace
+'::'          Punctuation
 '{'           Punctuation
 ' '           Text.Whitespace
-'Res'         Name
+'Res'         Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
-'IE123'       Name
+'IE123'       Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
-'IE129'       Name
+'IE129'       Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
-'IE252'       Name
+'IE252'       Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
-'IE275'       Name
+'IE275'       Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
-'IE555'       Name
+'IE555'       Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
-'IE633'       Name
+'IE633'       Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
-'IE774'       Name
+'IE774'       Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
-'IE994'       Name
+'IE994'       Name.Class.Ref
 ' '           Text.Whitespace
 '}'           Punctuation
 ';'           Punctuation
@@ -119,33 +117,32 @@
 
 'use'         Keyword
 ' '           Text.Whitespace
-'ast'         Name
-':'           Punctuation
-':'           Punctuation
+'ast'         Name.Namespace
+'::'          Punctuation
 '{'           Punctuation
 ' '           Text.Whitespace
-'self'        Name.Builtin.Pseudo
+'self'        Keyword
 ','           Punctuation
 ' '           Text.Whitespace
-'Program'     Name
+'Program'     Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
-'Stmt'        Name
+'Stmt'        Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
-'StmtBody'    Name
+'StmtBody'    Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
-'ComeFrom'    Name
+'ComeFrom'    Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
-'Expr'        Name
+'Expr'        Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
-'Var'         Name
+'Var'         Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
-'VType'       Name
+'VType'       Name.Class.Ref
 ' '           Text.Whitespace
 '}'           Punctuation
 ';'           Punctuation
@@ -153,59 +150,56 @@
 
 'use'         Keyword
 ' '           Text.Whitespace
-'stdops'      Name
-':'           Punctuation
-':'           Punctuation
+'stdops'      Name.Namespace
+'::'          Punctuation
 '{'           Punctuation
 ' '           Text.Whitespace
-'Bind'        Name
+'Bind'        Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
-'Array'       Name
+'Array'       Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
-'write_number' Name
+'write_number' Name.Function.Call
 ','           Punctuation
 ' '           Text.Whitespace
-'read_number' Name
+'read_number' Name.Function.Call
 ','           Punctuation
 ' '           Text.Whitespace
-'check_chance' Name
+'check_chance' Name.Function.Call
 ','           Punctuation
 ' '           Text.Whitespace
-'check_ovf'   Name
+'check_ovf'   Name.Function.Call
 ','           Punctuation
 ' '           Text.Whitespace
-'pop_jumps'   Name
+'pop_jumps'   Name.Function.Call
 ','           Punctuation
-'\n'          Text.Whitespace
-
-'              ' Text.Whitespace
-'get_random_seed' Name
+'\n              ' Text.Whitespace
+'get_random_seed' Name.Function.Call
 ','           Punctuation
 ' '           Text.Whitespace
-'mingle'      Name
+'mingle'      Name.Function.Call
 ','           Punctuation
 ' '           Text.Whitespace
-'select'      Name
+'select'      Name.Function.Call
 ','           Punctuation
 ' '           Text.Whitespace
-'and_16'      Name
+'and_16'      Name.Function.Call
 ','           Punctuation
 ' '           Text.Whitespace
-'and_32'      Name
+'and_32'      Name.Function.Call
 ','           Punctuation
 ' '           Text.Whitespace
-'or_16'       Name
+'or_16'       Name.Function.Call
 ','           Punctuation
 ' '           Text.Whitespace
-'or_32'       Name
+'or_32'       Name.Function.Call
 ','           Punctuation
 ' '           Text.Whitespace
-'xor_16'      Name
+'xor_16'      Name.Function.Call
 ','           Punctuation
 ' '           Text.Whitespace
-'xor_32'      Name
+'xor_32'      Name.Function.Call
 ' '           Text.Whitespace
 '}'           Punctuation
 ';'           Punctuation
@@ -275,7 +269,7 @@
 ' '           Text.Whitespace
 '->'          Punctuation
 ' '           Text.Whitespace
-'Res'         Name.Class
+'Res'         Name.Class.Ref
 '<'           Operator
 'u16'         Keyword.Type
 '>'           Operator
@@ -293,7 +287,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I16'         Name
 '('           Punctuation
@@ -311,7 +305,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I32'         Name
 '('           Punctuation
@@ -415,7 +409,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I16'         Name
 '('           Punctuation
@@ -434,7 +428,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I32'         Name
 '('           Punctuation
@@ -514,7 +508,7 @@
 ' '           Text.Whitespace
 '->'          Punctuation
 ' '           Text.Whitespace
-'Val'         Name.Class
+'Val'         Name.Class.Ref
 ' '           Text.Whitespace
 '{'           Punctuation
 '\n'          Text.Whitespace
@@ -537,7 +531,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I16'         Name
 '('           Punctuation
@@ -558,7 +552,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I32'         Name
 '('           Punctuation
@@ -605,7 +599,7 @@
 "'"           Operator
 'a'           Name.Attribute
 ' '           Text.Whitespace
-'Program'     Name.Class
+'Program'     Name.Class.Ref
 ','           Punctuation
 '\n'          Text.Whitespace
 
@@ -620,7 +614,7 @@
 "'"           Operator
 'a'           Name.Attribute
 ' '           Text.Whitespace
-'mut'         Name.Class
+'mut'         Name.Class.Ref
 ' '           Text.Whitespace
 'Write'       Name
 ','           Punctuation
@@ -711,7 +705,7 @@
 ' '           Text.Whitespace
 'Vec'         Name.Builtin
 '<'           Operator
-'ast'         Name
+'ast'         Name.Namespace.Ref
 '::'          Punctuation
 'LogLine'     Name
 '>'           Operator
@@ -870,7 +864,7 @@
 "'"           Operator
 'a'           Name.Attribute
 ' '           Text.Whitespace
-'Program'     Name.Class
+'Program'     Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
 'stdout'      Name
@@ -880,7 +874,7 @@
 "'"           Operator
 'a'           Name.Attribute
 ' '           Text.Whitespace
-'mut'         Name.Class
+'mut'         Name.Class.Ref
 ' '           Text.Whitespace
 'Write'       Name
 ','           Punctuation
@@ -901,7 +895,7 @@
 ' '           Text.Whitespace
 '->'          Punctuation
 ' '           Text.Whitespace
-'Eval'        Name.Class
+'Eval'        Name.Class.Ref
 '<'           Operator
 "'"           Operator
 'a'           Name.Attribute
@@ -1014,7 +1008,7 @@
 'program'     Name
 ':'           Punctuation
 '  '          Text.Whitespace
-'program'     Name.Class
+'program'     Name.Class.Ref
 ','           Punctuation
 '\n'          Text.Whitespace
 
@@ -1022,7 +1016,7 @@
 'stdout'      Name
 ':'           Punctuation
 '   '         Text.Whitespace
-'stdout'      Name.Class
+'stdout'      Name.Class.Ref
 ','           Punctuation
 '\n'          Text.Whitespace
 
@@ -1030,7 +1024,7 @@
 'debug'       Name
 ':'           Punctuation
 '    '        Text.Whitespace
-'debug'       Name.Class
+'debug'       Name.Class.Ref
 ','           Punctuation
 '\n'          Text.Whitespace
 
@@ -1038,10 +1032,10 @@
 'spot'        Name
 ':'           Punctuation
 '     '       Text.Whitespace
-'vec'         Name.Class
+'vec'         Name.Class.Ref
 '!'           Operator
 '['           Punctuation
-'Bind'        Name
+'Bind'        Name.Namespace.Ref
 '::'          Punctuation
 'new'         Name
 '('           Punctuation
@@ -1060,10 +1054,10 @@
 'twospot'     Name
 ':'           Punctuation
 '  '          Text.Whitespace
-'vec'         Name.Class
+'vec'         Name.Class.Ref
 '!'           Operator
 '['           Punctuation
-'Bind'        Name
+'Bind'        Name.Namespace.Ref
 '::'          Punctuation
 'new'         Name
 '('           Punctuation
@@ -1082,14 +1076,14 @@
 'tail'        Name
 ':'           Punctuation
 '     '       Text.Whitespace
-'vec'         Name.Class
+'vec'         Name.Class.Ref
 '!'           Operator
 '['           Punctuation
-'Bind'        Name
+'Bind'        Name.Namespace.Ref
 '::'          Punctuation
 'new'         Name
 '('           Punctuation
-'Array'       Name
+'Array'       Name.Namespace.Ref
 '::'          Punctuation
 'empty'       Name
 '('           Punctuation
@@ -1108,14 +1102,14 @@
 'hybrid'      Name
 ':'           Punctuation
 '   '         Text.Whitespace
-'vec'         Name.Class
+'vec'         Name.Class.Ref
 '!'           Operator
 '['           Punctuation
-'Bind'        Name
+'Bind'        Name.Namespace.Ref
 '::'          Punctuation
 'new'         Name
 '('           Punctuation
-'Array'       Name
+'Array'       Name.Namespace.Ref
 '::'          Punctuation
 'empty'       Name
 '('           Punctuation
@@ -1134,9 +1128,9 @@
 'jumps'       Name
 ':'           Punctuation
 '    '        Text.Whitespace
-'Vec'         Name.Builtin
+'Vec'         Name.Namespace.Ref
 '::'          Punctuation
-'with_capacity' Name
+'with_capacity' Name.Class.Ref
 '('           Punctuation
 '80'          Literal.Number.Integer
 ')'           Punctuation
@@ -1147,7 +1141,7 @@
 'rand_st'     Name
 ':'           Punctuation
 '  '          Text.Whitespace
-'if'          Name.Class
+'if'          Name.Class.Ref
 ' '           Text.Whitespace
 'random'      Name
 ' '           Text.Whitespace
@@ -1173,7 +1167,7 @@
 'abstain'     Name
 ':'           Punctuation
 '  '          Text.Whitespace
-'abs'         Name.Class
+'abs'         Name.Class.Ref
 ','           Punctuation
 '\n'          Text.Whitespace
 
@@ -1232,7 +1226,7 @@
 ' '           Text.Whitespace
 '->'          Punctuation
 ' '           Text.Whitespace
-'Res'         Name.Class
+'Res'         Name.Class.Ref
 '<'           Operator
 'usize'       Keyword.Type
 '>'           Operator
@@ -1318,7 +1312,7 @@
 ' '           Text.Whitespace
 'let'         Keyword.Declaration
 ' '           Text.Whitespace
-'StmtBody'    Name
+'StmtBody'    Name.Namespace.Ref
 '::'          Punctuation
 'TryAgain'    Name
 ' '           Text.Whitespace
@@ -1531,7 +1525,7 @@
 ' '           Text.Whitespace
 'let'         Keyword.Declaration
 ' '           Text.Whitespace
-'StmtBody'    Name
+'StmtBody'    Name.Namespace.Ref
 '::'          Punctuation
 'DoNext'      Name
 '('           Punctuation
@@ -1647,7 +1641,7 @@
 '\n'          Text.Whitespace
 
 '                        ' Text.Whitespace
-'StmtRes'     Name
+'StmtRes'     Name.Namespace.Ref
 '::'          Punctuation
 'Next'        Name
 '    '        Text.Whitespace
@@ -1660,7 +1654,7 @@
 '\n'          Text.Whitespace
 
 '                        ' Text.Whitespace
-'StmtRes'     Name
+'StmtRes'     Name.Namespace.Ref
 '::'          Punctuation
 'Jump'        Name
 '('           Punctuation
@@ -1710,7 +1704,7 @@
 '\n'          Text.Whitespace
 
 '                        ' Text.Whitespace
-'StmtRes'     Name
+'StmtRes'     Name.Namespace.Ref
 '::'          Punctuation
 'Back'        Name
 '('           Punctuation
@@ -1738,7 +1732,7 @@
 '\n'          Text.Whitespace
 
 '                        ' Text.Whitespace
-'StmtRes'     Name
+'StmtRes'     Name.Namespace.Ref
 '::'          Punctuation
 'FromTop'     Name
 ' '           Text.Whitespace
@@ -1768,7 +1762,7 @@
 '\n'          Text.Whitespace
 
 '                        ' Text.Whitespace
-'StmtRes'     Name
+'StmtRes'     Name.Namespace.Ref
 '::'          Punctuation
 'End'         Name
 '     '       Text.Whitespace
@@ -1944,11 +1938,11 @@
 ' '           Text.Whitespace
 'let'         Keyword.Declaration
 ' '           Text.Whitespace
-'StmtBody'    Name
+'StmtBody'    Name.Namespace.Ref
 '::'          Punctuation
 'ComeFrom'    Name
 '('           Punctuation
-'ComeFrom'    Name
+'ComeFrom'    Name.Namespace.Ref
 '::'          Punctuation
 'Expr'        Name
 '('           Punctuation
@@ -2259,12 +2253,12 @@
 ':'           Punctuation
 ' '           Text.Whitespace
 '&'           Keyword.Pseudo
-'Stmt'        Name.Class
+'Stmt'        Name.Class.Ref
 ')'           Punctuation
 ' '           Text.Whitespace
 '->'          Punctuation
 ' '           Text.Whitespace
-'Res'         Name.Class
+'Res'         Name.Class.Ref
 '<'           Operator
 'StmtRes'     Name
 '>'           Operator
@@ -2335,7 +2329,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'StmtBody'    Name
+'StmtBody'    Name.Namespace.Ref
 '::'          Punctuation
 'Calc'        Name
 '('           Punctuation
@@ -2395,7 +2389,7 @@
 '                ' Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'StmtRes'     Name
+'StmtRes'     Name.Namespace.Ref
 '::'          Punctuation
 'Next'        Name
 ')'           Punctuation
@@ -2406,7 +2400,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'StmtBody'    Name
+'StmtBody'    Name.Namespace.Ref
 '::'          Punctuation
 'Dim'         Name
 '('           Punctuation
@@ -2446,7 +2440,7 @@
 '                ' Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'StmtRes'     Name
+'StmtRes'     Name.Namespace.Ref
 '::'          Punctuation
 'Next'        Name
 ')'           Punctuation
@@ -2457,7 +2451,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'StmtBody'    Name
+'StmtBody'    Name.Namespace.Ref
 '::'          Punctuation
 'DoNext'      Name
 '('           Punctuation
@@ -2534,7 +2528,7 @@
 ' '           Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'StmtRes'     Name
+'StmtRes'     Name.Namespace.Ref
 '::'          Punctuation
 'Jump'        Name
 '('           Punctuation
@@ -2572,7 +2566,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'StmtBody'    Name
+'StmtBody'    Name.Namespace.Ref
 '::'          Punctuation
 'ComeFrom'    Name
 '('           Punctuation
@@ -2591,7 +2585,7 @@
 '                ' Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'StmtRes'     Name
+'StmtRes'     Name.Namespace.Ref
 '::'          Punctuation
 'Next'        Name
 ')'           Punctuation
@@ -2602,7 +2596,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'StmtBody'    Name
+'StmtBody'    Name.Namespace.Ref
 '::'          Punctuation
 'Resume'      Name
 '('           Punctuation
@@ -2692,7 +2686,7 @@
 '                ' Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'StmtRes'     Name
+'StmtRes'     Name.Namespace.Ref
 '::'          Punctuation
 'Back'        Name
 '('           Punctuation
@@ -2710,7 +2704,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'StmtBody'    Name
+'StmtBody'    Name.Namespace.Ref
 '::'          Punctuation
 'Forget'      Name
 '('           Punctuation
@@ -2778,7 +2772,7 @@
 '                ' Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'StmtRes'     Name
+'StmtRes'     Name.Namespace.Ref
 '::'          Punctuation
 'Next'        Name
 ')'           Punctuation
@@ -2789,7 +2783,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'StmtBody'    Name
+'StmtBody'    Name.Namespace.Ref
 '::'          Punctuation
 'Ignore'      Name
 '('           Punctuation
@@ -2836,7 +2830,7 @@
 '                ' Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'StmtRes'     Name
+'StmtRes'     Name.Namespace.Ref
 '::'          Punctuation
 'Next'        Name
 ')'           Punctuation
@@ -2847,7 +2841,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'StmtBody'    Name
+'StmtBody'    Name.Namespace.Ref
 '::'          Punctuation
 'Remember'    Name
 '('           Punctuation
@@ -2894,7 +2888,7 @@
 '                ' Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'StmtRes'     Name
+'StmtRes'     Name.Namespace.Ref
 '::'          Punctuation
 'Next'        Name
 ')'           Punctuation
@@ -2905,7 +2899,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'StmtBody'    Name
+'StmtBody'    Name.Namespace.Ref
 '::'          Punctuation
 'Stash'       Name
 '('           Punctuation
@@ -2949,7 +2943,7 @@
 '                ' Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'StmtRes'     Name
+'StmtRes'     Name.Namespace.Ref
 '::'          Punctuation
 'Next'        Name
 ')'           Punctuation
@@ -2960,7 +2954,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'StmtBody'    Name
+'StmtBody'    Name.Namespace.Ref
 '::'          Punctuation
 'Retrieve'    Name
 '('           Punctuation
@@ -3008,7 +3002,7 @@
 '                ' Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'StmtRes'     Name
+'StmtRes'     Name.Namespace.Ref
 '::'          Punctuation
 'Next'        Name
 ')'           Punctuation
@@ -3019,7 +3013,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'StmtBody'    Name
+'StmtBody'    Name.Namespace.Ref
 '::'          Punctuation
 'Abstain'     Name
 '('           Punctuation
@@ -3179,7 +3173,7 @@
 '                ' Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'StmtRes'     Name
+'StmtRes'     Name.Namespace.Ref
 '::'          Punctuation
 'Next'        Name
 ')'           Punctuation
@@ -3190,7 +3184,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'StmtBody'    Name
+'StmtBody'    Name.Namespace.Ref
 '::'          Punctuation
 'Reinstate'   Name
 '('           Punctuation
@@ -3250,7 +3244,7 @@
 '                ' Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'StmtRes'     Name
+'StmtRes'     Name.Namespace.Ref
 '::'          Punctuation
 'Next'        Name
 ')'           Punctuation
@@ -3261,7 +3255,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'StmtBody'    Name
+'StmtBody'    Name.Namespace.Ref
 '::'          Punctuation
 'ReadOut'     Name
 '('           Punctuation
@@ -3301,7 +3295,7 @@
 '// read out whole array\n' Comment.Single
 
 '                        ' Text.Whitespace
-'Expr'        Name
+'Expr'        Name.Namespace.Ref
 '::'          Punctuation
 'Var'         Name
 '('           Punctuation
@@ -3346,7 +3340,7 @@
 '// read out single var or array element\n' Comment.Single
 
 '                        ' Text.Whitespace
-'Expr'        Name
+'Expr'        Name.Namespace.Ref
 '::'          Punctuation
 'Var'         Name
 '('           Punctuation
@@ -3413,7 +3407,7 @@
 '// read out constant\n' Comment.Single
 
 '                        ' Text.Whitespace
-'Expr'        Name
+'Expr'        Name.Namespace.Ref
 '::'          Punctuation
 'Num'         Name
 '('           Punctuation
@@ -3476,7 +3470,7 @@
 '                ' Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'StmtRes'     Name
+'StmtRes'     Name.Namespace.Ref
 '::'          Punctuation
 'Next'        Name
 ')'           Punctuation
@@ -3487,7 +3481,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'StmtBody'    Name
+'StmtBody'    Name.Namespace.Ref
 '::'          Punctuation
 'WriteIn'     Name
 '('           Punctuation
@@ -3583,7 +3577,7 @@
 'var'         Name
 ','           Punctuation
 ' '           Text.Whitespace
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'from_u32'    Name
 '('           Punctuation
@@ -3605,7 +3599,7 @@
 '                ' Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'StmtRes'     Name
+'StmtRes'     Name.Namespace.Ref
 '::'          Punctuation
 'Next'        Name
 ')'           Punctuation
@@ -3619,7 +3613,7 @@
 '// this one is only generated by the constant-program optimizer\n' Comment.Single
 
 '            ' Text.Whitespace
-'StmtBody'    Name
+'StmtBody'    Name.Namespace.Ref
 '::'          Punctuation
 'Print'       Name
 '('           Punctuation
@@ -3677,7 +3671,7 @@
 '                ' Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'StmtRes'     Name
+'StmtRes'     Name.Namespace.Ref
 '::'          Punctuation
 'Next'        Name
 ')'           Punctuation
@@ -3688,7 +3682,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'StmtBody'    Name
+'StmtBody'    Name.Namespace.Ref
 '::'          Punctuation
 'TryAgain'    Name
 ' '           Text.Whitespace
@@ -3697,7 +3691,7 @@
 ' '           Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'StmtRes'     Name
+'StmtRes'     Name.Namespace.Ref
 '::'          Punctuation
 'FromTop'     Name
 ')'           Punctuation
@@ -3705,7 +3699,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'StmtBody'    Name
+'StmtBody'    Name.Namespace.Ref
 '::'          Punctuation
 'GiveUp'      Name
 ' '           Text.Whitespace
@@ -3714,7 +3708,7 @@
 ' '           Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'StmtRes'     Name
+'StmtRes'     Name.Namespace.Ref
 '::'          Punctuation
 'End'         Name
 ')'           Punctuation
@@ -3722,7 +3716,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'StmtBody'    Name
+'StmtBody'    Name.Namespace.Ref
 '::'          Punctuation
 'Error'       Name
 '('           Punctuation
@@ -3774,12 +3768,12 @@
 ':'           Punctuation
 ' '           Text.Whitespace
 '&'           Keyword.Pseudo
-'Expr'        Name.Class
+'Expr'        Name.Class.Ref
 ')'           Punctuation
 ' '           Text.Whitespace
 '->'          Punctuation
 ' '           Text.Whitespace
-'Res'         Name.Class
+'Res'         Name.Class.Ref
 '<'           Operator
 'Val'         Name
 '>'           Operator
@@ -3797,7 +3791,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Expr'        Name
+'Expr'        Name.Namespace.Ref
 '::'          Punctuation
 'Num'         Name
 '('           Punctuation
@@ -3818,7 +3812,7 @@
 '\n'          Text.Whitespace
 
 '                ' Text.Whitespace
-'VType'       Name
+'VType'       Name.Namespace.Ref
 '::'          Punctuation
 'I16'         Name
 ' '           Text.Whitespace
@@ -3827,7 +3821,7 @@
 ' '           Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I16'         Name
 '('           Punctuation
@@ -3842,7 +3836,7 @@
 '\n'          Text.Whitespace
 
 '                ' Text.Whitespace
-'VType'       Name
+'VType'       Name.Namespace.Ref
 '::'          Punctuation
 'I32'         Name
 ' '           Text.Whitespace
@@ -3851,7 +3845,7 @@
 ' '           Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I32'         Name
 '('           Punctuation
@@ -3867,7 +3861,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Expr'        Name
+'Expr'        Name.Namespace.Ref
 '::'          Punctuation
 'Var'         Name
 '('           Punctuation
@@ -3889,7 +3883,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Expr'        Name
+'Expr'        Name.Namespace.Ref
 '::'          Punctuation
 'Mingle'      Name
 '('           Punctuation
@@ -4002,7 +3996,7 @@
 '                ' Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I32'         Name
 '('           Punctuation
@@ -4022,7 +4016,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Expr'        Name
+'Expr'        Name.Namespace.Ref
 '::'          Punctuation
 'Select'      Name
 '('           Punctuation
@@ -4093,7 +4087,7 @@
 '='           Operator
 '='           Operator
 ' '           Text.Whitespace
-'VType'       Name
+'VType'       Name.Namespace.Ref
 '::'          Punctuation
 'I16'         Name
 ' '           Text.Whitespace
@@ -4103,7 +4097,7 @@
 '                    ' Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I16'         Name
 '('           Punctuation
@@ -4149,7 +4143,7 @@
 '                    ' Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I32'         Name
 '('           Punctuation
@@ -4181,7 +4175,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Expr'        Name
+'Expr'        Name.Namespace.Ref
 '::'          Punctuation
 'And'         Name
 '('           Punctuation
@@ -4228,7 +4222,7 @@
 '\n'          Text.Whitespace
 
 '                    ' Text.Whitespace
-'VType'       Name
+'VType'       Name.Namespace.Ref
 '::'          Punctuation
 'I16'         Name
 ' '           Text.Whitespace
@@ -4237,7 +4231,7 @@
 ' '           Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I16'         Name
 '('           Punctuation
@@ -4267,7 +4261,7 @@
 '\n'          Text.Whitespace
 
 '                    ' Text.Whitespace
-'VType'       Name
+'VType'       Name.Namespace.Ref
 '::'          Punctuation
 'I32'         Name
 ' '           Text.Whitespace
@@ -4276,7 +4270,7 @@
 ' '           Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I32'         Name
 '('           Punctuation
@@ -4302,7 +4296,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Expr'        Name
+'Expr'        Name.Namespace.Ref
 '::'          Punctuation
 'Or'          Name
 '('           Punctuation
@@ -4349,7 +4343,7 @@
 '\n'          Text.Whitespace
 
 '                    ' Text.Whitespace
-'VType'       Name
+'VType'       Name.Namespace.Ref
 '::'          Punctuation
 'I16'         Name
 ' '           Text.Whitespace
@@ -4358,7 +4352,7 @@
 ' '           Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I16'         Name
 '('           Punctuation
@@ -4388,7 +4382,7 @@
 '\n'          Text.Whitespace
 
 '                    ' Text.Whitespace
-'VType'       Name
+'VType'       Name.Namespace.Ref
 '::'          Punctuation
 'I32'         Name
 ' '           Text.Whitespace
@@ -4397,7 +4391,7 @@
 ' '           Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I32'         Name
 '('           Punctuation
@@ -4423,7 +4417,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Expr'        Name
+'Expr'        Name.Namespace.Ref
 '::'          Punctuation
 'Xor'         Name
 '('           Punctuation
@@ -4470,7 +4464,7 @@
 '\n'          Text.Whitespace
 
 '                    ' Text.Whitespace
-'VType'       Name
+'VType'       Name.Namespace.Ref
 '::'          Punctuation
 'I16'         Name
 ' '           Text.Whitespace
@@ -4479,7 +4473,7 @@
 ' '           Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I16'         Name
 '('           Punctuation
@@ -4509,7 +4503,7 @@
 '\n'          Text.Whitespace
 
 '                    ' Text.Whitespace
-'VType'       Name
+'VType'       Name.Namespace.Ref
 '::'          Punctuation
 'I32'         Name
 ' '           Text.Whitespace
@@ -4518,7 +4512,7 @@
 ' '           Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I32'         Name
 '('           Punctuation
@@ -4544,7 +4538,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Expr'        Name
+'Expr'        Name.Namespace.Ref
 '::'          Punctuation
 'RsNot'       Name
 '('           Punctuation
@@ -4582,7 +4576,7 @@
 '                ' Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I32'         Name
 '('           Punctuation
@@ -4601,7 +4595,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Expr'        Name
+'Expr'        Name.Namespace.Ref
 '::'          Punctuation
 'RsAnd'       Name
 '('           Punctuation
@@ -4664,7 +4658,7 @@
 '                ' Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I32'         Name
 '('           Punctuation
@@ -4690,7 +4684,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Expr'        Name
+'Expr'        Name.Namespace.Ref
 '::'          Punctuation
 'RsOr'        Name
 '('           Punctuation
@@ -4753,7 +4747,7 @@
 '                ' Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I32'         Name
 '('           Punctuation
@@ -4779,7 +4773,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Expr'        Name
+'Expr'        Name.Namespace.Ref
 '::'          Punctuation
 'RsXor'       Name
 '('           Punctuation
@@ -4842,7 +4836,7 @@
 '                ' Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I32'         Name
 '('           Punctuation
@@ -4868,7 +4862,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Expr'        Name
+'Expr'        Name.Namespace.Ref
 '::'          Punctuation
 'RsRshift'    Name
 '('           Punctuation
@@ -4931,7 +4925,7 @@
 '                ' Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I32'         Name
 '('           Punctuation
@@ -4958,7 +4952,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Expr'        Name
+'Expr'        Name.Namespace.Ref
 '::'          Punctuation
 'RsLshift'    Name
 '('           Punctuation
@@ -5021,7 +5015,7 @@
 '                ' Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I32'         Name
 '('           Punctuation
@@ -5063,7 +5057,7 @@
 '// }\n'      Comment.Single
 
 '            ' Text.Whitespace
-'Expr'        Name
+'Expr'        Name.Namespace.Ref
 '::'          Punctuation
 'RsNotEqual'  Name
 '('           Punctuation
@@ -5126,7 +5120,7 @@
 '                ' Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I32'         Name
 '('           Punctuation
@@ -5159,7 +5153,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Expr'        Name
+'Expr'        Name.Namespace.Ref
 '::'          Punctuation
 'RsPlus'      Name
 '('           Punctuation
@@ -5222,7 +5216,7 @@
 '                ' Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I32'         Name
 '('           Punctuation
@@ -5248,7 +5242,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Expr'        Name
+'Expr'        Name.Namespace.Ref
 '::'          Punctuation
 'RsMinus'     Name
 '('           Punctuation
@@ -5311,7 +5305,7 @@
 '                ' Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I32'         Name
 '('           Punctuation
@@ -5373,7 +5367,7 @@
 ' '           Text.Whitespace
 '->'          Punctuation
 ' '           Text.Whitespace
-'Res'         Name.Class
+'Res'         Name.Class.Ref
 '<'           Operator
 'Vec'         Name.Builtin
 '<'           Operator
@@ -5447,7 +5441,7 @@
 ':'           Punctuation
 ' '           Text.Whitespace
 '&'           Keyword.Pseudo
-'Var'         Name.Class
+'Var'         Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
 'dims'        Name
@@ -5462,7 +5456,7 @@
 ' '           Text.Whitespace
 '->'          Punctuation
 ' '           Text.Whitespace
-'Res'         Name.Class
+'Res'         Name.Class.Ref
 '<'           Operator
 '('           Punctuation
 ')'           Punctuation
@@ -5501,7 +5495,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Var'         Name
+'Var'         Name.Namespace.Ref
 '::'          Punctuation
 'A16'         Name
 '('           Punctuation
@@ -5532,7 +5526,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Var'         Name
+'Var'         Name.Namespace.Ref
 '::'          Punctuation
 'A32'         Name
 '('           Punctuation
@@ -5606,18 +5600,18 @@
 ':'           Punctuation
 ' '           Text.Whitespace
 '&'           Keyword.Pseudo
-'Var'         Name.Class
+'Var'         Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
 'val'         Name
 ':'           Punctuation
 ' '           Text.Whitespace
-'Val'         Name.Class
+'Val'         Name.Class.Ref
 ')'           Punctuation
 ' '           Text.Whitespace
 '->'          Punctuation
 ' '           Text.Whitespace
-'Res'         Name.Class
+'Res'         Name.Class.Ref
 '<'           Operator
 '('           Punctuation
 ')'           Punctuation
@@ -5636,7 +5630,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Var'         Name
+'Var'         Name.Namespace.Ref
 '::'          Punctuation
 'I16'         Name
 '('           Punctuation
@@ -5672,7 +5666,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Var'         Name
+'Var'         Name.Namespace.Ref
 '::'          Punctuation
 'I32'         Name
 '('           Punctuation
@@ -5704,7 +5698,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Var'         Name
+'Var'         Name.Namespace.Ref
 '::'          Punctuation
 'A16'         Name
 '('           Punctuation
@@ -5775,7 +5769,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Var'         Name
+'Var'         Name.Namespace.Ref
 '::'          Punctuation
 'A32'         Name
 '('           Punctuation
@@ -5867,12 +5861,12 @@
 ':'           Punctuation
 ' '           Text.Whitespace
 '&'           Keyword.Pseudo
-'Var'         Name.Class
+'Var'         Name.Class.Ref
 ')'           Punctuation
 ' '           Text.Whitespace
 '->'          Punctuation
 ' '           Text.Whitespace
-'Res'         Name.Class
+'Res'         Name.Class.Ref
 '<'           Operator
 'Val'         Name
 '>'           Operator
@@ -5890,7 +5884,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Var'         Name
+'Var'         Name.Namespace.Ref
 '::'          Punctuation
 'I16'         Name
 '('           Punctuation
@@ -5902,7 +5896,7 @@
 ' '           Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I16'         Name
 '('           Punctuation
@@ -5920,7 +5914,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Var'         Name
+'Var'         Name.Namespace.Ref
 '::'          Punctuation
 'I32'         Name
 '('           Punctuation
@@ -5932,7 +5926,7 @@
 ' '           Text.Whitespace
 'Ok'          Name.Builtin
 '('           Punctuation
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I32'         Name
 '('           Punctuation
@@ -5950,7 +5944,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Var'         Name
+'Var'         Name.Namespace.Ref
 '::'          Punctuation
 'A16'         Name
 '('           Punctuation
@@ -6006,7 +6000,7 @@
 '.'           Punctuation
 'map'         Name
 '('           Punctuation
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I16'         Name
 ')'           Punctuation
@@ -6017,7 +6011,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Var'         Name
+'Var'         Name.Namespace.Ref
 '::'          Punctuation
 'A32'         Name
 '('           Punctuation
@@ -6073,7 +6067,7 @@
 '.'           Punctuation
 'map'         Name
 '('           Punctuation
-'Val'         Name
+'Val'         Name.Namespace.Ref
 '::'          Punctuation
 'I32'         Name
 ')'           Punctuation
@@ -6111,7 +6105,7 @@
 ':'           Punctuation
 ' '           Text.Whitespace
 '&'           Keyword.Pseudo
-'Var'         Name.Class
+'Var'         Name.Class.Ref
 ')'           Punctuation
 ' '           Text.Whitespace
 '{'           Punctuation
@@ -6127,7 +6121,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Var'         Name
+'Var'         Name.Namespace.Ref
 '::'          Punctuation
 'I16'         Name
 '('           Punctuation
@@ -6151,7 +6145,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Var'         Name
+'Var'         Name.Namespace.Ref
 '::'          Punctuation
 'I32'         Name
 '('           Punctuation
@@ -6175,7 +6169,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Var'         Name
+'Var'         Name.Namespace.Ref
 '::'          Punctuation
 'A16'         Name
 '('           Punctuation
@@ -6202,7 +6196,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Var'         Name
+'Var'         Name.Namespace.Ref
 '::'          Punctuation
 'A32'         Name
 '('           Punctuation
@@ -6256,12 +6250,12 @@
 ':'           Punctuation
 ' '           Text.Whitespace
 '&'           Keyword.Pseudo
-'Var'         Name.Class
+'Var'         Name.Class.Ref
 ')'           Punctuation
 ' '           Text.Whitespace
 '->'          Punctuation
 ' '           Text.Whitespace
-'Res'         Name.Class
+'Res'         Name.Class.Ref
 '<'           Operator
 '('           Punctuation
 ')'           Punctuation
@@ -6280,7 +6274,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Var'         Name
+'Var'         Name.Namespace.Ref
 '::'          Punctuation
 'I16'         Name
 '('           Punctuation
@@ -6305,7 +6299,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Var'         Name
+'Var'         Name.Namespace.Ref
 '::'          Punctuation
 'I32'         Name
 '('           Punctuation
@@ -6330,7 +6324,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Var'         Name
+'Var'         Name.Namespace.Ref
 '::'          Punctuation
 'A16'         Name
 '('           Punctuation
@@ -6358,7 +6352,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Var'         Name
+'Var'         Name.Namespace.Ref
 '::'          Punctuation
 'A32'         Name
 '('           Punctuation
@@ -6413,7 +6407,7 @@
 ':'           Punctuation
 ' '           Text.Whitespace
 '&'           Keyword.Pseudo
-'Var'         Name.Class
+'Var'         Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
 'rw'          Name
@@ -6435,7 +6429,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Var'         Name
+'Var'         Name.Namespace.Ref
 '::'          Punctuation
 'I16'         Name
 '('           Punctuation
@@ -6461,7 +6455,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Var'         Name
+'Var'         Name.Namespace.Ref
 '::'          Punctuation
 'I32'         Name
 '('           Punctuation
@@ -6487,7 +6481,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Var'         Name
+'Var'         Name.Namespace.Ref
 '::'          Punctuation
 'A16'         Name
 '('           Punctuation
@@ -6516,7 +6510,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Var'         Name
+'Var'         Name.Namespace.Ref
 '::'          Punctuation
 'A32'         Name
 '('           Punctuation
@@ -6572,9 +6566,9 @@
 ':'           Punctuation
 ' '           Text.Whitespace
 '&'           Keyword.Pseudo
-'ast'         Name.Class
+'ast'         Name.Namespace.Ref
 '::'          Punctuation
-'Abstain'     Name
+'Abstain'     Name.Class.Ref
 ','           Punctuation
 ' '           Text.Whitespace
 'f'           Name
@@ -6600,9 +6594,9 @@
 'let'         Keyword.Declaration
 ' '           Text.Whitespace
 '&'           Operator
-'ast'         Name
+'ast'         Name.Namespace.Ref
 '::'          Punctuation
-'Abstain'     Name
+'Abstain'     Name.Namespace.Ref
 '::'          Punctuation
 'Label'       Name
 '('           Punctuation
@@ -6656,7 +6650,7 @@
 '!'           Operator
 '='           Operator
 ' '           Text.Whitespace
-'StmtBody'    Name
+'StmtBody'    Name.Namespace.Ref
 '::'          Punctuation
 'GiveUp'      Name
 ' '           Text.Whitespace
@@ -6797,12 +6791,12 @@
 ':'           Punctuation
 ' '           Text.Whitespace
 '&'           Keyword.Pseudo
-'Var'         Name.Class
+'Var'         Name.Class.Ref
 ')'           Punctuation
 ' '           Text.Whitespace
 '->'          Punctuation
 ' '           Text.Whitespace
-'Res'         Name.Class
+'Res'         Name.Class.Ref
 '<'           Operator
 '('           Punctuation
 ')'           Punctuation
@@ -6837,7 +6831,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Var'         Name
+'Var'         Name.Namespace.Ref
 '::'          Punctuation
 'A16'         Name
 '('           Punctuation
@@ -6873,7 +6867,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Var'         Name
+'Var'         Name.Namespace.Ref
 '::'          Punctuation
 'A32'         Name
 '('           Punctuation
@@ -6952,12 +6946,12 @@
 ':'           Punctuation
 ' '           Text.Whitespace
 '&'           Keyword.Pseudo
-'Var'         Name.Class
+'Var'         Name.Class.Ref
 ')'           Punctuation
 ' '           Text.Whitespace
 '->'          Punctuation
 ' '           Text.Whitespace
-'Res'         Name.Class
+'Res'         Name.Class.Ref
 '<'           Operator
 '('           Punctuation
 ')'           Punctuation
@@ -6992,7 +6986,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Var'         Name
+'Var'         Name.Namespace.Ref
 '::'          Punctuation
 'A16'         Name
 '('           Punctuation
@@ -7023,7 +7017,7 @@
 '\n'          Text.Whitespace
 
 '            ' Text.Whitespace
-'Var'         Name
+'Var'         Name.Namespace.Ref
 '::'          Punctuation
 'A32'         Name
 '('           Punctuation
@@ -7220,7 +7214,7 @@
 'T'           Name
 ':'           Punctuation
 ' '           Text.Whitespace
-'Debug'       Name.Class
+'Debug'       Name.Class.Ref
 ' '           Text.Whitespace
 '+'           Operator
 ' '           Text.Whitespace

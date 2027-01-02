@@ -93,7 +93,7 @@
 '\n        '  Text.Whitespace
 'super'       Keyword
 '.'           Punctuation
-'move'        Name.Other
+'move'        Name.Function.Call
 '('           Punctuation
 '5'           Literal.Number.Float
 ')'           Punctuation
@@ -146,7 +146,7 @@
 '\n        '  Text.Whitespace
 'super'       Keyword
 '.'           Punctuation
-'move'        Name.Other
+'move'        Name.Function.Call
 '('           Punctuation
 '45'          Literal.Number.Float
 ')'           Punctuation
@@ -248,14 +248,14 @@
 
 'sam'         Name.Other
 '.'           Punctuation
-'move'        Name.Other
+'move'        Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
 
 'tom'         Name.Other
 '.'           Punctuation
-'move'        Name.Other
+'move'        Name.Function.Call
 '('           Punctuation
 '34'          Literal.Number.Float
 ')'           Punctuation

@@ -1,0 +1,18 @@
+---input---
+%conf
+%generate_buildrequires
+%config
+%configure
+
+---tokens---
+'%conf'       Name.Decorator
+'\n'          Text.Whitespace
+
+'%generate_buildrequires' Name.Decorator
+'\n'          Text.Whitespace
+
+'%config'     Keyword
+'\n'          Text.Whitespace
+
+'%configure'  Keyword
+'\n'          Text.Whitespace

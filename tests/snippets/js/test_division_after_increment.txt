@@ -1,0 +1,51 @@
+---input---
+y = a++ / 2;
+z = b-- / c / d;
+i++;
+/re/g.test(++j);
+
+---tokens---
+'y'           Name.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'a'           Name.Other
+'++'          Operator
+' '           Text.Whitespace
+'/'           Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Float
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'z'           Name.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'b'           Name.Other
+'--'          Operator
+' '           Text.Whitespace
+'/'           Operator
+' '           Text.Whitespace
+'c'           Name.Other
+' '           Text.Whitespace
+'/'           Operator
+' '           Text.Whitespace
+'d'           Name.Other
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'i'           Name.Other
+'++'          Operator
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'/re/g'       Literal.String.Regex
+'.'           Punctuation
+'test'        Name.Function.Call
+'('           Punctuation
+'++'          Operator
+'j'           Name.Other
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace

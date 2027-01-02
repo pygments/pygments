@@ -1,0 +1,26 @@
+---input---
+[`first`]: https://example.com/first
+[**second**]: https://example.com/second
+
+[third]: https://example.com/third
+
+---tokens---
+'['           Text
+'`first`'     Name.Label
+']: '         Text
+'https://example.com/first' Name.Attribute
+'\n'          Text.Whitespace
+
+'['           Text
+'**second**'  Name.Label
+']: '         Text
+'https://example.com/second' Name.Attribute
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'['           Text
+'third'       Name.Label
+']: '         Text
+'https://example.com/third' Name.Attribute
+'\n'          Text.Whitespace

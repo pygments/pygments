@@ -1,0 +1,23 @@
+---input---
+%%
+foo /* comment
+continued */
+bar return 1;
+
+---tokens---
+'%%\n'        Comment.Preproc
+
+'foo'         Literal.String.Regex
+' '           Text.Whitespace
+'/*'          Comment.Multiline
+' comment\ncontinued ' Comment.Multiline
+'*/'          Comment.Multiline
+'\n'          Text.Whitespace
+
+'bar'         Literal.String.Regex
+' '           Text.Whitespace
+'return'      Keyword
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace

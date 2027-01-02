@@ -88,7 +88,7 @@
 'this'        Name
 ':'           Operator
 ' '           Text.Whitespace
-'length'      Name.Function
+'length'      Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -157,7 +157,7 @@
 'a'           Name
 ':'           Operator
 ' '           Text.Whitespace
-'toString'    Name.Function
+'toString'    Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -194,7 +194,7 @@
 ' '           Text.Whitespace
 'in'          Operator.Word
 ' '           Text.Whitespace
-'range'       Name.Function
+'range'       Name.Function.Call
 '('           Punctuation
 '0'           Literal.Number.Integer
 ','           Punctuation
@@ -399,14 +399,14 @@
 ' '           Text.Whitespace
 '->'          Operator
 ' '           Text.Whitespace
-'DynamicObject' Name.Function
+'DynamicObject' Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ':'           Operator
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'name'        Name.Function
+'name'        Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'foo'         Literal.String
@@ -416,7 +416,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'age'         Name.Function
+'age'         Name.Function.Call
 '('           Punctuation
 '25'          Literal.Number.Integer
 ')'           Punctuation
@@ -424,7 +424,7 @@
 '\n'          Text.Whitespace
 
 '  '          Text.Whitespace
-'define'      Name.Function
+'define'      Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'meth'        Literal.String
@@ -440,7 +440,7 @@
 'this'        Name
 ':'           Operator
 ' '           Text.Whitespace
-'name'        Name.Function
+'name'        Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -449,7 +449,7 @@
 'this'        Name
 ':'           Operator
 ' '           Text.Whitespace
-'age'         Name.Function
+'age'         Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 '\n'          Text.Whitespace
@@ -514,7 +514,7 @@
 'map'         Name
 ':'           Operator
 ' '           Text.Whitespace
-'get'         Name.Function
+'get'         Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'a'           Literal.String
@@ -533,7 +533,7 @@
 'map'         Name
 ':'           Operator
 ' '           Text.Whitespace
-'get'         Name.Function
+'get'         Name.Function.Call
 '('           Punctuation
 '"'           Literal.String
 'b'           Literal.String
@@ -541,7 +541,7 @@
 ')'           Punctuation
 '?:'          Operator
 ' '           Text.Whitespace
-'toString'    Name.Function
+'toString'    Name.Function.Call
 '('           Punctuation
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -614,7 +614,7 @@
 'fun'         Name.Builtin
 ':'           Operator
 ' '           Text.Whitespace
-'invokeWithArguments' Name.Function
+'invokeWithArguments' Name.Function.Call
 '('           Punctuation
 'args'        Name
 ')'           Punctuation
@@ -724,7 +724,7 @@
 'fun'         Name.Builtin
 ':'           Operator
 ' '           Text.Whitespace
-'invokeWithArguments' Name.Function
+'invokeWithArguments' Name.Function.Call
 '('           Punctuation
 'args'        Name
 ')'           Punctuation
@@ -778,7 +778,7 @@
 'deco1'       Name
 ':'           Operator
 ' '           Text.Whitespace
-'andThen'     Name.Function
+'andThen'     Name.Function.Call
 '('           Punctuation
 '^'           Operator
 'deco2'       Name

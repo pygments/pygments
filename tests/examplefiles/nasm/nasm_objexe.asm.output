@@ -33,7 +33,7 @@
 
 '..start:'    Name.Label
 '  '          Text.Whitespace
-'mov'         Name.Function
+'mov'         Name.Builtin
 ' '           Text.Whitespace
 'ax'          Name.Builtin
 ','           Punctuation
@@ -41,7 +41,7 @@
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'mov'         Name.Function
+'mov'         Name.Builtin
 ' '           Text.Whitespace
 'ds'          Name.Builtin
 ','           Punctuation
@@ -49,7 +49,7 @@
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'mov'         Name.Function
+'mov'         Name.Builtin
 ' '           Text.Whitespace
 'ax'          Name.Builtin
 ','           Punctuation
@@ -57,7 +57,7 @@
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'mov'         Name.Function
+'mov'         Name.Builtin
 ' '           Text.Whitespace
 'ss'          Name.Builtin
 ','           Punctuation
@@ -65,7 +65,7 @@
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'mov'         Name.Function
+'mov'         Name.Builtin
 ' '           Text.Whitespace
 'sp'          Name.Builtin
 ','           Punctuation
@@ -73,7 +73,7 @@
 '\n\n'        Text.Whitespace
 
 '\t  '        Text.Whitespace
-'mov'         Name.Function
+'mov'         Name.Builtin
 ' '           Text.Whitespace
 'dx'          Name.Builtin
 ','           Punctuation
@@ -81,7 +81,7 @@
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'mov'         Name.Function
+'mov'         Name.Builtin
 ' '           Text.Whitespace
 'ah'          Name.Builtin
 ','           Punctuation
@@ -89,13 +89,13 @@
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'int'         Name.Function
+'int'         Name.Builtin
 ' '           Text.Whitespace
 '0x21'        Literal.Number.Hex
 '\n\n'        Text.Whitespace
 
 '\t  '        Text.Whitespace
-'mov'         Name.Function
+'mov'         Name.Builtin
 ' '           Text.Whitespace
 'ax'          Name.Builtin
 ','           Punctuation
@@ -103,7 +103,7 @@
 '\n'          Text.Whitespace
 
 '\t  '        Text.Whitespace
-'int'         Name.Function
+'int'         Name.Builtin
 ' '           Text.Whitespace
 '0x21'        Literal.Number.Hex
 '\n\n'        Text.Whitespace

@@ -15,7 +15,7 @@
 ' '           Text.Whitespace
 'in'          Keyword.Reserved
 ' '           Text.Whitespace
-'range'       Name.Function
+'range'       Name.Function.Call
 '('           Punctuation
 '10'          Literal.Number.Integer
 ')'           Punctuation
@@ -43,13 +43,13 @@
 ' '           Text.Whitespace
 'bar'         Name.Variable
 '.'           Punctuation
-'baz'         Name.Function
+'baz'         Name.Function.Call
 '('           Punctuation
 '\n\n'        Text.Whitespace
 
 ')'           Punctuation
 '.'           Punctuation
-'qox'         Name.Function
+'qox'         Name.Function.Call
 '('           Punctuation
 'x'           Name.Variable
 ' '           Text.Whitespace

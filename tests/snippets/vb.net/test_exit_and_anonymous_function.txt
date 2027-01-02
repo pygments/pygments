@@ -1,0 +1,92 @@
+---input---
+Sub A()
+    If x Then Exit Sub
+    y = 1
+End Sub
+Function B() As Integer
+    Exit Function
+End Function
+Dim f = Function(x) x + 1
+Dim g = Function (x) x
+
+---tokens---
+'Sub'         Keyword
+' '           Text.Whitespace
+'A'           Name.Function
+'('           Punctuation
+')'           Punctuation
+'\n    '      Text.Whitespace
+'If'          Keyword
+' '           Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+'Then'        Keyword
+' '           Text.Whitespace
+'Exit'        Keyword
+' '           Text.Whitespace
+'Sub'         Keyword
+'\n    '      Text.Whitespace
+'y'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'End'         Keyword
+' '           Text.Whitespace
+'Sub'         Keyword
+'\n'          Text.Whitespace
+
+'Function'    Keyword
+' '           Text.Whitespace
+'B'           Name.Function
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'As'          Operator.Word
+' '           Text.Whitespace
+'Integer'     Keyword.Type
+'\n    '      Text.Whitespace
+'Exit'        Keyword
+' '           Text.Whitespace
+'Function'    Keyword
+'\n'          Text.Whitespace
+
+'End'         Keyword
+' '           Text.Whitespace
+'Function'    Keyword
+'\n'          Text.Whitespace
+
+'Dim'         Keyword
+' '           Text.Whitespace
+'f'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'Function'    Keyword
+'('           Punctuation
+'x'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'Dim'         Keyword
+' '           Text.Whitespace
+'g'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'Function'    Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'x'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'x'           Name
+'\n'          Text.Whitespace

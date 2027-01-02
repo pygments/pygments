@@ -20,7 +20,7 @@
 'lambda'      Keyword
 ' '           Text.Whitespace
 '('           Punctuation
-'n'           Name.Function
+'n'           Name.Variable
 ')'           Punctuation
 '\n\n    '    Text.Whitespace
 ';; base case' Comment.Single
@@ -79,7 +79,7 @@
 'n'           Name.Variable
 ' '           Text.Whitespace
 '('           Punctuation
-'fact'        Name.Function
+'fact'        Name.Function.Call
 ' '           Text.Whitespace
 '('           Punctuation
 '-'           Name.Builtin

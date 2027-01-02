@@ -14,7 +14,6 @@ import sys
 import os.path
 from io import StringIO
 from html import escape as _escape
-from urllib.parse import quote
 
 from pygments.formatter import Formatter
 from pygments.token import Token, Text, STANDARD_TYPES
@@ -194,8 +193,13 @@ class HtmlFormatter(Formatter):
         Since the token types use relatively short class names, they may clash
         with some of your own class names. In this case you can use the
         `classprefix` option to give a string to prepend to all Pygments-generated
-        CSS class names for token types.
+        CSS class names for token types, for the line numbers (``linenos``,
+        ``normal`` and ``special``) and for the highlighted lines (``hll``).
         Note that this option also affects the output of `get_style_defs()`.
+
+        .. versionchanged:: 2.22
+           The classes of the line numbers and of the highlighted lines have
+           the prefix.
 
     `cssclass`
         CSS class for the wrapping ``<div>`` tag (default: ``'highlight'``).
@@ -385,7 +389,7 @@ class HtmlFormatter(Formatter):
 
         class CodeHtmlFormatter(HtmlFormatter):
 
-            def wrap(self, source, *, include_div):
+            def wrap(self, source):
                 return self._wrap_code(source)
 
             def _wrap_code(self, source):
@@ -497,8 +501,12 @@ class HtmlFormatter(Formatter):
                 style += f'color: {ndef.color}; '
             if ndef.bold:
                 style += 'font-weight: bold; '
+            elif self._has_style_reset(ttype, 'nobold'):
+                style += 'font-weight: normal; '
             if ndef.italic:
                 style += 'font-style: italic; '
+            elif self._has_style_reset(ttype, 'noitalic'):
+                style += 'font-style: normal; '
             if ndef.underline:
                 style += 'text-decoration: underline; '
             if ndef.bgcolor:
@@ -511,6 +519,18 @@ class HtmlFormatter(Formatter):
                 # hierarchy (necessary for CSS cascading rules!)
                 c2s[name] = (style[:-2], ttype, len(ttype))
 
+    def _has_style_reset(self, ttype, reset):
+        # False in the resolved style can mean either an explicit reset or an
+        # unspecified value. Only the former should override surrounding CSS.
+        while ttype is not None:
+            definitions = self.style.styles.get(ttype, '').split()
+            if reset in definitions:
+                return True
+            if 'noinherit' in definitions:
+                return reset in self.style.styles.get(Token, '').split()
+            ttype = ttype.parent
+        return False
+
     def get_style_defs(self, arg=None):
         """
         Return CSS style definitions for the classes produced by the current
@@ -519,7 +539,7 @@ class HtmlFormatter(Formatter):
         """
         style_lines = []
 
-        style_lines.extend(self.get_linenos_style_defs())
+        style_lines.extend(self.get_linenos_style_defs(arg))
         style_lines.extend(self.get_background_style_defs(arg))
         style_lines.extend(self.get_token_style_defs(arg))
 
@@ -543,6 +563,8 @@ class HtmlFormatter(Formatter):
         return lines
 
     def get_background_style_defs(self, arg=None):
+        if arg is None and self.options.get('cssclass'):
+            arg = '.' + self.cssclass
         prefix = self.get_css_prefix(arg)
         bg_color = self._global_colors.background_color
         hl_color = self._global_colors.highlight_color
@@ -560,23 +582,35 @@ class HtmlFormatter(Formatter):
             )
         if hl_color is not None:
             lines.insert(
-                0, '{} {{ background-color: {} }}'.format(prefix('hll'), hl_color)
+                0, '{} {{ background-color: {} }}'.format(
+                    prefix(self.classprefix + 'hll'), hl_color
+                )
             )
 
         return lines
 
-    def get_linenos_style_defs(self):
+    def get_linenos_style_defs(self, arg=None):
+        selector = self._get_css_selector(arg)
+        linenos = self.classprefix + 'linenos'
+        normal = self.classprefix + 'normal'
+        special = self.classprefix + 'special'
         lines = [
-            f'pre {{ {self._pre_style} }}',
-            f'td.linenos .normal {{ {self._linenos_style} }}',
-            f'span.linenos {{ {self._linenos_style} }}',
-            f'td.linenos .special {{ {self._linenos_special_style} }}',
-            f'span.linenos.special {{ {self._linenos_special_style} }}',
+            f'{selector("pre")} {{ {self._pre_style} }}',
+            f'{selector(f"td.{linenos} .{normal}")} {{ {self._linenos_style} }}',
+            f'{selector(f"span.{linenos}")} {{ {self._inline_linenos_style} }}',
+            f'{selector(f"td.{linenos} .{special}")} '
+            f'{{ {self._linenos_special_style} }}',
+            f'{selector(f"span.{linenos}.{special}")} '
+            f'{{ {self._inline_linenos_special_style} }}',
         ]
 
         return lines
 
     def get_css_prefix(self, arg):
+        selector = self._get_css_selector(arg)
+        return lambda cls: selector('.' + cls if cls else '')
+
+    def _get_css_selector(self, arg):
         if arg is None:
             arg = ('cssclass' in self.options and '.'+self.cssclass or '')
         if isinstance(arg, str):
@@ -584,15 +618,10 @@ class HtmlFormatter(Formatter):
         else:
             args = list(arg)
 
-        def prefix(cls):
-            if cls:
-                cls = '.' + cls
-            tmp = []
-            for arg in args:
-                tmp.append((arg and arg + ' ' or '') + cls)
-            return ', '.join(tmp)
+        def selector(target):
+            return ', '.join((arg + ' ' if arg else '') + target for arg in args)
 
-        return prefix
+        return selector
 
     @property
     def _pre_style(self):
@@ -609,6 +638,26 @@ class HtmlFormatter(Formatter):
         color = self._global_colors.line_number_special_color
         background_color = self._global_colors.line_number_special_background_color
         return f'color: {color}; background-color: {background_color}; padding-left: 5px; padding-right: 5px;'
+
+    # The inline line numbers are in the line, so they have a gap to the code.
+    @property
+    def _inline_linenos_style(self):
+        return self._linenos_style + ' margin-right: 3px;'
+
+    @property
+    def _inline_linenos_special_style(self):
+        return self._linenos_special_style + ' margin-right: 3px;'
+
+    def _linenos_style_attrs(self, inline=False):
+        # the ``style`` attributes of the normal and special line numbers
+        if inline:
+            normal = self._inline_linenos_style
+            special = self._inline_linenos_special_style
+        else:
+            normal = self._linenos_style
+            special = self._linenos_special_style
+        return (f' style="{html_escape(normal)}"',
+                f' style="{html_escape(special)}"')
 
     def _escape_option(self, value):
         return escape_option(value, self.raw_options)
@@ -661,6 +710,12 @@ class HtmlFormatter(Formatter):
         yield from inner
         yield 0, DOC_FOOTER
 
+    def _linenos_width(self, last_lineno):
+        """Width of the largest line number that linenostep will print."""
+        step = self.linenostep
+        last_shown = last_lineno - (last_lineno % step) if step > 1 else last_lineno
+        return len(str(last_shown)) if last_shown >= self.linenostart else 1
+
     def _wrap_tablelinenos(self, inner):
         dummyoutfile = StringIO()
         lncount = 0
@@ -670,12 +725,13 @@ class HtmlFormatter(Formatter):
             dummyoutfile.write(line)
 
         fl = self.linenostart
-        mw = len(str(lncount + fl - 1))
+        mw = self._linenos_width(lncount + fl - 1)
         sp = self.linenospecial
         st = self.linenostep
         anchor_name = self.lineanchors or self.linespans
         aln = self.anchorlinenos
         nocls = self.noclasses
+        linenos_attr, linenos_special_attr = self._linenos_style_attrs()
 
         lines = []
 
@@ -692,14 +748,14 @@ class HtmlFormatter(Formatter):
 
             if nocls:
                 if special_line:
-                    style = f' style="{self._linenos_special_style}"'
+                    style = linenos_special_attr
                 else:
-                    style = f' style="{self._linenos_style}"'
+                    style = linenos_attr
             else:
                 if special_line:
-                    style = ' class="special"'
+                    style = f' class="{self.classprefix}special"'
                 else:
-                    style = ' class="normal"'
+                    style = f' class="{self.classprefix}normal"'
 
             if style:
                 line = f'<span{style}>{line}</span>'
@@ -721,7 +777,8 @@ class HtmlFormatter(Formatter):
         # content in the other cell also is wrapped in a div, some browsers in
         # some configurations seem to mess up the formatting...
         yield 0, (f'<table class="{self.cssclass}table">' + filename_tr +
-            '<tr><td class="linenos"><div class="linenodiv"><pre>' +
+            f'<tr><td class="{self.classprefix}linenos">'
+            '<div class="linenodiv"><pre><span></span>' +
             ls + '</pre></div></td><td class="code">')
         yield 0, '<div>'
         yield 0, dummyoutfile.getvalue()
@@ -735,10 +792,11 @@ class HtmlFormatter(Formatter):
         sp = self.linenospecial
         st = self.linenostep
         num = self.linenostart
-        mw = len(str(len(inner_lines) + num - 1))
+        mw = self._linenos_width(len(inner_lines) + num - 1)
         anchor_name = self.lineanchors or self.linespans
         aln = self.anchorlinenos
         nocls = self.noclasses
+        linenos_attr, linenos_special_attr = self._linenos_style_attrs(inline=True)
 
         for _, inner_line in inner_lines:
             print_line = num % st == 0
@@ -751,14 +809,15 @@ class HtmlFormatter(Formatter):
 
             if nocls:
                 if special_line:
-                    style = f' style="{self._linenos_special_style}"'
+                    style = linenos_special_attr
                 else:
-                    style = f' style="{self._linenos_style}"'
+                    style = linenos_attr
             else:
                 if special_line:
-                    style = ' class="linenos special"'
+                    style = (f' class="{self.classprefix}linenos '
+                             f'{self.classprefix}special"')
                 else:
-                    style = ' class="linenos"'
+                    style = f' class="{self.classprefix}linenos"'
 
             if style:
                 linenos = f'<span{style}>{line}</span>'
@@ -779,8 +838,11 @@ class HtmlFormatter(Formatter):
         for t, line in inner:
             if t:
                 i += 1
-                href = "" if self.linenos else ' href="#%s-%d"' % (s, i)
-                yield 1, '<a id="%s-%d" name="%s-%d"%s></a>' % (s, i, s, i, href) + line
+                # The anchor is empty, so it is out of the way of assistive
+                # technology, and of the keyboard if it is a link.
+                href = "" if self.linenos else ' href="#%s-%d" tabindex="-1"' % (s, i)
+                yield 1, '<a id="%s-%d" name="%s-%d"%s aria-hidden="true"></a>' % \
+                         (s, i, s, i, href) + line
             else:
                 yield 0, line
 
@@ -798,7 +860,8 @@ class HtmlFormatter(Formatter):
         style = []
         if (self.noclasses and not self.nobackground and
                 self._global_colors.background_color is not None):
-            style.append(f'background: {self._global_colors.background_color}')
+            style.append('background: ' + html_escape(
+                self._global_colors.background_color))
         if self.cssstyles:
             style.append(self.cssstyles)
         style = '; '.join(style)
@@ -864,7 +927,7 @@ class HtmlFormatter(Formatter):
                     css_style = self._get_css_inline_styles(ttype)
                     if css_style:
                         css_style = self.class2style[css_style][0]
-                        cspan = f'<span style="{css_style}"{title}>'
+                        cspan = f'<span style="{html_escape(css_style)}"{title}>'
                     else:
                         cspan = ''
                 else:
@@ -880,6 +943,7 @@ class HtmlFormatter(Formatter):
             if tagsfile and ttype in Token.Name:
                 filename, linenumber = self._lookup_ctag(value)
                 if linenumber:
+                    from urllib.parse import quote
                     base, filename = os.path.split(filename)
                     if base:
                         base += '/'
@@ -952,10 +1016,11 @@ class HtmlFormatter(Formatter):
                 if self.noclasses:
                     style = ''
                     if self._global_colors.highlight_color is not None:
-                        style = (f' style="background-color: {self._global_colors.highlight_color}"')
+                        color = html_escape(self._global_colors.highlight_color)
+                        style = f' style="background-color: {color}"'
                     yield 1, f'<span{style}>{value}</span>'
                 else:
-                    yield 1, f'<span class="hll">{value}</span>'
+                    yield 1, f'<span class="{self.classprefix}hll">{value}</span>'
             else:
                 yield 1, value
 

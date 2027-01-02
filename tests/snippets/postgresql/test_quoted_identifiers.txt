@@ -1,0 +1,50 @@
+---input---
+SELECT "column", "a""b", U&"d\0061t", "한국어", 'value', E'esc' FROM "my table";
+"unterminated
+
+---tokens---
+'SELECT'      Keyword
+' '           Text.Whitespace
+'"'           Name.Quoted
+'column'      Name.Quoted
+'"'           Name.Quoted
+','           Punctuation
+' '           Text.Whitespace
+'"'           Name.Quoted
+'a'           Name.Quoted
+'""'          Name.Quoted
+'b'           Name.Quoted
+'"'           Name.Quoted
+','           Punctuation
+' '           Text.Whitespace
+'U&'          Literal.String.Affix
+'"'           Name.Quoted
+'d\\0061t'    Name.Quoted
+'"'           Name.Quoted
+','           Punctuation
+' '           Text.Whitespace
+'"'           Name.Quoted
+'한국어'         Name.Quoted
+'"'           Name.Quoted
+','           Punctuation
+' '           Text.Whitespace
+"'"           Literal.String.Single
+'value'       Literal.String.Single
+"'"           Literal.String.Single
+','           Punctuation
+' '           Text.Whitespace
+'E'           Literal.String.Affix
+"'"           Literal.String.Single
+'esc'         Literal.String.Single
+"'"           Literal.String.Single
+' '           Text.Whitespace
+'FROM'        Keyword
+' '           Text.Whitespace
+'"'           Name.Quoted
+'my table'    Name.Quoted
+'"'           Name.Quoted
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'"'           Name.Quoted
+'unterminated\n' Name.Quoted

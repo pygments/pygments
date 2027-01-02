@@ -1,0 +1,29 @@
+---input---
+C:\>echo result
+plain result
+(cached) result
+(notice)
+(venv) C:\>echo result
+(cached) result
+
+---tokens---
+'C:\\>'       Generic.Prompt
+'echo'        Keyword
+' '           Text
+'result'      Text
+'\n'          Text
+
+'plain result\n' Generic.Output
+
+'(cached) result\n' Generic.Output
+
+'(notice)\n'  Generic.Output
+
+'(venv) '     Generic.Prompt.VirtualEnv
+'C:\\>'       Generic.Prompt
+'echo'        Keyword
+' '           Text
+'result'      Text
+'\n'          Text
+
+'(cached) result\n' Generic.Output

@@ -6,10 +6,12 @@
     :license: BSD, see LICENSE for details.
 """
 
+import pickle
 import threading
 
 import pytest
 
+from pygments import lexers
 from pygments.token import Error, Text, Whitespace
 from pygments.lexer import RegexLexer, combined, default
 from pygments.util import Future
@@ -120,3 +122,95 @@ def test_concurrent_first_instantiation():
         main_done.set()
         other.join()
     assert results == [expected]
+
+
+def test_instances_of_a_variant_lexer_share_the_token_tables():
+    from pygments.lexers import CSharpLexer
+    assert CSharpLexer()._tokens is CSharpLexer()._tokens
+    assert CSharpLexer(unicodelevel='none')._tokens is not CSharpLexer()._tokens
+
+
+def forget_tokens(monkeypatch, cls):
+    """A fresh process unpickles a lexer of a class that was never used."""
+    for name in ('_tokens', '_all_tokens', '_tmpname'):
+        if name in cls.__dict__:
+            monkeypatch.delattr(cls, name)
+
+
+class PickleLexer(MyLexer):
+    init_calls = 0
+
+    def __init__(self, **options):
+        type(self).init_calls += 1
+        super().__init__(**options)
+        self.marker = ['preserved']
+
+
+class SlottedPickleLexer(PickleLexer):
+    __slots__ = ('marker',)
+    tokens = {'root': [('z', Text.Child)]}
+
+
+@pytest.mark.parametrize('protocol', [2, pickle.HIGHEST_PROTOCOL])
+def test_pickle_in_a_fresh_process(monkeypatch, protocol):
+    text = 'echo "hello"\n'
+    original = lexers.BashLexer(stripnl=False, ensurenl=False, tabsize=4)
+    original.add_filter('tokenmerge')
+    expected = list(original.get_tokens(text))
+    payload = pickle.dumps(original, protocol=protocol)
+    forget_tokens(monkeypatch, lexers.BashLexer)
+
+    restored = pickle.loads(payload)
+    assert list(restored.get_tokens(text)) == expected
+    assert restored.options == original.options
+    assert len(restored.filters) == 1
+
+
+def test_pickle_does_not_initialize_again(monkeypatch):
+    original = PickleLexer(ensurenl=False)
+    original.marker.append('modified after construction')
+    payload = pickle.dumps(original)
+    calls = PickleLexer.init_calls
+    forget_tokens(monkeypatch, PickleLexer)
+
+    restored = pickle.loads(payload)
+    assert PickleLexer.init_calls == calls
+    assert restored.marker == ['preserved', 'modified after construction']
+    assert list(restored.get_tokens('abcde')) == \
+        list(original.get_tokens('abcde'))
+
+
+def test_pickle_slots(monkeypatch):
+    original = SlottedPickleLexer(ensurenl=False)
+    original.marker.append('modified slot')
+    original.extra = 'instance dictionary'
+    payload = pickle.dumps(original)
+    forget_tokens(monkeypatch, SlottedPickleLexer)
+
+    restored = pickle.loads(payload)
+    assert restored.marker == ['preserved', 'modified slot']
+    assert restored.extra == 'instance dictionary'
+    assert list(restored.get_tokens('z')) == [(Text.Child, 'z')]
+
+
+@pytest.mark.parametrize('warm', [False, True])
+@pytest.mark.parametrize(('name', 'options', 'text'), [
+    ('CSharpLexer', {'unicodelevel': 'full'}, 'var x = 1;\n'),
+    ('NemerleLexer', {'unicodelevel': 'none'}, 'def x = 1;\n'),
+    ('FortranLexer', {'backslash_escapes': True}, "print *, 'a\\n'\n"),
+    ('Inform6TemplateLexer', {'i6t': '+i6t-inline'}, 'x {N} y\n'),
+])
+def test_pickle_a_variant_lexer(monkeypatch, name, options, text, warm):
+    cls = getattr(lexers, name)
+    original = cls(**options)
+    expected = list(original.get_tokens(text))
+    payload = pickle.dumps(original)
+    if not warm:
+        forget_tokens(monkeypatch, cls)
+
+    restored = pickle.loads(payload)
+    assert list(restored.get_tokens(text)) == expected
+    assert restored.options == original.options
+    if warm:
+        # the table of the variant is the one of the class
+        assert restored._tokens is original._tokens
