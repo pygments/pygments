@@ -1,0 +1,18 @@
+---input---
+1_000.0
+1.2_3
+1e1_0
+2_0.5_0E-1_0
+
+---tokens---
+'1_000.0'     Literal.Number.Float
+'\n'          Text.Whitespace
+
+'1.2_3'       Literal.Number.Float
+'\n'          Text.Whitespace
+
+'1e1_0'       Literal.Number.Float
+'\n'          Text.Whitespace
+
+'2_0.5_0E-1_0' Literal.Number.Float
+'\n'          Text.Whitespace
