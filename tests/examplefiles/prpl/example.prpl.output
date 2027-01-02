@@ -1,0 +1,322 @@
+'/// PRPL example demonstrating core language syntax.' Literal.String.Doc
+'\n'          Text.Whitespace
+
+'use'         Keyword.Namespace
+' '           Text.Whitespace
+'`'           Literal.String
+'std/log'     Literal.String
+'`'           Literal.String
+'\n\n'        Text.Whitespace
+
+'/*'          Comment.Multiline
+' Block comment\n   spanning multiple lines. ' Comment.Multiline
+'*/'          Comment.Multiline
+'\n'          Text.Whitespace
+
+'enum'        Keyword.Declaration
+' '           Text.Whitespace
+'Shape'       Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'Circle'      Name.Class
+'('           Punctuation
+'int'         Keyword.Type
+')'           Punctuation
+','           Punctuation
+'\n    '      Text.Whitespace
+'Rect'        Name.Class
+'('           Punctuation
+'int'         Keyword.Type
+','           Punctuation
+' '           Text.Whitespace
+'int'         Keyword.Type
+')'           Punctuation
+','           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'enum'        Keyword.Declaration
+' '           Text.Whitespace
+'ShapeError'  Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'NonPositive' Name.Class
+'('           Punctuation
+'int'         Keyword.Type
+')'           Punctuation
+','           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'const'       Keyword.Declaration
+' '           Text.Whitespace
+'PI'          Name.Class
+':'           Operator
+' '           Text.Whitespace
+'float'       Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'3.14159'     Literal.Number.Float
+'\n\n'        Text.Whitespace
+
+'@span'       Name.Decorator
+'('           Punctuation
+'`'           Literal.String
+'make_circle' Literal.String
+'`'           Literal.String
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'fn'          Keyword.Declaration
+' '           Text.Whitespace
+'make_circle' Name.Function
+'('           Punctuation
+'radius'      Name
+':'           Operator
+' '           Text.Whitespace
+'int'         Keyword.Type
+')'           Punctuation
+':'           Operator
+' '           Text.Whitespace
+'Shape'       Name.Class
+' '           Text.Whitespace
+'or'          Keyword
+' '           Text.Whitespace
+'ShapeError'  Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'if'          Keyword
+' '           Text.Whitespace
+'radius'      Name
+' '           Text.Whitespace
+'<='          Operator
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+' '           Text.Whitespace
+'{'           Punctuation
+'\n        '  Text.Whitespace
+'return'      Keyword
+' '           Text.Whitespace
+'ShapeError'  Name.Class
+'.'           Punctuation
+'NonPositive' Name.Class
+'('           Punctuation
+'radius'      Name
+')'           Punctuation
+'\n    '      Text.Whitespace
+'}'           Punctuation
+'\n    '      Text.Whitespace
+'return'      Keyword
+' '           Text.Whitespace
+'Shape'       Name.Class
+'.'           Punctuation
+'Circle'      Name.Class
+'('           Punctuation
+'radius'      Name
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'fn'          Keyword.Declaration
+' '           Text.Whitespace
+'area'        Name.Function
+'('           Punctuation
+'s'           Name
+':'           Operator
+' '           Text.Whitespace
+'Shape'       Name.Class
+')'           Punctuation
+':'           Operator
+' '           Text.Whitespace
+'int'         Keyword.Type
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'match'       Keyword
+' '           Text.Whitespace
+'s'           Name
+' '           Text.Whitespace
+'{'           Punctuation
+'\n        '  Text.Whitespace
+'Shape'       Name.Class
+'.'           Punctuation
+'Circle'      Name.Class
+'('           Punctuation
+'r'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'=>'          Operator
+' '           Text.Whitespace
+'3'           Literal.Number.Integer
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'r'           Name
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'r'           Name
+','           Punctuation
+'\n        '  Text.Whitespace
+'Shape'       Name.Class
+'.'           Punctuation
+'Rect'        Name.Class
+'('           Punctuation
+'w'           Name
+','           Punctuation
+' '           Text.Whitespace
+'h'           Name
+')'           Punctuation
+' '           Text.Whitespace
+'=>'          Operator
+' '           Text.Whitespace
+'w'           Name
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'h'           Name
+','           Punctuation
+'\n    '      Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'prove'       Keyword
+' '           Text.Whitespace
+'area_non_negative' Name
+'('           Punctuation
+'r'           Name
+':'           Operator
+' '           Text.Whitespace
+'int'         Keyword.Type
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'assert'      Keyword
+' '           Text.Whitespace
+'r'           Name
+' '           Text.Whitespace
+'>='          Operator
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'fn'          Keyword.Declaration
+' '           Text.Whitespace
+'main'        Name.Function
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'\n    '      Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'flags'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'0xFF'        Literal.Number.Hex
+' '           Text.Whitespace
+'|'           Operator
+' '           Text.Whitespace
+'0b1010'      Literal.Number.Bin
+' '           Text.Whitespace
+'|'           Operator
+' '           Text.Whitespace
+'0o755'       Literal.Number.Oct
+'\n    '      Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'speed'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'9.81<m/s>'   Literal.Number.Float
+'\n    '      Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'c'           Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'make_circle' Name
+'('           Punctuation
+'4'           Literal.Number.Integer
+')'           Punctuation
+' '           Text.Whitespace
+'or'          Keyword
+' '           Text.Whitespace
+'Shape'       Name.Class
+'.'           Punctuation
+'Circle'      Name.Class
+'('           Punctuation
+'1'           Literal.Number.Integer
+')'           Punctuation
+'\n    '      Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'mut'         Keyword.Declaration
+' '           Text.Whitespace
+'total'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'area'        Name
+'('           Punctuation
+'c'           Name
+')'           Punctuation
+'\n    '      Text.Whitespace
+'total'       Name
+' '           Text.Whitespace
+'+='          Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'\n    '      Text.Whitespace
+'// Template string with interpolation and escapes' Comment.Single
+'\n    '      Text.Whitespace
+'let'         Keyword.Declaration
+' '           Text.Whitespace
+'msg'         Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'`'           Literal.String
+'area='       Literal.String
+'{'           Literal.String.Interpol
+'total'       Name
+'}'           Literal.String.Interpol
+' flags='     Literal.String
+'{'           Literal.String.Interpol
+'flags'       Name
+'}'           Literal.String.Interpol
+' speed='     Literal.String
+'{'           Literal.String.Interpol
+'speed'       Name
+'}'           Literal.String.Interpol
+'\\n'         Literal.String.Escape
+'`'           Literal.String
+'\n    '      Text.Whitespace
+'print'       Name
+'('           Punctuation
+'msg'         Name
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
