@@ -1,0 +1,144 @@
+Bicep parameter file using directives, extends, types, variables, and the
+readEnvironmentVariable function.
+
+---input---
+#disable-diagnostics no-unused-params
+using './main.bicep'
+extends './base.bicepparam'
+
+type TagValues = {
+  environment: 'dev' | 'test' | 'production'
+  project: string
+}
+
+var settings TagValues = {
+  environment: 'dev'
+  project: 'bicep-sample'
+}
+
+param location = readEnvironmentVariable('LOCATION', 'eastus')
+param tags = settings
+param count = 2 + 2
+
+---tokens---
+'#disable-diagnostics no-unused-params' Comment.Preproc
+'\n'          Text.Whitespace
+
+'using'       Keyword
+' '           Text.Whitespace
+"'"           Literal.String
+'./main.bicep' Literal.String
+"'"           Literal.String
+'\n'          Text.Whitespace
+
+'extends'     Keyword
+' '           Text.Whitespace
+"'"           Literal.String
+'./base.bicepparam' Literal.String
+"'"           Literal.String
+'\n\n'        Text.Whitespace
+
+'type'        Keyword
+' '           Text.Whitespace
+'TagValues'   Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'environment' Name
+':'           Punctuation
+' '           Text.Whitespace
+"'"           Literal.String
+'dev'         Literal.String
+"'"           Literal.String
+' '           Text.Whitespace
+'|'           Operator
+' '           Text.Whitespace
+"'"           Literal.String
+'test'        Literal.String
+"'"           Literal.String
+' '           Text.Whitespace
+'|'           Operator
+' '           Text.Whitespace
+"'"           Literal.String
+'production'  Literal.String
+"'"           Literal.String
+'\n  '        Text.Whitespace
+'project'     Name
+':'           Punctuation
+' '           Text.Whitespace
+'string'      Keyword.Type
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'var'         Keyword
+' '           Text.Whitespace
+'settings'    Name
+' '           Text.Whitespace
+'TagValues'   Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'environment' Name
+':'           Punctuation
+' '           Text.Whitespace
+"'"           Literal.String
+'dev'         Literal.String
+"'"           Literal.String
+'\n  '        Text.Whitespace
+'project'     Name
+':'           Punctuation
+' '           Text.Whitespace
+"'"           Literal.String
+'bicep-sample' Literal.String
+"'"           Literal.String
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'param'       Keyword
+' '           Text.Whitespace
+'location'    Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'readEnvironmentVariable' Name.Function
+'('           Punctuation
+"'"           Literal.String
+'LOCATION'    Literal.String
+"'"           Literal.String
+','           Punctuation
+' '           Text.Whitespace
+"'"           Literal.String
+'eastus'      Literal.String
+"'"           Literal.String
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'param'       Keyword
+' '           Text.Whitespace
+'tags'        Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'settings'    Name
+'\n'          Text.Whitespace
+
+'param'       Keyword
+' '           Text.Whitespace
+'count'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+'\n'          Text.Whitespace

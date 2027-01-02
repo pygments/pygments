@@ -1,0 +1,143 @@
+Directives, newer keywords/types/operators, namespaced decorators, and
+interpolated multiline strings.
+
+---input---
+#disable-next-line BCP035
+@sys.batchSize(2)
+extension kubernetes with {
+  namespace: 'default'
+}
+
+type color = 'Red' | 'Blue'
+param value any
+var safe = obj.?prop[^1]
+
+var one = $'''value: ${length('abc')} and $${literal}'''
+var two = $$'''value: ${literal} and $${length('abc')}'''
+var raw = '''literal ${notInterpolated}'''
+
+---tokens---
+'#disable-next-line BCP035' Comment.Preproc
+'\n'          Text.Whitespace
+
+'@sys.batchSize' Name.Decorator
+'('           Punctuation
+'2'           Literal.Number.Integer
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'extension'   Keyword
+' '           Text.Whitespace
+'kubernetes'  Name
+' '           Text.Whitespace
+'with'        Keyword
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'namespace'   Name
+':'           Punctuation
+' '           Text.Whitespace
+"'"           Literal.String
+'default'     Literal.String
+"'"           Literal.String
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n\n'        Text.Whitespace
+
+'type'        Keyword
+' '           Text.Whitespace
+'color'       Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'"           Literal.String
+'Red'         Literal.String
+"'"           Literal.String
+' '           Text.Whitespace
+'|'           Operator
+' '           Text.Whitespace
+"'"           Literal.String
+'Blue'        Literal.String
+"'"           Literal.String
+'\n'          Text.Whitespace
+
+'param'       Keyword
+' '           Text.Whitespace
+'value'       Name
+' '           Text.Whitespace
+'any'         Keyword.Type
+'\n'          Text.Whitespace
+
+'var'         Keyword
+' '           Text.Whitespace
+'safe'        Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'obj'         Name
+'.?'          Operator
+'prop'        Name
+'['           Punctuation
+'^'           Operator
+'1'           Literal.Number.Integer
+']'           Punctuation
+'\n\n'        Text.Whitespace
+
+'var'         Keyword
+' '           Text.Whitespace
+'one'         Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"$'''"        Literal.String
+'value: '     Literal.String
+'${'          Literal.String.Interpol
+'length'      Name.Function
+'('           Punctuation
+"'"           Literal.String
+'abc'         Literal.String
+"'"           Literal.String
+')'           Punctuation
+'}'           Literal.String.Interpol
+' and '       Literal.String
+'$'           Literal.String
+'${'          Literal.String.Interpol
+'literal'     Name
+'}'           Literal.String.Interpol
+"'''"         Literal.String
+'\n'          Text.Whitespace
+
+'var'         Keyword
+' '           Text.Whitespace
+'two'         Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"$$'''"       Literal.String
+'value: '     Literal.String
+'${'          Literal.String
+'literal} and ' Literal.String
+'$${'         Literal.String.Interpol
+'length'      Name.Function
+'('           Punctuation
+"'"           Literal.String
+'abc'         Literal.String
+"'"           Literal.String
+')'           Punctuation
+'}'           Literal.String.Interpol
+"'''"         Literal.String
+'\n'          Text.Whitespace
+
+'var'         Keyword
+' '           Text.Whitespace
+'raw'         Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+"'''"         Literal.String
+'literal '    Literal.String
+'${'          Literal.String
+'notInterpolated}' Literal.String
+"'''"         Literal.String
+'\n'          Text.Whitespace
