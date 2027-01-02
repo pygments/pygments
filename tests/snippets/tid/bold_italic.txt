@@ -1,0 +1,26 @@
+---input---
+''//1/2//'' and //''don't''//
+A ''bold'' //italic//
+B ''//open'' //''open//
+
+---tokens---
+"''//1/2//''" Generic.EmphStrong
+' '           Text
+'and'         Text
+' '           Text
+"//''don't''//" Generic.EmphStrong
+'\n'          Text.Whitespace
+
+'A'           Text
+' '           Text
+"''bold''"    Generic.Strong
+' '           Text
+'//italic//'  Generic.Emph
+'\n'          Text.Whitespace
+
+'B'           Text
+' '           Text
+"''//open''"  Generic.Strong
+' '           Text
+"//''open//"  Generic.Emph
+'\n'          Text.Whitespace
