@@ -492,11 +492,12 @@ class SwiftLexer(RegexLexer):
                 'repeat', 'return', '#selector', 'switch', 'throw', 'try',
                 'where', 'while'), suffix=r'\b'),
              Keyword),
+            (r'\b(some|any|each)(?=\s+[A-Za-z_(\[])', Keyword),
             (r'@availability\([^)]+\)', Keyword.Reserved),
             (words((
                 'associativity', 'convenience', 'dynamic', 'didSet', 'final',
                 'get', 'indirect', 'infix', 'inout', 'lazy', 'left', 'mutating',
-                'none', 'nonmutating', 'optional', 'override', 'postfix',
+                'none', 'nonisolated', 'nonmutating', 'optional', 'override', 'postfix',
                 'precedence', 'prefix', 'Protocol', 'required', 'rethrows',
                 'right', 'set', 'throws', 'Type', 'unowned', 'weak', 'willSet',
                 '@availability', '@autoclosure', '@noreturn',
@@ -523,9 +524,9 @@ class SwiftLexer(RegexLexer):
             (r'(var|let)(\s+)(\$?' + _ident_simple + r')',
              bygroups(Keyword.Declaration, Whitespace, Name.Variable)),
             (words((
-                'actor', 'associatedtype', 'class', 'deinit', 'enum', 'extension', 'func', 'import',
-                'init', 'internal', 'let', 'operator', 'private', 'protocol', 'public',
-                'static', 'struct', 'subscript', 'typealias', 'var'), suffix=r'\b'),
+                'actor', 'associatedtype', 'class', 'deinit', 'enum', 'extension', 'fileprivate',
+                'func', 'import', 'init', 'internal', 'let', 'operator', 'private', 'protocol',
+                'public', 'static', 'struct', 'subscript', 'typealias', 'var'), suffix=r'\b'),
              Keyword.Declaration)
         ],
         'comment': [
@@ -565,6 +566,7 @@ class SwiftLexer(RegexLexer):
         'string-multi': [
             (r'"""', String, '#pop'),
             include("string-common"),
+            (r'"', String),
         ],
         'string-common': [
             (r'\\\(', String.Interpol, 'string-intp'),
