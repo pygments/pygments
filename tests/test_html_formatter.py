@@ -19,11 +19,62 @@ from pygments import highlight
 from pygments.formatters import HtmlFormatter, NullFormatter, html as html_formatter
 from pygments.lexers import PythonLexer
 from pygments.style import Style
-from pygments.token import Name, Token
+from pygments.token import Generic, Name, Token
 from pygments.util import html_escape
 
 TESTDIR = path.dirname(path.abspath(__file__))
 TESTFILE = path.join(TESTDIR, 'test_html_formatter.py')
+
+
+@pytest.mark.parametrize('value', ['\n', '\n\n', 'first\n\nlast'])
+@pytest.mark.parametrize('noclasses', [False, True])
+def test_styled_blank_lines(value, noclasses):
+    class BlankLineStyle(Style):
+        styles = {Generic.Output: 'bg:#abcdef'}
+
+    formatter = HtmlFormatter(nowrap=True, noclasses=noclasses,
+                              style=BlankLineStyle)
+    output = StringIO()
+    formatter.format([(Generic.Output, value)], output)
+    opener = ('<span style="background-color: #ABCDEF">' if noclasses
+              else '<span class="go">')
+    parts = value.split('\n')
+    if not parts[-1]:
+        parts.pop()
+    expected = ''.join(opener + part + '</span>\n'
+                       for part in parts)
+    assert output.getvalue() == expected
+
+
+def test_blank_line_retains_its_own_token_type():
+    formatter = HtmlFormatter(nowrap=True)
+    output = StringIO()
+    formatter.format([(Name, 'A'), (Generic.FST, '\n'),
+                      (Generic.SND, '\n'), (Name, 'B')], output)
+    assert '<span class="g g-SND"></span>\n' in output.getvalue()
+    assert output.getvalue().count('\n') == 3
+
+
+@pytest.mark.parametrize('ttype', [Token.Text, Token.Text.Whitespace])
+@pytest.mark.parametrize('noclasses', [False, True])
+def test_text_blank_lines_unchanged(ttype, noclasses):
+    formatter = HtmlFormatter(nowrap=True, noclasses=noclasses)
+    output = StringIO()
+    formatter.format([(ttype, '\n\n')], output)
+    assert output.getvalue() == '\n\n'
+
+
+@pytest.mark.parametrize('noclasses', [False, True])
+def test_python_blank_line_has_no_empty_span(noclasses):
+    formatter = HtmlFormatter(nowrap=True, noclasses=noclasses)
+    output = StringIO()
+    formatter.format(PythonLexer().get_tokens('def f():\n    x = 1\n\n    return x\n'), output)
+    result = output.getvalue()
+    assert '<span></span>' not in result
+    assert '<span class="w"></span>' not in result
+    assert '<span style=' not in result.splitlines()[2]
+    assert result.splitlines()[2] == ''
+
 
 with open(TESTFILE, encoding='utf-8') as fp:
     tokensource = list(PythonLexer().get_tokens(fp.read()))

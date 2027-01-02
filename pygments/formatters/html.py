@@ -974,7 +974,10 @@ class HtmlFormatter(Formatter):
                             line.extend((part, (lspan and '</span>'), lsep))
                         yield 1, ''.join(line)
                         line = []
-                    elif part:
+                    elif part or (cspan and ttype not in Text):
+                        # A blank line can have its own non-whitespace token
+                        # type. Preserve its span without wrapping ordinary
+                        # Text/Whitespace blank lines.
                         yield 1, ''.join((cspan, part, (cspan and '</span>'), lsep))
                     else:
                         yield 1, lsep
