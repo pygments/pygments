@@ -1,0 +1,144 @@
+---input---
+push $x->@*, 1;
+my %h = $x->{a}->%*;
+$x->$* = $x->$#* + 1;
+$x->&*;
+my @a = $x->@[0, 1];
+my @b = $x->@{qw(a b)};
+my %c = $x->%{a};
+$x->$method(1);
+
+---tokens---
+'push'        Name.Builtin
+' '           Text.Whitespace
+'$'           Name.Variable
+'x'           Name.Variable
+'-'           Operator
+'>'           Operator
+'@*'          Operator
+','           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'my'          Keyword
+' '           Text.Whitespace
+'%'           Name.Variable
+'h'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$'           Name.Variable
+'x'           Name.Variable
+'-'           Operator
+'>'           Operator
+'{'           Punctuation
+''            Name
+'a'           Name
+'}'           Punctuation
+'-'           Operator
+'>'           Operator
+'%*'          Operator
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'$'           Name.Variable
+'x'           Name.Variable
+'-'           Operator
+'>'           Operator
+'$*'          Operator
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$'           Name.Variable
+'x'           Name.Variable
+'-'           Operator
+'>'           Operator
+'$#*'         Operator
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'$'           Name.Variable
+'x'           Name.Variable
+'-'           Operator
+'>'           Operator
+'&*'          Operator
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'my'          Keyword
+' '           Text.Whitespace
+'@'           Name.Variable
+'a'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$'           Name.Variable
+'x'           Name.Variable
+'-'           Operator
+'>'           Operator
+'@'           Operator
+'['           Punctuation
+'0'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+']'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'my'          Keyword
+' '           Text.Whitespace
+'@'           Name.Variable
+'b'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$'           Name.Variable
+'x'           Name.Variable
+'-'           Operator
+'>'           Operator
+'@'           Operator
+'{'           Punctuation
+'qw('         Literal.String.Other
+'a b'         Literal.String.Other
+')'           Literal.String.Other
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'my'          Keyword
+' '           Text.Whitespace
+'%'           Name.Variable
+'c'           Name.Variable
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'$'           Name.Variable
+'x'           Name.Variable
+'-'           Operator
+'>'           Operator
+'%'           Operator
+'{'           Punctuation
+''            Name
+'a'           Name
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'$'           Name.Variable
+'x'           Name.Variable
+'-'           Operator
+'>'           Operator
+'$'           Name.Variable
+'method'      Name.Variable
+'('           Punctuation
+'1'           Literal.Number.Integer
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
