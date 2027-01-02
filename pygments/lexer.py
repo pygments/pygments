@@ -910,6 +910,18 @@ class ExtendedRegexLexer(RegexLexer):
                     break
 
 
+def do_block_insertions(insertions, code, tokens, end):
+    """
+    Like :func:`do_insertions`, for a block of a console session: `end` is the
+    offset in the input where the block ends, and the offsets of the returned
+    tokens count from the start of the input.
+    """
+    start = end - len(code) - sum(
+        len(value) for _, group in insertions for _, _, value in group)
+    for index, token, value in do_insertions(insertions, tokens):
+        yield start + index, token, value
+
+
 def do_insertions(insertions, tokens):
     """
     Helper for lexers which must combine the results of several

@@ -11,7 +11,7 @@
 import re
 
 from pygments.lexer import Lexer, RegexLexer, bygroups, default, words, \
-    do_insertions, include, all_lines_re
+    do_block_insertions, include, all_lines_re
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Generic, Whitespace
 
@@ -2815,8 +2815,9 @@ class MatlabSessionLexer(Lexer):
                     curcode += line
             else:
                 if curcode or insertions:
-                    yield from do_insertions(
-                        insertions, mlexer.get_tokens_unprocessed(curcode))
+                    yield from do_block_insertions(
+                        insertions, curcode,
+                        mlexer.get_tokens_unprocessed(curcode), match.start())
                     curcode = ''
                     insertions = []
 
@@ -2830,8 +2831,9 @@ class MatlabSessionLexer(Lexer):
                 continuation = False
 
         if curcode or insertions:
-            yield from do_insertions(
-                insertions, mlexer.get_tokens_unprocessed(curcode))
+            yield from do_block_insertions(
+                insertions, curcode,
+                mlexer.get_tokens_unprocessed(curcode), len(text))
 
 
 class OctaveLexer(RegexLexer):
