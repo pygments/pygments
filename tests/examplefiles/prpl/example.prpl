@@ -1,0 +1,45 @@
+/// PRPL example demonstrating core language syntax.
+use `std/log`
+
+/* Block comment
+   spanning multiple lines. */
+enum Shape {
+    Circle(int),
+    Rect(int, int),
+}
+
+enum ShapeError {
+    NonPositive(int),
+}
+
+const PI: float = 3.14159
+
+@span(`make_circle`)
+fn make_circle(radius: int): Shape or ShapeError {
+    if radius <= 0 {
+        return ShapeError.NonPositive(radius)
+    }
+    return Shape.Circle(radius)
+}
+
+fn area(s: Shape): int {
+    match s {
+        Shape.Circle(r) => 3 * r * r,
+        Shape.Rect(w, h) => w * h,
+    }
+}
+
+prove area_non_negative(r: int) {
+    assert r >= 0
+}
+
+fn main() {
+    let flags = 0xFF | 0b1010 | 0o755
+    let speed = 9.81<m/s>
+    let c = make_circle(4) or Shape.Circle(1)
+    let mut total = area(c)
+    total += 1
+    // Template string with interpolation and escapes
+    let msg = `area={total} flags={flags} speed={speed}\n`
+    print(msg)
+}
