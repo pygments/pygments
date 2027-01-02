@@ -37,6 +37,15 @@ class JavaLexer(RegexLexer):
 
     flags = re.MULTILINE | re.DOTALL
 
+    # JLS 4.3, 4.5 and 6.1: use the usual package and class naming
+    # conventions to separate a package from its first type identifier.
+    _qualified_type = (r'(?<!\.)([a-z_$][\w$]*(?:\.[a-z_$][\w$]*){0,31})(\.)'
+                       r'([A-Z][\w$]*)')
+    _nested_types = r'(?:\.[A-Z][\w$]*)*'
+    # An argument (or a diamond), not a comparison such as obj.VALUE < limit.
+    _argument = r'(?=\s*(?:[?>]|(?:[^\W\d]|\$)[\w$.]*\s*[,<>\[]))'
+    _type_tokens = bygroups(Name.Namespace.Ref, Punctuation, Name.Class.Ref)
+
     tokens = {
         'root': [
             (r'(^[^\S\n]*)((?:(?:public|private|protected|static|strictfp)(?:\s+))*)(record)\b',
@@ -50,18 +59,31 @@ class JavaLexer(RegexLexer):
             (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
             # keywords: go before method names to avoid lexing "throw new XYZ"
             # as a method signature
+            # Keep the condition's opening parenthesis out of the cast rule.
+            (r'(if|while)([ \t]*)(\()', bygroups(Keyword, Whitespace, Punctuation)),
+            (r'(new|instanceof)\b', Keyword, 'type-reference'),
             (r'(assert|break|case|catch|continue|default|do|else|finally|for|'
-             r'if|goto|instanceof|new|return|switch|this|throw|try|while)\b',
-             Keyword),
+             r'if|goto|return|switch|this|throw|try|while)\b', Keyword),
             # method names
             (r'((?:(?:[^\W\d]|\$)[\w.\[\]$<>?]{0,128}\s+){1,32}?)'  # return arguments
              r'((?:[^\W\d]|\$)[\w$]*)'                  # method name
              r'(\s*)(\()',                              # signature start
-             bygroups(using(this), Name.Function, Whitespace, Punctuation)),
+             bygroups(using(this, state='method-prefix'), Name.Function,
+                      Whitespace, Punctuation)),
+            # A cast has an operand after the closing parenthesis (JLS 15.16).
+            (r'\((?=\s*' + _qualified_type + _nested_types +
+             r'\s*\)\s*(?!instanceof\b)[\w$(~!"\'])', Punctuation, 'type-reference'),
+            # Unmarked type positions need type arguments, empty array
+            # brackets or a declarator to distinguish them from member access.
+            (_qualified_type + r'(?=' + _nested_types + r'(?:\s*<' + _argument +
+             r'|\s*\[\s*\]|\s+(?:[^\W\d]|\$)[\w$]*\s*[,;=):]))',
+             _type_tokens, 'type-suffix'),
             (r'@[^\W\d][\w.]*', Name.Decorator),
-            (r'(abstract|const|enum|exports|extends|final|implements|native|non-sealed|'
-             r'open|opens|permits|private|protected|provides|public|requires|sealed|static|strictfp|'
-             r'super|synchronized|throws|to|transient|transitive|uses|volatile|with|when|'
+            (r'(extends|implements|permits|throws)\b', Keyword.Declaration,
+             ('type-list', 'type-reference')),
+            (r'(abstract|const|enum|exports|final|native|non-sealed|'
+             r'open|opens|private|protected|provides|public|requires|sealed|static|strictfp|'
+             r'super|synchronized|to|transient|transitive|uses|volatile|with|when|'
              r'yield)\b', Keyword.Declaration),
             (r'(boolean|byte|char|double|float|int|long|short|void)\b',
              Keyword.Type),
@@ -84,6 +106,8 @@ class JavaLexer(RegexLexer):
              bygroups(Punctuation, Name.Function.Call)),
             (r'(\.)((?:[^\W\d]|\$)[\w$]*)', bygroups(Punctuation,
                                                      Name.Attribute)),
+            (r'([A-Z][\w$]*)(\s*)(<)' + _argument,
+             bygroups(Name, Whitespace, Operator), 'type-arguments'),
             (r'([^\W\d]|\$)[\w$]*', Name),
             (r'([0-9][0-9_]*\.([0-9][0-9_]*)?|'
              r'\.[0-9][0-9_]*)'
@@ -100,6 +124,38 @@ class JavaLexer(RegexLexer):
             (r'[~^*!%&\[\]<>|+=/?-]', Operator),
             (r'[{}();:.,]', Punctuation),
             (r'\n', Whitespace)
+        ],
+        # Method prefixes include the modifiers and result, but not the
+        # method name that would otherwise identify the result as a type.
+        'method-prefix': [
+            (_qualified_type, _type_tokens, 'type-suffix'),
+            include('root'),
+        ],
+        'type-reference': [
+            (r'\s+', Whitespace),
+            (_qualified_type, _type_tokens, ('#pop', 'type-suffix')),
+            (r'[A-Z][\w$]*', Name, ('#pop', 'type-suffix')),
+            default('#pop'),
+        ],
+        'type-list': [
+            (r'(\s*)(,)', bygroups(Whitespace, Punctuation), 'type-reference'),
+            default('#pop'),
+        ],
+        'type-suffix': [
+            (r'(\.)([A-Z][\w$]*)', bygroups(Punctuation, Name.Class.Ref)),
+            (r'(\s*)(<)(?![<=])', bygroups(Whitespace, Operator), 'type-arguments'),
+            default('#pop'),
+        ],
+        'type-arguments': [
+            (r'>', Operator, '#pop'),
+            (r'<', Operator, '#push'),
+            (r'[?\[\]]', Operator),
+            (r',', Punctuation),
+            (r'(extends|super)\b', Keyword.Declaration),
+            (r'\s+', Whitespace),
+            (_qualified_type, _type_tokens, 'type-suffix'),
+            (r'[\w$]+', Name),
+            default('#pop'),
         ],
         'class': [
             (r'\s+', Text),
@@ -158,8 +214,8 @@ class AspectJLexer(JavaLexer):
     aj_inter_type = {'parents:', 'warning:', 'error:', 'soft:', 'precedence:'}
     aj_inter_type_annotation = {'@type', '@method', '@constructor', '@field'}
 
-    def get_tokens_unprocessed(self, text):
-        for index, token, value in JavaLexer.get_tokens_unprocessed(self, text):
+    def get_tokens_unprocessed(self, text, stack=('root',)):
+        for index, token, value in JavaLexer.get_tokens_unprocessed(self, text, stack):
             if token is Name and value in self.aj_keywords:
                 yield index, Keyword, value
             elif token is Name.Label and value in self.aj_inter_type:
