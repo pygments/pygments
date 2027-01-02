@@ -134,7 +134,7 @@ class HaskellLexer(RegexLexer):
         ],
         'funclist': [
             (r'\s+', Whitespace),
-            (r'[' + uni.Lu + r']\w*', Keyword.Type),
+            (r'[' + uni.Lu + r'][\w\']*', Keyword.Type),
             (r'(_[\w\']+|[' + uni.Ll + r'][\w\']*)', Name),
             (r'--(?![!#$%&*+./<=>?@^|_~:\\])[^\n]*$', Comment.Single),
             (r'\{-', Comment.Multiline, 'comment'),
@@ -266,7 +266,7 @@ class IdrisLexer(RegexLexer):
         ],
         'funclist': [
             (r'\s+', Whitespace),
-            (r'[A-Z]\w*', Keyword.Type),
+            (r'[A-Z][\w\']*', Keyword.Type),
             (r'_[\w\']+|[a-z][\w\']*', Name),
             (r'--.*$', Comment.Single),
             (r'\{-', Comment.Multiline, 'comment'),
@@ -463,7 +463,7 @@ class CryptolLexer(RegexLexer):
         ],
         'funclist': [
             (r'\s+', Whitespace),
-            (r'[A-Z]\w*', Keyword.Type),
+            (r'[A-Z][\w\']*', Keyword.Type),
             (r'_[\w\']+|[a-z][\w\']*', Name),
             # TODO: these don't match the comments in docs, remove.
             # (r'--(?![!#$%&*+./<=>?@^|_~:\\]).*?$', Comment.Single),

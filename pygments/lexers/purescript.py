@@ -111,7 +111,7 @@ class PureScriptLexer(RegexLexer):
             (r'(module)(\s+)([' + uni.Lu + r'][\w.]*)',
              bygroups(Keyword.Reserved, Whitespace, Name.Namespace)),
             (r"\b(class|type)(?!')\b", Keyword.Reserved),
-            (r'[' + uni.Lu + r']\w*', Keyword.Type),
+            (r'[' + uni.Lu + r'][\w\']*', Keyword.Type),
             (r'(_[\w\']+|[' + uni.Ll + r'][\w\']*)', Name),
             (r'--[^\n]*$', Comment.Single),
             (r'\{-', Comment.Multiline, 'comment'),

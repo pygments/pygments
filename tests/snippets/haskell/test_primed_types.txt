@@ -1,0 +1,47 @@
+---input---
+module Data.Aeson.Encoding (Encoding, Encoding') where
+
+import Data.Aeson.Encoding (Encoding' (..), foldl')
+import Data.Aeson hiding (GToJSON')
+
+---tokens---
+'module'      Keyword.Reserved
+' '           Text.Whitespace
+'Data.Aeson.Encoding' Name.Namespace
+' '           Text.Whitespace
+'('           Punctuation
+'Encoding'    Keyword.Type
+','           Punctuation
+' '           Text.Whitespace
+"Encoding'"   Keyword.Type
+')'           Punctuation
+' '           Text.Whitespace
+'where'       Keyword.Reserved
+'\n\n'        Text.Whitespace
+
+'import'      Keyword.Reserved
+' '           Text.Whitespace
+'Data.Aeson.Encoding' Name.Namespace
+' '           Text.Whitespace
+'('           Punctuation
+"Encoding'"   Keyword.Type
+' '           Text.Whitespace
+'('           Punctuation
+'..'          Operator
+')'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+"foldl'"      Name
+')'           Punctuation
+'\n'          Text.Whitespace
+
+'import'      Keyword.Reserved
+' '           Text.Whitespace
+'Data.Aeson'  Name.Namespace
+' '           Text.Whitespace
+'hiding'      Keyword
+' '           Text.Whitespace
+'('           Punctuation
+"GToJSON'"    Keyword.Type
+')'           Punctuation
+'\n'          Text.Whitespace

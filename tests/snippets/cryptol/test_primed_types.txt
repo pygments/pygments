@@ -1,0 +1,15 @@
+---input---
+import Example (State', step')
+
+---tokens---
+'import'      Keyword.Reserved
+' '           Text.Whitespace
+'Example'     Name.Namespace
+' '           Text.Whitespace
+'('           Punctuation
+"State'"      Keyword.Type
+','           Punctuation
+' '           Text.Whitespace
+"step'"       Name
+')'           Punctuation
+'\n'          Text.Whitespace

@@ -1,0 +1,15 @@
+---input---
+module Main (Vect', map')
+
+---tokens---
+'module'      Keyword.Reserved
+' '           Text.Whitespace
+'Main'        Name.Namespace
+' '           Text.Whitespace
+'('           Punctuation
+"Vect'"       Keyword.Type
+','           Punctuation
+' '           Text.Whitespace
+"map'"        Name
+')'           Punctuation
+'\n'          Text.Whitespace
