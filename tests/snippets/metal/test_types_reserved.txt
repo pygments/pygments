@@ -1,0 +1,45 @@
+---input---
+float3x3 a;
+half2x4 b;
+packed_bfloat3 c;
+simdgroup_float8x8 d;
+int bfloat3x3;
+int packed_bool3;
+
+
+---tokens---
+'float3x3'    Keyword.Type
+' '           Text.Whitespace
+'a'           Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'half2x4'     Keyword.Type
+' '           Text.Whitespace
+'b'           Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'packed_bfloat3' Keyword.Type
+' '           Text.Whitespace
+'c'           Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'simdgroup_float8x8' Keyword.Type
+' '           Text.Whitespace
+'d'           Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'int'         Keyword.Type
+' '           Text.Whitespace
+'bfloat3x3'   Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'int'         Keyword.Type
+' '           Text.Whitespace
+'packed_bool3' Name
+';'           Punctuation
+'\n'          Text.Whitespace
