@@ -1,0 +1,44 @@
+---input---
+struct __attribute__((aligned (8))) foo { int x; };
+union __attribute__ ((packed)) bar;
+
+---tokens---
+'struct'      Keyword
+' '           Text.Whitespace
+'__attribute__' Name
+'('           Punctuation
+'('           Punctuation
+'aligned'     Name
+' '           Text.Whitespace
+'('           Punctuation
+'8'           Literal.Number.Integer
+')'           Punctuation
+')'           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'foo'         Name.Class
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'int'         Keyword.Type
+' '           Text.Whitespace
+'x'           Name
+';'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'union'       Keyword
+' '           Text.Whitespace
+'__attribute__' Name
+' '           Text.Whitespace
+'('           Punctuation
+'('           Punctuation
+'packed'      Name
+')'           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'bar'         Name.Class
+';'           Punctuation
+'\n'          Text.Whitespace

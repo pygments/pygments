@@ -241,10 +241,28 @@ class CFamilyLexer(RegexLexer):
             include('whitespace'),
             # C/C++ attributes before type name
             (r'\[\[(?=[^\[\]]*\]\])', Punctuation, 'attribute'),
+            include('class-specifiers'),
             (_ident, Name.Class, '#pop'),
             # template specification
             (r'\s*(?=>)', Text, '#pop'),
             default('#pop')
+        ],
+        # Specifiers between the keyword and the type name, as in
+        # ``struct alignas(16) Foo``.
+        'class-specifiers': [
+            (r'(alignas)(\s*)(\()',
+             bygroups(Keyword, Whitespace, Punctuation), 'specifier-args'),
+            (r'(__declspec)(\s*)(\()',
+             bygroups(Keyword.Reserved, Whitespace, Punctuation), 'specifier-args'),
+            (r'(__attribute__)(\s*)(\()',
+             bygroups(Name, Whitespace, Punctuation), 'specifier-args'),
+        ],
+        'specifier-args': [
+            (r'\)', Punctuation, '#pop'),
+            (r'\(', Punctuation, '#push'),
+            (r'[{};]', Punctuation),
+            include('whitespace'),
+            include('statements'),
         ],
         # Mark identifiers preceded by `case` keyword as constants.
         'case-value': [
@@ -495,6 +513,7 @@ class CppLexer(CFamilyLexer):
              bygroups(Punctuation, Punctuation, Name.Decorator), 'annotation'),
             # C++ attributes before type name
             (r'\[\[(?=[^\[\]]*\]\])', Punctuation, 'attribute'),
+            include('class-specifiers'),
             (CFamilyLexer._ident, Name.Class, '#pop'),
             # template specification
             (r'\s*(?=>)', Text, '#pop'),
@@ -509,6 +528,7 @@ class CppLexer(CFamilyLexer):
              bygroups(Punctuation, Punctuation, Name.Decorator), 'annotation'),
             # C++ attributes before enum name
             (r'\[\[(?=[^\[\]]*\]\])', Punctuation, 'attribute'),
+            include('class-specifiers'),
             (CFamilyLexer._ident, Name.Class, '#pop'),
             # template specification
             (r'\s*(?=>)', Text, '#pop'),
