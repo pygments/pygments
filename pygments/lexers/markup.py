@@ -96,6 +96,12 @@ class MoinWikiLexer(RegexLexer):
              bygroups(Generic.Heading, using(this), Generic.Heading, String)),
             # Literal code blocks, with optional shebang
             (r'(\{\{\{)(\n#!.+)?', bygroups(Name.Builtin, Name.Namespace), 'codeblock'),
+            # Trac WikiFormatting: match bold italic plain text only.
+            # Leave spans with nested markup to the rules below.
+            (r"(?<!')('{5})"
+             r"((?:(?!''|\[|\{\{\{|![^\s']|\|\||`|__|~~|\^|,,|::).)+)"
+             r"('{5})(?!')",
+             bygroups(Comment, Generic.EmphStrong, Comment)),
             (r'\'\'\'?|\|\||`|__|~~|\^|,,|::', Comment),  # Formatting
             # Lists
             (r'^( +)([.*-])( )', bygroups(Text, Name.Builtin, Text)),
