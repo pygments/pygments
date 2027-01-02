@@ -73,6 +73,8 @@ def get_input(lexer, filename):
     ('Dockerfile', 'docker'),             # exact basename
     ('not.Dockerfile', None),             # same suffix as an exact basename
     ('demo.xbm', 'c'),                    # character class in the suffix
+    ('example.ML', 'sml'),                # suffixes are case-sensitive
+    ('example.ml', 'ocaml'),
     ('Kconfig.board', 'kconfig'),         # wildcard spanning a dot
     ('py', None),                         # '*.py' needs a literal dot
 ])
