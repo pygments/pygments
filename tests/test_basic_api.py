@@ -591,6 +591,19 @@ class TestFilters:
         lxtext = ''.join([t[1] for t in list(lx.get_tokens(text))])
         assert ' ' not in lxtext
 
+    @pytest.mark.parametrize('option, expected', [
+        ('false', 'a b\tc\n'),
+        ('OFF', 'a b\tc\n'),
+        ('no', 'a b\tc\n'),
+        ('true', 'a·b»c¶\n'),
+        ('0', 'a0b0c0\n'),
+    ])
+    def test_whitespace_string_options(self, option, expected):
+        lx = lexers.TextLexer()
+        lx.add_filter('whitespace', spaces=option, tabs=option,
+                      newlines=option, tabsize=1)
+        assert ''.join(value for _, value in lx.get_tokens('a b\tc\n')) == expected
+
     def test_whitespace_trailing(self):
         text = ' a b \t\n-c  \n'
         for lx in lexers.DiffLexer(), lexers.TextLexer():
