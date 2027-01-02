@@ -533,7 +533,7 @@ def test_closed_stdout_is_silent(tmp_path, lines):
     proc.stdout.close()
     err = proc.stderr.read()
     proc.stderr.close()
-    assert proc.wait() == 0
+    assert proc.wait() == 0, err
     assert err == b''
 
 

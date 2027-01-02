@@ -8,6 +8,7 @@
     :license: BSD, see LICENSE for details.
 """
 
+import errno
 import os
 import re
 import sys
@@ -657,15 +658,18 @@ def main(args=sys.argv):
         # that a closed pipe is found in this try block.
         sys.stdout.flush()
         return code
-    except BrokenPipeError:
-        # someone closed our stdout, e.g. by quitting a pager.  Python flushes
-        # stdout again when it exits; that would raise another
-        # BrokenPipeError, so point stdout to the null device, as described in
-        # https://docs.python.org/3/library/signal.html#note-on-sigpipe
-        devnull = os.open(os.devnull, os.O_WRONLY)
-        os.dup2(devnull, sys.stdout.fileno())
-        return 0
-    except Exception:
+    except Exception as exc:
+        # On Windows, writing to a pipe that was closed fails with EINVAL.
+        if isinstance(exc, BrokenPipeError) or (
+                sys.platform == 'win32' and isinstance(exc, OSError)
+                and exc.errno == errno.EINVAL):
+            # someone closed our stdout, e.g. by quitting a pager.  Python
+            # flushes stdout again when it exits; that would raise another
+            # error, so point stdout to the null device, as described in
+            # https://docs.python.org/3/library/signal.html#note-on-sigpipe
+            devnull = os.open(os.devnull, os.O_WRONLY)
+            os.dup2(devnull, sys.stdout.fileno())
+            return 0
         if argns.v:
             print(file=sys.stderr)
             print('*' * 65, file=sys.stderr)
