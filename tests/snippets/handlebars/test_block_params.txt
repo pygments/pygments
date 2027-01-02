@@ -1,0 +1,83 @@
+---input---
+{{#each items as |item index|}}
+  {{item.name}} {{index}}
+{{/each}}
+{{#let (concat "a" b) as |c|}}{{c}}{{/let}}
+{{as}}
+{{#each a as |b}}
+
+---tokens---
+'{{'          Comment.Preproc
+'#'           Literal.Number.Attribute
+'each'        Literal.Number.Attribute
+' '           Text
+'items'       Name.Variable
+' '           Text
+'as'          Keyword
+' '           Text
+'|'           Punctuation
+'item'        Name.Variable
+' '           Text
+'index'       Name.Variable
+'|'           Punctuation
+'}}'          Comment.Preproc
+'\n  '        Other
+'{{'          Comment.Preproc
+'item'        Name.Variable
+'.name'       Name.Variable
+'}}'          Comment.Preproc
+' '           Other
+'{{'          Comment.Preproc
+'index'       Name.Variable
+'}}'          Comment.Preproc
+'\n'          Other
+
+'{{'          Comment.Preproc
+'/'           Literal.Number.Attribute
+'each'        Literal.Number.Attribute
+'}}'          Comment.Preproc
+'\n'          Other
+
+'{{'          Comment.Preproc
+'#'           Literal.Number.Attribute
+'let'         Literal.Number.Attribute
+' '           Text
+'(concat'     Name.Variable
+' '           Text
+'"a"'         Literal.String.Double
+' '           Text
+'b'           Name.Variable
+')'           Name.Variable
+' '           Text
+'as'          Keyword
+' '           Text
+'|'           Punctuation
+'c'           Name.Variable
+'|'           Punctuation
+'}}'          Comment.Preproc
+'{{'          Comment.Preproc
+'c'           Name.Variable
+'}}'          Comment.Preproc
+'{{'          Comment.Preproc
+'/'           Literal.Number.Attribute
+'let'         Literal.Number.Attribute
+'}}'          Comment.Preproc
+'\n'          Other
+
+'{{'          Comment.Preproc
+'as'          Name.Variable
+'}}'          Comment.Preproc
+'\n'          Other
+
+'{{'          Comment.Preproc
+'#'           Literal.Number.Attribute
+'each'        Literal.Number.Attribute
+' '           Text
+'a'           Name.Variable
+' '           Text
+'as'          Keyword
+' '           Text
+'|'           Punctuation
+'b'           Name.Variable
+'}}'          Comment.Preproc
+'\n'          Other
