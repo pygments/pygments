@@ -462,6 +462,25 @@ def _format(tokens=((Token.Keyword, 'def\nx\n'),), **options):
     return outfile.getvalue()
 
 
+def test_omit_unstyled():
+    class CustomStyle(Style):
+        styles = {Name: 'bold', Name.Class: 'noinherit'}
+
+    tokens = [(Name.Function, 'f'), (Token.Operator, '<'), (Name.Class, 'C'),
+              (Token.Text, '\n\n'), (Name.Custom, 'x')]
+    options = dict(style=CustomStyle, nowrap=True, classprefix='p-')
+    assert _format(tokens, **options) == (
+        '<span class="p-nf">f</span><span class="p-o">&lt;</span>'
+        '<span class="p-nc">C</span>\n\n<span class="p-n p-n-Custom">x</span>\n')
+    assert _format(tokens, omit_unstyled=True, **options) == (
+        '<span class="p-nf">f</span>&lt;C\n\n<span class="p-n p-n-Custom">x</span>\n')
+
+
+def test_omit_unstyled_keeps_debug_titles():
+    html = _format([(Name, 'x')], nowrap=True, debug_token_types=True, omit_unstyled=True)
+    assert html == '<span class="n" title="Name">x</span>\n'
+
+
 @pytest.mark.parametrize('option, extra', OPTION_OUTPUTS)
 def test_options_are_escaped_by_default(option, extra):
     html = _format(**{option: INJECTION}, **extra)

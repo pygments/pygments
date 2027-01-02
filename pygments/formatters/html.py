@@ -189,6 +189,14 @@ class HtmlFormatter(Formatter):
         for larger pieces of code since it increases output size by quite a bit
         (default: ``False``).
 
+    `omit_unstyled`
+        Omit token ``<span>`` tags when none of their CSS classes have a
+        rule in the selected style (default: ``False``). Leave this off if
+        you use an external stylesheet that may style additional classes.
+        Ignored with `noclasses` or `debug_token_types`.
+
+        .. versionadded:: 2.22
+
     `classprefix`
         Since the token types use relatively short class names, they may clash
         with some of your own class names. In this case you can use the
@@ -421,6 +429,7 @@ class HtmlFormatter(Formatter):
         self.title = esc(self._decodeifneeded(self.title))
         self.nowrap = get_bool_opt(options, 'nowrap', False)
         self.noclasses = get_bool_opt(options, 'noclasses', False)
+        self.omit_unstyled = get_bool_opt(options, 'omit_unstyled', False)
         self.classprefix = esc(options.get('classprefix', ''))
         self.cssclass = esc(self._decodeifneeded(options.get('cssclass', 'highlight')))
         self.cssstyles = esc(self._decodeifneeded(options.get('cssstyles', '')))
@@ -481,6 +490,9 @@ class HtmlFormatter(Formatter):
         while ttype not in STANDARD_TYPES:
             ttype = ttype.parent
             cls = self._get_css_class(ttype) + ' ' + cls
+        if self.omit_unstyled and not self.debug_token_types:
+            if not any(name in self.class2style for name in cls.split()):
+                return ''
         return cls or ''
 
     def _get_css_inline_styles(self, ttype):
