@@ -1,0 +1,59 @@
+---input---
+"Hi, $name!";
+"${root}dir @items $Pkg::value$1st";
+"\$name \@items \"\\$name\"";
+'$name @items';
+"plain %hash";
+\"$name";
+
+---tokens---
+'"'           Literal.String.Double
+'Hi, '        Literal.String.Double
+'$'           Literal.String.Interpol
+'name'        Name.Variable
+'!'           Literal.String.Double
+'"'           Literal.String.Double
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'"'           Literal.String.Double
+'${'          Literal.String.Interpol
+'root'        Name.Variable
+'}'           Literal.String.Interpol
+'dir '        Literal.String.Double
+'@'           Literal.String.Interpol
+'items'       Name.Variable
+' '           Literal.String.Double
+'$'           Literal.String.Interpol
+'Pkg::value'  Name.Variable
+'$'           Literal.String.Interpol
+'1'           Name.Variable
+'st'          Literal.String.Double
+'"'           Literal.String.Double
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'"'           Literal.String.Double
+'\\$name \\@items \\"\\\\' Literal.String.Double
+'$'           Literal.String.Interpol
+'name'        Name.Variable
+'\\"'         Literal.String.Double
+'"'           Literal.String.Double
+';'           Punctuation
+'\n'          Text.Whitespace
+
+"'$name @items'" Literal.String
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'"plain %hash"' Literal.String
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'\\'          Operator
+'"'           Literal.String.Double
+'$'           Literal.String.Interpol
+'name'        Name.Variable
+'"'           Literal.String.Double
+';'           Punctuation
+'\n'          Text.Whitespace
