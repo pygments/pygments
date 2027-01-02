@@ -1,0 +1,168 @@
+---input---
+const first = <T,>(items: T[]) => items[0];
+const pair = <T, U>(a: T, b: U) => <p>{a}</p>;
+const name = <const T extends Named>(x: T) => x.name;
+const box = <T = string>(x: T) => x;
+
+const tag = <Trans extends="base" />;
+const flag = <Trans extends>text</Trans>;
+
+---tokens---
+'const'       Keyword.Declaration
+' '           Text.Whitespace
+'first'       Name.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'<'           Operator
+'T'           Name.Other
+','           Punctuation
+'>'           Operator
+'('           Punctuation
+'items'       Name.Other
+':'           Operator
+' '           Text.Whitespace
+'T'           Keyword.Type
+'['           Punctuation
+']'           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'=>'          Punctuation
+' '           Text.Whitespace
+'items'       Name.Other
+'['           Punctuation
+'0'           Literal.Number.Float
+']'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'const'       Keyword.Declaration
+' '           Text.Whitespace
+'pair'        Name.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'<'           Operator
+'T'           Name.Other
+','           Punctuation
+' '           Text.Whitespace
+'U'           Name.Other
+'>'           Operator
+'('           Punctuation
+'a'           Name.Other
+':'           Operator
+' '           Text.Whitespace
+'T'           Keyword.Type
+','           Punctuation
+' '           Text.Whitespace
+'b'           Name.Other
+':'           Operator
+' '           Text.Whitespace
+'U'           Keyword.Type
+')'           Punctuation
+' '           Text.Whitespace
+'=>'          Punctuation
+' '           Text.Whitespace
+'<'           Punctuation
+'p'           Name.Tag
+'>'           Punctuation
+'{'           Punctuation
+'a'           Name.Other
+'}'           Punctuation
+'</'          Punctuation
+'p'           Name.Tag
+'>'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'const'       Keyword.Declaration
+' '           Text.Whitespace
+'name'        Name.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'<'           Operator
+'const'       Keyword.Declaration
+' '           Text.Whitespace
+'T'           Name.Other
+' '           Text.Whitespace
+'extends'     Keyword
+' '           Text.Whitespace
+'Named'       Name.Other
+'>'           Operator
+'('           Punctuation
+'x'           Name.Other
+':'           Operator
+' '           Text.Whitespace
+'T'           Keyword.Type
+')'           Punctuation
+' '           Text.Whitespace
+'=>'          Punctuation
+' '           Text.Whitespace
+'x'           Name.Other
+'.'           Punctuation
+'name'        Name.Other
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'const'       Keyword.Declaration
+' '           Text.Whitespace
+'box'         Name.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'<'           Operator
+'T'           Name.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'string'      Keyword.Type
+'>'           Operator
+'('           Punctuation
+'x'           Name.Other
+':'           Operator
+' '           Text.Whitespace
+'T'           Keyword.Type
+')'           Punctuation
+' '           Text.Whitespace
+'=>'          Punctuation
+' '           Text.Whitespace
+'x'           Name.Other
+';'           Punctuation
+'\n\n'        Text.Whitespace
+
+'const'       Keyword.Declaration
+' '           Text.Whitespace
+'tag'         Name.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'<'           Punctuation
+'Trans'       Name.Tag
+' '           Text.Whitespace
+'extends'     Name.Attribute
+'='           Operator
+'"base"'      Literal.String
+' '           Text.Whitespace
+'/'           Punctuation
+'>'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'const'       Keyword.Declaration
+' '           Text.Whitespace
+'flag'        Name.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'<'           Punctuation
+'Trans'       Name.Tag
+' '           Text.Whitespace
+'extends'     Name.Attribute
+'>'           Punctuation
+'text'        Name.Other
+'</'          Punctuation
+'Trans'       Name.Tag
+'>'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
