@@ -170,7 +170,7 @@
 ' '           Text.Whitespace
 'config'      Text
 ' '           Text.Whitespace
-'export'      Name.Builtin
+'export'      Text
 '\n\t'        Text.Whitespace
 '$('          Keyword
 'MAKE'        Text
@@ -1633,7 +1633,7 @@
 ' '           Text.Whitespace
 'config'      Text
 ' '           Text.Whitespace
-'export'      Name.Builtin
+'export'      Text
 '\n\t'        Text.Whitespace
 '$('          Keyword
 'MAKE'        Text
