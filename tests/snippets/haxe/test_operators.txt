@@ -1,0 +1,81 @@
+---input---
+var a = b ?? c;
+a ??= d?.e?.f;
+if (a is String) trace(a);
+sum(...values);
+for (k => v in map) {}
+
+---tokens---
+''            Text
+'var'         Keyword.Declaration
+' '           Text.Whitespace
+'a'           Text
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'b'           Name
+' '           Text.Whitespace
+'??'          Operator
+' '           Text.Whitespace
+'c'           Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+''            Text
+'a'           Name
+' '           Text.Whitespace
+'??='         Operator
+' '           Text.Whitespace
+'d'           Name
+'?.'          Punctuation
+'e'           Name
+'?.'          Punctuation
+'f'           Name
+';'           Punctuation
+'\n'          Text.Whitespace
+
+''            Text
+'if'          Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'a'           Name
+' '           Text.Whitespace
+'is'          Keyword
+' '           Text.Whitespace
+'String'      Name
+')'           Punctuation
+' '           Text.Whitespace
+'trace'       Name
+'('           Punctuation
+'a'           Name
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+''            Text
+'sum'         Name
+'('           Punctuation
+'...'         Operator
+'values'      Name
+')'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+''            Text
+'for'         Keyword
+' '           Text.Whitespace
+'('           Punctuation
+'k'           Name
+' '           Text.Whitespace
+'=>'          Operator
+' '           Text.Whitespace
+'v'           Name
+' '           Text.Whitespace
+'in'          Keyword
+' '           Text.Whitespace
+'map'         Name
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n'          Text.Whitespace

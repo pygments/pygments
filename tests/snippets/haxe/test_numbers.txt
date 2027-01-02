@@ -1,0 +1,46 @@
+---input---
+1_000;
+0xff_ffi64;
+0b1010;
+7u32;
+1.5f64;
+2e1_0;
+0...10;
+
+---tokens---
+''            Text
+'1_000'       Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace
+
+''            Text
+'0xff_ffi64'  Literal.Number.Hex
+';'           Punctuation
+'\n'          Text.Whitespace
+
+''            Text
+'0b1010'      Literal.Number.Bin
+';'           Punctuation
+'\n'          Text.Whitespace
+
+''            Text
+'7u32'        Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace
+
+''            Text
+'1.5f64'      Literal.Number.Float
+';'           Punctuation
+'\n'          Text.Whitespace
+
+''            Text
+'2e1_0'       Literal.Number.Float
+';'           Punctuation
+'\n'          Text.Whitespace
+
+''            Text
+'0'           Literal.Number.Integer
+'...'         Operator
+'10'          Literal.Number.Integer
+';'           Punctuation
+'\n'          Text.Whitespace
