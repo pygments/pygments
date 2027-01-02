@@ -1,0 +1,54 @@
+---input---
+@sealed
+export class Widget {
+  @log.debug("render") render() {}
+  @(decorators[0]) static x = 1
+}
+
+---tokens---
+'@sealed'     Name.Decorator
+'\n'          Text.Whitespace
+
+'export'      Keyword
+' '           Text.Whitespace
+'class'       Keyword.Declaration
+' '           Text.Whitespace
+'Widget'      Name.Other
+' '           Text.Whitespace
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'@log'        Name.Decorator
+'.'           Punctuation
+'debug'       Name.Function.Call
+'('           Punctuation
+'"'           Literal.String.Double
+'render'      Literal.String.Double
+'"'           Literal.String.Double
+')'           Punctuation
+' '           Text.Whitespace
+'render'      Name.Other
+'('           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+'}'           Punctuation
+'\n  '        Text.Whitespace
+'@'           Name.Decorator
+'('           Punctuation
+'decorators'  Name.Other
+'['           Punctuation
+'0'           Literal.Number.Float
+']'           Punctuation
+')'           Punctuation
+' '           Text.Whitespace
+'static'      Keyword
+' '           Text.Whitespace
+'x'           Name.Other
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Float
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
