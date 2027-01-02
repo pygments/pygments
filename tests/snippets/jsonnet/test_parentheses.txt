@@ -1,0 +1,117 @@
+A call ends at its own closing parenthesis, and an expression in parentheses can
+contain a function or a call with commas.
+
+---input---
+local add(x, y) = x + y;
+assert add((1), 2) == 3 : 'message';
+[
+  (function(x, y) x * y)(2, 3),
+  std.foldl(function(a, b) (a + b), [1, 2], 0),
+]
+
+---tokens---
+'local'       Keyword
+' '           Text.Whitespace
+'add'         Name.Function
+'('           Punctuation
+'x'           Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'y'           Name.Variable
+')'           Punctuation
+' '           Text.Whitespace
+''            Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'x'           Name.Variable
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'y'           Name.Variable
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'assert'      Keyword
+' '           Text.Whitespace
+'add'         Name.Function.Call
+'('           Punctuation
+'('           Punctuation
+'1'           Literal.Number.Float
+')'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'2'           Literal.Number.Float
+')'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+'='           Operator
+' '           Text.Whitespace
+'3'           Literal.Number.Float
+' '           Text.Whitespace
+':'           Punctuation
+' '           Text.Whitespace
+"'"           Literal.String
+'message'     Literal.String
+"'"           Literal.String
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'['           Punctuation
+'\n  '        Text.Whitespace
+'('           Punctuation
+'function'    Keyword
+'('           Punctuation
+'x'           Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'y'           Name.Variable
+')'           Punctuation
+' '           Text.Whitespace
+'x'           Name.Variable
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'y'           Name.Variable
+')'           Punctuation
+'('           Punctuation
+'2'           Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'3'           Literal.Number.Float
+')'           Punctuation
+','           Punctuation
+'\n  '        Text.Whitespace
+'std.foldl'   Name.Builtin
+'('           Punctuation
+'function'    Keyword
+'('           Punctuation
+'a'           Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'b'           Name.Variable
+')'           Punctuation
+' '           Text.Whitespace
+'('           Punctuation
+'a'           Name.Variable
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'b'           Name.Variable
+')'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'1'           Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'2'           Literal.Number.Float
+']'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'0'           Literal.Number.Float
+')'           Punctuation
+','           Punctuation
+'\n'          Text.Whitespace
+
+']'           Punctuation
+'\n'          Text.Whitespace

@@ -1,0 +1,124 @@
+A method can have a quoted or computed name, and an object can end with an
+assertion or a comprehension.
+
+---input---
+{
+  'quoted'(x):: x,
+  ["comp" + 'uted'](x, y):: x,
+  items: { [k]: 1, for k in ['a', 'b'] if k != 'a' },
+  nested: { assert true },
+  assert 1 < 2 : 'message'
+}
+
+---tokens---
+'{'           Punctuation
+'\n  '        Text.Whitespace
+"'"           Name.Variable
+"quoted'"     Name.Variable
+''            Text
+'('           Punctuation
+'x'           Name.Variable
+')'           Punctuation
+'::'          Punctuation
+' '           Text.Whitespace
+'x'           Name.Variable
+','           Punctuation
+'\n  '        Text.Whitespace
+'['           Operator
+'"'           Literal.String
+'comp'        Literal.String
+'"'           Literal.String
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+"'"           Literal.String
+'uted'        Literal.String
+"'"           Literal.String
+']'           Operator
+''            Text
+'('           Punctuation
+'x'           Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'y'           Name.Variable
+')'           Punctuation
+'::'          Punctuation
+' '           Text.Whitespace
+'x'           Name.Variable
+','           Punctuation
+'\n  '        Text.Whitespace
+''            Text
+'items'       Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'['           Operator
+'k'           Name.Variable
+']'           Operator
+':'           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'for'         Keyword
+' '           Text.Whitespace
+'k'           Name.Variable
+' '           Text.Whitespace
+'in'          Keyword
+' '           Text.Whitespace
+'['           Punctuation
+"'"           Literal.String
+'a'           Literal.String
+"'"           Literal.String
+','           Punctuation
+' '           Text.Whitespace
+"'"           Literal.String
+'b'           Literal.String
+"'"           Literal.String
+']'           Punctuation
+' '           Text.Whitespace
+'if'          Keyword
+' '           Text.Whitespace
+'k'           Name.Variable
+' '           Text.Whitespace
+'!'           Operator
+'='           Operator
+' '           Text.Whitespace
+"'"           Literal.String
+'a'           Literal.String
+"'"           Literal.String
+' '           Text.Whitespace
+'}'           Punctuation
+','           Punctuation
+'\n  '        Text.Whitespace
+''            Text
+'nested'      Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'assert'      Keyword
+' '           Text.Whitespace
+'true'        Keyword
+' '           Text.Whitespace
+'}'           Punctuation
+','           Punctuation
+'\n  '        Text.Whitespace
+'assert'      Keyword
+' '           Text.Whitespace
+'1'           Literal.Number.Float
+' '           Text.Whitespace
+'<'           Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Float
+' '           Text.Whitespace
+':'           Punctuation
+' '           Text.Whitespace
+"'"           Literal.String
+'message'     Literal.String
+"'"           Literal.String
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace

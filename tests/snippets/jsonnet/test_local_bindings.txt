@@ -1,0 +1,92 @@
+Several bindings can follow one `local`, and an object can define functions.
+
+---input---
+local add(x, y=(1 + 2)) = x + y,  // the first of two
+      list = [1, 2];
+{
+  local first(a /* a list */) = a[0],
+  total: add(first(list)),
+}
+
+---tokens---
+'local'       Keyword
+' '           Text.Whitespace
+'add'         Name.Function
+'('           Punctuation
+'x'           Name.Variable
+','           Punctuation
+' '           Text.Whitespace
+'y'           Name.Variable
+'='           Operator
+'('           Punctuation
+'1'           Literal.Number.Float
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Float
+')'           Punctuation
+''            Text.Whitespace
+')'           Punctuation
+' '           Text.Whitespace
+''            Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'x'           Name.Variable
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'y'           Name.Variable
+','           Punctuation
+'  '          Text.Whitespace
+'// the first of two\n' Comment.Single
+
+'      '      Text.Whitespace
+'list'        Name.Variable
+' '           Text.Whitespace
+''            Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'['           Punctuation
+'1'           Literal.Number.Float
+','           Punctuation
+' '           Text.Whitespace
+'2'           Literal.Number.Float
+']'           Punctuation
+';'           Punctuation
+'\n'          Text.Whitespace
+
+'{'           Punctuation
+'\n  '        Text.Whitespace
+'local'       Keyword
+' '           Text.Whitespace
+'first'       Name.Function
+'('           Punctuation
+'a'           Name.Variable
+' '           Text.Whitespace
+'/* a list */' Comment
+')'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'a'           Name.Variable
+'['           Punctuation
+'0'           Literal.Number.Float
+']'           Punctuation
+','           Punctuation
+'\n  '        Text.Whitespace
+''            Text
+'total'       Name.Variable
+':'           Punctuation
+' '           Text.Whitespace
+'add'         Name.Function.Call
+'('           Punctuation
+'first'       Name.Function.Call
+'('           Punctuation
+'list'        Name.Variable
+')'           Punctuation
+')'           Punctuation
+','           Punctuation
+'\n'          Text.Whitespace
+
+'}'           Punctuation
+'\n'          Text.Whitespace
