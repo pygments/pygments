@@ -1,0 +1,190 @@
+---input---
+load_view : UserId ->{ Users, Log; NotFound} UserView
+let load_view id =
+ use conn <- connect ()
+ let user = try Users.find conn id catch NotFound -> none
+ match user with
+ | none -> todo "no such user"
+ | Some u -> { id = u.id; name = u.name }
+
+foreign pure double from "./d.js" "double"
+@inline always fn add (a : Int) (b : Int) : Int = a + b
+
+---tokens---
+'load_view'   Name
+' '           Text.Whitespace
+':'           Operator
+' '           Text.Whitespace
+'UserId'      Keyword.Type
+' '           Text.Whitespace
+'->'          Operator
+'{'           Punctuation
+' '           Text.Whitespace
+'Users'       Keyword.Type
+','           Operator
+' '           Text.Whitespace
+'Log'         Keyword.Type
+';'           Operator
+' '           Text.Whitespace
+'NotFound'    Keyword.Type
+'}'           Punctuation
+' '           Text.Whitespace
+'UserView'    Keyword.Type
+'\n'          Text.Whitespace
+
+'let'         Keyword
+' '           Text.Whitespace
+'load_view'   Name
+' '           Text.Whitespace
+'id'          Name
+' '           Text.Whitespace
+'='           Operator
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'use'         Keyword
+' '           Text.Whitespace
+'conn'        Name
+' '           Text.Whitespace
+'<-'          Operator
+' '           Text.Whitespace
+'connect'     Name
+' '           Text.Whitespace
+'('           Punctuation
+')'           Punctuation
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'let'         Keyword
+' '           Text.Whitespace
+'user'        Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'try'         Keyword
+' '           Text.Whitespace
+'Users'       Keyword.Type
+'.'           Operator
+'find'        Name.Attribute
+' '           Text.Whitespace
+'conn'        Name
+' '           Text.Whitespace
+'id'          Name
+' '           Text.Whitespace
+'catch'       Keyword
+' '           Text.Whitespace
+'NotFound'    Keyword.Type
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'none'        Keyword
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'match'       Keyword
+' '           Text.Whitespace
+'user'        Name
+' '           Text.Whitespace
+'with'        Keyword
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'|'           Operator
+' '           Text.Whitespace
+'none'        Keyword
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'todo'        Keyword
+' '           Text.Whitespace
+'"'           Literal.String
+'no such user' Literal.String
+'"'           Literal.String
+'\n'          Text.Whitespace
+
+' '           Text.Whitespace
+'|'           Operator
+' '           Text.Whitespace
+'Some'        Keyword.Type
+' '           Text.Whitespace
+'u'           Name
+' '           Text.Whitespace
+'->'          Operator
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'id'          Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'u'           Name
+'.'           Operator
+'id'          Name.Attribute
+';'           Operator
+' '           Text.Whitespace
+'name'        Name
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'u'           Name
+'.'           Operator
+'name'        Name.Attribute
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'foreign'     Keyword
+' '           Text.Whitespace
+'pure'        Keyword
+' '           Text.Whitespace
+'double'      Name
+' '           Text.Whitespace
+'from'        Keyword
+' '           Text.Whitespace
+'"'           Literal.String
+'./d.js'      Literal.String
+'"'           Literal.String
+' '           Text.Whitespace
+'"'           Literal.String
+'double'      Literal.String
+'"'           Literal.String
+'\n'          Text.Whitespace
+
+'@inline'     Name.Decorator
+' '           Text.Whitespace
+'always'      Keyword
+' '           Text.Whitespace
+'fn'          Keyword
+' '           Text.Whitespace
+'add'         Name
+' '           Text.Whitespace
+'('           Punctuation
+'a'           Name
+' '           Text.Whitespace
+':'           Operator
+' '           Text.Whitespace
+'Int'         Keyword.Type
+')'           Punctuation
+' '           Text.Whitespace
+'('           Punctuation
+'b'           Name
+' '           Text.Whitespace
+':'           Operator
+' '           Text.Whitespace
+'Int'         Keyword.Type
+')'           Punctuation
+' '           Text.Whitespace
+':'           Operator
+' '           Text.Whitespace
+'Int'         Keyword.Type
+' '           Text.Whitespace
+'='           Operator
+' '           Text.Whitespace
+'a'           Name
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'b'           Name
+'\n'          Text.Whitespace
